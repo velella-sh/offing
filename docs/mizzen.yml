@@ -112,8 +112,11 @@ defaults:
 theme:
   name: "@velella/lateen"
   options:
-    # Lateen 0.2.5 ships an Offing preset (accent and neutral tints); the logo, favicon and footer below stay ours.
+    # Lateen ships an Offing preset (accent and neutral tints); the logo, favicon and footer below stay ours.
     preset: offing
+    network:
+      switcher: false
+      footer: false
     status:
       values:
         verified: { tone: positive, label: Verified }
