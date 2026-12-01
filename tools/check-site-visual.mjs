@@ -10,10 +10,20 @@ const [docs, site, shots, tools] = process.argv.slice(2).map((p) => resolve(p));
 const bundle = join(tools, "lateen-visual.mjs");
 execFileSync(
   "node_modules/.bin/esbuild",
-  [join(tools, "node_modules/@velella/lateen/visual/index.ts"), "--bundle", "--platform=node", "--format=esm", "--external:playwright", `--outfile=${bundle}`, "--log-level=error"],
+  [
+    join(tools, "node_modules/@velella/lateen/visual/index.ts"),
+    "--bundle",
+    "--platform=node",
+    "--format=esm",
+    "--external:playwright",
+    `--outfile=${bundle}`,
+    "--log-level=error",
+  ],
   { stdio: "inherit" },
 );
-const { capture, checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer } = await import(pathToFileURL(bundle).href);
+const { capture, checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer } = await import(
+  pathToFileURL(bundle).href
+);
 
 const policy = checkSitePolicy(docs);
 console.log(policy.lines.join("\n"));
@@ -30,7 +40,8 @@ try {
       for (const [name, path] of Object.entries(pages)) {
         const page = await context.newPage();
         await capture(page, server.url + path, join(shots, `${name}-${width}-${theme}.png`), { theme });
-        if (theme === "light") for (const f of await findUnstyled(page)) findings.push(`${path} at ${w}px: ${f.rule} ${f.selector}`);
+        if (theme === "light")
+          for (const f of await findUnstyled(page)) findings.push(`${path} at ${w}px: ${f.rule} ${f.selector}`);
       }
       await context.close();
     }
