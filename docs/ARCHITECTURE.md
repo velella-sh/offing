@@ -7,7 +7,7 @@ description: "Offing is one TypeScript package with seven layers; each module be
 
 ## Shape
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="arch-title arch-desc" style="max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">Offing architecture</title>
   <desc id="arch-desc">Adapters for CLI, GitHub Action, and MCP feed one scan engine that combines detectors and the registry into findings rendered as text, JSON, or annotations.</desc>
   <rect width="720" height="420" fill="#F7F7F5"/>
