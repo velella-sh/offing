@@ -1,5 +1,6 @@
 import { MISE_FILES } from "../../version-files/mise.js";
 import type { Severity, SourceUsage } from "../../domain.js";
+import { withForecastVersion } from "../../forecast-version.js";
 import { relativePosix } from "../../paths.js";
 import { required } from "../../required.js";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
@@ -115,7 +116,7 @@ function runtimeFinding(
 ): DetectorFinding {
   const severity: Severity = declaration.kind === "pinned runtime" ? rule.severity : "medium";
   const path = relativePosix(root, declaration.path);
-  return {
+  const finding: DetectorFinding = {
     id: `${rule.id}:${path}:${declaration.line}${declaration.identity ? `:${declaration.identity}` : ""}`,
     ruleId: rule.id,
     title: rule.title,
@@ -127,6 +128,11 @@ function runtimeFinding(
     ...(rule.migration ? { migration: rule.migration } : {}),
     sources: rule.sources,
   };
+  const pin =
+    declaration.kind === "pinned runtime"
+      ? /^(?:python[-_ ]*)?(\d+\.\d+(?:\.\d+)?)$/i.exec(declaration.value)?.[1]
+      : undefined;
+  return withForecastVersion(finding, pin);
 }
 
 function runtimeFindings(root: string, rules: readonly PythonRule[], projects: ProjectScan[]): DetectorFinding[] {
@@ -205,6 +211,7 @@ async function packageFindings(
 
 export class PythonDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
+  readonly version = "2";
   readonly id = "python";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

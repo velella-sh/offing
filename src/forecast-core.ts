@@ -6,6 +6,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import type { SourceLocation, UnclassifiedReference } from "./domain.js";
 import { forecastBuckets } from "./forecast-timeline.js";
 import type { ForecastBucket } from "./forecast-timeline.js";
+import { forecastVersion } from "./forecast-version.js";
 
 export interface RepositoryForecast extends Forecast {
   /** Events by horizon, the grouping the terminal report prints. */
@@ -20,7 +21,11 @@ export function buildForecastReport(
   months: number,
   noData: UnclassifiedReference[],
 ): RepositoryForecast {
-  const { groups, affecting, total, ...head } = buildForecast(scan, rules, today, months);
+  const findings = scan.findings.map((finding) => {
+    const version = forecastVersion(finding);
+    return version === undefined ? finding : { ...finding, version };
+  });
+  const { groups, affecting, total, ...head } = buildForecast({ ...scan, findings }, rules, today, months);
   // The buckets come before the month groups: they are the short answer the groups spell out.
   const buckets = forecastBuckets({ ...head, groups, affecting, total });
   return { ...head, buckets, groups, affecting, total, noData };

@@ -1,7 +1,9 @@
 import { resolve } from "node:path";
 
 import { bundledRules } from "@velella/ebb/bundled-rules";
+import { loadDataFile } from "@velella/ebb/data-source";
 import { purlIdentity } from "@velella/ebb/purl";
+import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { declarationLine, declaredDependencies, parsePackageManifest } from "./detectors/npm/manifest.js";
 import type { PackageManifest } from "./detectors/npm/manifest.js";
@@ -74,7 +76,7 @@ export async function noDataComponents(
 
 /** Add coverage information to the existing dated forecast without recomputing any events. */
 export async function buildRepositoryForecast(result: ScanResult, months: number): Promise<RepositoryForecast> {
-  const rules = await bundledRules();
+  const rules = await repositoryForecastRules(result);
   return buildForecastReport(
     result,
     rules,
@@ -82,4 +84,16 @@ export async function buildRepositoryForecast(result: ScanResult, months: number
     months,
     await noDataComponents(result, rules),
   );
+}
+
+/** Load the reviewed line dates for container rules omitted from Ebb's default forecast catalog. */
+async function repositoryForecastRules(result: ScanResult): Promise<readonly RegistryV2Rule[]> {
+  const rules = await bundledRules();
+  const missing = new Set(
+    result.findings.filter(({ detector }) => detector === "container").map(({ ruleId }) => ruleId),
+  );
+  for (const { id } of rules) missing.delete(id);
+  if (missing.size === 0) return rules;
+  const { rules: containerRules } = validateRegistryV2(await loadDataFile("registry/container.json"));
+  return [...rules, ...containerRules.filter((rule) => missing.has(rule.id) && rule["x-release-line-deadlines"])];
 }

@@ -5,11 +5,54 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
 import { getActiveDataSync } from "@velella/ebb/data-source";
+import { EbbError } from "@velella/ebb/errors";
 import { validateRegistryV2 } from "@velella/ebb/registry";
+import type { RegistryV2Rule } from "@velella/ebb/registry";
 
-import { GitHubActionsDetector } from "../src/detectors/github-actions.js";
+import {
+  actionRuleIndex,
+  GitHubActionsDetector,
+  loadShaRegistry,
+  matchingActionRule,
+} from "../src/detectors/github-actions.js";
 
 const temporaryRoots: string[] = [];
+
+test("matches artifact service and runtime ranges for the same action without conflating them", () => {
+  const rule = (id: string, vers: string, deadline: string): RegistryV2Rule => ({
+    id,
+    purl: "pkg:github/actions/upload-artifact",
+    ecosystem: "github-actions",
+    vers,
+    event: "end-of-support",
+    title: "Artifact actions",
+    summary: "Fixture with separate service and runtime cutoffs.",
+    severity: "high",
+    deadline,
+    sources: [],
+    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "test" },
+  });
+  const service = rule("github-actions.upload-artifact.retired", "vers:semver/>=3.0.0|<4.0.0", "2025-01-30");
+  const runtime = rule("github-actions.upload-artifact.node20", "vers:semver/>=4.0.0|<6.0.0", "2026-09-23");
+  const byAction = actionRuleIndex([service, runtime]).get("actions/upload-artifact") ?? [];
+  assert.equal(matchingActionRule(byAction, "v3")?.deadline, "2025-01-30");
+  assert.equal(matchingActionRule(byAction, "v5.0.0")?.deadline, "2026-09-23");
+  assert.equal(matchingActionRule(byAction, "v6"), undefined);
+  assert.equal(matchingActionRule(byAction, "v1111111111111111111111"), undefined);
+});
+
+test("the optional SHA table may be absent from an Ebb package", async () => {
+  const missing = await loadShaRegistry(async () => {
+    throw new EbbError("package-file-not-found", "missing fixture");
+  });
+  assert.equal(missing.size, 0);
+  await assert.rejects(
+    loadShaRegistry(async () => {
+      throw new Error("corrupt data");
+    }),
+    /corrupt data/,
+  );
+});
 
 after(async () => {
   await Promise.all(temporaryRoots.map((root) => rm(root, { recursive: true, force: true })));

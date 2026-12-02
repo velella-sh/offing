@@ -5,9 +5,11 @@ import { workflowCommandFindings, workflowCommandPrefix } from "./github-actions
 import { relativePosix } from "../paths.js";
 import type { DeprecationRule } from "../domain.js";
 import { loadDataFile } from "@velella/ebb/data-source";
-import { DETECTOR_API_VERSION, isDeprecationRule } from "../sdk.js";
+import { EbbError } from "@velella/ebb/errors";
+import { parsePurl } from "@velella/ebb/purl";
+import { DETECTOR_API_VERSION } from "../sdk.js";
 import { ruleFinding } from "../rule-finding.js";
-import { loadRegistryRules, validateRegistryV2 } from "@velella/ebb/registry";
+import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/vers";
 import { resolveReference, SHA_PATTERN, VERSION_PATTERN } from "./github-actions-reference.js";
@@ -24,11 +26,6 @@ import type {
   DetectorInputs,
 } from "../sdk.js";
 
-export interface GitHubActionRule extends DeprecationRule {
-  action: string;
-  supportedFromMajor: number;
-}
-
 interface GitHubActionsShaRegistry {
   schemaVersion: "ebb.github-actions-shas.v1";
   actions: Record<string, Record<string, string>>;
@@ -44,26 +41,35 @@ interface ActionReference {
 
 const USES_PATTERN = /^\s*(?:-\s*)?uses\s*:\s*["']?([^\s#"']+)["']?(\s+#.*)?\s*$/;
 
-function isActionRule(value: DeprecationRule): value is GitHubActionRule {
-  return (
-    "action" in value &&
-    typeof value.action === "string" &&
-    "supportedFromMajor" in value &&
-    typeof value.supportedFromMajor === "number"
-  );
+export function actionRuleIndex(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
+  const actions = new Map<string, RegistryV2Rule[]>();
+  for (const rule of rules) {
+    if (rule.id.startsWith(workflowCommandPrefix)) continue;
+    const { type, namespace, name, subpath } = parsePurl(rule.purl);
+    if (type !== "github" || namespace === undefined) continue;
+    const hint = rule["x-github-actions"]?.action;
+    const action = (
+      typeof hint === "string" ? hint : [namespace, name, subpath].filter(Boolean).join("/")
+    ).toLowerCase();
+    actions.set(action, [...(actions.get(action) ?? []), rule]);
+  }
+  return actions;
 }
 
-async function loadRegistry(): Promise<GitHubActionRule[]> {
-  const registry = loadRegistryRules(await loadDataFile("registry/github-actions.json"), {
-    schemaVersion: "offing.github-actions-registry.v1",
-    isRule: (value): value is DeprecationRule =>
-      isDeprecationRule(value) && (value.id.startsWith(workflowCommandPrefix) || isActionRule(value)),
-  });
-  return registry.rules.filter(isActionRule);
+async function loadRegistry(): Promise<Map<string, RegistryV2Rule[]>> {
+  return actionRuleIndex(validateRegistryV2(await loadDataFile("registry/github-actions.json")).rules);
 }
 
-async function loadShaRegistry(): Promise<Map<string, ReadonlyMap<string, string>>> {
-  const value = (await loadDataFile("registry/github-actions-shas.json")) as GitHubActionsShaRegistry;
+export async function loadShaRegistry(
+  read: (path: string) => Promise<unknown> = loadDataFile,
+): Promise<Map<string, ReadonlyMap<string, string>>> {
+  let value: GitHubActionsShaRegistry;
+  try {
+    value = (await read("registry/github-actions-shas.json")) as GitHubActionsShaRegistry;
+  } catch (error) {
+    if (error instanceof EbbError && error.code === "package-file-not-found") return new Map();
+    throw error;
+  }
   if (
     value.schemaVersion !== "ebb.github-actions-shas.v1" ||
     !value.actions ||
@@ -134,10 +140,15 @@ function parseActionReferences(contents: string): ActionReference[] {
   return references;
 }
 
-function majorVersion(ref: string): number | undefined {
-  const match = VERSION_PATTERN.exec(ref);
-  const value = match?.[1];
-  return value === undefined ? undefined : Number.parseInt(value, 10);
+/** A partial tag matches only a rule that covers the whole reported version line. */
+export function matchingActionRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
+  if (!VERSION_PATTERN.test(version)) return undefined;
+  const parts = version.replace(/^v/, "").split(".").map(Number);
+  if (parts.some((part) => !Number.isSafeInteger(part))) return undefined;
+  const [major, minor, patch] = parts;
+  const lowest = `${major}.${minor ?? 0}.${patch ?? 0}`;
+  const highest = `${major}.${minor ?? Number.MAX_SAFE_INTEGER}.${patch ?? Number.MAX_SAFE_INTEGER}`;
+  return rules.find((rule) => versContains(rule.vers, lowest) && versContains(rule.vers, highest));
 }
 
 /**
@@ -274,7 +285,7 @@ const VERSION_SOURCE_NOTE: Record<ResolvedReference["source"], string> = {
 
 export function outdatedActionFinding(
   reference: ActionReference,
-  rule: GitHubActionRule,
+  rule: DeprecationRule,
   resolved: ResolvedReference,
   path: string,
 ): DetectorFinding {
@@ -295,12 +306,13 @@ export function outdatedActionFinding(
 
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
+  readonly version = "2";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = { directories: [".github/workflows"], fileNames: ["action.yml", "action.yaml"] };
 
   async analyze(context: DetectorContext): Promise<DetectorAnalysis> {
-    const [rules, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
+    const [rulesByAction, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
       loadRegistry(),
       loadShaRegistry(),
       findWorkflowFiles(context.root),
@@ -308,7 +320,6 @@ export class GitHubActionsDetector implements Detector {
     ]);
     let dotnetRules: RegistryV2Rule[] | undefined;
     let pythonRules: RegistryV2Rule[] | undefined;
-    const rulesByAction = new Map(rules.map((rule) => [rule.action.toLowerCase(), rule]));
     const findings: DetectorFinding[] = await workflowCommandFindings(
       context.root,
       nodeRules.find(({ id }) => id === "nodejs.runtime.legacy"),
@@ -329,17 +340,16 @@ export class GitHubActionsDetector implements Detector {
       }
 
       for (const reference of parseActionReferences(contents)) {
-        const rule = rulesByAction.get(reference.action);
-        if (!rule) continue;
+        const rules = rulesByAction.get(reference.action);
+        if (!rules) continue;
         const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
         if (!resolved) {
           const skipped = unresolvedShaReference(reference, path);
           if (skipped) unclassified.push(skipped);
           continue;
         }
-        const major = majorVersion(resolved.version);
-        if (major === undefined || major >= rule.supportedFromMajor) continue;
-        findings.push(outdatedActionFinding(reference, rule, resolved, path));
+        const rule = matchingActionRule(rules, resolved.version);
+        if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
       }
     }
 

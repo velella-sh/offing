@@ -146,6 +146,11 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       reason: "container image lineage",
     },
     {
+      pattern: /^src\/forecast-version\.ts$/,
+      ecosystems: ["container", "node-actions", "python"],
+      reason: "matched release lines for forecast",
+    },
+    {
       pattern: /^src\/source-usage\.ts$|^src\/usage\//,
       ecosystems: ["android", "dart", "dotnet", "go", "java", "node", "php", "python", "ruby", "rust", "swift"],
       reason: "source usage mapping",

@@ -1,5 +1,6 @@
 import { loadDataFile } from "@velella/ebb/data-source";
 import type { UnclassifiedReference } from "../../domain.js";
+import { forecastVersion, withForecastVersion } from "../../forecast-version.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
@@ -177,7 +178,10 @@ function osFinding(
   if (!osRelease || !osRule) return undefined;
   const description =
     osRelease.prettyName ?? [osRelease.id, osRelease.versionId ?? osRelease.codename].filter(Boolean).join(" ");
-  return rootfsRuleFinding(osRule, osRelease.path, osRelease.line, `${osRelease.path} reports ${description}.`);
+  return withForecastVersion(
+    rootfsRuleFinding(osRule, osRelease.path, osRelease.line, `${osRelease.path} reports ${description}.`),
+    osReleaseVersion(osRelease),
+  );
 }
 
 function rootfsFindings(
@@ -193,7 +197,9 @@ function rootfsFindings(
       const rule = matchingRuntimeRule(runtimeRules.get(evidence.runtime) ?? [], evidence.runtime, evidence.version);
       if (!rule) continue;
       const summary = `${evidence.path} ships ${evidence.runtime} ${evidence.version}.`;
-      findings.push(rootfsRuleFinding(rule, evidence.path, evidence.line, summary));
+      findings.push(
+        withForecastVersion(rootfsRuleFinding(rule, evidence.path, evidence.line, summary), evidence.version),
+      );
     }
   }
   return findings;
@@ -266,7 +272,7 @@ function analyzeRuntimeCandidate(
   );
   if (!rule) return {};
   const summary = `${candidate.path} installs ${candidate.runtime} ${candidate.value}. ${rule.summary}`;
-  return { finding: candidateFinding(rule, location, summary, true) };
+  return { finding: withForecastVersion(candidateFinding(rule, location, summary, true), candidate.value) };
 }
 
 function analyzeMarkerCandidate(
@@ -309,11 +315,14 @@ function analyzeImage(candidate: ImageCandidate, location: Location, context: Ca
   const lifecycle = imageLifecycle(image, context);
   if (lifecycle.rule) {
     return {
-      finding: candidateFinding(
-        lifecycle.rule,
-        location,
-        `${candidate.path} uses ${candidate.value}. ${lifecycle.rule.summary}`,
-        true,
+      finding: withForecastVersion(
+        candidateFinding(
+          lifecycle.rule,
+          location,
+          `${candidate.path} uses ${candidate.value}. ${lifecycle.rule.summary}`,
+          true,
+        ),
+        lifecycle.version,
       ),
     };
   }
@@ -373,7 +382,10 @@ async function addLineageFindings(
       if (existing?.summary.includes(evidence)) continue;
       const summary =
         existing?.summary ?? `${chain.path} depends on ${link.resolvedReference ?? link.reference}. ${rule.summary}`;
-      const finding = candidateFinding(rule, location, `${summary} ${evidence}`, true);
+      const finding = withForecastVersion(
+        candidateFinding(rule, location, `${summary} ${evidence}`, true),
+        existing === undefined ? undefined : forecastVersion(existing),
+      );
       result.set(finding.id, finding);
     }
   }
@@ -382,6 +394,7 @@ async function addLineageFindings(
 
 export class ContainerDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
+  readonly version = "2";
   readonly id = "container";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

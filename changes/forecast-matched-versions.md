@@ -1,0 +1,1 @@
+- Match published forecast dates to pinned containers and Python runtimes, and distinguish artifact service and runtime retirement when Ebb provides separate rules.
