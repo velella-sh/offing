@@ -4,6 +4,7 @@ import { versContains } from "@velella/ebb/vers";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import { setupRuntimeVersions } from "./github-actions-node.js";
+import { withForecastVersion } from "../forecast-version.js";
 import { ruleFinding } from "../rule-finding.js";
 import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
 
@@ -103,7 +104,7 @@ export function judgeSetupPython(
       entry.line,
       `${path} installs Python ${entry.value} with actions/setup-python. ${rule.summary}`,
     );
-    if (!seen.has(finding.id)) findings.push(finding);
+    if (!seen.has(finding.id)) findings.push(withForecastVersion(finding, entry.value));
     seen.add(finding.id);
   }
 }

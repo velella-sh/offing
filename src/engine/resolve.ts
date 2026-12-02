@@ -2,6 +2,7 @@
 // scan reports, and apply the `--only`/`--exclude` selectors.
 
 import type { Finding, ScanResult, ScanSelection, UnclassifiedReference } from "../domain.js";
+import { publicFinding } from "../forecast-version.js";
 
 /**
  * Whether `value` (an ecosystem id or a rule-id prefix like `npm.package.request`) matches a rule:
@@ -59,5 +60,5 @@ export function withAdvisories(
 
 /** Sorts findings by their stable id so output is deterministic. */
 export function sortFindings(findings: readonly Finding[]): Finding[] {
-  return [...findings].sort((left, right) => left.id.localeCompare(right.id));
+  return findings.map(publicFinding).sort((left, right) => left.id.localeCompare(right.id));
 }

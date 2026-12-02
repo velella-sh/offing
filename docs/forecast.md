@@ -16,6 +16,10 @@ A window longer than 12 months adds a final range. Within each range, repository
 appear by date with their repository-relative paths and available line numbers. The count
 labelled `elsewhere` covers dated events with zero findings in this repository.
 
+When Ebb supports release-line deadlines for a grouped rule, the forecast uses the version or
+release line named by a matching container tag or pinned Python runtime. Compatibility ranges
+can still produce a scan finding when they do not identify a single release line for forecasting.
+
 The first line summarizes the nearest range:
 
 - `storm` means at least one repository event is high or critical.

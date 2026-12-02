@@ -2,11 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { setupNodeVersions } from "../src/detectors/github-actions-node.js";
-import {
-  type GitHubActionRule,
-  outdatedActionFinding,
-  unresolvedShaReference,
-} from "../src/detectors/github-actions.js";
+import { outdatedActionFinding, unresolvedShaReference } from "../src/detectors/github-actions.js";
+import type { DeprecationRule } from "../src/domain.js";
 import { stripJsonc } from "../src/jsonc.js";
 import { collectIniRuntime, isRuntimeOption, toxPythonVersions } from "../src/detectors/python/parse-ini.js";
 
@@ -116,14 +113,12 @@ test("unresolvedShaReference reports only SHA pins, naming the reason", () => {
 });
 
 test("outdatedActionFinding names where the resolved version came from", () => {
-  const rule: GitHubActionRule = {
+  const rule: DeprecationRule = {
     id: "gha.checkout",
     ecosystem: "github-actions",
     title: "t",
     summary: "S.",
     severity: "high",
-    action: "actions/checkout",
-    supportedFromMajor: 4,
     sources: [],
   };
   const reference = { action: "actions/checkout", ref: SHA, line: 7 };
