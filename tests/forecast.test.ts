@@ -7,6 +7,8 @@ import { after, test } from "node:test";
 import type { ScanResult } from "../src/domain.js";
 import { addMonths, buildForecast, renderForecastText } from "@velella/ebb/forecast";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { forecastVersion } from "../src/forecast-version.js";
+import { scanWithBuiltIns } from "../src/scan-builtins.js";
 import { runCli } from "./cli-runner.js";
 
 const roots: string[] = [];
@@ -104,6 +106,36 @@ test("the text lists affected events with locations and counts the rest", () => 
   assert.match(text, /2027-04\n {2}2027-04-30 {2}Title a\.apr \[low\] \(a\.apr\)\n {4}package\.json:3/);
   assert.match(text, /2 other dated events in the window do not affect this repository/);
   assert.doesNotMatch(text, /a\.nov/);
+});
+
+test("keeps pinned versions for forecasts across cold and warm scans without changing scan JSON", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-forecast-versions-"));
+  roots.push(root);
+  await Promise.all([
+    writeFile(
+      join(root, "Dockerfile"),
+      "FROM node:12-alpine\nFROM mysql:5.6.36\nFROM alpine:3.19\nFROM golang:1.21.6\n",
+    ),
+    writeFile(join(root, "runtime.txt"), "python-3.8.7\n"),
+    writeFile(join(root, "pyproject.toml"), '[project]\nname = "demo"\nrequires-python = ">=3.8,<4"\n'),
+  ]);
+  const expected = new Map([
+    ["container.node.eol-21-and-older:Dockerfile:1", "12"],
+    ["container.mysql.eol-8.0-and-older:Dockerfile:2", "5.6.36"],
+    ["container.alpine.eol-3.20-and-older:Dockerfile:3", "3.19"],
+    ["container.golang.eol-1.25-and-older:Dockerfile:4", "1.21.6"],
+    ["python.runtime.eol-3.9-and-older:runtime.txt:1", "3.8.7"],
+  ]);
+  const options = { cacheDirectory: join(root, "cache"), scannedAt: "2025-03-01T00:00:00.000Z" };
+  for (const result of [await scanWithBuiltIns(root, options), await scanWithBuiltIns(root, options)]) {
+    const pins = result.findings.flatMap((finding) => {
+      assert.equal("offingForecastVersion" in finding, false);
+      const version = forecastVersion(finding);
+      return version === undefined ? [] : [[finding.id, version] as const];
+    });
+    assert.deepEqual(new Map(pins), expected);
+    assert.ok(result.findings.some(({ location }) => location.path === "pyproject.toml"));
+  }
 });
 
 test("offing forecast reports Node.js 22 reaching end of life, for a fixed date", async () => {

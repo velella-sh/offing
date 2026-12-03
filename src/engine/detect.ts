@@ -7,6 +7,7 @@ import { basename } from "node:path/posix";
 import { declaresInput } from "../detector-inputs.js";
 import type { Confidence, Finding, UnclassifiedReference } from "../domain.js";
 import type { ScanFileSystem } from "../file-system.js";
+import { cacheFindingVersion } from "../forecast-version.js";
 import { computeFileHash } from "../scan-cache.js";
 import type { DetectorFileDescriptor, DetectorManifest, ScanCache } from "../scan-cache.js";
 import { assertDetectorCompatible } from "../sdk.js";
@@ -324,11 +325,9 @@ async function analyzeDetector(detector: Detector, context: DetectorContext): Pr
 
 function attribute(detector: Detector, analysis: DetectorAnalysis): DetectorResult {
   return {
-    findings: analysis.findings.map((finding) => ({
-      ...finding,
-      detector: detector.id,
-      confidence: defaultConfidence(finding),
-    })),
+    findings: analysis.findings.map((finding) =>
+      cacheFindingVersion({ ...finding, detector: detector.id, confidence: defaultConfidence(finding) }, finding),
+    ),
     unclassified: analysis.unclassified.map((reference) => ({
       ...reference,
       detector: detector.id,

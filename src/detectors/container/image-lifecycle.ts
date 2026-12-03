@@ -97,7 +97,9 @@ export function distroCodenameVersion(distro: string, codename: string): string 
       : undefined;
 }
 
-type TagClass = { kind: "versions"; lowest: string; highest: string } | { kind: "unclassified"; reason: string };
+type TagClass =
+  | { kind: "versions"; lowest: string; highest: string; version: string }
+  | { kind: "unclassified"; reason: string };
 
 /** Replaces a Debian or Ubuntu codename at the start of a Docker Hub tag with its release number, so `debian:buster` reads as `debian:10`. */
 function resolveCodename(repository: string, tag: string): string {
@@ -129,7 +131,8 @@ function classifyTag(tag: string | undefined, digest: string | undefined, extraV
   }
   const lowest = `${major}.${minor ?? "0"}.${patch ?? "0"}`;
   const highest = `${major}.${minor ?? UNBOUNDED}.${patch ?? UNBOUNDED}`;
-  return { kind: "versions", lowest, highest };
+  const version = [major, minor, patch].filter((part) => part !== undefined).join(".");
+  return { kind: "versions", lowest, highest, version };
 }
 
 function rulesByRepository(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
@@ -172,6 +175,7 @@ export function imageLifecycle(
   rules: ImageRules,
 ): {
   rule?: RegistryV2Rule;
+  version?: string;
   reason?: string;
 } {
   const candidates = rulesFor(image, rules);
@@ -185,7 +189,7 @@ export function imageLifecycle(
   );
   if (tag.kind === "unclassified") return { reason: tag.reason };
   const rule = candidates.find((item) => versContains(item.vers, tag.lowest) && versContains(item.vers, tag.highest));
-  if (rule) return { rule };
+  if (rule) return { rule, version: tag.version };
   if (candidates.some((item) => versContains(item.vers, tag.lowest) || versContains(item.vers, tag.highest))) {
     return {
       reason: `the tag "${image.tag}" is a floating release line that spans supported and unsupported versions`,
