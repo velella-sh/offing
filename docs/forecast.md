@@ -39,7 +39,7 @@ location, including the declaration line for npm dependencies. The forecast cove
 | `--json` or `--format json` | Print the versioned forecast document. |
 | `--format text` | Print the default terminal report. It uses plain labels with or without `NO_COLOR`. |
 | `--timeline` | Print a bar chart grouped by calendar month. `NO_COLOR=1` uses ASCII bars. |
-| `--svg [--animate]` | Write a self-contained SVG. `--animate` enables CSS animation. |
+| `--svg [--animate]` | Write a self-contained SVG. The Predicted lane uses diamonds for estimates and dashed lines for their date ranges. `--animate` enables CSS animation. |
 | `--format mermaid` | Print a Mermaid Gantt chart grouped by ecosystem. |
 | `--ics [file]` | Export an [iCalendar file](forecast-calendar.md) to stdout or the named file. Add `--force` to replace an existing file. |
 

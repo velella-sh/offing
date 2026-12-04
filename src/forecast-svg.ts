@@ -1,6 +1,8 @@
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
 import { required } from "./required.js";
 import type { Severity } from "./domain.js";
+import { predictionText } from "./forecast-timeline.js";
+import type { ForecastPrediction } from "./predicted/forecast.js";
 
 export interface ForecastSvgOptions {
   /** Total width in pixels. Defaults to 720. */
@@ -14,6 +16,7 @@ const severityOrder: readonly Severity[] = ["critical", "high", "medium", "low",
 const LANE_TOP = 84;
 const LANE_HEIGHT = 16;
 const AXIS_Y = 176;
+const PREDICTION_Y = AXIS_Y - 12;
 const HEIGHT = 220;
 const PAD = 24;
 const LEFT = 64;
@@ -105,6 +108,19 @@ function eventMarkers(events: readonly ForecastEventItem[], xFor: (date: string)
   });
 }
 
+function predictionLane(predictions: readonly ForecastPrediction[], xFor: (date: string) => number): string[] {
+  if (predictions.length === 0) return [];
+  return [
+    `<text class="forecast-muted" x="8" y="${PREDICTION_Y + 4}" font-size="9">Predicted</text>`,
+    ...predictions.map((prediction) => {
+      const x = xFor(prediction.date).toFixed(1);
+      const from = xFor(prediction.interval.earliest).toFixed(1);
+      const to = xFor(prediction.interval.latest).toFixed(1);
+      return `<g class="forecast-prediction" stroke="var(--fg)" fill="var(--bg)"><title>${escape(predictionText(prediction))}</title><line x1="${from}" x2="${to}" y1="${PREDICTION_Y}" y2="${PREDICTION_Y}" stroke-dasharray="3 2"/><rect x="-3" y="-3" width="6" height="6" transform="translate(${x} ${PREDICTION_Y}) rotate(45)"/></g>`;
+    }),
+  ];
+}
+
 /** The growing bars drawn behind the markers when the chart animates. */
 function eventBars(events: readonly ForecastEventItem[], xFor: (date: string) => number): string[] {
   const stagger = events.length > 1 ? Math.min(90, Math.floor(5000 / (events.length - 1))) : 0;
@@ -125,7 +141,10 @@ function eventBars(events: readonly ForecastEventItem[], xFor: (date: string) =>
  * With `animate`, each event gets a bar from today to its date that grows in date order, and the today marker
  * pulses twice. Both use CSS keyframes only; `prefers-reduced-motion` shows the final frame immediately.
  */
-export function renderForecastSvg(forecast: Forecast, options: ForecastSvgOptions = {}): string {
+export function renderForecastSvg(
+  forecast: Forecast & { predictions?: readonly ForecastPrediction[] },
+  options: ForecastSvgOptions = {},
+): string {
   const width = Number.isFinite(options.width) ? Math.max(320, Math.round(required(options.width, "svg width"))) : 720;
   const animate = options.animate === true;
   const inner = width - LEFT - RIGHT;
@@ -139,14 +158,13 @@ export function renderForecastSvg(forecast: Forecast, options: ForecastSvgOption
   const description = [
     `End-of-life forecast from ${forecast.today} to ${forecast.until}: ${forecast.total} events, ${forecast.affecting} affecting this repository.`,
     ...events.map(describe),
+    ...(forecast.predictions ?? []).map(predictionText),
   ].join(" ");
-  const markers = eventMarkers(events, xFor);
   const bars = animate ? eventBars(events, xFor) : [];
   const today = animate
     ? `<g class="forecast-today"><line x1="${LEFT}" y1="${LANE_TOP - 12}" x2="${LEFT}" y2="${AXIS_Y}"/><text x="${LEFT + 4}" y="${LANE_TOP - 6}">today</text></g>`
     : "";
   const animationStyles = animate ? ANIMATION_STYLES : [];
-  const ticks = monthTicks(forecast, inner, xFor);
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${HEIGHT}" viewBox="0 0 ${width} ${HEIGHT}" role="img" aria-labelledby="forecast-title forecast-desc" class="offing-forecast">`,
     `<title id="forecast-title">End-of-life forecast</title>`,
@@ -163,10 +181,11 @@ export function renderForecastSvg(forecast: Forecast, options: ForecastSvgOption
         `<text class="forecast-muted" x="8" y="${LANE_TOP + index * LANE_HEIGHT + 4}" font-size="9">${severity}</text>`,
     ),
     `<line class="forecast-line" x1="${LEFT}" y1="${AXIS_Y}" x2="${width - RIGHT}" y2="${AXIS_Y}"/>`,
-    ...ticks,
+    ...monthTicks(forecast, inner, xFor),
     ...bars,
     today,
-    ...markers,
+    ...eventMarkers(events, xFor),
+    ...predictionLane(forecast.predictions ?? [], xFor),
     "</svg>",
   ].join("");
 }
