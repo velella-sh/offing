@@ -182,13 +182,13 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(latency.run), /node tools\/run-tests\.mjs dist\/tests\/agent-hooks-latency\.test\.js/);
 
   const record = workflow.jobs["coverage-record"];
-  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2]);
+  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
   assert.ok(raw);
   assert.match(String(raw.run), /run-tests\.mjs/);
   const rawEnv = raw.env as Record<string, string>;
   assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
-  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "3");
+  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "2");
   assert.ok(rawEnv.OFFING_TEST_COVERAGE_DIRECTORY);
   assert.equal(rawEnv.OFFING_AFFECTED_FILES, undefined);
 
@@ -210,7 +210,6 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(replay.run), /replay-v8-coverage\.mjs/);
   assert.match(String(replay.run), /offing-coverage-0/);
   assert.match(String(replay.run), /offing-coverage-1/);
-  assert.match(String(replay.run), /offing-coverage-2/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);

@@ -335,9 +335,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
+        shard: [0, 1]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: read
     steps:
@@ -351,7 +351,7 @@ jobs:
       - name: Record raw V8 coverage
         env:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
-          OFFING_TEST_SHARD_COUNT: "3"
+          OFFING_TEST_SHARD_COUNT: "2"
           OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
         run: node tools/run-tests.mjs
       - name: Compress the raw coverage ranges
@@ -503,14 +503,13 @@ jobs:
           path: ${{ runner.temp }}/offing-coverage
       - name: Replay raw V8 ranges into one LCOV report
         run: |
-          for shard in 0 1 2; do
+          for shard in 0 1; do
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
           done
           node tools/replay-v8-coverage.mjs \
             "$RUNNER_TEMP/offing-coverage/offing-coverage-0" \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-1" \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-2"
+            "$RUNNER_TEMP/offing-coverage/offing-coverage-1"
       - *coverage-floors
       - *coverage-diff
 
