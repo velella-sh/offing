@@ -7,41 +7,38 @@ import {
   type DataSourceOptions,
 } from "@velella/ebb/data-source";
 import { dataStatusFrom } from "@velella/ebb/data-status";
-import { lookupProduct as lookupCurrent, LookupError } from "@velella/ebb/lookup";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
-import { DataBundleError as LegacyBundleError } from "ebb-legacy/data-bundle";
-import { configureActiveData as configureLegacy, getActiveDataSync as getLegacy } from "ebb-legacy/data-source";
-import { lookupProduct as lookupLegacy, LookupError as LegacyLookupError } from "ebb-legacy/lookup";
 
 import { withLegacyProvenance } from "./ebb-provenance.js";
 
 export { DataPinError };
 
-let cacheDirectory: string | undefined;
-const normalized = new WeakMap<ActiveData, ActiveData>();
+let dataOptions: DataSourceOptions = {};
+let legacySnapshot: Promise<ActiveData | undefined> | undefined;
 const legacySnapshots = new WeakSet<ActiveData>();
 const cachedRules = new WeakMap<ActiveData, Promise<RegistryV2Rule[]>>();
 
 export function configureActiveData(options: DataSourceOptions = {}): void {
-  cacheDirectory = options.cacheDirectory;
+  dataOptions = options;
+  legacySnapshot = undefined;
   configureCurrent(options);
-  configureLegacy(options);
 }
 
 export function rejectedRegistry(message: string): boolean {
   return /registry\/[a-z-]+\.json is not a valid registry: Invalid registry/.test(message);
 }
 
-function normalizeLegacy(source: ActiveData): ActiveData {
-  const existing = normalized.get(source);
-  if (existing) return existing;
+function normalizeLegacy(
+  source: ActiveData,
+  bundleError: typeof import("ebb-legacy/data-bundle").DataBundleError,
+): ActiveData {
   const files = new Map<string, unknown>();
   const readSync = (path: string): unknown => {
     if (!files.has(path)) {
       try {
         files.set(path, withLegacyProvenance(source.readSync(path)));
       } catch (error) {
-        if (path !== "registry/infrastructure.json" || !(error instanceof LegacyBundleError)) throw error;
+        if (path !== "registry/infrastructure.json" || !(error instanceof bundleError)) throw error;
         // The infrastructure registry was optional in the historical bundle format.
         files.set(path, { schemaVersion: "ebb.registry.v2", ecosystem: "infrastructure", rules: [] });
       }
@@ -49,41 +46,46 @@ function normalizeLegacy(source: ActiveData): ActiveData {
     return files.get(path);
   };
   const data = { info: source.info, readSync, read: (path: string) => Promise.resolve().then(() => readSync(path)) };
-  normalized.set(source, data);
   legacySnapshots.add(data);
   return data;
 }
 
-function legacyData(): ActiveData | undefined {
+async function readLegacyData(options: DataSourceOptions): Promise<ActiveData | undefined> {
   try {
-    const source = getLegacy();
-    if (source.info.source !== "bundled") return normalizeLegacy(source);
+    const [legacy, { DataBundleError }] = await Promise.all([
+      import("ebb-legacy/data-source"),
+      import("ebb-legacy/data-bundle"),
+    ]);
+    legacy.configureActiveData(options);
+    const source = legacy.getActiveDataSync();
+    if (source.info.source !== "bundled") return normalizeLegacy(source, DataBundleError);
   } catch {
     // The current reader owns the error when neither reader accepts the original bundle.
   }
   return undefined;
 }
 
-export function getActiveDataSync(): ActiveData {
+function legacyData(): Promise<ActiveData | undefined> {
+  legacySnapshot ??= readLegacyData(dataOptions);
+  return legacySnapshot;
+}
+
+export async function getActiveData(): Promise<ActiveData> {
   let current: ActiveData;
   try {
     current = getCurrent();
   } catch (error) {
     if (error instanceof DataPinError && rejectedRegistry(error.message)) {
-      const legacy = legacyData();
+      const legacy = await legacyData();
       if (legacy) return legacy;
     }
     throw error;
   }
   if (current.info.source === "bundled" && current.info.warnings.some(rejectedRegistry)) {
-    const legacy = legacyData();
+    const legacy = await legacyData();
     if (legacy?.info.createdAt && legacy.info.createdAt.slice(0, 10) > current.info.reviewedThrough) return legacy;
   }
   return current;
-}
-
-export function getActiveData(): Promise<ActiveData> {
-  return Promise.resolve().then(getActiveDataSync);
 }
 
 export async function loadDataFile(path: string): Promise<unknown> {
@@ -91,11 +93,11 @@ export async function loadDataFile(path: string): Promise<unknown> {
 }
 
 export async function getDataStatus(now?: Date) {
-  return dataStatusFrom(await getActiveData(), now, cacheDirectory ?? defaultCacheDirectory());
+  return dataStatusFrom(await getActiveData(), now, dataOptions.cacheDirectory ?? defaultCacheDirectory());
 }
 
 export async function bundledRules(): Promise<RegistryV2Rule[]> {
-  const data = getActiveDataSync();
+  const data = await getActiveData();
   const existing = cachedRules.get(data);
   if (existing) return existing;
   const loaded = Promise.all(
@@ -108,11 +110,14 @@ export async function bundledRules(): Promise<RegistryV2Rule[]> {
 }
 
 export async function lookupProduct(name: string, version?: string) {
-  if (!legacySnapshots.has(getActiveDataSync())) return lookupCurrent(name, version);
+  const data = await getActiveData();
+  const current = await import("@velella/ebb/lookup");
+  if (!legacySnapshots.has(data)) return current.lookupProduct(name, version);
+  const legacy = await import("ebb-legacy/lookup");
   try {
-    return await lookupLegacy(name, version);
+    return await legacy.lookupProduct(name, version);
   } catch (error) {
-    if (error instanceof LegacyLookupError) throw new LookupError(error.message);
+    if (error instanceof legacy.LookupError) throw new current.LookupError(error.message);
     throw error;
   }
 }
