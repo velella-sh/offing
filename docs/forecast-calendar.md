@@ -22,6 +22,9 @@ are on or after the forecast's reference day. Use `--as-of <YYYY-MM-DD>` to set
 that day. Check reminder settings after importing, since calendar apps control
 notification delivery.
 
+Predicted dates from Ebb appear as tentative all-day events. Their descriptions
+give the confidence and estimated date range. Tentative events have no reminders.
+
 ## Import a local file
 
 - **Google Calendar on the web.** In **Settings → Import & export**, select the
