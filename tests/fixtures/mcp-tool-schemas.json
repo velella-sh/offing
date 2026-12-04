@@ -4488,7 +4488,7 @@
   {
     "name": "forecast_repository",
     "title": "Forecast repository",
-    "description": "Call when you plan a roadmap or upgrade schedule and need to know what reaches end of life first. Runs a fresh local scan, with no network. Returns ebb.forecast.v1: buckets by months left (0-3, 3-6, 6-12) with the events that affect this repository, then the same events by month. Only dated events are listed; nothing is estimated.",
+    "description": "Call when you plan a roadmap or upgrade schedule and need to know what reaches end of life first. Runs a local scan with no network. Returns ebb.forecast.v1 with announced events by horizon and month. Advisory Ebb estimates appear in predictions when the runtime and forecast window match.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4610,6 +4610,9 @@
                 "items": {
                   "$ref": "#/$defs/event"
                 }
+              },
+              "predictions": {
+                "$ref": "#/$defs/predictionList"
               }
             }
           }
@@ -4646,12 +4649,7 @@
           "minimum": 0
         },
         "predictions": {
-          "description": "Advisory modeled end-of-life dates. Omitted when no predictions are available. Confirmed events and their counts do not include these entries.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/prediction"
-          }
+          "$ref": "#/$defs/predictionList"
         },
         "noData": {
           "description": "Components without local lifecycle coverage. Current producers always include this array.",
@@ -4767,6 +4765,14 @@
         }
       },
       "$defs": {
+        "predictionList": {
+          "description": "Advisory modeled end-of-life dates. Omitted when no predictions are available. Confirmed events and their counts do not include these entries.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/prediction"
+          }
+        },
         "prediction": {
           "type": "object",
           "required": [
@@ -4810,9 +4816,20 @@
               }
             },
             "confidence": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                }
+              ]
             },
             "method": {
               "type": "string",
