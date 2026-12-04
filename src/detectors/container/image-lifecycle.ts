@@ -201,7 +201,7 @@ export function imageLifecycle(
 
 const OS_REPOSITORIES = new Set(["library/debian", "library/ubuntu", "library/alpine"]);
 
-export function lacksBaseOsData(image: ImageReference): boolean {
+export function isOfficialApplicationImage(image: ImageReference): boolean {
   return (
     image.registry === "docker.io" && image.repository.startsWith("library/") && !OS_REPOSITORIES.has(image.repository)
   );

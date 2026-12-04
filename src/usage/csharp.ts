@@ -17,7 +17,16 @@ function csharpImport(node: Node): GuardImport | undefined {
 
 function csharpCall(node: Node): string | undefined {
   const field = node.type === "object_creation_expression" ? "type" : "function";
-  return dottedName(node.childForFieldName(field));
+  const target = node.childForFieldName(field);
+  if (target?.type === "member_access_expression") {
+    const receiver = target.childForFieldName("expression");
+    if (receiver?.type === "object_creation_expression") {
+      const type = dottedName(receiver.childForFieldName("type"));
+      const member = dottedName(target.childForFieldName("name"));
+      return type && member ? `${type}.${member}` : undefined;
+    }
+  }
+  return dottedName(target);
 }
 
 /** Reads C# using directives, member calls and constructions from one snippet. */

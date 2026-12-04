@@ -79,6 +79,8 @@ tape checks shorten display pauses. The checks discard the rendered files.
 The Demos workflow compares the inventory version with the latest published GitHub release. Dispatch it with an exact version to install that package and replay the released recordings. Pass a tape name to the local check when you want to replay one tape. Test the first-run tape from a candidate with
 `bash demos/build.sh --check-source first-run`.
 
+After a stable release, the Release demos workflow rebuilds the released exports, verifies their manifest, and opens a review PR when files change. Approve the automated PR's checks in GitHub before merging. Dispatch Release demos with a published stable tag to preview recording changes as a downloadable patch.
+
 ## Other tape sources
 
 The tape sources live under `demos/`. From the repository root, run

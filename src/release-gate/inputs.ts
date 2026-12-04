@@ -13,6 +13,7 @@ import { resolveLifecyclePolicy } from "../fleet-policy/load.js";
 import { reportLifecycleEvent } from "../lifecycle-event.js";
 import { OffingError } from "../offing-error.js";
 import { relativePosix } from "../paths.js";
+import { repositoryPredictions } from "../predicted/forecast.js";
 import { readSbomDocument } from "../sbom-scan.js";
 import { scanSbomInput } from "../sbom/input.js";
 import { lifecyclePackageRules, lifecycleRules } from "../sbom/lifecycle.js";
@@ -57,9 +58,11 @@ function scanFinding(finding: Finding, activeRules: ReadonlyMap<string, Registry
   });
 }
 
-export async function repositoryObservations(result: ScanResult): Promise<LifecycleObservation[]> {
+export async function repositoryObservations(result: ScanResult, asOf: string): Promise<LifecycleObservation[]> {
   const rules = new Map((await lifecycleRules()).map((rule) => [rule.id, rule]));
+  const estimates = await repositoryPredictions(result.root, asOf);
   return [
+    ...estimates.map((prediction) => ({ component: prediction.purl, detector: "prediction", prediction })),
     ...result.findings.map((finding) => scanFinding(finding, rules)),
     ...(result.unclassified?.references ?? []).map(({ component, detector, location }) => ({
       component,
@@ -140,7 +143,7 @@ export async function localExceptions(root: string, window: GateWindow): Promise
 
 async function evaluateTree(root: string, input: GateInput, window: GateWindow): Promise<GateDecision> {
   const config = await loadConfig(root);
-  const observations = await repositoryObservations(await scanWithBuiltIns(root));
+  const observations = await repositoryObservations(await scanWithBuiltIns(root), window.asOf);
   const policy = await resolveLifecyclePolicy({ root, config, today: window.asOf });
   return decideRelease(input, observations, window, policy?.exceptions);
 }

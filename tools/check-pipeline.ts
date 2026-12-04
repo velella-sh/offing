@@ -226,12 +226,12 @@ export const TEST_FILE_GLOB = "dist/tests/**/*.test.js";
 export const HOOK_LATENCY_TEST = "dist/tests/agent-hooks-latency.test.js";
 
 /**
- * CLI tests keep their fixtures private. Windows uses one worker per available CPU because
- * the hosted suite also runs the linter and Action build and process startup competes for CPU.
- * On other platforms, twice the CPU count has improved warm suite wall time.
+ * CLI tests keep their fixtures private. Windows and macOS use one worker per CPU because
+ * the hosted suite also runs the linter and Action build, and the CLI tests spawn child
+ * processes. Twice the CPU count has improved warm suite time on Linux.
  */
 export function testProcessArgs(parallelism = availableParallelism(), platform = process.platform): string[] {
-  const workers = platform === "win32" ? parallelism : parallelism * 2;
+  const workers = platform === "win32" || platform === "darwin" ? parallelism : parallelism * 2;
   return ["--test", `--test-concurrency=${workers}`, TEST_FILE_GLOB];
 }
 

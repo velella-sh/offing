@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 
+import { getActiveData } from "../ebb-data.js";
 import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import type { ActiveData } from "@velella/ebb/data-source";
@@ -9,6 +10,12 @@ import { required } from "../required.js";
 import "@velella/ebb/vers/index";
 import { OffingError } from "../offing-error.js";
 import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import {
+  CDX_PREDICTION,
+  predictionStatement,
+  sbomPredictionContext,
+  type SbomPredictionContext,
+} from "./prediction.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -28,7 +35,11 @@ function object(value: unknown): value is JsonObject {
  * matching use the same offline rules as dependency checks. Undated, symbol-only and
  * version-dependent claims cannot establish a component milestone and are omitted.
  */
-export function enrichCycloneDx(input: unknown, rules: readonly RegistryV2Rule[]): JsonObject {
+export function enrichCycloneDx(
+  input: unknown,
+  rules: readonly RegistryV2Rule[],
+  context?: SbomPredictionContext,
+): JsonObject {
   if (
     !object(input) ||
     input.bomFormat !== "CycloneDX" ||
@@ -40,10 +51,10 @@ export function enrichCycloneDx(input: unknown, rules: readonly RegistryV2Rule[]
   const bom = structuredClone(input);
   const candidates = milestoneCandidates(rules);
 
-  for (const value of entries(bom, "components")) enrichComponent(value, candidates);
+  for (const value of entries(bom, "components")) enrichComponent(value, candidates, context);
   if (bom.metadata !== undefined) {
     if (!object(bom.metadata)) throw new CycloneDxError("CycloneDX metadata must be an object.");
-    if (bom.metadata.component !== undefined) enrichComponent(bom.metadata.component, candidates);
+    if (bom.metadata.component !== undefined) enrichComponent(bom.metadata.component, candidates, context);
   }
   return bom;
 }
@@ -58,27 +69,39 @@ function entries(parent: JsonObject, key: string): JsonObject[] {
 }
 
 /** Enriches a component and, depth first, its nested components. */
-function enrichComponent(value: unknown, candidates: readonly RegistryV2Rule[]): void {
+function enrichComponent(
+  value: unknown,
+  candidates: readonly RegistryV2Rule[],
+  context: SbomPredictionContext | undefined,
+): void {
   if (!object(value)) throw new CycloneDxError("CycloneDX component must be an object.");
   const children = entries(value, "components");
   const properties = entries(value, "properties");
   const references = entries(value, "externalReferences");
-  if (value.purl !== undefined) enrichPurlComponent(value, value.purl, properties, references, candidates);
-  for (const child of children) enrichComponent(child, candidates);
+  if (value.purl !== undefined) enrichPurlComponent(value, properties, references, candidates, context);
+  for (const child of children) enrichComponent(child, candidates, context);
 }
 
 function enrichPurlComponent(
   value: JsonObject,
-  purl: unknown,
   properties: JsonObject[],
   references: JsonObject[],
   candidates: readonly RegistryV2Rule[],
+  context: SbomPredictionContext | undefined,
 ): void {
+  const { purl } = value;
   if (typeof purl !== "string" || (value.version !== undefined && typeof value.version !== "string")) {
     throw new CycloneDxError("CycloneDX component purl and version must be strings.");
   }
   const result = checkComponentPurl(purl, value.version, candidates);
-  if (result.status !== "affected") return;
+  if (result.status !== "affected") {
+    const statement = predictionStatement(purl, value.version, context);
+    if (statement !== undefined) {
+      addProperty(properties, CDX_PREDICTION, statement);
+      value.properties = properties;
+    }
+    return;
+  }
 
   for (const finding of result.findings) {
     addLifecycleProperties(properties, finding);
@@ -137,5 +160,10 @@ export async function enrichCycloneDxFile(path: string, data?: ActiveData): Prom
       `Cannot read CycloneDX BOM ${path}: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
-  return enrichCycloneDx(input, await lifecycleRules(data));
+  const active = data ?? (await getActiveData());
+  return enrichCycloneDx(
+    input,
+    await lifecycleRules(active),
+    data === undefined ? sbomPredictionContext(active) : undefined,
+  );
 }

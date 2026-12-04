@@ -28,7 +28,7 @@ export async function runReleaseGate(
   const window = gateWindow(today, options.releaseGateDays);
   const observations = options.sbom
     ? await sbomObservations(options.sbom, root, true)
-    : await repositoryObservations(await scanWithBuiltIns(root));
+    : await repositoryObservations(await scanWithBuiltIns(root), window.asOf);
   return decideRelease(
     { kind: options.sbom ? "sbom" : "path", target: options.sbom ?? "." },
     observations,

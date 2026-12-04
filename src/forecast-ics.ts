@@ -2,6 +2,7 @@ import { addDays } from "@velella/ebb/forecast";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
 
 import type { Finding } from "./domain.js";
+import type { ForecastPrediction } from "./predicted/forecast.js";
 
 function escapeText(text: string): string {
   return text.replace(/\r\n|[\\,;]|\p{Cc}/gu, (character) => {
@@ -61,6 +62,7 @@ export interface CalendarDeadline {
   date: string;
   title: string;
   description: string;
+  tentative?: boolean;
 }
 
 function eventLines(event: CalendarDeadline, today: string): string[] {
@@ -73,6 +75,7 @@ function eventLines(event: CalendarDeadline, today: string): string[] {
     "SUMMARY:" + title,
     "DESCRIPTION:" + escapeText(event.description),
   ];
+  if (event.tentative) return [...lines, "STATUS:TENTATIVE", "END:VEVENT"];
   for (const days of [90, 30]) {
     if (addDays(event.date, -days) < today) continue;
     lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P" + days + "D", "DESCRIPTION:" + title, "END:VALARM");
@@ -93,9 +96,20 @@ const emptyCalendarComponent = [
   "END:VTIMEZONE",
 ];
 
-/** Export only the lifecycle dates affecting the scanned repository. */
+function predictedDeadline(prediction: ForecastPrediction): CalendarDeadline {
+  const { purl, date, confidence, interval } = prediction;
+  return {
+    uid: `predicted-${purl}@offing`,
+    date,
+    title: `Predicted end of life: ${purl}`,
+    description: `Confidence: ${confidence}\nEstimated range: ${interval.earliest} to ${interval.latest}`,
+    tentative: true,
+  };
+}
+
+/** Export the announced and predicted lifecycle dates affecting the scanned repository. */
 export function renderForecastIcs(
-  forecast: Forecast,
+  forecast: Forecast & { predictions?: readonly ForecastPrediction[] },
   findings: readonly Pick<Finding, "id" | "replacement">[] = [],
 ): string {
   const replacements = new Map<string, string>();
@@ -111,7 +125,7 @@ export function renderForecastIcs(
       title: event.title,
       description: eventDescription(event, replacements),
     }));
-  return renderDeadlineCalendar(forecast.today, deadlines);
+  return renderDeadlineCalendar(forecast.today, [...deadlines, ...(forecast.predictions ?? []).map(predictedDeadline)]);
 }
 
 export function renderDeadlineCalendar(today: string, deadlines: readonly CalendarDeadline[]): string {

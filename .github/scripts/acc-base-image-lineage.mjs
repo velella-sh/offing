@@ -95,7 +95,14 @@ try {
   await mkdir(small);
   await cp(join(root, "Dockerfile"), join(small, "Dockerfile"));
   await verifyMcp(small);
-  console.log("acc-base-image-lineage: packaged schema, scan evidence, MCP parity, and opt-in digest lookup passed");
+  await writeFile(join(small, "Dockerfile"), "FROM node:22\n");
+  const official = JSON.parse(cli(["lineage", small, "--json"]));
+  assert.equal(validate(official), true, JSON.stringify(validate.errors));
+  const evidence = official.chains[0].links[0].baseOs;
+  assert.equal(evidence.family, "debian");
+  assert.equal(evidence.codename, "bookworm");
+  assert.equal(evidence.source.path, "library/node");
+  console.log("acc-base-image-lineage: packaged schema, official base OS, scan evidence, MCP parity, and opt-in digest lookup passed");
 } finally {
   await rm(root, { recursive: true, force: true });
 }

@@ -115,7 +115,42 @@
                   "minLength": 1
                 },
                 "baseOs": {
-                  "const": "no-data"
+                  "oneOf": [
+                    {
+                      "const": "no-data"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": { "const": "known" },
+                        "family": { "enum": ["alpine", "debian", "ubuntu"] },
+                        "version": { "type": "string", "minLength": 1 },
+                        "codename": { "type": ["string", "null"], "minLength": 1 },
+                        "purl": { "enum": ["pkg:generic/alpine", "pkg:generic/debian", "pkg:generic/ubuntu"] },
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "repository": { "type": "string", "minLength": 1 },
+                            "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+                            "path": { "type": "string", "minLength": 1 }
+                          },
+                          "required": ["repository", "commit", "path"],
+                          "additionalProperties": false
+                        },
+                        "digestEvidence": {
+                          "type": "object",
+                          "properties": {
+                            "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+                            "url": { "type": "string", "minLength": 1 }
+                          },
+                          "required": ["digest", "url"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["status", "family", "version", "codename", "purl", "source"],
+                      "additionalProperties": false
+                    }
+                  ]
                 },
                 "matchingTags": {
                   "type": "array",

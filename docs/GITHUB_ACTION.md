@@ -535,6 +535,8 @@ Output is deterministic: rules and results are sorted, paths are repository-rela
 | `results[].partialFingerprints["offingFindingId/v1"]` | The finding id, so alerts keep their identity between runs |
 | Rule and result `properties.offingLifecycle` | Severity and known deadline, primary evidence URL, and replacement, as defined by the [lifecycle SARIF profile](spec/sarif/v1.md) |
 
+A single-repository scan can also write advisory evidence to `runs[].properties.offingPredictedEol`, separate from the results.
+
 JSON, text, annotations, and SARIF are renderings of the same findings. A finding suppressed by a baseline is absent from all of them.
 
 **Privacy.** SARIF contains no source code: only file paths, line numbers, and Offing's own rule text and evidence links. It is uploaded only when `upload-sarif` is `true`, and then only to GitHub code scanning in the same repository. Nothing is sent to an Offing service.

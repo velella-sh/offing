@@ -59,7 +59,7 @@ A stage alias and `scratch` have no lifecycle of their own. A stage used by a fi
 ## Known limits and false-positive boundaries
 
 - An image kept on an old release line **on purpose** (for example a compatibility test against `mysql:5`) is still reported. The rule states a vendor fact; whether the old version is intended is for the repository to decide, for example with a [baseline](../../README.md).
-- The bundled data has no implied base OS for official-image tags. An explicit distro image or the scanned image filesystem can supply OS evidence. The [lineage report](../LINEAGE.md) shows the chain and missing data.
+- An explicit distro image or the scanned image filesystem can supply OS lifecycle evidence for this detector. The [lineage report](../LINEAGE.md) also shows the implied base OS for official-image tags covered by Ebb’s reviewed variant table.
 - A `docker save` image archive is not a root filesystem, so it is not read; export or unpack the image first. Package databases (`dpkg`, `apk`, `rpm`) are not read, so a runtime installed only as a distro package without a versioned path is not detected.
 - Only the `ubuntu`, `debian`, and `alpine` OS IDs are matched. Another distribution, or an `os-release` without a usable version, produces no OS finding.
 - For lineage, the detector reads literal `docker/build-push-action` build declarations under `.github/workflows`. Kubernetes manifests, Helm charts, Terraform, `docker buildx bake` files, and registries are outside this scan.

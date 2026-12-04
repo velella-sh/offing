@@ -109,10 +109,14 @@ export async function bundledRules(): Promise<RegistryV2Rule[]> {
   return loaded;
 }
 
+export function usesLegacyRegistry(data: ActiveData): boolean {
+  return legacySnapshots.has(data);
+}
+
 export async function lookupProduct(name: string, version?: string) {
   const data = await getActiveData();
   const current = await import("@velella/ebb/lookup");
-  if (!legacySnapshots.has(data)) return current.lookupProduct(name, version);
+  if (!usesLegacyRegistry(data)) return current.lookupProduct(name, version);
   const legacy = await import("ebb-legacy/lookup");
   try {
     return await legacy.lookupProduct(name, version);

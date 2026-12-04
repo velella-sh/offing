@@ -14,6 +14,7 @@ import { scanWithBuiltIns } from "../src/scan-builtins.js";
 import { runCli } from "./cli-runner.js";
 import { readFile } from "node:fs/promises";
 import { Ajv2020 } from "ajv/dist/2020.js";
+import ICAL from "ical.js";
 
 const roots: string[] = [];
 
@@ -244,6 +245,30 @@ test("acc-predicted-eol preserves released Ebb estimates and groups them without
   const label = /pkg:generic\/golang@1\.26 \[predicted, medium confidence, 2027-01-25 to 2027-03-07\]/;
   assert.match((await runCli(args)).stdout, label);
   assert.match((await runCli([...args, "--timeline"])).stdout, label);
+  const calendar = await runCli([...args, "--ics"]);
+  assert.equal(calendar.code, 0, calendar.stderr);
+  const parsed = new ICAL.Component(ICAL.parse(calendar.stdout));
+  const tentative = parsed
+    .getAllSubcomponents("vevent")
+    .filter((event) => event.getFirstPropertyValue("status") === "TENTATIVE");
+  const go = tentative.find(
+    (event) => event.getFirstPropertyValue("summary") === "Predicted end of life: pkg:generic/golang@1.26",
+  );
+  assert.ok(go);
+  assert.equal(new ICAL.Event(go).startDate.toString(), "2027-02-15");
+  assert.equal(
+    go.getFirstPropertyValue("description"),
+    "Confidence: medium\nEstimated range: 2027-01-25 to 2027-03-07",
+  );
+  assert.deepEqual(go.getAllSubcomponents("valarm"), []);
+
+  const chart = await runCli([...args, "--svg"]);
+  assert.equal(chart.code, 0, chart.stderr);
+  assert.match(chart.stdout, />Predicted<\/text>/);
+  assert.match(chart.stdout, /class="forecast-prediction"[^>]*><title>[^<]*pkg:generic\/golang@1\.26/);
+  assert.match(chart.stdout, /stroke-dasharray="3 2"/);
+  assert.match(chart.stdout, /rotate\(45\)/);
+  assert.match(chart.stdout, /<desc[^>]*>[^<]*pkg:generic\/golang@1\.26 \[predicted, medium confidence/);
 });
 
 test("acc-predicted-eol keeps the previous shape before the model snapshot and without matching dates", async () => {
