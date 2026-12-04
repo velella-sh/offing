@@ -132,7 +132,7 @@ const EXPORTS = {
   },
   "./forecast-tool": {
     module: forecastTool,
-    names: ["contractVersion", "inputs", "maxInputBytes", "name", "recordsSchema", "run"],
+    names: ["contractVersion", "inputs", "maxInputBytes", "name", "recordsSchema", "run", "tool"],
   },
   "./proof": {
     module: proof,

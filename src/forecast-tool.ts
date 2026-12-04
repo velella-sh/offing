@@ -24,3 +24,6 @@ export const recordsSchema = "https://velella.sh/offing/schemas/forecast-records
 export function run(input: ForecastToolInput, context: ForecastToolContext): Promise<ForecastToolResult> {
   return runForecastTool(input, context, forecastDataRelease, new Date().toISOString().slice(0, 10));
 }
+
+/** Mizzen's tool-island entry point. The host still owns repository fetch approval. */
+export const tool = Object.freeze({ contractVersion, name, inputs, maxInputBytes, recordsSchema, run });
