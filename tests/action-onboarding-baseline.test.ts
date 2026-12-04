@@ -21,7 +21,7 @@ after(async () => {
 async function fixtureRepository(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "offing-onboarding-baseline-"));
   roots.push(root);
-  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   await mkdir(join(root, ".github", "workflows"), { recursive: true });
   await writeFile(
     join(root, ".github", "workflows", "ci.yml"),

@@ -59,15 +59,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Package.core.yml",
-      "line": 103,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 103 of .github/workflows/Package.core.yml reads `uses: actions/upload-artifact@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.setup-go.node20",
       "path": ".github/workflows/Package.yml",
       "line": 75,
@@ -182,42 +173,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 204 of .github/workflows/Package.yml reads `echo ::add-path::${GITHUB_WORKSPACE}/bin`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Package.yml",
-      "line": 325,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 325 of .github/workflows/Package.yml reads `uses: actions/upload-artifact@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Package.yml",
-      "line": 332,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 332 of .github/workflows/Package.yml reads `uses: actions/upload-artifact@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Package.yml",
-      "line": 339,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 339 of .github/workflows/Package.yml reads `uses: actions/upload-artifact@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Package.yml",
-      "line": 346,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 346 of .github/workflows/Package.yml reads `uses: actions/upload-artifact@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
     },
     {
@@ -488,6 +443,56 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 8 of pubspec.yaml reads `sdk: \">=2.12.0 <3.0.0\"`. Dart publishes security updates only for the current stable release (Dart security policy, https://dart.dev/security); the page's documentation reflects Dart 3.13.7 as the current stable line."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Package.core.yml",
+      "line": 103,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.core.yml:103 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Package.yml",
+      "line": 325,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.yml:325 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Package.yml",
+      "line": 332,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.yml:332 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Package.yml",
+      "line": 339,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.yml:339 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Package.yml",
+      "line": 346,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.yml:346 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

@@ -1,4 +1,4 @@
-import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { reportLifecycleEvent, type ReportLifecycleEvent } from "../lifecycle-event.js";
 
 import {
   imageLifecycle,
@@ -19,7 +19,7 @@ export interface LineageLink {
   digest?: string;
   parents: number[];
   relationship: "from" | "copy" | "image" | "os";
-  status: RegistryV2Rule["event"] | "unknown" | "no-data" | "not-applicable";
+  status: ReportLifecycleEvent | "unknown" | "no-data" | "not-applicable";
   ruleId?: string;
   deadline?: string;
   reason?: string;
@@ -124,7 +124,12 @@ function classify(
   context: GraphContext,
 ): Pick<LineageLink, "status" | "ruleId" | "deadline" | "reason"> {
   const { rule, reason } = imageLifecycle(image, context.rules);
-  if (rule) return { status: rule.event, ruleId: rule.id, ...(rule.deadline ? { deadline: rule.deadline } : {}) };
+  if (rule)
+    return {
+      status: reportLifecycleEvent(rule.event),
+      ruleId: rule.id,
+      ...(rule.deadline ? { deadline: rule.deadline } : {}),
+    };
   if (reason) return { status: "unknown", reason };
   if (image.tag === undefined || image.tag === "latest") {
     return { status: "unknown", reason: "The image does not name a release tag." };

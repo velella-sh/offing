@@ -1,0 +1,7 @@
+{
+  "repository": "jenkins-infra/plugin-health-scoring",
+  "commit": "e82aea699545efce036e6b109a7b1588486001d3",
+  "ecosystem": "database",
+  "selection": "blind",
+  "expected": []
+}

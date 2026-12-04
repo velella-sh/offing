@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -225,7 +226,7 @@ test("every curated java rule has migration guidance with real verification comm
   const registry = validateRegistryV2(
     JSON.parse(await readFile("node_modules/@velella/ebb/registry/java.json", "utf8")),
   );
-  for (const rule of registry.rules) {
+  for (const rule of await curatedRules(registry.rules, "java")) {
     assert.ok(rule.migration, rule.id);
     assert.ok(rule.migration.constraints.length >= 1, rule.id);
     assert.ok(

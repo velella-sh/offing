@@ -39,6 +39,56 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/pypi-publish.yml:16, which holds `uses: actions/setup-python@v5`; it matches the declared range of registry rule github-actions.setup-python.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b89d0419ae247ad0a39bc4af989859b9a3014270, .github/workflows/ci.yml:22 reads `python-version: [3.11, 3.12]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/pypi-publish.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b89d0419ae247ad0a39bc4af989859b9a3014270, .github/workflows/pypi-publish.yml:18 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b89d0419ae247ad0a39bc4af989859b9a3014270, tox.ini:2 reads `envlist = py{311,312}-django{42,52},quality`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b89d0419ae247ad0a39bc4af989859b9a3014270, .github/workflows/ci.yml:22 reads `python-version: [3.11, 3.12]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b89d0419ae247ad0a39bc4af989859b9a3014270, tox.ini:2 reads `envlist = py{311,312}-django{42,52},quality`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

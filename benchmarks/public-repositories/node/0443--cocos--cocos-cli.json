@@ -111,6 +111,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 180 of package.json reads `\"rollup-plugin-terser\": \"^7.0.2\",`. rollup-plugin-terser is deprecated. npm marks rollup-plugin-terser as deprecated: \"This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser\" Source: https://www.npmjs.com/package/rollup-plugin-terser. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 103,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 4c7b89dd3188d800ac029522b245a2ead19db3e0, package.json:103 reads `\"eslint\": \"^9.34.0\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 192,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 4c7b89dd3188d800ac029522b245a2ead19db3e0, package.json:192 reads `\"uuid\": \"^8.3.2\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

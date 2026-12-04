@@ -706,6 +706,16 @@
         "note": "pypi-tools/Dockerfile:2. PY_VERSION=3.7 supplies the python:3.7-alpine base.",
         "url": "https://github.com/GoogleCloudPlatform/cloud-builders-community/blob/e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8/pypi-tools/Dockerfile#L1-L2"
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "flutter/Dockerfile",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8, flutter/Dockerfile:10 reads `FROM debian:bookworm`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
     }
   ]
 }

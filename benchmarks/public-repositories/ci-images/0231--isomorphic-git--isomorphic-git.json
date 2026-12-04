@@ -23,42 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 66,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:66 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 76,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:76 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 95,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:95 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 102,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:102 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 124,
@@ -74,24 +38,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:127 at this commit: `uses: actions/setup-node@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 168,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:168 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 184,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:184 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -182,6 +128,66 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 39 of .github/workflows/ci.yml reads node-version: 22, a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 184,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:184 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:66 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:76 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:95 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:102 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 168,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 815284f99574b7b303c3bd2d4da1aec03f6b375d, .github/workflows/ci.yml:168 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

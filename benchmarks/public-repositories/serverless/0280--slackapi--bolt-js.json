@@ -75,6 +75,56 @@
         "kind": "maintainer-review",
         "note": "Read examples/deploy-aws-lambda/serverless.yml:5 at this commit: `runtime: nodejs22.x`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci-build.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2, .github/workflows/ci-build.yml:25 reads `- 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2, .github/workflows/release.yml:30 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yml",
+      "line": 87,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2, .github/workflows/release.yml:87 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/samples.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2, .github/workflows/samples.yml:22 reads `- 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/samples.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2, .github/workflows/samples.yml:52 reads `- 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

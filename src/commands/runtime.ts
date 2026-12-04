@@ -16,11 +16,12 @@ import {
   writeBaseline,
 } from "../baseline.js";
 import type { ExpiredPolicy } from "../baseline.js";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "../ebb-data.js";
 import { groupScanByOwner, renderOwnerGroupsText } from "../codeowners.js";
 import { applyIgnore, ConfigError, loadConfig } from "../config.js";
 import type { OffingConfig } from "../config.js";
-import { configureActiveData, DataPinError, getActiveData } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveData } from "../ebb-data.js";
+import { DataPinError } from "@velella/ebb/data-source";
 import { scanDemo } from "../demo.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";

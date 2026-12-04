@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.google-gke.1.31.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.google-gke.1.31.html"
 image: "/assets/og/kubernetes.google-gke.1.31.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.google-gke.1.31.json"
 ---
 
@@ -34,14 +34,14 @@ The GKE release schedule lists GKE 1.31 with end of standard support on 2026-01-
 | Date from the source | 2026-10-22 |
 | Replacement | GKE 1.35 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.google-gke.1.31` |
 
 ## Sources
 
-- [GKE versioning and support](https://cloud.google.com/kubernetes-engine/versioning) (accessed 2026-10-30)
-- [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-10-30)
+- [GKE versioning and support](https://cloud.google.com/kubernetes-engine/versioning) (accessed 2026-11-28)
+- [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-11-28)
 
 ## Migration
 
@@ -103,7 +103,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "GKE 1.31 cluster is past end of extended support — dates, impact, migration",
       "description": "The GKE release schedule lists GKE 1.31 with end of standard support on 2026-01-16 and end of extended support on 2026-10-22. GKE no longer provides patches for this minor version.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "kubernetes",

@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of .github/codeql/tests/unsanitized-response-to-terminal/go.mod at this commit: `go 1.25.0`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.25.0 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/dependabot-triage.lock.yml",
+      "line": 1598,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 9490d204a2ba95434153dedce99898ce9f281426, .github/workflows/dependabot-triage.lock.yml:1598 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/issue-triage.lock.yml",
+      "line": 1664,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 9490d204a2ba95434153dedce99898ce9f281426, .github/workflows/issue-triage.lock.yml:1664 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

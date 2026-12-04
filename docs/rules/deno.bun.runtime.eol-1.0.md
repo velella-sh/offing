@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/deno.bun.runtime.eol-1.0.html"
 canonical_url: "https://velella.sh/offing/rules/deno.bun.runtime.eol-1.0.html"
 image: "/assets/og/deno.bun.runtime.eol-1.0.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/deno.bun.runtime.eol-1.0.json"
 ---
 
 # Bun 1.0.x is end-of-life
 
-**End of life** as of 2024-04-01. Replacement: Bun 1.1 or later. Source: [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0).
+**End of life** as of 2024-04-01. Replacement: Bun 1.4.5 or the current stable release. Source: [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0).
 
 Check a version:
 
@@ -32,25 +32,26 @@ Bun 1.0.x was superseded by Bun 1.1.0 and is end-of-life.
 | Component | `pkg:generic/bun` |
 | Affected versions | `vers:semver/>=1.0.0\|<1.1.0` |
 | Date from the source | 2024-04-01 |
-| Replacement | Bun 1.1 or later |
+| Replacement | Bun 1.4.5 or the current stable release |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent |
+| Review due | 2027-03-03 (90 days after the last review) |
 | Rule ID | `deno.bun.runtime.eol-1.0` |
 
 ## Sources
 
-- [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0) (accessed 2026-10-26)
+- [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0) (accessed 2026-12-03)
+- [Bun v1.4.5 security release](https://bun.com/blog/release-notes/bun-v1.4.5) (accessed 2026-12-03)
 
 ## Migration
 
 **Constraints**
 
-- Upgrade to Bun 1.1 or later.
+- Use the current stable Bun release.
 
 **Steps**
 
-1. **Upgrade Bun runtime.** Update the Bun version pin in bunfig.toml, .bun-version, or deno.json to Bun 1.1 or later.
+1. **Upgrade Bun runtime.** Update the project’s Bun version pin and CI to the current stable Bun release.
 
 **Verification**
 
@@ -70,6 +71,10 @@ The `deno` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 - [Deno 0.x pre-release is end-of-life](deno.runtime.eol-0.x.html)
 - [Deno 1.x is end-of-life](deno.runtime.eol-1.x.html)
+- [Deno LTS 2.1 is no longer maintained](deno.runtime.lts-2-1.end-of-support.html)
+- [Deno LTS 2.2 is no longer maintained](deno.runtime.lts-2-2.end-of-support.html)
+- [Deno LTS 2.5 is no longer maintained](deno.runtime.lts-2-5.end-of-support.html)
+- [Deno LTS 2.9 maintenance ends on 2027-01-31](deno.runtime.lts-2-9.scheduled-end-of-support.html)
 
 
 ## Data
@@ -88,7 +93,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "headline": "Bun 1.0.x is end-of-life — dates, impact, migration",
       "description": "Bun 1.0.x was superseded by Bun 1.1.0 and is end-of-life.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-12-03",
       "keywords": [
         "end-of-life",
         "deno",
@@ -104,6 +109,11 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Bun 1.1.0 Release",
           "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Bun v1.4.5 security release",
+          "url": "https://bun.com/blog/release-notes/bun-v1.4.5"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/deno.json",
@@ -131,7 +141,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
           "name": "What replaces pkg:generic/bun?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bun 1.1 or later"
+            "text": "Bun 1.4.5 or the current stable release"
           }
         },
         {

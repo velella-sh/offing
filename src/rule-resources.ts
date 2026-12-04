@@ -1,5 +1,6 @@
 import type { EvidenceSource, MigrationGuidance, Severity } from "./domain.js";
-import type { LifecycleEvent, RegistryV2Rule } from "@velella/ebb/registry";
+import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { reportLifecycleEvent, type ReportLifecycleEvent } from "./lifecycle-event.js";
 
 export const RULE_SCHEMA_VERSION = "ebb.rule.v1" as const;
 export const RULE_URI_PREFIX = "offing://rules/";
@@ -13,7 +14,7 @@ export interface RuleDocument {
   purl: string;
   /** VERS range of the affected versions. */
   affectedVersions: string;
-  event: LifecycleEvent;
+  event: ReportLifecycleEvent;
   severity: Severity;
   title: string;
   summary: string;
@@ -34,7 +35,7 @@ export function toRuleDocument(rule: RegistryV2Rule): RuleDocument {
     ecosystem: rule.ecosystem,
     purl: rule.purl,
     affectedVersions: rule.vers,
-    event: rule.event,
+    event: reportLifecycleEvent(rule.event),
     severity: rule.severity,
     title: rule.title,
     summary: rule.summary,

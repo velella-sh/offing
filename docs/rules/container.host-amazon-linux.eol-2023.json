@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-amazon-linux.eol-2023",
+  "ecosystem": "container",
+  "purl": "pkg:generic/amzn",
+  "affectedVersions": "vers:semver/>=2023.0.0|<2024.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Amazon Linux 2023 maintenance ends",
+  "summary": "AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30.",
+  "deadline": "2029-06-30",
+  "sources": [
+    {
+      "title": "Amazon Linux 2023 release cadence",
+      "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

@@ -4638,6 +4638,16 @@
         "kind": "maintainer-review",
         "note": "Read zookeeper/Dockerfile:28 at this commit: `ENV PATH $PATH:/zookeeper/bin` uses the legacy space-separated ENV form."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "devops-python-tools-debian/Dockerfile",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At b38ac95de8be22e481385ae220ea2949fe24ba51, devops-python-tools-debian/Dockerfile:15 reads `FROM debian:12`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
     }
   ]
 }

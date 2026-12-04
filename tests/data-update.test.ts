@@ -12,9 +12,11 @@ import { promisify } from "node:util";
 import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
 import type { DataBundle } from "@velella/ebb/data-bundle";
 import { configureActiveData, resolveActiveData } from "@velella/ebb/data-source";
-import { compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
+import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
 import { renderDataUpdateText } from "../src/data-text.js";
 import { VERSION } from "@velella/ebb/version";
+import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
+import { updatePinnedData } from "../src/commands/data.js";
 import { runCli } from "./cli-runner.js";
 
 const execute = promisify(execFile);
@@ -49,18 +51,18 @@ const scratch = async (name: string) => {
 
 async function bundleAt(
   createdAt: string,
-  revision = 1,
   mutate: (npm: { rules: Array<Record<string, unknown>> }) => void = () => undefined,
 ): Promise<DataBundle> {
   const root = await scratch("registry");
   await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {
     rules: Array<Record<string, unknown>>;
   };
   mutate(npm);
   await writeFile(join(root, "registry/npm.json"), JSON.stringify(npm));
-  return buildDataBundle({ root, createdAt, revision, minimumEbbVersion: VERSION });
+  return buildDataBundle({ root, createdAt, minimumEbbVersion: VERSION });
 }
 
 /** Gives each bundle its own content, since bundles with identical data share a content address and are not "newer". */
@@ -159,9 +161,9 @@ async function fixtureServer(): Promise<Fixture> {
 const publishNewest = async (
   fixture: Fixture,
   createdAt = "2999-01-01T00:00:00Z",
-  mutate?: Parameters<typeof bundleAt>[2],
+  mutate?: Parameters<typeof bundleAt>[1],
 ) => {
-  const bundle = await bundleAt(createdAt, 1, mutate);
+  const bundle = await bundleAt(createdAt, mutate);
   fixture.publish({ version: bundle.manifest.version, bundle });
   return bundle;
 };
@@ -192,6 +194,37 @@ test("an update downloads, verifies, stores, and activates the newest bundle", a
     ((await active.read("registry/npm.json")) as { rules: Array<{ id: string }> }).rules.some(
       (rule) => rule.id === "npm.package.extra.test-only",
     ),
+  );
+});
+
+test("exact updates verify historical bundles and report a failed historical download", async () => {
+  const bundle = await buildLegacyBundle({
+    root: resolve("node_modules/ebb-legacy"),
+    createdAt: "2026-11-11T00:00:00Z",
+    minimumEbbVersion: "0.2.0",
+  });
+  const { version, contentDigest } = bundle.manifest;
+  const fixture = await fixtureServer();
+  fixture.publish({ version, bundle });
+  const cacheDirectory = await scratch("legacy-update");
+  const options = { cacheDirectory, releasesUrl: fixture.url, ...accepting };
+  const result = await updatePinnedData(version, options);
+  assert.deepEqual(result.to, { source: "pinned", version });
+  assert.equal(result.contentDigest, contentDigest);
+
+  fixture.requests.length = 0;
+  await assert.rejects(
+    updatePinnedData(version, {
+      ...options,
+      async fetch(input, init) {
+        if (fixture.requests.filter((path) => path.startsWith("/releases")).length > 0) {
+          const url = new URL(String(input));
+          if (url.pathname === "/releases") return new Response("unavailable", { status: 503 });
+        }
+        return fetch(input, init);
+      },
+    }),
+    DataUpdateError,
   );
 });
 
@@ -297,7 +330,7 @@ test("with the real signature check, an unsigned or foreign signature is refused
       /Refusing data bundle 2999\.01\.01: The signature/,
     );
   }
-  await assert.rejects(readdir(join(cache, "data")), /ENOENT/);
+  assert.equal((await resolveActiveData({ cacheDirectory: cache, ...accepting })).info.source, "bundled");
 
   fixture.publish({ version: bundle.manifest.version, bundle, signature: foreign });
   const result = await runCli(["data", "update"], {
@@ -310,11 +343,11 @@ test("with the real signature check, an unsigned or foreign signature is refused
 test("an older bundle is refused as a rollback unless the user allows it", async () => {
   const fixture = await fixtureServer();
   const cache = await scratch("cache");
-  const newer = await bundleAt("2999-06-01T00:00:00Z", 1, stamped("june"));
+  const newer = await bundleAt("2999-06-01T00:00:00Z", stamped("june"));
   fixture.publish({ version: newer.manifest.version, bundle: newer });
   await updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting });
 
-  const older = await bundleAt("2999-01-01T00:00:00Z", 1, stamped("january"));
+  const older = await bundleAt("2999-01-01T00:00:00Z", stamped("january"));
   fixture.publish({ version: older.manifest.version, bundle: older });
   await assert.rejects(
     updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting }),
@@ -337,14 +370,14 @@ test("data that the installed release already beats is not downloaded into use",
   const cache = await scratch("cache");
   const result = await updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting });
   assert.equal(result.status, "up-to-date");
-  await assert.rejects(readdir(join(cache, "data")), /ENOENT/);
+  assert.equal((await resolveActiveData({ cacheDirectory: cache, ...accepting })).info.source, "bundled");
 });
 
 test("only the three newest bundles are kept", async () => {
   const fixture = await fixtureServer();
   const cache = await scratch("cache");
   for (const day of ["01", "02", "03", "04"]) {
-    const bundle = await bundleAt(`2999-01-${day}T00:00:00Z`, 1, stamped(day));
+    const bundle = await bundleAt(`2999-01-${day}T00:00:00Z`, stamped(day));
     fixture.publish({ version: bundle.manifest.version, bundle });
     await updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting });
   }
@@ -353,6 +386,7 @@ test("only the three newest bundles are kept", async () => {
     "2999.01.03",
     "2999.01.04",
     "active.json",
+    "previous.json",
   ]);
 });
 
@@ -391,7 +425,7 @@ test("network problems and bad responses give clear errors and change nothing", 
     ]),
   );
   await assert.rejects(run(), /No signed data release was found/);
-  await assert.rejects(readdir(join(cache, "data")), /ENOENT/);
+  assert.equal((await resolveActiveData({ cacheDirectory: cache, ...accepting })).info.source, "bundled");
 });
 
 test("downloads are bounded and must use https (plain http only for localhost)", async () => {
@@ -534,8 +568,8 @@ for (const [name, withoutHelper] of [
 test("downloading a specific version stores it for pinning without changing the active data", async () => {
   const fixture = await fixtureServer();
   const cache = await scratch("cache");
-  const newest = await bundleAt("2999-06-01T00:00:00Z", 1, stamped("june"));
-  const older = await bundleAt("2999-01-01T00:00:00Z", 1, stamped("january"));
+  const newest = await bundleAt("2999-06-01T00:00:00Z", stamped("june"));
+  const older = await bundleAt("2999-01-01T00:00:00Z", stamped("january"));
   fixture.publish(
     { version: newest.manifest.version, bundle: newest },
     { version: older.manifest.version, bundle: older },

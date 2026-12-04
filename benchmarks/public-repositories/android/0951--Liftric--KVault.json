@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 30,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 30 of .github/workflows/ci.yml reads `uses: actions/upload-artifact@v2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish.yml",
       "line": 11,
@@ -56,6 +47,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 85 of build.gradle.kts reads `targetSdk = 33`. Google Play requires targetSdk 35+ for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/ci.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 794fe0f06c9c6e92c7d98fc623387b3402a9b25e, .github/workflows/ci.yml:30 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

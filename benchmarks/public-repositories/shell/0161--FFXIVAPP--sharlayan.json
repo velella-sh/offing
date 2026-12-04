@@ -30,6 +30,56 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of test.ps1 reads `#Requires -Version 7.0`, which requires PowerShell 7.0 or later. Microsoft's PowerShell support lifecycle lists PowerShell 7.0 as retired, with support ended on 2022-12-03 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle)."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 80617fb948a560daeb15ba93d959f013b31a76a0, .github/workflows/ci.yml:24 reads `dotnet-version: 10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/release.yml",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 80617fb948a560daeb15ba93d959f013b31a76a0, .github/workflows/release.yml:61 reads `dotnet-version: 10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Sharlayan.Harness/Sharlayan.Harness.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 80617fb948a560daeb15ba93d959f013b31a76a0, Sharlayan.Harness/Sharlayan.Harness.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Sharlayan.Tests/Sharlayan.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 80617fb948a560daeb15ba93d959f013b31a76a0, Sharlayan.Tests/Sharlayan.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Sharlayan/Sharlayan.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 80617fb948a560daeb15ba93d959f013b31a76a0, Sharlayan/Sharlayan.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

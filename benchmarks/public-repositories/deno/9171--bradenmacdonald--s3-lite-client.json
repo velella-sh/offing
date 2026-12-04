@@ -3,5 +3,36 @@
   "commit": "838ea0c463c26bc8cc86ec714ee2d5b109866c3a",
   "ecosystem": "deno",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/check-bundle-size.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 838ea0c463c26bc8cc86ec714ee2d5b109866c3a, .github/workflows/check-bundle-size.yml:17 reads `node-version: 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/publish.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 838ea0c463c26bc8cc86ec714ee2d5b109866c3a, .github/workflows/publish.yml:36 reads `node-version: \"24.x\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 838ea0c463c26bc8cc86ec714ee2d5b109866c3a, .github/workflows/run-tests.yml:69 reads `node-version: 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    }
+  ]
 }

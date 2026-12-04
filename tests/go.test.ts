@@ -13,7 +13,7 @@ import { runDetectorConformance } from "../src/conformance/index.js";
 import { goDetector, matchModule } from "../src/detectors/go/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { createMigrationPacket, validateMigrationPacket } from "../src/migration-packet.js";
-import { validateRegistryV2 } from "@velella/ebb/registry";
+import { isSourceUsageRule, validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import type { DetectorFinding } from "../src/sdk.js";
 import { copyFixtureTree } from "./fixture-copies.js";
@@ -145,7 +145,7 @@ test("direct module rules match by module path and version range", () => {
 });
 
 test("every curated Go rule has migration guidance with real verification commands", async () => {
-  for (const rule of await rules()) {
+  for (const rule of (await rules()).filter((rule) => !isSourceUsageRule(rule))) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
       rule.migration.verification.some((check) => /^go build \.\/\.\.\. && go test \.\/\.\.\.$/.test(check.command)),

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">Retired actions/download-artifact release</title>
-<desc id="desc">Removed. Retired actions/download-artifact release. github-actions · 2026-09-23.</desc>
+<desc id="desc">Removed. Retired actions/download-artifact release. github-actions · 2025-01-30.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -25,7 +25,7 @@
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">Retired</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">actions/download-artifact</text>
 <text x="552" y="338" fill="#DCD7BA" font-size="36" font-weight="700">release</text>
-<text x="552" y="410" fill="#DCD7BA" fill-opacity=".72" font-size="20">github-actions · 2026-09-23</text>
+<text x="552" y="410" fill="#DCD7BA" fill-opacity=".72" font-size="20">github-actions · 2025-01-30</text>
 <text x="552" y="500" fill="#A592CC" font-size="18" font-weight="500">offing</text>
 </g>
 </svg>

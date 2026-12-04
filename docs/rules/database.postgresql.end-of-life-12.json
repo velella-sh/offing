@@ -14,18 +14,22 @@
     {
       "title": "PostgreSQL versioning policy",
       "url": "https://www.postgresql.org/support/versioning/",
-      "accessedAt": "2026-10-22"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261022000000/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-10-22"
     },
     {
       "title": "endoflife.date: PostgreSQL",
       "url": "https://endoflife.date/postgresql",
-      "accessedAt": "2026-10-22"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261022000000/https://endoflife.date/postgresql",
+      "archivedAt": "2026-10-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-22",
-    "reviewedAt": "2026-10-22",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.minio-community-binary.end-of-support",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/minio-community-binary",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "MinIO Community Edition legacy binaries no longer receive updates",
+  "summary": "MinIO says historical precompiled Community Edition releases remain available for reference and no longer receive updates. Its statement gives no binary support cutoff date.",
+  "sources": [
+    {
+      "title": "MinIO Community Edition: Legacy binary releases",
+      "url": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "MinIO Community Edition binary release example",
+      "url": "https://github.com/minio/minio/releases/tag/RELEASE.2025-09-07T16-13-09Z",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/build_and_test.yml",
-      "line": 58,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build_and_test.yml:58 at this commit: `uses: actions/cache@v2`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/release.yml",
       "line": 26,
@@ -110,6 +101,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/release.yml line 49."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/build_and_test.yml",
+      "line": 58,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 2467f43f118177c68e3eba4100aa6d3c6eee5ba6, .github/workflows/build_and_test.yml:58 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

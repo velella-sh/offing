@@ -132,7 +132,7 @@ function runtimeFinding(
     declaration.kind === "pinned runtime"
       ? /^(?:python[-_ ]*)?(\d+\.\d+(?:\.\d+)?)$/i.exec(declaration.value)?.[1]
       : undefined;
-  return withForecastVersion(finding, pin);
+  return withForecastVersion(finding, pin ?? version.join("."));
 }
 
 function runtimeFindings(root: string, rules: readonly PythonRule[], projects: ProjectScan[]): DetectorFinding[] {

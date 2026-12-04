@@ -3,5 +3,16 @@
   "commit": "88bf87f178100f154bd88ee15fa9a705f8780067",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.package.urllib3.end-of-support-1.26",
+      "path": "requirements.txt",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "note": "At 88bf87f178100f154bd88ee15fa9a705f8780067, requirements.txt:39 reads `urllib3==1.26.7`. urllib3 1.26 is no longer maintained."
+      }
+    }
+  ]
 }

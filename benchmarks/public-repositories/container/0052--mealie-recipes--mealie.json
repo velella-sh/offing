@@ -104,15 +104,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/backend-tests.yml",
-      "line": 60,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 60 of .github/workflows/backend-tests.yml reads `uses: actions/cache@v2`, which github-actions.cache.node20 reports."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build-docs.yml",
       "line": 13,
@@ -167,15 +158,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/frontend-lint.yml",
-      "line": 35,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 35 of .github/workflows/frontend-lint.yml reads `uses: actions/cache@v2.1.4`, which github-actions.cache.node20 reports."
-      }
-    },
-    {
       "ruleId": "python.runtime.eol-3.9-and-older",
       "path": "pyproject.toml",
       "line": 12,
@@ -218,6 +200,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/backend-tests.yml line 46."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/backend-tests.yml",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 50a341ed3febc98a5a20b61fad5e74a290394f16, .github/workflows/backend-tests.yml:60 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/frontend-lint.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 50a341ed3febc98a5a20b61fad5e74a290394f16, .github/workflows/frontend-lint.yml:35 reads `uses: actions/cache@v2.1.4`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

@@ -23,30 +23,12 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/appimage.yml",
-      "line": 15,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/appimage.yml:15 at this commit: `- uses: actions/upload-artifact@v2` is a `uses:` declaration of upload-artifact; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/dockertests.yml",
       "line": 12,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/dockertests.yml:12 at this commit: `- uses: actions/checkout@v1` is a `uses:` declaration of checkout; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/dockertests.yml",
-      "line": 24,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/dockertests.yml:24 at this commit: `- uses: actions/upload-artifact@v1` is a `uses:` declaration of upload-artifact; the pinned ref is in the rule's affected range."
       }
     },
     {
@@ -74,15 +56,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/shiftleft-analysis.yml:14 at this commit: `- uses: actions/checkout@v1` is a `uses:` declaration of checkout; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/shiftleft-analysis.yml",
-      "line": 16,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/shiftleft-analysis.yml:16 at this commit: `uses: actions/cache@v2` is a `uses:` declaration of cache; the pinned ref is in the rule's affected range."
       }
     },
     {
@@ -209,6 +182,36 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.10.12 to actions/setup-python at .github/workflows/pythonapp.yml line 11."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/shiftleft-analysis.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/shiftleft-analysis.yml:16 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/appimage.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/appimage.yml:15 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/dockertests.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/dockertests.yml:24 reads `- uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

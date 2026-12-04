@@ -1,8 +1,8 @@
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, resolve } from "node:path";
-import { bundledRules } from "@velella/ebb/bundled-rules";
-import { getActiveData } from "@velella/ebb/data-source";
+import { bundledRules } from "./ebb-data.js";
+import { getActiveData } from "./ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 
 import { checkAgainst } from "./check-dependency.js";

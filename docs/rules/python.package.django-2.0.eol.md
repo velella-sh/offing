@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.django-2.0.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.django-2.0.eol.html"
 image: "/assets/og/python.package.django-2.0.eol.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/python.package.django-2.0.eol.json"
 ---
 
@@ -33,16 +33,18 @@ The Django project lists the 2.0 release series as unsupported: it no longer rec
 | Affected versions | `vers:pypi/>=2.0\|<2.1.dev0` |
 | Date from the source | 2019-04-01 |
 | Replacement | Django 5.2 LTS or a newer supported release |
+| Replacement requires | Python 3.10 or newer |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `python.package.django-2.0.eol` |
 
 ## Sources
 
-- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-10-21)
-- [Django 2.0 release notes (2.0.13)](https://docs.djangoproject.com/en/2.0/releases/2.0.13/) (accessed 2026-10-21)
-- [Django upgrade guide](https://docs.djangoproject.com/en/5.2/howto/upgrade-version/) (accessed 2026-10-21)
+- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-11-28)
+- [Django 2.0 release notes (2.0.13)](https://docs.djangoproject.com/en/2.0/releases/2.0.13/) (accessed 2026-11-28)
+- [Django upgrade guide](https://docs.djangoproject.com/en/5.2/howto/upgrade-version/) (accessed 2026-11-28)
+- [Django 5.2 supported Python versions](https://docs.djangoproject.com/en/5.2/releases/5.2/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -112,7 +114,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Django 2.0 is end-of-life — dates, impact, migration",
       "description": "The Django project lists the 2.0 release series as unsupported: it no longer receives security updates or bug fixes, and its end of extended support was April 1, 2019.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "python",
@@ -138,6 +140,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Django upgrade guide",
           "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Django 5.2 supported Python versions",
+          "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",

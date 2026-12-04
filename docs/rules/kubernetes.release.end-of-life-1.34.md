@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.release.end-of-life-1.34.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.release.end-of-life-1.34.html"
 image: "/assets/og/kubernetes.release.end-of-life-1.34.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.release.end-of-life-1.34.json"
 ---
 
@@ -34,13 +34,13 @@ The Kubernetes release history lists Kubernetes 1.34 as end-of-life on 2026-10-2
 | Date from the source | 2026-10-27 |
 | Replacement | Kubernetes 1.37 or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi, drafted by the `kubernetes-2` importer |
-| Review due | 2027-11-07 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `kubernetes-2` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.release.end-of-life-1.34` |
 
 ## Sources
 
-- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-11-07)
+- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Kubernetes 1.34 is end-of-life — dates, impact, migration",
       "description": "The Kubernetes release history lists Kubernetes 1.34 as end-of-life on 2026-10-27; the release no longer receives security updates or bug fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "kubernetes",

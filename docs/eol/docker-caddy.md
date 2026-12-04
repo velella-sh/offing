@@ -19,7 +19,7 @@ offing check pkg:docker/library/caddy
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Caddy image release lines 1 and older are end-of-life](../rules/container.caddy.eol-1-and-older.html) | End of life | 2020-07-01 | `vers:semver/<2.0.0` | [Caddy release policy (vendor)](https://github.com/caddyserver/caddy/security) |
+| [Caddy image release lines 1 and older are end-of-life](../rules/container.caddy.eol-1-and-older.html) | End of life | 2020-07-01 | `vers:semver/<2.0.0` | [Caddy release policy (vendor)](https://github.com/caddyserver/caddy/security), [Caddy 2.11.9 stable release](https://github.com/caddyserver/caddy/releases/tag/v2.11.9), [Docker Official Image tags for caddy](https://github.com/docker-library/official-images/blob/master/library/caddy) |
 
 ## Data
 

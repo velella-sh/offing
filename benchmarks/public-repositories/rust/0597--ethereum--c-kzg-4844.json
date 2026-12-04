@@ -30,6 +30,66 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of go.mod reads `go 1.19`. Go 1.20 and older are no longer supported. The Go release policy supports a major release until two newer major releases exist. Go 1.20 support ended when Go 1.22 was released, and every older release lost support before that. Source: https://go.dev/doc/devel/release. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/csharp-tests.yml",
+      "line": 94,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, .github/workflows/csharp-tests.yml:94 reads `dotnet-version: '10.0.x'`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/csharp-tests.yml",
+      "line": 138,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, .github/workflows/csharp-tests.yml:138 reads `dotnet-version: '10.0.x'`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "bindings/csharp/Ckzg.Bindings/Ckzg.Bindings.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, bindings/csharp/Ckzg.Bindings/Ckzg.Bindings.csproj:10 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "bindings/csharp/Ckzg.Test/Ckzg.Test.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, bindings/csharp/Ckzg.Test/Ckzg.Test.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/nodejs-tests.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, .github/workflows/nodejs-tests.yml:22 reads `- 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/nodejs-tests.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, .github/workflows/nodejs-tests.yml:23 reads `- 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
     }
   ]
 }

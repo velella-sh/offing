@@ -41,15 +41,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/android.yml",
-      "line": 84,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/android.yml:84 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/clang_format.yml",
       "line": 12,
@@ -104,15 +95,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ios.yml",
-      "line": 60,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ios.yml:60 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/linux.yml",
       "line": 22,
@@ -155,15 +137,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/linux.yml:48 at this commit: `uses: actions/cache@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/linux.yml",
-      "line": 62,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/linux.yml:62 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -212,15 +185,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/linux.yml",
-      "line": 116,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/linux.yml:116 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.setup-python.node20",
       "path": ".github/workflows/macos.yml",
       "line": 21,
@@ -254,15 +218,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/macos.yml:44 at this commit: `uses: actions/cache@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/macos.yml",
-      "line": 67,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/macos.yml:67 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -302,15 +257,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/macos.yml",
-      "line": 127,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/macos.yml:127 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.setup-python.node20",
       "path": ".github/workflows/macos.yml",
       "line": 141,
@@ -347,51 +293,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/macos.yml",
-      "line": 191,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/macos.yml:191 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/python.yml",
-      "line": 45,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python.yml:45 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/python.yml",
-      "line": 52,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python.yml:52 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/python.yml",
-      "line": 76,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python.yml:76 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/python.yml",
-      "line": 107,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python.yml:107 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/python_linux.yml",
       "line": 19,
@@ -416,15 +317,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/python_linux.yml:34 at this commit: `uses: actions/cache@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/python_linux.yml",
-      "line": 48,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python_linux.yml:48 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -455,15 +347,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/python_macos.yml",
-      "line": 57,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python_macos.yml:57 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/python_macos.yml",
       "line": 85,
@@ -488,15 +371,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/python_macos.yml:101 at this commit: `uses: actions/cache@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/python_macos.yml",
-      "line": 111,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python_macos.yml:111 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -527,15 +401,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/python_windows.yml",
-      "line": 75,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/python_windows.yml:75 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/windows.yml",
       "line": 31,
@@ -560,15 +425,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/windows.yml:55 at this commit: `uses: actions/cache@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/windows.yml",
-      "line": 75,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/windows.yml:75 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -632,6 +488,336 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/python_windows.yml line 12."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/python.yml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python.yml:45 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/python.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python.yml:76 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/python.yml",
+      "line": 107,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python.yml:107 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/android.yml",
+      "line": 84,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/android.yml:84 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ios.yml",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/ios.yml:60 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/linux.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/linux.yml:62 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/linux.yml",
+      "line": 116,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/linux.yml:116 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/macos.yml",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:67 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/macos.yml",
+      "line": 127,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:127 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/macos.yml",
+      "line": 191,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:191 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/python.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python.yml:52 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/python_linux.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_linux.yml:48 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:57 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:111 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/python_windows.yml",
+      "line": 75,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:75 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/windows.yml",
+      "line": 75,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/windows.yml:75 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:66 reads `python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/python_windows.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/clang_format.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/clang_format.yml:16 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ios.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/ios.yml:21 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/macos.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:23 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/macos.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:83 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/macos.yml",
+      "line": 143,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/macos.yml:143 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:66 reads `python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/python_windows.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:66 reads `python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/python_windows.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/python_macos.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_macos.yml:66 reads `python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/python_windows.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
     }
   ]

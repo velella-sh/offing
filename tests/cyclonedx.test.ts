@@ -22,7 +22,7 @@ const rule: RegistryV2Rule = {
   deadline: "2026-01-01",
   replacement: "Example Next",
   sources: [{ title: "Policy", url: "https://example.com/policy", accessedAt: "2025-12-01" }],
-  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test" },
+  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test", method: "manual" },
 };
 const endOfLife = "cdx:lifecycle:milestone:endOfLife";
 const bom = <T = Record<string, unknown>>(components: T[] = []) => ({
@@ -245,7 +245,7 @@ test("CLI prints schema-valid enriched JSON deterministically and leaves the sou
     assert.deepEqual(components(result)[0]!.properties, [
       { name: endOfLife, value: "2026-04-30" },
       { name: "offing:lifecycle:ruleId", value: "nodejs.runtime.eol-20" },
-      { name: "offing:lifecycle:source", value: "https://github.com/nodejs/Release/blob/main/schedule.json" },
+      { name: "offing:lifecycle:source", value: "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json" },
       { name: "offing:lifecycle:replacement", value: "Node.js 22 LTS or later" },
     ]);
     assert.ok((components(result)[0]!.externalReferences as unknown[]).length > 0);

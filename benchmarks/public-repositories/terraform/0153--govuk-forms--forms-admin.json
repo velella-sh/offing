@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 2 of .review_apps/site.tf reads `required_version = \"~> 1.13.5\"`, which admits only Terraform 1.13.x patch releases. Terraform 1.13 stopped being one of the two most recent release lines when Terraform 1.15.0 shipped on 2026-04-29 (https://github.com/hashicorp/terraform/releases/tag/v1.15.0; HashiCorp Terraform support policy, https://support.hashicorp.com/hc/en-us/articles/360021185113)."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 435fec7f942a8563398389262f383012b8e0822b, .nvmrc:1 reads `24.17.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "ruby.gem.rails-8.1.scheduled-end-of-life",
+      "path": "Gemfile.lock",
+      "line": 599,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        "note": "At 435fec7f942a8563398389262f383012b8e0822b, Gemfile.lock:599 reads `rails (8.1.4)`. Rails 8.1 security support ends (deadline 2027-10-10)."
+      }
     }
   ]
 }

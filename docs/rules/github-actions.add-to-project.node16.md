@@ -1,0 +1,165 @@
+---
+title: "Unsupported actions/add-to-project Node.js 16 runtime — dates, impact, migration"
+description: "Versions 0.0.1 through 0.5.0 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12."
+layout: doc
+permalink: "/rules/github-actions.add-to-project.node16.html"
+canonical_url: "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html"
+image: "/assets/og/github-actions.add-to-project.node16.svg"
+review_date: "2026-11-15"
+last_modified_at: "2026-11-15"
+json_twin: "/rules/github-actions.add-to-project.node16.json"
+---
+
+# Unsupported actions/add-to-project Node.js 16 runtime
+
+**End of support** as of 2024-11-12. Replacement: actions/add-to-project@v2 or later. Source: [End of life for Actions Node16](https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/).
+
+Check a version:
+
+```bash
+offing check pkg:github/actions/add-to-project
+```
+
+Versions 0.0.1 through 0.5.0 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.
+
+[Look up another package or runtime](../lookup/)
+
+| | |
+| --- | --- |
+| Status | End of support |
+| Severity | high |
+| Ecosystem | `github-actions` |
+| Component | `pkg:github/actions/add-to-project` |
+| Affected versions | `vers:semver/>=0.0.1\|<0.6.0` |
+| Date from the source | 2024-11-12 |
+| Replacement | actions/add-to-project@v2 or later |
+| Evidence last seen | 2026-11-15 |
+| Reviewed | 2026-11-15 by unreviewed |
+| Review due | 2027-11-15 (365 days after the last review) |
+| Rule ID | `github-actions.add-to-project.node16` |
+
+## Sources
+
+- [End of life for Actions Node16](https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/) (accessed 2026-11-15)
+- [actions/add-to-project v0.0.1 action manifest](https://github.com/actions/add-to-project/blob/v0.0.1/action.yml) (accessed 2026-11-15)
+- [actions/add-to-project v0.5.0 action manifest](https://github.com/actions/add-to-project/blob/v0.5.0/action.yml) (accessed 2026-11-15)
+- [actions/add-to-project v0.6.0 action manifest](https://github.com/actions/add-to-project/blob/v0.6.0/action.yml) (accessed 2026-11-15)
+- [actions/add-to-project v2.0.0 action manifest](https://github.com/actions/add-to-project/blob/v2.0.0/action.yml) (accessed 2026-11-15)
+
+## Detected by
+
+The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
+
+## Related
+
+### Other versions of this product
+
+- [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
+
+### Same ecosystem
+
+- [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
+- [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
+- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
+- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
+- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
+- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
+- [Retired actions/cache service](github-actions.cache.service-v1-v2.html)
+- [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
+
+
+## Data
+
+This page is generated from [`registry/github-actions.json`](https://github.com/velella-sh/offing/blob/main/registry/github-actions.json), rule `github-actions.add-to-project.node16`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html",
+      "url": "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html",
+      "mainEntityOfPage": "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html",
+      "headline": "Unsupported actions/add-to-project Node.js 16 runtime — dates, impact, migration",
+      "description": "Versions 0.0.1 through 0.5.0 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.",
+      "inLanguage": "en",
+      "dateModified": "2026-11-15",
+      "keywords": [
+        "end-of-support",
+        "github-actions",
+        "high"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Unsupported actions/add-to-project Node.js 16 runtime",
+        "identifier": "pkg:github/actions/add-to-project"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "End of life for Actions Node16",
+          "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/add-to-project v0.0.1 action manifest",
+          "url": "https://github.com/actions/add-to-project/blob/v0.0.1/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/add-to-project v0.5.0 action manifest",
+          "url": "https://github.com/actions/add-to-project/blob/v0.5.0/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/add-to-project v0.6.0 action manifest",
+          "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/add-to-project v2.0.0 action manifest",
+          "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml"
+        }
+      ],
+      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offing",
+        "url": "https://velella.sh/offing"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html#faq",
+      "url": "https://velella.sh/offing/rules/github-actions.add-to-project.node16.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the lifecycle status of pkg:github/actions/add-to-project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "End of support as of 2024-11-12. Affected versions: vers:semver/>=0.0.1|\u003c0.6.0. Source: End of life for Actions Node16 (https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:github/actions/add-to-project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "actions/add-to-project@v2 or later"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check pkg:github/actions/add-to-project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run offing check pkg:github/actions/add-to-project."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

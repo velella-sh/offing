@@ -39,6 +39,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 43 of .github/workflows/ci.yml reads node-version: [20, 22, 24, 26], a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At d842b983d031675de736bfdbdb28798c071ebba5, .github/workflows/ci.yml:43 reads `node-version: [20, 22, 24, 26]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/ci.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At d842b983d031675de736bfdbdb28798c071ebba5, .github/workflows/ci.yml:43 reads `node-version: [20, 22, 24, 26]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
     }
   ]
 }

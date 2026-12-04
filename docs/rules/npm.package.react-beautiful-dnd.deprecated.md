@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.react-beautiful-dnd.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.react-beautiful-dnd.deprecated.html"
 image: "/assets/og/npm.package.react-beautiful-dnd.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/npm.package.react-beautiful-dnd.deprecated.json"
 ---
 
@@ -34,15 +34,15 @@ npm marks react-beautiful-dnd as deprecated: "react-beautiful-dnd is now depreca
 | Date from the source | The source gives no day |
 | Replacement | Pragmatic drag and drop, dnd-kit, or a maintained fork |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `npm-deprecated` importer |
-| Review due | 2027-10-19 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `npm.package.react-beautiful-dnd.deprecated` |
 
 ## Sources
 
-- [react-beautiful-dnd on npm](https://www.npmjs.com/package/react-beautiful-dnd) (accessed 2026-10-19)
-- [react-beautiful-dnd version metadata](https://registry.npmjs.org/react-beautiful-dnd) (accessed 2026-10-19)
-- [react-beautiful-dnd deprecation announcement](https://github.com/atlassian/react-beautiful-dnd/issues/2672) (accessed 2026-10-19)
+- [react-beautiful-dnd on npm](https://www.npmjs.com/package/react-beautiful-dnd) (accessed 2026-11-28)
+- [react-beautiful-dnd version metadata](https://registry.npmjs.org/react-beautiful-dnd) (accessed 2026-11-28)
+- [react-beautiful-dnd deprecation announcement](https://github.com/atlassian/react-beautiful-dnd/issues/2672) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "react-beautiful-dnd is deprecated — dates, impact, migration",
       "description": "npm marks react-beautiful-dnd as deprecated: \"react-beautiful-dnd is now deprecated. Context and options: https://github.com/atlassian/react-beautiful-dnd/issues/2672\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "npm",

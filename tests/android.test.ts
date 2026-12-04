@@ -76,7 +76,7 @@ function rule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
     severity: "high",
     replacement: "targetSdk 35",
     sources: [{ title: "Example target API page", url: "https://example.com/target-sdk" }],
-    provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test" },
+    provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

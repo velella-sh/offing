@@ -14,30 +14,12 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/audit-and-lint.yml",
-      "line": 11,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/audit-and-lint.yml:11 at this commit: `uses: actions/cache@v1`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish.yml",
       "line": 13,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/publish.yml:13 at this commit: `- uses: actions/checkout@v1`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/publish.yml",
-      "line": 16,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/publish.yml:16 at this commit: `uses: actions/cache@v1`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -50,12 +32,33 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/audit-and-lint.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, .github/workflows/audit-and-lint.yml:11 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/publish.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, .github/workflows/publish.yml:16 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
       "path": ".github/workflows/tests.yml",
       "line": 11,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/tests.yml:11 at this commit: `uses: actions/cache@v1`; the declaration matches the rule's affected range."
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, .github/workflows/tests.yml:11 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

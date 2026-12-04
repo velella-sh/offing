@@ -22,8 +22,8 @@ async function fixture(path: string): Promise<string> {
 test("parses the pinned runtime from .ruby-version and .tool-versions with exact lines", async () => {
   assert.deepEqual(parseRubyVersion(await fixture("positive/.ruby-version")), [{ value: "3.2.2", line: 1 }]);
   assert.deepEqual(parseToolVersions(await fixture("positive/.tool-versions")), [{ value: "3.2.2", line: 2 }]);
-  assert.deepEqual(parseRubyVersion(await fixture("zero/.ruby-version")), [{ value: "3.3.0", line: 1 }]);
-  assert.deepEqual(parseToolVersions(await fixture("zero/.tool-versions")), [{ value: "3.3.0", line: 2 }]);
+  assert.deepEqual(parseRubyVersion(await fixture("zero/.ruby-version")), [{ value: "3.4.0", line: 1 }]);
+  assert.deepEqual(parseToolVersions(await fixture("zero/.tool-versions")), [{ value: "3.4.0", line: 2 }]);
 });
 
 test("ignores comments, unrelated tools, and moving or dynamic values", async () => {
@@ -59,7 +59,7 @@ test("handles CRLF, blank lines, comments, and 1-based lines", () => {
 });
 
 test("a .ruby-version with more than one version is ambiguous and returns nothing", () => {
-  assert.deepEqual(parseRubyVersion("3.2.2\n3.3.0\n"), []);
+  assert.deepEqual(parseRubyVersion("3.2.2\n3.4.0\n"), []);
   assert.deepEqual(parseRubyVersion("3.2.2\nsystem\n"), []);
 });
 
@@ -94,7 +94,7 @@ test("parses the ruby directive and direct gems from a Gemfile with exact lines"
 
 test("a valid Gemfile with no lifecycle findings still parses its declarations", async () => {
   assert.deepEqual(parseGemfile(await fixture("zero/Gemfile.fixture")), [
-    { kind: "ruby", value: "3.3.0", line: 3 },
+    { kind: "ruby", value: "3.4.0", line: 3 },
     { kind: "gem", name: "rake", value: "13.2.1", line: 5 },
   ]);
 });
@@ -157,7 +157,7 @@ test("parses resolved gems and RUBY VERSION from a Gemfile.lock with exact lines
 test("a valid Gemfile.lock with no lifecycle findings still parses its declarations", async () => {
   assert.deepEqual(parseGemfileLock(await fixture("zero/Gemfile.lock.fixture")), [
     { kind: "gem", name: "rake", value: "13.2.1", line: 4 },
-    { kind: "ruby", value: "3.3.0p0", line: 13 },
+    { kind: "ruby", value: "3.4.0p0", line: 13 },
   ]);
 });
 

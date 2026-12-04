@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-ubuntu.extended-support-20.04",
+  "ecosystem": "container",
+  "purl": "pkg:generic/ubuntu",
+  "affectedVersions": "vers:semver/>=20.0.0|<20.10.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Ubuntu 20.04 LTS extended support ends on 2035-05-31",
+  "summary": "Ubuntu 20.04 LTS receives Extended Security Maintenance through May 2030 and Legacy add-on coverage through May 2035 via Ubuntu Pro.",
+  "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
+  "deadline": "2035-05-31",
+  "sources": [
+    {
+      "title": "Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

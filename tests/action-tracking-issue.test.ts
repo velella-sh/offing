@@ -370,7 +370,7 @@ test("the Action keeps one tracking issue through create, update, close, and reo
     assert.match(updated.stdout, /Offing updated its lifecycle tracking issue\./);
     assert.equal(server.issues.length, 1);
 
-    await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+    await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
     const closed = await runAction(root, env);
     assert.equal(closed.code, 0);
     assert.match(closed.stdout, /Offing closed its lifecycle tracking issue\./);

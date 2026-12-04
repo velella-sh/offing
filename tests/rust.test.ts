@@ -134,8 +134,8 @@ test("edition, rust-version, and a moving or non-release channel are never findi
 
 test("the newest supported release and newer are not reported, and a two-part release is read as x.y.0", async () => {
   const root = await repository({
-    "a/rust-toolchain": "1.99.0\n",
-    "b/rust-toolchain": "1.100\n",
+    "a/rust-toolchain": "1.100.0\n",
+    "b/rust-toolchain": "1.101\n",
     "c/rust-toolchain": "1.98\n",
   });
   assert.deepEqual(
@@ -155,7 +155,7 @@ const yankedRule: RegistryV2Rule = {
   severity: "medium",
   replacement: "A version of bytes that is not yanked",
   sources: [{ title: "bytes on crates.io", url: "https://crates.io/crates/bytes/versions" }],
-  provenance: { observedAt: "2026-10-17", reviewedAt: "2026-10-17", reviewer: "test" },
+  provenance: { observedAt: "2026-10-17", reviewedAt: "2026-10-17", reviewer: "test", method: "manual" },
 };
 
 const lockEntry = (name: string, version: string) =>

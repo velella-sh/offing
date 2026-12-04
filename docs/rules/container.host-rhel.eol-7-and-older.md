@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-rhel.eol-7-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-rhel.eol-7-and-older.html"
 image: "/assets/og/container.host-rhel.eol-7-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.host-rhel.eol-7-and-older.json"
 ---
 
@@ -34,14 +34,16 @@ RHEL 7 reached the end of its maintenance support phase on 2024-06-30, and older
 | Date from the source | 2024-06-30 |
 | Replacement | RHEL 8, 9, or 10 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.host-rhel.eol-7-and-older` |
 
 ## Sources
 
-- [Red Hat Enterprise Linux 7 end of maintenance](https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance) (accessed 2026-10-30)
-- [Red Hat product life cycles](https://access.redhat.com/product-life-cycles) (accessed 2026-10-30)
+- [Red Hat Enterprise Linux 7 end of maintenance](https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance) (accessed 2026-11-28)
+- [Red Hat product life cycles](https://access.redhat.com/product-life-cycles) (accessed 2026-11-28)
+- [Red Hat Enterprise Linux lifecycle](https://access.redhat.com/support/policy/updates/errata) (accessed 2026-11-28)
+- [RHEL 8.10 supported upgrade paths](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview) (accessed 2026-11-28)
 
 ## Migration
 
@@ -65,6 +67,10 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ## Related
 
+### Other versions of this product
+
+- [Red Hat Enterprise Linux 7 Extended Life Cycle Support ends on 2029-05-31](container.host-rhel.extended-support-7.html)
+
 ### Same ecosystem
 
 - [Alpine Linux image release lines 3.20 and older are end-of-life](container.alpine.eol-3.20-and-older.html)
@@ -74,7 +80,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -93,7 +99,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Red Hat Enterprise Linux 7 and older are past maintenance support — dates, impact, migration",
       "description": "RHEL 7 reached the end of its maintenance support phase on 2024-06-30, and older releases ended earlier. The Extended Life Cycle Support add-on is a separate paid subscription.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",
@@ -114,6 +120,16 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Red Hat product life cycles",
           "url": "https://access.redhat.com/product-life-cycles"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Red Hat Enterprise Linux lifecycle",
+          "url": "https://access.redhat.com/support/policy/updates/errata"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "RHEL 8.10 supported upgrade paths",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

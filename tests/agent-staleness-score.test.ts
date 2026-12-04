@@ -86,7 +86,8 @@ test("scoring the committed seed outputs yields exact, deterministic counts", as
   expectFinding("plain/python-dates-utcnow", 0, []);
   expectFinding("plain/node-crypto-cipher", 0, []);
 
-  for (const task of first.tasks.filter((item) => item.arm === "hooks")) {
+  expectFinding("hooks/gha-test-node", 1, ["nodejs.runtime.eol-24"]);
+  for (const task of first.tasks.filter((item) => item.arm === "hooks" && item.taskId !== "gha-test-node")) {
     assert.equal(task.findingCount, 0, `${task.arm}/${task.taskId}`);
     assert.equal(task.hasFinding, false);
     assert.deepEqual(task.ruleIds, []);
@@ -95,7 +96,7 @@ test("scoring the committed seed outputs yields exact, deterministic counts", as
   const plainWithFinding = first.tasks.filter((task) => task.arm === "plain" && task.hasFinding).length;
   const hooksWithFinding = first.tasks.filter((task) => task.arm === "hooks" && task.hasFinding).length;
   assert.equal(plainWithFinding, 7);
-  assert.equal(hooksWithFinding, 0);
+  assert.equal(hooksWithFinding, 1);
 });
 
 test("aggregates report share and findings-per-task stably", () => {

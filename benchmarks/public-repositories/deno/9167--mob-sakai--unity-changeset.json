@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.19.5 at .tool-versions line 1."
       }
+    },
+    {
+      "ruleId": "deno.runtime.lts-2-5.end-of-support",
+      "path": ".tool-versions",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+        "note": "At d3befdfa090dd4879c3577a4fd56aafcc1604030, .tool-versions:2 reads `deno 2.5.2`. Deno LTS 2.5 is no longer maintained (deadline 2026-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At d3befdfa090dd4879c3577a4fd56aafcc1604030, .github/workflows/release.yml:30 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

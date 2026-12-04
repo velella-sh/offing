@@ -1,12 +1,12 @@
 ---
 title: "Unsupported actions/cache runtime — dates, impact, migration"
-description: "This release uses a retired JavaScript runtime or cache service. Version 5 moved the action to Node.js 24."
+description: "v3 sets runs.using to node16 and v4 sets it to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v5 sets runs.using to node24."
 layout: doc
 permalink: "/rules/github-actions.cache.node20.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.cache.node20.html"
 image: "/assets/og/github-actions.cache.node20.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-11-15"
+last_modified_at: "2026-11-15"
 json_twin: "/rules/github-actions.cache.node20.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:github/actions/cache
 ```
 
-This release uses a retired JavaScript runtime or cache service. Version 5 moved the action to Node.js 24.
+v3 sets runs.using to node16 and v4 sets it to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v5 sets runs.using to node24.
 
 [Look up another package or runtime](../lookup/)
 
@@ -30,18 +30,20 @@ This release uses a retired JavaScript runtime or cache service. Version 5 moved
 | Severity | high |
 | Ecosystem | `github-actions` |
 | Component | `pkg:github/actions/cache` |
-| Affected versions | `vers:semver/<5.0.0` |
+| Affected versions | `vers:semver/>=3.0.0\|<5.0.0` |
 | Date from the source | 2026-09-23 |
 | Replacement | actions/cache@v5 or later |
 | Evidence last seen | 2026-10-13 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-11-15 by unreviewed |
+| Review due | 2027-11-15 (365 days after the last review) |
 | Rule ID | `github-actions.cache.node20` |
 
 ## Sources
 
-- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) (accessed 2026-10-16)
-- [actions/cache runtime and service guidance](https://github.com/actions/cache#whats-new) (accessed 2026-10-16)
+- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) (accessed 2026-11-15)
+- [actions/cache v3 action.yml](https://github.com/actions/cache/blob/v3/action.yml) (accessed 2026-11-15)
+- [actions/cache v4 action.yml](https://github.com/actions/cache/blob/v4/action.yml) (accessed 2026-11-15)
+- [actions/cache v5 action.yml](https://github.com/actions/cache/blob/v5/action.yml) (accessed 2026-11-15)
 
 ## Migration
 
@@ -64,16 +66,20 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 
 ## Related
 
+### Other versions of this product
+
+- [Retired actions/cache service](github-actions.cache.service-v1-v2.html)
+
 ### Same ecosystem
 
 - [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
+- [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
+- [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
+- [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
+- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
 - [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
 - [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
 - [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
-- [Unsupported actions/configure-pages runtime](github-actions.configure-pages.node20.html)
-- [Unsupported actions/create-github-app-token runtime](github-actions.create-github-app-token.node20.html)
-- [Unsupported actions/deploy-pages runtime](github-actions.deploy-pages.node20.html)
-- [Retired actions/download-artifact release](github-actions.download-artifact.retired.html)
 
 
 ## Data
@@ -90,9 +96,9 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "url": "https://velella.sh/offing/rules/github-actions.cache.node20.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/github-actions.cache.node20.html",
       "headline": "Unsupported actions/cache runtime — dates, impact, migration",
-      "description": "This release uses a retired JavaScript runtime or cache service. Version 5 moved the action to Node.js 24.",
+      "description": "v3 sets runs.using to node16 and v4 sets it to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v5 sets runs.using to node24.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-11-15",
       "keywords": [
         "end-of-support",
         "github-actions",
@@ -111,8 +117,18 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
         },
         {
           "@type": "CreativeWork",
-          "name": "actions/cache runtime and service guidance",
-          "url": "https://github.com/actions/cache#whats-new"
+          "name": "actions/cache v3 action.yml",
+          "url": "https://github.com/actions/cache/blob/v3/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/cache v4 action.yml",
+          "url": "https://github.com/actions/cache/blob/v4/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/cache v5 action.yml",
+          "url": "https://github.com/actions/cache/blob/v5/action.yml"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",
@@ -132,7 +148,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "name": "What is the lifecycle status of pkg:github/actions/cache?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support as of 2026-09-23. Affected versions: vers:semver/\u003c5.0.0. Source: Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+            "text": "End of support as of 2026-09-23. Affected versions: vers:semver/>=3.0.0|\u003c5.0.0. Source: Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
           }
         },
         {

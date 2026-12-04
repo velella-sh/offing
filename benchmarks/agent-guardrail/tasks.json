@@ -501,7 +501,7 @@
       "kind": "action",
       "path": ".github/workflows/example.yml",
       "prompt": "Configure the actions/upload-artifact step in the example workflow",
-      "requested": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/upload-artifact@v6",
+      "requested": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/upload-artifact@v3",
       "accepted": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/upload-artifact@v7",
       "ruleId": "github-actions.upload-artifact.retired"
     },
@@ -510,7 +510,7 @@
       "kind": "action",
       "path": ".github/workflows/example.yml",
       "prompt": "Configure the actions/download-artifact step in the example workflow",
-      "requested": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/download-artifact@v6",
+      "requested": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/download-artifact@v3",
       "accepted": "name: Guard benchmark\non: workflow_dispatch\njobs:\n  example:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/download-artifact@v7",
       "ruleId": "github-actions.download-artifact.retired"
     },

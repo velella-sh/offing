@@ -3,5 +3,16 @@
   "commit": "faef7663a0027eb1cae50361f1cd6848d8c6a193",
   "ecosystem": "deno",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "deno.runtime.lts-2-9.scheduled-end-of-support",
+      "path": ".tool-versions",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+        "note": "At faef7663a0027eb1cae50361f1cd6848d8c6a193, .tool-versions:1 reads `deno 2.9.6`. Deno LTS 2.9 maintenance ends on 2027-01-31 (deadline 2027-01-31)."
+      }
+    }
+  ]
 }

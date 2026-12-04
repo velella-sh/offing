@@ -68,15 +68,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/publish.yml",
-      "line": 18,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/publish.yml:18 at this commit: `- uses: actions/upload-artifact@v2`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish.yml",
       "line": 27,
@@ -92,15 +83,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/publish.yml:28 at this commit: `- uses: actions/setup-node@v2.5.1`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/publish.yml",
-      "line": 32,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/publish.yml:32 at this commit: `- uses: actions/download-artifact@v2`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -164,6 +146,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/publish.yml:30 at this commit: `node-version: 14.x`; the setup-node version (read directly or from the matrix key it names) is a Node.js release line past end of life."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.v1-v2",
+      "path": ".github/workflows/publish.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At bc87212d6377b274c70a8ab9b42b3e97623f7ebb, .github/workflows/publish.yml:32 reads `- uses: actions/download-artifact@v2`. Removed actions/download-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/publish.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At bc87212d6377b274c70a8ab9b42b3e97623f7ebb, .github/workflows/publish.yml:18 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

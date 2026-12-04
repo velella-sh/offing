@@ -120,6 +120,36 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.10 compatibility in a Trove classifier at pyproject.toml line 20."
       }
+    },
+    {
+      "ruleId": "python.package.urllib3.end-of-support-1.26",
+      "path": "pyproject.toml",
+      "line": 148,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, pyproject.toml:148 reads `\"urllib3==1.26.15\",`. urllib3 1.26 is no longer maintained."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/build.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, .github/workflows/build.yml:62 reads `python-version: [\"3.10\", \"3.11\", \"3.12\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/build.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, .github/workflows/build.yml:62 reads `python-version: [\"3.10\", \"3.11\", \"3.12\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

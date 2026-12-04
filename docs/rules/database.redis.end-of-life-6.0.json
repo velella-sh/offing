@@ -13,17 +13,23 @@
     {
       "title": "Redis support policy (vendor)",
       "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-      "accessedAt": "2026-11-10"
+      "accessedAt": "2026-11-10",
+      "archiveUrl": "https://web.archive.org/web/20261110000000/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "endoflife.date (index; the vendor page above is the evidence)",
       "url": "https://endoflife.date/redis",
-      "accessedAt": "2026-11-10"
+      "accessedAt": "2026-11-10",
+      "archiveUrl": "https://web.archive.org/web/20261110000000/https://endoflife.date/redis",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "Redis 7.0 release notes",
       "url": "https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
-      "accessedAt": "2026-11-11"
+      "accessedAt": "2026-11-11",
+      "archiveUrl": "https://web.archive.org/web/20261111000000/https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
+      "archivedAt": "2026-11-11"
     }
   ],
   "provenance": {

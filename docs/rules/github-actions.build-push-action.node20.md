@@ -67,13 +67,13 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 ### Same ecosystem
 
 - [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
+- [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
+- [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
+- [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
+- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
 - [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
 - [Unsupported actions/cache runtime](github-actions.cache.node20.html)
-- [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
-- [Unsupported actions/configure-pages runtime](github-actions.configure-pages.node20.html)
-- [Unsupported actions/create-github-app-token runtime](github-actions.create-github-app-token.node20.html)
-- [Unsupported actions/deploy-pages runtime](github-actions.deploy-pages.node20.html)
-- [Retired actions/download-artifact release](github-actions.download-artifact.retired.html)
+- [Retired actions/cache service](github-actions.cache.service-v1-v2.html)
 
 
 ## Data

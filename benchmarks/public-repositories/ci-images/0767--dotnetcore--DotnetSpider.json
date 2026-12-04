@@ -48,6 +48,116 @@
         "kind": "maintainer-review",
         "note": "Read src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:4 at this commit: `<TargetFramework>net5.0</TargetFramework>` targets .NET 5.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.Agent/DotnetSpider.Agent.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Agent/DotnetSpider.Agent.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.AgentCenter/DotnetSpider.AgentCenter.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.AgentCenter/DotnetSpider.AgentCenter.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.HBase/DotnetSpider.HBase.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.HBase/DotnetSpider.HBase.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.Mongo/DotnetSpider.Mongo.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Mongo/DotnetSpider.Mongo.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.MySql/DotnetSpider.MySql.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.MySql/DotnetSpider.MySql.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.PostgreSql/DotnetSpider.PostgreSql.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.PostgreSql/DotnetSpider.PostgreSql.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.RabbitMQ/DotnetSpider.RabbitMQ.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.RabbitMQ/DotnetSpider.RabbitMQ.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.Sample/DotnetSpider.Sample.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Sample/DotnetSpider.Sample.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.Spiders/DotnetSpider.Spiders.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Spiders/DotnetSpider.Spiders.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider.Tests/DotnetSpider.Tests.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Tests/DotnetSpider.Tests.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/DotnetSpider/DotnetSpider.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider/DotnetSpider.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/ci.yml:25, which holds `uses: astral-sh/setup-uv@v6`; it matches the declared range of registry rule github-actions.setup-uv.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At c7e6f0a85d63330733fea73dfa017f873fcf912d, .python-version:1 reads `3.13`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

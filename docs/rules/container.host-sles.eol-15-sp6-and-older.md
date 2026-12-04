@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-sles.eol-15-sp6-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-sles.eol-15-sp6-and-older.html"
 image: "/assets/og/container.host-sles.eol-15-sp6-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.host-sles.eol-15-sp6-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ General support ended for SLES 15 SP6 on 2025-12-31, SP5 on 2024-12-31, and SP4 
 | Date from the source | 2025-12-31 |
 | Replacement | SLES 15 SP7 or SLES 16 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.host-sles.eol-15-sp6-and-older` |
 
 ## Sources
 
-- [SUSE product support lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-10-30)
-- [SLES 15 SP6 lifecycle and support](https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html) (accessed 2026-10-30)
+- [SUSE product support lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-11-28)
+- [SLES 15 SP6 lifecycle and support](https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -74,7 +74,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -93,7 +93,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "SUSE Linux Enterprise Server 15 SP6 and older are past general support — dates, impact, migration",
       "description": "General support ended for SLES 15 SP6 on 2025-12-31, SP5 on 2024-12-31, and SP4 on 2023-12-31, and for SP3 and older earlier.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",

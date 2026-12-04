@@ -12,7 +12,7 @@ import { parseRubyVersion } from "../detectors/ruby/parse-ruby-runtime.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { addDays } from "@velella/ebb/forecast";
-import { lookupProduct } from "@velella/ebb/lookup";
+import { lookupProduct } from "../ebb-data.js";
 import type { LookupFinding, LookupResult } from "@velella/ebb/lookup";
 import { MAXIMUM_READ_BYTES } from "../package-files.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";

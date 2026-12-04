@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Read .node-version:1 at this commit: `20`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/node.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3bdfe21000ea9539e3a94c4f692f984b24fa97e0, .github/workflows/node.yml:44 reads `node-version: 24.x`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/publish.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3bdfe21000ea9539e3a94c4f692f984b24fa97e0, .github/workflows/publish.yml:43 reads `node-version: '24.x'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

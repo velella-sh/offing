@@ -1,5 +1,5 @@
 import process from "node:process";
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "../ebb-data.js";
 import { parseArgs } from "node:util";
 
 import type { CliCommand, CommandContext } from "./types.js";

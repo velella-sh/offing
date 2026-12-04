@@ -3,5 +3,36 @@
   "commit": "cffd95d90ac0c7a61578c9bfaada80f0b33e0190",
   "ecosystem": "swift",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": ".oss-scanner/Dockerfile",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At cffd95d90ac0c7a61578c9bfaada80f0b33e0190, .oss-scanner/Dockerfile:5 reads `FROM debian:bookworm`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/validate.yml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At cffd95d90ac0c7a61578c9bfaada80f0b33e0190, .github/workflows/validate.yml:45 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/validate.yml",
+      "line": 90,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At cffd95d90ac0c7a61578c9bfaada80f0b33e0190, .github/workflows/validate.yml:90 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    }
+  ]
 }

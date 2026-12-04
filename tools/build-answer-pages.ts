@@ -112,6 +112,8 @@ const LIFECYCLE_COUNT_EVENTS = new Set<RegistryV2Rule["event"]>([
 const EVENT_LABELS: Record<RegistryV2Rule["event"], string> = {
   deprecated: "Deprecated",
   "end-of-support": "End of support",
+  "end-of-active-support": "End of active support",
+  "end-of-extended-support": "End of extended support",
   "end-of-life": "End of life",
   removed: "Removed",
   "scheduled-end-of-life": "Scheduled end of life",
@@ -121,8 +123,10 @@ const EVENT_RANK: Record<RegistryV2Rule["event"], number> = {
   "end-of-life": 0,
   removed: 1,
   "end-of-support": 2,
-  "scheduled-end-of-life": 3,
-  deprecated: 4,
+  "end-of-extended-support": 3,
+  "end-of-active-support": 4,
+  "scheduled-end-of-life": 5,
+  deprecated: 6,
 };
 
 export interface AnswerProduct {

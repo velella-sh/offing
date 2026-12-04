@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.alpine.eol-3.21.html"
 canonical_url: "https://velella.sh/offing/rules/container.alpine.eol-3.21.html"
 image: "/assets/og/container.alpine.eol-3.21.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.alpine.eol-3.21.json"
 ---
 
@@ -34,13 +34,14 @@ Alpine Linux 3.21 no longer receives security updates; its release branch ended 
 | Date from the source | 2026-11-01 |
 | Replacement | An alpine image on a later supported release line |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-11-07 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.alpine.eol-3.21` |
 
 ## Sources
 
-- [Alpine Linux releases](https://alpinelinux.org/releases/) (accessed 2026-11-07)
+- [Alpine Linux releases](https://alpinelinux.org/releases/) (accessed 2026-11-28)
+- [Docker Official Image tags for alpine](https://github.com/docker-library/official-images/blob/master/library/alpine) (accessed 2026-11-28)
 
 ## Migration
 
@@ -76,9 +77,9 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
-- [The Dockerfile MAINTAINER instruction is deprecated](container.dockerfile.maintainer.html)
-- [Drupal image release lines 10.5 and older are end-of-life](container.drupal.eol-10.5-and-older.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
+- [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
+- [Debian image release line 11 Extended Long Term Support ends on 2031-06-30](container.debian.extended-support-11.html)
 
 
 ## Data
@@ -97,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Alpine Linux image release line 3.21 is end-of-life — dates, impact, migration",
       "description": "Alpine Linux 3.21 no longer receives security updates; its release branch ended on 2026-11-01.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",
@@ -113,6 +114,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Alpine Linux releases",
           "url": "https://alpinelinux.org/releases/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for alpine",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/alpine"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

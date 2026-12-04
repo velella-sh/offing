@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/swift.xcode.app-store-15-through-25.html"
 canonical_url: "https://velella.sh/offing/rules/swift.xcode.app-store-15-through-25.html"
 image: "/assets/og/swift.xcode.app-store-15-through-25.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/swift.xcode.app-store-15-through-25.json"
 ---
 
@@ -34,13 +34,13 @@ Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcod
 | Date from the source | 2026-04-28 |
 | Replacement | Xcode 26 or later |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `swift.xcode.app-store-15-through-25` |
 
 ## Sources
 
-- [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-10-19)
+- [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-11-28)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
       "headline": "Xcode 15 through 25 are not accepted for App Store uploads — dates, impact, migration",
       "description": "Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "swift",

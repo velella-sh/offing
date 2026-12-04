@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
-import { bundledRules } from "@velella/ebb/bundled-rules";
-import { loadDataFile } from "@velella/ebb/data-source";
+import { bundledRules } from "./ebb-data.js";
+import { loadDataFile } from "./ebb-data.js";
 import { purlIdentity } from "@velella/ebb/purl";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";

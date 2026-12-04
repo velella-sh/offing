@@ -1,4 +1,4 @@
-import { getActiveData } from "@velella/ebb/data-source";
+import { getActiveData } from "./ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 
 const OSV_REGISTRY_PATH = "registry/osv.json";

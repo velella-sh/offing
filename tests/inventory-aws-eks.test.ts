@@ -171,8 +171,11 @@ test("the EKS rules give every document type a verdict against the bundled regis
     find("describe-cluster.json", "/cluster/version").findings.map((finding) => finding.ruleId),
     ["kubernetes.amazon-eks.1-30-and-older"],
   );
-  assert.equal(find("describe-nodegroup.json", "/nodegroup/amiType").status, "not-affected");
-  assert.match(find("describe-nodegroup.json", "/nodegroup/amiType").message, /none applies to this version/);
+  assert.equal(find("describe-nodegroup.json", "/nodegroup/amiType").severity, "low");
+  assert.deepEqual(
+    find("describe-nodegroup.json", "/nodegroup/amiType").findings.map(({ ruleId }) => ruleId),
+    ["container.host-amazon-linux.eol-2023"],
+  );
   assert.equal(find("describe-all.json", "/0/cluster/version").severity, "low");
   assert.deepEqual(
     find("describe-all.json", "/0/cluster/version").findings.map((finding) => [
@@ -191,7 +194,7 @@ test("the EKS rules give every document type a verdict against the bundled regis
     find("describe-all.json", "/1/nodegroup/version").findings.map((finding) => [finding.ruleId, finding.deadline]),
     [["kubernetes.amazon-eks.1-31", "2025-11-26"]],
   );
-  assert.equal(find("describe-all.json", "/2/nodegroup/amiType").status, "not-affected");
+  assert.equal(find("describe-all.json", "/2/nodegroup/amiType").severity, "low");
   assert.deepEqual(
     find("describe-all.json", "/3/cluster/version").findings.map((finding) => finding.ruleId),
     ["kubernetes.amazon-eks.1-36"],

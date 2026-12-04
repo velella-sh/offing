@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.nuxt.types.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.nuxt.types.deprecated.html"
 image: "/assets/og/npm.package.nuxt.types.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/npm.package.nuxt.types.deprecated.json"
 ---
 
 # @nuxt/types is deprecated
 
-**Deprecated.** The source gives no day. Replacement: Nuxt 3. Source: [@nuxt/types on npm](https://www.npmjs.com/package/@nuxt/types).
+**Deprecated.** The source gives no day. Replacement: Nuxt 4 with its built-in TypeScript integration. Source: [@nuxt/types on npm](https://www.npmjs.com/package/@nuxt/types).
 
 Check a version:
 
@@ -32,16 +32,20 @@ npm marks @nuxt/types as deprecated: "Nuxt 2 has reached EOL and is no longer ac
 | Component | `pkg:npm/%40nuxt/types` |
 | Affected versions | `vers:npm/*` |
 | Date from the source | The source gives no day |
-| Replacement | Nuxt 3 |
+| Replacement | Nuxt 4 with its built-in TypeScript integration |
+| Replacement requires | Node.js 22.0.0 or newer |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `npm-deprecated` importer |
-| Review due | 2027-10-19 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `npm.package.nuxt.types.deprecated` |
 
 ## Sources
 
-- [@nuxt/types on npm](https://www.npmjs.com/package/@nuxt/types) (accessed 2026-10-19)
-- [@nuxt/types registry metadata](https://registry.npmjs.org/@nuxt%2ftypes/latest) (accessed 2026-10-19)
+- [@nuxt/types on npm](https://www.npmjs.com/package/@nuxt/types) (accessed 2026-11-28)
+- [@nuxt/types registry metadata](https://registry.npmjs.org/@nuxt%2ftypes/latest) (accessed 2026-11-28)
+- [Nuxt 2 end-of-life announcement](https://nuxt.com/blog/nuxt2-eol) (accessed 2026-11-28)
+- [Nuxt release roadmap](https://nuxt.com/docs/4.x/community/roadmap) (accessed 2026-11-28)
+- [Nuxt 4 installation prerequisites](https://nuxt.com/docs/4.x/getting-started/installation) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +97,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@nuxt/types is deprecated — dates, impact, migration",
       "description": "npm marks @nuxt/types as deprecated: \"Nuxt 2 has reached EOL and is no longer actively maintained. See https://nuxt.com/blog/nuxt2-eol for more details.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "npm",
@@ -114,6 +118,21 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "@nuxt/types registry metadata",
           "url": "https://registry.npmjs.org/@nuxt%2ftypes/latest"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt 2 end-of-life announcement",
+          "url": "https://nuxt.com/blog/nuxt2-eol"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt release roadmap",
+          "url": "https://nuxt.com/docs/4.x/community/roadmap"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt 4 installation prerequisites",
+          "url": "https://nuxt.com/docs/4.x/getting-started/installation"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",
@@ -141,7 +160,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What replaces pkg:npm/%40nuxt/types?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nuxt 3"
+            "text": "Nuxt 4 with its built-in TypeScript integration"
           }
         },
         {

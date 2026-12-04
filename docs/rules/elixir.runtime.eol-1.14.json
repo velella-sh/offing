@@ -14,18 +14,22 @@
     {
       "title": "Elixir security policy",
       "url": "https://github.com/elixir-lang/elixir/security/policy",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://github.com/elixir-lang/elixir/security/policy",
+      "archivedAt": "2026-10-26"
     },
     {
       "title": "Elixir v1.19.0 release",
       "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.19.0",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://github.com/elixir-lang/elixir/releases/tag/v1.19.0",
+      "archivedAt": "2026-10-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-26",
-    "reviewedAt": "2026-10-26",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

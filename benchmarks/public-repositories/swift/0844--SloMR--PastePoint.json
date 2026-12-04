@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of rust-toolchain reads `1.98.1`. Independent check against the rust.toolchain.end-of-support-1.98-and-older registry rule."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/web.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At eeafb60d0ec733e78a97cceba17d5c9f011271e2, .github/workflows/web.yml:40 reads `node-version: '24.22.1'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/web.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At eeafb60d0ec733e78a97cceba17d5c9f011271e2, .github/workflows/web.yml:79 reads `node-version: '24.22.1'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

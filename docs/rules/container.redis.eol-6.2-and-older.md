@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.redis.eol-6.2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.redis.eol-6.2-and-older.html"
 image: "/assets/og/container.redis.eol-6.2-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.redis.eol-6.2-and-older.json"
 ---
 
@@ -34,13 +34,14 @@ The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor 
 | Date from the source | 2027-04-01 |
 | Replacement | A redis image on a later supported release line |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.redis.eol-6.2-and-older` |
 
 ## Sources
 
-- [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-10-30)
+- [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-11-28)
+- [Docker Official Image tags for redis](https://github.com/docker-library/official-images/blob/master/library/redis) (accessed 2026-11-28)
 
 ## Migration
 
@@ -78,7 +79,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -97,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Redis image release line 6.2 reaches end-of-life on 2027-04-01 — dates, impact, migration",
       "description": "The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor on 2027-04-01.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -113,6 +114,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Redis release policy (vendor)",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for redis",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/redis"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

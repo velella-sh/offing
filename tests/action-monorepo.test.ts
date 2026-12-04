@@ -26,7 +26,7 @@ async function threePackageMonorepo(): Promise<string> {
     await mkdir(directory, { recursive: true });
     await writeFile(
       join(directory, "package.json"),
-      JSON.stringify({ name: `@demo/${name}`, engines: { node: "24" } }),
+      JSON.stringify({ name: `@demo/${name}`, engines: { node: ">=24" } }),
     );
   }
   for (const name of ["api", "web"] as const) {

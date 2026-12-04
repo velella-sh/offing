@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.dependency-review-action.node16",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/dependency-review-action",
+  "affectedVersions": "vers:semver/<4.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/dependency-review-action runtime",
+  "summary": "v1, v2, and v3 set runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12. v5 sets runs.using to node24.",
+  "replacement": "actions/dependency-review-action@v5 or later",
+  "deadline": "2024-11-12",
+  "sources": [
+    {
+      "title": "End of life for Actions Node16",
+      "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/dependency-review-action v3 action.yml",
+      "url": "https://github.com/actions/dependency-review-action/blob/v3/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/dependency-review-action v5 action.yml",
+      "url": "https://github.com/actions/dependency-review-action/blob/v5/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Keep fail-on-severity, the license and package lists, and repo-token. The v4 and v5 action.yml files declare the same input names; v5 sets runs.using to node24."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade dependency-review-action",
+        "instructions": "Change the uses reference to actions/dependency-review-action@v5 or a later major. v4 still sets runs.using to node20.",
+        "targets": "declaration"
+      },
+      {
+        "id": "review-dependency-policy",
+        "title": "Review dependency policy inputs",
+        "instructions": "Keep fail-on-severity, license allow and deny lists, and deny-packages aligned with the v5 action.yml.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

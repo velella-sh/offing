@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+  "affectedVersions": "vers:nuget/>=8.0.0|<8.1.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "EF Core 8.0 reached end of support",
+  "summary": "Microsoft lists 2026-11-10 as the last supported day for the stable EF Core 8.0 release line.",
+  "deadline": "2026-11-10",
+  "sources": [
+    {
+      "title": "EF Core releases and planning",
+      "url": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "title": "Microsoft.EntityFrameworkCore 8.0.23 on the NuGet Gallery",
+      "url": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/8.0.23",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

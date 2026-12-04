@@ -3,5 +3,56 @@
   "commit": "6a8e2250f2efc091cb10e97127b11bce98dfac55",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "examples/agent/Dockerfile.template",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 6a8e2250f2efc091cb10e97127b11bce98dfac55, examples/agent/Dockerfile.template:1 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 6a8e2250f2efc091cb10e97127b11bce98dfac55, .github/workflows/ci.yml:42 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/deploy-web.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 6a8e2250f2efc091cb10e97127b11bce98dfac55, .github/workflows/deploy-web.yml:28 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/publish.yml",
+      "line": 112,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 6a8e2250f2efc091cb10e97127b11bce98dfac55, .github/workflows/publish.yml:112 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/publish.yml",
+      "line": 148,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 6a8e2250f2efc091cb10e97127b11bce98dfac55, .github/workflows/publish.yml:148 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    }
+  ]
 }

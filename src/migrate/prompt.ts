@@ -1,4 +1,4 @@
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "../ebb-data.js";
 import type { ScanResult } from "../domain.js";
 import { createMigrationPacket } from "../migration-packet.js";
 import { renderMigrationPrompt } from "../migration-prompt.js";

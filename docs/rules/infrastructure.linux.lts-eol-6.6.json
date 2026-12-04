@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.linux.lts-eol-6.6",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/linux",
+  "affectedVersions": "vers:semver/>=6.6.0|<6.7.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Upstream Linux 6.6 LTS projected end of life",
+  "summary": "Kernel.org projects end of life for its upstream Linux 6.6 LTS line in December 2027. The project may extend this schedule.",
+  "deadline": "2027-12-31",
+  "sources": [
+    {
+      "title": "The Linux Kernel Archives: Active kernel releases",
+      "url": "https://www.kernel.org/releases.html",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

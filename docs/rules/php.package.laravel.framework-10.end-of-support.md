@@ -74,6 +74,9 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Other versions of this product
 
 - [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
+- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
+- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
+- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
 
 ### Same ecosystem
 
@@ -82,9 +85,9 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
 - [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
 - [zendframework/zend-stdlib is abandoned](php.package.zendframework.zend-stdlib.abandoned.html)
-- [PHP 7.0 is end-of-life](php.runtime.eol-7.0.html)
-- [PHP 7.1 is end-of-life](php.runtime.eol-7.1.html)
-- [PHP 7.2 is end-of-life](php.runtime.eol-7.2.html)
+- [PHP 8.2 active support ended on 2024-12-31](php.runtime.end-of-active-support-8.2.html)
+- [PHP 8.3 active support ended on 2025-12-31](php.runtime.end-of-active-support-8.3.html)
+- [PHP 8.4 active support ends on 2026-12-31](php.runtime.end-of-active-support-8.4.html)
 
 
 ## Data

@@ -138,6 +138,26 @@
         "kind": "maintainer-review",
         "note": "Inspected DarrenOfficial/dpaste@64068f7a78158a09babd5880f1384610ffc710c8, .github/workflows/docker.yml:38 directly on 2026-11-06: `echo ::set-output name=docker_image::${DOCKER_IMAGE}` emits the deprecated set-output command from a run step. GitHub independently documents this stdout command and its replacement at https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/. This expectation was checked against the pinned source and vendor notice, not inferred from scanner output."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 64068f7a78158a09babd5880f1384610ffc710c8, tox.ini:7 reads `py{38,39,310,311,312}-django-{32,40,41,42,50}`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 64068f7a78158a09babd5880f1384610ffc710c8, tox.ini:7 reads `py{38,39,310,311,312}-django-{32,40,41,42,50}`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

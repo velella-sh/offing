@@ -21,6 +21,8 @@ export const BRAND_TEMPLATE = "brand/social-preview.svg";
 const EVENT_LABELS: Record<RegistryV2Rule["event"], string> = {
   deprecated: "Deprecated",
   "end-of-support": "End of support",
+  "end-of-active-support": "End of active support",
+  "end-of-extended-support": "End of extended support",
   "end-of-life": "End of life",
   removed: "Removed",
   "scheduled-end-of-life": "Scheduled end of life",

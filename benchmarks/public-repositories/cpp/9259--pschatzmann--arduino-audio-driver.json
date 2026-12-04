@@ -1,0 +1,7 @@
+{
+  "repository": "pschatzmann/arduino-audio-driver",
+  "commit": "1afd1f2901b7b5413a20b5b6b5ae950dafe48b42",
+  "ecosystem": "cpp",
+  "selection": "blind",
+  "expected": []
+}

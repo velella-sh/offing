@@ -75,6 +75,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 7 of package.json reads `\"node\": \">=23\"`. Node.js 25 is end-of-life. Node.js 25 no longer receives security or bug fixes. Source: https://github.com/nodejs/Release/blob/main/schedule.json. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 500099fcd90f3e63a3a00e283fbcc4c9355f58ba, package.json:37 reads `\"eslint\": \"^9.39.2\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

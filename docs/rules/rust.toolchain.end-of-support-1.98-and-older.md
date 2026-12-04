@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/rust.toolchain.end-of-support-1.98-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/rust.toolchain.end-of-support-1.98-and-older.html"
 image: "/assets/og/rust.toolchain.end-of-support-1.98-and-older.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/rust.toolchain.end-of-support-1.98-and-older.json"
 ---
 
@@ -33,15 +33,15 @@ The Rust project only provides support and security updates for the most recent 
 | Affected versions | `vers:semver/<1.99.0` |
 | Date from the source | 2026-10-01 |
 | Replacement | The latest stable Rust release |
-| Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2026-12-01 (45 days after the last review) |
+| Evidence last seen | 2026-11-15 |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-01-12 (45 days after the last review) |
 | Rule ID | `rust.toolchain.end-of-support-1.98-and-older` |
 
 ## Sources
 
-- [Rust security policy](https://www.rust-lang.org/policies/security) (accessed 2026-10-17)
-- [Rust release notes (release dates)](https://github.com/rust-lang/rust/blob/master/RELEASES.md) (accessed 2026-10-17)
+- [Rust security policy](https://www.rust-lang.org/policies/security) (accessed 2026-11-28)
+- [Rust release notes (release dates)](https://github.com/rust-lang/rust/blob/master/RELEASES.md) (accessed 2026-11-28)
 
 ## Migration
 
@@ -67,6 +67,10 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ## Related
 
+### Other versions of this product
+
+- [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
+
 ### Same ecosystem
 
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
@@ -91,7 +95,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "headline": "Rust 1.98 and older are no longer supported — dates, impact, migration",
       "description": "The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "rust",

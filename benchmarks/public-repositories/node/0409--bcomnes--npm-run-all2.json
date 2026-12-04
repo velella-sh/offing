@@ -12,6 +12,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 44 of .github/workflows/test.yml reads `node: ['22', '24', '26']`. Node.js 22 reaches end-of-life on 2027-04-30. Node.js 22 is scheduled to stop receiving security and bug fixes on 2027-04-30, according to the Node.js Release Working Group schedule. Source: https://github.com/nodejs/Release/blob/main/schedule.json. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/test.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 42aeadd27c352024a54c06b2b311703be52edf44, .github/workflows/test.yml:44 reads `node: ['22', '24', '26']`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/test.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 42aeadd27c352024a54c06b2b311703be52edf44, .github/workflows/test.yml:44 reads `node: ['22', '24', '26']`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 42aeadd27c352024a54c06b2b311703be52edf44, package.json:60 reads `\"eslint\": \"^9.6.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

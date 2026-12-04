@@ -148,9 +148,10 @@ function writeRecording(tool: McpToolName, recording: Recorded): Promise<void> {
 }
 
 for (const tool of MCP_TOOL_NAMES) {
-  test(`${tool} answers its recorded request`, async () => {
+  test(`${tool} answers its recorded request`, async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-04T00:00:00Z") });
     const { before, request, response } = await readRecording(tool);
-    const root = await copyFixtureTree(resolve(FIXTURES, "repository"), temporaryRoots);
+    const root = await copyFixtureTree(resolve(FIXTURES, "repository"), temporaryRoots, 128);
     const client = await openSession({ before }, root);
     try {
       const validate = await advertisedValidator(client, tool);

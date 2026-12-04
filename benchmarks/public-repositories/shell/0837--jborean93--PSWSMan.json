@@ -111,6 +111,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 2 of tools/UpdateDocs.ps1 reads `#Requires -Version 7.4`, which pins PowerShell 7.4. The rule data (Ebb 0.1.1) lists PowerShell 7.4 as retired: support ended on 2026-11-10 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At f2aed831e1118696eb2cc1bfa0845cc834bc2c95, global.json:3 reads `\"version\": \"10.0.100\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/ci.yml",
+      "line": 155,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2aed831e1118696eb2cc1bfa0845cc834bc2c95, .github/workflows/ci.yml:155 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

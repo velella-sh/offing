@@ -64,6 +64,7 @@ function expectedFinding(rule: RegistryV2Rule, path: string, line: number, summa
     confidence: summary.includes("not found in a supported lockfile") ? "range" : "inferred-from-lock",
     location: { path, line },
     replacement: rule.replacement!,
+    requires: { node: "20.9.0" },
     deadline: rule.deadline!,
     migration: rule.migration!,
     sources: rule.sources,

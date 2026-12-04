@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.nodejs4.3-edge.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs4.3-edge.html"
 image: "/assets/og/serverless.aws-lambda.nodejs4.3-edge.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.aws-lambda.nodejs4.3-edge.json"
 ---
 
@@ -34,13 +34,13 @@ The AWS Lambda runtimes table lists nodejs4.3-edge under Deprecated runtimes wit
 | Date from the source | 2020-03-05 |
 | Replacement | nodejs24.x or nodejs22.x |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.nodejs4.3-edge` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-10-30)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Node.js 4.3 edge runtime is end-of-life — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists nodejs4.3-edge under Deprecated runtimes with deprecation date 2020-03-05. AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "serverless",

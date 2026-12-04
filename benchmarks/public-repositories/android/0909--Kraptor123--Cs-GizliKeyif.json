@@ -57,6 +57,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 25 of .github/workflows/Kontrol.yml reads `uses: actions/setup-python@v5`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/Kontrol.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At cee5160a88c9cda4c3f6fd052fcf8bcb1b80e098, .github/workflows/Kontrol.yml:27 reads `python-version: 3.11.8`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

@@ -259,7 +259,10 @@
                 "accessedAt": {
                   "type": "string",
                   "format": "date"
-                }
+                },
+                "archiveUrl": { "type": "string" },
+                "archivedAt": { "type": "string" },
+                "pointer": { "type": "string" }
               }
             }
           },

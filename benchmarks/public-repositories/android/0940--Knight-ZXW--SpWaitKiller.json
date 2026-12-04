@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/auto-publish-snapshot.yml",
-      "line": 22,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 22 of .github/workflows/auto-publish-snapshot.yml reads `uses: actions/cache@v2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish-release.yml",
       "line": 15,
@@ -65,6 +56,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 10 of spwaitkiller/build.gradle reads `targetSdk 30`. Google Play requires targetSdk 35+ for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/auto-publish-snapshot.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At cb53d749a9e4e78dd511060eb1f7f4093f16dce6, .github/workflows/auto-publish-snapshot.yml:22 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

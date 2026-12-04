@@ -18,7 +18,7 @@ function rule(line: string, event: RegistryV2Rule["event"], deadline?: string): 
     replacement: ".NET 10 (LTS)",
     ...(deadline ? { deadline } : {}),
     sources: [{ title: "Policy", url: "https://example.com/policy" }],
-    provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test" },
+    provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
   };
 }
 

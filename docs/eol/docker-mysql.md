@@ -19,7 +19,7 @@ offing check pkg:docker/library/mysql
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [MySQL image release lines 8.0 and older are past end-of-life](../rules/container.mysql.eol-8.0-and-older.html) | End of life | 2026-04-21 | `vers:semver/<8.1.0` | [MySQL end-of-life notice](https://www.mysql.com/support/eol-notice.html) |
+| [MySQL image release lines 8.0 and older are past end-of-life](../rules/container.mysql.eol-8.0-and-older.html) | End of life | 2026-04-21 | `vers:semver/<8.1.0` | [MySQL end-of-life notice](https://www.mysql.com/support/eol-notice.html), [Docker Official Image tags for mysql](https://github.com/docker-library/official-images/blob/master/library/mysql) |
 
 ## Data
 

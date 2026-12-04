@@ -7,7 +7,7 @@ canonical_url: "https://velella.sh/offing/eol/composer-laravel-framework.html"
 
 # Is Laravel end of life?
 
-**Laravel has releases that are out of support.** Laravel 11 is no longer supported as of 2026-03-12. This page lists 2 reviewed lifecycle rules for `pkg:composer/laravel/framework`, with the status, date, and source for each.
+**Laravel has releases that are out of support.** Laravel 11 is no longer supported as of 2026-03-12. This page lists 5 reviewed lifecycle rules for `pkg:composer/laravel/framework`, with the status, date, and source for each.
 
 Check a version:
 
@@ -21,6 +21,9 @@ offing check pkg:composer/laravel/framework
 | --- | --- | --- | --- | --- |
 | [Laravel 11 is no longer supported](../rules/php.package.laravel.framework-11.end-of-support.html) | End of support | 2026-03-12 | `vers:composer/>=11.0.0\|<12.0.0` | [Laravel support policy](https://laravel.com/docs/releases#support-policy), [Laravel 12 upgrade guide](https://laravel.com/docs/12.x/upgrade), [Laravel 13 upgrade guide](https://laravel.com/docs/13.x/upgrade) |
 | [Laravel 10 is no longer supported](../rules/php.package.laravel.framework-10.end-of-support.html) | End of support | 2025-02-04 | `vers:composer/>=10.0.0\|<11.0.0` | [Laravel support policy](https://laravel.com/docs/releases#support-policy), [Laravel 11 upgrade guide](https://laravel.com/docs/11.x/upgrade), [Laravel 12 upgrade guide](https://laravel.com/docs/12.x/upgrade), [Laravel 13 upgrade guide](https://laravel.com/docs/13.x/upgrade) |
+| [Laravel 12 bug-fix support ended](../rules/php.package.laravel.framework-12.end-of-active-support.html) | End of active support | 2026-08-13 | `vers:composer/>=12.0.0\|<13.0.0-0` | [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) |
+| [Laravel 13 security support ends](../rules/php.package.laravel.framework-13.end-of-support.html) | Scheduled end of life | 2028-03-17 | `vers:composer/>=13.0.0\|<14.0.0-0` | [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) |
+| [Laravel 12 security support ends](../rules/php.package.laravel.framework-12.end-of-support.html) | Scheduled end of life | 2027-02-24 | `vers:composer/>=12.0.0\|<13.0.0-0` | [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) |
 
 ## Data
 
@@ -38,7 +41,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Laravel end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Laravel has releases that are out of support. Laravel 11 is no longer supported as of 2026-03-12. This page lists 2 reviewed lifecycle rules for pkg:composer/laravel/framework, with the status, date, and source for each."
+        "text": "Laravel has releases that are out of support. Laravel 11 is no longer supported as of 2026-03-12. This page lists 5 reviewed lifecycle rules for pkg:composer/laravel/framework, with the status, date, and source for each."
       }
     },
     {

@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 17 of .github/workflows/main.yml reads - 22, a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/main.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 05b4476913da39a47dd8e20d29e250f28b0a6dca, .github/workflows/main.yml:16 reads `- 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/main.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 05b4476913da39a47dd8e20d29e250f28b0a6dca, .github/workflows/main.yml:15 reads `- 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
     }
   ]
 }

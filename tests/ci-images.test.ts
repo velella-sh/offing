@@ -111,7 +111,7 @@ const ubuntuRule: RegistryV2Rule = {
       url: "https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule",
     },
   ],
-  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test" },
+  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
 };
 
 const rule = (id: string, family: string, version: string): RegistryV2Rule => ({
@@ -130,7 +130,7 @@ const rule = (id: string, family: string, version: string): RegistryV2Rule => ({
       url: "https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule",
     },
   ],
-  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test" },
+  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
 });
 
 test("an Azure vmImage matches a rule for its image family and version", async () => {

@@ -75,6 +75,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:106 at this commit: `\"node\": \">= 8.0.0\"` declares a runtime version the rule judges."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 5d1efd1c5e6b2d262ac41a4f58a9fa9691a25abf, package.json:76 reads `\"uuid\": \"3.0.0\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

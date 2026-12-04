@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.redis.end-of-life-7.0.html"
 canonical_url: "https://velella.sh/offing/rules/database.redis.end-of-life-7.0.html"
 image: "/assets/og/database.redis.end-of-life-7.0.svg"
-review_date: "2026-10-29"
-last_modified_at: "2026-10-29"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.redis.end-of-life-7.0.json"
 ---
 
@@ -34,14 +34,14 @@ Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from th
 | Date from the source | 2024-07-29 |
 | Replacement | Redis 7.4 or later |
 | Evidence last seen | 2026-10-29 |
-| Reviewed | 2026-10-29 by arminazimi |
-| Review due | 2027-01-27 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.redis.end-of-life-7.0` |
 
 ## Sources
 
-- [Redis Open Source version management](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-10-29)
-- [endoflife.date: Redis](https://endoflife.date/redis) (accessed 2026-10-29)
+- [Redis Open Source version management](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-11-28)
+- [endoflife.date: Redis](https://endoflife.date/redis) (accessed 2026-11-28)
 
 ## Migration
 
@@ -104,7 +104,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Redis 7.0 is end-of-life — dates, impact, migration",
       "description": "Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from the vendor: the Redis Open Source supported-versions table drops it, and 7.0.15 from 2024-01-09 is the last patch for the…",
       "inLanguage": "en",
-      "dateModified": "2026-10-29",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "database",

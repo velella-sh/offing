@@ -39,6 +39,36 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/lint-test.yml:21 at this commit: `uses: actions/setup-python@v4`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/lint-test.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9f911a119c7f3008efca1fff9750985810a34603, .github/workflows/lint-test.yml:16 reads `version: [ \"3.11\", \"3.12\", \"3.13\" ]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/lint-test.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9f911a119c7f3008efca1fff9750985810a34603, .github/workflows/lint-test.yml:16 reads `version: [ \"3.11\", \"3.12\", \"3.13\" ]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/lint-test.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9f911a119c7f3008efca1fff9750985810a34603, .github/workflows/lint-test.yml:16 reads `version: [ \"3.11\", \"3.12\", \"3.13\" ]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

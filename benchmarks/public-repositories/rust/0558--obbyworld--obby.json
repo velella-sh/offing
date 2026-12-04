@@ -57,6 +57,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 38 of compose.yaml reads `image: alpine:3.20`. Alpine Linux image release lines 3.20 and older are end-of-life. These Alpine Linux releases no longer receive security updates from the vendor. Source: https://alpinelinux.org/releases/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.types-dompurify.deprecated-stub",
+      "path": "package.json",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/@types%2Fdompurify/3.2.0",
+        "note": "At 67a31887dd2fb93414461577cacc1e17b6af1453, package.json:102 reads `\"@types/dompurify\": \"^3.2.0\",`. @types/dompurify 3.2.0 is a deprecated stub."
+      }
     }
   ]
 }

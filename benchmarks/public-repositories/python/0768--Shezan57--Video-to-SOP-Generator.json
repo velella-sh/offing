@@ -3,5 +3,26 @@
   "commit": "54a7b15f39c3ff71daed8c77b10ad8c23552f155",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 54a7b15f39c3ff71daed8c77b10ad8c23552f155, .python-version:1 reads `python-3.11.0`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "runtime.txt",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 54a7b15f39c3ff71daed8c77b10ad8c23552f155, runtime.txt:1 reads `python-3.11.0`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    }
+  ]
 }

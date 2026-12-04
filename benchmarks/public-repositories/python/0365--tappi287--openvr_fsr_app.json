@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:23 at this commit: `\"babel-eslint\": \"^10.1.0\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "pyproject.toml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At af0fdc2f835fab414e7c0e892ca039821a41f08d, pyproject.toml:11 reads `python = \">=3.11,<3.12\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

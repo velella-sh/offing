@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.api.binaryformatter.removed",
+  "ecosystem": "dotnet",
+  "purl": "pkg:generic/dotnet",
+  "affectedVersions": "vers:semver/>=9.0.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "The in-box BinaryFormatter implementation is removed",
+  "summary": "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed.",
+  "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+  "sources": [
+    {
+      "title": "In-box BinaryFormatter implementation removed and always throws",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

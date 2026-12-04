@@ -14,18 +14,22 @@
     {
       "title": "PHP release branches",
       "url": "https://www.php.net/releases/branches.php",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.php.net/releases/branches.php",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "PHP supported versions",
       "url": "https://www.php.net/supported-versions.php",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.php.net/supported-versions.php",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

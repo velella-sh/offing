@@ -41,15 +41,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 35,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 35 of .github/workflows/build.yml reads `uses: actions/upload-artifact@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build.yml",
       "line": 64,
@@ -68,15 +59,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 81,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 81 of .github/workflows/build.yml reads `uses: actions/upload-artifact@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build.yml",
       "line": 90,
@@ -92,33 +74,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 91 of .github/workflows/build.yml reads `- uses: actions/setup-java@v2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 97,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 97 of .github/workflows/build.yml reads `uses: actions/download-artifact@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 102,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 102 of .github/workflows/build.yml reads `uses: actions/download-artifact@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 111,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 111 of .github/workflows/build.yml reads `uses: actions/upload-artifact@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
     },
     {
@@ -155,6 +110,56 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 19 of .github/workflows/snapshot.yml reads `- uses: actions/setup-java@v2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 97,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At b279ffaf57919b7dffccc8879a0cb1eeb542c1ca, .github/workflows/build.yml:97 reads `uses: actions/download-artifact@v1`. Removed actions/download-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At b279ffaf57919b7dffccc8879a0cb1eeb542c1ca, .github/workflows/build.yml:102 reads `uses: actions/download-artifact@v1`. Removed actions/download-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At b279ffaf57919b7dffccc8879a0cb1eeb542c1ca, .github/workflows/build.yml:35 reads `uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At b279ffaf57919b7dffccc8879a0cb1eeb542c1ca, .github/workflows/build.yml:81 reads `uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At b279ffaf57919b7dffccc8879a0cb1eeb542c1ca, .github/workflows/build.yml:111 reads `uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.ubuntu.extended-support-16.04",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/ubuntu",
+  "affectedVersions": "vers:semver/>=16.0.0|<16.10.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Ubuntu image release line 16.04 reaches extended support end-of-life on 2031-05-31",
+  "summary": "Ubuntu 16.04 LTS receives Extended Security Maintenance through May 2026 and Legacy add-on coverage through May 2031 via Ubuntu Pro.",
+  "replacement": "An ubuntu image on a supported release line",
+  "deadline": "2031-05-31",
+  "sources": [
+    {
+      "title": "Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

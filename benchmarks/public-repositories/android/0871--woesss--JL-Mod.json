@@ -23,24 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/android.yml",
-      "line": 66,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 66 of .github/workflows/android.yml reads `uses: actions/upload-artifact@v4.3.3`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/android.yml",
-      "line": 72,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 72 of .github/workflows/android.yml reads `uses: actions/upload-artifact@v4.3.3`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/nightly.yml",
       "line": 14,
@@ -59,21 +41,43 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/android.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At f723a190c0bdb44b31c3bc0ead6f8665c7ea517d, .github/workflows/android.yml:66 reads `uses: actions/upload-artifact@v4.3.3`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/android.yml",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At f723a190c0bdb44b31c3bc0ead6f8665c7ea517d, .github/workflows/android.yml:72 reads `uses: actions/upload-artifact@v4.3.3`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/nightly.yml",
       "line": 63,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 63 of .github/workflows/nightly.yml reads `uses: actions/upload-artifact@v4.3.3`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At f723a190c0bdb44b31c3bc0ead6f8665c7ea517d, .github/workflows/nightly.yml:63 reads `uses: actions/upload-artifact@v4.3.3`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/nightly.yml",
       "line": 69,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 69 of .github/workflows/nightly.yml reads `uses: actions/upload-artifact@v4.3.3`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At f723a190c0bdb44b31c3bc0ead6f8665c7ea517d, .github/workflows/nightly.yml:69 reads `uses: actions/upload-artifact@v4.3.3`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

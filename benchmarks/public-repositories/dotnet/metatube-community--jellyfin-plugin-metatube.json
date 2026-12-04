@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/stale.yml:11 at the pinned commit: `- uses: actions/stale@v9`. The action ref matches the Node.js 20 rule and its versioned sources in Ebb."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/dotnetcore.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f7c1f336fc2bd3b35b82af7c6e69da09a196e3d2, .github/workflows/dotnetcore.yml:22 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

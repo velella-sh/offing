@@ -13,13 +13,15 @@
     {
       "title": "Kubernetes release history",
       "url": "https://kubernetes.io/releases/",
-      "accessedAt": "2026-11-01"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261101000000/https://kubernetes.io/releases/",
+      "archivedAt": "2026-11-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-01",
-    "reviewedAt": "2026-11-01",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

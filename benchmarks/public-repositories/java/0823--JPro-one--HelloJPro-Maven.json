@@ -30,6 +30,16 @@
         "note": "Reviewed at this commit: read pom.xml:13, which holds `<java.version>22</java.version>`; it matches the declared range of registry rule java.jdk.end-of-support-22-24, whose sources record a non-LTS JDK feature release the Oracle Java SE Support Roadmap lists as superseded. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 13
+    },
+    {
+      "ruleId": "github-actions.add-to-project.node20",
+      "path": ".github/workflows/add-issues-to-project.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 1174288f3e11a61b7baeae1ebee5031e032a0fad, .github/workflows/add-issues-to-project.yml:15 reads `- uses: actions/add-to-project@v1.0.2`. Unsupported actions/add-to-project Node.js 20 runtime (deadline 2026-09-23)."
+      }
     }
   ]
 }

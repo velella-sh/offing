@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.odoo-enterprise.end-of-standard-support-before-15",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/odoo-enterprise",
+  "affectedVersions": "vers:semver/<15.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Odoo Enterprise versions before 15.0 are outside standard support",
+  "summary": "Odoo groups major releases older than 15.0 together and lists them as outside standard support. The support table provides a broad cutoff rather than a date per release.",
+  "sources": [
+    {
+      "title": "Odoo standard and extended support",
+      "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

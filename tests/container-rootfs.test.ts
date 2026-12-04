@@ -91,6 +91,12 @@ async function rootfsFindings(prefix = ""): Promise<DetectorFinding[]> {
     ),
     expected("php.runtime.eol-8.1", location("usr/bin/php8.1"), 1, `${location("usr/bin/php8.1")} ships php 8.1`),
     expected(
+      "python.runtime.eol-3.12",
+      location("usr/local/lib/python3.12"),
+      1,
+      `${location("usr/local/lib/python3.12")} ships python 3.12`,
+    ),
+    expected(
       "python.runtime.eol-3.9-and-older",
       location("usr/local/lib/python3.9"),
       1,
@@ -267,7 +273,10 @@ test("Ruby is reported once when a versioned binary and a library directory both
   const analysis = await containerDetector.analyze({ root });
   assert.deepEqual(
     analysis.findings.map((finding) => [finding.ruleId, finding.location.path, finding.location.line]),
-    [["ruby.runtime.eol-3.1", "usr/bin/ruby3.1", 1]],
+    [
+      ["container.debian.eol-12", "etc/os-release", 2],
+      ["ruby.runtime.eol-3.1", "usr/bin/ruby3.1", 1],
+    ],
   );
 });
 
@@ -307,7 +316,7 @@ test("a symlinked runtime directory that leaves the rootfs is not listed", async
   const outside = await temporaryDirectory();
   await mkdir(join(root, "etc"), { recursive: true });
   await mkdir(join(root, "usr"), { recursive: true });
-  await writeFile(join(root, "etc/os-release"), 'ID=debian\nVERSION_ID="12"\n');
+  await writeFile(join(root, "etc/os-release"), 'ID=debian\nVERSION_ID="13"\n');
   await mkdir(join(outside, "python3.9"), { recursive: true });
   try {
     await symlink(outside, join(root, "usr/lib"));

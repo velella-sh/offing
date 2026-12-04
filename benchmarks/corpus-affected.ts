@@ -72,6 +72,7 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
  * Corpus ecosystems for each file in `registry/`. The Node.js runtime and npm package rules both belong to `node`.
  */
 export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = {
+  "aliases.json": [],
   "android.json": ["android"],
   "ci-images.json": ["ci-images"],
   "container.json": ["container"],
@@ -84,6 +85,7 @@ export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   "github-actions-shas.json": ["node-actions"],
   "github-actions.json": ["node-actions"],
   "go.json": ["go"],
+  "infrastructure.json": [],
   "java.json": ["java"],
   "kubernetes.json": ["kubernetes"],
   "nodejs.json": ["node"],
@@ -236,6 +238,11 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       reason: "workflow and composite action discovery",
     },
     {
+      pattern: /^src\/ebb-action-shas\.(?:ts|json)$/,
+      ecosystems: ["node-actions"],
+      reason: "bundled GitHub Actions SHA resolution",
+    },
+    {
       pattern: /^src\/jsonc\.ts$/,
       ecosystems: ["node"],
       reason: "bun.lock comment and trailing-comma stripping",
@@ -247,7 +254,7 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
     },
     {
       pattern:
-        /^src\/(engine|domain|sdk|paths|registry|data-source|package-files|version|index)\.ts$|^src\/engine\/|^src\/detectors\/index\.ts$|^src\/conformance\/|^benchmarks\/(corpus-harness|public-repositories|public-corpus)\.ts$|^benchmarks\/thresholds\.(ts|json)$/,
+        /^src\/(engine|domain|sdk|paths|registry|data-source|ebb-data|lifecycle-event|package-files|version|index)\.ts$|^src\/engine\/|^src\/detectors\/index\.ts$|^src\/conformance\/|^benchmarks\/(corpus-harness|public-repositories|public-corpus)\.ts$|^benchmarks\/thresholds\.(ts|json)$/,
       ecosystems: CORPUS_ECOSYSTEMS,
       reason: "shared scan code or corpus scoring",
     },

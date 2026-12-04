@@ -32,15 +32,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 146,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:146 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "python.runtime.eol-3.9-and-older",
       "path": "pyproject.toml",
       "line": 10,
@@ -83,6 +74,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 31."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 146,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 4716b12c470c579e3f477f2d1c1d99752c73252d, .github/workflows/ci.yml:146 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

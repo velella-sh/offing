@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { checkAgainst } from "../check-dependency.js";
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { azureImporter } from "./azure.js";
 import { gcpImporter } from "./gcp.js";

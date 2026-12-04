@@ -19,8 +19,8 @@ offing check pkg:docker/library/python
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Python image release lines 3.10 and older are end-of-life](../rules/container.python.eol-3.10-and-older.html) | End of life | 2026-10-01 | `vers:semver/<3.11.0` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) |
-| [Python image release line 3.11 reaches end-of-life on 2027-10-31](../rules/container.python.eol-3.11-and-older.html) | Scheduled end of life | 2027-10-31 | `vers:semver/>=3.11.0\|<3.12.0` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) |
+| [Python image release lines 3.10 and older are end-of-life](../rules/container.python.eol-3.10-and-older.html) | End of life | 2026-10-01 | `vers:semver/<3.11.0` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [Docker Official Image tags for python](https://github.com/docker-library/official-images/blob/master/library/python) |
+| [Python image release line 3.11 reaches end-of-life on 2027-10-31](../rules/container.python.eol-3.11-and-older.html) | Scheduled end of life | 2027-10-31 | `vers:semver/>=3.11.0\|<3.12.0` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [Docker Official Image tags for python](https://github.com/docker-library/official-images/blob/master/library/python) |
 
 ## Data
 

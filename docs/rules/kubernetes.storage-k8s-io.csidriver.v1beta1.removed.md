@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.storage-k8s-io.csidriver.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.storage-k8s-io.csidriver.v1beta1.removed.html"
 image: "/assets/og/kubernetes.storage-k8s-io.csidriver.v1beta1.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.storage-k8s-io.csidriver.v1beta1.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the storage.k8s.io/v1b
 | Date from the source | 2021-08-04 |
 | Replacement | storage.k8s.io/v1 CSIDriver |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.storage-k8s-io.csidriver.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -96,7 +96,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "CSIDriver storage.k8s.io/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the storage.k8s.io/v1beta1 API version of CSIDriver is no longer served as of v1.22, which was released on 2021-08-04.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

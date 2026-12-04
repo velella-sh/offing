@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.ruby2.7.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.ruby2.7.html"
 image: "/assets/og/serverless.aws-lambda.ruby2.7.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.aws-lambda.ruby2.7.json"
 ---
 
@@ -34,13 +34,13 @@ The AWS Lambda runtimes table lists ruby2.7 under Deprecated runtimes with depre
 | Date from the source | 2023-12-07 |
 | Replacement | ruby3.4 or ruby3.3 |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-01-19 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.ruby2.7` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-10-21)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Ruby 2.7 runtime is end-of-life — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists ruby2.7 under Deprecated runtimes with deprecation date 2023-12-07. AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "serverless",

@@ -183,6 +183,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of Dockerfile reads `ENV DIR /app`. The Dockerfile legacy \"ENV key value\" form is deprecated. Docker's LegacyKeyValueFormat build check flags the space-separated ENV form and recommends writing each assignment as key=value. Source: https://docs.docker.com/reference/build-checks/legacy-key-value-format/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "github-actions.dependency-review-action.node20",
+      "path": ".github/workflows/dependency-review.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 74daaf0f42430483d9c47afcb31b9a596d22aa21, .github/workflows/dependency-review.yml:18 reads `uses: actions/dependency-review-action@v4`. Unsupported actions/dependency-review-action runtime (deadline 2026-09-23)."
+      }
     }
   ]
 }

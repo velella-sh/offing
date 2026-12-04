@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:156 at this commit: `\"protractor\": \"~7.0.0\",` declares the protractor dependency named by the rule."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 90,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 9be8fd024c8665553ad59c3cae3ae327359de811, package.json:90 reads `\"uuid\": \"^9.0.0\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

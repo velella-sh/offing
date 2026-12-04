@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of tools/Validate-FindingsReport.ps1 reads `#Requires -Version 7.5`, which pins PowerShell 7.5. The rule data (Ebb 0.1.1) lists PowerShell 7.5 as retired: support ended on 2026-11-10 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/validate-frontmatter.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 634aba3df9af1b4579e8a735b186e3efdbf47de2, .github/workflows/validate-frontmatter.yml:19 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

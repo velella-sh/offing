@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/main.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/main.yml:63, which holds `- uses: actions/cache@v2`; it matches the declared range of registry rule github-actions.cache.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/main.yml",
       "line": 93,
@@ -50,15 +41,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/main.yml",
-      "line": 96,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/main.yml:96, which holds `- uses: actions/cache@v2`; it matches the declared range of registry rule github-actions.cache.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "python.runtime.eol-3.10-and-older",
       "path": ".github/workflows/main.yml",
       "line": 29,
@@ -74,6 +56,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.7 to actions/setup-python at .github/workflows/main.yml line 29."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/main.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At afc8c9cdb71ea62d12ab0365721339f5a43f4512, .github/workflows/main.yml:63 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/main.yml",
+      "line": 96,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At afc8c9cdb71ea62d12ab0365721339f5a43f4512, .github/workflows/main.yml:96 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

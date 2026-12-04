@@ -5,42 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build_apple.yml",
-      "line": 120,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 120 of .github/workflows/build_apple.yml reads `- uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build_apple.yml",
-      "line": 127,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 127 of .github/workflows/build_apple.yml reads `- uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build_apple.yml",
-      "line": 224,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 224 of .github/workflows/build_apple.yml reads `- uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build_apple.yml",
-      "line": 231,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 231 of .github/workflows/build_apple.yml reads `- uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.deploy-pages.node20",
       "path": ".github/workflows/readme_badges.yml",
       "line": 55,
@@ -59,30 +23,13 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release_beta.yml",
-      "line": 182,
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/readme_badges.yml",
+      "line": 41,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 182 of .github/workflows/release_beta.yml reads `- uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release_beta.yml",
-      "line": 502,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 502 of .github/workflows/release_beta.yml reads `uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release_beta.yml",
-      "line": 641,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 641 of .github/workflows/release_beta.yml reads `uses: actions/upload-artifact@v6`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 968346ffc48e23d40a3f9ee92500077be66f53f4, .github/workflows/readme_badges.yml:41 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
     }
   ]

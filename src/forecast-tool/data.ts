@@ -1,3 +1,4 @@
+import { withLegacyProvenance } from "../ebb-provenance.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
@@ -73,9 +74,11 @@ export async function verifyBundle(
   const { version } = record(bundle.manifest);
   if (typeof version !== "string" || !version) throw new Error("The Ebb bundle is missing a data version.");
   const files = record(bundle.files);
-  const rules = ["npm", "nodejs", "python", "github-actions", "dotnet"].flatMap(
-    (name) => validateRegistryV2(files[`registry/${name}.json`]).rules,
-  );
+  const rules = ["npm", "nodejs", "python", "github-actions", "dotnet"].flatMap((name) => {
+    const registry = files[`registry/${name}.json`];
+    return validateRegistryV2(version === forecastDataRelease.version ? withLegacyProvenance(registry) : registry)
+      .rules;
+  });
   return { version, rules, actionVersions: parseActionVersions(files["registry/github-actions-shas.json"]) };
 }
 

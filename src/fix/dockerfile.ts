@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 
 import { renderDiff } from "../agent-instructions.js";
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
 import type { Finding } from "../domain.js";

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-cloud-functions.nodejs6.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs6.html"
 image: "/assets/og/serverless.google-cloud-functions.nodejs6.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.google-cloud-functions.nodejs6.json"
 ---
 
@@ -34,13 +34,13 @@ The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nod
 | Date from the source | The source gives no day |
 | Replacement | nodejs24 or nodejs26 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.nodejs6` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-10-30)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "Google Cloud Functions Node.js 6 runtime is end-of-life — dates, impact, migration",
       "description": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "serverless",

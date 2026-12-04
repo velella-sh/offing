@@ -1,7 +1,8 @@
+import { isComponentImpactRule } from "../lifecycle-event.js";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import { parseGoMod } from "../detectors/go/parse-go-mod.js";
 import { parseGoWork } from "../detectors/go/parse-go-work.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
@@ -98,7 +99,7 @@ function goRequirementBelowTarget(module: VendoredModule, targetVersion: string)
 
 async function goRuntimeRules(): Promise<RegistryV2Rule[]> {
   const registry = validateRegistryV2(await loadDataFile("registry/go.json"));
-  return registry.rules.filter((rule) => rule.purl === RUNTIME_PURL);
+  return registry.rules.filter((rule) => rule.purl === RUNTIME_PURL && isComponentImpactRule(rule));
 }
 
 function matchesRule(rule: RegistryV2Rule, version: string): boolean {

@@ -68,14 +68,14 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 
 ### Same ecosystem
 
+- [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
+- [The asynctimerchan GODEBUG setting is removed](go.godebug.asynctimerchan.removed.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
 - [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
 - [github.com/golang/protobuf is deprecated](go.module.github.com.golang.protobuf.deprecated.html)
 - [github.com/streadway/amqp is deprecated](go.module.github.com.streadway.amqp.deprecated.html)
 - [go.opentelemetry.io/otel/exporters/zipkin is deprecated](go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated.html)
 - [Go 1.20 and older are no longer supported](go.runtime.end-of-support-1.20-and-older.html)
-- [Go 1.21 is no longer supported](go.runtime.end-of-support-1.21.html)
-- [Go 1.22 is no longer supported](go.runtime.end-of-support-1.22.html)
 
 
 ## Data

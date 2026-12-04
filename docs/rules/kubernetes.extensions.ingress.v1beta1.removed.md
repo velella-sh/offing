@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.extensions.ingress.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.extensions.ingress.v1beta1.removed.html"
 image: "/assets/og/kubernetes.extensions.ingress.v1beta1.removed.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.extensions.ingress.v1beta1.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1
 | Date from the source | 2021-08-04 |
 | Replacement | networking.k8s.io/v1 Ingress, available since v1.19 |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2027-10-17 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.extensions.ingress.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -98,7 +98,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Ingress extensions/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

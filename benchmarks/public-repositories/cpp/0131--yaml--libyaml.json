@@ -35,22 +35,22 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/dist.yaml",
-      "line": 24,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
-        "note": "Reviewed at this commit: line 24 of .github/workflows/dist.yaml uses actions/upload-artifact@v2, a retired release of the artifact actions."
-      }
-    },
-    {
       "ruleId": "container.ubuntu.eol-20.04-and-older",
       "path": "pkg/docker/Dockerfile",
       "line": 1,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of pkg/docker/Dockerfile reads `FROM ubuntu:18.04`, an Ubuntu release line past its end-of-life."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/dist.yaml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 840b65c40675e2d06bf40405ad3f12dec7f35923, .github/workflows/dist.yaml:24 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

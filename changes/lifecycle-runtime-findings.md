@@ -1,0 +1,1 @@
+- Keep .NET source-only API rules and future Node.js retirement notices from producing unrelated runtime findings. (#1232)

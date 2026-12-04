@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dart.sdk.end-of-support-3.2.html"
 canonical_url: "https://velella.sh/offing/rules/dart.sdk.end-of-support-3.2.html"
 image: "/assets/og/dart.sdk.end-of-support-3.2.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/dart.sdk.end-of-support-3.2.json"
 ---
 
 # Dart 3.2 no longer receives security updates
 
-**End of support** as of 2024-02-15. Replacement: Dart 3.13 or later. Source: [Dart security policy](https://dart.dev/security).
+**End of support** as of 2024-02-15. Replacement: Dart 3.14 or later. Source: [Dart security policy](https://dart.dev/security).
 
 Check a version:
 
@@ -32,16 +32,16 @@ The Dart security policy commits security updates only for the most recent stabl
 | Component | `pkg:generic/dart` |
 | Affected versions | `vers:semver/>=3.2.0\|<3.3.0` |
 | Date from the source | 2024-02-15 |
-| Replacement | Dart 3.13 or later |
+| Replacement | Dart 3.14 or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-02-05 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `dart.sdk.end-of-support-3.2` |
 
 ## Sources
 
-- [Dart security policy](https://dart.dev/security) (accessed 2026-11-07)
-- [Dart changelog](https://dart.dev/changelog) (accessed 2026-11-07)
+- [Dart security policy](https://dart.dev/security) (accessed 2026-11-28)
+- [Dart changelog](https://dart.dev/changelog) (accessed 2026-11-28)
 
 ## Migration
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
       "headline": "Dart 3.2 no longer receives security updates — dates, impact, migration",
       "description": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.2 stopped being that release when Dart 3.3 shipped on 2024-02-15.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "dart",
@@ -154,7 +154,7 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
           "name": "What replaces pkg:generic/dart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dart 3.13 or later"
+            "text": "Dart 3.14 or later"
           }
         },
         {

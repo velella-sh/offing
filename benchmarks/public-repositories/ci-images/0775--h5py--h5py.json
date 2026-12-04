@@ -21,6 +21,36 @@
         "kind": "maintainer-review",
         "note": "Read azure-pipelines.yml:28 at this commit: `vmImage: ubuntu-22.04` selects the 04 hosted image."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/build_wheels.yml",
+      "line": 100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f5918a1cf81cfac6656c77083f0d255fd985f625, .github/workflows/build_wheels.yml:100 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/lowlevel-api-docs.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f5918a1cf81cfac6656c77083f0d255fd985f625, .github/workflows/lowlevel-api-docs.yml:39 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/build_wheels.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f5918a1cf81cfac6656c77083f0d255fd985f625, .github/workflows/build_wheels.yml:49 reads `python-version: 3.13`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

@@ -13,7 +13,9 @@
     {
       "title": "RubyGems: json 2.17.1.1 is yanked",
       "url": "https://rubygems.org/gems/json/versions/2.17.1.1",
-      "accessedAt": "2026-10-18"
+      "accessedAt": "2026-10-18",
+      "archiveUrl": "https://web.archive.org/web/20261018000000/https://rubygems.org/gems/json/versions/2.17.1.1",
+      "archivedAt": "2026-10-18"
     }
   ],
   "provenance": {

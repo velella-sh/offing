@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: "actions/setup-node@v4" # old runtime
       - uses: actions/cache@v4.2.0
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v5
       - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v4.1.1
 `;
 
@@ -42,7 +42,7 @@ test("fix prints a patch that git apply accepts and writes nothing", async () =>
   assert.match(stdout, /\+      - uses: actions\/checkout@v5\n/);
   assert.match(stdout, /\+      - uses: "actions\/setup-node@v5" # old runtime\n/);
   assert.match(stdout, /\+      - uses: actions\/cache@v5\n/);
-  assert.match(stdout, /\+      - uses: actions\/upload-artifact@v7\n/);
+  assert.match(stdout, /\+      - uses: actions\/upload-artifact@v6\n/);
   assert.doesNotMatch(stdout, /^\+.*0123456789abcdef/m);
   assert.equal(await readFile(join(root, ".github", "workflows", "ci.yml"), "utf8"), WORKFLOW);
 

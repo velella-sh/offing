@@ -84,6 +84,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 24 of .github/workflows/release-verify.yaml reads `- uses: actions/setup-python@v5`, a release the GitHub Actions rule github-actions.setup-python.node20 covers."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yaml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 760766f9d968cef10a1e76ffdc1f82ea92f9028f, .github/workflows/ci.yaml:45 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yaml",
+      "line": 207,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 760766f9d968cef10a1e76ffdc1f82ea92f9028f, .github/workflows/ci.yaml:207 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-alpine.eol-3.20-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-alpine.eol-3.20-and-older.html"
 image: "/assets/og/container.host-alpine.eol-3.20-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.host-alpine.eol-3.20-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ Alpine Linux 3.20, the newest release this range covers, stopped receiving secur
 | Date from the source | 2026-04-01 |
 | Replacement | Alpine Linux 3.21 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.host-alpine.eol-3.20-and-older` |
 
 ## Sources
 
-- [Alpine Linux releases](https://alpinelinux.org/releases/) (accessed 2026-10-30)
+- [Alpine Linux releases](https://alpinelinux.org/releases/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -64,6 +64,13 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ## Related
 
+### Other versions of this product
+
+- [Alpine Linux 3.21 main repository support ended](container.host-alpine.end-of-support-3.21.html)
+- [Alpine 3.22 main support ends](container.host-alpine.eol-3.22.html)
+- [Alpine 3.23 main support ends](container.host-alpine.eol-3.23.html)
+- [Alpine 3.24 main support ends](container.host-alpine.eol-3.24.html)
+
 ### Same ecosystem
 
 - [Alpine Linux image release lines 3.20 and older are end-of-life](container.alpine.eol-3.20-and-older.html)
@@ -73,7 +80,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -92,7 +99,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Alpine Linux 3.20 and older are end-of-life — dates, impact, migration",
       "description": "Alpine Linux 3.20, the newest release this range covers, stopped receiving security updates on 2026-04-01; older release branches ended earlier. Each branch is supported for about two years.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",

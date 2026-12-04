@@ -8,7 +8,7 @@
   "response": {
     "schemaVersion": "offing.stack-context.v1",
     "asOf": "<current day>",
-    "dataDate": "2026-11-11",
+    "dataDate": "2026-12-04",
     "status": "known",
     "components": [
       {
@@ -18,12 +18,30 @@
         "status": "known",
         "endOfLife": "2026-04-30",
         "ruleId": "nodejs.runtime.eol-20",
-        "source": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
         "supportedVersions": [
           {
             "version": "22",
             "endOfLife": "2027-04-30",
             "ruleId": "nodejs.runtime.eol-22",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+          },
+          {
+            "version": "24",
+            "endOfLife": "2028-04-30",
+            "ruleId": "nodejs.runtime.eol-24",
+            "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
+          },
+          {
+            "version": "26",
+            "endOfLife": "2029-04-30",
+            "ruleId": "nodejs.runtime.eol-26",
+            "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
+          },
+          {
+            "version": "27",
+            "endOfLife": "2030-04-30",
+            "ruleId": "nodejs.runtime.eol-27",
             "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
           }
         ]

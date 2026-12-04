@@ -19,7 +19,7 @@ offing check pkg:docker/library/traefik
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Traefik image release lines 3.6 and older are end-of-life](../rules/container.traefik.eol-3.6-and-older.html) | End of life | 2026-08-16 | `vers:semver/<3.7.0` | [Traefik release policy (vendor)](https://doc.traefik.io/traefik/deprecation/releases) |
+| [Traefik image release lines 3.6 and older are end-of-life](../rules/container.traefik.eol-3.6-and-older.html) | End of life | 2026-08-16 | `vers:semver/<3.7.0` | [Traefik release policy (vendor)](https://doc.traefik.io/traefik/deprecation/releases), [Docker Official Image tags for traefik](https://github.com/docker-library/official-images/blob/master/library/traefik) |
 
 ## Data
 

@@ -1,3 +1,4 @@
+import { RUNTIME_RELEASE_LINES } from "../runtime-release-lines.js";
 import { defineCodemod } from "./kit/define.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
@@ -5,7 +6,7 @@ import { isAbsolute, relative, resolve } from "node:path";
 import semver from "semver";
 
 import { renderDiff } from "../agent-instructions.js";
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { declarationOffset, parsePackageManifest } from "../detectors/npm/manifest.js";
@@ -105,7 +106,7 @@ interface Targets {
 /**
  * Moves an exact Node.js or Python pin past every runtime rule that covers it. A Node.js pin goes to the lowest line
  * at or above it that no runtime rule covers, so it never stops on a line another rule reports (including a scheduled
- * end of life); Python goes to the highest end-of-life bound. It handles version files and a literal
+ * end of life with an explicit newer replacement); Python goes to the highest end-of-life bound. It handles version files and a literal
  * `engines.node` pin or single lower bound. A finding it
  * cannot rewrite is reported through `refuse` with the reason.
  */
@@ -151,9 +152,12 @@ function runtimeTargets(findings: readonly Finding[], refuse: Refuse | undefined
 export function runtimeTarget(result: ScanResult): (runtime: Runtime, value: string) => Promise<string | undefined> {
   let covered: Promise<Set<number>> | undefined;
   let python: Promise<string | undefined> | undefined;
+  const day = result.asOf ?? result.scannedAt.slice(0, 10);
   return async (runtime, value) => {
-    if (runtime === "node") return nextSupportedNode(await (covered ??= coveredNodeMajors()), value);
-    return (python ??= lowestSupportedPython(result.asOf ?? result.scannedAt.slice(0, 10)));
+    if (runtime === "node") return nextSupportedNode(await (covered ??= coveredNodeMajors()), value, day);
+    const target = await (python ??= lowestSupportedPython(day));
+    const current = semver.coerce(value);
+    return target && current && semver.lt(current, `${target}.0`) ? target : undefined;
   };
 }
 
@@ -245,7 +249,9 @@ async function coveredNodeMajors(): Promise<Set<number>> {
     if (!rule.id.startsWith("nodejs.runtime.")) continue;
     const range = NODE_MAJOR_RANGE.exec(rule.vers);
     if (range) {
-      covered.add(Number.parseInt(required(range[1], "node major range floor"), 10));
+      const major = Number.parseInt(required(range[1], "node major range floor"), 10);
+      const replacement = /^Node\.js (\d+)\b/.exec(rule.replacement ?? "")?.[1];
+      if (rule.event !== "scheduled-end-of-life" || Number(replacement) > major) covered.add(major);
       continue;
     }
     const below = NODE_BELOW_MAJOR.exec(rule.vers);
@@ -256,13 +262,14 @@ async function coveredNodeMajors(): Promise<Set<number>> {
   return covered;
 }
 
-/** The lowest Node.js major at or above `value` that no runtime rule covers, so a second pass has nothing left to move. */
-function nextSupportedNode(covered: Set<number>, value: string): string | undefined {
+/** The lowest already released Node.js major at or above `value` that no runtime rule covers. */
+function nextSupportedNode(covered: Set<number>, value: string, day: string): string | undefined {
   const major = Number.parseInt(value.replace(/^v/, ""), 10);
   if (!Number.isInteger(major)) return undefined;
   let next = major;
   while (covered.has(next)) next += 1;
-  return String(next);
+  const release = RUNTIME_RELEASE_LINES.node[String(next)];
+  return next > major && release && release[0] <= day && day < release[1] ? String(next) : undefined;
 }
 
 /** The lowest Python line that no ended runtime rule covers on `day`: the highest `<3.11` bound among them, here `3.11`. */

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.amazon-eks.1-30-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.amazon-eks.1-30-and-older.html"
 image: "/assets/og/kubernetes.amazon-eks.1-30-and-older.svg"
-review_date: "2026-11-03"
-last_modified_at: "2026-11-03"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.amazon-eks.1-30-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ The Amazon EKS release calendar no longer lists 1.30 or earlier: each passed its
 | Date from the source | The source gives no day |
 | Replacement | Amazon EKS 1.35 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-03 by arminazimi |
-| Review due | 2027-11-03 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.amazon-eks.1-30-and-older` |
 
 ## Sources
 
-- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-11-03)
+- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "EKS 1.30 and earlier clusters are past end of extended support — dates, impact, migration",
       "description": "The Amazon EKS release calendar no longer lists 1.30 or earlier: each passed its end of extended support, after which Amazon EKS upgrades the control plane on its own to the oldest version still in…",
       "inLanguage": "en",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "kubernetes",

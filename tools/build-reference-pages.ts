@@ -37,6 +37,8 @@ export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 const EVENT_LABELS: Record<RegistryV2Rule["event"], string> = {
   deprecated: "Deprecated",
   "end-of-support": "End of support",
+  "end-of-active-support": "End of active support",
+  "end-of-extended-support": "End of extended support",
   "end-of-life": "End of life",
   removed: "Removed",
   "scheduled-end-of-life": "Scheduled end of life",
@@ -123,7 +125,11 @@ function requirements(requires: NonNullable<RegistryV2Rule["requires"]>): string
 }
 
 /** The page title: the rule's own title (which names the product and version) plus what the page offers. */
-export const pageTitle = (rule: RegistryV2Rule) => `${rule.title} — dates, impact, migration`;
+export function pageTitle(rule: RegistryV2Rule, catalog: readonly RegistryV2Rule[] = []): string {
+  const duplicate = catalog.some((peer) => peer.id !== rule.id && peer.title === rule.title);
+  const versions = duplicate ? ` (${rule.vers.slice(rule.vers.indexOf("/") + 1)})` : "";
+  return `${rule.title}${versions} — dates, impact, migration`;
+}
 
 /** A short description for search results: the summary, cut at a sentence or word boundary. */
 function description(rule: RegistryV2Rule): string {
@@ -208,7 +214,7 @@ export function faqMainEntity(rule: RegistryV2Rule): Array<{
 }
 
 /** schema.org metadata for a rule page, so search engines and agents can read it as data. */
-function jsonLd(rule: RegistryV2Rule, url: string): unknown {
+function jsonLd(rule: RegistryV2Rule, url: string, title: string): unknown {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -217,7 +223,7 @@ function jsonLd(rule: RegistryV2Rule, url: string): unknown {
         "@id": url,
         url,
         mainEntityOfPage: url,
-        headline: pageTitle(rule),
+        headline: title,
         description: description(rule),
         inLanguage: "en",
         dateModified: rule.provenance.reviewedAt,
@@ -302,9 +308,10 @@ export function renderRulePage(
   catalog: readonly RegistryV2Rule[] = [],
 ): string {
   const reviewDue = addDays(rule.provenance.reviewedAt, maxReviewAgeDays);
+  const title = pageTitle(rule, catalog);
   const lines: string[] = [
     "---",
-    `title: ${yaml(pageTitle(rule))}`,
+    `title: ${yaml(title)}`,
     `description: ${yaml(description(rule))}`,
     "layout: doc",
     `permalink: ${yaml(rulePagePath(rule.id))}`,
@@ -400,7 +407,7 @@ export function renderRulePage(
     `This page is generated from [\`registry/${rule.ecosystem}.json\`](${dataUrl(rule.ecosystem)}), rule \`${rule.id}\`, in the \`${REGISTRY_V2_SCHEMA_VERSION}\` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.`,
     "",
     '<script type="application/ld+json">',
-    scriptJson(jsonLd(rule, url)),
+    scriptJson(jsonLd(rule, url, title)),
     "</script>",
     "",
   );

@@ -11,15 +11,20 @@
   "replacement": "Spring Boot 4.1.x",
   "sources": [
     {
-      "title": "Spring Boot support policy",
-      "url": "https://spring.io/projects/spring-boot#support",
-      "accessedAt": "2026-10-25"
+      "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
+      "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "title": "Spring Boot 4.1 support dates",
+      "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "accessedAt": "2026-12-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-25",
-    "reviewedAt": "2026-10-25",
-    "reviewer": "Aaqibhafeezkhan"
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [
@@ -29,7 +34,7 @@
     "steps": [
       {
         "id": "upgrade-to-spring-boot-3",
-        "title": "Upgrade to a supported 3.x baseline first",
+        "title": "Upgrade through Spring Boot 3.x in stages",
         "instructions": "Follow the official Spring Boot 3 migration guide, move to Java 17 or later, and migrate Java EE javax APIs to their Jakarta equivalents where required.",
         "targets": "declaration"
       },

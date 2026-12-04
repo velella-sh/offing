@@ -73,7 +73,7 @@
       "path": "examples/codemods/dockerfile-legacy/before.Dockerfile"
     },
     {
-      "fingerprint": "daa4772383f6a1fde676b771f40c06b3fd942b63aea3a7ccea2180c00f36de11",
+      "fingerprint": "0765456572ef2a4bdf9fbda344c2e3ae3d94ce7395c070590e170cbc97ec257b",
       "ruleId": "container.mysql.eol-8.0-and-older",
       "path": "examples/gallery/database/compose.yaml"
     },
@@ -209,6 +209,14 @@
       "fingerprint": "97639c614eb8cc1bbf024766927bdf770b07946a6bf2006c7e5766e7f3f692a0",
       "ruleId": "dotnet.package.windowsazure-storage.deprecated",
       "path": "examples/gallery/dotnet/central/Directory.Packages.props"
+    },
+    {
+      "fingerprint": "a2f612ab209b0963bf2702b64eb45c52e6c96f8c1444837f6d52c18342eae5ec",
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "examples/drift/dotnet/global.json",
+      "owner": "examples",
+      "reason": "Intentional release declaration in the example used to show drift.",
+      "expires": "2027-12-04"
     },
     {
       "fingerprint": "429eae789ab1c292601abb4ac3d6ca1048ca0adcea3998b2af810c4195545111",
@@ -490,6 +498,54 @@
       "expires": "2027-04-30"
     },
     {
+      "fingerprint": "be42f9def7bc45060926de5b7215bfcffee6e4a60608dab86365f9e310a10fbc",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/action-conformance.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
+      "fingerprint": "1320c88e89b4410567225d15f5f54a07631b9a71912773891536a98daaf66799",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/first-minute.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
+      "fingerprint": "e2968c4e37d8e783380e889086b80682fdd4a2a72af135a3c0f42880754bca9c",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/package-smoke.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
+      "fingerprint": "b878611ac80e2ef972ef571a6649830841afb597b483e0442c77d35f9f24b8a2",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release-pack.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
+      "fingerprint": "11eac43c3caf827bd388da6401bdc14013eb9dfbf034912c179d70356e54b8ad",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release-verify.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
+      "fingerprint": "9cbbdb9810a013e1204a3b9ec703cd25854166c4b31078afd2b76e96217e158b",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yml",
+      "owner": "ci",
+      "reason": "The workflow exercises Offing on the supported Node.js 24 LTS line.",
+      "expires": "2028-04-30"
+    },
+    {
       "fingerprint": "396e4d6f05aa27d2f4e52f94563016e21388e49897e8cd6e9d3062d168cd7e58",
       "ruleId": "php.runtime.eol-7.4",
       "path": "examples/gallery/php/.php-version"
@@ -510,6 +566,22 @@
       "path": "examples/gallery/php/composer.lock"
     },
     {
+      "fingerprint": "60956490dc052c2b6b36d0f90b8b65478e5572af21d4b2c0e93229a1b8aa2497",
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "examples/drift/php/.php-version",
+      "owner": "examples",
+      "reason": "Intentional release declaration in the example used to show drift.",
+      "expires": "2027-12-04"
+    },
+    {
+      "fingerprint": "5ba7da729775aee62d590665a6a34cb43c861ec22e8d6e00981086cbbfcd3b70",
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "examples/drift/php/.tool-versions",
+      "owner": "examples",
+      "reason": "Intentional release declaration in the example used to show drift.",
+      "expires": "2027-12-04"
+    },
+    {
       "fingerprint": "d153f01ac380b77922ae81a15a0f614eb6d7452c867112a8eba738849f50d218",
       "ruleId": "ruby.runtime.eol-3.2",
       "path": "examples/gallery/ruby/.ruby-version"
@@ -528,6 +600,14 @@
       "fingerprint": "ae406b5055f8cfed7f0740e25f4cd2345bb2f8db37e08855a066f742e8d1f013",
       "ruleId": "ruby.runtime.eol-3.2",
       "path": "examples/gallery/ruby/Gemfile.lock"
+    },
+    {
+      "fingerprint": "77535b6aeab04bf018c38a7e4bafa9e8b78f20cddd32182bb35b9a2623479123",
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": "examples/drift/ruby/.ruby-version",
+      "owner": "examples",
+      "reason": "Intentional release declaration in the example used to show drift.",
+      "expires": "2027-12-04"
     },
     {
       "fingerprint": "1f67ac6e0a42c7cdc9a1bd18bf2b9b33ca907692b80c3dfef88b726fb8b96799",

@@ -95,15 +95,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/release.yml",
-      "line": 133,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed line 133 of .github/workflows/release.yml at this commit: `uses: actions/cache@v2`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
-      }
-    },
-    {
       "ruleId": "github-actions.login-action.node20",
       "path": ".github/workflows/release.yml",
       "line": 140,
@@ -155,6 +146,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.15`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.15 line is older than both and receives no security fixes."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/release.yml",
+      "line": 133,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At ab648d6f0c618c690a7a79948a7ebd686e1cdafc, .github/workflows/release.yml:133 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

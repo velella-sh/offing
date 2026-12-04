@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-ubuntu.extended-support-22.04",
+  "ecosystem": "container",
+  "purl": "pkg:generic/ubuntu",
+  "affectedVersions": "vers:semver/>=22.0.0|<22.10.0",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Ubuntu 22.04 LTS extended support ends on 2037-05-31",
+  "summary": "Ubuntu 22.04 LTS receives Extended Security Maintenance through May 2032 and Legacy add-on coverage through May 2037 via Ubuntu Pro.",
+  "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
+  "deadline": "2037-05-31",
+  "sources": [
+    {
+      "title": "Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

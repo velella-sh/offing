@@ -1,12 +1,12 @@
 ---
 title: "MySQL image release lines 8.0 and older are past end-of-life — dates, impact, migration"
-description: "Oracle lists MySQL 8.0 and 5.7 as covered only by Sustaining Support, which means no new fixes."
+description: "Oracle moved the listed MySQL release lines to Sustaining Support, which does not include new fixes or security updates."
 layout: doc
 permalink: "/rules/container.mysql.eol-8.0-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.mysql.eol-8.0-and-older.html"
 image: "/assets/og/container.mysql.eol-8.0-and-older.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/container.mysql.eol-8.0-and-older.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:docker/library/mysql
 ```
 
-Oracle lists MySQL 8.0 and 5.7 as covered only by Sustaining Support, which means no new fixes. The mysql.com end-of-life notice refuses automated requests (HTTP 403), so it can only be reviewed by hand.
+Oracle moved the listed MySQL release lines to Sustaining Support, which does not include new fixes or security updates.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,14 @@ Oracle lists MySQL 8.0 and 5.7 as covered only by Sustaining Support, which mean
 | Date from the source | 2026-04-21 |
 | Replacement | A mysql image on a supported release such as the 8.4 LTS line |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-11-07 (365 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent |
+| Review due | 2027-12-03 (365 days after the last review) |
 | Rule ID | `container.mysql.eol-8.0-and-older` |
 
 ## Sources
 
-- [MySQL end-of-life notice](https://www.mysql.com/support/eol-notice.html) (accessed 2026-11-07)
+- [MySQL end-of-life notice](https://www.mysql.com/support/eol-notice.html) (accessed 2026-12-03)
+- [Docker Official Image tags for mysql](https://github.com/docker-library/official-images/blob/master/library/mysql) (accessed 2026-12-03)
 
 ## Migration
 
@@ -74,7 +75,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -91,9 +92,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.mysql.eol-8.0-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.mysql.eol-8.0-and-older.html",
       "headline": "MySQL image release lines 8.0 and older are past end-of-life — dates, impact, migration",
-      "description": "Oracle lists MySQL 8.0 and 5.7 as covered only by Sustaining Support, which means no new fixes.",
+      "description": "Oracle moved the listed MySQL release lines to Sustaining Support, which does not include new fixes or security updates.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-03",
       "keywords": [
         "end-of-life",
         "container",
@@ -109,6 +110,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "MySQL end-of-life notice",
           "url": "https://www.mysql.com/support/eol-notice.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for mysql",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/mysql"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

@@ -1,4 +1,4 @@
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { analyzeSourceUsage } from "../source-usage.js";

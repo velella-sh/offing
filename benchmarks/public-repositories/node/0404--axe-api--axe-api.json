@@ -264,6 +264,106 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 5 of packages/integrations/composes/docker-compose.postgres14.yml reads `image: postgres:14`. PostgreSQL 14 reaches the end of its support on 2026-11-12. The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes. A database image tag or managed engine_version on this line will then run unsupported software. Source: https://www.postgresql.org/support/versioning/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-15",
+      "path": "packages/integrations/composes/docker-compose.postgres15.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, packages/integrations/composes/docker-compose.postgres15.yml:5 reads `image: postgres:15`. PostgreSQL 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/test-integration-full.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/test-integration-full.yml:25 reads `node-version: [24.x, 26.x]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tests.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/tests.yml:14 reads `node-version: [24.x, 26.x]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/auto-tag.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/auto-tag.yml:19 reads `node-version: 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/npm-release-publish.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/npm-release-publish.yml:17 reads `node-version: 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/test-integration-full.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/test-integration-full.yml:25 reads `node-version: [24.x, 26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/test-integration.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/test-integration.yml:14 reads `node-version: [26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/test-integration.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/test-integration.yml:39 reads `node-version: [26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/tests.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/tests.yml:14 reads `node-version: [24.x, 26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/tests.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/tests.yml:34 reads `node-version: [26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
     }
   ]
 }

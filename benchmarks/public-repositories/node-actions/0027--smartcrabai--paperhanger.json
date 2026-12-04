@@ -57,6 +57,36 @@
         "kind": "maintainer-review",
         "note": "Read .mise.toml:64 at the pinned commit: `java = \"26.0.1\"`. Oracle's roadmap places the end of Premier Support for Java 26 in September 2026 (https://www.oracle.com/java/technologies/java-se-support-roadmap.html)."
       }
+    },
+    {
+      "ruleId": "deno.runtime.lts-2-9.scheduled-end-of-support",
+      "path": ".mise.toml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+        "note": "At 2bb7ab4c344692f8549aef8441edafc9af614450, .mise.toml:70 reads `deno = \"2.9.3\"`. Deno LTS 2.9 maintenance ends on 2027-01-31 (deadline 2027-01-31)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.5",
+      "path": ".mise.toml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At 2bb7ab4c344692f8549aef8441edafc9af614450, .mise.toml:68 reads `php = \"8.5.8\"`. PHP 8.5 reaches end of security support on 2029-12-31 (deadline 2029-12-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".mise.toml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2bb7ab4c344692f8549aef8441edafc9af614450, .mise.toml:48 reads `python = \"3.14.6\"`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

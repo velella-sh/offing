@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.golang.eol-1.25-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.golang.eol-1.25-and-older.html"
 image: "/assets/og/container.golang.eol-1.25-and-older.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/container.golang.eol-1.25-and-older.json"
 ---
 
@@ -34,13 +34,14 @@ These Go release lines no longer receive fixes from the vendor.
 | Date from the source | 2026-08-19 |
 | Replacement | A golang image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-03 (365 days after the last review) |
 | Rule ID | `container.golang.eol-1.25-and-older` |
 
 ## Sources
 
-- [Go release policy (vendor)](https://go.dev/doc/devel/release#policy) (accessed 2026-10-20)
+- [Go release policy (vendor)](https://go.dev/doc/devel/release#policy) (accessed 2026-12-03)
+- [Docker Official Image tags for golang](https://github.com/docker-library/official-images/blob/master/library/golang) (accessed 2026-12-03)
 
 ## Migration
 
@@ -74,7 +75,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -93,7 +94,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Go image release lines 1.25 and older are end-of-life — dates, impact, migration",
       "description": "These Go release lines no longer receive fixes from the vendor.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-03",
       "keywords": [
         "end-of-life",
         "container",
@@ -109,6 +110,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Go release policy (vendor)",
           "url": "https://go.dev/doc/devel/release#policy"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for golang",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/golang"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

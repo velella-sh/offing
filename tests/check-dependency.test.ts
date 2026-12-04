@@ -23,7 +23,7 @@ const rule = (
   summary: `Summary ${id}.`,
   severity,
   sources: [{ title: "Source", url: "https://example.com/source" }],
-  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "test" },
+  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "test", method: "manual" },
   ...extra,
 });
 

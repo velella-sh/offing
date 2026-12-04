@@ -120,6 +120,46 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 40."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At a2b3ee0f06658514292c04fa8d27ed1c9132984b, tox.ini:2 reads `envlist = py{38,39,310,311,312,313}-dj{22,31,32,42,50,52,60}`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At a2b3ee0f06658514292c04fa8d27ed1c9132984b, tox.ini:2 reads `envlist = py{38,39,310,311,312,313}-dj{22,31,32,42,50,52,60}`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At a2b3ee0f06658514292c04fa8d27ed1c9132984b, .github/workflows/test.yml:16 reads `python-version: \"3.13\"`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At a2b3ee0f06658514292c04fa8d27ed1c9132984b, tox.ini:2 reads `envlist = py{38,39,310,311,312,313}-dj{22,31,32,42,50,52,60}`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

@@ -230,15 +230,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/docker.yml",
-      "line": 85,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 85 of .github/workflows/docker.yml reads `uses: actions/upload-artifact@v4`, which github-actions.upload-artifact.retired reports."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/docker.yml",
       "line": 96,
@@ -299,24 +290,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 143 of .github/workflows/docker.yml reads `uses: docker/build-push-action@v6`, which github-actions.build-push-action.node20 reports."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/docker.yml",
-      "line": 164,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 164 of .github/workflows/docker.yml reads `uses: actions/upload-artifact@v4`, which github-actions.upload-artifact.retired reports."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/docker.yml",
-      "line": 178,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 178 of .github/workflows/docker.yml reads `uses: actions/download-artifact@v4`, which github-actions.download-artifact.retired reports."
       }
     },
     {
@@ -551,6 +524,46 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/lint.yml:22 at this commit: `node-version: 20.x`; the setup-node version (read directly or from the matrix key it names) is a Node.js release line past end of life."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/docker.yml",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 879c568a2ce55b0462651fa580de7f65faae026c, .github/workflows/docker.yml:178 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/docker.yml",
+      "line": 85,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 879c568a2ce55b0462651fa580de7f65faae026c, .github/workflows/docker.yml:85 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/docker.yml",
+      "line": 164,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 879c568a2ce55b0462651fa580de7f65faae026c, .github/workflows/docker.yml:164 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 256,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 879c568a2ce55b0462651fa580de7f65faae026c, package.json:256 reads `\"uuid\": \"^8.3.2\",`. uuid 10 and earlier are deprecated."
       }
     }
   ]

@@ -132,7 +132,7 @@ test("mix.exs package constraints match only rules that cover every version", as
       summary: "Old line.",
       severity: "high",
       sources: [{ title: "Example", url: "https://example.com/example" }],
-      provenance: { observedAt: "2026-10-26", reviewedAt: "2026-10-26", reviewer: "test" },
+      provenance: { observedAt: "2026-10-26", reviewedAt: "2026-10-26", reviewer: "test", method: "manual" },
     },
     {
       id: "elixir.package.example.all",
@@ -144,7 +144,7 @@ test("mix.exs package constraints match only rules that cover every version", as
       summary: "Retired.",
       severity: "high",
       sources: [{ title: "Example", url: "https://example.com/example" }],
-      provenance: { observedAt: "2026-10-26", reviewedAt: "2026-10-26", reviewer: "test" },
+      provenance: { observedAt: "2026-10-26", reviewedAt: "2026-10-26", reviewer: "test", method: "manual" },
     },
   ]);
   const root = await repository({

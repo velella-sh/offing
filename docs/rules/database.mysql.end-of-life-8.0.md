@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.mysql.end-of-life-8.0.html"
 canonical_url: "https://velella.sh/offing/rules/database.mysql.end-of-life-8.0.html"
 image: "/assets/og/database.mysql.end-of-life-8.0.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.mysql.end-of-life-8.0.json"
 ---
 
@@ -34,14 +34,15 @@ MySQL 8.0 reached end of life on 2026-04-30 and no longer receives security or b
 | Date from the source | 2026-04-30 |
 | Replacement | MySQL 8.4 LTS or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-02-05 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.mysql.end-of-life-8.0` |
 
 ## Sources
 
-- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-07)
-- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-07)
+- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-28)
+- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-28)
+- [MySQL release retirement and upgrade notices](https://www.mysql.com/support/eol-notice.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -102,7 +103,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "MySQL 8.0 is end-of-life — dates, impact, migration",
       "description": "MySQL 8.0 reached end of life on 2026-04-30 and no longer receives security or bug fixes from Oracle.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "database",
@@ -123,6 +124,11 @@ This page is generated from [`registry/database.json`](https://github.com/velell
           "@type": "CreativeWork",
           "name": "endoflife.date: MySQL",
           "url": "https://endoflife.date/mysql"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/database.json",

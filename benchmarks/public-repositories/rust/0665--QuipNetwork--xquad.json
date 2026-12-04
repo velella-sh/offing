@@ -3,5 +3,16 @@
   "commit": "b997b0943923bf9e2932075fb149289614dd43fd",
   "ecosystem": "rust",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "rust.toolchain.end-of-support-1.99-and-older",
+      "path": "rust-toolchain.toml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.rust-lang.org/policies/security",
+        "note": "At b997b0943923bf9e2932075fb149289614dd43fd, rust-toolchain.toml:24 reads `channel    = \"1.99.0\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
+      }
+    }
+  ]
 }

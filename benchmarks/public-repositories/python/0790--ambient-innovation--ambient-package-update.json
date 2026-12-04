@@ -3,5 +3,26 @@
   "commit": "39090b5b2a46e533491dd3535b4a6b31124a6d02",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/quality-gate.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 39090b5b2a46e533491dd3535b4a6b31124a6d02, .github/workflows/quality-gate.yml:15 reads `python-version: \"3.14\"`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/release.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 39090b5b2a46e533491dd3535b4a6b31124a6d02, .github/workflows/release.yml:40 reads `python-version: \"3.14\"`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    }
+  ]
 }

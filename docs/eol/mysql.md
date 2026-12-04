@@ -19,8 +19,8 @@ offing check pkg:generic/mysql
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [MySQL 8.0 is end-of-life](../rules/database.mysql.end-of-life-8.0.html) | End of life | 2026-04-30 | `vers:semver/>=8.0.0\|<8.1.0` | [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html), [endoflife.date: MySQL](https://endoflife.date/mysql) |
-| [MySQL 5.7 is end-of-life](../rules/database.mysql.end-of-life-5.7.html) | End of life | 2023-10-31 | `vers:semver/>=5.7.0\|<5.8.0` | [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html), [endoflife.date: MySQL](https://endoflife.date/mysql) |
+| [MySQL 8.0 is end-of-life](../rules/database.mysql.end-of-life-8.0.html) | End of life | 2026-04-30 | `vers:semver/>=8.0.0\|<8.1.0` | [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html), [endoflife.date: MySQL](https://endoflife.date/mysql), [MySQL release retirement and upgrade notices](https://www.mysql.com/support/eol-notice.html) |
+| [MySQL 5.7 is end-of-life](../rules/database.mysql.end-of-life-5.7.html) | End of life | 2023-10-31 | `vers:semver/>=5.7.0\|<5.8.0` | [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html), [endoflife.date: MySQL](https://endoflife.date/mysql), [MySQL release retirement and upgrade notices](https://www.mysql.com/support/eol-notice.html) |
 
 ## Data
 

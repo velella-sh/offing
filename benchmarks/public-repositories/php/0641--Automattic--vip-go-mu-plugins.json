@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read prometheus/composer.json:14 at this commit: `\"php\": \"7.4\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "composer.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At c7f91421d46614405969627ba671f33e14c9792a, composer.json:16 reads `\"php\": \"8.2\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
+      }
     }
   ]
 }

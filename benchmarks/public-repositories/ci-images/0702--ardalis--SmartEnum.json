@@ -50,24 +50,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 48,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build.yml:48 at this commit: `uses: actions/upload-artifact@v4` is a `uses:` declaration of upload-artifact; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build.yml:63 at this commit: `uses: actions/upload-artifact@v4` is a `uses:` declaration of upload-artifact; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish-autofixture.yml",
       "line": 14,
@@ -614,6 +596,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read test/Directory.Build.props:3 at this commit: `<TargetFrameworks>net7.0;net6.0;net8.0;</TargetFrameworks>` targets .NET 8.0, which Microsoft no longer supports."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At e06da550950b347f0ee47b1ec370a7416e79b030, .github/workflows/build.yml:48 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At e06da550950b347f0ee47b1ec370a7416e79b030, .github/workflows/build.yml:63 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

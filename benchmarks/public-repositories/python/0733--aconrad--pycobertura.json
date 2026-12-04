@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build-and-test-pycobertura.yml",
-      "line": 36,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/build-and-test-pycobertura.yml:36, which holds `uses: actions/upload-artifact@v4`; it matches the declared range of registry rule github-actions.upload-artifact.retired, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "python.runtime.eol-3.9-and-older",
       "path": "setup.cfg",
       "line": 31,
@@ -74,6 +65,76 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/build-and-test-pycobertura.yml line 14."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/build-and-test-pycobertura.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, .github/workflows/build-and-test-pycobertura.yml:36 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/build-and-test-pycobertura.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, .github/workflows/build-and-test-pycobertura.yml:14 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, tox.ini:3 reads `envlist = py39, py310, py311, py312, py313, pep8, black`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/build-and-test-pycobertura.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, .github/workflows/build-and-test-pycobertura.yml:14 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, tox.ini:3 reads `envlist = py39, py310, py311, py312, py313, pep8, black`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/build-and-test-pycobertura.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, .github/workflows/build-and-test-pycobertura.yml:14 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 033b82157f29fa811f7f5eac06a30f8849aa305c, tox.ini:3 reads `envlist = py39, py310, py311, py312, py313, pep8, black`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
     }
   ]

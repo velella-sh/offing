@@ -49,7 +49,7 @@ const rule: RegistryV2Rule = {
   deadline: "2026-01-01",
   replacement: "Node.js 22",
   sources: [{ title: "Policy", url: evidence, accessedAt: "2025-12-01" }],
-  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test" },
+  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test", method: "manual" },
 };
 
 const ajv = new Ajv2020({ strict: false });

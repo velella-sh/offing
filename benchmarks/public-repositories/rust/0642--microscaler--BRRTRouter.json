@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.10 to actions/setup-python at .github/workflows/dependabot-automerge.yml line 46."
       }
+    },
+    {
+      "ruleId": "rust.toolchain.end-of-support-1.99-and-older",
+      "path": "rust-toolchain.toml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.rust-lang.org/policies/security",
+        "note": "At 4f10fbb2f3b56522cce906fe3d648e733a7e1283, rust-toolchain.toml:5 reads `channel = \"1.99.0\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.maven.spring-boot.extended-support-2.4",
+  "ecosystem": "java",
+  "purl": "pkg:maven/org.springframework.boot/spring-boot",
+  "affectedVersions": "vers:maven/>=2.4.0|<2.5.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Spring Boot 2.4 commercial support ends on 2023-02-28",
+  "summary": "Commercial enterprise support for Spring Boot 2.4 ends on 2023-02-28.",
+  "replacement": "Spring Boot 4.1.x",
+  "deadline": "2023-02-28",
+  "sources": [
+    {
+      "title": "Spring Boot support policy",
+      "url": "https://spring.io/projects/spring-boot#support",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

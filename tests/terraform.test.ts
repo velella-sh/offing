@@ -69,7 +69,7 @@ function rule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
     severity: "high",
     replacement: "Terraform 1.15 or later",
     sources: [{ title: "Terraform releases", url: "https://github.com/hashicorp/terraform/releases" }],
-    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test" },
+    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

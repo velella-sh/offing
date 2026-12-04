@@ -23,6 +23,10 @@
     "supportedUntil": "2026-06-01",
     "alternatives": [
       {
+        "line": "24",
+        "supportedUntil": "2028-04-30"
+      },
+      {
         "line": "22",
         "supportedUntil": "2027-04-30"
       },
@@ -65,8 +69,11 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
-        "accessedAt": "2026-10-17"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+        "accessedAt": "2026-11-26",
+        "archiveUrl": "https://web.archive.org/web/20261017000000/https://github.com/nodejs/Release/blob/main/schedule.json",
+        "archivedAt": "2026-10-17",
+        "pointer": "/v25/end"
       }
     ],
     "message": "Write nodejs 25: the bundled data supports it until 2026-06-01. This covers only what Offing's data lists; it is not a statement about newer versions."

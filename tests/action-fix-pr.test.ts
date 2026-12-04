@@ -38,7 +38,7 @@ async function repositoryWithFinding(): Promise<{ root: string; remote: string }
   const root = await scratch("offing-fix-pr-");
   await mkdir(join(root, ".github", "workflows"), { recursive: true });
   await writeFile(join(root, ".github", "workflows", "ci.yml"), WORKFLOW);
-  await writeFile(join(root, "package.json"), JSON.stringify({ name: "demo", engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ name: "demo", engines: { node: ">=24" } }));
   git(root, ["init", "-q", "-b", "main"]);
   git(root, ["config", "user.email", "offing@example.com"]);
   git(root, ["config", "user.name", "Offing test"]);

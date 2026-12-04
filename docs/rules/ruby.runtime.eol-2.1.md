@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-2.1.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-2.1.html"
 image: "/assets/og/ruby.runtime.eol-2.1.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/ruby.runtime.eol-2.1.json"
 ---
 
@@ -34,13 +34,13 @@ The Ruby maintenance branches page marks Ruby 2.1 as eol: normal maintenance end
 | Date from the source | 2017-03-31 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-01-18 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-2.1` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-10-20)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -79,12 +79,16 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [Ruby 3.0 is end-of-life](ruby.runtime.eol-3.0.html)
 - [Ruby 3.1 is end-of-life](ruby.runtime.eol-3.1.html)
 - [Ruby 3.2 is end-of-life](ruby.runtime.eol-3.2.html)
+- [Ruby 3.3 reaches end-of-life on 2027-03-31](ruby.runtime.eol-3.3.html)
 
 ### Same ecosystem
 
 - [json 2.17.1.1 is yanked](ruby.gem.json.yanked-2.17.1.1.html)
 - [Rails 7.2 is end-of-life](ruby.gem.rails-7.2.end-of-life.html)
-- [Rails 8.0 security support is scheduled to end](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
+- [Rails 8.0 security support ended](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
+- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
 
 
 ## Data
@@ -103,7 +107,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 2.1 is end-of-life — dates, impact, migration",
       "description": "The Ruby maintenance branches page marks Ruby 2.1 as eol: normal maintenance ended on 2016-03-31 and the branch reached end-of-life on 2017-03-31.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "ruby",

@@ -3,5 +3,16 @@
   "commit": "561bc55e4aaf22f98c040611fd613994547b31bb",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.15",
+      "path": ".python-version",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 561bc55e4aaf22f98c040611fd613994547b31bb, .python-version:2 reads `3.15`. Python 3.15 reaches end-of-life in October 2031 (deadline 2031-10-31)."
+      }
+    }
+  ]
 }

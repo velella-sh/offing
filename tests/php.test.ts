@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,11 +72,13 @@ const packageRule = (id: string, name: string, vers: string): RegistryV2Rule => 
   severity: "high",
   replacement: "A maintained package",
   sources: [{ title: "Example lifecycle", url: "https://example.com/abandoned" }],
-  provenance: { observedAt: "2026-10-19", reviewedAt: "2026-10-19", reviewer: "test" },
+  provenance: { observedAt: "2026-10-19", reviewedAt: "2026-10-19", reviewer: "test", method: "manual" },
 });
 
 test("php passes detector conformance on every fixture", async () => {
-  const eol74 = (await committedRules()).find((rule) => rule.id === "php.runtime.eol-7.4")!;
+  const rules = await committedRules();
+  const eol83 = rules.find((rule) => rule.id === "php.runtime.eol-8.3")!;
+  const eol74 = rules.find((rule) => rule.id === "php.runtime.eol-7.4")!;
   const pin = (path: string, line: number, version: string, verb: "pins" | "requires" | "resolves") =>
     expected(eol74, path, line, `${path} ${verb} PHP ${version}. ${eol74.summary}`);
   await runDetectorConformance({
@@ -96,11 +99,24 @@ test("php passes detector conformance on every fixture", async () => {
   });
   await runDetectorConformance({
     detector: phpDetector,
-    fixtures: [
-      { name: "php negative", root: resolve(fixtures, "negative"), expectedFindings: [] },
-      { name: "php zero", root: resolve(fixtures, "zero"), expectedFindings: [] },
-    ],
+    fixtures: [{ name: "php negative", root: resolve(fixtures, "negative"), expectedFindings: [] }],
     checks: [determinismCheck, zeroFindingsCheck],
+  });
+  await runDetectorConformance({
+    detector: phpDetector,
+    fixtures: [
+      {
+        name: "php scheduled",
+        root: resolve(fixtures, "zero"),
+        expectedFindings: [
+          expected(eol83, ".php-version", 1, `.php-version pins PHP 8.3.12. ${eol83.summary}`),
+          expected(eol83, ".tool-versions", 2, `.tool-versions pins PHP 8.3.12. ${eol83.summary}`),
+          expected(eol83, "composer.json", 9, `composer.json pins PHP 8.3.12. ${eol83.summary}`),
+          expected(eol83, "composer.lock", 11, `composer.lock resolves PHP 8.3.12. ${eol83.summary}`),
+        ],
+      },
+    ],
+    checks: [determinismCheck, evidenceCheck, boundsCheck],
   });
   await runDetectorConformance({
     detector: phpDetector,
@@ -221,7 +237,7 @@ test("nested projects are found, vendored and fixture directories and symbolic l
 });
 
 test("every curated PHP rule has migration guidance", async () => {
-  for (const rule of await committedRules()) {
+  for (const rule of await curatedRules(await committedRules(), "php")) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(rule.migration.verification.length >= 1, rule.id);
   }

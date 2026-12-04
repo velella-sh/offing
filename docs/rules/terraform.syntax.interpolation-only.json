@@ -13,17 +13,23 @@
     {
       "title": "hashicorp/terraform release v0.12.14",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
+      "archivedAt": "2026-10-31"
     },
     {
       "title": "Terraform 0.15 upgrade guide: legacy configuration language features",
       "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
+      "archivedAt": "2026-10-31"
     },
     {
       "title": "Terraform 0.12 upgrade guide: first-class expressions",
       "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
+      "archivedAt": "2026-10-31"
     }
   ],
   "provenance": {

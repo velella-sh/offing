@@ -219,6 +219,156 @@
         "kind": "maintainer-review",
         "note": "Read boaviztapi/data/utils/complete_AWS_EC2/go.mod:3 at this commit: `go 1.21.1`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/release.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/release.yml:15 reads `python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/test.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:28 reads `version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/build_client_sdk_with_poetry.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/build_client_sdk_with_poetry.yml:18 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/check_csv_data.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/check_csv_data.yml:27 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/format.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/format.yml:25 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/generate_requirements_for_clever_cloud.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/generate_requirements_for_clever_cloud.yml:24 reads `python-version: '3.12'  # Choose your Python version`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/lint.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/lint.yml:25 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/release.yml:15 reads `python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/release.yml:42 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/test.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:28 reads `version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/release.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/release.yml:15 reads `python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:28 reads `version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/release.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/release.yml:15 reads `python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:28 reads `version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test.yml",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:51 reads `python-version: 3.14`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

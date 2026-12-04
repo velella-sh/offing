@@ -13,12 +13,16 @@
     {
       "title": "github.com/streadway/amqp v1.1.0 go.mod",
       "url": "https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "Go module deprecation reference",
       "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {

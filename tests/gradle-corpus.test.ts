@@ -245,7 +245,7 @@ test("reports Gradle wrapper and AGP EOL when Ebb has a rule, and no-data otherw
     summary: "Gradle 7 is unsupported.",
     severity: "high",
     sources: [{ title: "Gradle releases", url: "https://gradle.org/releases/" }],
-    provenance: { observedAt: "2026-11-01", reviewedAt: "2026-11-01", reviewer: "test" },
+    provenance: { observedAt: "2026-11-01", reviewedAt: "2026-11-01", reviewer: "test", method: "manual" },
   };
   const agpRule: RegistryV2Rule = {
     id: "android.agp.eol-8.1",
@@ -257,7 +257,7 @@ test("reports Gradle wrapper and AGP EOL when Ebb has a rule, and no-data otherw
     summary: "AGP 8.1 is unsupported.",
     severity: "high",
     sources: [{ title: "AGP releases", url: "https://developer.android.com/build/releases/gradle-plugin" }],
-    provenance: { observedAt: "2026-11-01", reviewedAt: "2026-11-01", reviewer: "test" },
+    provenance: { observedAt: "2026-11-01", reviewedAt: "2026-11-01", reviewer: "test", method: "manual" },
   };
 
   const javaWithRule = await new JavaDetector(async () => [gradleRule]).analyze({ root });

@@ -1,4 +1,4 @@
-import { EBB_ERROR_CODES, EbbError, type EbbErrorCode } from "@velella/ebb/errors";
+import { EbbError, type EbbErrorCode } from "@velella/ebb/errors";
 
 /**
  * The one error model. Every failure a user can see carries a stable reason code, and the code decides the failure
@@ -69,23 +69,35 @@ export class OffingError extends Error {
   }
 }
 
-// Ebb's reason codes are Offing reason codes too; this fails to compile if Ebb adds one Offing does not know.
-EBB_ERROR_CODES satisfies readonly ErrorCode[];
-
-/** The failure class of a reason code Ebb raised. */
-function ebbFailureClass(code: EbbErrorCode): FailureClass {
-  return ERROR_CODES[code];
-}
+const EBB_TO_OFFING_CODE = {
+  "invalid-purl": "invalid-purl",
+  "invalid-version": "invalid-version",
+  "invalid-data-version": "invalid-data-version",
+  "data-unavailable": "data-unavailable",
+  "data-update-failed": "data-update-failed",
+  "invalid-date": "invalid-date",
+  "package-file-not-found": "package-file-not-found",
+  internal: "internal",
+  "rule-not-found": "data-unavailable",
+  offline: "data-update-failed",
+  "no-network": "data-update-failed",
+  "dns-failure": "data-update-failed",
+  "proxy-error": "data-update-failed",
+  "rate-limited": "data-update-failed",
+  "cache-read-only": "data-update-failed",
+} as const satisfies Record<EbbErrorCode, ErrorCode>;
 
 /**
- * The reason code and failure class of any thrown value. Ebb's errors keep their own codes; anything that is neither
- * an {@link OffingError} nor an Ebb error is `internal`.
+ * The reason code and failure class of any thrown value, expressed in Offing's error vocabulary.
  */
 export function classifyError(error: unknown): {
   code: ErrorCode;
   kind: FailureClass;
 } {
   if (error instanceof OffingError) return { code: error.code, kind: error.kind };
-  if (error instanceof EbbError) return { code: error.code, kind: ebbFailureClass(error.code) };
+  if (error instanceof EbbError) {
+    const code = EBB_TO_OFFING_CODE[error.code];
+    return { code, kind: failureClassOf(code) };
+  }
   return { code: "internal", kind: "internal" };
 }

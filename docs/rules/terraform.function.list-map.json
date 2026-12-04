@@ -13,17 +13,23 @@
     {
       "title": "Terraform 0.15 upgrade guide: legacy configuration language features",
       "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
+      "archivedAt": "2026-10-31"
     },
     {
       "title": "Terraform tolist function",
       "url": "https://developer.hashicorp.com/terraform/language/functions/tolist",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/functions/tolist",
+      "archivedAt": "2026-10-31"
     },
     {
       "title": "Terraform tomap function",
       "url": "https://developer.hashicorp.com/terraform/language/functions/tomap",
-      "accessedAt": "2026-10-31"
+      "accessedAt": "2026-10-31",
+      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/functions/tomap",
+      "archivedAt": "2026-10-31"
     }
   ],
   "provenance": {

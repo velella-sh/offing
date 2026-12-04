@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-mysql.end-of-support-8.0.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-mysql.end-of-support-8.0.html"
 image: "/assets/og/database.aws-rds-mysql.end-of-support-8.0.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-rds-mysql.end-of-support-8.0.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ended standard support for RDS for MySQL 8.0 on 2026-07-31. RDS Extended Sup
 | Date from the source | 2026-07-31 |
 | Replacement | MySQL 8.4 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-rds-mysql.end-of-support-8.0` |
 
 ## Sources
 
-- [MySQL on Amazon RDS versions](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) (accessed 2026-10-30)
-- [Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-10-30)
+- [MySQL on Amazon RDS versions](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) (accessed 2026-11-28)
+- [Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -102,7 +102,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for MySQL 8.0 is past end of standard support — dates, impact, migration",
       "description": "AWS ended standard support for RDS for MySQL 8.0 on 2026-07-31. RDS Extended Support may keep it running for a fee through 2029-07-31. Upgrade to MySQL 8.4 or later.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

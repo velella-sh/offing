@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/benchmark.yml",
-      "line": 28,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed line 28 of .github/workflows/benchmark.yml at this commit: `uses: actions/upload-artifact@v4`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build_test.yml",
       "line": 90,
@@ -167,30 +158,12 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release_asset.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed line 63 of .github/workflows/release_asset.yml at this commit: `uses: actions/upload-artifact@v4`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/release_asset.yml",
       "line": 98,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed line 98 of .github/workflows/release_asset.yml at this commit: `uses: actions/checkout@v2`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release_asset.yml",
-      "line": 119,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed line 119 of .github/workflows/release_asset.yml at this commit: `uses: actions/upload-artifact@v4`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
       }
     },
     {
@@ -218,15 +191,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed line 75 of .github/workflows/tps_benchmark.yml at this commit: `uses: actions/checkout@v4`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/tps_benchmark.yml",
-      "line": 212,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed line 212 of .github/workflows/tps_benchmark.yml at this commit: `uses: actions/upload-artifact@v4`. GitHub's Actions runtime notice Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) retires the runtime this pinned action version uses."
       }
     },
     {
@@ -398,6 +362,46 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read docker/Dockerfilefromlocal:1 at this commit: `FROM ubuntu:bionic`: the image tag is at or below the bound of rule container.ubuntu.eol-20.04-and-older."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/benchmark.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, .github/workflows/benchmark.yml:28 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release_asset.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, .github/workflows/release_asset.yml:63 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release_asset.yml",
+      "line": 119,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, .github/workflows/release_asset.yml:119 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/tps_benchmark.yml",
+      "line": 212,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, .github/workflows/tps_benchmark.yml:212 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/shell.powershell.end-of-life-6.html"
 canonical_url: "https://velella.sh/offing/rules/shell.powershell.end-of-life-6.html"
 image: "/assets/og/shell.powershell.end-of-life-6.svg"
-review_date: "2026-10-22"
-last_modified_at: "2026-10-22"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/shell.powershell.end-of-life-6.json"
 ---
 
@@ -34,13 +34,13 @@ Microsoft's PowerShell support lifecycle lists every PowerShell 6 release (6.0, 
 | Date from the source | 2020-09-04 |
 | Replacement | PowerShell 7.6 (LTS) or later |
 | Evidence last seen | 2026-10-22 |
-| Reviewed | 2026-10-22 by arminazimi |
-| Review due | 2027-01-20 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `shell.powershell.end-of-life-6` |
 
 ## Sources
 
-- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-10-22)
+- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-11-28)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
       "headline": "PowerShell 6.x is no longer supported — dates, impact, migration",
       "description": "Microsoft's PowerShell support lifecycle lists every PowerShell 6 release (6.0, 6.1, and 6.2) as retired; the last, 6.2, reached end of support on 2020-09-04.",
       "inLanguage": "en",
-      "dateModified": "2026-10-22",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "shell",

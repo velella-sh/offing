@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.azure-app-service.dotnet-isolated-6-0.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-isolated-6-0.html"
 image: "/assets/og/serverless.azure-app-service.dotnet-isolated-6-0.svg"
-review_date: "2026-11-03"
-last_modified_at: "2026-11-03"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.azure-app-service.dotnet-isolated-6-0.json"
 ---
 
@@ -34,14 +34,15 @@ Azure App Service follows the community support timeline for each language stack
 | Date from the source | 2024-11-12 |
 | Replacement | App Service .NET 8 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-03 by arminazimi |
-| Review due | 2027-02-01 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.dotnet-isolated-6-0` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-03)
-- [.NET and ASP.NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-03)
+- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
+- [.NET and ASP.NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-28)
+- [Azure Functions runtime and worker support](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions) (accessed 2026-11-28)
 
 ## Migration
 
@@ -99,7 +100,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Service .NET 6.0 isolated stack is past end of support — dates, impact, migration",
       "description": "Azure App Service follows the community support timeline for each language stack, and the .NET isolated stack tracks the .NET release it hosts: past its end-of-support date the app keeps running, but…",
       "inLanguage": "en",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "serverless",
@@ -120,6 +121,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": ".NET and ASP.NET Core Support Policy",
           "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure Functions runtime and worker support",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.ubuntu.eol-22.04.html"
 canonical_url: "https://velella.sh/offing/rules/container.ubuntu.eol-22.04.html"
 image: "/assets/og/container.ubuntu.eol-22.04.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.ubuntu.eol-22.04.json"
 ---
 
@@ -34,13 +34,14 @@ Ubuntu 22.04 is scheduled to stop receiving standard security updates on 2027-06
 | Date from the source | 2027-06-01 |
 | Replacement | An ubuntu image on a later supported release line |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-10-26 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.ubuntu.eol-22.04` |
 
 ## Sources
 
-- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-10-26)
+- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-28)
+- [Docker Official Image tags for ubuntu](https://github.com/docker-library/official-images/blob/master/library/ubuntu) (accessed 2026-11-28)
 
 ## Migration
 
@@ -68,6 +69,12 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [Ubuntu image release lines 20.04 and older are past standard support end-of-life](container.ubuntu.eol-20.04-and-older.html)
+- [Ubuntu image release line 14.04 reached extended support end-of-life on 2029-05-31](container.ubuntu.extended-support-14.04.html)
+- [Ubuntu image release line 16.04 reaches extended support end-of-life on 2031-05-31](container.ubuntu.extended-support-16.04.html)
+- [Ubuntu image release line 18.04 reaches extended support end-of-life on 2033-05-31](container.ubuntu.extended-support-18.04.html)
+- [Ubuntu image release line 20.04 reaches extended support end-of-life on 2035-05-31](container.ubuntu.extended-support-20.04.html)
+- [Ubuntu image release line 22.04 reaches extended support end-of-life on 2037-05-31](container.ubuntu.extended-support-22.04.html)
+- [Ubuntu image release line 24.04 reaches extended support end-of-life on 2039-05-31](container.ubuntu.extended-support-24.04.html)
 
 ### Same ecosystem
 
@@ -78,7 +85,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -97,7 +104,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ubuntu image release line 22.04 reaches standard support end-of-life on 2027-06-01 — dates, impact, migration",
       "description": "Ubuntu 22.04 is scheduled to stop receiving standard security updates on 2027-06-01.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -113,6 +120,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Ubuntu release cycle",
           "url": "https://ubuntu.com/about/release-cycle"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for ubuntu",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

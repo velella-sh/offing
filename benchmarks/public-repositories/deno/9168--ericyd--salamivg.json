@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 23.9.0 at .tool-versions line 1."
       }
+    },
+    {
+      "ruleId": "deno.runtime.lts-2-2.end-of-support",
+      "path": ".tool-versions",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+        "note": "At 7b72dc644e5cfecbf7cb39bec732e5cda08e8fe2, .tool-versions:2 reads `deno 2.2.3`. Deno LTS 2.2 is no longer maintained (deadline 2025-10-31)."
+      }
     }
   ]
 }

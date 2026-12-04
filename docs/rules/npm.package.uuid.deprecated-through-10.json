@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.uuid.deprecated-through-10",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/uuid",
+  "affectedVersions": "vers:npm/<=10.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "uuid 10 and earlier are deprecated",
+  "summary": "npm marks uuid releases through 10.0.0 deprecated. The notice says uuid 10 and earlier no longer receive support.",
+  "replacement": "Use the latest uuid release for ESM or uuid 11 for CommonJS, as directed by the npm notice.",
+  "sources": [
+    {
+      "url": "https://registry.npmjs.org/uuid/10.0.0",
+      "title": "npm registry: uuid@10.0.0",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "npm registry: uuid package metadata and per-version deprecation flags",
+      "url": "https://registry.npmjs.org/uuid",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

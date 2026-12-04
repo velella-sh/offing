@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/terraform.cli.end-of-support-1.10.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.cli.end-of-support-1.10.html"
 image: "/assets/og/terraform.cli.end-of-support-1.10.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/terraform.cli.end-of-support-1.10.json"
 ---
 
@@ -34,15 +34,16 @@ HashiCorp supports the two most recent Terraform release lines. Terraform 1.10 (
 | Date from the source | 2025-05-14 |
 | Replacement | Terraform 1.15 or later |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-01-19 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `terraform.cli.end-of-support-1.10` |
 
 ## Sources
 
-- [endoflife.date: Terraform](https://endoflife.date/terraform) (accessed 2026-10-21)
-- [hashicorp/terraform release v1.12.0](https://github.com/hashicorp/terraform/releases/tag/v1.12.0) (accessed 2026-10-21)
-- [HashiCorp Terraform support policy](https://support.hashicorp.com/hc/en-us/articles/360021185113) (accessed 2026-10-21)
+- [endoflife.date: Terraform](https://endoflife.date/terraform) (accessed 2026-11-28)
+- [hashicorp/terraform release v1.12.0](https://github.com/hashicorp/terraform/releases/tag/v1.12.0) (accessed 2026-11-28)
+- [HashiCorp Terraform support policy](https://support.hashicorp.com/hc/en-us/articles/360021185113) (accessed 2026-11-28)
+- [HashiCorp Terraform current stable downloads](https://developer.hashicorp.com/terraform/install) (accessed 2026-11-28)
 
 ## Migration
 
@@ -113,7 +114,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "Terraform CLI 1.10 is no longer a supported release line — dates, impact, migration",
       "description": "HashiCorp supports the two most recent Terraform release lines. Terraform 1.10 (first released 2024-11-26) stopped being one of them when Terraform 1.12 was released on 2025-05-14.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "terraform",
@@ -139,6 +140,11 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "HashiCorp Terraform support policy",
           "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "HashiCorp Terraform current stable downloads",
+          "url": "https://developer.hashicorp.com/terraform/install"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/terraform.json",

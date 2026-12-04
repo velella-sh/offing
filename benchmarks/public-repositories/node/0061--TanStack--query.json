@@ -156,6 +156,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 13 of integrations/angular-cli-20/package.json declares @angular/core as \"^20.0.0\", a range on the Angular 20 line, which is scheduled to end of life on 2026-11-28."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At a636462b853438903567c9907c188a068021c633, .nvmrc:1 reads `24.21.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "examples/preact/simple/package.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/preact/simple/package.json:19 reads `\"eslint\": \"^9.36.0\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "examples/react/eslint-legacy/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/react/eslint-legacy/package.json:27 reads `\"eslint\": \"^9.36.0\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "examples/react/eslint-plugin-demo/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/react/eslint-plugin-demo/package.json:15 reads `\"eslint\": \"^9.39.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

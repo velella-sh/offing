@@ -57,6 +57,36 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/validate-sam-template.yaml line 36."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At d9a4e9ec01e6b6a2f061d45b5d411b9b6c9df9ad, .nvmrc:1 reads `24.18.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 108,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At d9a4e9ec01e6b6a2f061d45b5d411b9b6c9df9ad, package.json:108 reads `\"eslint\": \"^9.39.5\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/lint.yaml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At d9a4e9ec01e6b6a2f061d45b5d411b9b6c9df9ad, .github/workflows/lint.yaml:29 reads `python-version: \"3.14\"`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

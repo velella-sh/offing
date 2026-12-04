@@ -32,15 +32,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 20,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 20 of .github/workflows/release.yml reads `        uses: actions/upload-artifact@v4`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/release.yml",
       "line": 29,
@@ -50,12 +41,23 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
       "path": ".github/workflows/release.yml",
       "line": 31,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 31 of .github/workflows/release.yml reads `        uses: actions/download-artifact@v4`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At b29af51df1f1d6d4168c73955ad247ca1d1866ad, .github/workflows/release.yml:31 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At b29af51df1f1d6d4168c73955ad247ca1d1866ad, .github/workflows/release.yml:20 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

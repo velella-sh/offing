@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.runtime.eol-3.14",
+  "ecosystem": "python",
+  "purl": "pkg:generic/python",
+  "affectedVersions": "vers:pypi/>=3.14|<3.15",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Python 3.14 reaches end-of-life in October 2030",
+  "summary": "The Python release cycle schedules Python 3.14 end of life as 2030-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+  "replacement": "A supported Python release",
+  "deadline": "2030-10-31",
+  "sources": [
+    {
+      "title": "Status of Python versions",
+      "url": "https://devguide.python.org/versions/",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "title": "Python release cycle (machine-readable)",
+      "url": "https://peps.python.org/api/release-cycle.json",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "title": "PEP 745 — Python 3.14 release schedule",
+      "url": "https://peps.python.org/pep-0745/",
+      "accessedAt": "2026-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "codex-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",
+      "Confirm binary wheels and framework dependencies support the selected Python release."
+    ],
+    "steps": [
+      {
+        "id": "update-python-declaration",
+        "title": "Update the Python requirement",
+        "instructions": "Raise the reported requires-python range or pinned runtime to a supported Python release.",
+        "targets": "declaration"
+      },
+      {
+        "id": "align-python-runtimes",
+        "title": "Align runtime surfaces",
+        "instructions": "Update matching version files, CI matrices, container images, and deployment configuration.",
+        "targets": "all"
+      }
+    ],
+    "verification": [
+      {
+        "command": "python --version",
+        "purpose": "Confirm the active Python runtime is supported."
+      },
+      {
+        "command": "python -m pytest",
+        "purpose": "Run the Python test suite on the target runtime."
+      },
+      {
+        "command": "python -m pip check",
+        "purpose": "Check installed dependency compatibility."
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 import { severityValues } from "./domain.js";
-import { bundledRules } from "@velella/ebb/bundled-rules";
-import { getActiveData, loadDataFile } from "@velella/ebb/data-source";
+import { bundledRules } from "./ebb-data.js";
+import { getActiveData, loadDataFile } from "./ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 import { recordCheck } from "./usage-log.js";
 import { CHECK_SCHEMA_VERSION } from "./check-dependency-types.js";
@@ -10,6 +10,7 @@ import { required } from "./required.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { parseVersLenient, versContains } from "@velella/ebb/vers";
+import { isComponentImpactRule, reportLifecycleEvent } from "./lifecycle-event.js";
 import { OffingError } from "./offing-error.js";
 
 export { CHECK_SCHEMA_VERSION };
@@ -46,7 +47,7 @@ function toFinding(rule: RegistryV2Rule): DependencyFinding {
   return {
     ruleId: rule.id,
     ecosystem: rule.ecosystem,
-    event: rule.event,
+    event: reportLifecycleEvent(rule.event),
     severity: rule.severity,
     title: rule.title,
     summary: rule.summary,
@@ -95,7 +96,7 @@ export function checkAgainst(rules: readonly RegistryV2Rule[], input: CheckDepen
   const version = rawVersion === undefined || rawVersion === "" ? undefined : normalizeVersion(parsed.type, rawVersion);
 
   const { status, matching } = matchCandidates(
-    rules.filter((rule) => rule.purl === identity),
+    rules.filter((rule) => rule.purl === identity && isComponentImpactRule(rule)),
     identity,
     rawVersion,
     version,

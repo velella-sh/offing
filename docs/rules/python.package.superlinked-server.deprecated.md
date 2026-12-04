@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.superlinked-server.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.superlinked-server.deprecated.html"
 image: "/assets/og/python.package.superlinked-server.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/python.package.superlinked-server.deprecated.json"
 ---
 
@@ -33,14 +33,16 @@ The maintainer identifies superlinked-server as a legacy package deprecated for 
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Replacement | SIE Server and sie-sdk |
+| Replacement requires | Python 3.12 or newer |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `python.package.superlinked-server.deprecated` |
 
 ## Sources
 
-- [superlinked-server deprecation notice](https://pypi.org/project/superlinked-server/) (accessed 2026-10-16)
+- [superlinked-server deprecation notice](https://pypi.org/project/superlinked-server/) (accessed 2026-11-28)
+- [SIE SDK package metadata](https://pypi.org/project/sie-sdk/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -90,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "superlinked-server is deprecated — dates, impact, migration",
       "description": "The maintainer identifies superlinked-server as a legacy package deprecated for new projects and directs users to SIE Server and sie-sdk.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "python",
@@ -106,6 +108,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "superlinked-server deprecation notice",
           "url": "https://pypi.org/project/superlinked-server/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "SIE SDK package metadata",
+          "url": "https://pypi.org/project/sie-sdk/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",

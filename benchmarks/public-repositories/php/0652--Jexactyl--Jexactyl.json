@@ -237,6 +237,66 @@
         "kind": "maintainer-review",
         "note": "Read package.json:8 at this commit: `\"node\": \">=16.13\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yaml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, .github/workflows/release.yaml:21 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tsc.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, .github/workflows/tsc.yaml:27 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ui.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, .github/workflows/ui.yaml:27 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ui.yaml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, .github/workflows/ui.yaml:42 reads `node: [22,23,24]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "php.package.laravel.framework-13.end-of-support",
+      "path": "composer.lock",
+      "line": 1801,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, composer.lock:1801 reads `\"version\": \"v13.23.0\",`. Laravel 13 security support ends (deadline 2028-03-17)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.4",
+      "path": "composer.json",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At 81b66e1c66183cac2e218e2623aa8e8fb133ee0a, composer.json:88 reads `\"php\": \"8.4.0\"`. PHP 8.4 reaches end of security support on 2028-12-31 (deadline 2028-12-31)."
+      }
     }
   ]
 }

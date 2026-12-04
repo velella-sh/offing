@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.go-dependency-submission.node20",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/go-dependency-submission",
+  "affectedVersions": "vers:semver/>=2.0.0|<3.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/go-dependency-submission runtime",
+  "summary": "v2 sets runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. The default branch sets runs.using to node24 and is not tagged as a major.",
+  "replacement": "A published actions/go-dependency-submission release whose action.yml sets runs.using to node24",
+  "deadline": "2026-09-23",
+  "sources": [
+    {
+      "title": "Node 20 is no longer available in GitHub Actions",
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/go-dependency-submission v2 action.yml",
+      "url": "https://github.com/actions/go-dependency-submission/blob/v2/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/go-dependency-submission main action.yml",
+      "url": "https://github.com/actions/go-dependency-submission/blob/main/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "v1 sets runs.using to node16 and v2 sets it to node20. The default branch sets runs.using to node24 and adds snapshot-sha, snapshot-ref, detector-name, detector-version, and detector-url. That branch is not tagged as a major."
+    ],
+    "steps": [
+      {
+        "id": "wait-for-node24-release",
+        "title": "Move to a Node.js 24 release",
+        "instructions": "Do not stay on v2. Keep token, go-mod-path, and go-build-target, and review the snapshot and detector inputs on the default branch when a major that sets runs.using to node24 is published.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

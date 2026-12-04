@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.go-dependency-submission.node16",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/go-dependency-submission",
+  "affectedVersions": "vers:semver/<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/go-dependency-submission runtime",
+  "summary": "v1 sets runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
+  "replacement": "A published actions/go-dependency-submission release whose action.yml sets runs.using to node24",
+  "deadline": "2024-11-12",
+  "sources": [
+    {
+      "title": "End of life for Actions Node16",
+      "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "title": "actions/go-dependency-submission v1 action.yml",
+      "url": "https://raw.githubusercontent.com/actions/go-dependency-submission/v1/action.yml",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-26",
+    "reviewer": "arminazimi"
+  },
+  "migration": {
+    "constraints": [
+      "v1 sets runs.using to node16 and v2 sets it to node20. The default branch sets runs.using to node24 and adds snapshot-sha, snapshot-ref, detector-name, detector-version, and detector-url. That branch is not tagged as a major."
+    ],
+    "steps": [
+      {
+        "id": "wait-for-node24-release",
+        "title": "Move to a Node.js 24 release",
+        "instructions": "Do not stay on v2. Keep token, go-mod-path, and go-build-target, and review the snapshot and detector inputs on the default branch when a major that sets runs.using to node24 is published.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -8,7 +9,6 @@ import { boundsCheck } from "../src/conformance/checks/bounds.js";
 import { determinismCheck } from "../src/conformance/checks/determinism.js";
 import { evidenceCheck } from "../src/conformance/checks/evidence.js";
 import { malformedInputCheck } from "../src/conformance/checks/malformed.js";
-import { zeroFindingsCheck } from "../src/conformance/checks/zero.js";
 import { runDetectorConformance } from "../src/conformance/index.js";
 import { DotnetDetector, targetVersion } from "../src/detectors/dotnet/index.js";
 import { scanRepository } from "../src/engine/index.js";
@@ -146,16 +146,29 @@ test("dotnet passes detector conformance on every fixture", async () => {
   await runDetectorConformance({
     detector,
     fixtures: [
-      { name: "dotnet negative", root: resolve(fixtures, "negative"), expectedFindings: [] },
-      { name: "dotnet zero", root: resolve(fixtures, "zero"), expectedFindings: [] },
+      {
+        name: "dotnet scheduled",
+        root: resolve(fixtures, "zero"),
+        expectedFindings: await Promise.all([
+          runtime("10.0", "global.json", 3, "pins .NET SDK 10.0.100"),
+          runtime("10.0", "Zero.csproj", 4, "targets net10.0"),
+        ]),
+      },
     ],
-    checks: [determinismCheck, zeroFindingsCheck],
+    checks: [determinismCheck, evidenceCheck, boundsCheck],
   });
   await runDetectorConformance({
     detector,
     fixtures: [{ name: "dotnet malformed", root: resolve(fixtures, "malformed"), expectedFindings: [] }],
     checks: [malformedInputCheck],
   });
+});
+
+test("an API removal does not apply to a project based on its .NET target alone", async () => {
+  const root = await repository({
+    "App.csproj": "<Project><PropertyGroup><TargetFramework>net12.0</TargetFramework></PropertyGroup></Project>",
+  });
+  assert.deepEqual(await detector.scan({ root }), []);
 });
 
 test("target framework monikers: runtimes are versions, netstandard is ignored, the rest is unclassified", () => {
@@ -171,7 +184,10 @@ test("target framework monikers: runtimes are versions, netstandard is ignored, 
 
 test("dynamic and .NET Framework targets are listed as unclassified with their lines, and never judged", async () => {
   const analysis = await detector.analyze({ root: resolve(fixtures, "negative") });
-  assert.deepEqual(analysis.findings, []);
+  assert.deepEqual(
+    analysis.findings.map(({ ruleId, severity, location }) => [ruleId, severity, location]),
+    [["dotnet.runtime.end-of-support-10.0", "low", { path: "Targets.csproj", line: 4 }]],
+  );
   assert.deepEqual(
     analysis.unclassified.map((item) => [item.location.path, item.location.line, item.reference]),
     [
@@ -182,7 +198,7 @@ test("dynamic and .NET Framework targets are listed as unclassified with their l
   );
 });
 
-test("an SDK pin that is not a version is unclassified, a supported SDK is not reported, and a missing pin is nothing", async () => {
+test("an invalid SDK pin is unclassified and exact pins carry their lifecycle severity", async () => {
   const root = await repository({
     "a/global.json": '{ "sdk": { "version": "latest" } }',
     "b/global.json": '{ "sdk": { "version": "10.0.100" } }',
@@ -191,8 +207,11 @@ test("an SDK pin that is not a version is unclassified, a supported SDK is not r
   });
   const analysis = await detector.analyze({ root });
   assert.deepEqual(
-    analysis.findings.map((finding) => [finding.ruleId, finding.location.path]),
-    [["dotnet.runtime.end-of-support-6.0", "c/global.json"]],
+    analysis.findings.map(({ ruleId, severity, location }) => [ruleId, severity, location.path]),
+    [
+      ["dotnet.runtime.end-of-support-10.0", "low", "b/global.json"],
+      ["dotnet.runtime.end-of-support-6.0", "high", "c/global.json"],
+    ],
   );
   assert.deepEqual(
     analysis.unclassified.map((item) => item.location.path),
@@ -245,7 +264,7 @@ const removedRule: RegistryV2Rule = {
   severity: "medium",
   replacement: "A later version of Example.Package",
   sources: [{ title: "Example.Package", url: "https://www.nuget.org/packages/Example.Package" }],
-  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test" },
+  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
 };
 
 test("a rule for specific versions is reported where the lock file resolves a direct dependency, not for a transitive one", async () => {
@@ -300,7 +319,7 @@ test("one moniker listed twice on a line is one finding", async () => {
 });
 
 test("every curated .NET rule has migration guidance with real verification commands", async () => {
-  for (const rule of await committedRules()) {
+  for (const rule of await curatedRules(await committedRules(), "dotnet")) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
       rule.migration.verification.some((check) => check.command === "dotnet build && dotnet test"),

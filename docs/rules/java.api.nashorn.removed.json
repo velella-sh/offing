@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.api.nashorn.removed",
+  "ecosystem": "java",
+  "purl": "pkg:generic/java",
+  "affectedVersions": "vers:semver/>=15.0.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "Bundled Nashorn scripting is removed",
+  "summary": "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
+  "replacement": "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+  "sources": [
+    {
+      "title": "JEP 372: Remove the Nashorn JavaScript Engine",
+      "url": "https://openjdk.org/jeps/372",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "title": "OpenJDK Nashorn project README",
+      "url": "https://github.com/openjdk/nashorn#readme",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "title": "OpenJDK Nashorn changelog",
+      "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
+      "accessedAt": "2026-12-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
+  }
+}

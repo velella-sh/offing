@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read mise.toml:2 at the pinned commit: `node = \"22\"`. The Node.js release schedule marks 22 for end of life on 2027-04-30 (https://github.com/nodejs/Release/blob/main/schedule.json)."
       }
+    },
+    {
+      "ruleId": "npm.package.types-bcryptjs.deprecated-stub",
+      "path": "package.json",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/@types%2Fbcryptjs/3.0.0",
+        "note": "At 737526230a9c5907f1a253dd82d93c828526790b, package.json:76 reads `\"@types/bcryptjs\": \"^3.0.0\",`. @types/bcryptjs 3.0.0 is a deprecated stub."
+      }
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types-uuid.deprecated-stub",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/uuid",
+  "affectedVersions": "vers:npm/11.0.0",
+  "event": "deprecated",
+  "severity": "low",
+  "title": "@types/uuid 11.0.0 is a deprecated stub",
+  "summary": "npm marks this declaration stub deprecated because uuid provides its own TypeScript declarations.",
+  "replacement": "Use the declarations bundled with uuid.",
+  "sources": [
+    {
+      "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0",
+      "title": "npm registry: @types/uuid@11.0.0",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

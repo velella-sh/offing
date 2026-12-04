@@ -30,6 +30,56 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile-tilt:2 at this commit: `FROM docker.io/node:18-alpine`: the image tag is at or below the bound of rule container.node.eol-21-and-older."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/docker-publish.yml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, .github/workflows/docker-publish.yml:73 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/lint.yml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, .github/workflows/lint.yml:37 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/test.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, .github/workflows/test.yml:27 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, package.json:57 reads `\"eslint\": \"^9.25.1\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, .python-version:1 reads `3.13`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

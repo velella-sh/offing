@@ -516,7 +516,7 @@ test("end-of-support targets block with the bundled suggestion for java and dart
         subject: "dart@3.8",
         path: ".tool-versions",
         line: 1,
-        reason: "The target itself is out of support; choose Dart 3.13 or later.",
+        reason: "The target itself is out of support; choose Dart 3.14 or later.",
         evidence: { kind: "rule", value: "dart.sdk.end-of-support-3.8" },
       },
     ],

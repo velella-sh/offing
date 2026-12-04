@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.angular.core.v19.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.angular.core.v19.end-of-support.html"
 image: "/assets/og/npm.package.angular.core.v19.end-of-support.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/npm.package.angular.core.v19.end-of-support.json"
 ---
 
@@ -33,15 +33,17 @@ Angular's release schedule states that Angular versions v2 to v19 are no longer 
 | Affected versions | `vers:npm/>=19.0.0-0\|<20.0.0-0` |
 | Date from the source | The source gives no day |
 | Replacement | @angular/core@22 |
+| Replacement requires | Node.js 22.22.3 or newer |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `npm.package.angular.core.v19.end-of-support` |
 
 ## Sources
 
-- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-10-21)
-- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-10-21)
+- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-11-28)
+- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-11-28)
+- [Angular supported Node.js versions](https://angular.dev/reference/versions) (accessed 2026-11-28)
 
 ## Migration
 
@@ -103,7 +105,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@angular/core v19 is no longer supported — dates, impact, migration",
       "description": "Angular's release schedule states that Angular versions v2 to v19 are no longer supported. v19 receives no fixes, including security fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "npm",
@@ -124,6 +126,11 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "Angular Update Guide",
           "url": "https://angular.dev/update-guide"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Angular supported Node.js versions",
+          "url": "https://angular.dev/reference/versions"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",

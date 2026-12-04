@@ -120,6 +120,17 @@ test("bun.lock resolves transitive dependencies and builds dependency paths", as
   assert.equal(findings[0]?.confidence, "inferred-from-lock");
 });
 
+test("matches the ESLint rule with a PURL and no npm hint", async () => {
+  const root = await repository({
+    "package.json": JSON.stringify({ devDependencies: { eslint: "9.39.4" } }),
+  });
+  const findings = await new NpmDetector().scan({ root });
+  assert.deepEqual(
+    findings.map(({ ruleId }) => ruleId),
+    ["npm.package.eslint-9.deprecated"],
+  );
+});
+
 test("bun.lock handles scoped packages and respects resolved versions", async () => {
   for (const [version, affected] of [
     ["8.1.0", false],

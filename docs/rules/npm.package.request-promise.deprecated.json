@@ -13,17 +13,23 @@
     {
       "title": "request-promise package deprecation notice",
       "url": "https://www.npmjs.com/package/request-promise",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/request-promise",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "request-promise registry metadata",
       "url": "https://registry.npmjs.org/request-promise/latest",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/request-promise/latest",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "Node.js 18 release announcement: global fetch",
       "url": "https://nodejs.org/en/blog/announcements/v18-release-announce",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://nodejs.org/en/blog/announcements/v18-release-announce",
+      "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {

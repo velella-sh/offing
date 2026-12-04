@@ -107,6 +107,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of infra/modules/ts-package/main.tf reads `required_version = \"= 1.6.6\"`, which pins Terraform CLI 1.6. The rule data (Ebb 0.1.1) lists Terraform CLI 1.6 as retired: it stopped being a supported release line when Terraform 1.8 was released (2024-04-10) (https://github.com/hashicorp/terraform/releases/tag/v1.8.0). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".tool-versions",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 38dddf111e171af5c7126249aee48ce8edf06ba7, .tool-versions:6 reads `python 3.12.1`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

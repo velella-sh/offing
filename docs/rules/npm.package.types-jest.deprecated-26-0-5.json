@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types-jest.deprecated-26-0-5",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/jest",
+  "affectedVersions": "vers:npm/26.0.5",
+  "event": "deprecated",
+  "severity": "low",
+  "title": "@types/jest 26.0.5 is deprecated",
+  "summary": "npm marks 26.0.5 deprecated because its mock type inference was broken. The change was reverted in 26.0.6.",
+  "replacement": "Use @types/jest 26.0.6 for the revert.",
+  "sources": [
+    {
+      "url": "https://registry.npmjs.org/@types%2Fjest/26.0.5",
+      "title": "npm registry: @types/jest@26.0.5",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

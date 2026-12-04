@@ -122,7 +122,8 @@ After the rule is merged in Ebb, Ebb's weekly [source check](https://github.com/
       "provenance": {
         "observedAt": "2026-10-13",
         "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi"
+        "reviewer": "arminazimi",
+        "method": "manual"
       },
       "migration": {
         "constraints": ["Preserve request method, headers, authentication, redirects, and error semantics at each call site."],
@@ -221,7 +222,8 @@ A complete rule, also in [`examples/registry.v2.symbol.example.json`](../example
       "provenance": {
         "observedAt": "2026-10-19",
         "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi"
+        "reviewer": "arminazimi",
+        "method": "manual"
       },
       "migration": {
         "constraints": [

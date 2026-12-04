@@ -12,6 +12,66 @@
         "kind": "maintainer-review",
         "note": "Read pyproject.toml:23 at this commit: `requires-python = \">=3.10\"` declares a runtime version the rule judges."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/check.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/check.yml:48 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/publish-to-pypi.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/publish-to-pypi.yml:42 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/run-linter.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/run-linter.yml:21 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/run-linter.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/run-linter.yml:38 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-install-qt.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/test-install-qt.yml:18 reads `py: [\"3.14\"]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/upload-release-artifacts.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/upload-release-artifacts.yml:25 reads `py: [3.14]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

@@ -32,39 +32,12 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 30,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 30 of .github/workflows/build.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build.yml",
       "line": 44,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 44 of .github/workflows/build.yml reads `      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 50,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 50 of .github/workflows/build.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 56,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 56 of .github/workflows/build.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -77,24 +50,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 76,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 76 of .github/workflows/build.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 82,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 82 of .github/workflows/build.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/e2e.yml",
       "line": 23,
@@ -104,30 +59,12 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/e2e.yml",
-      "line": 29,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 29 of .github/workflows/e2e.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.cache.node20",
       "path": ".github/workflows/e2e.yml",
       "line": 45,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 45 of .github/workflows/e2e.yml reads `        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4`. This matches the github-actions.cache.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/e2e.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 63 of .github/workflows/e2e.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -146,24 +83,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 28 of .github/workflows/generate-xcode-project.yml reads `        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3`. This matches the github-actions.cache.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/generate-xcode-project.yml",
-      "line": 56,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 56 of .github/workflows/generate-xcode-project.yml reads `        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/generate-xcode-project.yml",
-      "line": 62,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 62 of .github/workflows/generate-xcode-project.yml reads `        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -212,15 +131,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/pull-request.yml",
-      "line": 74,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 74 of .github/workflows/pull-request.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/pull-request.yml",
       "line": 88,
@@ -230,39 +140,12 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/pull-request.yml",
-      "line": 94,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 94 of .github/workflows/pull-request.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/pull-request.yml",
-      "line": 100,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 100 of .github/workflows/pull-request.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/pull-request.yml",
       "line": 114,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 114 of .github/workflows/pull-request.yml reads `      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/pull-request.yml",
-      "line": 120,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 120 of .github/workflows/pull-request.yml reads `        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -299,6 +182,136 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .xcode-version reads `14.3.0`, an Xcode release older than 15. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 15 starting April 29, 2024 (https://developer.apple.com/news/upcoming-requirements/?id=04292024a)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/build.yml:30 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/build.yml:50 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/build.yml:56 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/build.yml:76 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/build.yml:82 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/e2e.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/e2e.yml:29 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/e2e.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/e2e.yml:63 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/pull-request.yml:74 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 94,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/pull-request.yml:94 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/pull-request.yml:100 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 120,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/pull-request.yml:120 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/generate-xcode-project.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/generate-xcode-project.yml:56 reads `uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/generate-xcode-project.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/generate-xcode-project.yml:62 reads `uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

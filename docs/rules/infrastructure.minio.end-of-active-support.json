@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.minio.end-of-active-support",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/minio",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "MinIO Community Edition entered maintenance mode",
+  "summary": "MinIO announced maintenance-only development for the Community Edition on 2025-12-03. The announcement allows review of critical security fixes case by case.",
+  "deadline": "2025-12-03",
+  "sources": [
+    {
+      "title": "MinIO Community Edition maintenance announcement",
+      "url": "https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

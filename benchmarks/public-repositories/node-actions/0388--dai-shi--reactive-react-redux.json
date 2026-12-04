@@ -23,15 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/cd.yml",
-      "line": 25,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/cd.yml:25 at this commit: `uses: actions/cache@v1`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 11,
@@ -47,15 +38,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:14 at this commit: `uses: actions/setup-node@v1`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/ci.yml",
-      "line": 23,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:23 at this commit: `uses: actions/cache@v1`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -92,6 +74,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Inspected dai-shi/reactive-react-redux@868a2b267751a518f6e496172e1b3126bdeb63b3, .github/workflows/ci.yml:20 directly on 2026-11-05: `run: echo \"::set-output name=dir::$(yarn cache dir)\"` emits the deprecated set-output command from a run step. GitHub independently documents this stdout command and the GITHUB_OUTPUT replacement at https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/. This expectation was checked against the pinned source and vendor notice, not inferred from scanner output."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/cd.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 868a2b267751a518f6e496172e1b3126bdeb63b3, .github/workflows/cd.yml:25 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 868a2b267751a518f6e496172e1b3126bdeb63b3, .github/workflows/ci.yml:23 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

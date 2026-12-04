@@ -7,7 +7,7 @@ canonical_url: "https://velella.sh/offing/eol/docker-ubuntu.html"
 
 # Is Ubuntu end of life?
 
-**Some Ubuntu releases are end of life.** Ubuntu image release lines 20.04 and older are past standard support end-of-life as of 2025-05-31. This page lists 2 reviewed lifecycle rules for `pkg:docker/library/ubuntu`, with the status, date, and source for each.
+**Some Ubuntu releases are end of life.** Ubuntu image release lines 20.04 and older are past standard support end-of-life as of 2025-05-31. This page lists 8 reviewed lifecycle rules for `pkg:docker/library/ubuntu`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,8 +19,14 @@ offing check pkg:docker/library/ubuntu
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Ubuntu image release lines 20.04 and older are past standard support end-of-life](../rules/container.ubuntu.eol-20.04-and-older.html) | End of life | 2025-05-31 | `vers:semver/<20.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
-| [Ubuntu image release line 22.04 reaches standard support end-of-life on 2027-06-01](../rules/container.ubuntu.eol-22.04.html) | Scheduled end of life | 2027-06-01 | `vers:semver/>=22.0.0\|<22.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release lines 20.04 and older are past standard support end-of-life](../rules/container.ubuntu.eol-20.04-and-older.html) | End of life | 2025-05-31 | `vers:semver/<20.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle), [Docker Official Image tags for ubuntu](https://github.com/docker-library/official-images/blob/master/library/ubuntu) |
+| [Ubuntu image release line 24.04 reaches extended support end-of-life on 2039-05-31](../rules/container.ubuntu.extended-support-24.04.html) | End of extended support | 2039-05-31 | `vers:semver/>=24.0.0\|<24.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release line 22.04 reaches extended support end-of-life on 2037-05-31](../rules/container.ubuntu.extended-support-22.04.html) | End of extended support | 2037-05-31 | `vers:semver/>=22.0.0\|<22.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release line 20.04 reaches extended support end-of-life on 2035-05-31](../rules/container.ubuntu.extended-support-20.04.html) | End of extended support | 2035-05-31 | `vers:semver/>=20.0.0\|<20.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release line 18.04 reaches extended support end-of-life on 2033-05-31](../rules/container.ubuntu.extended-support-18.04.html) | End of extended support | 2033-05-31 | `vers:semver/>=18.0.0\|<18.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release line 16.04 reaches extended support end-of-life on 2031-05-31](../rules/container.ubuntu.extended-support-16.04.html) | End of extended support | 2031-05-31 | `vers:semver/>=16.0.0\|<16.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| [Ubuntu image release line 14.04 reached extended support end-of-life on 2029-05-31](../rules/container.ubuntu.extended-support-14.04.html) | End of extended support | 2029-05-31 | `vers:semver/>=14.0.0\|<14.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle), [Docker Official Image tags for Ubuntu](https://github.com/docker-library/official-images/blob/master/library/ubuntu) |
+| [Ubuntu image release line 22.04 reaches standard support end-of-life on 2027-06-01](../rules/container.ubuntu.eol-22.04.html) | Scheduled end of life | 2027-06-01 | `vers:semver/>=22.0.0\|<22.10.0` | [Ubuntu release cycle](https://ubuntu.com/about/release-cycle), [Docker Official Image tags for ubuntu](https://github.com/docker-library/official-images/blob/master/library/ubuntu) |
 
 ## Data
 
@@ -38,7 +44,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Ubuntu end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Ubuntu releases are end of life. Ubuntu image release lines 20.04 and older are past standard support end-of-life as of 2025-05-31. This page lists 2 reviewed lifecycle rules for pkg:docker/library/ubuntu, with the status, date, and source for each."
+        "text": "Some Ubuntu releases are end of life. Ubuntu image release lines 20.04 and older are past standard support end-of-life as of 2025-05-31. This page lists 8 reviewed lifecycle rules for pkg:docker/library/ubuntu, with the status, date, and source for each."
       }
     },
     {

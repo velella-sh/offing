@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 33 of package.json reads `    \"domexception\": \"^4.0.0\"`. This matches the npm.package.domexception.deprecated lifecycle rule (Node.js / npm registry)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 1752376a389878b10e926a6ce28da87fc73de6bb, package.json:41 reads `\"eslint\": \"^9.17.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

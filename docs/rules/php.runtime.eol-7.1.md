@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.runtime.eol-7.1.html"
 canonical_url: "https://velella.sh/offing/rules/php.runtime.eol-7.1.html"
 image: "/assets/og/php.runtime.eol-7.1.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/php.runtime.eol-7.1.json"
 ---
 
@@ -34,14 +34,14 @@ The PHP release branches list marks PHP 7.1 as end of life: active support ended
 | Date from the source | 2019-12-01 |
 | Replacement | PHP 8.4 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-01-18 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `php.runtime.eol-7.1` |
 
 ## Sources
 
-- [PHP release branches](https://www.php.net/releases/branches.php) (accessed 2026-10-20)
-- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-10-20)
+- [PHP release branches](https://www.php.net/releases/branches.php) (accessed 2026-11-28)
+- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-11-28)
 
 ## Migration
 
@@ -69,12 +69,18 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Other versions of this product
 
+- [PHP 8.2 active support ended on 2024-12-31](php.runtime.end-of-active-support-8.2.html)
+- [PHP 8.3 active support ended on 2025-12-31](php.runtime.end-of-active-support-8.3.html)
+- [PHP 8.4 active support ends on 2026-12-31](php.runtime.end-of-active-support-8.4.html)
+- [PHP 8.5 active support ends on 2027-12-31](php.runtime.end-of-active-support-8.5.html)
 - [PHP 7.0 is end-of-life](php.runtime.eol-7.0.html)
 - [PHP 7.2 is end-of-life](php.runtime.eol-7.2.html)
 - [PHP 7.3 is end-of-life](php.runtime.eol-7.3.html)
 - [PHP 7.4 is end-of-life](php.runtime.eol-7.4.html)
 - [PHP 8.0 is end-of-life](php.runtime.eol-8.0.html)
 - [PHP 8.1 is end-of-life](php.runtime.eol-8.1.html)
+- [PHP 8.2 reaches end of security support on 2026-12-31](php.runtime.eol-8.2.html)
+- [PHP 8.3 reaches end of security support on 2027-12-31](php.runtime.eol-8.3.html)
 
 ### Same ecosystem
 
@@ -82,9 +88,10 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
 - [Laravel 10 is no longer supported](php.package.laravel.framework-10.end-of-support.html)
 - [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
+- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
+- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
+- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
 - [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
-- [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
-- [zendframework/zend-stdlib is abandoned](php.package.zendframework.zend-stdlib.abandoned.html)
 
 
 ## Data
@@ -103,7 +110,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "PHP 7.1 is end-of-life — dates, impact, migration",
       "description": "The PHP release branches list marks PHP 7.1 as end of life: active support ended on 2018-12-01 and security support ended on 2019-12-01.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "php",

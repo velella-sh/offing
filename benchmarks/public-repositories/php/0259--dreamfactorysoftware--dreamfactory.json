@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Read package.json:18 at this commit: `\"vue\": \"^2.1.10\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.laravel.framework-13.end-of-support",
+      "path": "composer.lock",
+      "line": 3957,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy",
+        "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, composer.lock:3957 reads `\"version\": \"v13.33.0\",`. Laravel 13 security support ends (deadline 2028-03-17)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.3",
+      "path": "composer.json",
+      "line": 181,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, composer.json:181 reads `\"php\": \"8.3\"`. PHP 8.3 reaches end of security support on 2027-12-31 (deadline 2027-12-31)."
+      }
     }
   ]
 }

@@ -204,8 +204,10 @@ async function installConsumerWorkflow(root: string) {
   const directory = join(root, ".github/workflows");
   await mkdir(directory, { recursive: true });
   const path = join(directory, "offing-autopilot.yml");
-  await cp(workflowTemplate, path);
-  const workflow = parse(await readFile(path, "utf8")) as {
+  const source = await readFile(workflowTemplate, "utf8");
+  // Keep the template inputs while leaving the replay focused on the seeded package finding.
+  await writeFile(path, source.replace('node-version: "24"', 'node-version: ">=24"'));
+  const workflow = parse(source) as {
     jobs: { migrate: { steps: { uses?: string; with?: Record<string, string> }[] } };
   };
   const inputs = workflow.jobs.migrate.steps.find(({ uses }) => uses === "velella-sh/offing@v1")?.with;
@@ -222,7 +224,9 @@ async function seedRepo(root: string, bare: string) {
   );
   await writeFile(
     join(root, ".offing.json"),
-    JSON.stringify({ autopilot: { tests: [command], secretEnv: ["FIXTURE_SECRET"] } }),
+    JSON.stringify({
+      autopilot: { tests: [command], secretEnv: ["FIXTURE_SECRET"] },
+    }),
   );
   await writeFile(join(root, "tests/check.cjs"), check);
   await writeFile(join(root, "tests/state"), "baseline\n");

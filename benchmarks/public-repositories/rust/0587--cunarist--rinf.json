@@ -3,5 +3,16 @@
   "commit": "da30454e5bfeb89d6e273d29bb0c09458818d36d",
   "ecosystem": "rust",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "documentation/Containerfile",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At da30454e5bfeb89d6e273d29bb0c09458818d36d, documentation/Containerfile:2 reads `FROM debian:bookworm-slim AS flutter-builder`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    }
+  ]
 }

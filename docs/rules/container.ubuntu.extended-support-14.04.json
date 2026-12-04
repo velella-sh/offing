@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.ubuntu.extended-support-14.04",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/ubuntu",
+  "affectedVersions": "vers:semver/>=14.0.0|<14.10.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Ubuntu image release line 14.04 reached extended support end-of-life on 2029-05-31",
+  "summary": "Ubuntu 14.04 LTS receives Legacy add-on coverage through May 2029 via Ubuntu Pro.",
+  "replacement": "An ubuntu image on a supported release line",
+  "deadline": "2029-05-31",
+  "sources": [
+    {
+      "title": "Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "Docker Official Image tags for Ubuntu",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

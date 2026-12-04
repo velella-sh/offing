@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join } from "node:path";
 
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "./ebb-data.js";
 import semver from "semver";
 
 import { childEnvironments } from "./autopilot/limits/secrets.js";

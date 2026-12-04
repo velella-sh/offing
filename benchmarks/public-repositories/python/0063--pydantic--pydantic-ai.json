@@ -3,5 +3,266 @@
   "commit": "11025a1f395d29dbe50af2b30f7429574b9a79c1",
   "ecosystem": "python",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-attention-triage.lock.yml",
+      "line": 1348,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-attention-triage.lock.yml:1348 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-bug-hunter.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-bug-hunter.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-community-demand.lock.yml",
+      "line": 1281,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-community-demand.lock.yml:1281 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-docs-drift.lock.yml",
+      "line": 1500,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-docs-drift.lock.yml:1500 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-feature-digest.lock.yml",
+      "line": 1268,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-feature-digest.lock.yml:1268 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-pr-review.lock.yml",
+      "line": 1558,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-pr-review.lock.yml:1558 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-provider-mapping-sweep.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-provider-mapping-sweep.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-provider-parity-explore.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-provider-parity-explore.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-regression-detector.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-regression-detector.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-roundtrip-sweep.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-roundtrip-sweep.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-stale-issues-finder.lock.yml",
+      "line": 1458,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-stale-issues-finder.lock.yml:1458 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-streaming-resilience-sweep.lock.yml",
+      "line": 1502,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-streaming-resilience-sweep.lock.yml:1502 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/pydantic-ai-ui-security-review.lock.yml",
+      "line": 1607,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-ui-security-review.lock.yml:1607 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-attention-triage.lock.yml",
+      "line": 480,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-attention-triage.lock.yml:480 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-bug-hunter.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-bug-hunter.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-community-demand.lock.yml",
+      "line": 418,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-community-demand.lock.yml:418 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-docs-drift.lock.yml",
+      "line": 482,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-docs-drift.lock.yml:482 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-feature-digest.lock.yml",
+      "line": 419,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-feature-digest.lock.yml:419 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-pr-review.lock.yml",
+      "line": 519,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-pr-review.lock.yml:519 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-provider-mapping-sweep.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-provider-mapping-sweep.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-provider-parity-explore.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-provider-parity-explore.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-regression-detector.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-regression-detector.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-roundtrip-sweep.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-roundtrip-sweep.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-stale-issues-finder.lock.yml",
+      "line": 469,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-stale-issues-finder.lock.yml:469 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-streaming-resilience-sweep.lock.yml",
+      "line": 484,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-streaming-resilience-sweep.lock.yml:484 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pydantic-ai-ui-security-review.lock.yml",
+      "line": 523,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-ui-security-review.lock.yml:523 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    }
+  ]
 }

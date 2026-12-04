@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/terraform.cli.end-of-support-1.8.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.cli.end-of-support-1.8.html"
 image: "/assets/og/terraform.cli.end-of-support-1.8.svg"
-review_date: "2026-11-11"
-last_modified_at: "2026-11-11"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/terraform.cli.end-of-support-1.8.json"
 ---
 
@@ -34,17 +34,18 @@ HashiCorp supports the two most recent Terraform release lines. Terraform 1.8 (f
 | Date from the source | 2024-11-27 |
 | Replacement | Terraform 1.16 or later |
 | Evidence last seen | 2026-11-10 |
-| Reviewed | 2026-11-11 by arminazimi, drafted by the `terraform-1` importer |
-| Review due | 2027-02-09 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `terraform-1` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `terraform.cli.end-of-support-1.8` |
 
 ## Sources
 
-- [hashicorp/terraform release v1.10.0](https://github.com/hashicorp/terraform/releases/tag/v1.10.0) (accessed 2026-11-10)
-- [hashicorp/terraform release v1.8.0](https://github.com/hashicorp/terraform/releases/tag/v1.8.0) (accessed 2026-11-10)
-- [HashiCorp Terraform support policy](https://support.hashicorp.com/hc/en-us/articles/360021185113) (accessed 2026-11-10)
-- [Terraform v1.x compatibility promises](https://developer.hashicorp.com/terraform/language/v1-compatibility-promises) (accessed 2026-11-11)
-- [Terraform upgrade guides](https://developer.hashicorp.com/terraform/language/upgrade-guides) (accessed 2026-11-11)
+- [hashicorp/terraform release v1.10.0](https://github.com/hashicorp/terraform/releases/tag/v1.10.0) (accessed 2026-11-28)
+- [hashicorp/terraform release v1.8.0](https://github.com/hashicorp/terraform/releases/tag/v1.8.0) (accessed 2026-11-28)
+- [HashiCorp Terraform support policy](https://support.hashicorp.com/hc/en-us/articles/360021185113) (accessed 2026-11-28)
+- [Terraform v1.x compatibility promises](https://developer.hashicorp.com/terraform/language/v1-compatibility-promises) (accessed 2026-11-28)
+- [Terraform upgrade guides](https://developer.hashicorp.com/terraform/language/upgrade-guides) (accessed 2026-11-28)
+- [HashiCorp Terraform current stable downloads](https://developer.hashicorp.com/terraform/install) (accessed 2026-11-28)
 
 ## Migration
 
@@ -117,7 +118,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "Terraform CLI 1.8 is no longer a supported release line — dates, impact, migration",
       "description": "HashiCorp supports the two most recent Terraform release lines. Terraform 1.8 (first released 2024-04-10) stopped being one of them when Terraform 1.10 was released on 2024-11-27.",
       "inLanguage": "en",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "terraform",
@@ -153,6 +154,11 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Terraform upgrade guides",
           "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "HashiCorp Terraform current stable downloads",
+          "url": "https://developer.hashicorp.com/terraform/install"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/terraform.json",

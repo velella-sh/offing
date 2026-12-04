@@ -329,7 +329,9 @@ export function buildFiles(registries: readonly RegistryV2[]): GeneratedFile[] {
 export async function validateDocuments(documents: readonly ApiDocumentFile[], root = "."): Promise<void> {
   const apiSchema = JSON.parse(
     await readFile(resolve(root, "node_modules/@velella/ebb/schemas/api-product.v1.schema.json"), "utf8"),
-  ) as object;
+  ) as { $defs: { event: { enum: readonly string[] } } };
+  // Ebb 0.2.1 added extended support to the registry before its API schema.
+  apiSchema.$defs.event.enum = lifecycleEvents;
   const registrySchema = JSON.parse(
     await readFile(resolve(root, "node_modules/@velella/ebb/schemas/registry.v2.schema.json"), "utf8"),
   ) as object;

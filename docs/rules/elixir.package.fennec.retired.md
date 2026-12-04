@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/elixir.package.fennec.retired.html"
 canonical_url: "https://velella.sh/offing/rules/elixir.package.fennec.retired.html"
 image: "/assets/og/elixir.package.fennec.retired.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/elixir.package.fennec.retired.json"
 ---
 
@@ -34,14 +34,14 @@ Hex marks every published fennec release as retired with reason renamed, and the
 | Date from the source | The source gives no day |
 | Replacement | mongooseice |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `elixir.package.fennec.retired` |
 
 ## Sources
 
-- [fennec on Hex](https://hex.pm/packages/fennec) (accessed 2026-10-26)
-- [mongooseice on Hex](https://hex.pm/packages/mongooseice) (accessed 2026-10-26)
+- [fennec on Hex](https://hex.pm/packages/fennec) (accessed 2026-11-28)
+- [mongooseice on Hex](https://hex.pm/packages/mongooseice) (accessed 2026-11-28)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "headline": "fennec is retired on Hex — dates, impact, migration",
       "description": "Hex marks every published fennec release as retired with reason renamed, and the retirement message says the package was renamed to mongooseice.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "elixir",

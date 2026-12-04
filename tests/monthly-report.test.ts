@@ -36,14 +36,14 @@ test("collectRuleMetrics aggregates rules from registry JSON files", async () =>
           replacement: "pkg:npm/new-pkg@1.0.0",
           migration: { instructions: "Update pkg" },
           usage: [{ type: "call", pattern: "test()" }],
-          provenance: { reviewedAt: "2026-10-15", observedAt: "2026-10-01", reviewer: "Alice" },
+          provenance: { reviewedAt: "2026-10-15", observedAt: "2026-10-01", reviewer: "Alice", method: "manual" },
         },
         {
           id: "test.rule.2",
           ecosystem: "test-eco",
           event: "end-of-life",
           severity: "medium",
-          provenance: { reviewedAt: "2026-09-10", observedAt: "2026-09-01", reviewer: "Bob" },
+          provenance: { reviewedAt: "2026-09-10", observedAt: "2026-09-01", reviewer: "Bob", method: "manual" },
         },
       ],
     };

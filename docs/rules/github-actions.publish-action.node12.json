@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.publish-action.node12",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/publish-action",
+  "affectedVersions": "vers:semver/0.1.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/publish-action Node.js 12 runtime",
+  "summary": "Version 0.1.0 declare Node.js 12. GitHub removed that runtime from Actions runners on 2023-08-14.",
+  "replacement": "actions/publish-action v0.4.0",
+  "deadline": "2023-08-14",
+  "sources": [
+    {
+      "title": "Removal of Node12 from the Actions runner",
+      "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.1.0 action manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.1.0/action.yml",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.2.0 action manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.4.0 release",
+      "url": "https://github.com/actions/publish-action/releases/tag/v0.4.0",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.4.0 runtime manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-rhel.extended-support-7",
+  "ecosystem": "container",
+  "purl": "pkg:generic/rhel",
+  "affectedVersions": "vers:semver/>=7.0.0|<8.0.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Red Hat Enterprise Linux 7 Extended Life Cycle Support ends on 2029-05-31",
+  "summary": "RHEL 7 Extended Life Cycle Support (ELS) add-on provides security maintenance through 2029-05-31.",
+  "replacement": "RHEL 8, 9, or 10",
+  "deadline": "2029-05-31",
+  "sources": [
+    {
+      "title": "Red Hat product life cycles",
+      "url": "https://access.redhat.com/support/policy/updates/errata",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

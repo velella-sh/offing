@@ -40,7 +40,7 @@ const sampleRule = (id = RULE_ID) => ({
   severity: "info",
   replacement: "A maintained alternative",
   sources: [{ title: "Notice", url: "https://example.com/sample", accessedAt: "2026-10-28" }],
-  provenance: { observedAt: "2026-10-28", reviewedAt: "2026-10-28", reviewer: "tester" },
+  provenance: { observedAt: "2026-10-28", reviewedAt: "2026-10-28", reviewer: "tester", method: "manual" },
   usage: [{ kind: "import", language: "javascript", module: id }],
 });
 

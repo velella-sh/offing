@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.runtime.eol-22.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.eol-22.html"
 image: "/assets/og/nodejs.runtime.eol-22.svg"
-review_date: "2026-10-24"
-last_modified_at: "2026-10-24"
+review_date: "2026-11-26"
+last_modified_at: "2026-11-26"
 json_twin: "/rules/nodejs.runtime.eol-22.json"
 ---
 
 # Node.js 22 reaches end-of-life on 2027-04-30
 
-**Scheduled end of life** as of 2027-04-30. Replacement: Node.js 24 LTS or later. Source: [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json).
+**Scheduled end of life** as of 2027-04-30. Replacement: Node.js 24 LTS or later. Source: [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json).
 
 Check a version:
 
@@ -34,13 +34,13 @@ Node.js 22 is scheduled to stop receiving security and bug fixes on 2027-04-30, 
 | Date from the source | 2027-04-30 |
 | Replacement | Node.js 24 LTS or later |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-10-24 by arminazimi |
-| Review due | 2027-10-24 (365 days after the last review) |
+| Reviewed | 2026-11-26 by arminazimi |
+| Review due | 2027-11-26 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-22` |
 
 ## Sources
 
-- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-10-24)
+- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) (accessed 2026-11-26)
 
 ## Migration
 
@@ -73,7 +73,10 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [Node.js 20 is end-of-life](nodejs.runtime.eol-20.html)
 - [Node.js 21 is end-of-life](nodejs.runtime.eol-21.html)
 - [Node.js 23 is end-of-life](nodejs.runtime.eol-23.html)
+- [Node.js 24 reaches end-of-life on 2028-04-30](nodejs.runtime.eol-24.html)
 - [Node.js 25 is end-of-life](nodejs.runtime.eol-25.html)
+- [Node.js 26 reaches end-of-life on 2029-04-30](nodejs.runtime.eol-26.html)
+- [Node.js 27 reaches end-of-life on 2030-04-30](nodejs.runtime.eol-27.html)
 - [Legacy Node.js runtime is end-of-life](nodejs.runtime.legacy.html)
 
 ### Same ecosystem
@@ -104,7 +107,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Node.js 22 reaches end-of-life on 2027-04-30 — dates, impact, migration",
       "description": "Node.js 22 is scheduled to stop receiving security and bug fixes on 2027-04-30, according to the Node.js Release Working Group schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-11-26",
       "keywords": [
         "scheduled-end-of-life",
         "nodejs",
@@ -119,7 +122,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "Node.js Release Working Group schedule",
-          "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+          "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -139,7 +142,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2027-04-30. Affected versions: vers:semver/>=22.0.0|\u003c23.0.0. Source: Node.js Release Working Group schedule (https://github.com/nodejs/Release/blob/main/schedule.json)."
+            "text": "Scheduled end of life as of 2027-04-30. Affected versions: vers:semver/>=22.0.0|\u003c23.0.0. Source: Node.js Release Working Group schedule (https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)."
           }
         },
         {

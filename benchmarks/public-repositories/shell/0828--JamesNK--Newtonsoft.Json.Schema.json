@@ -10,7 +10,7 @@
       "line": 1,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read Build/build.ps1:1 at this commit: `\ufeff#Requires -Version 7.0`; the declaration matches the rule's affected range."
+        "note": "Read Build/build.ps1:1 at this commit: `﻿#Requires -Version 7.0`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -19,7 +19,7 @@
       "line": 1,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read Build/localbuild.ps1:1 at this commit: `\ufeff#Requires -Version 7.0`; the declaration matches the rule's affected range."
+        "note": "Read Build/localbuild.ps1:1 at this commit: `﻿#Requires -Version 7.0`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -28,7 +28,17 @@
       "line": 1,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read Build/runbuild.ps1:1 at this commit: `\ufeff#Requires -Version 7.0`; the declaration matches the rule's affected range."
+        "note": "Read Build/runbuild.ps1:1 at this commit: `﻿#Requires -Version 7.0`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Src/global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5456c4bffe9a0b18ecd70ee056fc43f8a19ebf7a, Src/global.json:3 reads `\"version\": \"10.0.401\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
       }
     }
   ]

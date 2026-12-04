@@ -84,6 +84,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .nvmrc reads 22.23.2, a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At e3cddd59a47c0dfac81a1178f3e0032b6d4acc8a, package.json:48 reads `\"eslint\": \"9.14.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

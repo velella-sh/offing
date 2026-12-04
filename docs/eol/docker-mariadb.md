@@ -19,7 +19,7 @@ offing check pkg:docker/library/mariadb
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [MariaDB image release lines 10.10 and older are end-of-life](../rules/container.mariadb.eol-10.10-and-older.html) | End of life | 2026-07-06 | `vers:semver/<10.11.0` | [MariaDB release policy (vendor)](https://mariadb.org/about/#maintenance-policy) |
+| [MariaDB image release lines 10.10 and older are end-of-life](../rules/container.mariadb.eol-10.10-and-older.html) | End of life | 2026-07-06 | `vers:semver/<10.11.0` | [MariaDB release policy (vendor)](https://mariadb.org/about/#maintenance-policy), [Docker Official Image tags for mariadb](https://github.com/docker-library/official-images/blob/master/library/mariadb) |
 
 ## Data
 

@@ -42,7 +42,7 @@ function runtimeMajors(
   const maximum =
     floor > LEGACY_MAXIMUM_MAJOR ? (hasRule(floor) ? newestRuleMajor : LEGACY_MAXIMUM_MAJOR) : LEGACY_MAXIMUM_MAJOR;
   const candidates = Array.from({ length: maximum + 1 }, (_, index) => index);
-  const ended = candidates.filter((major) => semver.intersects(range, `${major}.x`));
+  const ended = candidates.filter((major) => hasRule(major) && semver.intersects(range, `${major}.x`));
   return [
     ...ended,
     ...scheduledMajors.filter(

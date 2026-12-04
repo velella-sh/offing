@@ -14,23 +14,29 @@
     {
       "title": "Cloud SQL for MySQL database versions and version policies",
       "url": "https://cloud.google.com/sql/docs/mysql/db-versions",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://cloud.google.com/sql/docs/mysql/db-versions",
+      "archivedAt": "2026-11-07"
     },
     {
       "title": "MySQL supported platforms and lifecycle",
       "url": "https://www.mysql.com/support/supportedplatforms/database.html",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://www.mysql.com/support/supportedplatforms/database.html",
+      "archivedAt": "2026-11-07"
     },
     {
       "title": "endoflife.date: MySQL",
       "url": "https://endoflife.date/mysql",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://endoflife.date/mysql",
+      "archivedAt": "2026-11-07"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-07",
-    "reviewedAt": "2026-11-07",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -1,6 +1,6 @@
 import process from "node:process";
 
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "../ebb-data.js";
 
 import { meetsGuardThreshold, type AgentGuardGate } from "../agent-guard.js";
 import { builtInDetectors } from "../detectors/index.js";
@@ -9,7 +9,7 @@ import { severityValues, type Finding, type ScanResult, type Severity } from "..
 import { classifyError } from "../offing-error.js";
 import { scanRepositoryFindings } from "../engine/index.js";
 import { failOpen, findingsForEdit } from "./index.js";
-import { builtInHostHooks } from "./registry.js";
+import { builtInHostHook } from "./registry.js";
 import type { HookResponse, HostAdapter } from "./types.js";
 
 /** The whole hook budget. A slow scan fails open rather than holding the agent's turn. */
@@ -105,8 +105,9 @@ export async function hookResponse(
   if (args === undefined) return failOpen;
 
   try {
-    const adapters = options.adapters ?? (await builtInHostHooks()).map((hook) => hook.adapter);
-    const adapter = adapters.find((candidate) => candidate.id === args.host);
+    const adapter = options.adapters
+      ? options.adapters.find((candidate) => candidate.id === args.host)
+      : (await builtInHostHook(args.host))?.adapter;
     if (adapter === undefined) return failOpen;
     const payload: unknown = JSON.parse(stdin);
     const env = options.env ?? process.env;

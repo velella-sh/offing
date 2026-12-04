@@ -5,15 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/ci.yml",
-      "line": 92,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:92 at this commit: `uses: \"actions/cache@v1\"`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 17,
@@ -56,6 +47,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read composer.json:27 at this commit: `\"php\": \"7.3.0\"`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/ci.yml",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 76fc0567751d177847112bd3e26e4890529c98da, .github/workflows/ci.yml:92 reads `uses: \"actions/cache@v1\"`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

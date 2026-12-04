@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.azure-app-service.python-3-10.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.python-3-10.html"
 image: "/assets/og/serverless.azure-app-service.python-3-10.svg"
-review_date: "2026-11-03"
-last_modified_at: "2026-11-03"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.azure-app-service.python-3-10.json"
 ---
 
@@ -34,14 +34,15 @@ Azure App Service follows the community support timeline for each language stack
 | Date from the source | 2026-10-01 |
 | Replacement | App Service Python 3.11 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-03 by arminazimi |
-| Review due | 2027-02-01 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.python-3-10` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-03)
-- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-11-03)
+- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
+- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-11-28)
+- [Azure App Service Python runtime example](https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service) (accessed 2026-11-28)
 
 ## Migration
 
@@ -99,7 +100,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Service Python 3.10 stack is past end of life — dates, impact, migration",
       "description": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…",
       "inLanguage": "en",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -120,6 +121,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": "Status of Python versions",
           "url": "https://devguide.python.org/versions/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure App Service Python runtime example",
+          "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

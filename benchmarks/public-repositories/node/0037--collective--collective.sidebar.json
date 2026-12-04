@@ -5,15 +5,6 @@
   "selection": "targeted",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/build.yml",
-      "line": 37,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 37 of .github/workflows/build.yml reads - uses: actions/cache@v2"
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/build.yml",
       "line": 24,
@@ -65,6 +56,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/build.yml line 20."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At eac7dcfd929aa9fe86ac3b6c11f56d5ddb68d1e8, .github/workflows/build.yml:37 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/build.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At eac7dcfd929aa9fe86ac3b6c11f56d5ddb68d1e8, .github/workflows/build.yml:20 reads `python-version: ['3.8', '3.9', '3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
     }
   ]

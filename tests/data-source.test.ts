@@ -48,6 +48,7 @@ async function registryRoot(
 ): Promise<string> {
   const root = await scratch("registry");
   await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {
     rules: Array<Record<string, unknown>>;
@@ -190,7 +191,7 @@ test("everything after the signature is checked too", async () => {
     [
       "a newer format",
       (bundle) => {
-        (bundle.manifest as unknown as Record<string, unknown>).schemaVersion = "ebb.data-bundle.v2";
+        (bundle.manifest as unknown as Record<string, unknown>).schemaVersion = "ebb.data-bundle.v3";
       },
       /Unsupported bundle format/,
     ],
@@ -243,7 +244,7 @@ test("everything after the signature is checked too", async () => {
 test("downloaded data that is not newer than the bundled data is not used", async () => {
   const bundled = await resolveWith(await scratch("none"));
   const sameDay = await buildDataBundle({
-    root: resolve("node_modules/@velella/ebb"),
+    root: await registryRoot(),
     createdAt: `${bundled.info.reviewedThrough}T12:00:00Z`,
     minimumEbbVersion: VERSION,
   });

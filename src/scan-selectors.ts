@@ -1,4 +1,4 @@
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "./ebb-data.js";
 import { builtInDetectors } from "./detectors/index.js";
 
 /** Selectors that are duplicated, empty, or not an ecosystem or rule-id prefix, in the order they were given. */

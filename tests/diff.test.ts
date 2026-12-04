@@ -47,12 +47,12 @@ interface Diff {
   unchanged: number;
 }
 
-// Node.js 18 reached end of life in 2025; Node.js 24 is supported, so it has no finding.
+// Node.js 18 reached end of life in 2025; an open range with a supported minimum has no finding.
 async function repository(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "offing-diff-test-"));
   roots.push(root);
   git(root, "init", "-q", "-b", "main");
-  await commit(root, "24", "supported");
+  await commit(root, ">=24", "supported");
   git(root, "tag", "good");
   await commit(root, "18", "regress");
   git(root, "tag", "bad");

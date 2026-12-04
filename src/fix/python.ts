@@ -6,7 +6,7 @@ import semver from "semver";
 import { parse as parseToml } from "smol-toml";
 
 import { renderDiff } from "../agent-instructions.js";
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../ebb-data.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { FilePatch, Refuse } from "./types.js";

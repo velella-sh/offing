@@ -5,15 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/continuous-integration.yml",
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read line 37 of .github/workflows/continuous-integration.yml, which holds `uses: actions/cache@v2`; it matches the declared range of registry rule github-actions.cache.node20, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      },
-      "line": 37
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/continuous-integration.yml",
       "groundTruthSource": {
@@ -30,6 +21,16 @@
         "note": "Reviewed at this commit: read line 29 of .github/workflows/continuous-integration.yml, which holds `- uses: actions/setup-java@v1`; it matches the declared range of registry rule github-actions.setup-java.node20, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 29
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/continuous-integration.yml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 8ea6954b5f8afc602fc5abe66e3987272305ec32, .github/workflows/continuous-integration.yml:37 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
     }
   ]
 }

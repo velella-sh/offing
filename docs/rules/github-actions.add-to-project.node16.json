@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.add-to-project.node16",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/add-to-project",
+  "affectedVersions": "vers:semver/>=0.0.1|<0.6.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/add-to-project Node.js 16 runtime",
+  "summary": "Versions 0.0.1 through 0.5.0 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.",
+  "replacement": "actions/add-to-project@v2 or later",
+  "deadline": "2024-11-12",
+  "sources": [
+    {
+      "title": "End of life for Actions Node16",
+      "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v0.0.1 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v0.0.1/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v0.5.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v0.5.0/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v0.6.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v2.0.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  }
+}

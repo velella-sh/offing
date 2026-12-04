@@ -14,13 +14,20 @@
     {
       "title": "Apache ZooKeeper release policy (vendor)",
       "url": "https://zookeeper.apache.org/releases/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://zookeeper.apache.org/releases/",
+      "archivedAt": "2026-10-20"
+    },
+    {
+      "title": "Docker Official Image tags for zookeeper",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/zookeeper",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

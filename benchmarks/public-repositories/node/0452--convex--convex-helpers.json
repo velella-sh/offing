@@ -3,5 +3,26 @@
   "commit": "964f2d4ec97a19bbc258ddbdbbb522044fec230c",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 964f2d4ec97a19bbc258ddbdbbb522044fec230c, .nvmrc:1 reads `24.18.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 238,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 964f2d4ec97a19bbc258ddbdbbb522044fec230c, package.json:238 reads `\"eslint\": \"9.39.5\",`. Published ESLint 9 versions are deprecated."
+      }
+    }
+  ]
 }

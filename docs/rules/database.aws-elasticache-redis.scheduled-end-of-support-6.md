@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-elasticache-redis.scheduled-end-of-support-6.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-elasticache-redis.scheduled-end-of-support-6.html"
 image: "/assets/og/database.aws-elasticache-redis.scheduled-end-of-support-6.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-elasticache-redis.scheduled-end-of-support-6.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ends standard support for ElastiCache for Redis OSS 6 on 2027-01-31. RDS Ext
 | Date from the source | 2027-01-31 |
 | Replacement | Valkey or Redis OSS 7.1 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-elasticache-redis.scheduled-end-of-support-6` |
 
 ## Sources
 
-- [Engine versions and upgrading in ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html) (accessed 2026-10-30)
-- [ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html) (accessed 2026-10-30)
+- [Engine versions and upgrading in ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html) (accessed 2026-11-28)
+- [ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -103,7 +103,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31 — dates, impact, migration",
       "description": "AWS ends standard support for ElastiCache for Redis OSS 6 on 2027-01-31. RDS Extended Support may keep it running for a fee through 2030-01-31. Upgrade to Valkey or Redis OSS 7.1 or later before then.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "scheduled-end-of-life",
         "database",

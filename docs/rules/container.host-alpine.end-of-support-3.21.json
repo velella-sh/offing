@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-alpine.end-of-support-3.21",
+  "ecosystem": "container",
+  "purl": "pkg:generic/alpine",
+  "affectedVersions": "vers:semver/>=3.21.0|<3.22.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Alpine Linux 3.21 main repository support ended",
+  "summary": "The Alpine release schedule gives 2026-11-01 as the end of regular support for the main repository on the 3.21 branch. The community repository follows a separate support window.",
+  "deadline": "2026-11-01",
+  "sources": [
+    {
+      "title": "Alpine release branches",
+      "url": "https://alpinelinux.org/releases/",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

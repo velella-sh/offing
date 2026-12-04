@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/elixir.erlang.eol-26.html"
 canonical_url: "https://velella.sh/offing/rules/elixir.erlang.eol-26.html"
 image: "/assets/og/elixir.erlang.eol-26.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/elixir.erlang.eol-26.json"
 ---
 
@@ -34,14 +34,14 @@ Erlang/OTP supports the last three major releases with security updates. OTP 26 
 | Date from the source | 2026-05-13 |
 | Replacement | Erlang/OTP 27 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `elixir.erlang.eol-26` |
 
 ## Sources
 
-- [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy) (accessed 2026-10-26)
-- [OTP 29.0 release](https://github.com/erlang/otp/releases/tag/OTP-29.0) (accessed 2026-10-26)
+- [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy) (accessed 2026-11-28)
+- [OTP 29.0 release](https://github.com/erlang/otp/releases/tag/OTP-29.0) (accessed 2026-11-28)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "headline": "Erlang/OTP 26 no longer receives security updates — dates, impact, migration",
       "description": "Erlang/OTP supports the last three major releases with security updates. OTP 26 left that window when OTP 29 shipped on 2026-05-13, so the release no longer receives security updates from the…",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "elixir",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.azure-mysql.standard-support-ended-5.7.html"
 canonical_url: "https://velella.sh/offing/rules/database.azure-mysql.standard-support-ended-5.7.html"
 image: "/assets/og/database.azure-mysql.standard-support-ended-5.7.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.azure-mysql.standard-support-ended-5.7.json"
 ---
 
@@ -34,15 +34,15 @@ The Azure Database for MySQL version support policy lists 2026-09-30 as the stan
 | Date from the source | 2026-09-30 |
 | Replacement | MySQL 8.0 or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-02-05 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.azure-mysql.standard-support-ended-5.7` |
 
 ## Sources
 
-- [Azure Database for MySQL version support policy](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) (accessed 2026-11-07)
-- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-07)
-- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-07)
+- [Azure Database for MySQL version support policy](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) (accessed 2026-11-28)
+- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-28)
+- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-28)
 
 ## Migration
 
@@ -100,7 +100,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for MySQL 5.7 is past standard support — dates, impact, migration",
       "description": "The Azure Database for MySQL version support policy lists 2026-09-30 as the standard support end date for MySQL 5.7.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

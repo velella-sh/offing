@@ -174,6 +174,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/readme.yml:11, which holds `- uses: actions/checkout@v4.1.1`; it matches the declared range of registry rule github-actions.checkout.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/lint.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At c6f0e6b969b87fa5d5a4bf66da56150fdee6f9b3, .github/workflows/lint.yml:16 reads `python-version: \"3.13\"`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

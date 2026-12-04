@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.codeql-action.node20",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/github/codeql-action",
+  "affectedVersions": "vers:semver/>=3.0.0|<4.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported github/codeql-action runtime",
+  "summary": "v3 of github/codeql-action/init, autobuild, analyze, and upload-sarif sets runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v4 sets runs.using to node24.",
+  "replacement": "github/codeql-action/{init,autobuild,analyze,upload-sarif}@v4 or later",
+  "deadline": "2026-09-23",
+  "sources": [
+    {
+      "title": "Node 20 is no longer available in GitHub Actions",
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v3 init/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v3/init/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v3 autobuild/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v3/autobuild/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v3 analyze/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v3/analyze/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v3 upload-sarif/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v3/upload-sarif/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v4 init/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v4/init/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v4 autobuild/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v4/autobuild/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v4 analyze/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v4/analyze/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v4 upload-sarif/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v4/upload-sarif/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Keep the CodeQL language, queries, and SARIF upload inputs. init, autobuild, analyze, and upload-sarif move together."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade CodeQL actions",
+        "instructions": "Change each uses reference to github/codeql-action/init@v4, autobuild@v4, analyze@v4, or upload-sarif@v4, or a later major. v1 uses node12, v2 uses node16, and v3 uses node20.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

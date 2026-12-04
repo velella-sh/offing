@@ -93,6 +93,66 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/production_deploy.yml:66 at this commit: `uses: actions/setup-python@v3` is a `uses:` declaration of setup-python; the pinned ref is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.package.urllib3.end-of-support-1.26",
+      "path": "requirements.txt",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, requirements.txt:105 reads `urllib3==1.26.6`. urllib3 1.26 is no longer maintained."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/django.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/django.yml:35 reads `python-version: [3.12]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/django.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/django.yml:74 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/django.yml",
+      "line": 110,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/django.yml:110 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/production_deploy.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/production_deploy.yml:30 reads `python-version: [3.12]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/production_deploy.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/production_deploy.yml:68 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

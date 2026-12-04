@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-debian.extended-support-11",
+  "ecosystem": "container",
+  "purl": "pkg:generic/debian",
+  "affectedVersions": "vers:semver/>=11.0.0|<12.0.0",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Debian 11 Extended Long Term Support ends on 2031-06-30",
+  "summary": "Debian 11 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2031-06-30.",
+  "replacement": "Debian 12 or 13",
+  "deadline": "2031-06-30",
+  "sources": [
+    {
+      "title": "Debian Extended LTS",
+      "url": "https://wiki.debian.org/LTS/Extended",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

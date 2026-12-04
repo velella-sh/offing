@@ -12,11 +12,13 @@ import {
   ACTIVE_FILE,
   BUNDLE_FILE,
   cachedBundleDirectory,
-  configureActiveData,
   DataPinError,
   resolveActiveData,
   SIGNATURE_FILE,
 } from "@velella/ebb/data-source";
+import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
+import { configureActiveData, getActiveData } from "../src/ebb-data.js";
+import { checkDependency } from "../src/check-dependency.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { restoreFixtureNames } from "../src/fixture-names.js";
@@ -42,10 +44,37 @@ const scratch = async (name: string) => {
   return directory;
 };
 
+test("reads a legacy pin only when the original bundle and its file digests verify", async () => {
+  const bundle = await buildLegacyBundle({
+    root: resolve("node_modules/ebb-legacy"),
+    createdAt: "2026-11-11T00:00:00Z",
+    minimumEbbVersion: "0.2.0",
+  });
+  const cacheDirectory = await scratch("legacy-pin");
+  const pinnedVersion = bundle.manifest.version;
+  const directory = cachedBundleDirectory(cacheDirectory, pinnedVersion);
+  const original = JSON.stringify(bundle);
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, BUNDLE_FILE), original);
+  await writeFile(join(directory, SIGNATURE_FILE), "{}");
+  const options = { cacheDirectory, pinnedVersion, ...accepting };
+  configureActiveData(options);
+  const active = await getActiveData();
+  assert.equal(active.info.contentDigest, bundle.manifest.contentDigest);
+  assert.equal((await checkDependency("pkg:npm/request@2.88.2")).status, "affected");
+  assert.equal(await readFile(join(directory, BUNDLE_FILE), "utf8"), original);
+  const tampered = original.replace('"title":', '"title":"changed","originalTitle":');
+  assert.notEqual(tampered, original);
+  await writeFile(join(directory, BUNDLE_FILE), tampered);
+  configureActiveData(options);
+  await assert.rejects(getActiveData(), DataPinError);
+});
+
 /** A bundle in which `package` has a rule named after the bundle, so a scan shows which data was used. */
 async function bundleWithRule(createdAt: string, packageName: string): Promise<DataBundle> {
   const root = await scratch("registry");
   await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {
     rules: Array<Record<string, unknown>>;
@@ -120,11 +149,7 @@ test("a pinned version decides what a scan finds, so CI results do not drift", a
 });
 
 test("every built-in detector scans its fixture with pinned data", async () => {
-  const bundle = await buildDataBundle({
-    root: resolve("node_modules/@velella/ebb"),
-    createdAt: "2999-01-01T00:00:00Z",
-    minimumEbbVersion: VERSION,
-  });
+  const bundle = await bundleWithRule("2999-01-01T00:00:00Z", "fixture-pin-only");
   const cache = await scratch("cache");
   await store(cache, bundle);
   configureActiveData({ cacheDirectory: cache, pinnedVersion: bundle.manifest.version, ...accepting });

@@ -19,7 +19,7 @@ offing check pkg:docker/library/drupal
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Drupal image release lines 10.5 and older are end-of-life](../rules/container.drupal.eol-10.5-and-older.html) | End of life | 2026-07-01 | `vers:semver/<10.6.0` | [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) |
+| [Drupal image release lines 10.5 and older are end-of-life](../rules/container.drupal.eol-10.5-and-older.html) | End of life | 2026-07-01 | `vers:semver/<10.6.0` | [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule), [Docker Official Image tags for drupal](https://github.com/docker-library/official-images/blob/master/library/drupal) |
 
 ## Data
 

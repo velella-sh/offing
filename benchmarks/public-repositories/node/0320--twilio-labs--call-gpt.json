@@ -13,6 +13,16 @@
         "note": "Dockerfile:5. NODE_VERSION=18.9.0 supplies the release line for node:18.9.0-slim.",
         "url": "https://github.com/twilio-labs/call-gpt/blob/db0aecda0058f222bfc26ad626d831c365ecfcea/Dockerfile#L4-L5"
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At db0aecda0058f222bfc26ad626d831c365ecfcea, package.json:25 reads `\"uuid\": \"^9.0.1\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

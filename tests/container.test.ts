@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -256,7 +257,9 @@ test("every curated container image rule has migration guidance with real verifi
   const registry = validateRegistryV2(
     JSON.parse(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
-  for (const rule of registry.rules.filter((item) => item.purl.startsWith("pkg:docker/library/"))) {
+  for (const rule of (await curatedRules(registry.rules, "container")).filter((item) =>
+    item.purl.startsWith("pkg:docker/library/"),
+  )) {
     assert.ok(rule.migration, rule.id);
     assert.ok(rule.migration.constraints.length >= 1, rule.id);
     assert.ok(rule.migration.steps.length >= 1, rule.id);
@@ -269,7 +272,7 @@ test("every host operating system rule has migration guidance with distribution 
   const registry = validateRegistryV2(
     JSON.parse(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
-  const hosts = registry.rules.filter(
+  const hosts = (await curatedRules(registry.rules, "container")).filter(
     (item) => item.purl.startsWith("pkg:generic/") && item.purl !== "pkg:generic/dockerfile",
   );
   assert.equal(hosts.length, 7);
@@ -314,6 +317,7 @@ test("Microsoft .NET images are judged with the dotnet release-line rules", asyn
       ["dotnet.runtime.end-of-support-6.0", 2],
       ["dotnet.runtime.end-of-support-3.1", 3],
       ["dotnet.runtime.end-of-support-2.1", 4],
+      ["dotnet.runtime.end-of-support-10.0", 5],
       ["dotnet.runtime.end-of-support-6.0", 6],
     ],
   );

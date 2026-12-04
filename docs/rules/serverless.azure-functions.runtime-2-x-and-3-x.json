@@ -14,13 +14,15 @@
     {
       "title": "Compare Azure Functions runtime versions",
       "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
-      "accessedAt": "2026-11-03"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261103000000/https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+      "archivedAt": "2026-11-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-03",
-    "reviewedAt": "2026-11-03",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -35,7 +35,7 @@ function rule(overrides: Partial<RegistryV2Rule> & Pick<RegistryV2Rule, "id" | "
     summary: `${overrides.id} summary.`,
     severity: "high",
     sources: [{ title: "Source", url: "https://example.com/source" }],
-    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test" },
+    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

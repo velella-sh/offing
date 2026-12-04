@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "ruby.gem.rails-8.0.end-of-active-support",
+  "ecosystem": "ruby",
+  "purl": "pkg:gem/rails",
+  "affectedVersions": "vers:gem/>=8.0.0|<8.1.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Rails 8.0 bug-fix support ended",
+  "summary": "Rails 8.0 bug-fix support ended on 2026-05-07 after a six-month extension.",
+  "deadline": "2026-05-07",
+  "sources": [
+    {
+      "title": "New Rails Releases and End of Support Announcement",
+      "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+      "accessedAt": "2026-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "codex-agent"
+  }
+}

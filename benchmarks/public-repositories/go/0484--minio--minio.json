@@ -426,6 +426,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 5 of go.mod at this commit: `toolchain go1.24.8`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.24.8 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "github-actions.add-to-project.node16",
+      "path": ".github/workflows/issues.yaml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+        "note": "At 7aac2a2c5b7c882e68c1ce017d8256be2feea27f, .github/workflows/issues.yaml:15 reads `- uses: actions/add-to-project@v0.5.0`. Unsupported actions/add-to-project Node.js 16 runtime (deadline 2024-11-12)."
+      }
+    },
+    {
+      "ruleId": "github-actions.dependency-review-action.node20",
+      "path": ".github/workflows/depsreview.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 7aac2a2c5b7c882e68c1ce017d8256be2feea27f, .github/workflows/depsreview.yaml:14 reads `uses: actions/dependency-review-action@v4`. Unsupported actions/dependency-review-action runtime (deadline 2026-09-23)."
+      }
     }
   ]
 }

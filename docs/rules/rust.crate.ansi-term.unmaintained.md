@@ -68,6 +68,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
 - [tempdir is no longer maintained](rust.crate.tempdir.unmaintained.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
+- [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
 
 
 ## Data

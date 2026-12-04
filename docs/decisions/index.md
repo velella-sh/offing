@@ -58,6 +58,7 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0074](https://velella.sh/offing/decisions/0074-configured-test-plans/) | Share configured test plans | Honor the same validated test override in doctor and Autopilot and select a frozen Yarn installation flag. |
 | [0079](0079-guarded-autopilot-replay.md) | Guarded Autopilot replay preparation | Run recorded edits inside the isolated preparation path and retain precise refusal reasons. |
 | [0080](0080-verified-autopilot-replay.md) | Verify recorded Autopilot migrations locally | Add a pinned-container baseline and verification loop for explicit replay recordings. |
+| [0089](0089-ebb-registry-021.md) | Accept Ebb 0.2.1 registry metadata | Accept the new evidence and lifecycle fields within Offing’s v1 reports. |
 
 ## Adoption
 

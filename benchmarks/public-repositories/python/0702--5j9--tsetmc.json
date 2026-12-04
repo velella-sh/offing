@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/pytest.yml:24, which holds `uses: actions/setup-python@v5`; it matches the declared range of registry rule github-actions.setup-python.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/pytest.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At fdaf0e085c3ed884c828000f2f4752f91a6b5e7b, .github/workflows/pytest.yml:16 reads `python-version: ['3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

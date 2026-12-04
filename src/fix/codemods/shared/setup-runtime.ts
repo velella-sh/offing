@@ -1,10 +1,11 @@
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../../ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/vers";
 import { isScalar } from "yaml";
 import type { Scalar, YAMLSeq } from "yaml";
 
+import { RUNTIME_RELEASE_LINES } from "../../../runtime-release-lines.js";
 import type { Finding, ScanResult } from "../../../domain.js";
 import { classifyNodeVersion, runtimeInputText, setupRuntimeInputs } from "../../../detectors/github-actions-node.js";
 import type { SetupRuntime } from "../../../detectors/github-actions-node.js";
@@ -14,26 +15,6 @@ import type { Edit } from "./edits.js";
 
 const RULE_PREFIX = { node: "nodejs.runtime.", python: "python.runtime." };
 const PYTHON_VERSION = /^(\d+\.\d+)(?:\.\d+)?$/;
-
-/** The release schedules bound when a matrix survivor is known to be supported. */
-const SUPPORTED_LINES: Record<SetupRuntime, Readonly<Record<string, readonly [string, string]>>> = {
-  // https://github.com/nodejs/Release/blob/main/schedule.json
-  node: {
-    "20": ["2023-04-18", "2026-04-30"],
-    "22": ["2024-04-24", "2027-04-30"],
-    "24": ["2025-05-06", "2028-04-30"],
-    "26": ["2026-05-05", "2029-04-30"],
-  },
-  // https://devguide.python.org/versions/
-  python: {
-    "3.10": ["2021-10-04", "2026-10-01"],
-    "3.11": ["2022-10-24", "2027-10"],
-    "3.12": ["2023-10-02", "2028-10"],
-    "3.13": ["2024-10-07", "2029-10"],
-    "3.14": ["2025-10-07", "2030-10"],
-    "3.15": ["2026-10-09", "2031-10"],
-  },
-};
 
 interface VersionStatus {
   line?: string | undefined;
@@ -176,7 +157,7 @@ function matrixEdit(
 }
 
 function supported(runtime: SetupRuntime, version: string | undefined, day: string): boolean {
-  const dates = version && SUPPORTED_LINES[runtime][version];
+  const dates = version && RUNTIME_RELEASE_LINES[runtime][version];
   return !!dates && dates[0] <= day && day < dates[1];
 }
 

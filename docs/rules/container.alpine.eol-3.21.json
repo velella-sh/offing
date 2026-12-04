@@ -14,13 +14,20 @@
     {
       "title": "Alpine Linux releases",
       "url": "https://alpinelinux.org/releases/",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://alpinelinux.org/releases/",
+      "archivedAt": "2026-11-07"
+    },
+    {
+      "title": "Docker Official Image tags for alpine",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/alpine",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-07",
-    "reviewedAt": "2026-11-07",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

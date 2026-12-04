@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/shell.powershell.end-of-life-7.3.html"
 canonical_url: "https://velella.sh/offing/rules/shell.powershell.end-of-life-7.3.html"
 image: "/assets/og/shell.powershell.end-of-life-7.3.svg"
-review_date: "2026-10-22"
-last_modified_at: "2026-10-22"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/shell.powershell.end-of-life-7.3.json"
 ---
 
@@ -34,13 +34,13 @@ Microsoft's PowerShell support lifecycle lists 7.3 (built on .NET 7.0) as retire
 | Date from the source | 2024-05-08 |
 | Replacement | PowerShell 7.6 (LTS) or later |
 | Evidence last seen | 2026-10-22 |
-| Reviewed | 2026-10-22 by arminazimi |
-| Review due | 2027-01-20 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `shell.powershell.end-of-life-7.3` |
 
 ## Sources
 
-- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-10-22)
+- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-11-28)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
       "headline": "PowerShell 7.3 is no longer supported — dates, impact, migration",
       "description": "Microsoft's PowerShell support lifecycle lists 7.3 (built on .NET 7.0) as retired: support ended on 2024-05-08, so it receives no further updates, including security updates.",
       "inLanguage": "en",
-      "dateModified": "2026-10-22",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "shell",

@@ -22,6 +22,16 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.8.0 at .tool-versions line 9."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".tool-versions",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At ecc2f837de8bbe3f4f23ebd47c35d87230c42ba3, .tool-versions:10 reads `python 3.13-dev`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

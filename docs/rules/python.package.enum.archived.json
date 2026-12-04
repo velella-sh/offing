@@ -12,17 +12,23 @@
     {
       "title": "enum on PyPI",
       "url": "https://pypi.org/project/enum/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/enum/",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "enum project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/enum/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/enum/",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "Project status markers (PEP 792)",
       "url": "https://packaging.python.org/specifications/project-status-markers/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {

@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.20`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.20 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "github-actions.add-to-project.node16",
+      "path": ".github/workflows/issues.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+        "note": "At db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265, .github/workflows/issues.yml:18 reads `uses: actions/add-to-project@v0.5.0`. Unsupported actions/add-to-project Node.js 16 runtime (deadline 2024-11-12)."
+      }
     }
   ]
 }

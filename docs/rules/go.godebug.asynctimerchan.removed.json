@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.godebug.asynctimerchan.removed",
+  "ecosystem": "go",
+  "purl": "pkg:generic/golang",
+  "affectedVersions": "vers:golang/>=1.27.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "The asynctimerchan GODEBUG setting is removed",
+  "summary": "Go 1.27 removed asynctimerchan. Timer channels created by package time now always use synchronous behavior.",
+  "replacement": "Remove the setting and verify timer code with synchronous timer channels.",
+  "sources": [
+    {
+      "title": "Go 1.27 release notes: Runtime",
+      "url": "https://go.dev/doc/go1.27#runtime",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

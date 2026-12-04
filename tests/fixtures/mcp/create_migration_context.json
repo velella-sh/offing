@@ -62,7 +62,9 @@
         {
           "title": "request package deprecation notice",
           "url": "https://www.npmjs.com/package/request",
-          "accessedAt": "2026-10-13"
+          "accessedAt": "2026-10-13",
+          "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/request",
+          "archivedAt": "2026-10-13"
         }
       ],
       "usages": [
@@ -149,38 +151,44 @@
         "paths": [
           "package.json"
         ]
-      },
-      {
-        "id": "verify-migration",
-        "title": "Verify the migration",
-        "instructions": "Run the suggested verification commands and re-scan the repository.",
-        "targets": "all",
-        "paths": [
-          "package.json",
-          "src/index.js"
-        ]
       }
     ],
     "sources": [
       {
         "title": "request package deprecation notice",
         "url": "https://www.npmjs.com/package/request",
-        "accessedAt": "2026-10-13"
+        "accessedAt": "2026-10-13",
+        "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/request",
+        "archivedAt": "2026-10-13"
       }
     ],
     "verification": [
       {
         "command": "npm run test --if-present",
         "purpose": "Run HTTP behavior and repository tests when defined."
-      },
-      {
-        "command": "npm run build --if-present",
-        "purpose": "Verify imports, types, and the build remain valid."
-      },
-      {
-        "command": "offing scan . --json",
-        "purpose": "Confirm the lifecycle finding no longer appears."
       }
-    ]
+    ],
+    "more": {
+      "truncated": true,
+      "hint": "The complete packet: offing context <finding_id> <path> --json.",
+      "omitted": [
+        {
+          "path": "steps",
+          "shown": 4,
+          "total": 5
+        },
+        {
+          "path": "steps[].paths",
+          "shown": 5,
+          "total": 7
+        },
+        {
+          "path": "verification",
+          "shown": 1,
+          "total": 3
+        }
+      ],
+      "estimatedTokens": 1978
+    }
   }
 }

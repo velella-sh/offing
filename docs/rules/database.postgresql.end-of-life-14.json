@@ -4,23 +4,25 @@
   "ecosystem": "database",
   "purl": "pkg:generic/postgresql",
   "affectedVersions": "vers:semver/>=14.0.0|<15.0.0",
-  "event": "scheduled-end-of-life",
-  "severity": "low",
-  "title": "PostgreSQL 14 reaches the end of its support on 2026-11-12",
-  "summary": "The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes. A database image tag or managed engine_version on this line will then run unsupported software.",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "PostgreSQL 14 is end-of-life",
+  "summary": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
   "replacement": "PostgreSQL 16 or later",
   "deadline": "2026-11-12",
   "sources": [
     {
       "title": "PostgreSQL versioning policy",
       "url": "https://www.postgresql.org/support/versioning/",
-      "accessedAt": "2026-10-24"
+      "accessedAt": "2026-12-02",
+      "archiveUrl": "https://web.archive.org/web/20261024000000/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-10-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-24",
-    "reviewedAt": "2026-10-24",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

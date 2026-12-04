@@ -32,15 +32,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 156,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 156 of .github/workflows/ci.yml reads `        uses: actions/upload-artifact@v4`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 169,
@@ -68,15 +59,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 199,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 199 of .github/workflows/ci.yml reads `        uses: actions/upload-artifact@v4`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 213,
@@ -92,15 +74,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 221 of .github/workflows/ci.yml reads `        uses: actions/setup-node@v4`. This matches the github-actions.setup-node.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yml",
-      "line": 254,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 254 of .github/workflows/ci.yml reads `        uses: actions/upload-artifact@v4`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -311,15 +284,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/publish-release-resume.yml",
-      "line": 331,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 331 of .github/workflows/publish-release-resume.yml reads `        uses: actions/download-artifact@v4`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/publish-release.yml",
       "line": 48,
@@ -428,15 +392,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/publish-release.yml",
-      "line": 443,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 443 of .github/workflows/publish-release.yml reads `        uses: actions/download-artifact@v4`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "ruby.runtime.eol-3.2",
       "path": "Gemfile.lock",
       "line": 116,
@@ -478,7 +433,7 @@
       "line": 1,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 1 of template/sparkling-app-template/.xcode-version reads `16.0`, an Xcode 15\u201325 release. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 26 or later starting April 28, 2026 (https://developer.apple.com/news/upcoming-requirements/?id=04282026a)."
+        "note": "Reviewed at this commit: line 1 of template/sparkling-app-template/.xcode-version reads `16.0`, an Xcode 15–25 release. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 26 or later starting April 28, 2026 (https://developer.apple.com/news/upcoming-requirements/?id=04282026a)."
       }
     },
     {
@@ -497,6 +452,56 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 119 of template/sparkling-app-template/ios/Gemfile.lock reads `   ruby 3.2.6p234`. The Ruby maintenance branches page marks this release line as end of life (https://www.ruby-lang.org/en/downloads/branches/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/publish-release-resume.yml",
+      "line": 331,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/publish-release-resume.yml:331 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/publish-release.yml",
+      "line": 443,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/publish-release.yml:443 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 156,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/ci.yml:156 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 199,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/ci.yml:199 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 254,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/ci.yml:254 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

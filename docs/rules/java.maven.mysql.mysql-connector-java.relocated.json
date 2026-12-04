@@ -13,13 +13,15 @@
     {
       "title": "mysql:mysql-connector-java 8.0.33 POM on Maven Central",
       "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
-      "accessedAt": "2026-10-17"
+      "accessedAt": "2026-12-04",
+      "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+      "archivedAt": "2026-10-17"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-10-17",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

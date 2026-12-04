@@ -45,7 +45,7 @@ test("reads authenticated Ebb registries and rejects an invalid signed Actions v
     const signature = Buffer.from(await crypto.subtle.sign(algorithm, privateKey, bytes)).toString("base64");
     return verifyBundle(bytes, { publicKey: spki, signature });
   }
-  const release = { ...Object.fromEntries(installed), [file]: await readJson(`node_modules/@velella/ebb/${file}`) };
+  const release = { ...Object.fromEntries(installed), [file]: await readJson("src/ebb-action-shas.json") };
   const loaded = await check(release);
   assert.equal(loaded.version, "2026.11.11");
   assert.deepEqual(loaded.rules, data.rules);
@@ -146,7 +146,7 @@ async function localRelease() {
       manifest: { version: forecastDataRelease.version },
       files: {
         ...Object.fromEntries(installed),
-        [actionMap]: await readJson(`node_modules/@velella/ebb/${actionMap}`),
+        [actionMap]: await readJson("src/ebb-action-shas.json"),
       },
     }),
   );

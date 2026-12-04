@@ -19,8 +19,8 @@ offing check pkg:docker/library/postgres
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [PostgreSQL image major versions 13 and older are end-of-life](../rules/container.postgres.eol-13-and-older.html) | End of life | 2025-11-13 | `vers:semver/<14.0.0` | [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
-| [PostgreSQL image release line 14 reaches end-of-life on 2026-11-12](../rules/container.postgres.eol-14-and-older.html) | Scheduled end of life | 2026-11-12 | `vers:semver/>=14.0.0\|<15.0.0` | [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/) |
+| [PostgreSQL image major versions 13 and older are end-of-life](../rules/container.postgres.eol-13-and-older.html) | End of life | 2025-11-13 | `vers:semver/<14.0.0` | [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/), [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) |
+| [PostgreSQL image release line 14 reaches end-of-life on 2026-11-12](../rules/container.postgres.eol-14-and-older.html) | Scheduled end of life | 2026-11-12 | `vers:semver/>=14.0.0\|<15.0.0` | [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/), [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) |
 
 ## Data
 

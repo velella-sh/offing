@@ -14,12 +14,16 @@
     {
       "title": "Helm Chart Repository Deprecation Update (2020-10-30)",
       "url": "https://helm.sh/blog/charts-repo-deprecation/",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-10-26",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://helm.sh/blog/charts-repo-deprecation/",
+      "archivedAt": "2026-10-26"
     },
     {
       "title": "Helm community: stable repository charts — new locations",
       "url": "https://github.com/helm/community/blob/main/stable-repo-charts-new-locations.md",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-10-26",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://github.com/helm/community/blob/main/stable-repo-charts-new-locations.md",
+      "archivedAt": "2026-10-26"
     }
   ],
   "provenance": {

@@ -12,17 +12,23 @@
     {
       "title": "pathlib on PyPI",
       "url": "https://pypi.org/project/pathlib/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pathlib/",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "pathlib project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/pathlib/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/pathlib/",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "Project status markers (PEP 792)",
       "url": "https://packaging.python.org/specifications/project-status-markers/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {

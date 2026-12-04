@@ -19,7 +19,7 @@ offing check pkg:docker/library/clickhouse
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [ClickHouse image release lines 26.2 and older are end-of-life](../rules/container.clickhouse.eol-26.2-and-older.html) | End of life | The source gives no day | `vers:semver/<26.3.0` | [ClickHouse security policy: supported versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) |
+| [ClickHouse image release lines 26.2 and older are end-of-life](../rules/container.clickhouse.eol-26.2-and-older.html) | End of life | The source gives no day | `vers:semver/<26.3.0` | [ClickHouse security policy: supported versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md), [Docker Official Image tags for clickhouse](https://github.com/docker-library/official-images/blob/master/library/clickhouse) |
 
 ## Data
 

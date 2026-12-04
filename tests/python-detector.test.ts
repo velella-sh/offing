@@ -43,7 +43,7 @@ for (const [path, contents, line, severity] of [
 
 test("reads each .python-version pin at its own line and skips comments and floating values", async (t) => {
   const findings = await scan(t, {
-    ".python-version": "# Python 3.8 is old\n\n3.12.1\n3.9.25 # legacy\n3.10.14\nsystem\n3\n",
+    ".python-version": "# Python 3.8 is old\n\n3.17.1\n3.9.25 # legacy\n3.10.14\nsystem\n3\n",
   });
   assert.deepEqual(
     findings.map((f) => [f.location.line, f.ruleId]),
@@ -57,7 +57,7 @@ test("reads each .python-version pin at its own line and skips comments and floa
 test("reads multiline tox envlists, factors, and Python brace lists at their exact lines", async (t) => {
   const findings = await scan(t, {
     "tox.ini":
-      "[tox]\nenvlist =\n    py{39,310}-unit, py312\n    lint-py38, docs, pypy39, py3\n[testenv]\nenvlist = py27\n",
+      "[tox]\nenvlist =\n    py{39,310}-unit, py317\n    lint-py38, docs, pypy39, py3\n[testenv]\nenvlist = py27\n",
   });
   assert.deepEqual(
     findings.map((f) => [f.location.line, f.summary.match(/includes Python (\d+\.\d+)/)?.[1]]),
@@ -72,7 +72,7 @@ test("reads multiline tox envlists, factors, and Python brace lists at their exa
 
 test("recognizes tox env_list and skips comments and substitutions", async (t) => {
   const findings = await scan(t, {
-    "tox.ini": "[tox]\n# envlist = py27\nenv_list = py39-unit, py39-integration, py312 # py27\n    {env:EXTRA:py38}\n",
+    "tox.ini": "[tox]\n# envlist = py27\nenv_list = py39-unit, py39-integration, py317 # py27\n    {env:EXTRA:py38}\n",
   });
   assert.equal(findings.length, 1);
   assert.equal(findings[0]?.location.line, 3);
