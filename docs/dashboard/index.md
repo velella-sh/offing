@@ -39,6 +39,8 @@ The full corpus scores reviewed findings. The [held-out result](https://github.c
 
 ::record-table{from="dashboard-comparison" caption="Full corpus and held-out results" columns='[{"field":"label","label":"Input"},{"field":"repositories","label":"Repositories","kind":"number"},{"field":"precision","label":"Precision"},{"field":"recall","label":"Recall"},{"field":"truePositives","label":"TP","kind":"number"},{"field":"falsePositives","label":"FP","kind":"number"},{"field":"falseNegatives","label":"FN","kind":"number"},{"field":"date","label":"Run date"},{"field":"commit","label":"Offing commit"},{"field":"ebbVersion","label":"Ebb"}]'}
 
+Ebb evaluates modeled end-of-life dates by replaying release histories. [Ebb model `1.0.0` backtest](https://github.com/velella-sh/ebb/blob/v0.2.1/docs/predict.md#historical-replay) · [Reading predictions in Offing](https://velella.sh/offing/PREDICTED/)
+
 ## Accuracy by ecosystem
 
 Ecosystems are ordered by lowest recall, then lowest precision. Open an ecosystem to see its trend and the evidence for missing or unexpected findings. Each row's counts use the repositories covered by its archived run.
