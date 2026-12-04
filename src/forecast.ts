@@ -16,6 +16,7 @@ import { discoverNpmWorkspaces } from "./workspaces.js";
 
 import { buildForecastReport } from "./forecast-core.js";
 import type { RepositoryForecast } from "./forecast-core.js";
+import { repositoryPredictions } from "./predicted/forecast.js";
 
 export { renderForecastText } from "./forecast-core.js";
 export type { RepositoryForecast } from "./forecast-core.js";
@@ -77,13 +78,12 @@ export async function noDataComponents(
 /** Add coverage information to the existing dated forecast without recomputing any events. */
 export async function buildRepositoryForecast(result: ScanResult, months: number): Promise<RepositoryForecast> {
   const rules = await repositoryForecastRules(result);
-  return buildForecastReport(
-    result,
-    rules,
-    result.scannedAt.slice(0, 10),
-    months,
-    await noDataComponents(result, rules),
-  );
+  const today = result.scannedAt.slice(0, 10);
+  const [noData, predictions] = await Promise.all([
+    noDataComponents(result, rules),
+    repositoryPredictions(result.root, today),
+  ]);
+  return buildForecastReport(result, rules, today, months, noData, predictions);
 }
 
 /** Load the reviewed line dates for container rules omitted from Ebb's default forecast catalog. */

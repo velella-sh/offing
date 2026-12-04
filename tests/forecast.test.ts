@@ -4,14 +4,24 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
+import { predictEol } from "@velella/ebb/predict";
 import type { ScanResult } from "../src/domain.js";
+import type { RepositoryForecast } from "../src/forecast.js";
 import { addMonths, buildForecast, renderForecastText } from "@velella/ebb/forecast";
-import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { isIsoDate, type RegistryV2Rule } from "@velella/ebb/registry";
 import { forecastVersion } from "../src/forecast-version.js";
 import { scanWithBuiltIns } from "../src/scan-builtins.js";
 import { runCli } from "./cli-runner.js";
+import { readFile } from "node:fs/promises";
+import { Ajv2020 } from "ajv/dist/2020.js";
 
 const roots: string[] = [];
+
+async function checkForecast(output: RepositoryForecast): Promise<void> {
+  const schema = JSON.parse(await readFile("schemas/forecast.v1.schema.json", "utf8")) as object;
+  const validate = new Ajv2020().addFormat("date", isIsoDate).compile(schema);
+  assert.ok(validate(output), JSON.stringify(validate.errors));
+}
 
 after(async () => {
   await Promise.all(roots.map((root) => rm(root, { recursive: true, force: true })));
@@ -184,5 +194,70 @@ test("rejects invalid or omitted replay dates with one usage error", async () =>
     assert.equal(result.stdout, "");
     assert.equal(result.stderr.trim().split("\n").length, 1);
     assert.match(result.stderr, /--as-of .* must be a date/);
+  }
+});
+
+test("acc-predicted-eol preserves released Ebb estimates and groups them without changing announced events", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-ebb-predictions-"));
+  roots.push(root);
+  await Promise.all([
+    writeFile(join(root, "go.mod"), "module example.com/forecast\n\ngo 1.26.0\n"),
+    writeFile(join(root, "go.work"), "go 1.26.0\n"),
+    writeFile(join(root, ".ruby-version"), "3.4.0\n"),
+    writeFile(join(root, "rust-toolchain.toml"), '[toolchain]\nchannel = "1.100.0"\n'),
+  ]);
+
+  const args = ["forecast", root, "--as-of", "2026-12-01", "--data-version", "bundled"];
+  const forecast = await runCli([...args, "--json", "--months", "24"]);
+  assert.equal(forecast.code, 0, forecast.stderr);
+  const output = JSON.parse(forecast.stdout) as RepositoryForecast;
+  await checkForecast(output);
+  const predictions = output.predictions ?? [];
+  assert.deepEqual(
+    predictions.map(({ purl }) => purl),
+    ["pkg:generic/rust@1.100", "pkg:generic/golang@1.26", "pkg:generic/ruby@3.4"],
+  );
+  assert.deepEqual(
+    output.buckets.flatMap((bucket) => bucket.predictions ?? []),
+    predictions,
+  );
+  assert.deepEqual(
+    output.buckets.map((bucket) => bucket.predictions?.length ?? 0),
+    [2, 0, 0, 1],
+  );
+  assert.equal(output.total, output.groups.flatMap(({ events }) => events).length);
+  assert.equal(
+    output.affecting,
+    output.buckets.reduce((sum, bucket) => sum + bucket.events.length, 0),
+  );
+  const upstream = predictEol("pkg:generic/golang", "1.26.0");
+  assert.ok(upstream);
+  assert.deepEqual(predictions[1], {
+    purl: "pkg:generic/golang@1.26",
+    date: upstream.predictedEnd.date,
+    interval: { earliest: upstream.predictedEnd.low, latest: upstream.predictedEnd.high },
+    confidence: upstream.confidence,
+    method: upstream.method,
+    sources: [...new Set(upstream.evidence.map(({ url }) => url))].sort(),
+    modelVersion: upstream.modelVersion,
+  });
+  const label = /pkg:generic\/golang@1\.26 \[predicted, medium confidence, 2027-01-25 to 2027-03-07\]/;
+  assert.match((await runCli(args)).stdout, label);
+  assert.match((await runCli([...args, "--timeline"])).stdout, label);
+});
+
+test("acc-predicted-eol keeps the previous shape before the model snapshot and without matching dates", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-no-ebb-predictions-"));
+  roots.push(root);
+  await writeFile(join(root, "go.mod"), "module example.com/forecast\n\ngo 1.26.0\n");
+  const args = ["forecast", root, "--data-version", "bundled", "--json"];
+  const replay = await runCli([...args, "--as-of", "2026-11-27"]);
+  const short = await runCli([...args, "--as-of", "2026-12-01", "--months", "1"]);
+  for (const result of [replay, short]) {
+    assert.equal(result.code, 0, result.stderr);
+    const output = JSON.parse(result.stdout) as RepositoryForecast;
+    assert.equal(Object.hasOwn(output, "predictions"), false);
+    assert.ok(output.buckets.every((bucket) => !Object.hasOwn(bucket, "predictions")));
+    await checkForecast(output);
   }
 });
