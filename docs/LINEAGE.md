@@ -41,9 +41,13 @@ indices of the earlier links that lead to an entry. Shared stages can have
 several parents. `truncated` flags a cycle or the 128-link limit. A literal
 global build argument default is conditional on building with that default.
 Unresolved variables are `unknown`. `no-data` means Offing has no reviewed
-rule or base OS record for the link. The pinned Ebb data currently has no
-official-image variant map, so Offing leaves implied base OS information as
-`no-data`. A `scratch` or stage-alias link has `not-applicable`.
+rule or base OS record for the link. Offing uses the official-image variant
+table from the installed Ebb package. For example, `node:22` reports Debian
+12 (bookworm) and the official image repository, commit, and file behind the
+mapping in the link's `baseOs` object. A digest pin needs a matching digest
+in the reviewed Ebb record before Offing reports that base OS. Tags outside
+the table, such as `node:18`, retain `baseOs: "no-data"`. A `scratch` or
+stage-alias link has `not-applicable`.
 
 A literal `docker/build-push-action` tag and Dockerfile path can link an internal
 image to its declared producer. The link includes the workflow and tag line.

@@ -1,8 +1,10 @@
+import { baseImageOf, type BaseImageResult } from "@velella/ebb/image-variants";
+
 import { reportLifecycleEvent, type ReportLifecycleEvent } from "../lifecycle-event.js";
 
 import {
   imageLifecycle,
-  lacksBaseOsData,
+  isOfficialApplicationImage,
   loadImageRules,
   type ImageRules,
 } from "../detectors/container/image-lifecycle.js";
@@ -23,7 +25,7 @@ export interface LineageLink {
   ruleId?: string;
   deadline?: string;
   reason?: string;
-  baseOs?: "no-data";
+  baseOs?: "no-data" | Extract<BaseImageResult, { status: "known" }>;
   matchingTags?: readonly string[];
   tagLookupIncomplete?: true;
   producer?: ImageBuild["evidence"] & { path: string; repository?: string; commit?: string };
@@ -181,6 +183,15 @@ function imageLink(
   return { image, link: { ...base, ...digest, ...classify(image, context) } };
 }
 
+/** Match only an exact official tag and any declared or resolved digest against the packaged Ebb evidence. */
+function impliedBaseOs(image: ImageReference): LineageLink["baseOs"] {
+  if (!isOfficialApplicationImage(image)) return undefined;
+  if (!image.tag || image.tag === "latest") return "no-data";
+  const tag = image.digest ? `${image.tag}@${image.digest}` : image.tag;
+  const result = baseImageOf(`pkg:docker/${image.repository}`, tag);
+  return result.status === "known" ? result : "no-data";
+}
+
 class ChainBuilder {
   private readonly stages = new Map<string, number>();
   private readonly ancestors = new Set<string>();
@@ -201,7 +212,8 @@ class ChainBuilder {
   image(origin: LinkOrigin, value: string, parent?: number): void {
     const { image, link } = imageLink(origin, value, this.context);
     const producer = image && producerFor(this.context.producers, image);
-    if (image && !producer && lacksBaseOsData(image)) link.baseOs = "no-data";
+    const baseOs = image && !producer ? impliedBaseOs(image) : undefined;
+    if (baseOs !== undefined) link.baseOs = baseOs;
     const index = this.append(link, parent);
     if (index === undefined) return;
     if (producer?.build) {

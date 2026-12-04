@@ -67,6 +67,51 @@ test("lineage follows FROM aliases and COPY branches with exact source locations
   assert.match(compose[2]?.links[0]?.digest ?? "", /^sha256:/);
 });
 
+test("official image base OS evidence requires an exact tag and digest", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-lineage-base-os-"));
+  roots.push(root);
+  const knownDigest = "sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e";
+  const cases = [
+    ["bookworm", "node:22"],
+    ["alpine", "node:22-alpine"],
+    ["historical", "node:18"],
+    ["unpinned", "node"],
+    ["floating", "node:latest"],
+    ["pinned", `node:22@${knownDigest}`],
+    ["unverified", `node:22@sha256:${"a".repeat(64)}`],
+    ["unofficial", "ghcr.io/library/node:22"],
+  ] as const;
+  await Promise.all(
+    cases.map(([name, reference]) => writeFile(join(root, `${name}.Dockerfile`), `FROM ${reference}\n`)),
+  );
+  const result = await repositoryLineage(root);
+  const evidence = new Map(result.chains.map(({ path, links }) => [path, links[0]?.baseOs]));
+  const bookworm = evidence.get("bookworm.Dockerfile");
+  assert.ok(bookworm && typeof bookworm === "object");
+  assert.equal(bookworm.family, "debian");
+  assert.equal(bookworm.version, "12");
+  assert.equal(bookworm.codename, "bookworm");
+  assert.equal(bookworm.purl, "pkg:generic/debian");
+  assert.equal(bookworm.source.repository, "https://github.com/docker-library/official-images");
+  assert.match(bookworm.source.commit, /^[a-f0-9]{40}$/);
+  assert.equal(bookworm.source.path, "library/node");
+  assert.equal(bookworm.digestEvidence, undefined);
+  const alpine = evidence.get("alpine.Dockerfile");
+  assert.ok(alpine && typeof alpine === "object");
+  assert.equal(alpine.family, "alpine");
+  const pinned = evidence.get("pinned.Dockerfile");
+  assert.ok(pinned && typeof pinned === "object");
+  assert.equal(pinned.digestEvidence?.digest, knownDigest);
+  assert.match(pinned.digestEvidence.url, /^https:\/\/github\.com\/docker-library\/repo-info\//);
+  for (const name of ["floating", "historical", "unpinned", "unverified"])
+    assert.equal(evidence.get(`${name}.Dockerfile`), "no-data");
+  assert.equal(evidence.get("unofficial.Dockerfile"), undefined);
+  assert.match(renderLineageText(result), /base OS: debian 12 \(bookworm\)/);
+  assert.match(renderLineageMermaid(result), /base OS#58; alpine/);
+  const validate = new Ajv2020().compile(JSON.parse(await readFile("schemas/lineage.v1.schema.json", "utf8")));
+  assert.equal(validate(result), true, JSON.stringify(validate.errors));
+});
+
 test("scan reports linked lifecycle rules with full evidence, and stays network-free", async () => {
   const original = globalThis.fetch;
   globalThis.fetch = () => {

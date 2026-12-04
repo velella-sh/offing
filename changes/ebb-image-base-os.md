@@ -1,0 +1,1 @@
+- Show the implied base operating system for reviewed official container images in lineage reports, with exact-tag and digest evidence from Ebb.
