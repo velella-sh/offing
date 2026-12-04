@@ -19,7 +19,12 @@ function details(link: LineageLink): string {
   const status = [link.status, link.deadline, link.reason].filter(Boolean).join(", ");
   const tags = link.matchingTags?.length ? `; matching tags: ${link.matchingTags.join(", ")}` : "";
   const producer = link.producer ? `; build: ${location(link.producer)}` : "";
-  const os = link.baseOs === "no-data" ? "; base OS: no-data" : "";
+  const os =
+    typeof link.baseOs === "object"
+      ? `; base OS: ${inline(link.baseOs.family)} ${inline(link.baseOs.version)}${link.baseOs.codename ? ` (${inline(link.baseOs.codename)})` : ""}`
+      : link.baseOs === "no-data"
+        ? "; base OS: no-data"
+        : "";
   const incomplete = link.tagLookupIncomplete ? "; tag listing incomplete" : "";
   return `[${status}${os}${tags}${incomplete}${producer}]`;
 }
