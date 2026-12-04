@@ -1,0 +1,1 @@
+- Package import codemods use Ebb’s reviewed successor data and edit only the observed module specifiers.
