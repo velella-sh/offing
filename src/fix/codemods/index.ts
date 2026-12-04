@@ -1,43 +1,58 @@
+import { parsePurl } from "@velella/ebb/purl";
+import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
+import { loadDataFile } from "../../ebb-data.js";
 import { defineCodemod } from "../kit/define.js";
 import type { Finding } from "../../domain.js";
 import type { FilePatch, Refuse } from "../types.js";
 import { diffFor } from "./shared/edits.js";
 import { readRepositoryFile } from "./shared/source.js";
 
-/** A package whose successor exports the same API under a new name, so replacing the module specifier is the whole migration. */
-export interface RenameCodemod {
-  ruleId: string;
+interface RenameCodemod {
   from: string;
   to: string;
 }
 
-/**
- * The npm replacements that are a pure rename of the import specifier. Replacements that change the API, such as
- * `request` to `fetch`, are not codemods: they need judgment and stay with the migration packet.
- */
-export const renameCodemods: RenameCodemod[] = [
-  { ruleId: "npm.package.boom.deprecated", from: "boom", to: "@hapi/boom" },
-  {
-    ruleId: "npm.package.cryptiles.deprecated",
-    from: "cryptiles",
-    to: "@hapi/cryptiles",
-  },
-  { ruleId: "npm.package.sntp.deprecated", from: "sntp", to: "@hapi/sntp" },
-  {
-    ruleId: "npm.package.koa-router.deprecated",
-    from: "koa-router",
-    to: "@koa/router",
-  },
-  {
-    ruleId: "npm.package.sourcemap-codec.deprecated",
-    from: "sourcemap-codec",
-    to: "@jridgewell/sourcemap-codec",
-  },
+/** Only these npm rules have an independently reviewed, import-compatible successor in the bundled Ebb data. */
+const compatibleRules = [
+  "npm.package.boom.deprecated",
+  "npm.package.cryptiles.deprecated",
+  "npm.package.sntp.deprecated",
+  "npm.package.koa-router.deprecated",
+  "npm.package.sourcemap-codec.deprecated",
 ];
+
+function npmName(purl: string): string | undefined {
+  const { type, namespace, name } = parsePurl(purl);
+  return type === "npm" ? (namespace ? `${namespace}/${name}` : name) : undefined;
+}
+
+function renameFor(rule?: RegistryV2Rule): RenameCodemod | undefined {
+  const [successor, ...others] = rule?.replacements ?? [];
+  if (!rule || successor?.kind !== "successor" || others.length > 0) return undefined;
+  const from = npmName(rule.purl);
+  const to = npmName(successor.purl);
+  return from && to && from !== to ? { from, to } : undefined;
+}
+
+/** Compatibility was reviewed against the bundled pair. A downloaded rule may remove or supersede it. */
+async function compatibleRenames(): Promise<ReadonlyMap<string, RenameCodemod>> {
+  const [{ rules }, registry] = await Promise.all([
+    import("@velella/ebb/data/npm"),
+    loadDataFile("registry/npm.json").then(validateRegistryV2),
+  ]);
+  const renames = new Map<string, RenameCodemod>();
+  for (const id of compatibleRules) {
+    const reviewed = renameFor(rules.find((rule) => rule.id === id));
+    const active = renameFor(registry.rules.find((rule) => rule.id === id));
+    if (active && active.from === reviewed?.from && active.to === reviewed.to) renames.set(id, active);
+  }
+  return renames;
+}
 
 interface Usage {
   path: string;
   line: number;
+  column: number;
 }
 
 interface Tracked {
@@ -54,13 +69,10 @@ interface Tracked {
  */
 export const renameCodemodsFixer = defineCodemod({
   id: "codemods",
-  rules: renameCodemods.map(({ ruleId, to }) => ({
-    id: ruleId,
-    replacement: to,
-    reason: "The rule no longer names the successor this codemod was written for.",
-  })),
+  rules: compatibleRules,
   async plan(result, refuse) {
-    const { edits, tracked } = renameTargets(result.findings, refuse);
+    if (result.findings.length === 0) return [];
+    const { edits, tracked } = renameTargets(result.findings, await compatibleRenames(), refuse);
     const patches: FilePatch[] = [];
     const originals = new Map<string, string[]>();
     const updated = new Map<string, string[]>();
@@ -74,8 +86,9 @@ export const renameCodemodsFixer = defineCodemod({
       const original = source.text.split("\n");
       const text = original
         .map((line, index) => {
-          const codemod = lines.get(index + 1);
-          return codemod ? renameSpecifier(line, codemod) : line;
+          const renames = lines.get(index + 1);
+          if (!renames) return line;
+          return [...renames].sort(([a], [b]) => b - a).reduce(renameSpecifier, line);
         })
         .join("\n");
       originals.set(path, original);
@@ -91,17 +104,19 @@ export const renameCodemodsFixer = defineCodemod({
 /** The findings that name a successor this codemod can rename, and the import usages each one covers. */
 function renameTargets(
   findings: readonly Finding[],
+  renames: ReadonlyMap<string, RenameCodemod>,
   refuse: Refuse | undefined,
-): { edits: Map<string, Map<number, RenameCodemod>>; tracked: Tracked[] } {
-  const edits = new Map<string, Map<number, RenameCodemod>>();
+): { edits: Map<string, Map<number, Map<number, RenameCodemod>>>; tracked: Tracked[] } {
+  const edits = new Map<string, Map<number, Map<number, RenameCodemod>>>();
   const tracked: Tracked[] = [];
   for (const finding of findings) {
-    const codemod = renameCodemods.find((candidate) => candidate.ruleId === finding.ruleId);
-    if (!codemod) continue;
-    const usages = (finding.usages ?? []).flatMap((usage) =>
-      usage.kind === "import" && usage.location.line !== undefined
-        ? [{ path: usage.location.path, line: usage.location.line }]
-        : [],
+    const codemod = renames.get(finding.ruleId);
+    if (!codemod) {
+      refuse?.(finding, "The active Ebb rule does not name the reviewed import-compatible successor.");
+      continue;
+    }
+    const usages = (finding.usages ?? []).flatMap(({ kind, location: { path, line, column } }) =>
+      kind === "import" && line !== undefined && column !== undefined ? [{ path, line, column }] : [],
     );
     if (usages.length === 0) {
       refuse?.(finding, "No `import` statement was found to rename.");
@@ -109,8 +124,10 @@ function renameTargets(
     }
     tracked.push({ finding, codemod, usages });
     for (const usage of usages) {
-      const lines = edits.get(usage.path) ?? new Map();
-      lines.set(usage.line, codemod);
+      const lines = edits.get(usage.path) ?? new Map<number, Map<number, RenameCodemod>>();
+      const columns = lines.get(usage.line) ?? new Map<number, RenameCodemod>();
+      columns.set(usage.column, codemod);
+      lines.set(usage.line, columns);
       edits.set(usage.path, lines);
     }
   }
@@ -137,21 +154,22 @@ function refuseUnrenamed(
   }
 }
 
-/** Replaces the quoted specifier `from` on `line`; a longer specifier that merely starts with it never matches. */
-function renameSpecifier(line: string, codemod: RenameCodemod): string {
-  const quoted = new RegExp(`(["'\`])${escape(codemod.from)}\\1`, "g");
-  return line.replace(quoted, (_, quote: string) => `${quote}${codemod.to}${quote}`);
+/** Replaces only the quoted module specifier at the observed column. */
+function renameSpecifier(line: string, [column, { from, to }]: [number, RenameCodemod]): string {
+  const start = column - 1;
+  const finish = start + from.length;
+  const quote = line[start - 1];
+  if (quote !== '"' && quote !== "'" && quote !== "`") return line;
+  if (line.slice(start, finish) !== from || line[finish] !== quote) return line;
+  return line.slice(0, start) + to + line.slice(finish);
 }
 
 /** Why no import specifier was renamed: a subpath import names the package but is not the package itself. */
 function refusalReason(usages: Usage[], originals: ReadonlyMap<string, string[]>, codemod: RenameCodemod): string {
-  const subpath = new RegExp(`(["'\`])${escape(codemod.from)}/`);
-  const namesSubpath = usages.some((usage) => subpath.test(originals.get(usage.path)?.[usage.line - 1] ?? ""));
+  const namesSubpath = usages.some(({ path, line, column }) =>
+    originals.get(path)?.[line - 1]?.startsWith(`${codemod.from}/`, column - 1),
+  );
   return namesSubpath
     ? "The import is a subpath of the deprecated package, not the package itself."
     : "The import specifier did not match the rename.";
-}
-
-function escape(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
