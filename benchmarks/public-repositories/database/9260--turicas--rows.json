@@ -1,0 +1,7 @@
+{
+  "repository": "turicas/rows",
+  "commit": "ac41be21306fe1d937dbc3c3577a356987c64f63",
+  "ecosystem": "database",
+  "selection": "blind",
+  "expected": []
+}

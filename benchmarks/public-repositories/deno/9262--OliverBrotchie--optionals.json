@@ -1,0 +1,7 @@
+{
+  "repository": "OliverBrotchie/optionals",
+  "commit": "561581585572bb402527f7a6b268849ce1e6ef96",
+  "ecosystem": "deno",
+  "selection": "blind",
+  "expected": []
+}
