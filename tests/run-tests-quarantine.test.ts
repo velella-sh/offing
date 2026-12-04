@@ -24,6 +24,7 @@ const RUNNER_ENV_KEYS = [
   "OFFING_RETRY_FLAKY",
   "OFFING_TEST_SHARD",
   "OFFING_TEST_SHARD_COUNT",
+  "OFFING_TEST_COVERAGE_DIRECTORY",
   "GITHUB_EVENT_NAME",
   "GITHUB_STEP_SUMMARY",
   // Node marks the process running a test file with these; an inherited marker would send the
@@ -96,6 +97,40 @@ function runRunner(root: string, event = ""): { code: number; out: string; err: 
 
 after(async () => {
   for (const root of tempRoots) await rm(root, { recursive: true, force: true });
+});
+
+test("raw coverage replay combines the exercised paths from both test runs", async () => {
+  const root = await fakeRepo(quarantineText([]));
+  const replay = "tools/replay-v8-coverage.mjs";
+  await writeFile(join(root, replay), await readFile(replay, "utf8"));
+  await writeFile(
+    join(root, "branch.mjs"),
+    "export function sign(value) {\n  if (value) {\n    return 1;\n  }\n  return -1;\n}\n",
+  );
+
+  const env = runnerEnv("pull_request");
+  delete env.NODE_V8_COVERAGE;
+  const shards = ["positive", "negative"];
+  for (const [index, shard] of shards.entries()) {
+    const testFile = `dist/tests/${shard}.test.js`;
+    await writeFile(
+      join(root, testFile),
+      `import assert from "node:assert/strict";\nimport { sign } from "../../branch.mjs";\nassert.equal(sign(${index === 0}), ${index === 0 ? 1 : -1});\n`,
+    );
+    const run = spawnSync(process.execPath, ["tools/run-tests.mjs", testFile], {
+      cwd: root,
+      env: { ...env, OFFING_TEST_COVERAGE_DIRECTORY: join(root, shard) },
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+  }
+
+  const result = spawnSync(process.execPath, [replay, ...shards], { cwd: root, env, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = await readFile(join(root, "lcov.info"), "utf8");
+  assert.match(report, /^SF:branch\.mjs$/m);
+  assert.match(report, /^FNDA:2,sign$/m);
+  assert.match(report, /^LH:6\nLF:6$/m);
 });
 
 test("isIsoDate accepts real days and rejects invented ones", async () => {
