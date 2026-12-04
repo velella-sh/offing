@@ -2,10 +2,17 @@ import { createHash } from "node:crypto";
 
 import { parsePurl } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { getActiveData } from "../ebb-data.js";
 import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import { required } from "../required.js";
 import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import {
+  SPDX_PREDICTION,
+  predictionStatement,
+  sbomPredictionContext,
+  type SbomPredictionContext,
+} from "./prediction.js";
 import { SpdxError } from "./spdx.js";
 
 type JsonObject = Record<string, unknown>;
@@ -22,8 +29,8 @@ export function isSpdx3(input: unknown): input is JsonObject {
   return object(input) && input["@context"] === CONTEXT;
 }
 
-function creationInfo(date: string): JsonObject {
-  return { type: "CreationInfo", created: `${date}T00:00:00Z`, createdBy: [AUTHOR], specVersion: "3.0.1" };
+function creationInfo(created: string): JsonObject {
+  return { type: "CreationInfo", created, createdBy: [AUTHOR], specVersion: "3.0.1" };
 }
 
 function annotation(subject: string, finding: DependencyFinding): JsonObject {
@@ -35,19 +42,23 @@ function annotation(subject: string, finding: DependencyFinding): JsonObject {
     sources: [...new Set(finding.sources.map(({ url }) => url))],
     ...(finding.replacement ? { replacement: finding.replacement } : {}),
   });
+  const accessedAt = finding.sources[0]?.accessedAt ?? date;
+  return coreAnnotation(subject, statement, PROFILE, `${accessedAt}T00:00:00Z`);
+}
+
+function coreAnnotation(subject: string, statement: string, comment: string, createdAt: string): JsonObject {
   const digest = createHash("sha256")
     .update(JSON.stringify([subject, statement]))
     .digest("hex");
-  const accessedAt = finding.sources[0]?.accessedAt ?? date;
   return {
     type: "Annotation",
     spdxId: `urn:offing:lifecycle:annotation:${digest}`,
     annotationType: "other",
     subject,
     contentType: "application/json",
-    comment: PROFILE,
+    comment,
     statement,
-    creationInfo: creationInfo(accessedAt),
+    creationInfo: creationInfo(createdAt),
   };
 }
 
@@ -64,7 +75,22 @@ function findingsFor(purl: string, version: unknown, rules: readonly RegistryV2R
   }
 }
 
-function annotationsFor(pkg: JsonObject, rules: readonly RegistryV2Rule[]): JsonObject[] {
+function predictedAnnotations(
+  subject: string,
+  purl: string,
+  version: unknown,
+  context: SbomPredictionContext | undefined,
+): JsonObject[] {
+  if (!context) return [];
+  const statement = predictionStatement(purl, version, context);
+  return statement ? [coreAnnotation(subject, statement, SPDX_PREDICTION, context.createdAt)] : [];
+}
+
+function annotationsFor(
+  pkg: JsonObject,
+  rules: readonly RegistryV2Rule[],
+  context: SbomPredictionContext | undefined,
+): JsonObject[] {
   if (pkg.type !== "software_Package" || pkg.software_packageUrl === undefined) return [];
   const { spdxId, software_packageUrl: purl, software_packageVersion: version } = pkg;
   if (typeof spdxId !== "string" || !URL.canParse(spdxId) || typeof purl !== "string") {
@@ -74,7 +100,7 @@ function annotationsFor(pkg: JsonObject, rules: readonly RegistryV2Rule[]): Json
     throw new SpdxError("SPDX 3 software_packageVersion must be a string.");
   }
   const findings = findingsFor(purl, version, rules);
-  if (findings.length === 0) return [];
+  if (findings.length === 0) return predictedAnnotations(spdxId, purl, version, context);
   const references = pkg.externalRef === undefined ? [] : pkg.externalRef;
   if (!Array.isArray(references) || !references.every(object)) {
     throw new SpdxError("SPDX 3 externalRef must be an array of objects.");
@@ -99,15 +125,19 @@ function updateDocuments(graph: JsonObject[], additions: JsonObject[]): void {
 }
 
 /** Enrich the SPDX 3.0.1 compact JSON-LD graph without resolving the context or external IDs. */
-export function enrichSpdx3(input: JsonObject, rules: readonly RegistryV2Rule[]): JsonObject {
+export function enrichSpdx3(
+  input: JsonObject,
+  rules: readonly RegistryV2Rule[],
+  context?: SbomPredictionContext,
+): JsonObject {
   const copy = structuredClone(input);
-  const { "@context": context, "@graph": existing, ...element } = copy;
+  const { "@context": jsonLdContext, "@graph": existing, ...element } = copy;
   const graph = existing === undefined ? [element] : existing;
   if (!Array.isArray(graph) || !graph.every(object)) throw new SpdxError("SPDX 3 @graph must be an array of objects.");
   const candidates = milestoneCandidates(rules);
   const ids = new Set(graph.map(({ spdxId }) => spdxId));
   const additions = graph
-    .flatMap((node) => annotationsFor(node, candidates))
+    .flatMap((node) => annotationsFor(node, candidates, context))
     .filter(({ spdxId }) => {
       if (ids.has(spdxId)) return false;
       ids.add(spdxId);
@@ -120,9 +150,10 @@ export function enrichSpdx3(input: JsonObject, rules: readonly RegistryV2Rule[])
     graph.push({ type: "Organization", spdxId: AUTHOR, name: "Velella", creationInfo: first.creationInfo });
   }
   graph.push(...additions);
-  return existing === undefined ? { "@context": context, "@graph": graph } : copy;
+  return existing === undefined ? { "@context": jsonLdContext, "@graph": graph } : copy;
 }
 
 export async function enrichSpdx3WithActiveData(input: JsonObject): Promise<JsonObject> {
-  return enrichSpdx3(input, await lifecycleRules());
+  const active = await getActiveData();
+  return enrichSpdx3(input, await lifecycleRules(active), sbomPredictionContext(active));
 }

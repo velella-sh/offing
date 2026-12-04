@@ -1,6 +1,7 @@
 import type { DataInfo, Finding, SourceLocation, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import type { Forecast } from "@velella/ebb/forecast";
+import type { ForecastPrediction } from "../predicted/model.js";
 
 /** The reporter interface version every format declares. */
 export const REPORTER_API_VERSION = "offing.reporter.v1" as const;
@@ -17,6 +18,8 @@ export interface ReporterOptions {
   readonly firstRun?: boolean | undefined;
   /** HTML: optional forecast chart above the findings. */
   readonly forecast?: Forecast | undefined;
+  /** SARIF: advisory predictions kept outside the finding arrays. */
+  readonly predictions?: readonly ForecastPrediction[] | undefined;
 }
 
 /**

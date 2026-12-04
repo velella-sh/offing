@@ -1,6 +1,6 @@
 import type { Finding, ScanResult, Severity } from "../domain.js";
 import { VERSION } from "../version.js";
-import { REPORTER_API_VERSION, compare, findingOrder, type Reporter } from "./shared.js";
+import { REPORTER_API_VERSION, compare, findingOrder, type Reporter, type ReporterOptions } from "./shared.js";
 
 const SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json";
 const SARIF_LEVEL: Record<Severity, "error" | "warning" | "note"> = {
@@ -92,12 +92,24 @@ function sarifResult(finding: Finding, ruleIds: readonly string[]) {
   };
 }
 
+/** Include only fixed data facts and labeled advisory evidence in the run property bag. */
+function reportProperties(result: ScanResult, options?: ReporterOptions) {
+  const { data } = result;
+  const predictions = options?.predictions;
+  return {
+    ...(data
+      ? { offingData: { source: data.source, version: data.version, reviewedThrough: data.reviewedThrough } }
+      : {}),
+    ...(predictions?.length ? { offingPredictedEol: predictions } : {}),
+  };
+}
+
 /**
  * Renders a scan as one SARIF 2.1.0 run. Output is deterministic: rules and results are sorted, paths are
  * repository-relative with forward slashes, and nothing machine-specific (root, time) is included. Only
  * locations and Offing's own rule text are written; no source content is uploaded.
  */
-export function renderSarif(result: ScanResult): string {
+export function renderSarif(result: ScanResult, options?: ReporterOptions): string {
   const findings = [...result.findings].sort(findingOrder);
   const ruleIds = [...new Set(findings.map((finding) => finding.ruleId))].sort(compare);
   const rules = sarifRules(findings, ruleIds);
@@ -115,18 +127,7 @@ export function renderSarif(result: ScanResult): string {
             rules,
           },
         },
-        // Only fixed facts about the data are written, so the same data always gives the same file.
-        ...(result.data
-          ? {
-              properties: {
-                offingData: {
-                  source: result.data.source,
-                  version: result.data.version,
-                  reviewedThrough: result.data.reviewedThrough,
-                },
-              },
-            }
-          : {}),
+        ...(result.data || options?.predictions?.length ? { properties: reportProperties(result, options) } : {}),
         results: findings.map((finding) => sarifResult(finding, ruleIds)),
       },
     ],

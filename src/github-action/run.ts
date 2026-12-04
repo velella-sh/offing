@@ -10,6 +10,7 @@ import { applyPolicy, findingsAtSeverity } from "../policy.js";
 import { changedLines, planFixSuggestions, selectChangedAnnotations } from "./diff.js";
 import { parseAnnotations, parseGate } from "./inputs.js";
 import { annotationFor, renderBadge } from "./render.js";
+import { repositoryPredictions } from "../predicted/forecast.js";
 import { runReleaseGate } from "./release-gate.js";
 import { scanInMode } from "./scan.js";
 import type { AnnotationScope, GitHubActionOptions, GitHubActionOutcome, LineRange } from "./types.js";
@@ -24,7 +25,11 @@ async function writeReports(
   if (!options.sarifPath) return { reportPath };
   const sarifPath = resolve(options.sarifPath);
   await mkdir(dirname(sarifPath), { recursive: true });
-  await writeFile(sarifPath, `${renderSarif(result)}\n`, "utf8");
+  const predictions =
+    options.mode !== "diff" && !options.sbom && !options.paths?.length
+      ? await repositoryPredictions(result.root, options.today ?? result.scannedAt.slice(0, 10))
+      : undefined;
+  await writeFile(sarifPath, `${renderSarif(result, { predictions })}\n`, "utf8");
   return { reportPath, sarifPath };
 }
 

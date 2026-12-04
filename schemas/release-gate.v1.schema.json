@@ -47,7 +47,7 @@
             "latest": { "$ref": "#/$defs/date" }
           }
         },
-        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confidence": { "oneOf": [{ "type": "number", "minimum": 0, "maximum": 1 }, { "enum": ["low", "medium", "high"] }] },
         "method": { "type": "string", "pattern": "\\S" },
         "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https://[^/\\s?#@]+(?:[/?#][^\\s]*)?$" } },
         "modelVersion": { "type": "string", "pattern": "\\S" }

@@ -1,6 +1,7 @@
 import { formatPurl, parsePurl } from "@velella/ebb/purl";
 import { isIsoDate } from "@velella/ebb/registry";
 import { z } from "zod";
+import { CDX_PREDICTION, SPDX_PREDICTION } from "../sbom/prediction.js";
 
 const date = z.string().refine(isIsoDate);
 const text = z.string().regex(/\S/);
@@ -8,7 +9,7 @@ const predictionSchema = z.strictObject({
   purl: z.string(),
   date,
   interval: z.strictObject({ earliest: date, latest: date }),
-  confidence: z.number().min(0).max(1),
+  confidence: z.union([z.number().min(0).max(1), z.enum(["low", "medium", "high"])]),
   method: text,
   sources: z
     .array(
@@ -30,12 +31,10 @@ function object(value: unknown): value is Record<string, unknown> {
 function payloads(owner: Readonly<Record<string, unknown>>, format: "cyclonedx" | "spdx"): string[] {
   if (format === "cyclonedx" && Array.isArray(owner.properties)) {
     return owner.properties.flatMap((entry: unknown) =>
-      object(entry) && entry.name === "offing:lifecycle:predictedEol:v1" && typeof entry.value === "string"
-        ? [entry.value]
-        : [],
+      object(entry) && entry.name === CDX_PREDICTION && typeof entry.value === "string" ? [entry.value] : [],
     );
   }
-  const prefix = "offing:predicted-eol:v1:";
+  const prefix = `${SPDX_PREDICTION}:`;
   if (format !== "spdx" || !Array.isArray(owner.annotations)) return [];
   return owner.annotations.flatMap((entry: unknown) =>
     object(entry) &&

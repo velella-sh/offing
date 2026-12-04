@@ -54,6 +54,7 @@ import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
 import { classifyError, DEFAULT_REASONS, type ErrorCode } from "../offing-error.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
+import { repositoryPredictions } from "../predicted/forecast.js";
 import {
   checkLookahead,
   failOnSeverity,
@@ -723,6 +724,9 @@ async function renderScanReport(state: Gated, result: ScanResult, asOfValue: str
           // Only the shareable HTML report carries a forecast; building it would otherwise slow every other format down.
           forecast: command === "scan" ? buildForecast(result, await bundledRules(), asOf) : undefined,
         });
+      }
+      if (format === "sarif" && !state.demo && !state.args.includes("--sbom")) {
+        return reporter.render(result, { predictions: await repositoryPredictions(result.root, asOf) });
       }
       if (format === "mermaid") return reporter.render(result, { asOf });
       if (format === "text") return reporter.render(result, { firstRun });
