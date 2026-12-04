@@ -38,15 +38,22 @@ export async function installedHook(t: TestContext, host: StableHost) {
   const template = await readFile(`tests/fixtures/agent-hooks/${host}/repo/image.template.fixture`, "utf8");
   await writeFile(dockerfile, template.replace("{{NODE_LINE}}", "16"));
 
-  const install = await runCli(["init", "--hooks-for", host, root]);
-  assert.equal(install.code, 0, install.stderr);
+  const installedCli = process.env.OFFING_INSTALLED_HOOK_CLI;
+  const cli = installedCli ?? resolve("dist/src/cli.js");
+  const installArgs = ["init", "--hooks-for", host, root];
+  if (installedCli) {
+    const install = spawnSync(process.execPath, [cli, ...installArgs], { encoding: "utf8" });
+    assert.equal(install.status, 0, install.stderr);
+  } else {
+    const install = await runCli(installArgs);
+    assert.equal(install.code, 0, install.stderr);
+  }
   const config = await readFile(join(root, configFiles[host]), "utf8");
   const command = configuredCommand(config, host, host === "cursor" ? "afterFileEdit" : "PostToolUse");
   const preEvent = host === "cursor" ? "preToolUse" : "PreToolUse";
   const preCommand = configuredCommand(config, host, preEvent);
   const bin = join(directory, "bin");
   await mkdir(bin);
-  const cli = resolve("dist/src/cli.js");
   if (process.platform === "win32") {
     await writeFile(join(bin, "offing.cmd"), `@"${process.execPath}" "${cli}" %*\r\n`);
   } else {

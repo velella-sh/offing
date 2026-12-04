@@ -16,6 +16,24 @@ const examples = new Map([
     replacement: "A node image on a supported release line, such as node:22",
     source: "https://nodejs.org/en/about/eol",
   }],
+  ['example.go:import "io/ioutil"', {
+    reason: "Go deprecated io/ioutil.",
+    severity: "medium",
+    replacement: "Use the corresponding io or os function listed in the Go 1.16 release notes.",
+    source: "https://go.dev/doc/go1.16#ioutil",
+  }],
+  ["Demo.java:import jdk.nashorn.api.scripting.NashornScriptEngineFactory;", {
+    reason: "JDK 15 removed bundled Nashorn.",
+    severity: "high",
+    replacement: "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+    source: "https://openjdk.org/jeps/372",
+  }],
+  ["Demo.cs:class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }", {
+    reason: ".NET 9 removed the in-box BinaryFormatter implementation.",
+    severity: "high",
+    replacement: "Migrate to an appropriate serializer, such as System.Text.Json.",
+    source: "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+  }],
 ]);
 
 function knownProperties(value, names) {
@@ -50,7 +68,10 @@ function findSubject(request) {
     throw new Error("invalid snippet request");
   }
   const image = snippet.path === "Dockerfile" ? snippet.content.match(/^FROM\s+(node:\d+)\s*$/m)?.[1] : undefined;
-  const finding = examples.get(image);
+  const finding = examples.get(image) ?? snippet.content
+    .split("\n")
+    .map((line) => examples.get(`${snippet.path}:${line.trim()}`))
+    .find(Boolean);
   return finding ? { finding } : { allow: "No lifecycle finding in this snippet within the example's coverage." };
 }
 

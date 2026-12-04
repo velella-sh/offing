@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { test } from "node:test";
 
+import { releasedGuardCases } from "../guard-coverage-cases.js";
 import { installedHook, type StableHost } from "./fixture.js";
 
 const cases = [
@@ -43,16 +46,21 @@ test("an unavailable pinned bundle allows the edit and emits one host-facing war
   }
 });
 
+function writeEvent(hook: Awaited<ReturnType<typeof installedHook>>, host: StableHost, path: string, content: string) {
+  if (host !== "codex") return hook.beforeWrite("Write", { file_path: path, content });
+  const additions = content
+    .split("\n")
+    .map((line) => `+${line}`)
+    .join("\n");
+  return hook.beforeWrite("apply_patch", {
+    command: `*** Begin Patch\n*** Add File: ${path}\n${additions}\n*** End Patch`,
+  });
+}
+
 for (const { host } of cases) {
   test(`installed ${host} pre-write hook blocks new Buffer and passes its replacement`, async (t) => {
     const hook = await installedHook(t, host);
-    const codex = host === "codex";
-    const run = (code: string, path = "test.js") =>
-      codex
-        ? hook.beforeWrite("apply_patch", {
-            command: `*** Begin Patch\n*** Add File: ${path}\n+${code}\n*** End Patch`,
-          })
-        : hook.beforeWrite("Write", { file_path: path, content: code });
+    const run = (code: string, path = "test.js") => writeEvent(hook, host, path, code);
 
     const blocked = run("const value = new Buffer(9);");
     if (host === "cursor") {
@@ -64,12 +72,27 @@ for (const { host } of cases) {
       assert.equal(blocked.status, 2, blocked.stderr);
       assert.match(blocked.stderr, /test\.js:1[\s\S]*Buffer\.alloc/);
     }
-    const { existsSync } = await import("node:fs");
-    const { join } = await import("node:path");
     assert.equal(existsSync(join(hook.root, "test.js")), false);
     const clean = run("const value = Buffer.alloc(9);");
     assert.deepEqual([clean.status, clean.stdout, clean.stderr], [0, "", ""]);
     const outside = run("const value = new Buffer(9);", "../outside.js");
     assert.deepEqual([outside.status, outside.stdout, outside.stderr], [0, "", ""]);
+  });
+}
+
+for (const host of ["claude-code", "codex"] as const) {
+  test(`acc-guard-coverage replays matching and clean write events through the installed ${host} hook`, async (t) => {
+    const hook = await installedHook(t, host);
+    for (const { path, positive, negative, findingCount } of releasedGuardCases) {
+      const blocked = writeEvent(hook, host, path, positive);
+      assert.equal(blocked.status, 2, `${path}: ${blocked.stderr}`);
+      assert.equal(blocked.stdout, "", path);
+      assert.ok(blocked.stderr.includes(`Offing found ${findingCount} lifecycle`), blocked.stderr);
+      assert.ok(blocked.stderr.includes(`— ${path}:`), blocked.stderr);
+      assert.match(blocked.stderr, /Evidence: https:\/\//u);
+      const clean = writeEvent(hook, host, path, negative);
+      assert.deepEqual([clean.status, clean.stdout, clean.stderr], [0, "", ""], path);
+      assert.equal(existsSync(join(hook.root, path)), false, path);
+    }
   });
 }
