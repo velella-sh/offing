@@ -70,9 +70,12 @@ function renderGateSarif(report: GateReport): string {
     }),
   );
   if (!isRecord(sarif) || !Array.isArray(sarif.runs)) throw new Error("Expected SARIF runs.");
+  const predictions = report.decisions.flatMap(({ reasons }) =>
+    reasons.flatMap(({ prediction }) => (prediction ? [prediction] : [])),
+  );
   for (const run of sarif.runs) {
     if (!isRecord(run)) throw new Error("Expected a SARIF run.");
-    run.properties = { offingReleaseGate: report };
+    run.properties = { ...(predictions.length ? { offingPredictedEol: predictions } : {}), offingReleaseGate: report };
   }
   return JSON.stringify(sarif, null, 2);
 }

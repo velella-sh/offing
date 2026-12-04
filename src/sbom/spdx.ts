@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 
+import { getActiveData } from "../ebb-data.js";
 import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import type { ActiveData } from "@velella/ebb/data-source";
@@ -9,6 +10,12 @@ import { required } from "../required.js";
 import "@velella/ebb/vers/index";
 import { OffingError } from "../offing-error.js";
 import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import {
+  SPDX_PREDICTION,
+  predictionStatement,
+  sbomPredictionContext,
+  type SbomPredictionContext,
+} from "./prediction.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -37,7 +44,11 @@ function milestoneComment(milestone: string, deadline: string): string {
  * version-dependent claims cannot establish a package milestone and are omitted.
  * Lifecycle facts are package annotations; evidence URLs are OTHER externalRefs.
  */
-export function enrichSpdx(input: unknown, rules: readonly RegistryV2Rule[]): JsonObject {
+export function enrichSpdx(
+  input: unknown,
+  rules: readonly RegistryV2Rule[],
+  context?: SbomPredictionContext,
+): JsonObject {
   if (!object(input) || input.spdxVersion !== "SPDX-2.3") {
     throw new SpdxError('Expected an SPDX JSON document with spdxVersion "SPDX-2.3".');
   }
@@ -49,19 +60,29 @@ export function enrichSpdx(input: unknown, rules: readonly RegistryV2Rule[]): Js
     throw new SpdxError("SPDX packages must be an array of objects.");
   }
   for (const [index, pkg] of document.packages.entries()) {
-    enrichPackage(pkg, `/packages/${index}`, candidates);
+    enrichPackage(pkg, `/packages/${index}`, candidates, context);
   }
   return document;
 }
 
-function enrichPackage(pkg: JsonObject, location: string, candidates: readonly RegistryV2Rule[]): void {
+function enrichPackage(
+  pkg: JsonObject,
+  location: string,
+  candidates: readonly RegistryV2Rule[],
+  context: SbomPredictionContext | undefined,
+): void {
   assertPackageFields(pkg, location);
   const annotations = entries(pkg, "annotations", location);
   const externalRefs = entries(pkg, "externalRefs", location);
   let changed = false;
 
   for (const [referenceIndex, reference] of externalRefs.entries()) {
-    const findings = purlFindings(reference, `${location}/externalRefs/${referenceIndex}`, pkg, candidates);
+    const matched = purlFindings(reference, `${location}/externalRefs/${referenceIndex}`, pkg, candidates);
+    if (!matched) continue;
+    const { purl, findings } = matched;
+    if (findings.length === 0 && context && addPredictionAnnotation(annotations, purl, pkg.versionInfo, context)) {
+      pkg.annotations = annotations;
+    }
     for (const finding of findings) {
       if (addMilestoneAnnotation(annotations, finding)) changed = true;
       if (addEvidenceReferences(externalRefs, finding)) changed = true;
@@ -89,11 +110,11 @@ function purlFindings(
   location: string,
   pkg: JsonObject,
   candidates: readonly RegistryV2Rule[],
-): DependencyFinding[] {
+): { purl: string; findings: DependencyFinding[] } | undefined {
   if (typeof reference.referenceType !== "string") {
     throw new SpdxError(`SPDX ${location} referenceType must be a string.`);
   }
-  if (reference.referenceType.toLowerCase() !== "purl") return [];
+  if (reference.referenceType.toLowerCase() !== "purl") return undefined;
   if (typeof reference.referenceLocator !== "string") {
     throw new SpdxError(`SPDX ${location} referenceLocator must be a string.`);
   }
@@ -110,7 +131,23 @@ function purlFindings(
       `Cannot match package ${reference.referenceLocator}: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
-  return result.status === "affected" ? result.findings : [];
+  return { purl: reference.referenceLocator, findings: result.status === "affected" ? result.findings : [] };
+}
+
+function addPredictionAnnotation(
+  annotations: JsonObject[],
+  purl: string,
+  version: unknown,
+  context: SbomPredictionContext,
+): boolean {
+  const statement = predictionStatement(purl, version, context);
+  if (statement === undefined) return false;
+  const comment = `${SPDX_PREDICTION}:${statement}`;
+  if (annotations.some((annotation) => annotation.annotator === ANNOTATOR && annotation.comment === comment)) {
+    return false;
+  }
+  annotations.push({ annotationDate: context.createdAt, annotationType: "OTHER", annotator: ANNOTATOR, comment });
+  return true;
 }
 
 /** Adds the milestone annotation unless an identical one is present; returns whether it was added. */
@@ -160,5 +197,10 @@ export async function enrichSpdxFile(path: string, data?: ActiveData): Promise<J
   } catch (error) {
     throw new SpdxError(`Cannot read SPDX document ${path}: ${error instanceof Error ? error.message : String(error)}`);
   }
-  return enrichSpdx(input, await lifecycleRules(data));
+  const active = data ?? (await getActiveData());
+  return enrichSpdx(
+    input,
+    await lifecycleRules(active),
+    data === undefined ? sbomPredictionContext(active) : undefined,
+  );
 }

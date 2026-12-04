@@ -18,6 +18,7 @@ import {
 } from "@velella/ebb/data-source";
 import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
+import { repositoryPredictions } from "../src/predicted/forecast.js";
 import { checkDependency } from "../src/check-dependency.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
@@ -62,6 +63,9 @@ test("reads a legacy pin only when the original bundle and its file digests veri
   const active = await getActiveData();
   assert.equal(active.info.contentDigest, bundle.manifest.contentDigest);
   assert.equal((await checkDependency("pkg:npm/request@2.88.2")).status, "affected");
+  const repository = await scratch("legacy-prediction");
+  await writeFile(join(repository, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
+  assert.deepEqual(await repositoryPredictions(repository, "2026-12-05"), []);
   assert.equal(await readFile(join(directory, BUNDLE_FILE), "utf8"), original);
   const tampered = original.replace('"title":', '"title":"changed","originalTitle":');
   assert.notEqual(tampered, original);
