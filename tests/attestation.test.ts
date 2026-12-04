@@ -106,6 +106,21 @@ test("attest accepts CycloneDX, SPDX 2.3 and Syft JSON SBOMs, including unknown 
   }
 });
 
+test("bundled attestations report a missing registry other than the Action SHA map", async () => {
+  const active = await getActiveData();
+  const unavailable = new Error("Missing required registry");
+  assert.throws(
+    () =>
+      ebbSnapshot({
+        ...active,
+        readSync() {
+          throw unavailable;
+        },
+      }),
+    unavailable,
+  );
+});
+
 test("cached Ebb signatures keep signer identity and a verifiable published tag reference", () => {
   const fakeData = (identity: string): ActiveData => ({
     info: {

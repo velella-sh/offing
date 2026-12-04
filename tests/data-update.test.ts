@@ -12,9 +12,11 @@ import { promisify } from "node:util";
 import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
 import type { DataBundle } from "@velella/ebb/data-bundle";
 import { configureActiveData, resolveActiveData } from "@velella/ebb/data-source";
-import { compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
+import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
 import { renderDataUpdateText } from "../src/data-text.js";
 import { VERSION } from "@velella/ebb/version";
+import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
+import { updatePinnedData } from "../src/commands/data.js";
 import { runCli } from "./cli-runner.js";
 
 const execute = promisify(execFile);
@@ -192,6 +194,37 @@ test("an update downloads, verifies, stores, and activates the newest bundle", a
     ((await active.read("registry/npm.json")) as { rules: Array<{ id: string }> }).rules.some(
       (rule) => rule.id === "npm.package.extra.test-only",
     ),
+  );
+});
+
+test("exact updates verify historical bundles and report a failed historical download", async () => {
+  const bundle = await buildLegacyBundle({
+    root: resolve("node_modules/ebb-legacy"),
+    createdAt: "2026-11-11T00:00:00Z",
+    minimumEbbVersion: "0.2.0",
+  });
+  const { version, contentDigest } = bundle.manifest;
+  const fixture = await fixtureServer();
+  fixture.publish({ version, bundle });
+  const cacheDirectory = await scratch("legacy-update");
+  const options = { cacheDirectory, releasesUrl: fixture.url, ...accepting };
+  const result = await updatePinnedData(version, options);
+  assert.deepEqual(result.to, { source: "pinned", version });
+  assert.equal(result.contentDigest, contentDigest);
+
+  fixture.requests.length = 0;
+  await assert.rejects(
+    updatePinnedData(version, {
+      ...options,
+      async fetch(input, init) {
+        if (fixture.requests.filter((path) => path.startsWith("/releases")).length > 0) {
+          const url = new URL(String(input));
+          if (url.pathname === "/releases") return new Response("unavailable", { status: 503 });
+        }
+        return fetch(input, init);
+      },
+    }),
+    DataUpdateError,
   );
 });
 

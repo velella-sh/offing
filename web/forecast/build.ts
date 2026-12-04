@@ -2,9 +2,11 @@ import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { isBuiltin } from "node:module";
 import { join } from "node:path";
 
+import { EbbError } from "@velella/ebb/errors";
 import { verifyDataBundle } from "@velella/ebb/verify";
 import { build } from "esbuild";
 
+import { rejectedRegistry } from "../../src/ebb-data.js";
 import { forecastDataRelease, verifyBundle } from "../../src/forecast-tool/data.js";
 import { checkWebSize } from "../../tools/web-size.js";
 
@@ -18,11 +20,24 @@ async function download(address: string): Promise<ArrayBuffer> {
   return response.arrayBuffer();
 }
 
+async function verifyReleaseVersion(bytes: Uint8Array, signature: string): Promise<string> {
+  try {
+    return verifyDataBundle(bytes, signature).bundle.manifest.version;
+  } catch (error) {
+    if (!(error instanceof EbbError && error.code === "data-unavailable" && rejectedRegistry(error.message))) {
+      throw error;
+    }
+    const { verifyDataBundle: verifyHistoricalBundle } = await import("ebb-legacy/data-source");
+    return verifyHistoricalBundle(bytes, signature).bundle.manifest.version;
+  }
+}
+
 async function getRelease(): Promise<Uint8Array> {
   const [artifact, signature] = await Promise.all([download(url), download(`${url}.sigstore.json`)]);
   const bytes = new Uint8Array(artifact);
-  const { bundle } = verifyDataBundle(bytes, new TextDecoder().decode(signature));
-  if (bundle.manifest.version !== version) throw new Error("The signed Ebb data version does not match the release.");
+  if ((await verifyReleaseVersion(bytes, new TextDecoder().decode(signature))) !== version) {
+    throw new Error("The signed Ebb data version does not match the release.");
+  }
   await verifyBundle(bytes, forecastDataRelease);
   return bytes;
 }
