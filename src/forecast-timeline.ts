@@ -1,6 +1,7 @@
 import { addMonths } from "@velella/ebb/forecast";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
 
+import type { ForecastPrediction } from "./predicted/forecast.js";
 import { required } from "./required.js";
 
 /**
@@ -22,13 +23,15 @@ export interface ForecastBucket {
   affecting: number;
   /** The events that affect at least one finding in the repository, earliest first. */
   events: ForecastEvent[];
+  /** Advisory estimates in this horizon, omitted when none match. */
+  predictions?: ForecastPrediction[];
 }
 
 /**
  * Groups the existing events at inclusive calendar-month cutoffs, retaining any longer horizon. It changes how
  * no event is computed. The terminal report, the JSON document, and the browser page all read these buckets.
  */
-export function forecastBuckets(forecast: Forecast): ForecastBucket[] {
+export function forecastBuckets(forecast: Forecast, predictions: readonly ForecastPrediction[] = []): ForecastBucket[] {
   const cutoffs = [3, 6, 12].filter((months) => months < forecast.months);
   const horizons = [...cutoffs, forecast.months];
   const ends = [...cutoffs.map((months) => addMonths(forecast.today, months)), forecast.until];
@@ -39,11 +42,16 @@ export function forecastBuckets(forecast: Forecast): ForecastBucket[] {
   for (const event of events) {
     grouped[ends.findIndex((until) => event.date <= until)]?.push(event);
   }
+  const estimates: ForecastPrediction[][] = horizons.map(() => []);
+  for (const prediction of predictions) {
+    estimates[ends.findIndex((until) => prediction.date <= until)]?.push(prediction);
+  }
 
   return horizons.map((to, index) => {
     const all = grouped[index] ?? [];
     const affecting = all.filter((event) => event.findings.length > 0);
     const from = cutoffs[index - 1] ?? 0;
+    const bucketPredictions = estimates[index] ?? [];
     return {
       from,
       to,
@@ -52,6 +60,7 @@ export function forecastBuckets(forecast: Forecast): ForecastBucket[] {
       total: all.length,
       affecting: affecting.length,
       events: affecting,
+      ...(bucketPredictions.length === 0 ? {} : { predictions: bucketPredictions }),
     };
   });
 }
@@ -79,7 +88,10 @@ interface TimelineRow {
   month: string;
   events: number;
   findings: number;
+  predictions: ForecastPrediction[];
 }
+
+type TimelineForecast = Forecast & { predictions?: readonly ForecastPrediction[] };
 
 const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
@@ -95,7 +107,7 @@ function windowMonths(from: string, to: string): string[] {
   return months;
 }
 
-function timelineRows(forecast: Forecast, months: readonly string[]): TimelineRow[] {
+function timelineRows(forecast: TimelineForecast, months: readonly string[]): TimelineRow[] {
   const groups = new Map(forecast.groups.map((group) => [group.month, group.events]));
   return months.map((month) => {
     const events = groups.get(month) ?? [];
@@ -103,8 +115,13 @@ function timelineRows(forecast: Forecast, months: readonly string[]): TimelineRo
       month,
       events: events.length,
       findings: events.reduce((count, event) => count + event.findings.length, 0),
+      predictions: (forecast.predictions ?? []).filter(({ date }) => date.slice(0, 7) === month),
     };
   });
+}
+
+export function predictionText({ date, purl, interval, confidence }: ForecastPrediction): string {
+  return `${date}  ${purl} [predicted, ${confidence} confidence, ${interval.earliest} to ${interval.latest}]`;
 }
 
 /** The counts printed after the bar, or an empty string for a month with no dated event. */
@@ -123,10 +140,10 @@ function detailOf(row: TimelineRow): string {
  * The bar gives up width first; labels and counts are never truncated, so a width too small for
  * them produces lines wider than requested.
  */
-export function renderForecastTimeline(forecast: Forecast, options: ForecastTimelineOptions = {}): string {
+export function renderForecastTimeline(forecast: TimelineForecast, options: ForecastTimelineOptions = {}): string {
   const rows = timelineRows(forecast, windowMonths(forecast.today, forecast.until));
   const emptyMessage = `Nothing reaches a dated end of life between ${forecast.today} and ${forecast.until}.`;
-  if (forecast.total === 0 || rows.length === 0) return emptyMessage;
+  if ((forecast.total === 0 && !forecast.predictions?.length) || rows.length === 0) return emptyMessage;
 
   const detailWidth = Math.max(...rows.map((row) => detailOf(row).length));
   const requested = options.width ?? DEFAULT_WIDTH;
@@ -144,12 +161,13 @@ export function renderForecastTimeline(forecast: Forecast, options: ForecastTime
   for (const row of rows) {
     if (row.events === 0) {
       lines.push(`${row.month}${GAP}${axis}`);
-      continue;
+    } else {
+      const cells = Math.max(1, Math.round((row.events / busiest) * barWidth));
+      const bar = `${paint((color ? "█" : "#").repeat(cells), ANSI.green)}${" ".repeat(barWidth - cells)}`;
+      const marker = row.findings === 0 ? "" : `${GAP}${paint(`! ${plural(row.findings, "finding")}`, ANSI.yellow)}`;
+      lines.push(`${row.month}${GAP}${axis}${bar}${GAP}${plural(row.events, "event")}${marker}`);
     }
-    const cells = Math.max(1, Math.round((row.events / busiest) * barWidth));
-    const bar = `${paint((color ? "█" : "#").repeat(cells), ANSI.green)}${" ".repeat(barWidth - cells)}`;
-    const marker = row.findings === 0 ? "" : `${GAP}${paint(`! ${plural(row.findings, "finding")}`, ANSI.yellow)}`;
-    lines.push(`${row.month}${GAP}${axis}${bar}${GAP}${plural(row.events, "event")}${marker}`);
+    lines.push(...row.predictions.map((prediction) => `         ${predictionText(prediction)}`));
   }
   return lines.join("\n");
 }
