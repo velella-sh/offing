@@ -27,7 +27,8 @@
           "label": { "type": "string", "pattern": "^\\d+-\\d+ months$", "description": "The horizon as the terminal report prints it." },
           "total": { "type": "integer", "minimum": 0, "description": "Every event in the bucket." },
           "affecting": { "type": "integer", "minimum": 0, "description": "How many of them affect at least one finding in the repository." },
-          "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+          "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+          "predictions": { "$ref": "#/$defs/predictionList" }
         }
       }
     },
@@ -48,12 +49,7 @@
     },
     "affecting": { "type": "integer", "minimum": 0 },
     "total": { "type": "integer", "minimum": 0 },
-    "predictions": {
-      "description": "Advisory modeled end-of-life dates. Omitted when no predictions are available. Confirmed events and their counts do not include these entries.",
-      "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "#/$defs/prediction" }
-    },
+    "predictions": { "$ref": "#/$defs/predictionList" },
     "noData": {
       "description": "Components without local lifecycle coverage. Current producers always include this array.",
       "type": "array",
@@ -118,6 +114,12 @@
     }
   },
   "$defs": {
+    "predictionList": {
+      "description": "Advisory modeled end-of-life dates. Omitted when no predictions are available. Confirmed events and their counts do not include these entries.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/prediction" }
+    },
     "prediction": {
       "type": "object",
       "required": ["purl", "date", "interval", "confidence", "method", "sources", "modelVersion"],
@@ -139,7 +141,12 @@
             "latest": { "type": "string", "format": "date" }
           }
         },
-        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confidence": {
+          "anyOf": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "enum": ["low", "medium", "high"] }
+          ]
+        },
         "method": { "type": "string", "pattern": "\\S" },
         "sources": {
           "type": "array",
