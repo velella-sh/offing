@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
-import { isIsoDate } from "@velella/ebb/registry";
+import { configureActiveData, getActiveData } from "../../src/ebb-data.js";
+import { isIsoDate, lifecycleEvents } from "@velella/ebb/registry";
 import { z } from "zod";
 import { lifecycleRules } from "../../src/sbom/lifecycle.js";
 import type { Cohort } from "./cohort.js";
@@ -20,7 +20,7 @@ const text = z.string().min(1);
 const versions = z.object({ version: text, digest: z.string().nullable() });
 const timestamp = z.iso.datetime();
 const graphBlocker = z.object({ subject: text, path: text });
-const lifecycleEvent = z.enum(["deprecated", "end-of-support", "end-of-life", "removed", "scheduled-end-of-life"]);
+const lifecycleEvent = z.enum(lifecycleEvents);
 const planSchema = z.object({
   schemaVersion: z.literal("offing.state-of-eol.scan.v1"),
   cohortDigest: hash,

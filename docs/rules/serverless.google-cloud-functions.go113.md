@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-cloud-functions.go113.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.go113.html"
 image: "/assets/og/serverless.google-cloud-functions.go113.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.google-cloud-functions.go113.json"
 ---
 
@@ -34,13 +34,13 @@ The Cloud Run functions runtime support schedule lists Go 1.13 (runtime ID go113
 | Date from the source | 2025-01-30 |
 | Replacement | go126 or go127 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.go113` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-10-30)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "Google Cloud Functions Go 1.13 runtime is end-of-life — dates, impact, migration",
       "description": "The Cloud Run functions runtime support schedule lists Go 1.13 (runtime ID go113) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "serverless",

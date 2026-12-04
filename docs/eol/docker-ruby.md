@@ -19,8 +19,8 @@ offing check pkg:docker/library/ruby
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Ruby image release lines 3.2 and older are end-of-life](../rules/container.ruby.eol-3.2-and-older.html) | End of life | 2026-04-01 | `vers:semver/<3.3.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
-| [Ruby image release line 3.3 reaches end-of-life on 2027-03-31](../rules/container.ruby.eol-3.3-and-older.html) | Scheduled end of life | 2027-03-31 | `vers:semver/>=3.3.0\|<3.4.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
+| [Ruby image release lines 3.2 and older are end-of-life](../rules/container.ruby.eol-3.2-and-older.html) | End of life | 2026-04-01 | `vers:semver/<3.3.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/), [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) |
+| [Ruby image release line 3.3 reaches end-of-life on 2027-03-31](../rules/container.ruby.eol-3.3-and-older.html) | Scheduled end of life | 2027-03-31 | `vers:semver/>=3.3.0\|<3.4.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/), [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) |
 
 ## Data
 

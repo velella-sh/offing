@@ -1,13 +1,13 @@
 ---
 title: "Is Node.js end of life? — versions, dates, sources"
-description: "Some Node.js releases are end of life. Node.js 25 is end-of-life as of 2026-06-01. This page lists 80 reviewed lifecycle rules for pkg:generic/nodejs, with the status, date, and source for each."
+description: "Some Node.js releases are end of life. Node.js 25 is end-of-life as of 2026-06-01. This page lists 83 reviewed lifecycle rules for pkg:generic/nodejs, with the status, date, and source for each."
 permalink: "/eol/nodejs.html"
 canonical_url: "https://velella.sh/offing/eol/nodejs.html"
 ---
 
 # Is Node.js end of life?
 
-**Some Node.js releases are end of life.** Node.js 25 is end-of-life as of 2026-06-01. This page lists 80 reviewed lifecycle rules for `pkg:generic/nodejs`, with the status, date, and source for each.
+**Some Node.js releases are end of life.** Node.js 25 is end-of-life as of 2026-06-01. This page lists 83 reviewed lifecycle rules for `pkg:generic/nodejs`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,12 +19,12 @@ offing check pkg:generic/nodejs
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Node.js 25 is end-of-life](../rules/nodejs.runtime.eol-25.html) | End of life | 2026-06-01 | `vers:semver/>=25.0.0\|<26.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js 20 is end-of-life](../rules/nodejs.runtime.eol-20.html) | End of life | 2026-04-30 | `vers:semver/>=20.0.0\|<21.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js 23 is end-of-life](../rules/nodejs.runtime.eol-23.html) | End of life | 2025-06-01 | `vers:semver/>=23.0.0\|<24.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js 18 is end-of-life](../rules/nodejs.runtime.eol-18.html) | End of life | 2025-04-30 | `vers:semver/>=18.0.0\|<19.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js 21 is end-of-life](../rules/nodejs.runtime.eol-21.html) | End of life | 2024-06-01 | `vers:semver/>=21.0.0\|<22.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js 19 is end-of-life](../rules/nodejs.runtime.eol-19.html) | End of life | 2023-06-01 | `vers:semver/>=19.0.0\|<20.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js 25 is end-of-life](../rules/nodejs.runtime.eol-25.html) | End of life | 2026-06-01 | `vers:semver/>=25.0.0\|<26.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
+| [Node.js 20 is end-of-life](../rules/nodejs.runtime.eol-20.html) | End of life | 2026-04-30 | `vers:semver/>=20.0.0\|<21.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
+| [Node.js 23 is end-of-life](../rules/nodejs.runtime.eol-23.html) | End of life | 2025-06-01 | `vers:semver/>=23.0.0\|<24.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
+| [Node.js 18 is end-of-life](../rules/nodejs.runtime.eol-18.html) | End of life | 2025-04-30 | `vers:semver/>=18.0.0\|<19.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
+| [Node.js 21 is end-of-life](../rules/nodejs.runtime.eol-21.html) | End of life | 2024-06-01 | `vers:semver/>=21.0.0\|<22.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
+| [Node.js 19 is end-of-life](../rules/nodejs.runtime.eol-19.html) | End of life | 2023-06-01 | `vers:semver/>=19.0.0\|<20.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
 | [Legacy Node.js runtime is end-of-life](../rules/nodejs.runtime.legacy.html) | End of life | The source gives no day | `vers:semver/<18.0.0` | [Node.js end-of-life releases](https://nodejs.org/en/about/eol) |
 | [Assert.CallTracker has been removed](../rules/nodejs.symbol.assert.calltracker.html) | Removed | The source gives no day | `vers:semver/>=25.0.0` | [Node.js deprecations: DEP0173](https://nodejs.org/api/deprecations.html) |
 | [Async_hooks.currentId has been removed](../rules/nodejs.symbol.async-hooks.currentid.html) | Removed | The source gives no day | `vers:semver/>=9.0.0` | [Node.js deprecations: DEP0070](https://nodejs.org/api/deprecations.html) |
@@ -73,7 +73,10 @@ offing check pkg:generic/nodejs
 | [Util.print has been removed](../rules/nodejs.symbol.util.print.html) | Removed | The source gives no day | `vers:semver/>=12.0.0` | [Node.js deprecations: DEP0026](https://nodejs.org/api/deprecations.html) |
 | [Util.puts has been removed](../rules/nodejs.symbol.util.puts.html) | Removed | The source gives no day | `vers:semver/>=12.0.0` | [Node.js deprecations: DEP0027](https://nodejs.org/api/deprecations.html) |
 | [Vm.runInDebugContext has been removed](../rules/nodejs.symbol.vm.runindebugcontext.html) | Removed | The source gives no day | `vers:semver/>=10.0.0` | [Node.js deprecations: DEP0069](https://nodejs.org/api/deprecations.html) |
-| [Node.js 22 reaches end-of-life on 2027-04-30](../rules/nodejs.runtime.eol-22.html) | Scheduled end of life | 2027-04-30 | `vers:semver/>=22.0.0\|<23.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js 27 reaches end-of-life on 2030-04-30](../rules/nodejs.runtime.eol-27.html) | Scheduled end of life | 2030-04-30 | `vers:semver/>=27.0.0\|<28.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js 26 reaches end-of-life on 2029-04-30](../rules/nodejs.runtime.eol-26.html) | Scheduled end of life | 2029-04-30 | `vers:semver/>=26.0.0\|<27.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js 24 reaches end-of-life on 2028-04-30](../rules/nodejs.runtime.eol-24.html) | Scheduled end of life | 2028-04-30 | `vers:semver/>=24.0.0\|<25.0.0` | [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js 22 reaches end-of-life on 2027-04-30](../rules/nodejs.runtime.eol-22.html) | Scheduled end of life | 2027-04-30 | `vers:semver/>=22.0.0\|<23.0.0` | [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) |
 | [The Buffer() constructor is deprecated](../rules/nodejs.symbol.buffer.constructor.html) | Deprecated | The source gives no day | `vers:semver/>=10.0.0` | [Node.js deprecations: DEP0005 Buffer() constructor](https://nodejs.org/api/deprecations.html) |
 | [New crypto.Certificate() is deprecated](../rules/nodejs.symbol.crypto.certificate.html) | Deprecated | The source gives no day | `vers:semver/>=14.9.0` | [Node.js deprecations: DEP0146](https://nodejs.org/api/deprecations.html) |
 | [Crypto.fips is deprecated](../rules/nodejs.symbol.crypto.fips.html) | Deprecated | The source gives no day | `vers:semver/>=10.0.0` | [Node.js deprecations: DEP0093](https://nodejs.org/api/deprecations.html) |
@@ -116,7 +119,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Node.js end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Node.js releases are end of life. Node.js 25 is end-of-life as of 2026-06-01. This page lists 80 reviewed lifecycle rules for pkg:generic/nodejs, with the status, date, and source for each."
+        "text": "Some Node.js releases are end of life. Node.js 25 is end-of-life as of 2026-06-01. This page lists 83 reviewed lifecycle rules for pkg:generic/nodejs, with the status, date, and source for each."
       }
     },
     {

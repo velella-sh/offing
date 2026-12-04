@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.maven.spring-boot.legacy-1x.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/java.maven.spring-boot.legacy-1x.end-of-support.html"
 image: "/assets/og/java.maven.spring-boot.legacy-1x.end-of-support.svg"
-review_date: "2026-10-25"
-last_modified_at: "2026-10-25"
+review_date: "2026-12-04"
+last_modified_at: "2026-12-04"
 json_twin: "/rules/java.maven.spring-boot.legacy-1x.end-of-support.json"
 ---
 
 # Spring Boot 1.x is out of open-source support
 
-**End of support.** The source gives no day. Replacement: Spring Boot 4.1.x. Source: [Spring Boot support policy](https://spring.io/projects/spring-boot#support).
+**End of support.** The source gives no day. Replacement: Spring Boot 4.1.x. Source: [Spring Boot 1.x end-of-life announcement](https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/).
 
 Check a version:
 
@@ -34,13 +34,14 @@ Spring Boot 1.x has reached the end of its open-source support lifecycle. Upgrad
 | Date from the source | The source gives no day |
 | Replacement | Spring Boot 4.1.x |
 | Evidence last seen | 2026-10-25 |
-| Reviewed | 2026-10-25 by Aaqibhafeezkhan |
-| Review due | 2027-04-23 (180 days after the last review) |
+| Reviewed | 2026-12-04 by codex-agent |
+| Review due | 2027-06-02 (180 days after the last review) |
 | Rule ID | `java.maven.spring-boot.legacy-1x.end-of-support` |
 
 ## Sources
 
-- [Spring Boot support policy](https://spring.io/projects/spring-boot#support) (accessed 2026-10-25)
+- [Spring Boot 1.x end-of-life announcement](https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/) (accessed 2026-12-04)
+- [Spring Boot 4.1 support dates](https://api.spring.io/projects/spring-boot/generations/4.1.x) (accessed 2026-12-04)
 
 ## Migration
 
@@ -67,19 +68,29 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 
 ### Other versions of this product
 
-- [Spring Boot 2.x is out of open-source support](java.maven.spring-boot.legacy-2x.end-of-support.html)
-- [Spring Boot 3.x is out of open-source support](java.maven.spring-boot.legacy-3x.end-of-support.html)
+- [Spring Boot 3.1 open-source support ended on 2024-06-30](java.maven.spring-boot.end-of-support-3.1.html)
+- [Spring Boot 1.5 commercial support ends on 2020-11-30](java.maven.spring-boot.extended-support-1.5.html)
+- [Spring Boot 2.0 commercial support ends on 2020-06-30](java.maven.spring-boot.extended-support-2.0.html)
+- [Spring Boot 2.1 commercial support ends on 2021-01-31](java.maven.spring-boot.extended-support-2.1.html)
+- [Spring Boot 2.2 commercial support ends on 2022-01-31](java.maven.spring-boot.extended-support-2.2.html)
+- [Spring Boot 2.3 commercial support ends on 2022-08-31](java.maven.spring-boot.extended-support-2.3.html)
+- [Spring Boot 2.4 commercial support ends on 2023-02-28](java.maven.spring-boot.extended-support-2.4.html)
+- [Spring Boot 2.5 commercial support ends on 2023-08-31](java.maven.spring-boot.extended-support-2.5.html)
+- [Spring Boot 2.6 commercial support ends on 2024-02-29](java.maven.spring-boot.extended-support-2.6.html)
+- [Spring Boot 2.7 commercial support ends on 2029-06-30](java.maven.spring-boot.extended-support-2.7.html)
+- [Spring Boot 3.0 commercial support ends on 2024-12-31](java.maven.spring-boot.extended-support-3.0.html)
+- [Spring Boot 3.1 commercial support ends on 2025-06-30](java.maven.spring-boot.extended-support-3.1.html)
 
 ### Same ecosystem
 
+- [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
 - [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
 - [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
 - [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
 - [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
 - [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [mysql\:mysql-connector-java has moved to com.mysql\:mysql-connector-j](java.maven.mysql.mysql-connector-java.relocated.html)
-- [org.hibernate\:hibernate-entitymanager has moved to org.hibernate.orm\:hibernate-entitymanager](java.maven.org.hibernate.hibernate-entitymanager.relocated.html)
-- [org.slf4j\:slf4j-log4j12 has moved to org.slf4j\:slf4j-reload4j](java.maven.org.slf4j.slf4j-log4j12.relocated.html)
+- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
+- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
 
 
 ## Data
@@ -98,7 +109,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Spring Boot 1.x is out of open-source support — dates, impact, migration",
       "description": "Spring Boot 1.x has reached the end of its open-source support lifecycle. Upgrade to a supported Spring Boot 4.x line; assess the 1.x-to-4.x migration in stages because it crosses multiple major…",
       "inLanguage": "en",
-      "dateModified": "2026-10-25",
+      "dateModified": "2026-12-04",
       "keywords": [
         "end-of-support",
         "java",
@@ -112,8 +123,13 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Spring Boot support policy",
-          "url": "https://spring.io/projects/spring-boot#support"
+          "name": "Spring Boot 1.x end-of-life announcement",
+          "url": "https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Spring Boot 4.1 support dates",
+          "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/java.json",
@@ -133,7 +149,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:maven/org.springframework.boot/spring-boot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:maven/>=1.0.0|\u003c2.0.0. Source: Spring Boot support policy (https://spring.io/projects/spring-boot#support)."
+            "text": "End of support. The source gives no day. Affected versions: vers:maven/>=1.0.0|\u003c2.0.0. Source: Spring Boot 1.x end-of-life announcement (https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/)."
           }
         },
         {

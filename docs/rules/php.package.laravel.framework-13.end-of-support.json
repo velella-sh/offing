@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel.framework-13.end-of-support",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel/framework",
+  "affectedVersions": "vers:composer/>=13.0.0|<14.0.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Laravel 13 security support ends",
+  "summary": "Laravel lists 2028-03-17 as the end of security fixes for Laravel 13.",
+  "deadline": "2028-03-17",
+  "sources": [
+    {
+      "title": "Laravel support policy",
+      "url": "https://laravel.com/docs/13.x/releases#support-policy",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

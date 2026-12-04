@@ -34,7 +34,7 @@ test("system check lists each tool, its line, and its status", async () => {
   assert.equal(byTool.node?.status, "end-of-life");
   assert.equal(byTool.node?.ruleId, "nodejs.runtime.eol-20");
   assert.equal(byTool.python3?.line, "3.12");
-  assert.equal(byTool.python3?.status, "supported");
+  assert.equal(byTool.python3?.status, "scheduled-end-of-life");
   assert.equal(byTool.go?.status, "end-of-life");
   assert.equal(byTool.java?.line, "19");
   assert.equal(byTool.java?.status, "end-of-life");
@@ -83,7 +83,7 @@ test("doctor adds system checks as warnings only when asked", async () => {
   const withSystem = await diagnoseEnvironment(".", { ...base, system: true, versionRunner: runner(outputs) });
   const checks = withSystem.checks.filter((check) => check.category === "system");
   assert.equal(checks.length, 6);
-  assert.equal(checks.find((check) => check.id === "system.python3")?.status, "pass");
+  assert.equal(checks.find((check) => check.id === "system.python3")?.status, "warning");
   assert.equal(checks.find((check) => check.id === "system.node")?.status, "warning");
   assert.equal(withSystem.system?.length, 6);
   assert.match(renderDoctorText(withSystem), /\[WARN\] system: node 20\.11\.1 \(line 20\) is out of support/);

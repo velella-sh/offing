@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-aurora-mysql.end-of-support-5.7.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-aurora-mysql.end-of-support-5.7.html"
 image: "/assets/og/database.aws-aurora-mysql.end-of-support-5.7.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-aurora-mysql.end-of-support-5.7.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ended standard support for Aurora MySQL version 2 (MySQL 5.7 compatible) on 
 | Date from the source | 2024-10-31 |
 | Replacement | Aurora MySQL version 3 (MySQL 8.0 compatible) or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-aurora-mysql.end-of-support-5.7` |
 
 ## Sources
 
-- [Release calendars for Amazon Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html) (accessed 2026-10-30)
-- [Using Amazon RDS Extended Support with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html) (accessed 2026-10-30)
+- [Release calendars for Amazon Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html) (accessed 2026-11-28)
+- [Using Amazon RDS Extended Support with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -102,7 +102,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Aurora MySQL version 2 is past end of standard support — dates, impact, migration",
       "description": "AWS ended standard support for Aurora MySQL version 2 (MySQL 5.7 compatible) on 2024-10-31. RDS Extended Support may keep it running for a fee through 2029-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

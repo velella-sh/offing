@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.helm.eol-2",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/helm",
+  "affectedVersions": "vers:semver/>=2.0.0|<3.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Helm 2 security support ended",
+  "summary": "The Helm project ended security fixes for Helm 2 on 2020-11-13.",
+  "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+  "deadline": "2020-11-13",
+  "sources": [
+    {
+      "title": "Helm 2 and the Charts Project Are Now Unsupported",
+      "url": "https://helm.sh/blog/helm-2-becomes-unsupported/",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

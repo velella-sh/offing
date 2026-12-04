@@ -13,13 +13,15 @@
     {
       "title": "org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 POM on Maven Central",
       "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-12-04",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

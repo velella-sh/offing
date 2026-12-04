@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
 import { BUNDLED_ECOSYSTEMS, loadEcosystem } from "@velella/ebb/data/load";
-import { getActiveData } from "@velella/ebb/data-source";
+import { getActiveData } from "./ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 import { isDeepStrictEqual } from "node:util";
 

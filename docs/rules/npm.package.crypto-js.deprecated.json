@@ -13,12 +13,16 @@
     {
       "title": "crypto-js on npm",
       "url": "https://www.npmjs.com/package/crypto-js",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/crypto-js",
+      "archivedAt": "2026-10-19"
     },
     {
       "title": "crypto-js registry metadata",
       "url": "https://registry.npmjs.org/crypto-js/latest",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/crypto-js/latest",
+      "archivedAt": "2026-10-19"
     }
   ],
   "provenance": {

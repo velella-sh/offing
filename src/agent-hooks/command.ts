@@ -1,6 +1,6 @@
 import process from "node:process";
 
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "../ebb-data.js";
 
 import { meetsGuardThreshold, type AgentGuardGate } from "../agent-guard.js";
 import { builtInDetectors } from "../detectors/index.js";

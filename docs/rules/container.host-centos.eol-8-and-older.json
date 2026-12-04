@@ -14,13 +14,20 @@
     {
       "title": "CentOS Linux",
       "url": "https://www.centos.org/centos-linux/",
-      "accessedAt": "2026-10-30"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.centos.org/centos-linux/",
+      "archivedAt": "2026-10-30"
+    },
+    {
+      "title": "CentOS Stream releases",
+      "url": "https://www.centos.org/centos-stream/",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-10-30",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

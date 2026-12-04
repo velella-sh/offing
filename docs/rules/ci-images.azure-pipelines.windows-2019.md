@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ci-images.azure-pipelines.windows-2019.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.windows-2019.html"
 image: "/assets/og/ci-images.azure-pipelines.windows-2019.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/ci-images.azure-pipelines.windows-2019.json"
 ---
 
@@ -34,14 +34,14 @@ The Windows Server 2019 hosted image was retired on 2025-12-31. The Azure DevOps
 | Date from the source | 2025-12-31 |
 | Replacement | windows-2022, windows-2025, or windows-latest |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.windows-2019` |
 
 ## Sources
 
-- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-10-21)
-- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-10-21)
+- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-11-28)
+- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-11-28)
 
 ## Migration
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "headline": "Azure Pipelines Windows Server 2019 hosted image is retired — dates, impact, migration",
       "description": "The Windows Server 2019 hosted image was retired on 2025-12-31. The Azure DevOps blog sets that full removal date, and the Microsoft-hosted agents page records the same retirement.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "ci-images",

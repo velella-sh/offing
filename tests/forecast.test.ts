@@ -28,7 +28,7 @@ const rule = (id: string, deadline: string | undefined): RegistryV2Rule => ({
   severity: "low",
   ...(deadline ? { deadline } : {}),
   sources: [{ title: "t", url: "https://example.com/x" }],
-  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "r" },
+  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "r", method: "manual" },
 });
 
 const scan = (ruleId: string): ScanResult => ({
@@ -108,7 +108,7 @@ test("the text lists affected events with locations and counts the rest", () => 
   assert.doesNotMatch(text, /a\.nov/);
 });
 
-test("keeps pinned versions for forecasts across cold and warm scans without changing scan JSON", async () => {
+test("keeps matched release lines for forecasts across cold and warm scans without changing scan JSON", async () => {
   const root = await mkdtemp(join(tmpdir(), "offing-forecast-versions-"));
   roots.push(root);
   await Promise.all([
@@ -125,6 +125,7 @@ test("keeps pinned versions for forecasts across cold and warm scans without cha
     ["container.alpine.eol-3.20-and-older:Dockerfile:3", "3.19"],
     ["container.golang.eol-1.25-and-older:Dockerfile:4", "1.21.6"],
     ["python.runtime.eol-3.9-and-older:runtime.txt:1", "3.8.7"],
+    ["python.runtime.eol-3.9-and-older:pyproject.toml:3", "3.8"],
   ]);
   const options = { cacheDirectory: join(root, "cache"), scannedAt: "2025-03-01T00:00:00.000Z" };
   for (const result of [await scanWithBuiltIns(root, options), await scanWithBuiltIns(root, options)]) {

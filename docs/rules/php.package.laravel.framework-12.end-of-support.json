@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel.framework-12.end-of-support",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel/framework",
+  "affectedVersions": "vers:composer/>=12.0.0|<13.0.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Laravel 12 security support ends",
+  "summary": "Laravel lists 2027-02-24 as the end of security fixes for Laravel 12.",
+  "deadline": "2027-02-24",
+  "sources": [
+    {
+      "title": "Laravel support policy",
+      "url": "https://laravel.com/docs/13.x/releases#support-policy",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

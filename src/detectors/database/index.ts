@@ -1,7 +1,8 @@
+import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { purlIdentity } from "@velella/ebb/purl";
@@ -93,7 +94,7 @@ async function databaseFiles(root: string): Promise<string[]> {
 /** The rules of a registry grouped by their canonical Package URL identity; an unreadable purl is skipped. */
 function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
   const grouped = new Map<string, RegistryV2Rule[]>();
-  for (const rule of rules) {
+  for (const rule of rules.filter(isComponentImpactRule)) {
     let key: string;
     try {
       key = purlIdentity(rule.purl);

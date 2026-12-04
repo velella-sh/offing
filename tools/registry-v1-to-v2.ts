@@ -171,7 +171,12 @@ export function convertRegistryV1(value: unknown, options: ConvertOptions): Regi
     for (const key of ["replacement", "deadline"]) if (raw[key] !== undefined) rule[key] = raw[key];
     const sources: unknown[] = Array.isArray(raw.sources) ? raw.sources : [];
     rule.sources = sources.map((source) => (isRecord(source) ? { ...source, accessedAt: options.observedAt } : source));
-    rule.provenance = { observedAt: options.observedAt, reviewedAt: options.reviewedAt, reviewer: options.reviewer };
+    rule.provenance = {
+      observedAt: options.observedAt,
+      reviewedAt: options.reviewedAt,
+      reviewer: options.reviewer,
+      method: "manual",
+    };
     for (const key of ["migration", "usage"]) if (raw[key] !== undefined) rule[key] = raw[key];
     if (Object.keys(hints).length > 0) rule[`x-${String(raw.ecosystem)}`] = hints;
     return rule as unknown as RegistryV2Rule;

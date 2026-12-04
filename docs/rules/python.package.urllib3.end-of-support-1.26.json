@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.urllib3.end-of-support-1.26",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/urllib3",
+  "affectedVersions": "vers:pypi/>=1.26|<1.27.dev0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "urllib3 1.26 is no longer maintained",
+  "summary": "The maintainers state that the urllib3 1.26.x release series is no longer maintained and will receive no new features or fixes.",
+  "sources": [
+    {
+      "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
+      "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

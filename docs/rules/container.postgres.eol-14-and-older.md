@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.postgres.eol-14-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.postgres.eol-14-and-older.html"
 image: "/assets/og/container.postgres.eol-14-and-older.svg"
-review_date: "2026-10-24"
-last_modified_at: "2026-10-24"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.postgres.eol-14-and-older.json"
 ---
 
@@ -34,13 +34,14 @@ The PostgreSQL 14 release line is scheduled to stop receiving fixes from the ven
 | Date from the source | 2026-11-12 |
 | Replacement | A postgres image on a later supported major version (the upgrade needs a dump/restore or pg_upgrade) |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-10-24 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-24 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.postgres.eol-14-and-older` |
 
 ## Sources
 
-- [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/) (accessed 2026-10-24)
+- [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
+- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-11-28)
 
 ## Migration
 
@@ -78,7 +79,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -97,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "PostgreSQL image release line 14 reaches end-of-life on 2026-11-12 — dates, impact, migration",
       "description": "The PostgreSQL 14 release line is scheduled to stop receiving fixes from the vendor on 2026-11-12.",
       "inLanguage": "en",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-11-28",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -113,6 +114,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "PostgreSQL release policy (vendor)",
           "url": "https://www.postgresql.org/support/versioning/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for PostgreSQL",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/postgres"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

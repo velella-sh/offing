@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/android.play-billing.version-6.html"
 canonical_url: "https://velella.sh/offing/rules/android.play-billing.version-6.html"
 image: "/assets/og/android.play-billing.version-6.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/android.play-billing.version-6.json"
 ---
 
@@ -34,13 +34,13 @@ The Google Play Billing Library version deprecation page states that all version
 | Date from the source | 2025-08-31 |
 | Replacement | Google Play Billing Library 8.x or 9.x |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `android.play-billing.version-6` |
 
 ## Sources
 
-- [Google Play Billing Library version deprecation — support timeline](https://developer.android.com/google/play/billing/deprecation-faq) (accessed 2026-10-19)
+- [Google Play Billing Library version deprecation — support timeline](https://developer.android.com/google/play/billing/deprecation-faq) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/android.json`](https://github.com/velella
       "headline": "Google Play Billing Library 6 is past its deprecation deadline — dates, impact, migration",
       "description": "The Google Play Billing Library version deprecation page states that all versions have a two-year deprecation cycle.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "android",

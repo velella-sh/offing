@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.google-cloud-sql-postgresql.extended-support-13.html"
 canonical_url: "https://velella.sh/offing/rules/database.google-cloud-sql-postgresql.extended-support-13.html"
 image: "/assets/og/database.google-cloud-sql-postgresql.extended-support-13.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.google-cloud-sql-postgresql.extended-support-13.json"
 ---
 
@@ -34,14 +34,14 @@ The Cloud SQL for PostgreSQL version policy lists PostgreSQL 13 with extended su
 | Date from the source | 2026-02-01 |
 | Replacement | PostgreSQL 14 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.google-cloud-sql-postgresql.extended-support-13` |
 
 ## Sources
 
-- [Cloud SQL for PostgreSQL database versions and version policies](https://cloud.google.com/sql/docs/postgres/db-versions) (accessed 2026-10-26)
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-10-26)
+- [Cloud SQL for PostgreSQL database versions and version policies](https://cloud.google.com/sql/docs/postgres/db-versions) (accessed 2026-11-28)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -103,7 +103,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Cloud SQL for PostgreSQL 13 is in extended support — dates, impact, migration",
       "description": "The Cloud SQL for PostgreSQL version policy lists PostgreSQL 13 with extended support starting 2026-02-01 and deprecation on 2029-02-01.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

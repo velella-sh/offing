@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.django-celery.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.django-celery.deprecated.html"
 image: "/assets/og/python.package.django-celery.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/python.package.django-celery.deprecated.json"
 ---
 
@@ -34,13 +34,14 @@ The project states that django-celery is no longer required because Celery suppo
 | Date from the source | The source gives no day |
 | Replacement | Celery's built-in Django integration |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `python.package.django-celery.deprecated` |
 
 ## Sources
 
-- [django-celery retirement notice](https://pypi.org/project/django-celery/) (accessed 2026-10-16)
+- [django-celery retirement notice](https://pypi.org/project/django-celery/) (accessed 2026-11-28)
+- [Celery Django integration](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -91,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "django-celery is no longer required — dates, impact, migration",
       "description": "The project states that django-celery is no longer required because Celery supports Django directly.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "python",
@@ -107,6 +108,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "django-celery retirement notice",
           "url": "https://pypi.org/project/django-celery/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Celery Django integration",
+          "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",

@@ -6,8 +6,6 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { promisify } from "node:util";
 
-import { Ajv2020 } from "ajv/dist/2020.js";
-
 import type { RegistryV2, RegistryV2Rule } from "@velella/ebb/registry";
 import {
   API_DIRECTORY,
@@ -43,7 +41,7 @@ const rule = (id: string, overrides: Partial<RegistryV2Rule> = {}): RegistryV2Ru
   summary: "A lifecycle summary.",
   severity: "high",
   sources: [{ title: "Source", url: "https://example.com/source", accessedAt: "2026-10-01" }],
-  provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "tester" },
+  provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "tester", method: "manual" },
   ...overrides,
 });
 
@@ -59,28 +57,16 @@ function documentAt(documents: readonly ApiDocumentFile[], path: string): ApiDoc
   return file;
 }
 
-async function apiValidator() {
-  const apiSchema = JSON.parse(
-    await readFile(resolve("node_modules/@velella/ebb/schemas/api-product.v1.schema.json"), "utf8"),
-  ) as object;
-  const registrySchema = JSON.parse(
-    await readFile(resolve("node_modules/@velella/ebb/schemas/registry.v2.schema.json"), "utf8"),
-  ) as object;
-  const ajv = new Ajv2020({ allErrors: true });
-  ajv.addSchema(registrySchema);
-  return ajv.compile(apiSchema);
-}
-
 test("emits an index, one document per product PURL, one per PURL type, one per rule, and a recent-changes file", () => {
   const documents = buildDocuments([
     registry("npm", [
       rule("npm.b.old", {
         purl: "pkg:npm/b",
-        provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "tester" },
+        provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "tester", method: "manual" },
       }),
       rule("npm.b.new", {
         purl: "pkg:npm/b",
-        provenance: { observedAt: "2026-10-08", reviewedAt: "2026-10-09", reviewer: "tester" },
+        provenance: { observedAt: "2026-10-08", reviewedAt: "2026-10-09", reviewer: "tester", method: "manual" },
       }),
       rule("npm.a.one", { purl: "pkg:npm/a", deadline: "2027-01-01" }),
     ]),
@@ -181,7 +167,7 @@ test("the recent file keeps the newest rules by review date, capped at the limit
   const rules = Array.from({ length: RECENT_LIMIT + 5 }, (_, index) => {
     const date = new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10);
     return rule(`npm.demo.${String(index).padStart(3, "0")}`, {
-      provenance: { observedAt: date, reviewedAt: date, reviewer: "tester" },
+      provenance: { observedAt: date, reviewedAt: date, reviewer: "tester", method: "manual" },
     });
   });
   const recent = documentAt(buildDocuments([registry("npm", rules)]), `${API_DIRECTORY}/recent.json`)
@@ -212,11 +198,6 @@ test("the same registry always renders the same bytes, independent of input orde
 test("every generated document matches schemas/api-product.v1.schema.json", async () => {
   const documents = buildDocuments(await loadRegistries(resolve("node_modules/@velella/ebb/registry")));
   await validateDocuments(documents, resolve("."));
-
-  const validate = await apiValidator();
-  for (const file of documents) {
-    assert.equal(validate(file.document), true, `${file.path}: ${JSON.stringify(validate.errors)}`);
-  }
 
   const malformed = structuredClone(documentAt(documents, `${API_DIRECTORY}/index.json`).document) as ApiIndex;
   malformed.products[0]!.events = ["sunset" as never];

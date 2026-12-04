@@ -88,7 +88,7 @@ function reportFromReferences(
       if (findings.length === limit)
         throw new Error("The input contains too many lifecycle findings for the forecast.");
       const id = `${rule.id}:${findings.length}`;
-      findings.push({ ...rule, id, ruleId: rule.id, detector: rule.ecosystem, location });
+      findings.push({ ...rule, id, ruleId: rule.id, detector: rule.ecosystem, location, version });
       if (rule.replacement) replacements.push({ id, replacement: rule.replacement });
     }
   }

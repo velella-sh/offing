@@ -11,8 +11,9 @@ import {
   sha256Hex,
 } from "@velella/ebb/data-bundle";
 import type { ActiveData } from "@velella/ebb/data-source";
-import type { LifecycleEvent } from "@velella/ebb/registry";
+import type { ReportLifecycleEvent } from "../lifecycle-event.js";
 
+import { ACTION_SHA_REGISTRY, missingActionShas } from "../ebb-action-shas.js";
 import { OffingError } from "../offing-error.js";
 
 export const STATEMENT_TYPE = "https://in-toto.io/Statement/v1";
@@ -26,7 +27,7 @@ export interface Subject {
 
 export interface LifecycleRule {
   ruleId: string;
-  event: LifecycleEvent;
+  event: ReportLifecycleEvent;
   date?: string;
   daysLeftAtBuild?: number;
   sources: string[];
@@ -82,12 +83,21 @@ export async function artifactSubject(input: string): Promise<Subject> {
   }
 }
 
+function readSnapshotFile(active: ActiveData, path: string): unknown {
+  try {
+    return active.readSync(path);
+  } catch (error) {
+    if (path === ACTION_SHA_REGISTRY) return missingActionShas(error);
+    throw error;
+  }
+}
+
 export function ebbSnapshot(active: ActiveData): LifecyclePredicate["ebb"] {
   const { version, contentDigest, signer } = active.info;
   const digest =
     contentDigest ??
     computeContentDigest(
-      REQUIRED_BUNDLE_PATHS.map((path) => ({ path, sha256: sha256Hex(canonicalJson(active.readSync(path))) })),
+      REQUIRED_BUNDLE_PATHS.map((path) => ({ path, sha256: sha256Hex(canonicalJson(readSnapshotFile(active, path))) })),
     );
   if (!signer) return { version, digest };
   const published =

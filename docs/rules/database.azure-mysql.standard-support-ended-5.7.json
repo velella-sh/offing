@@ -14,23 +14,29 @@
     {
       "title": "Azure Database for MySQL version support policy",
       "url": "https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
+      "archivedAt": "2026-11-07"
     },
     {
       "title": "MySQL supported platforms and lifecycle",
       "url": "https://www.mysql.com/support/supportedplatforms/database.html",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://www.mysql.com/support/supportedplatforms/database.html",
+      "archivedAt": "2026-11-07"
     },
     {
       "title": "endoflife.date: MySQL",
       "url": "https://endoflife.date/mysql",
-      "accessedAt": "2026-11-07"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261107000000/https://endoflife.date/mysql",
+      "archivedAt": "2026-11-07"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-07",
-    "reviewedAt": "2026-11-07",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

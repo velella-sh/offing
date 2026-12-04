@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.api.binaryformatter.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:generic/dotnet",
+  "affectedVersions": "vers:semver/>=5.0.0|<9.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "BinaryFormatter serialization methods are obsolete",
+  "summary": ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation.",
+  "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+  "sources": [
+    {
+      "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

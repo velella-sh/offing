@@ -25,7 +25,10 @@ test("accepts the v2 registry example", async () => {
 });
 
 test("every bundled v2 registry validates", async () => {
-  for (const name of await readdir(resolve("node_modules/@velella/ebb/registry"))) {
+  const directory = resolve("node_modules/@velella/ebb/registry");
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
+    const { name } = entry;
     const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry", name), "utf8")) as {
       schemaVersion?: string;
     };

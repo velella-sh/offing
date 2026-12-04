@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/deno.runtime.eol-0.x.html"
 canonical_url: "https://velella.sh/offing/rules/deno.runtime.eol-0.x.html"
 image: "/assets/og/deno.runtime.eol-0.x.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/deno.runtime.eol-0.x.json"
 ---
 
@@ -34,13 +34,14 @@ Deno 0.x pre-release versions are obsolete and end-of-life following the release
 | Date from the source | 2020-05-13 |
 | Replacement | Deno 2.0 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `deno.runtime.eol-0.x` |
 
 ## Sources
 
-- [Deno 1.0.0 Release](https://github.com/denoland/deno/releases/tag/v1.0.0) (accessed 2026-10-26)
+- [Deno 1.0.0 Release](https://github.com/denoland/deno/releases/tag/v1.0.0) (accessed 2026-11-28)
+- [Deno release channels and LTS maintenance](https://docs.deno.com/runtime/fundamentals/stability_and_releases/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -65,6 +66,10 @@ The `deno` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 ### Other versions of this product
 
 - [Deno 1.x is end-of-life](deno.runtime.eol-1.x.html)
+- [Deno LTS 2.1 is no longer maintained](deno.runtime.lts-2-1.end-of-support.html)
+- [Deno LTS 2.2 is no longer maintained](deno.runtime.lts-2-2.end-of-support.html)
+- [Deno LTS 2.5 is no longer maintained](deno.runtime.lts-2-5.end-of-support.html)
+- [Deno LTS 2.9 maintenance ends on 2027-01-31](deno.runtime.lts-2-9.scheduled-end-of-support.html)
 
 ### Same ecosystem
 
@@ -88,7 +93,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "headline": "Deno 0.x pre-release is end-of-life — dates, impact, migration",
       "description": "Deno 0.x pre-release versions are obsolete and end-of-life following the release of Deno 1.0.0.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "deno",
@@ -104,6 +109,11 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Deno 1.0.0 Release",
           "url": "https://github.com/denoland/deno/releases/tag/v1.0.0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Deno release channels and LTS maintenance",
+          "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/deno.json",

@@ -1,9 +1,10 @@
+import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { MISE_FILE_NAMES, MISE_FILES, miseDeclarations } from "../../version-files/mise.js";
 import { PINNED_RUBY_VERSION } from "./parse-ruby-runtime.js";
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import { relativePosix } from "../../paths.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
@@ -333,7 +334,7 @@ export class RubyDetector implements Detector {
     const files = await rubyFiles(context.root);
     if (files.length === 0) return { findings: [], unclassified: [] };
 
-    const { runtimeRules, gemRules } = indexRules(await this.loadRules());
+    const { runtimeRules, gemRules } = indexRules((await this.loadRules()).filter(isComponentImpactRule));
     const state: ScanState = { findings: [], withUsage: [] };
     const unclassified: DetectorUnclassifiedReference[] = [];
     for (const file of files) {

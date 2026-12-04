@@ -1,6 +1,7 @@
 import process from "node:process";
 
-import { lookupProduct, renderLookupText } from "@velella/ebb/lookup";
+import { lookupProduct } from "../ebb-data.js";
+import { renderLookupText } from "@velella/ebb/lookup";
 import type { CliCommand } from "./types.js";
 
 /** `lookup`: resolves a product name and version against the bundled lifecycle rules. */

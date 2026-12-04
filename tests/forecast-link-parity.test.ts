@@ -127,7 +127,7 @@ test("acc-forecast-link replays recorded runtime declaration disagreements and k
       assert.deepEqual(pinned, await cliEvents(pinnedRoot));
     } else if (caseName === "workflow") {
       assert.equal(events.has(laterPython + path), false);
-      const pin = [{ path, contents: text.replace("python-version: 3.9", "python-version: 3.10") }];
+      const pin = [{ path, contents: text.replace("python-version: 3.9", "python-version: '3.10'") }];
       const pinnedRoot = await materialize(t, pin);
       const pinned = moduleEvents(pin, data, "current Python control");
       assert.ok(pinned.has(laterPython + path));

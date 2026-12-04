@@ -19,8 +19,8 @@ offing check pkg:docker/library/node
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Node.js image release lines 21 and older are end-of-life](../rules/container.node.eol-21-and-older.html) | End of life | 2026-04-30 | `vers:semver/<22.0.0` | [Node.js end-of-life releases](https://nodejs.org/en/about/eol), [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
-| [Node.js image release line 22 reaches end-of-life on 2027-04-30](../rules/container.node.eol-22-and-older.html) | Scheduled end of life | 2027-04-30 | `vers:semver/>=22.0.0\|<23.0.0` | [Node.js end-of-life releases](https://nodejs.org/en/about/eol), [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| [Node.js image release lines 21 and older are end-of-life](../rules/container.node.eol-21-and-older.html) | End of life | 2026-04-30 | `vers:semver/<22.0.0` | [Node.js end-of-life releases](https://nodejs.org/en/about/eol), [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json), [Docker Official Image tags for node](https://github.com/docker-library/official-images/blob/master/library/node) |
+| [Node.js image release line 22 reaches end-of-life on 2027-04-30](../rules/container.node.eol-22-and-older.html) | Scheduled end of life | 2027-04-30 | `vers:semver/>=22.0.0\|<23.0.0` | [Node.js end-of-life releases](https://nodejs.org/en/about/eol), [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json), [Docker Official Image tags for node](https://github.com/docker-library/official-images/blob/master/library/node) |
 
 ## Data
 

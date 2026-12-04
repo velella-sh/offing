@@ -1,18 +1,18 @@
 ---
-title: "Rails 8.0 security support is scheduled to end — dates, impact, migration"
-description: "The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series."
+title: "Rails 8.0 security support ended — dates, impact, migration"
+description: "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff."
 layout: doc
 permalink: "/rules/ruby.gem.rails-8.0.scheduled-end-of-life.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.gem.rails-8.0.scheduled-end-of-life.html"
 image: "/assets/og/ruby.gem.rails-8.0.scheduled-end-of-life.svg"
-review_date: "2026-10-23"
-last_modified_at: "2026-10-23"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/ruby.gem.rails-8.0.scheduled-end-of-life.json"
 ---
 
-# Rails 8.0 security support is scheduled to end
+# Rails 8.0 security support ended
 
-**Scheduled end of life** as of 2026-11-07. Replacement: Rails 8.1.x. Source: [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance).
+**End of life** as of 2026-11-07. Replacement: Rails 8.1.x. Source: [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance).
 
 Check a version:
 
@@ -20,28 +20,29 @@ Check a version:
 offing check pkg:gem/rails
 ```
 
-The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series.
+Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.
 
 [Look up another package or runtime](../lookup/)
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
-| Severity | low |
+| Status | End of life |
+| Severity | high |
 | Ecosystem | `ruby` |
 | Component | `pkg:gem/rails` |
 | Affected versions | `vers:gem/>=8.0.0\|<8.1.0` |
 | Date from the source | 2026-11-07 |
 | Replacement | Rails 8.1.x |
 | Evidence last seen | 2026-10-23 |
-| Reviewed | 2026-10-23 by arminazimi |
-| Review due | 2027-01-21 (90 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent |
+| Review due | 2027-03-03 (90 days after the last review) |
 | Rule ID | `ruby.gem.rails-8.0.scheduled-end-of-life` |
 
 ## Sources
 
-- [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance) (accessed 2026-10-23)
-- [Upgrading Ruby on Rails](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) (accessed 2026-10-23)
+- [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance) (accessed 2026-12-03)
+- [Rails Versions 8.0.5.2 and 8.1.4.1 have been released!](https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released) (accessed 2026-12-03)
+- [Upgrading Ruby on Rails](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) (accessed 2026-12-03)
 
 ## Migration
 
@@ -71,6 +72,9 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 ### Other versions of this product
 
 - [Rails 7.2 is end-of-life](ruby.gem.rails-7.2.end-of-life.html)
+- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
+- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
+- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
 
 ### Same ecosystem
 
@@ -97,18 +101,18 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "@id": "https://velella.sh/offing/rules/ruby.gem.rails-8.0.scheduled-end-of-life.html",
       "url": "https://velella.sh/offing/rules/ruby.gem.rails-8.0.scheduled-end-of-life.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/ruby.gem.rails-8.0.scheduled-end-of-life.html",
-      "headline": "Rails 8.0 security support is scheduled to end — dates, impact, migration",
-      "description": "The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series.",
+      "headline": "Rails 8.0 security support ended — dates, impact, migration",
+      "description": "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.",
       "inLanguage": "en",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-03",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-life",
         "ruby",
-        "low"
+        "high"
       ],
       "about": {
         "@type": "Thing",
-        "name": "Rails 8.0 security support is scheduled to end",
+        "name": "Rails 8.0 security support ended",
         "identifier": "pkg:gem/rails"
       },
       "citation": [
@@ -116,6 +120,11 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Ruby on Rails maintenance policy",
           "url": "https://rubyonrails.org/maintenance"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Rails Versions 8.0.5.2 and 8.1.4.1 have been released!",
+          "url": "https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released"
         },
         {
           "@type": "CreativeWork",
@@ -140,7 +149,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:gem/rails?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-07. Affected versions: vers:gem/>=8.0.0|\u003c8.1.0. Source: Ruby on Rails maintenance policy (https://rubyonrails.org/maintenance)."
+            "text": "End of life as of 2026-11-07. Affected versions: vers:gem/>=8.0.0|\u003c8.1.0. Source: Ruby on Rails maintenance policy (https://rubyonrails.org/maintenance)."
           }
         },
         {

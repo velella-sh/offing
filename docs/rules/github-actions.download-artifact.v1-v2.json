@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.download-artifact.v1-v2",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/download-artifact",
+  "affectedVersions": "vers:semver/<3.0.0",
+  "event": "removed",
+  "severity": "critical",
+  "title": "Removed actions/download-artifact v1 and v2",
+  "summary": "v1 and v2 of actions/download-artifact were removed on 2024-06-30. This removal does not affect GitHub Enterprise Server. v3 was removed later, on 2025-01-30.",
+  "replacement": "actions/download-artifact@v7 or later",
+  "deadline": "2024-06-30",
+  "sources": [
+    {
+      "title": "Deprecation notice: v1 and v2 of the artifact actions",
+      "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/download-artifact v7.0.0 Node.js 24 action manifest",
+      "url": "https://github.com/actions/download-artifact/blob/v7.0.0/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Preserve artifact selection, download paths, merge behavior, and downstream file locations."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade download-artifact",
+        "instructions": "On GitHub.com, change the uses reference to actions/download-artifact@v7 or a later supported release.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

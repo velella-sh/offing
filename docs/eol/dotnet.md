@@ -1,13 +1,13 @@
 ---
 title: "Is .NET end of life? — versions, dates, sources"
-description: ".NET has releases that are out of support. .NET 8 is no longer supported as of 2026-11-10."
+description: "Some .NET releases are end of life. The in-box BinaryFormatter implementation is removed. The source gives no day."
 permalink: "/eol/dotnet.html"
 canonical_url: "https://velella.sh/offing/eol/dotnet.html"
 ---
 
 # Is .NET end of life?
 
-**.NET has releases that are out of support.** .NET 8 is no longer supported as of 2026-11-10. This page lists 12 reviewed lifecycle rules for `pkg:generic/dotnet`, with the status, date, and source for each.
+**Some .NET releases are end of life.** The in-box BinaryFormatter implementation is removed. The source gives no day. This page lists 16 reviewed lifecycle rules for `pkg:generic/dotnet`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,6 +19,7 @@ offing check pkg:generic/dotnet
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
+| [The in-box BinaryFormatter implementation is removed](../rules/dotnet.api.binaryformatter.removed.html) | Removed | The source gives no day | `vers:semver/>=9.0.0` | [In-box BinaryFormatter implementation removed and always throws](https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal) |
 | [.NET 8 is no longer supported](../rules/dotnet.runtime.end-of-support-8.0.html) | End of support | 2026-11-10 | `vers:semver/>=8.0.0\|<8.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
 | [.NET 9 is no longer supported](../rules/dotnet.runtime.end-of-support-9.0.html) | End of support | 2026-11-10 | `vers:semver/>=9.0.0\|<9.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
 | [.NET 6 is no longer supported](../rules/dotnet.runtime.end-of-support-6.0.html) | End of support | 2024-11-12 | `vers:semver/>=6.0.0\|<6.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
@@ -31,6 +32,9 @@ offing check pkg:generic/dotnet
 | [.NET Core 1.0 is no longer supported](../rules/dotnet.runtime.end-of-support-1.0.html) | End of support | 2019-06-27 | `vers:semver/>=1.0.0\|<1.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
 | [.NET Core 1.1 is no longer supported](../rules/dotnet.runtime.end-of-support-1.1.html) | End of support | 2019-06-27 | `vers:semver/>=1.1.0\|<1.2.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
 | [.NET Core 2.0 is no longer supported](../rules/dotnet.runtime.end-of-support-2.0.html) | End of support | 2018-10-01 | `vers:semver/>=2.0.0\|<2.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) |
+| [.NET 10 reaches end of support on 2028-11-14](../rules/dotnet.runtime.end-of-support-10.0.html) | Scheduled end of life | 2028-11-14 | `vers:semver/>=10.0.0\|<10.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) |
+| [.NET 11 reaches end of support on 2028-11-14](../rules/dotnet.runtime.end-of-support-11.0.html) | Scheduled end of life | 2028-11-14 | `vers:semver/>=11.0.0\|<11.1.0` | [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) |
+| [BinaryFormatter serialization methods are obsolete](../rules/dotnet.api.binaryformatter.deprecated.html) | Deprecated | The source gives no day | `vers:semver/>=5.0.0\|<9.0.0` | [BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete) |
 
 ## Data
 
@@ -48,7 +52,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is .NET end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": ".NET has releases that are out of support. .NET 8 is no longer supported as of 2026-11-10. This page lists 12 reviewed lifecycle rules for pkg:generic/dotnet, with the status, date, and source for each."
+        "text": "Some .NET releases are end of life. The in-box BinaryFormatter implementation is removed. The source gives no day. This page lists 16 reviewed lifecycle rules for pkg:generic/dotnet, with the status, date, and source for each."
       }
     },
     {

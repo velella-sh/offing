@@ -14,13 +14,15 @@
     {
       "title": "Ruby maintenance branches",
       "url": "https://www.ruby-lang.org/en/downloads/branches/",
-      "accessedAt": "2026-10-18"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261018000000/https://www.ruby-lang.org/en/downloads/branches/",
+      "archivedAt": "2026-10-18"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-18",
-    "reviewedAt": "2026-10-18",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

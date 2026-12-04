@@ -1,4 +1,4 @@
-import { getDataStatus } from "@velella/ebb/data-status";
+import { getDataStatus } from "./ebb-data.js";
 import {
   installedPackageRoot,
   RELEASE_MANIFEST_PATH,

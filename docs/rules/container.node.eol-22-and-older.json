@@ -14,18 +14,27 @@
     {
       "title": "Node.js end-of-life releases",
       "url": "https://nodejs.org/en/about/eol",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://nodejs.org/en/about/eol",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "Node.js Release Working Group schedule",
       "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
-      "accessedAt": "2026-10-24"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261024000000/https://github.com/nodejs/Release/blob/main/schedule.json",
+      "archivedAt": "2026-10-24"
+    },
+    {
+      "title": "Docker Official Image tags for node",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-24",
-    "reviewedAt": "2026-10-24",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

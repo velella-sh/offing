@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/terraform.gke.end-of-life-1.29-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.gke.end-of-life-1.29-and-older.html"
 image: "/assets/og/terraform.gke.end-of-life-1.29-and-older.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/terraform.gke.end-of-life-1.29-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ The GKE release schedule states that GKE 1.29 and earlier have reached end of su
 | Date from the source | The source gives no day |
 | Replacement | GKE 1.35 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `terraform.gke.end-of-life-1.29-and-older` |
 
 ## Sources
 
-- [GKE versioning and support](https://cloud.google.com/kubernetes-engine/versioning) (accessed 2026-10-26)
-- [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-10-26)
+- [GKE versioning and support](https://cloud.google.com/kubernetes-engine/versioning) (accessed 2026-11-28)
+- [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-11-28)
 
 ## Migration
 
@@ -105,7 +105,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "GKE 1.29 and earlier are no longer supported — dates, impact, migration",
       "description": "The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "terraform",

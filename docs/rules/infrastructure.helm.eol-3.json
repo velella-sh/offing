@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.helm.eol-3",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/helm",
+  "affectedVersions": "vers:semver/>=3.0.0|<4.0.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Helm 3 security support ends",
+  "summary": "The Helm project will end security fixes for Helm 3 on 2027-02-10.",
+  "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+  "deadline": "2027-02-10",
+  "sources": [
+    {
+      "title": "Helm 3 End of Life",
+      "url": "https://docs.helm.sh/blog/helm-v3-end-of-life/",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

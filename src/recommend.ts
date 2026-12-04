@@ -1,6 +1,8 @@
+import { RUNTIME_RELEASE_LINES } from "./runtime-release-lines.js";
 import type { EvidenceSource } from "./domain.js";
 import { OffingError } from "./offing-error.js";
-import { lookupProduct, LookupError } from "@velella/ebb/lookup";
+import { lookupProduct } from "./ebb-data.js";
+import { LookupError } from "@velella/ebb/lookup";
 import type { LookupFinding } from "@velella/ebb/lookup";
 import { parseVersLenient, versionScheme } from "@velella/ebb/vers";
 import type { VersConstraint } from "@velella/ebb/vers";
@@ -169,13 +171,21 @@ function noData(query: RecommendResult["query"], product?: RecommendResult["prod
   };
 }
 
-function classify(findings: readonly LookupFinding[], query: RecommendResult["query"]) {
+function classify(findings: readonly LookupFinding[], query: RecommendResult["query"], purl: string) {
   const asOfDay = dayNumber(query.asOf);
   const thresholdDay = asOfDay + query.minimumSupportDays;
+  const schedule =
+    purl === "pkg:generic/nodejs"
+      ? RUNTIME_RELEASE_LINES.node
+      : purl === "pkg:generic/python"
+        ? RUNTIME_RELEASE_LINES.python
+        : undefined;
   const qualifying: Candidate[] = [];
   const avoid: AvoidedLine[] = [];
   for (const finding of findings) {
     const candidate = toCandidate(finding);
+    const start = candidate && schedule?.[candidate.line]?.[0];
+    if (start && start > query.asOf) continue;
     if (candidate !== undefined && dayNumber(candidate.endDate) >= thresholdDay) qualifying.push(candidate);
     else avoid.push(avoidEntry(finding, asOfDay, thresholdDay));
   }
@@ -201,7 +211,7 @@ export async function recommendVersion(input: RecommendInput): Promise<Recommend
   const product = { id, purl, name };
   if (lookup.findings.length === 0) return noData(query, product);
 
-  const { qualifying, avoid } = classify(lookup.findings, query);
+  const { qualifying, avoid } = classify(lookup.findings, query, purl);
   const [best, ...others] = qualifying;
   const pick = best === undefined ? {} : { recommended: best.line, supportedUntil: best.endDate };
   const status: RecommendStatus = best === undefined ? "no-qualifying-line" : "recommended";

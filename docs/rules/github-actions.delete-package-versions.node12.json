@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.delete-package-versions.node12",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/delete-package-versions",
+  "affectedVersions": "vers:semver/<3.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/delete-package-versions runtime",
+  "summary": "v1 and v2 set runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+  "replacement": "No supported major of actions/delete-package-versions is published",
+  "deadline": "2023-08-14",
+  "sources": [
+    {
+      "title": "Removal of Node12 from the Actions runner",
+      "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/delete-package-versions v2 action.yml",
+      "url": "https://github.com/actions/delete-package-versions/blob/v2/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "No published major sets runs.using to node24. v5 and the default branch both set it to node20."
+    ],
+    "steps": [
+      {
+        "id": "stop-using-retired-majors",
+        "title": "Stop pinning a retired major",
+        "instructions": "Do not move to v5. Keep package-name, package-type, token, and the version-selection inputs until a release sets runs.using to node24.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

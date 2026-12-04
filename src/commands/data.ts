@@ -3,12 +3,27 @@ import http from "node:http";
 import process from "node:process";
 
 import { DataUpdateError, updateData } from "@velella/ebb/data-update";
-import { getDataStatus } from "@velella/ebb/data-status";
+import { getDataStatus, rejectedRegistry } from "../ebb-data.js";
 
 import { renderDataStatusText, renderDataUpdateText } from "../data-text.js";
 import { isOfflineDataUpdateFailure, offlineDataUpdate } from "../errors.js";
 import { afterGates } from "./runtime.js";
 import type { CliCommand } from "./types.js";
+
+async function updatePinnedData(version: string | undefined) {
+  try {
+    return await updateData(version === undefined ? {} : { version });
+  } catch (error) {
+    if (version === undefined || !(error instanceof DataUpdateError) || !rejectedRegistry(error.message)) throw error;
+    const { updateData: updateLegacy, DataUpdateError: legacyUpdateError } = await import("ebb-legacy/data-update");
+    try {
+      return await updateLegacy({ version });
+    } catch (legacyError) {
+      if (legacyError instanceof legacyUpdateError) throw new DataUpdateError(legacyError.message);
+      throw legacyError;
+    }
+  }
+}
 
 /**
  * `data update` is the one command that uses the network, and it must honor the standard proxy variables. Node does
@@ -46,7 +61,7 @@ export const command: CliCommand = {
         const relaunched = relaunchWithEnvironmentProxy();
         if (relaunched !== undefined) return relaunched;
         try {
-          const result = await updateData(state.dataVersionFlag ? { version: state.dataVersionFlag } : {});
+          const result = await updatePinnedData(state.dataVersionFlag);
           process.stdout.write(`${state.json ? JSON.stringify(result, null, 2) : renderDataUpdateText(result)}\n`);
           return 0;
         } catch (error) {

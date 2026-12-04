@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -115,18 +116,18 @@ test("reports a yanked resolved gem from Gemfile.lock", async () => {
   ]);
 });
 
-test("reports curated Rails lifecycle rules and leaves Rails 8.1 clean", async () => {
+test("reports retired and scheduled Rails lifecycle rules", async () => {
   const cases = [
     ["eol", "ruby.gem.rails-7.2.end-of-life", "high", "2026-08-09"],
-    ["scheduled", "ruby.gem.rails-8.0.scheduled-end-of-life", "low", "2026-11-07"],
-    ["supported", undefined, undefined, undefined],
+    ["scheduled", "ruby.gem.rails-8.0.scheduled-end-of-life", "high", "2026-11-07"],
+    ["supported", "ruby.gem.rails-8.1.scheduled-end-of-life", "low", "2027-10-10"],
   ] as const;
 
   for (const [fixture, ruleId, severity, deadline] of cases) {
     const result = await scanRepository(resolve(fixtures, "rails", fixture), [rubyDetector]);
     assert.deepEqual(
       result.findings.map((finding) => [finding.ruleId, finding.severity, finding.deadline]),
-      ruleId ? [[ruleId, severity, deadline]] : [],
+      [[ruleId, severity, deadline]],
       fixture,
     );
   }
@@ -160,7 +161,7 @@ test("reports a Gemfile gem covered by a whole-version rule", async () => {
     severity: "high",
     replacement: "A maintained gem",
     sources: [{ title: "Example lifecycle", url: "https://example.com/abandoned" }],
-    provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test" },
+    provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
   };
   const detector = new RubyDetector(async () => [rule]);
   const root = await repository({ Gemfile: 'source "https://rubygems.org"\n\ngem "abandoned", "~> 1.0"\n' });
@@ -200,7 +201,7 @@ test("a repository without Ruby files scans to nothing", async () => {
 });
 
 test("every curated Ruby rule has migration guidance", async () => {
-  for (const rule of await committedRules()) {
+  for (const rule of await curatedRules(await committedRules(), "ruby")) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(rule.migration.verification.length >= 1, rule.id);
   }

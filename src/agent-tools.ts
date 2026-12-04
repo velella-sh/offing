@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 
 import { findingFingerprint } from "./baseline.js";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "./ebb-data.js";
 import type { DataInfo, Finding, ScanResult, Severity, SourceLocation, VerificationCommand } from "./domain.js";
 import { buildRepositoryForecast, replayScanOptions } from "./forecast.js";
 import type { RepositoryForecast } from "./forecast.js";

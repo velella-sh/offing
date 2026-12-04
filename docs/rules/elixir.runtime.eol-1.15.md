@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/elixir.runtime.eol-1.15.html"
 canonical_url: "https://velella.sh/offing/rules/elixir.runtime.eol-1.15.html"
 image: "/assets/og/elixir.runtime.eol-1.15.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/elixir.runtime.eol-1.15.json"
 ---
 
@@ -34,14 +34,14 @@ Elixir's security policy provides security patches only for the five most recent
 | Date from the source | 2026-06-03 |
 | Replacement | Elixir 1.16 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `elixir.runtime.eol-1.15` |
 
 ## Sources
 
-- [Elixir security policy](https://github.com/elixir-lang/elixir/security/policy) (accessed 2026-10-26)
-- [Elixir v1.20.0 release](https://github.com/elixir-lang/elixir/releases/tag/v1.20.0) (accessed 2026-10-26)
+- [Elixir security policy](https://github.com/elixir-lang/elixir/security/policy) (accessed 2026-11-28)
+- [Elixir v1.20.0 release](https://github.com/elixir-lang/elixir/releases/tag/v1.20.0) (accessed 2026-11-28)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "headline": "Elixir 1.15 no longer receives security updates — dates, impact, migration",
       "description": "Elixir's security policy provides security patches only for the five most recent minor branches.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "elixir",

@@ -7,7 +7,7 @@ canonical_url: "https://velella.sh/offing/eol/python.html"
 
 # Is Python end of life?
 
-**Some Python releases are end of life.** Python 3.10 and older are end-of-life as of 2026-10-01. This page lists 70 reviewed lifecycle rules for `pkg:generic/python`, with the status, date, and source for each.
+**Some Python releases are end of life.** Python 3.10 and older are end-of-life as of 2026-10-01. This page lists 76 reviewed lifecycle rules for `pkg:generic/python`, with the status, date, and source for each.
 
 Check a version:
 
@@ -72,6 +72,12 @@ offing check pkg:generic/python
 | [The deprecated unittest aliases have been removed](../rules/python.symbol.unittest.removed-aliases.html) | Removed | The source gives no day | `vers:pypi/>=3.12` | [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) |
 | [The cafile, capath and cadefault parameters of urllib.request.urlopen have been removed](../rules/python.symbol.urllib.request.urlopen-cafile.html) | Removed | The source gives no day | `vers:pypi/>=3.13` | [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) |
 | [Webbrowser.MacOSX has been removed](../rules/python.symbol.webbrowser.macosx.html) | Removed | The source gives no day | `vers:pypi/>=3.13` | [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) |
+| [Python 3.16 reaches end-of-life in October 2032](../rules/python.runtime.eol-3.16.html) | Scheduled end of life | 2032-10-31 | `vers:pypi/>=3.16\|<3.17` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 826 — Python 3.16 release schedule](https://peps.python.org/pep-0826/) |
+| [Python 3.15 reaches end-of-life in October 2031](../rules/python.runtime.eol-3.15.html) | Scheduled end of life | 2031-10-31 | `vers:pypi/>=3.15\|<3.16` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 790 — Python 3.15 release schedule](https://peps.python.org/pep-0790/) |
+| [Python 3.14 reaches end-of-life in October 2030](../rules/python.runtime.eol-3.14.html) | Scheduled end of life | 2030-10-31 | `vers:pypi/>=3.14\|<3.15` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 745 — Python 3.14 release schedule](https://peps.python.org/pep-0745/) |
+| [Python 3.13 reaches end-of-life in October 2029](../rules/python.runtime.eol-3.13.html) | Scheduled end of life | 2029-10-31 | `vers:pypi/>=3.13\|<3.14` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 719 — Python 3.13 release schedule](https://peps.python.org/pep-0719/) |
+| [Python 3.12 reaches end-of-life in October 2028](../rules/python.runtime.eol-3.12.html) | Scheduled end of life | 2028-10-31 | `vers:pypi/>=3.12\|<3.13` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 693 — Python 3.12 release schedule](https://peps.python.org/pep-0693/) |
+| [Python 3.11 reaches end-of-life in October 2027](../rules/python.runtime.eol-3.11.html) | Scheduled end of life | 2027-10-31 | `vers:pypi/>=3.11\|<3.12` | [Status of Python versions](https://devguide.python.org/versions/), [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json), [PEP 664 — Python 3.11 release schedule](https://peps.python.org/pep-0664/) |
 | [ast.Num, Str, Bytes, NameConstant and Ellipsis are deprecated](../rules/python.symbol.ast.constant-nodes.html) | Deprecated | The source gives no day | `vers:pypi/>=3.8` | [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html) |
 | [asyncio child watcher functions are deprecated](../rules/python.symbol.asyncio.child-watcher.html) | Deprecated | The source gives no day | `vers:pypi/>=3.12` | [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html), [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html) |
 | [asyncio.get_event_loop warns when it has to create a loop](../rules/python.symbol.asyncio.get-event-loop.html) | Deprecated | The source gives no day | `vers:pypi/>=3.12` | [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) |
@@ -106,7 +112,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Python end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Python releases are end of life. Python 3.10 and older are end-of-life as of 2026-10-01. This page lists 70 reviewed lifecycle rules for pkg:generic/python, with the status, date, and source for each."
+        "text": "Some Python releases are end of life. Python 3.10 and older are end-of-life as of 2026-10-01. This page lists 76 reviewed lifecycle rules for pkg:generic/python, with the status, date, and source for each."
       }
     },
     {

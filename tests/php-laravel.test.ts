@@ -31,15 +31,15 @@ test("Laravel fixtures cover recently retired and supported majors", async () =>
   const cases = [
     { major: 10, expectedRule: "php.package.laravel.framework-10.end-of-support" },
     { major: 11, expectedRule: "php.package.laravel.framework-11.end-of-support" },
-    { major: 12, expectedRule: undefined },
-    { major: 13, expectedRule: undefined },
+    { major: 12, expectedRule: "php.package.laravel.framework-12.end-of-support" },
+    { major: 13, expectedRule: "php.package.laravel.framework-13.end-of-support" },
   ] as const;
 
   for (const fixture of cases) {
     const findings = await detector.scan({ root: resolve(fixtures, `v${fixture.major}`) });
     assert.deepEqual(
       findings.map((finding) => finding.ruleId),
-      fixture.expectedRule ? [fixture.expectedRule] : [],
+      [fixture.expectedRule],
       `Laravel ${fixture.major}`,
     );
   }
@@ -53,15 +53,16 @@ test("Laravel rules cite the support policy and provide ordered upgrade packets"
     freshness: { maxReviewAgeDays: 90 },
     rules: laravelRules,
   });
+  const retiredRules = laravelRules.filter(({ event }) => event === "end-of-support");
   assert.deepEqual(
-    laravelRules.map((rule) => [rule.id, rule.event, rule.deadline, rule.replacement]),
+    retiredRules.map((rule) => [rule.id, rule.event, rule.deadline, rule.replacement]),
     [
       ["php.package.laravel.framework-10.end-of-support", "end-of-support", "2025-02-04", "Laravel 13"],
       ["php.package.laravel.framework-11.end-of-support", "end-of-support", "2026-03-12", "Laravel 13"],
     ],
   );
 
-  for (const rule of laravelRules) {
+  for (const rule of retiredRules) {
     assert.ok(rule.sources.some((source) => source.url === "https://laravel.com/docs/releases#support-policy"));
     assert.ok(rule.sources.some((source) => /laravel\.com\/docs\/\d+\.x\/upgrade/.test(source.url)));
     assert.deepEqual(

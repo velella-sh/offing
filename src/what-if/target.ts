@@ -1,4 +1,5 @@
-import { lookupProduct, LookupError } from "@velella/ebb/lookup";
+import { lookupProduct } from "../ebb-data.js";
+import { LookupError } from "@velella/ebb/lookup";
 import type { LookupFinding } from "@velella/ebb/lookup";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { parseVersLenient, versContains, versionScheme } from "@velella/ebb/vers";

@@ -6,6 +6,7 @@ import { after, test } from "node:test";
 
 import { getActiveDataSync } from "@velella/ebb/data-source";
 import { EbbError } from "@velella/ebb/errors";
+import { versContains } from "@velella/ebb/vers/index";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
@@ -30,7 +31,7 @@ test("matches artifact service and runtime ranges for the same action without co
     severity: "high",
     deadline,
     sources: [],
-    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "test" },
+    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "test", method: "manual" },
   });
   const service = rule("github-actions.upload-artifact.retired", "vers:semver/>=3.0.0|<4.0.0", "2025-01-30");
   const runtime = rule("github-actions.upload-artifact.node20", "vers:semver/>=4.0.0|<6.0.0", "2026-09-23");
@@ -41,11 +42,11 @@ test("matches artifact service and runtime ranges for the same action without co
   assert.equal(matchingActionRule(byAction, "v1111111111111111111111"), undefined);
 });
 
-test("the optional SHA table may be absent from an Ebb package", async () => {
+test("uses the tagged SHA table when an Ebb package omits it", async () => {
   const missing = await loadShaRegistry(async () => {
     throw new EbbError("package-file-not-found", "missing fixture");
   });
-  assert.equal(missing.size, 0);
+  assert.ok(missing.get("actions/checkout")?.size);
   await assert.rejects(
     loadShaRegistry(async () => {
       throw new Error("corrupt data");
@@ -75,7 +76,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: "actions/setup-node@v4" # old runtime
       - uses: actions/cache@v4.2.0
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v5
       - uses: actions/download-artifact@v3
 `);
 
@@ -320,26 +321,27 @@ test("two pinned refs in one file get their own lines", async () => {
   );
 });
 
-test("every bundled action rule flags the release below its supported major and accepts the supported one", async () => {
+test("bundled action rules use the registry range around each supported-major hint", async () => {
   const { readFile } = await import("node:fs/promises");
   const { resolve } = await import("node:path");
   const registry = JSON.parse(
     await readFile(resolve("node_modules/@velella/ebb/registry/github-actions.json"), "utf8"),
   ) as {
-    rules: Array<{ id: string; "x-github-actions": { action: string; supportedFromMajor: number } }>;
+    rules: Array<{ id: string; vers: string; "x-github-actions"?: { action: string; supportedFromMajor: number } }>;
   };
   assert.ok(registry.rules.length >= 15);
   for (const rule of registry.rules) {
-    if (rule.id.startsWith("github-actions.workflow-command.")) continue;
-    const { action, supportedFromMajor } = rule["x-github-actions"];
-    const root = await repositoryWithWorkflow(
-      `jobs:\n  test:\n    steps:\n      - uses: ${action}@v${supportedFromMajor - 1}\n      - uses: ${action}@v${supportedFromMajor}\n      - uses: ${action}@v${supportedFromMajor}.1.0\n`,
-    );
+    const hint = rule["x-github-actions"];
+    if (typeof hint?.supportedFromMajor !== "number") continue;
+    const { action, supportedFromMajor } = hint;
+    const versions = [`${supportedFromMajor - 1}.0.0`, `${supportedFromMajor}.0.0`, `${supportedFromMajor}.1.0`];
+    const steps = versions.map((version) => `      - uses: ${action}@v${version}`).join("\n");
+    const root = await repositoryWithWorkflow(`jobs:\n  test:\n    steps:\n${steps}\n`);
     const findings = await new GitHubActionsDetector().scan({ root });
     assert.deepEqual(
-      findings.map((finding) => [finding.ruleId, finding.location.line]),
-      [[rule.id, 4]],
-      `${action} below v${supportedFromMajor}`,
+      findings.filter((finding) => finding.ruleId === rule.id).map((finding) => finding.location.line),
+      versions.flatMap((version, index) => (versContains(rule.vers, version) ? [index + 4] : [])),
+      `${action} around v${supportedFromMajor}`,
     );
   }
 });
@@ -380,6 +382,7 @@ test("a multi-line dotnet-version is judged per entry at the entry's own line", 
     [
       ["dotnet.runtime.end-of-support-5.0", 10],
       ["dotnet.runtime.end-of-support-6.0", 11],
+      ["dotnet.runtime.end-of-support-10.0", 12],
     ],
   );
 });
@@ -422,7 +425,11 @@ test("dotnet-version is read only for actions/setup-dotnet, and malformed workfl
   );
   assert.deepEqual(await new GitHubActionsDetector().scan({ root: malformed }), []);
   const supported = await repositoryWithWorkflow(setupDotnetWorkflow("          dotnet-version: 10.0.x"));
-  assert.deepEqual((await new GitHubActionsDetector().analyze({ root: supported })).findings, []);
+  const analysis = await new GitHubActionsDetector().analyze({ root: supported });
+  assert.deepEqual(
+    analysis.findings.map(({ ruleId, severity }) => [ruleId, severity]),
+    [["dotnet.runtime.end-of-support-10.0", "low"]],
+  );
 });
 
 const setupNodeWorkflow = (matrix: string, version: string): string => `name: CI
@@ -457,8 +464,10 @@ test("a literal node-version for actions/setup-node is judged with the nodejs ru
     root: await repositoryWithWorkflow(setupNodeWorkflow("", "          node-version: 24")),
   });
   assert.deepEqual(
-    supported.findings.filter((finding) => finding.ruleId.startsWith("nodejs.")),
-    [],
+    supported.findings
+      .filter((finding) => finding.ruleId.startsWith("nodejs."))
+      .map(({ ruleId, severity }) => [ruleId, severity]),
+    [["nodejs.runtime.eol-24", "low"]],
   );
 });
 
@@ -472,6 +481,7 @@ test("a node-version that names a matrix key is judged per entry at the entry's 
       .map((finding) => [finding.ruleId, finding.location.line]),
     [
       ["nodejs.runtime.legacy", 9],
+      ["nodejs.runtime.eol-24", 10],
       ["nodejs.runtime.eol-20", 11],
     ],
   );
@@ -488,8 +498,10 @@ test("the matrix-node fixture reports each end-of-life matrix entry at its own l
       .map((finding) => [finding.ruleId, finding.location.path, finding.location.line]),
     [
       ["nodejs.runtime.legacy", ".github/workflows/matrix-node.yml", 9],
+      ["nodejs.runtime.eol-24", ".github/workflows/matrix-node.yml", 10],
       ["nodejs.runtime.eol-20", ".github/workflows/matrix-node.yml", 11],
       ["nodejs.runtime.legacy", ".github/workflows/matrix-node.yml", 20],
+      ["nodejs.runtime.eol-24", ".github/workflows/matrix-node.yml", 20],
     ],
   );
   assert.deepEqual(
@@ -498,13 +510,12 @@ test("the matrix-node fixture reports each end-of-life matrix entry at its own l
   );
 });
 
-test("the matrix-node negative fixture reports no matrix findings for its lookalikes", async () => {
+test("the matrix-node negative fixture reports only the literal pin among its lookalikes", async () => {
   const analysis = await new GitHubActionsDetector().analyze({ root: resolve(matrixNodeFixtures, "negative") });
   assert.deepEqual(
-    analysis.findings.filter((finding) => finding.ruleId.startsWith("nodejs.runtime.")),
-    [],
+    analysis.findings.map(({ ruleId, severity, location }) => [ruleId, severity, location.line]),
+    [["nodejs.runtime.eol-24", "low", 10]],
   );
-  assert.deepEqual(analysis.findings, []);
   assert.ok(analysis.unclassified.some((item) => item.reference === "node-version: latest"));
   assert.ok(analysis.unclassified.some((item) => item.reference === "node-version: ${{ matrix.node }}"));
 });

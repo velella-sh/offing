@@ -110,13 +110,17 @@ test("each recognized object reports the provider and upstream views", async () 
 test("a scheduled rule is low severity and carries the announced date", async () => {
   const report = await runInventory([instances]);
   const pg14 = resultsFor(report, "prod-orders-pg14");
-  assert.equal(pg14.length, 2);
-  for (const result of pg14) {
-    assert.equal(result.check.status, "affected");
-    assert.equal(result.check.severity, "low");
-    assert.equal(result.check.findings[0]!.event, "scheduled-end-of-life");
-    assert.ok(result.check.findings[0]!.deadline);
-  }
+  assert.deepEqual(
+    pg14.map(({ item, check }) => [
+      item.purl,
+      check.severity,
+      check.findings.map(({ event, deadline }) => [event, deadline]),
+    ]),
+    [
+      ["pkg:generic/aws-rds/postgres", "low", [["scheduled-end-of-life", "2027-02-28"]]],
+      ["pkg:generic/postgresql", "high", [["end-of-life", "2026-11-12"]]],
+    ],
+  );
 });
 
 test("Aurora MySQL reports only its Aurora item, and an uncovered version is not called safe", async () => {

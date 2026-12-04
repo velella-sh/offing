@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.ai-inference.node20",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/ai-inference",
+  "affectedVersions": "vers:semver/<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/ai-inference runtime",
+  "summary": "v1, and the 0.x tags, set runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v2 sets runs.using to node24.",
+  "replacement": "actions/ai-inference@v2 or later",
+  "deadline": "2026-09-23",
+  "sources": [
+    {
+      "title": "Node 20 is no longer available in GitHub Actions",
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/ai-inference v1 action.yml",
+      "url": "https://github.com/actions/ai-inference/blob/v1/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/ai-inference v2 action.yml",
+      "url": "https://github.com/actions/ai-inference/blob/v2/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Keep prompt, model, and token. v2's action.yml adds temperature, top-p, and max-completion-tokens, which v1 does not declare. v3's action.yml drops endpoint, max-tokens, temperature, and top-p."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade ai-inference",
+        "instructions": "Change the uses reference to actions/ai-inference@v2 or a later major whose action.yml sets runs.using to node24.",
+        "targets": "declaration"
+      },
+      {
+        "id": "review-inference-inputs",
+        "title": "Review inference inputs",
+        "instructions": "Compare prompt, model, token, and sampling inputs with the target major's action.yml before moving past v2.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

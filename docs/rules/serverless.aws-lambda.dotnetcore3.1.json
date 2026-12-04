@@ -8,19 +8,21 @@
   "severity": "high",
   "title": "AWS Lambda .NET Core 3.1 runtime is end-of-life",
   "summary": "The AWS Lambda runtimes table lists dotnetcore3.1 under Deprecated runtimes with deprecation date 2023-04-03. AWS no longer applies security or other updates to that managed runtime.",
-  "replacement": "dotnet8",
+  "replacement": "dotnet10",
   "deadline": "2023-04-03",
   "sources": [
     {
       "title": "AWS Lambda runtimes",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "archivedAt": "2026-10-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

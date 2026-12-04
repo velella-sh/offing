@@ -19,7 +19,7 @@ offing check pkg:docker/library/golang
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Go image release lines 1.25 and older are end-of-life](../rules/container.golang.eol-1.25-and-older.html) | End of life | 2026-08-19 | `vers:semver/<1.26.0` | [Go release policy (vendor)](https://go.dev/doc/devel/release#policy) |
+| [Go image release lines 1.25 and older are end-of-life](../rules/container.golang.eol-1.25-and-older.html) | End of life | 2026-08-19 | `vers:semver/<1.26.0` | [Go release policy (vendor)](https://go.dev/doc/devel/release#policy), [Docker Official Image tags for golang](https://github.com/docker-library/official-images/blob/master/library/golang) |
 
 ## Data
 

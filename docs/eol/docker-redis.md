@@ -19,8 +19,8 @@ offing check pkg:docker/library/redis
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Redis image release lines 6.0 and older are end-of-life](../rules/container.redis.eol-6.0-and-older.html) | End of life | 2022-05-31 | `vers:semver/<6.2.0` | [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) |
-| [Redis image release line 6.2 reaches end-of-life on 2027-04-01](../rules/container.redis.eol-6.2-and-older.html) | Scheduled end of life | 2027-04-01 | `vers:semver/>=6.2.0\|<6.3.0` | [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) |
+| [Redis image release lines 6.0 and older are end-of-life](../rules/container.redis.eol-6.0-and-older.html) | End of life | 2022-05-31 | `vers:semver/<6.2.0` | [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/), [Docker Official Image tags for redis](https://github.com/docker-library/official-images/blob/master/library/redis) |
+| [Redis image release line 6.2 reaches end-of-life on 2027-04-01](../rules/container.redis.eol-6.2-and-older.html) | Scheduled end of life | 2027-04-01 | `vers:semver/>=6.2.0\|<6.3.0` | [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/), [Docker Official Image tags for redis](https://github.com/docker-library/official-images/blob/master/library/redis) |
 
 ## Data
 

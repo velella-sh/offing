@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed.html"
 image: "/assets/og/kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-04"
+last_modified_at: "2026-12-04"
 json_twin: "/rules/kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed.json"
 ---
 
 # PriorityLevelConfiguration flowcontrol.apiserver.k8s.io/v1beta1 is no longer served
 
-**Removed** as of 2022-12-09. Replacement: flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration. Source: [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/).
+**Removed** as of 2022-12-09. Replacement: flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration, available since v1.29. Source: [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/).
 
 Check a version:
 
@@ -32,28 +32,28 @@ The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiser
 | Component | `pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration` |
 | Affected versions | `vers:semver/1.0.0-beta.1` |
 | Date from the source | 2022-12-09 |
-| Replacement | flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration |
+| Replacement | flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration, available since v1.29 |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-12-04 by codex-agent |
+| Review due | 2027-12-04 (365 days after the last review) |
 | Rule ID | `kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-12-04)
+- [Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-12-04)
 
 ## Migration
 
 **Constraints**
 
 - Keep the resource's behavior unchanged: the same name, namespace, labels, and spec semantics.
-- The replacement (flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration) can differ in required fields or field names from the removed version; read the PriorityLevelConfiguration entry in the Kubernetes Deprecated API Migration Guide and convert the manifest accordingly.
+- Choose an API version served by the target cluster. The migration guide documents the v1beta2 transition for Kubernetes 1.26–1.28 and stable v1 from 1.29.
 
 **Steps**
 
-1. **Change the PriorityLevelConfiguration apiVersion.** Change the reported `apiVersion` to the replacement version (flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration).
-2. **Convert fields the new version changed.** Apply the field changes the migration guide lists for PriorityLevelConfiguration, then check the manifest still expresses the same intent.
+1. **Change the PriorityLevelConfiguration apiVersion.** On Kubernetes 1.29 or later, set the manifest apiVersion to flowcontrol.apiserver.k8s.io/v1.
+2. **Convert fields the new version changed.** Rename spec.limited.assuredConcurrencyShares to spec.limited.nominalConcurrencyShares. In v1, an explicit zero stays zero. Check the migration guide before applying.
 3. **Align other PriorityLevelConfiguration declarations.** Update every other manifest, Helm template, and kustomize patch or target that names the old PriorityLevelConfiguration API version, so the repository agrees.
 
 **Verification**
@@ -101,7 +101,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "PriorityLevelConfiguration flowcontrol.apiserver.k8s.io/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiserver.k8s.io/v1beta1 API version of PriorityLevelConfiguration is no longer served as of v1.26, which was released on…",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-04",
       "keywords": [
         "removed",
         "kubernetes",
@@ -149,7 +149,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
           "name": "What replaces pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration"
+            "text": "flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration, available since v1.29"
           }
         },
         {

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/scala.runtime.eos-3.0-3.2.html"
 canonical_url: "https://velella.sh/offing/rules/scala.runtime.eos-3.0-3.2.html"
 image: "/assets/og/scala.runtime.eos-3.0-3.2.svg"
-review_date: "2026-10-27"
-last_modified_at: "2026-10-27"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/scala.runtime.eos-3.0-3.2.json"
 ---
 
@@ -34,14 +34,14 @@ The Scala project's development guarantees page states that a non-LTS Scala 3 mi
 | Date from the source | The source gives no day |
 | Replacement | Scala 3.3 LTS or a current Scala Next / LTS line |
 | Evidence last seen | 2026-10-27 |
-| Reviewed | 2026-10-27 by arminazimi |
-| Review due | 2027-01-25 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `scala.runtime.eos-3.0-3.2` |
 
 ## Sources
 
-- [Scala development guarantees — Scala 3 LTS](https://scala-lang.org/development/) (accessed 2026-10-27)
-- [Scala 3.9 LTS released](https://scala-lang.org/news/3.9/) (accessed 2026-10-27)
+- [Scala development guarantees — Scala 3 LTS](https://scala-lang.org/development/) (accessed 2026-11-28)
+- [Scala 3.9 LTS released](https://scala-lang.org/news/3.9/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
       "headline": "Scala 3.0–3.2 no longer receive patches — dates, impact, migration",
       "description": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships.",
       "inLanguage": "en",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "scala",

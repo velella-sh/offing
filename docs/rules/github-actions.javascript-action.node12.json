@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.javascript-action.node12",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/javascript-action",
+  "affectedVersions": "vers:semver/<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/javascript-action runtime",
+  "summary": "v1 sets runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14. No later major is published.",
+  "replacement": "No supported major of actions/javascript-action is published",
+  "deadline": "2023-08-14",
+  "sources": [
+    {
+      "title": "Removal of Node12 from the Actions runner",
+      "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/javascript-action v1 action.yml",
+      "url": "https://github.com/actions/javascript-action/blob/v1/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "This repository is a starter template. v1 is the only published major and it sets runs.using to node12."
+    ],
+    "steps": [
+      {
+        "id": "stop-using-retired-major",
+        "title": "Stop pinning v1",
+        "instructions": "Do not pin actions/javascript-action@v1. Copy the template and set runs.using to node24 before publishing a workflow that uses it.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

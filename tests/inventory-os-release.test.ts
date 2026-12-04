@@ -149,11 +149,11 @@ test("a rolling version tag is recognized but not judged", async () => {
 });
 
 test("a supported release is not affected, and a distribution with no rule is no-data", async () => {
-  const supported = await temporaryExport("alpine-3.22.txt", 'NAME="Alpine Linux"\nID=alpine\nVERSION_ID=3.22.0\n');
+  const supported = await temporaryExport("ubuntu-24.04.txt", 'NAME="Ubuntu"\nID=ubuntu\nVERSION_ID=24.04\n');
   const unknown = await temporaryExport("fedora-42.txt", 'NAME="Fedora Linux"\nID=fedora\nVERSION_ID=42\n');
   const report = await runInventory([supported, unknown]);
   const statuses = new Map(report.results.map((result) => [result.item.resource, result.check.status]));
-  assert.equal(statuses.get("alpine-3.22.txt"), "not-affected");
+  assert.equal(statuses.get("ubuntu-24.04.txt"), "not-affected");
   assert.equal(statuses.get("fedora-42.txt"), "no-data");
 });
 

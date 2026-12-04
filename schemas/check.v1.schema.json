@@ -41,7 +41,14 @@
               "type": "object",
               "required": ["title", "url"],
               "additionalProperties": false,
-              "properties": { "title": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" }, "accessedAt": { "type": "string" } }
+              "properties": {
+                "title": { "type": "string" },
+                "url": { "type": "string", "pattern": "^https://" },
+                "accessedAt": { "type": "string" },
+                "archiveUrl": { "type": "string" },
+                "archivedAt": { "type": "string" },
+                "pointer": { "type": "string" }
+              }
             }
           },
           "migration": { "$ref": "scan.v1.schema.json#/properties/findings/items/properties/migration" }

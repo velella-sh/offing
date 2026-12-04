@@ -1,7 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import { relativePosix } from "../../paths.js";
 import { formatPurl, purlIdentity } from "@velella/ebb/purl";
 import { validateRegistryV2 } from "@velella/ebb/registry";

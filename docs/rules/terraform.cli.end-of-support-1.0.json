@@ -14,33 +14,48 @@
     {
       "title": "hashicorp/terraform release v1.2.0",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v1.2.0",
-      "accessedAt": "2026-11-10"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261110000000/https://github.com/hashicorp/terraform/releases/tag/v1.2.0",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "hashicorp/terraform release v1.0.0",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v1.0.0",
-      "accessedAt": "2026-11-10"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261110000000/https://github.com/hashicorp/terraform/releases/tag/v1.0.0",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "HashiCorp Terraform support policy",
       "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113",
-      "accessedAt": "2026-11-10"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261110000000/https://support.hashicorp.com/hc/en-us/articles/360021185113",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "Terraform v1.x compatibility promises",
       "url": "https://developer.hashicorp.com/terraform/language/v1-compatibility-promises",
-      "accessedAt": "2026-11-11"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261111000000/https://developer.hashicorp.com/terraform/language/v1-compatibility-promises",
+      "archivedAt": "2026-11-11"
     },
     {
       "title": "Terraform upgrade guides",
       "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides",
-      "accessedAt": "2026-11-11"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261111000000/https://developer.hashicorp.com/terraform/language/upgrade-guides",
+      "archivedAt": "2026-11-11"
+    },
+    {
+      "title": "HashiCorp Terraform current stable downloads",
+      "url": "https://developer.hashicorp.com/terraform/install",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-10",
-    "reviewedAt": "2026-11-11",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/terraform.aks.end-of-life-1.28-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.aks.end-of-life-1.28-and-older.html"
 image: "/assets/og/terraform.aks.end-of-life-1.28-and-older.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/terraform.aks.end-of-life-1.28-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ AKS supports a generally available Kubernetes version for 12 months, with opt-in
 | Date from the source | The source gives no day |
 | Replacement | Azure Kubernetes Service 1.35 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `terraform.aks.end-of-life-1.28-and-older` |
 
 ## Sources
 
-- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-10-26)
+- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-11-28)
 
 ## Migration
 
@@ -105,7 +105,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "AKS 1.28 and earlier are no longer supported — dates, impact, migration",
       "description": "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "terraform",

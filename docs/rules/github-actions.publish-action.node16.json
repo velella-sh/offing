@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.publish-action.node16",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/publish-action",
+  "affectedVersions": "vers:semver/>=0.2.0|<0.3.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/publish-action Node.js 16 runtime",
+  "summary": "Versions 0.2.0 through 0.2.2 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.",
+  "replacement": "actions/publish-action v0.4.0",
+  "deadline": "2024-11-12",
+  "sources": [
+    {
+      "title": "End of life for Actions Node16",
+      "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.2.0 action manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.2.2 action manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.2.2/action.yml",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.3.0 action manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.3.0/action.yml",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.4.0 release",
+      "url": "https://github.com/actions/publish-action/releases/tag/v0.4.0",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "actions/publish-action v0.4.0 runtime manifest",
+      "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

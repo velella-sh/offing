@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import { ConfigError } from "../src/config.js";
 import { DataPinError } from "@velella/ebb/data-source";
+import { EbbError } from "@velella/ebb/errors";
 import {
   classifyError,
   DEFAULT_REASONS,
@@ -39,6 +40,10 @@ test("domain errors carry their reason code and class", () => {
   });
   assert.deepEqual(classifyError(new DataPinError("x")), {
     code: "data-unavailable",
+    kind: "data",
+  });
+  assert.deepEqual(classifyError(new EbbError("offline", "x")), {
+    code: "data-update-failed",
     kind: "data",
   });
   assert.deepEqual(classifyError(new ScaffoldError("bad scaffold")), {

@@ -75,7 +75,10 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [Node.js 21 is end-of-life](nodejs.runtime.eol-21.html)
 - [Node.js 22 reaches end-of-life on 2027-04-30](nodejs.runtime.eol-22.html)
 - [Node.js 23 is end-of-life](nodejs.runtime.eol-23.html)
+- [Node.js 24 reaches end-of-life on 2028-04-30](nodejs.runtime.eol-24.html)
 - [Node.js 25 is end-of-life](nodejs.runtime.eol-25.html)
+- [Node.js 26 reaches end-of-life on 2029-04-30](nodejs.runtime.eol-26.html)
+- [Node.js 27 reaches end-of-life on 2030-04-30](nodejs.runtime.eol-27.html)
 
 ### Same ecosystem
 

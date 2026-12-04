@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.node.eol-21-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.node.eol-21-and-older.html"
 image: "/assets/og/container.node.eol-21-and-older.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/container.node.eol-21-and-older.json"
 ---
 
@@ -34,14 +34,15 @@ These Node.js release lines no longer receive security or bug fixes, so images t
 | Date from the source | 2026-04-30 |
 | Replacement | A node image on a supported release line, such as node:22 |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi, drafted by the `container-official-images` importer |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent, drafted by the `container-official-images` importer |
+| Review due | 2027-12-03 (365 days after the last review) |
 | Rule ID | `container.node.eol-21-and-older` |
 
 ## Sources
 
-- [Node.js end-of-life releases](https://nodejs.org/en/about/eol) (accessed 2026-10-16)
-- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-10-16)
+- [Node.js end-of-life releases](https://nodejs.org/en/about/eol) (accessed 2026-12-03)
+- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-12-03)
+- [Docker Official Image tags for node](https://github.com/docker-library/official-images/blob/master/library/node) (accessed 2026-12-03)
 
 ## Migration
 
@@ -79,7 +80,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -98,7 +99,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Node.js image release lines 21 and older are end-of-life — dates, impact, migration",
       "description": "These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-03",
       "keywords": [
         "end-of-life",
         "container",
@@ -119,6 +120,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Node.js Release Working Group schedule",
           "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for node",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/node"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.google-cloud-sql-mysql.extended-support-5.6-to-5.7.html"
 canonical_url: "https://velella.sh/offing/rules/database.google-cloud-sql-mysql.extended-support-5.6-to-5.7.html"
 image: "/assets/og/database.google-cloud-sql-mysql.extended-support-5.6-to-5.7.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.google-cloud-sql-mysql.extended-support-5.6-to-5.7.json"
 ---
 
@@ -34,15 +34,15 @@ The Cloud SQL for MySQL version policy lists MySQL 5.6 and 5.7 with extended sup
 | Date from the source | 2025-02-01 |
 | Replacement | MySQL 8.0 or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-02-05 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.google-cloud-sql-mysql.extended-support-5.6-to-5.7` |
 
 ## Sources
 
-- [Cloud SQL for MySQL database versions and version policies](https://cloud.google.com/sql/docs/mysql/db-versions) (accessed 2026-11-07)
-- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-07)
-- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-07)
+- [Cloud SQL for MySQL database versions and version policies](https://cloud.google.com/sql/docs/mysql/db-versions) (accessed 2026-11-28)
+- [MySQL supported platforms and lifecycle](https://www.mysql.com/support/supportedplatforms/database.html) (accessed 2026-11-28)
+- [endoflife.date: MySQL](https://endoflife.date/mysql) (accessed 2026-11-28)
 
 ## Migration
 
@@ -100,7 +100,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Cloud SQL for MySQL 5.6 and 5.7 are in extended support — dates, impact, migration",
       "description": "The Cloud SQL for MySQL version policy lists MySQL 5.6 and 5.7 with extended support starting 2025-02-01 and deprecation on 2028-02-01.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

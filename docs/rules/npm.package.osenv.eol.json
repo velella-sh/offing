@@ -12,12 +12,16 @@
     {
       "title": "osenv package deprecation notice",
       "url": "https://www.npmjs.com/package/osenv",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/osenv",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "osenv registry metadata",
       "url": "https://registry.npmjs.org/osenv/latest",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/osenv/latest",
+      "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {

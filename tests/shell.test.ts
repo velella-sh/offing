@@ -94,7 +94,7 @@ function rule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
         url: "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
       },
     ],
-    provenance: { observedAt: "2026-10-22", reviewedAt: "2026-10-22", reviewer: "test" },
+    provenance: { observedAt: "2026-10-22", reviewedAt: "2026-10-22", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

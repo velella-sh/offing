@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.nuxt.typescript-build.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.nuxt.typescript-build.deprecated.html"
 image: "/assets/og/npm.package.nuxt.typescript-build.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/npm.package.nuxt.typescript-build.deprecated.json"
 ---
 
 # @nuxt/typescript-build is deprecated
 
-**Deprecated.** The source gives no day. Replacement: Nuxt 3 (no TypeScript build module needed). Source: [@nuxt/typescript-build on npm](https://www.npmjs.com/package/@nuxt/typescript-build).
+**Deprecated.** The source gives no day. Replacement: Nuxt 4 with its built-in TypeScript integration. Source: [@nuxt/typescript-build on npm](https://www.npmjs.com/package/@nuxt/typescript-build).
 
 Check a version:
 
@@ -32,16 +32,20 @@ npm marks @nuxt/typescript-build as deprecated: "Nuxt 2 has reached EOL and is n
 | Component | `pkg:npm/%40nuxt/typescript-build` |
 | Affected versions | `vers:npm/*` |
 | Date from the source | The source gives no day |
-| Replacement | Nuxt 3 (no TypeScript build module needed) |
+| Replacement | Nuxt 4 with its built-in TypeScript integration |
+| Replacement requires | Node.js 22.0.0 or newer |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `npm-deprecated` importer |
-| Review due | 2027-10-19 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `npm.package.nuxt.typescript-build.deprecated` |
 
 ## Sources
 
-- [@nuxt/typescript-build on npm](https://www.npmjs.com/package/@nuxt/typescript-build) (accessed 2026-10-19)
-- [@nuxt/typescript-build registry metadata](https://registry.npmjs.org/@nuxt%2ftypescript-build/latest) (accessed 2026-10-19)
+- [@nuxt/typescript-build on npm](https://www.npmjs.com/package/@nuxt/typescript-build) (accessed 2026-11-28)
+- [@nuxt/typescript-build registry metadata](https://registry.npmjs.org/@nuxt%2ftypescript-build/latest) (accessed 2026-11-28)
+- [Nuxt 2 end-of-life announcement](https://nuxt.com/blog/nuxt2-eol) (accessed 2026-11-28)
+- [Nuxt release roadmap](https://nuxt.com/docs/4.x/community/roadmap) (accessed 2026-11-28)
+- [Nuxt 4 installation prerequisites](https://nuxt.com/docs/4.x/getting-started/installation) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +97,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@nuxt/typescript-build is deprecated — dates, impact, migration",
       "description": "npm marks @nuxt/typescript-build as deprecated: \"Nuxt 2 has reached EOL and is no longer actively maintained. See https://nuxt.com/blog/nuxt2-eol for more details.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "npm",
@@ -114,6 +118,21 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "@nuxt/typescript-build registry metadata",
           "url": "https://registry.npmjs.org/@nuxt%2ftypescript-build/latest"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt 2 end-of-life announcement",
+          "url": "https://nuxt.com/blog/nuxt2-eol"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt release roadmap",
+          "url": "https://nuxt.com/docs/4.x/community/roadmap"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nuxt 4 installation prerequisites",
+          "url": "https://nuxt.com/docs/4.x/getting-started/installation"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",
@@ -141,7 +160,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What replaces pkg:npm/%40nuxt/typescript-build?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nuxt 3 (no TypeScript build module needed)"
+            "text": "Nuxt 4 with its built-in TypeScript integration"
           }
         },
         {

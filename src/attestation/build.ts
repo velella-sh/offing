@@ -1,4 +1,5 @@
-import { getActiveData } from "@velella/ebb/data-source";
+import { reportLifecycleEvent } from "../lifecycle-event.js";
+import { getActiveData } from "../ebb-data.js";
 import { parsePurl, purlIdentity } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { daysBetween } from "../baseline.js";
@@ -23,12 +24,13 @@ import {
 } from "./statement.js";
 
 type Observations = Pick<LifecyclePredicate, "components" | "noData">;
-type RuleDetails = Pick<DependencyFinding, "ruleId" | "event" | "deadline" | "sources" | "replacement">;
+type RuleDetails = Pick<DependencyFinding, "ruleId" | "deadline" | "sources" | "replacement"> &
+  Pick<RegistryV2Rule, "event">;
 
 function eventAtBuild(rule: RuleDetails, builtOn: string): LifecycleRule {
   return {
     ruleId: rule.ruleId,
-    event: rule.event,
+    event: reportLifecycleEvent(rule.event),
     sources: [...new Set(rule.sources.map(({ url }) => url))].sort(),
     ...(rule.deadline ? { date: rule.deadline, daysLeftAtBuild: daysBetween(builtOn, rule.deadline) } : {}),
     ...(rule.replacement ? { replacement: rule.replacement } : {}),

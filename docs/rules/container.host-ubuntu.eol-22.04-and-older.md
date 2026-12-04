@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-ubuntu.eol-22.04-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-ubuntu.eol-22.04-and-older.html"
 image: "/assets/og/container.host-ubuntu.eol-22.04-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.host-ubuntu.eol-22.04-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standa
 | Date from the source | 2025-05-31 |
 | Replacement | An Ubuntu release in standard support, such as 24.04 LTS |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.host-ubuntu.eol-22.04-and-older` |
 
 ## Sources
 
-- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-10-30)
+- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-28)
 
 ## Migration
 
@@ -64,6 +64,11 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ## Related
 
+### Other versions of this product
+
+- [Ubuntu 20.04 LTS extended support ends on 2035-05-31](container.host-ubuntu.extended-support-20.04.html)
+- [Ubuntu 22.04 LTS extended support ends on 2037-05-31](container.host-ubuntu.extended-support-22.04.html)
+
 ### Same ecosystem
 
 - [Alpine Linux image release lines 3.20 and older are end-of-life](container.alpine.eol-3.20-and-older.html)
@@ -73,7 +78,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -92,7 +97,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ubuntu releases before 22.04 LTS are past standard support — dates, impact, migration",
       "description": "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",

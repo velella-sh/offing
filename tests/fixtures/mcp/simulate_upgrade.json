@@ -50,10 +50,10 @@
           ]
         },
         "support": {
-          "status": "no-data",
-          "rule": null,
-          "date": null,
-          "source": null,
+          "status": "dated",
+          "rule": "php.runtime.eol-8.4",
+          "date": "2028-12-31",
+          "source": "https://www.php.net/supported-versions.php",
           "next": null
         },
         "pins": [],
@@ -75,7 +75,7 @@
               "title": "Node.js 20 is end-of-life",
               "path": ".github/workflows/ci.yml",
               "line": 7,
-              "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
+              "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
             }
           ],
           "added": []

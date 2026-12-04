@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-alpine.eol-3.22",
+  "ecosystem": "container",
+  "purl": "pkg:generic/alpine",
+  "affectedVersions": "vers:semver/>=3.22.0|<3.23.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Alpine 3.22 main support ends",
+  "summary": "Alpine ends regular 3.22 main repository support on 2027-05-01.",
+  "deadline": "2027-05-01",
+  "sources": [
+    {
+      "title": "Alpine release branches",
+      "url": "https://alpinelinux.org/releases/",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

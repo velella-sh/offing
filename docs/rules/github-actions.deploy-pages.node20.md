@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/github-actions.deploy-pages.node20.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.deploy-pages.node20.html"
 image: "/assets/og/github-actions.deploy-pages.node20.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-15"
+last_modified_at: "2026-11-15"
 json_twin: "/rules/github-actions.deploy-pages.node20.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:github/actions/deploy-pages
 ```
 
-This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.
+This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. On GitHub.com, custom Pages workflows must use actions/upload-pages-artifact@v3 and actions/deploy-pages@v4 from 2025-01-30. That requirement does not affect GitHub Enterprise Server.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,15 @@ This release predates the action's Node.js 24 runtime. GitHub no longer provides
 | Date from the source | 2026-09-23 |
 | Replacement | actions/deploy-pages@v5 or later |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by claude-agent |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-11-15 by unreviewed |
+| Review due | 2027-11-15 (365 days after the last review) |
 | Rule ID | `github-actions.deploy-pages.node20` |
 
 ## Sources
 
-- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) (accessed 2026-10-16)
-- [actions/deploy-pages v5.0.0 release notes](https://github.com/actions/deploy-pages/releases/tag/v5.0.0) (accessed 2026-10-16)
+- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) (accessed 2026-11-15)
+- [actions/deploy-pages v5.0.0 release notes](https://github.com/actions/deploy-pages/releases/tag/v5.0.0) (accessed 2026-11-15)
+- [Deprecation notice: GitHub Pages actions to require artifacts actions v4 on GitHub.com](https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/) (accessed 2026-11-15)
 
 ## Migration
 
@@ -67,13 +68,13 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 ### Same ecosystem
 
 - [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
+- [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
+- [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
+- [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
+- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
 - [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
 - [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
 - [Unsupported actions/cache runtime](github-actions.cache.node20.html)
-- [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
-- [Unsupported actions/configure-pages runtime](github-actions.configure-pages.node20.html)
-- [Unsupported actions/create-github-app-token runtime](github-actions.create-github-app-token.node20.html)
-- [Retired actions/download-artifact release](github-actions.download-artifact.retired.html)
 
 
 ## Data
@@ -92,7 +93,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "headline": "Unsupported actions/deploy-pages runtime — dates, impact, migration",
       "description": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-15",
       "keywords": [
         "end-of-support",
         "github-actions",
@@ -113,6 +114,11 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "actions/deploy-pages v5.0.0 release notes",
           "url": "https://github.com/actions/deploy-pages/releases/tag/v5.0.0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Deprecation notice: GitHub Pages actions to require artifacts actions v4 on GitHub.com",
+          "url": "https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",

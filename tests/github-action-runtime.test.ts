@@ -163,7 +163,7 @@ test("the GitHub Action reports only regressions and enforces severity gates", a
 test("representative public, private, and no-findings Action runs honor baselines and gates", async () => {
   const publicRoot = await mkdtemp(join(tmpdir(), "offing-action-public-"));
   temporaryRoots.push(publicRoot);
-  await writeFile(join(publicRoot, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(publicRoot, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   await mkdir(join(publicRoot, ".github", "workflows"), { recursive: true });
   await writeFile(
     join(publicRoot, ".github", "workflows", "ci.yml"),
@@ -194,7 +194,7 @@ test("representative public, private, and no-findings Action runs honor baseline
 
   const cleanRoot = await mkdtemp(join(tmpdir(), "offing-action-clean-"));
   temporaryRoots.push(cleanRoot);
-  await writeFile(join(cleanRoot, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(cleanRoot, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   const cleanRun = await runActionFixture(cleanRoot, { "INPUT_FAIL-ON-SEVERITY": "high" });
   assert.equal(cleanRun.code, 0);
   assert.match(cleanRun.outputs, /finding-count=0/);
@@ -623,7 +623,7 @@ async function gitRepositoryWithFinding(): Promise<{ root: string; base: string;
   git(root, ["init", "-q"]);
   git(root, ["config", "user.email", "offing@example.com"]);
   git(root, ["config", "user.name", "Offing test"]);
-  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   git(root, ["add", "."]);
   git(root, ["commit", "-q", "-m", "base"]);
   const base = git(root, ["rev-parse", "HEAD"]).trim();

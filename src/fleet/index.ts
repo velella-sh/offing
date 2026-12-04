@@ -2,7 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, posix, resolve } from "node:path";
 
-import { getActiveData } from "@velella/ebb/data-source";
+import { getActiveData } from "../ebb-data.js";
 import { isIsoDate } from "@velella/ebb/registry";
 
 import { CODEOWNERS_LOCATIONS } from "../codeowners.js";

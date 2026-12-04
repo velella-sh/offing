@@ -19,8 +19,8 @@ offing check pkg:docker/library/alpine
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Alpine Linux image release line 3.21 is end-of-life](../rules/container.alpine.eol-3.21.html) | End of life | 2026-11-01 | `vers:semver/>=3.21.0\|<3.22.0` | [Alpine Linux releases](https://alpinelinux.org/releases/) |
-| [Alpine Linux image release lines 3.20 and older are end-of-life](../rules/container.alpine.eol-3.20-and-older.html) | End of life | 2026-04-01 | `vers:semver/<3.21.0` | [Alpine Linux releases](https://alpinelinux.org/releases/) |
+| [Alpine Linux image release line 3.21 is end-of-life](../rules/container.alpine.eol-3.21.html) | End of life | 2026-11-01 | `vers:semver/>=3.21.0\|<3.22.0` | [Alpine Linux releases](https://alpinelinux.org/releases/), [Docker Official Image tags for alpine](https://github.com/docker-library/official-images/blob/master/library/alpine) |
+| [Alpine Linux image release lines 3.20 and older are end-of-life](../rules/container.alpine.eol-3.20-and-older.html) | End of life | 2026-04-01 | `vers:semver/<3.21.0` | [Alpine Linux releases](https://alpinelinux.org/releases/), [Docker Official Image tags for alpine](https://github.com/docker-library/official-images/blob/master/library/alpine) |
 
 ## Data
 

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/shell.powershell.end-of-life-7.4.html"
 canonical_url: "https://velella.sh/offing/rules/shell.powershell.end-of-life-7.4.html"
 image: "/assets/og/shell.powershell.end-of-life-7.4.svg"
-review_date: "2026-11-11"
-last_modified_at: "2026-11-11"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/shell.powershell.end-of-life-7.4.json"
 ---
 
@@ -34,13 +34,13 @@ Microsoft's PowerShell support lifecycle lists 7.4 as retired: support ended on 
 | Date from the source | 2026-11-10 |
 | Replacement | PowerShell 7.6 (LTS) or later |
 | Evidence last seen | 2026-11-10 |
-| Reviewed | 2026-11-11 by arminazimi, drafted by the `shell-1` importer |
-| Review due | 2027-02-09 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `shell-1` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `shell.powershell.end-of-life-7.4` |
 
 ## Sources
 
-- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-11-10)
+- [PowerShell support lifecycle](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle) (accessed 2026-11-28)
 
 ## Migration
 
@@ -95,7 +95,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
       "headline": "PowerShell 7.4 (LTS) is no longer supported — dates, impact, migration",
       "description": "Microsoft's PowerShell support lifecycle lists 7.4 as retired: support ended on 2026-11-10, so it receives no further updates, including security updates.",
       "inLanguage": "en",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "shell",

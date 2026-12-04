@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.next.15.support-end.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.next.15.support-end.html"
 image: "/assets/og/npm.package.next.15.support-end.svg"
-review_date: "2026-10-25"
-last_modified_at: "2026-10-25"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/npm.package.next.15.support-end.json"
 ---
 
@@ -33,15 +33,16 @@ Next.js 15 was released on 2024-10-21. The support policy keeps each major in Ma
 | Affected versions | `vers:npm/>=15.0.0\|<16.0.0` |
 | Date from the source | 2026-10-21 |
 | Replacement | Next.js 16 (Active LTS) |
+| Replacement requires | Node.js 20.9.0 or newer |
 | Evidence last seen | 2026-10-25 |
-| Reviewed | 2026-10-25 by arminazimi |
-| Review due | 2027-10-25 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `npm.package.next.15.support-end` |
 
 ## Sources
 
-- [Next.js support policy](https://nextjs.org/support-policy) (accessed 2026-10-25)
-- [Next.js upgrade guide: version 16](https://nextjs.org/docs/app/guides/upgrading/version-16) (accessed 2026-10-25)
+- [Next.js support policy](https://nextjs.org/support-policy) (accessed 2026-11-28)
+- [Next.js upgrade guide: version 16](https://nextjs.org/docs/app/guides/upgrading/version-16) (accessed 2026-11-28)
 
 ## Migration
 
@@ -102,7 +103,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "Next.js 15 is out of support — dates, impact, migration",
       "description": "Next.js 15 was released on 2024-10-21. The support policy keeps each major in Maintenance LTS for two years after release, so its window ended on 2026-10-21; the policy page still listed 15.x under…",
       "inLanguage": "en",
-      "dateModified": "2026-10-25",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "npm",

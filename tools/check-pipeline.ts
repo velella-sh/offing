@@ -20,10 +20,11 @@
 
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFile, chmod, copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { appendFile, chmod, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { cp } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { availableParallelism, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { EVAL_INPUTS as AGENT_LOOP_EVAL_INPUTS } from "../benchmarks/agent-loop/index.js";
@@ -282,18 +283,17 @@ export async function publishActionBundle(
 ): Promise<void> {
   await mkdir(destination, { recursive: true });
   const bundle = join(destination, "index.js");
-  await copyFile(join(stagingDir, "index.js"), bundle);
+  await cp(join(stagingDir, "index.js"), bundle);
   await chmod(bundle, 0o755);
-  await copyFile(join(stagingDir, "package.json"), join(destination, "package.json"));
+  await cp(join(stagingDir, "package.json"), join(destination, "package.json"));
   for (const directory of ["registry", "data"])
     await rm(join(destination, directory), { recursive: true, force: true });
-  await mkdir(join(destination, "registry"), { recursive: true });
-  for (const name of await readdir(join(ebbDirectory, "registry"))) {
-    if (name !== "sources.lock.json")
-      await copyFile(join(ebbDirectory, "registry", name), join(destination, "registry", name));
-  }
+  await cp(join(ebbDirectory, "registry"), join(destination, "registry"), {
+    recursive: true,
+    filter: (path) => basename(path) !== "sources.lock.json",
+  });
   await mkdir(join(destination, "data"), { recursive: true });
-  await copyFile(
+  await cp(
     join(ebbDirectory, "data", "sigstore-trusted-root.json"),
     join(destination, "data", "sigstore-trusted-root.json"),
   );

@@ -1,4 +1,4 @@
-import { getActiveData } from "@velella/ebb/data-source";
+import { getActiveData } from "./ebb-data.js";
 import { type RegistryV2Rule, validateRegistryV2 } from "@velella/ebb/registry";
 
 import type { Finding, SourceUsage } from "./domain.js";

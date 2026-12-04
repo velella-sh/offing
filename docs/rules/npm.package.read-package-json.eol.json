@@ -13,12 +13,16 @@
     {
       "title": "read-package-json package deprecation notice",
       "url": "https://www.npmjs.com/package/read-package-json",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/read-package-json",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "read-package-json registry metadata",
       "url": "https://registry.npmjs.org/read-package-json/latest",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/read-package-json/latest",
+      "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {

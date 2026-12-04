@@ -1,4 +1,5 @@
-import { loadDataFile } from "@velella/ebb/data-source";
+import { isComponentImpactRule } from "../../lifecycle-event.js";
+import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/vers";
 
@@ -161,8 +162,8 @@ export interface ImageRules {
 }
 
 export async function loadImageRules(): Promise<ImageRules> {
-  const all = validateRegistryV2(await loadDataFile("registry/container.json")).rules;
-  const dotnet = validateRegistryV2(await loadDataFile("registry/dotnet.json")).rules;
+  const all = validateRegistryV2(await loadDataFile("registry/container.json")).rules.filter(isComponentImpactRule);
+  const dotnet = validateRegistryV2(await loadDataFile("registry/dotnet.json")).rules.filter(isComponentImpactRule);
   return {
     all,
     rules: rulesByRepository(all),

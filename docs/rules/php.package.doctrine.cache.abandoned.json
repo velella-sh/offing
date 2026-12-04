@@ -12,12 +12,16 @@
     {
       "title": "doctrine/cache on Packagist",
       "url": "https://packagist.org/packages/doctrine/cache",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/doctrine/cache",
+      "archivedAt": "2026-10-20"
     },
     {
       "title": "doctrine/cache Composer metadata",
       "url": "https://repo.packagist.org/p2/doctrine/cache.json",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-10-20",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/doctrine/cache.json",
+      "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {

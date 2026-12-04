@@ -26,7 +26,8 @@
       "provenance": {
         "observedAt": "2026-10-13",
         "reviewedAt": "2026-10-13",
-        "reviewer": "arminazimi"
+        "reviewer": "arminazimi",
+        "method": "manual"
       },
       "migration": {
         "constraints": [
@@ -79,7 +80,8 @@
       "provenance": {
         "observedAt": "2026-10-13",
         "reviewedAt": "2026-10-13",
-        "reviewer": "arminazimi"
+        "reviewer": "arminazimi",
+        "method": "manual"
       },
       "x-npm": {
         "package": "node-sass"

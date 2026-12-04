@@ -3,29 +3,34 @@
   "id": "github-actions.download-artifact.retired",
   "ecosystem": "github-actions",
   "purl": "pkg:github/actions/download-artifact",
-  "affectedVersions": "vers:semver/<7.0.0",
+  "affectedVersions": "vers:semver/>=3.0.0|<4.0.0",
   "event": "removed",
   "severity": "critical",
   "title": "Retired actions/download-artifact release",
-  "summary": "This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24.",
+  "summary": "v3 of actions/download-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server. v1 and v2 were removed earlier, on 2024-06-30. v4 restores the artifact service and runs on Node.js 20.",
   "replacement": "actions/download-artifact@v7 or later",
-  "deadline": "2026-09-23",
+  "deadline": "2025-01-30",
   "sources": [
     {
-      "title": "Node 20 is no longer available in GitHub Actions",
-      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-      "accessedAt": "2026-10-16"
+      "title": "Deprecation notice: v3 of the artifact actions",
+      "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
+      "accessedAt": "2026-11-15"
     },
     {
-      "title": "Deprecation notice for artifact actions v3",
-      "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
-      "accessedAt": "2026-10-16"
+      "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
+      "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/download-artifact v7.0.0 Node.js 24 action manifest",
+      "url": "https://github.com/actions/download-artifact/blob/v7.0.0/action.yml",
+      "accessedAt": "2026-11-15"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-13",
-    "reviewedAt": "2026-10-14",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
   },
   "migration": {
     "constraints": [
@@ -35,7 +40,7 @@
       {
         "id": "upgrade-action-ref",
         "title": "Upgrade download-artifact",
-        "instructions": "Change the uses reference to actions/download-artifact@v7 or a later supported major.",
+        "instructions": "On GitHub.com, change the uses reference to actions/download-artifact@v7 or a later supported release.",
         "targets": "declaration"
       },
       {

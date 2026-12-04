@@ -28,7 +28,7 @@ const rule = (id: string, purl: string, vers: string, title: string) => ({
       accessedAt: "2026-10-16",
     },
   ],
-  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "scaffold-test" },
+  provenance: { observedAt: "2026-10-16", reviewedAt: "2026-10-16", reviewer: "scaffold-test", method: "manual" },
 });
 
 async function write(root: string, files: Record<string, string>): Promise<void> {

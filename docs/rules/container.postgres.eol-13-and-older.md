@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.postgres.eol-13-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.postgres.eol-13-and-older.html"
 image: "/assets/og/container.postgres.eol-13-and-older.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.postgres.eol-13-and-older.json"
 ---
 
@@ -34,13 +34,14 @@ The PostgreSQL project no longer releases fixes for these major versions.
 | Date from the source | 2025-11-13 |
 | Replacement | A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade) |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.postgres.eol-13-and-older` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-10-16)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
+- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-11-28)
 
 ## Migration
 
@@ -78,7 +79,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -97,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "PostgreSQL image major versions 13 and older are end-of-life — dates, impact, migration",
       "description": "The PostgreSQL project no longer releases fixes for these major versions.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",
@@ -113,6 +114,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for PostgreSQL",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/postgres"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

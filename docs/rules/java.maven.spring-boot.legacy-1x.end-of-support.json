@@ -11,15 +11,20 @@
   "replacement": "Spring Boot 4.1.x",
   "sources": [
     {
-      "title": "Spring Boot support policy",
-      "url": "https://spring.io/projects/spring-boot#support",
-      "accessedAt": "2026-10-25"
+      "title": "Spring Boot 1.x end-of-life announcement",
+      "url": "https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "title": "Spring Boot 4.1 support dates",
+      "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "accessedAt": "2026-12-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-25",
-    "reviewedAt": "2026-10-25",
-    "reviewer": "Aaqibhafeezkhan"
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

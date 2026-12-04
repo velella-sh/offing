@@ -109,10 +109,10 @@ test("a java matcher does not match Kotlin files, and the reverse", async () => 
   );
 });
 
-test("the usage matcher guard accepts java and kotlin imports but not calls", () => {
+test("the usage matcher guard accepts Java and Kotlin imports and Java calls", () => {
   assert.equal(isUsageMatcher({ kind: "import", language: "java", module: "com.mysql" }), true);
   assert.equal(isUsageMatcher({ kind: "import", language: "kotlin", module: "com.mysql" }), true);
-  assert.equal(isUsageMatcher({ kind: "call", language: "java", module: "com.mysql", targets: ["x"] }), false);
+  assert.equal(isUsageMatcher({ kind: "call", language: "java", module: "com.mysql", targets: ["x"] }), true);
 });
 
 test("a moved dependency's finding lists the files that import it, in a migration packet", async () => {

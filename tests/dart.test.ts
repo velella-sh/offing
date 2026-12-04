@@ -72,7 +72,7 @@ function rule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
     severity: "medium",
     replacement: "example_widgets_plus",
     sources: [{ title: "pub.dev package page", url: "https://pub.dev/packages/example_widgets" }],
-    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test" },
+    provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

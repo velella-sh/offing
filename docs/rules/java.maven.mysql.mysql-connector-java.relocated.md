@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/java.maven.mysql.mysql-connector-java.relocated.html"
 canonical_url: "https://velella.sh/offing/rules/java.maven.mysql.mysql-connector-java.relocated.html"
 image: "/assets/og/java.maven.mysql.mysql-connector-java.relocated.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-04"
+last_modified_at: "2026-12-04"
 json_twin: "/rules/java.maven.mysql.mysql-connector-java.relocated.json"
 ---
 
@@ -34,13 +34,13 @@ The POM of mysql\:mysql-connector-java 8.0.33 declares a relocation to com.mysql
 | Date from the source | The source gives no day |
 | Replacement | com.mysql\:mysql-connector-j |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi, drafted by the `java-2` importer |
-| Review due | 2027-04-15 (180 days after the last review) |
+| Reviewed | 2026-12-04 by codex-agent, drafted by the `java-2` importer |
+| Review due | 2027-06-02 (180 days after the last review) |
 | Rule ID | `java.maven.mysql.mysql-connector-java.relocated` |
 
 ## Sources
 
-- [mysql\:mysql-connector-java 8.0.33 POM on Maven Central](https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom) (accessed 2026-10-17)
+- [mysql\:mysql-connector-java 8.0.33 POM on Maven Central](https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom) (accessed 2026-12-04)
 
 ## Migration
 
@@ -67,14 +67,14 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 
 ### Same ecosystem
 
+- [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
 - [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
 - [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
 - [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
 - [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
 - [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [org.hibernate\:hibernate-entitymanager has moved to org.hibernate.orm\:hibernate-entitymanager](java.maven.org.hibernate.hibernate-entitymanager.relocated.html)
-- [org.slf4j\:slf4j-log4j12 has moved to org.slf4j\:slf4j-reload4j](java.maven.org.slf4j.slf4j-log4j12.relocated.html)
-- [Spring Boot 1.x is out of open-source support](java.maven.spring-boot.legacy-1x.end-of-support.html)
+- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
+- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
 
 
 ## Data
@@ -93,7 +93,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j — dates, impact, migration",
       "description": "The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: \"MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-04",
       "keywords": [
         "deprecated",
         "java",

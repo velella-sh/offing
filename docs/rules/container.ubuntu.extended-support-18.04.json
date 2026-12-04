@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.ubuntu.extended-support-18.04",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/ubuntu",
+  "affectedVersions": "vers:semver/>=18.0.0|<18.10.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Ubuntu image release line 18.04 reaches extended support end-of-life on 2033-05-31",
+  "summary": "Ubuntu 18.04 LTS receives Extended Security Maintenance through May 2028 and Legacy add-on coverage through May 2033 via Ubuntu Pro.",
+  "replacement": "An ubuntu image on a supported release line",
+  "deadline": "2033-05-31",
+  "sources": [
+    {
+      "title": "Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-27",
+    "reviewer": "arminazimi"
+  }
+}

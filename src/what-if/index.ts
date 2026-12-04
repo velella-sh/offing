@@ -1,4 +1,4 @@
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "../ebb-data.js";
 import { DEFAULT_FORECAST_MONTHS, MAX_FORECAST_MONTHS } from "@velella/ebb/forecast";
 import { isIsoDate } from "@velella/ebb/registry";
 import { loadImageRules } from "../detectors/container/image-lifecycle.js";

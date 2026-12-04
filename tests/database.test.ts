@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -68,7 +69,7 @@ function rule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
     severity: "high",
     replacement: "PostgreSQL 16 or later",
     sources: [{ title: "PostgreSQL versioning policy", url: "https://www.postgresql.org/support/versioning/" }],
-    provenance: { observedAt: "2026-10-22", reviewedAt: "2026-10-22", reviewer: "test" },
+    provenance: { observedAt: "2026-10-22", reviewedAt: "2026-10-22", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }
@@ -342,7 +343,7 @@ test("ignores vendored directories, fixture directories, and a repository withou
 });
 
 test("every curated database rule has migration guidance with real verification commands", async () => {
-  for (const item of await committedRules()) {
+  for (const item of await curatedRules(await committedRules(), "database")) {
     assert.ok(item.migration && item.migration.constraints.length >= 1 && item.migration.steps.length >= 1, item.id);
     assert.ok(
       item.migration.verification.some((check) => check.command === "docker compose config"),
@@ -388,18 +389,18 @@ test("a Redis 7.0 tag is reported, while 7.4 and a tag with no minor version are
 });
 
 test("a scheduled PostgreSQL line is reported at low severity, for the tag that names it and not for a newer one", async () => {
-  const rule = (await committedRules()).find((item) => item.id === "database.postgresql.end-of-life-14")!;
+  const rule = (await committedRules()).find((item) => item.id === "database.postgresql.end-of-life-15")!;
   assert.equal(rule.event, "scheduled-end-of-life");
   const root = await repository({
     "compose.yaml":
-      "services:\n  a:\n    image: postgres:14\n  b:\n    image: postgres:14.5-alpine\n  c:\n    image: postgres:15\n  d:\n    image: postgres:latest\n",
+      "services:\n  a:\n    image: postgres:15\n  b:\n    image: postgres:15.5-alpine\n  c:\n    image: postgres:16\n  d:\n    image: postgres:latest\n",
   });
   const findings = (await databaseDetector.scan({ root })).filter((finding) => finding.ruleId === rule.id);
   assert.deepEqual(
     findings.map((finding) => [finding.location.line, finding.severity, finding.deadline]),
     [
-      [3, "low", "2026-11-12"],
-      [5, "low", "2026-11-12"],
+      [3, "low", "2027-11-11"],
+      [5, "low", "2027-11-11"],
     ],
   );
 });

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types-uuid.deprecated-uuidjs-typings",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/uuid",
+  "affectedVersions": "vers:npm/3.3.27|3.3.28",
+  "event": "deprecated",
+  "severity": "low",
+  "title": "@types/uuid 3.3.27 and 3.3.28 are deprecated",
+  "summary": "npm marks these uuid.js declaration releases deprecated. The notice reserves @types/uuid for the uuid package and directs uuid.js users to @types/uuidjs.",
+  "replacement": "Use @types/uuidjs for the uuid.js package.",
+  "sources": [
+    {
+      "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.27",
+      "title": "npm registry: @types/uuid@3.3.27",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "npm registry: @types/uuid@3.3.28",
+      "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.28",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

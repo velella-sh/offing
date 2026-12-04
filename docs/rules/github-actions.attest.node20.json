@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.attest.node20",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/attest",
+  "affectedVersions": "vers:semver/<3.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/attest runtime",
+  "summary": "v1 and v2 set runs.using to node20, as do the v0.1 tags. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v3 sets runs.using to node24.",
+  "replacement": "actions/attest@v3 or later",
+  "deadline": "2026-09-23",
+  "sources": [
+    {
+      "title": "Node 20 is no longer available in GitHub Actions",
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/attest v2 action.yml",
+      "url": "https://github.com/actions/attest/blob/v2/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/attest v3 action.yml",
+      "url": "https://github.com/actions/attest/blob/v3/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Keep subject-path or subject-digest, predicate-type, and predicate. v2's action.yml adds subject-checksums, attestation-id, and attestation-url. v3 keeps those inputs and sets runs.using to node24."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade attest",
+        "instructions": "Change the uses reference to actions/attest@v3 or a later major.",
+        "targets": "declaration"
+      },
+      {
+        "id": "review-attestation-inputs",
+        "title": "Review attestation inputs",
+        "instructions": "Confirm subject, predicate, and bundle outputs against the v3 action.yml. v1 does not declare subject-checksums, attestation-id, or attestation-url.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 ---
 title: "Is Ruby end of life? — versions, dates, sources"
-description: "Some Ruby releases are end of life. Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 12 reviewed lifecycle rules for pkg:generic/ruby, with the status, date, and source for each."
+description: "Some Ruby releases are end of life. Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 13 reviewed lifecycle rules for pkg:generic/ruby, with the status, date, and source for each."
 permalink: "/eol/ruby.html"
 canonical_url: "https://velella.sh/offing/eol/ruby.html"
 ---
 
 # Is Ruby end of life?
 
-**Some Ruby releases are end of life.** Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 12 reviewed lifecycle rules for `pkg:generic/ruby`, with the status, date, and source for each.
+**Some Ruby releases are end of life.** Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 13 reviewed lifecycle rules for `pkg:generic/ruby`, with the status, date, and source for each.
 
 Check a version:
 
@@ -31,6 +31,7 @@ offing check pkg:generic/ruby
 | [Ruby 2.1 is end-of-life](../rules/ruby.runtime.eol-2.1.html) | End of life | 2017-03-31 | `vers:gem/>=2.1.0\|<2.2.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
 | [Ruby 2.0.0 is end-of-life](../rules/ruby.runtime.eol-2.0.0.html) | End of life | 2016-02-24 | `vers:gem/>=2.0.0\|<2.1.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
 | [Ruby 1.9.3 is end-of-life](../rules/ruby.runtime.eol-1.9.3.html) | End of life | 2015-02-23 | `vers:gem/>=1.9.3\|<2.0.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
+| [Ruby 3.3 reaches end-of-life on 2027-03-31](../rules/ruby.runtime.eol-3.3.html) | Scheduled end of life | 2027-03-31 | `vers:gem/>=3.3.0\|<3.4.0` | [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) |
 
 ## Data
 
@@ -48,7 +49,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Ruby end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Ruby releases are end of life. Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 12 reviewed lifecycle rules for pkg:generic/ruby, with the status, date, and source for each."
+        "text": "Some Ruby releases are end of life. Ruby 3.2 is end-of-life as of 2026-04-01. This page lists 13 reviewed lifecycle rules for pkg:generic/ruby, with the status, date, and source for each."
       }
     },
     {

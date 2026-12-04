@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import { workflowCommandFindings, workflowCommandPrefix } from "./github-actions-workflow-commands.js";
 import { relativePosix } from "../paths.js";
 import type { DeprecationRule } from "../domain.js";
-import { loadDataFile } from "@velella/ebb/data-source";
-import { EbbError } from "@velella/ebb/errors";
+import { loadDataFile } from "../ebb-data.js";
+import { ACTION_SHA_REGISTRY, missingActionShas } from "../ebb-action-shas.js";
 import { parsePurl } from "@velella/ebb/purl";
 import { DETECTOR_API_VERSION } from "../sdk.js";
 import { ruleFinding } from "../rule-finding.js";
@@ -63,13 +63,7 @@ async function loadRegistry(): Promise<Map<string, RegistryV2Rule[]>> {
 export async function loadShaRegistry(
   read: (path: string) => Promise<unknown> = loadDataFile,
 ): Promise<Map<string, ReadonlyMap<string, string>>> {
-  let value: GitHubActionsShaRegistry;
-  try {
-    value = (await read("registry/github-actions-shas.json")) as GitHubActionsShaRegistry;
-  } catch (error) {
-    if (error instanceof EbbError && error.code === "package-file-not-found") return new Map();
-    throw error;
-  }
+  const value = (await read(ACTION_SHA_REGISTRY).catch(missingActionShas)) as GitHubActionsShaRegistry;
   if (
     value.schemaVersion !== "ebb.github-actions-shas.v1" ||
     !value.actions ||

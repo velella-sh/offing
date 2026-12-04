@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.add-to-project.node20",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/add-to-project",
+  "affectedVersions": "vers:semver/>=0.6.0|<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported actions/add-to-project Node.js 20 runtime",
+  "summary": "The published 0.6.x and 1.x releases declare Node.js 20. GitHub removed that runtime from Actions runners on 2026-09-23.",
+  "replacement": "actions/add-to-project@v2 or later",
+  "deadline": "2026-09-23",
+  "sources": [
+    {
+      "title": "Node 20 is no longer available in GitHub Actions",
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v0.6.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v1.0.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v1.0.0/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v1.0.2 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v1.0.2/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "actions/add-to-project v2.0.0 action manifest",
+      "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  }
+}

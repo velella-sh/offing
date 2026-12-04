@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed.html"
 image: "/assets/og/kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the autoscaling/v2beta
 | Date from the source | 2022-12-09 |
 | Replacement | autoscaling/v2 HorizontalPodAutoscaler, available since v1.23 |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2027-10-17 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -99,7 +99,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "HorizontalPodAutoscaler autoscaling/v2beta2 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the autoscaling/v2beta2 API version of HorizontalPodAutoscaler is no longer served as of v1.26, which was released on 2022-12-09.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

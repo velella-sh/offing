@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.poetry-version-plugin.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.poetry-version-plugin.deprecated.html"
 image: "/assets/og/python.package.poetry-version-plugin.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/python.package.poetry-version-plugin.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer states that poetry-version-plugin is deprecated and recommends mi
 | Date from the source | The source gives no day |
 | Replacement | uv, PDM, Hatch, or poetry-dynamic-versioning |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `python.package.poetry-version-plugin.deprecated` |
 
 ## Sources
 
-- [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/) (accessed 2026-10-16)
+- [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "poetry-version-plugin is deprecated — dates, impact, migration",
       "description": "The maintainer states that poetry-version-plugin is deprecated and recommends migrating to other project and versioning tools.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-28",
       "keywords": [
         "deprecated",
         "python",

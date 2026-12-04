@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-amazon-linux.end-of-active-support-2023",
+  "ecosystem": "container",
+  "purl": "pkg:generic/amzn",
+  "affectedVersions": "vers:semver/>=2023.0.0|<2024.0.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Amazon Linux 2023 standard support ends",
+  "summary": "AWS ends standard support on 2027-06-30. Maintenance provides security updates and critical bug fixes.",
+  "deadline": "2027-06-30",
+  "sources": [
+    {
+      "title": "Amazon Linux 2023 release cadence",
+      "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

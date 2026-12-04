@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.postgresql.end-of-life-15",
+  "ecosystem": "database",
+  "purl": "pkg:generic/postgresql",
+  "affectedVersions": "vers:semver/>=15.0.0|<16.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "PostgreSQL 15 reaches end of life on 2027-11-11",
+  "summary": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
+  "deadline": "2027-11-11",
+  "sources": [
+    {
+      "title": "PostgreSQL versioning policy",
+      "url": "https://www.postgresql.org/support/versioning/",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

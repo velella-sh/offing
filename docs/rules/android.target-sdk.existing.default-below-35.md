@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/android.target-sdk.existing.default-below-35.html"
 canonical_url: "https://velella.sh/offing/rules/android.target-sdk.existing.default-below-35.html"
 image: "/assets/og/android.target-sdk.existing.default-below-35.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/android.target-sdk.existing.default-below-35.json"
 ---
 
@@ -34,13 +34,13 @@ The Google Play target API level requirement page states, starting 2026-08-31: E
 | Date from the source | 2026-08-31 |
 | Replacement | targetSdk 35 or higher (existing apps (availability to new users on newer OS versions); default (phone and tablet) apps) |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `android-1` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `android-1` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `android.target-sdk.existing.default-below-35` |
 
 ## Sources
 
-- [Meet Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk) (accessed 2026-10-30)
+- [Meet Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk) (accessed 2026-11-28)
 
 ## Migration
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/android.json`](https://github.com/velella
       "headline": "Google Play requires targetSdk 35+ for existing phone and tablet apps — dates, impact, migration",
       "description": "The Google Play target API level requirement page states, starting 2026-08-31: Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running…",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "android",

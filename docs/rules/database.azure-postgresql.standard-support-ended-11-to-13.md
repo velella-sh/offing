@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.azure-postgresql.standard-support-ended-11-to-13.html"
 canonical_url: "https://velella.sh/offing/rules/database.azure-postgresql.standard-support-ended-11-to-13.html"
 image: "/assets/og/database.azure-postgresql.standard-support-ended-11-to-13.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.azure-postgresql.standard-support-ended-11-to-13.json"
 ---
 
@@ -34,14 +34,14 @@ The Azure Database for PostgreSQL version policy lists 2026-07-31 as the standar
 | Date from the source | 2026-07-31 |
 | Replacement | PostgreSQL 14 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-01-24 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.azure-postgresql.standard-support-ended-11-to-13` |
 
 ## Sources
 
-- [Azure Database for PostgreSQL version policy](https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-10-26)
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-10-26)
+- [Azure Database for PostgreSQL version policy](https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-11-28)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -99,7 +99,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for PostgreSQL 11, 12, and 13 are past standard support — dates, impact, migration",
       "description": "The Azure Database for PostgreSQL version policy lists 2026-07-31 as the standard support end date for PostgreSQL 11, 12, and 13.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

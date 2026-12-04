@@ -14,27 +14,37 @@
     {
       "title": "Vue 2 LTS, EOL & Extended Support",
       "url": "https://v2.vuejs.org/lts/",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-10-21",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://v2.vuejs.org/lts/",
+      "archivedAt": "2026-10-21"
     },
     {
       "title": "Vue 3 Migration Guide",
       "url": "https://v3-migration.vuejs.org/",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-10-21",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://v3-migration.vuejs.org/",
+      "archivedAt": "2026-10-21"
     },
     {
       "title": "Vue 3 Migration Guide: Migration Build",
       "url": "https://v3-migration.vuejs.org/migration-build.html",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-10-21",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://v3-migration.vuejs.org/migration-build.html",
+      "archivedAt": "2026-10-21"
     },
     {
       "title": "Vue 3 Migration Guide: Breaking Changes",
       "url": "https://v3-migration.vuejs.org/breaking-changes/",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-10-21",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://v3-migration.vuejs.org/breaking-changes/",
+      "archivedAt": "2026-10-21"
     },
     {
       "title": "Vue 3 Migration Guide: Global API",
       "url": "https://v3-migration.vuejs.org/breaking-changes/global-api.html",
-      "accessedAt": "2026-10-21"
+      "accessedAt": "2026-10-21",
+      "archiveUrl": "https://web.archive.org/web/20261021000000/https://v3-migration.vuejs.org/breaking-changes/global-api.html",
+      "archivedAt": "2026-10-21"
     }
   ],
   "provenance": {

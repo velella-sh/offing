@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.odoo-enterprise.end-of-standard-support-15",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/odoo-enterprise",
+  "affectedVersions": "vers:semver/>=15.0.0|<16.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Odoo Enterprise 15.0 standard support ended",
+  "summary": "Odoo lists October 2024 as the end of standard support for major release 15.0. Additional-fee extended support is a separate service.",
+  "deadline": "2024-10-31",
+  "sources": [
+    {
+      "title": "Odoo standard and extended support",
+      "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

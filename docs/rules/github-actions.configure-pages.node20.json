@@ -7,25 +7,34 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Unsupported actions/configure-pages runtime",
-  "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
+  "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. On GitHub.com, custom Pages workflows must use actions/upload-pages-artifact@v3 and actions/deploy-pages@v4 from 2025-01-30. That requirement does not affect GitHub Enterprise Server.",
   "replacement": "actions/configure-pages@v6 or later",
   "deadline": "2026-09-23",
   "sources": [
     {
       "title": "Node 20 is no longer available in GitHub Actions",
       "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "actions/configure-pages v6.0.0 release notes",
       "url": "https://github.com/actions/configure-pages/releases/tag/v6.0.0",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://github.com/actions/configure-pages/releases/tag/v6.0.0",
+      "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "Deprecation notice: GitHub Pages actions to require artifacts actions v4 on GitHub.com",
+      "url": "https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/",
+      "accessedAt": "2026-11-15"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
   },
   "migration": {
     "constraints": [

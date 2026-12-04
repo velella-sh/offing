@@ -50,6 +50,7 @@ async function project(): Promise<string> {
 async function pinOldData(createdAt: string): Promise<string> {
   const root = await scratch("registry");
   await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt, minimumEbbVersion: VERSION });
   const cache = await scratch("cache");

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.maven.spring-boot.end-of-support-3.1",
+  "ecosystem": "java",
+  "purl": "pkg:maven/org.springframework.boot/spring-boot",
+  "affectedVersions": "vers:maven/>=3.1.0|<3.2.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Spring Boot 3.1 open-source support ended on 2024-06-30",
+  "summary": "Spring Boot 3.1 reached the end of open-source support on 2024-06-30.",
+  "replacement": "Spring Boot 4.1.x",
+  "deadline": "2024-06-30",
+  "sources": [
+    {
+      "title": "Spring Boot 3.1 support dates",
+      "url": "https://api.spring.io/projects/spring-boot/generations/3.1.x",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "title": "Spring Boot 4.1 support dates",
+      "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "accessedAt": "2026-12-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-12-04",
+    "reviewer": "codex-agent"
+  }
+}

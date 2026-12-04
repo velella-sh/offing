@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "../ebb-data.js";
 import { buildForecast, MAX_FORECAST_MONTHS } from "@velella/ebb/forecast";
 import type { Forecast } from "@velella/ebb/forecast";
 

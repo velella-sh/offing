@@ -1,6 +1,6 @@
 import process from "node:process";
 
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "../ebb-data.js";
 import {
   buildCountdownRows,
   COUNTDOWN_WINDOW_MONTHS,

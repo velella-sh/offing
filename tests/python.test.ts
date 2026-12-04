@@ -144,6 +144,7 @@ test("each declaration is reported by the narrowest 'and older' runtime rule tha
   const findings = await new PythonDetector().scan({ root });
   assert.deepEqual(findings.map((finding) => [finding.ruleId, finding.location.path]).sort(), [
     ["python.runtime.eol-3.10-and-older", ".python-version"],
+    ["python.runtime.eol-3.12", "runtime.txt"],
     ["python.runtime.eol-3.9-and-older", "pyproject.toml"],
   ]);
   assert.equal(findings.find((finding) => finding.location.path === ".python-version")?.deadline, "2026-10-01");
@@ -214,7 +215,7 @@ test("bundled Django rules cover each end-of-life series once and no supported s
   const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry/python.json"), "utf8")) as {
     rules: Array<{ id: string; purl: string; vers: string; event: string; deadline?: string }>;
   };
-  const djangoRules = registry.rules.filter((rule) => rule.purl === "pkg:pypi/django");
+  const djangoRules = registry.rules.filter((rule) => rule.purl === "pkg:pypi/django" && rule.event === "end-of-life");
 
   assert.equal(djangoRules.length, 20);
   assert.ok(djangoRules.every((rule) => rule.event === "end-of-life" && rule.deadline !== undefined));

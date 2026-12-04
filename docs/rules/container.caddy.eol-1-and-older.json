@@ -14,13 +14,25 @@
     {
       "title": "Caddy release policy (vendor)",
       "url": "https://github.com/caddyserver/caddy/security",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://github.com/caddyserver/caddy/security",
+      "archivedAt": "2026-10-20"
+    },
+    {
+      "title": "Caddy 2.11.9 stable release",
+      "url": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "Docker Official Image tags for caddy",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/caddy",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

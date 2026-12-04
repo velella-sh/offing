@@ -1,9 +1,10 @@
+import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { MISE_FILE_NAMES, MISE_FILES, miseDeclarations } from "../../version-files/mise.js";
 import { PINNED_PHP_VERSION } from "./parse-php-runtime.js";
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import { relativePosix } from "../../paths.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
@@ -174,7 +175,8 @@ function reportRuntime(
 function endOfLifeCeiling(runtimeRules: RuleList, constraint: string): RegistryV2Rule | undefined {
   const lines = allowedPhpLines(constraint);
   if (!lines) return undefined;
-  const rules = lines.map((line) => firstMatchingRule(runtimeRules, `${line}.0`));
+  const retired = runtimeRules.filter(({ event }) => event === "end-of-life" || event === "end-of-support");
+  const rules = lines.map((line) => firstMatchingRule(retired, `${line}.0`));
   if (rules.some((rule) => rule === undefined)) return undefined;
   return rules[rules.length - 1];
 }
@@ -327,7 +329,7 @@ export class PhpDetector implements Detector {
     const files = await phpFiles(context.root);
     if (files.length === 0) return { findings: [], unclassified: [] };
 
-    const { runtimeRules, packageRules } = indexRules(await this.loadRules());
+    const { runtimeRules, packageRules } = indexRules((await this.loadRules()).filter(isComponentImpactRule));
     const state: ScanState = { findings: [], withUsage: [] };
     const unclassified: DetectorUnclassifiedReference[] = [];
     for (const file of files) {

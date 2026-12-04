@@ -43,7 +43,7 @@ const packageRule: RegistryV2Rule = {
   severity: "medium",
   replacement: "example-library 2",
   sources: [{ title: "Example archive notice", url: "https://example.com/example-library" }],
-  provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test" },
+  provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test", method: "manual" },
   migration: {
     constraints: ["Keep the package and source imports on the same major version."],
     steps: [

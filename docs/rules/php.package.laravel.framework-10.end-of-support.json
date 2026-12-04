@@ -14,22 +14,30 @@
     {
       "title": "Laravel support policy",
       "url": "https://laravel.com/docs/releases#support-policy",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-10-23",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/releases#support-policy",
+      "archivedAt": "2026-10-23"
     },
     {
       "title": "Laravel 11 upgrade guide",
       "url": "https://laravel.com/docs/11.x/upgrade",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-10-23",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/11.x/upgrade",
+      "archivedAt": "2026-10-23"
     },
     {
       "title": "Laravel 12 upgrade guide",
       "url": "https://laravel.com/docs/12.x/upgrade",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-10-23",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/12.x/upgrade",
+      "archivedAt": "2026-10-23"
     },
     {
       "title": "Laravel 13 upgrade guide",
       "url": "https://laravel.com/docs/13.x/upgrade",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-10-23",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/13.x/upgrade",
+      "archivedAt": "2026-10-23"
     }
   ],
   "provenance": {

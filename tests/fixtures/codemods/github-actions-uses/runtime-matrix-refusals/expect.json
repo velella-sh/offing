@@ -7,6 +7,12 @@
       "reason": "The runtime matrix has include or exclude entries that require manual review."
     },
     {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/runtime.yml",
+      "line": 6,
+      "reason": "The runtime matrix has include or exclude entries that require manual review."
+    },
+    {
       "ruleId": "python.runtime.eol-3.10-and-older",
       "path": ".github/workflows/runtime.yml",
       "line": 16,

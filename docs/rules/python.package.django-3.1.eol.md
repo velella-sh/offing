@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.django-3.1.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.django-3.1.eol.html"
 image: "/assets/og/python.package.django-3.1.eol.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/python.package.django-3.1.eol.json"
 ---
 
@@ -33,16 +33,18 @@ The Django project lists the 3.1 release series as unsupported: it no longer rec
 | Affected versions | `vers:pypi/>=3.1\|<3.2.dev0` |
 | Date from the source | 2021-12-07 |
 | Replacement | Django 5.2 LTS or a newer supported release |
+| Replacement requires | Python 3.10 or newer |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `python.package.django-3.1.eol` |
 
 ## Sources
 
-- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-10-21)
-- [Django 3.1 release notes (3.1.14)](https://docs.djangoproject.com/en/3.1/releases/3.1.14/) (accessed 2026-10-21)
-- [Django upgrade guide](https://docs.djangoproject.com/en/5.2/howto/upgrade-version/) (accessed 2026-10-21)
+- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-11-28)
+- [Django 3.1 release notes (3.1.14)](https://docs.djangoproject.com/en/3.1/releases/3.1.14/) (accessed 2026-11-28)
+- [Django upgrade guide](https://docs.djangoproject.com/en/5.2/howto/upgrade-version/) (accessed 2026-11-28)
+- [Django 5.2 supported Python versions](https://docs.djangoproject.com/en/5.2/releases/5.2/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -112,7 +114,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Django 3.1 is end-of-life — dates, impact, migration",
       "description": "The Django project lists the 3.1 release series as unsupported: it no longer receives security updates or bug fixes, and its end of extended support was December 7, 2021.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "python",
@@ -138,6 +140,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Django upgrade guide",
           "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Django 5.2 supported Python versions",
+          "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",

@@ -2,11 +2,11 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { required } from "../../required.js";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { formatPurl } from "@velella/ebb/purl";
 import { relativePosix } from "../../paths.js";
-import { validateRegistryV2 } from "@velella/ebb/registry";
+import { isSourceUsageRule, validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
@@ -298,7 +298,7 @@ export class JavaDetector implements Detector {
     const located = await collectDeclarations(context.root, unclassified);
     if (located.length === 0 && unclassified.length === 0) return { findings: [], unclassified: [] };
 
-    const rules = rulesByPurl(await this.loadRules());
+    const rules = rulesByPurl((await this.loadRules()).filter((rule) => !isSourceUsageRule(rule)));
     const findings: DetectorFinding[] = [];
     const withUsage: Array<{ id: string; rule: RegistryV2Rule }> = [];
 

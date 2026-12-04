@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ci-images.azure-pipelines.macos-13.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-13.html"
 image: "/assets/og/ci-images.azure-pipelines.macos-13.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/ci-images.azure-pipelines.macos-13.json"
 ---
 
@@ -34,14 +34,14 @@ The macOS 13 Ventura hosted image was retired on 2025-12-04. The Microsoft-hoste
 | Date from the source | 2025-12-04 |
 | Replacement | macos-14, macos-15, or macos-latest |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-11-07 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.macos-13` |
 
 ## Sources
 
-- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-11-07)
-- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-11-07)
+- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-11-28)
+- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "headline": "Azure Pipelines macOS 13 Ventura hosted image is retired — dates, impact, migration",
       "description": "The macOS 13 Ventura hosted image was retired on 2025-12-04. The Microsoft-hosted agents page states that date, and the Azure DevOps blog lists the same full retiral date.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "ci-images",

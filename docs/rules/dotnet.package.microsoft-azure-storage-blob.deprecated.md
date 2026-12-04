@@ -66,14 +66,14 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Same ecosystem
 
+- [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
+- [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
+- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
 - [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
 - [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
+- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
+- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
 - [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
-- [.NET Core 1.0 is no longer supported](dotnet.runtime.end-of-support-1.0.html)
-- [.NET Core 1.1 is no longer supported](dotnet.runtime.end-of-support-1.1.html)
-- [.NET Core 2.0 is no longer supported](dotnet.runtime.end-of-support-2.0.html)
-- [.NET Core 2.1 is no longer supported](dotnet.runtime.end-of-support-2.1.html)
-- [.NET Core 2.2 is no longer supported](dotnet.runtime.end-of-support-2.2.html)
 
 
 ## Data

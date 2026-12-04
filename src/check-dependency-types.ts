@@ -1,5 +1,5 @@
 import type { DataInfo, EvidenceSource, MigrationGuidance, Severity } from "./domain.js";
-import type { LifecycleEvent } from "@velella/ebb/registry";
+import type { ReportLifecycleEvent } from "./lifecycle-event.js";
 
 /** Identifies the schema a dependency check result conforms to. */
 export const CHECK_SCHEMA_VERSION = "offing.check.v1" as const;
@@ -19,7 +19,7 @@ export type CheckStatus =
 export interface DependencyFinding {
   ruleId: string;
   ecosystem: string;
-  event: LifecycleEvent;
+  event: ReportLifecycleEvent;
   severity: Severity;
   title: string;
   summary: string;

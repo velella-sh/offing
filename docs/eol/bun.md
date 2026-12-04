@@ -19,8 +19,8 @@ offing check pkg:generic/bun
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Bun 1.0.x is end-of-life](../rules/deno.bun.runtime.eol-1.0.html) | End of life | 2024-04-01 | `vers:semver/>=1.0.0\|<1.1.0` | [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0) |
-| [Bun 0.x pre-release is end-of-life](../rules/deno.bun.runtime.eol-0.x.html) | End of life | 2023-09-08 | `vers:semver/>=0.1.0\|<1.0.0` | [Bun 1.0.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0) |
+| [Bun 1.0.x is end-of-life](../rules/deno.bun.runtime.eol-1.0.html) | End of life | 2024-04-01 | `vers:semver/>=1.0.0\|<1.1.0` | [Bun 1.1.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0), [Bun v1.4.5 security release](https://bun.com/blog/release-notes/bun-v1.4.5) |
+| [Bun 0.x pre-release is end-of-life](../rules/deno.bun.runtime.eol-0.x.html) | End of life | 2023-09-08 | `vers:semver/>=0.1.0\|<1.0.0` | [Bun 1.0.0 Release](https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0), [Bun v1.4.5 security release](https://bun.com/blog/release-notes/bun-v1.4.5) |
 
 ## Data
 

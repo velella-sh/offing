@@ -13,17 +13,23 @@
     {
       "title": "pyinj archival and migration notice",
       "url": "https://pypi.org/project/pyinj/",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pyinj/",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "pyinj project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/pyinj/",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/simple/pyinj/",
+      "archivedAt": "2026-10-16"
     },
     {
       "title": "Project status markers (PEP 792)",
       "url": "https://packaging.python.org/specifications/project-status-markers/",
-      "accessedAt": "2026-10-16"
+      "accessedAt": "2026-10-16",
+      "archiveUrl": "https://web.archive.org/web/20261016000000/https://packaging.python.org/specifications/project-status-markers/",
+      "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {

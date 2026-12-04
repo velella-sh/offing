@@ -20,12 +20,13 @@ const rule: RegistryV2Rule = {
   purl: "pkg:npm/example",
   vers: "vers:npm/<2.0.0",
   event: "end-of-life",
+  "x-cle": { terminal: true },
   title: "Example EOL",
   summary: "No longer supported",
   severity: "high",
   deadline: "2026-01-01",
   sources: [{ title: "Policy", url: "https://example.com/policy", accessedAt: "2025-12-01" }],
-  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test" },
+  provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test", method: "manual" },
 };
 
 const schemaPath = resolve("schemas/vendor/cle-1.0.0.schema.json");

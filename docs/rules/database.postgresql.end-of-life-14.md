@@ -1,18 +1,18 @@
 ---
-title: "PostgreSQL 14 reaches the end of its support on 2026-11-12 — dates, impact, migration"
-description: "The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes."
+title: "PostgreSQL 14 is end-of-life — dates, impact, migration"
+description: "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version."
 layout: doc
 permalink: "/rules/database.postgresql.end-of-life-14.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-14.html"
 image: "/assets/og/database.postgresql.end-of-life-14.svg"
-review_date: "2026-10-24"
-last_modified_at: "2026-10-24"
+review_date: "2026-12-02"
+last_modified_at: "2026-12-02"
 json_twin: "/rules/database.postgresql.end-of-life-14.json"
 ---
 
-# PostgreSQL 14 reaches the end of its support on 2026-11-12
+# PostgreSQL 14 is end-of-life
 
-**Scheduled end of life** as of 2026-11-12. Replacement: PostgreSQL 16 or later. Source: [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/).
+**End of life** as of 2026-11-12. Replacement: PostgreSQL 16 or later. Source: [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/).
 
 Check a version:
 
@@ -20,27 +20,27 @@ Check a version:
 offing check pkg:generic/postgresql
 ```
 
-The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes. A database image tag or managed engine_version on this line will then run unsupported software.
+The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.
 
 [Look up another package or runtime](../lookup/)
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
-| Severity | low |
+| Status | End of life |
+| Severity | high |
 | Ecosystem | `database` |
 | Component | `pkg:generic/postgresql` |
 | Affected versions | `vers:semver/>=14.0.0\|<15.0.0` |
 | Date from the source | 2026-11-12 |
 | Replacement | PostgreSQL 16 or later |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-10-24 by arminazimi |
-| Review due | 2027-01-22 (90 days after the last review) |
+| Reviewed | 2026-12-02 by codex-agent |
+| Review due | 2027-03-02 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-14` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-10-24)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-02)
 
 ## Migration
 
@@ -75,6 +75,7 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 - [PostgreSQL 11 is no longer a supported major version](database.postgresql.end-of-life-11.html)
 - [PostgreSQL 12 is no longer a supported major version](database.postgresql.end-of-life-12.html)
 - [PostgreSQL 13 is no longer a supported major version](database.postgresql.end-of-life-13.html)
+- [PostgreSQL 15 reaches end of life on 2027-11-11](database.postgresql.end-of-life-15.html)
 
 ### Same ecosystem
 
@@ -101,18 +102,18 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "@id": "https://velella.sh/offing/rules/database.postgresql.end-of-life-14.html",
       "url": "https://velella.sh/offing/rules/database.postgresql.end-of-life-14.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/database.postgresql.end-of-life-14.html",
-      "headline": "PostgreSQL 14 reaches the end of its support on 2026-11-12 — dates, impact, migration",
-      "description": "The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes.",
+      "headline": "PostgreSQL 14 is end-of-life — dates, impact, migration",
+      "description": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
       "inLanguage": "en",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-02",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-life",
         "database",
-        "low"
+        "high"
       ],
       "about": {
         "@type": "Thing",
-        "name": "PostgreSQL 14 reaches the end of its support on 2026-11-12",
+        "name": "PostgreSQL 14 is end-of-life",
         "identifier": "pkg:generic/postgresql"
       },
       "citation": [
@@ -139,7 +140,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
           "name": "What is the lifecycle status of pkg:generic/postgresql?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-12. Affected versions: vers:semver/>=14.0.0|\u003c15.0.0. Source: PostgreSQL versioning policy (https://www.postgresql.org/support/versioning/)."
+            "text": "End of life as of 2026-11-12. Affected versions: vers:semver/>=14.0.0|\u003c15.0.0. Source: PostgreSQL versioning policy (https://www.postgresql.org/support/versioning/)."
           }
         },
         {

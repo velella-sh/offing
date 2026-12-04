@@ -43,7 +43,7 @@ const packageRule: RegistryV2Rule = {
   severity: "medium",
   replacement: "example_widgets_plus",
   sources: [{ title: "pub.dev package page", url: "https://pub.dev/packages/example_widgets" }],
-  provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test" },
+  provenance: { observedAt: "2026-10-21", reviewedAt: "2026-10-21", reviewer: "test", method: "manual" },
   migration: {
     constraints: ["Keep pubspec.yaml and the imports on the same package."],
     steps: [

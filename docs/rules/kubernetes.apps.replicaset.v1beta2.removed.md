@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.apps.replicaset.v1beta2.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.apps.replicaset.v1beta2.removed.html"
 image: "/assets/og/kubernetes.apps.replicaset.v1beta2.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.apps.replicaset.v1beta2.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the apps/v1beta2 API v
 | Date from the source | 2019-09-18 |
 | Replacement | apps/v1 ReplicaSet, available since v1.9 |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.apps.replicaset.v1beta2.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes 1.16: Custom Resources, Overhauled Metrics, and Volume Extensions (release announcement, 2019-09-18)](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/) (accessed 2026-10-20)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes 1.16: Custom Resources, Overhauled Metrics, and Volume Extensions (release announcement, 2019-09-18)](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -100,7 +100,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "ReplicaSet apps/v1beta2 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the apps/v1beta2 API version of ReplicaSet is no longer served as of v1.16, which was released on 2019-09-18.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

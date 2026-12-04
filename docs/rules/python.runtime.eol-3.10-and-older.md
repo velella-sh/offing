@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.runtime.eol-3.10-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/python.runtime.eol-3.10-and-older.html"
 image: "/assets/og/python.runtime.eol-3.10-and-older.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-03"
+last_modified_at: "2026-12-03"
 json_twin: "/rules/python.runtime.eol-3.10-and-older.json"
 ---
 
@@ -34,15 +34,15 @@ These Python release lines no longer receive security or bug fixes from the Pyth
 | Date from the source | 2026-10-01 |
 | Replacement | A supported Python release |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi, drafted by the `python-release-cycle` importer |
-| Review due | 2027-10-17 (365 days after the last review) |
+| Reviewed | 2026-12-03 by codex-agent, drafted by the `python-release-cycle` importer |
+| Review due | 2027-12-03 (365 days after the last review) |
 | Rule ID | `python.runtime.eol-3.10-and-older` |
 
 ## Sources
 
-- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-10-16)
-- [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) (accessed 2026-10-17)
-- [PEP 619 — Python 3.10 release schedule](https://peps.python.org/pep-0619/) (accessed 2026-10-17)
+- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-12-03)
+- [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) (accessed 2026-12-03)
+- [PEP 619 — Python 3.10 release schedule](https://peps.python.org/pep-0619/) (accessed 2026-12-03)
 
 ## Migration
 
@@ -70,6 +70,12 @@ The `python` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Other versions of this product
 
+- [Python 3.11 reaches end-of-life in October 2027](python.runtime.eol-3.11.html)
+- [Python 3.12 reaches end-of-life in October 2028](python.runtime.eol-3.12.html)
+- [Python 3.13 reaches end-of-life in October 2029](python.runtime.eol-3.13.html)
+- [Python 3.14 reaches end-of-life in October 2030](python.runtime.eol-3.14.html)
+- [Python 3.15 reaches end-of-life in October 2031](python.runtime.eol-3.15.html)
+- [Python 3.16 reaches end-of-life in October 2032](python.runtime.eol-3.16.html)
 - [Python 3.9 and older are end-of-life](python.runtime.eol-3.9-and-older.html)
 
 ### Same ecosystem
@@ -100,7 +106,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Python 3.10 and older are end-of-life — dates, impact, migration",
       "description": "These Python release lines no longer receive security or bug fixes from the Python core team.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-03",
       "keywords": [
         "end-of-life",
         "python",

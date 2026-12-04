@@ -24,6 +24,10 @@
       "properties": { "identity": { "type": "string" }, "issuer": { "type": "string" } }
     },
     "cacheDirectory": { "type": "string", "minLength": 1 },
+    "origin": { "enum": ["package", "cache"] },
+    "cachePath": { "type": "string", "minLength": 1 },
+    "hasRollback": { "type": "boolean" },
+    "rollbackVersion": { "type": ["string", "null"] },
     "warnings": { "type": "array", "items": { "type": "string", "minLength": 1 } }
   }
 }

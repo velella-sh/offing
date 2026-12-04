@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.linux.lts-eol-5.15",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/linux",
+  "affectedVersions": "vers:semver/>=5.15.0|<5.16.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Upstream Linux 5.15 LTS projected end of life",
+  "summary": "Kernel.org projects end of life for its upstream Linux 5.15 LTS line in December 2026. The project may extend this schedule.",
+  "deadline": "2026-12-31",
+  "sources": [
+    {
+      "title": "The Linux Kernel Archives: Active kernel releases",
+      "url": "https://www.kernel.org/releases.html",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

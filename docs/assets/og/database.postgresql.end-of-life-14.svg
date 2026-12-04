@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-<title id="title">PostgreSQL 14 reaches the end of its support on 2026-11-12</title>
-<desc id="desc">Scheduled end of life. PostgreSQL 14 reaches the end of its support on 2026-11-12. database · 2026-11-12.</desc>
+<title id="title">PostgreSQL 14 is end-of-life</title>
+<desc id="desc">End of life. PostgreSQL 14 is end-of-life. database · 2026-11-12.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -21,10 +21,9 @@
 <text x="1086" y="86" fill="#DCD7BA" fill-opacity=".5">LOCAL-FIRST</text>
 </g>
 <g font-family="Inter, Arial, sans-serif">
-<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">Scheduled end of life</text>
-<text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">PostgreSQL 14 reaches the end of</text>
-<text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">its support on 2026-11-12</text>
-<text x="552" y="366" fill="#DCD7BA" fill-opacity=".72" font-size="20">database · 2026-11-12</text>
+<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">End of life</text>
+<text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">PostgreSQL 14 is end-of-life</text>
+<text x="552" y="322" fill="#DCD7BA" fill-opacity=".72" font-size="20">database · 2026-11-12</text>
 <text x="552" y="500" fill="#A592CC" font-size="18" font-weight="500">offing</text>
 </g>
 </svg>

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-elasticache-redis.end-of-support-5.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-elasticache-redis.end-of-support-5.html"
 image: "/assets/og/database.aws-elasticache-redis.end-of-support-5.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-elasticache-redis.end-of-support-5.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ended standard support for ElastiCache for Redis OSS 5 on 2026-01-31. RDS Ex
 | Date from the source | 2026-01-31 |
 | Replacement | Valkey or Redis OSS 7.1 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-elasticache-redis.end-of-support-5` |
 
 ## Sources
 
-- [Engine versions and upgrading in ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html) (accessed 2026-10-30)
-- [ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html) (accessed 2026-10-30)
+- [Engine versions and upgrading in ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html) (accessed 2026-11-28)
+- [ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -103,7 +103,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "ElastiCache for Redis OSS 5 is past end of standard support — dates, impact, migration",
       "description": "AWS ended standard support for ElastiCache for Redis OSS 5 on 2026-01-31. RDS Extended Support may keep it running for a fee through 2029-01-31. Upgrade to Valkey or Redis OSS 7.1 or later.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

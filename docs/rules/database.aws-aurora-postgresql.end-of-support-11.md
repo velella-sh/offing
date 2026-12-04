@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-aurora-postgresql.end-of-support-11.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-aurora-postgresql.end-of-support-11.html"
 image: "/assets/og/database.aws-aurora-postgresql.end-of-support-11.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-aurora-postgresql.end-of-support-11.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ended standard support for Aurora PostgreSQL 11 on 2024-02-29. RDS Extended 
 | Date from the source | 2024-02-29 |
 | Replacement | Aurora PostgreSQL 15 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-aurora-postgresql.end-of-support-11` |
 
 ## Sources
 
-- [Release calendars for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) (accessed 2026-10-30)
-- [Using Amazon RDS Extended Support with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html) (accessed 2026-10-30)
+- [Release calendars for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) (accessed 2026-11-28)
+- [Using Amazon RDS Extended Support with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -85,7 +85,7 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 - [ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31](database.aws-elasticache-redis.scheduled-end-of-support-6.html)
 - [RDS for MySQL 5.7 is past end of standard support](database.aws-rds-mysql.end-of-support-5.7.html)
 - [RDS for MySQL 8.0 is past end of standard support](database.aws-rds-mysql.end-of-support-8.0.html)
-- [RDS for PostgreSQL 10 is past end of standard support](database.aws-rds-postgres.end-of-support-10.html)
+- [RDS for PostgreSQL 15 Extended Support ends on 2031-02-28](database.aws-rds-postgres.end-of-extended-support-15.html)
 
 
 ## Data
@@ -104,7 +104,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Aurora PostgreSQL 11 is past end of standard support — dates, impact, migration",
       "description": "AWS ended standard support for Aurora PostgreSQL 11 on 2024-02-29. RDS Extended Support may keep it running for a fee through 2027-03-31. Upgrade to Aurora PostgreSQL 15 or later.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

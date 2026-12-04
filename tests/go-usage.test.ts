@@ -118,7 +118,7 @@ test("a commented-out import and an unrelated package are not usages", async () 
 test("Go matchers are valid usage matchers", () => {
   assert.equal(isUsageMatcher({ kind: "import", language: "go", module: "example.com/old" }), true);
   assert.equal(isUsageMatcher({ kind: "call", language: "go", module: "example.com/old", targets: ["Do"] }), true);
-  assert.equal(isUsageMatcher({ kind: "call", language: "java", module: "x", targets: ["run"] }), false);
+  assert.equal(isUsageMatcher({ kind: "call", language: "java", module: "x", targets: ["run"] }), true);
 });
 
 const moduleRule: RegistryV2Rule = {
@@ -132,7 +132,7 @@ const moduleRule: RegistryV2Rule = {
   severity: "medium",
   replacement: "example.com/new",
   sources: [{ title: "Module deprecation notice", url: "https://example.com/old/blob/main/go.mod" }],
-  provenance: { observedAt: "2026-10-17", reviewedAt: "2026-10-17", reviewer: "test" },
+  provenance: { observedAt: "2026-10-17", reviewedAt: "2026-10-17", reviewer: "test", method: "manual" },
   migration: {
     constraints: ["Keep every package on one module."],
     steps: [{ id: "swap-module", title: "Swap the module", instructions: "Replace the import path.", targets: "all" }],

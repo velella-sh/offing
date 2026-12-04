@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-rds/postgres",
+  "affectedVersions": "vers:intdot/>=15|<16",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "RDS for PostgreSQL 15 standard support ends on 2028-02-29",
+  "summary": "AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major engine version. Individual minor releases can lose standard support earlier.",
+  "deadline": "2028-02-29",
+  "sources": [
+    {
+      "title": "Release calendars for Amazon RDS for PostgreSQL",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

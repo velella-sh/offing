@@ -1,4 +1,4 @@
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/vers/index";
 import semver from "semver";

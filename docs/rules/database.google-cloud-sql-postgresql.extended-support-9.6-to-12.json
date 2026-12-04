@@ -14,18 +14,22 @@
     {
       "title": "Cloud SQL for PostgreSQL database versions and version policies",
       "url": "https://cloud.google.com/sql/docs/postgres/db-versions",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://cloud.google.com/sql/docs/postgres/db-versions",
+      "archivedAt": "2026-10-26"
     },
     {
       "title": "PostgreSQL versioning policy",
       "url": "https://www.postgresql.org/support/versioning/",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-10-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-26",
-    "reviewedAt": "2026-10-26",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

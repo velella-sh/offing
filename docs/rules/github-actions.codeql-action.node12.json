@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.codeql-action.node12",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/github/codeql-action",
+  "affectedVersions": "vers:semver/<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Unsupported github/codeql-action runtime",
+  "summary": "v1 of github/codeql-action/init, autobuild, analyze, and upload-sarif sets runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+  "replacement": "github/codeql-action/{init,autobuild,analyze,upload-sarif}@v4 or later",
+  "deadline": "2023-08-14",
+  "sources": [
+    {
+      "title": "Removal of Node12 from the Actions runner",
+      "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v1 init/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v1/init/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v1 autobuild/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v1/autobuild/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v1 analyze/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v1/analyze/action.yml",
+      "accessedAt": "2026-11-15"
+    },
+    {
+      "title": "github/codeql-action v1 upload-sarif/action.yml",
+      "url": "https://github.com/github/codeql-action/blob/v1/upload-sarif/action.yml",
+      "accessedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-15",
+    "reviewer": "unreviewed"
+  },
+  "migration": {
+    "constraints": [
+      "Keep the CodeQL language, queries, and SARIF upload inputs. init, autobuild, analyze, and upload-sarif move together."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-action-ref",
+        "title": "Upgrade CodeQL actions",
+        "instructions": "Change each uses reference to github/codeql-action/init@v4, autobuild@v4, analyze@v4, or upload-sarif@v4, or a later major. v1 uses node12, v2 uses node16, and v3 uses node20.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "git diff --check",
+        "purpose": "Validate the edited workflow diff."
+      }
+    ]
+  }
+}

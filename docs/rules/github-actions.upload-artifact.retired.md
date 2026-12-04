@@ -1,18 +1,18 @@
 ---
 title: "Retired actions/upload-artifact release — dates, impact, migration"
-description: "This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24."
+description: "v3 of actions/upload-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server."
 layout: doc
 permalink: "/rules/github-actions.upload-artifact.retired.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.upload-artifact.retired.html"
 image: "/assets/og/github-actions.upload-artifact.retired.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-11-15"
+last_modified_at: "2026-11-15"
 json_twin: "/rules/github-actions.upload-artifact.retired.json"
 ---
 
 # Retired actions/upload-artifact release
 
-**Removed** as of 2026-09-23. Replacement: actions/upload-artifact@v7 or later. Source: [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/).
+**Removed** as of 2025-01-30. Replacement: actions/upload-artifact@v6 or later. Source: [Deprecation notice: v3 of the artifact actions](https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:github/actions/upload-artifact
 ```
 
-This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24.
+v3 of actions/upload-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server. v1 and v2 were removed earlier, on 2024-06-30. v4 restores the artifact service and runs on Node.js 20.
 
 [Look up another package or runtime](../lookup/)
 
@@ -30,18 +30,19 @@ This release uses a retired artifact service or JavaScript runtime. Version 7 ru
 | Severity | critical |
 | Ecosystem | `github-actions` |
 | Component | `pkg:github/actions/upload-artifact` |
-| Affected versions | `vers:semver/<7.0.0` |
-| Date from the source | 2026-09-23 |
-| Replacement | actions/upload-artifact@v7 or later |
+| Affected versions | `vers:semver/>=3.0.0\|<4.0.0` |
+| Date from the source | 2025-01-30 |
+| Replacement | actions/upload-artifact@v6 or later |
 | Evidence last seen | 2026-10-13 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-11-15 by unreviewed |
+| Review due | 2027-11-15 (365 days after the last review) |
 | Rule ID | `github-actions.upload-artifact.retired` |
 
 ## Sources
 
-- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) (accessed 2026-10-16)
-- [Deprecation notice for artifact actions v3](https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/) (accessed 2026-10-16)
+- [Deprecation notice: v3 of the artifact actions](https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/) (accessed 2026-11-15)
+- [Notice of upcoming releases and breaking changes for GitHub Actions](https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/) (accessed 2026-11-15)
+- [actions/upload-artifact v6.0.0 Node.js 24 action manifest](https://github.com/actions/upload-artifact/blob/v6.0.0/action.yml) (accessed 2026-11-15)
 
 ## Migration
 
@@ -51,7 +52,7 @@ This release uses a retired artifact service or JavaScript runtime. Version 7 ru
 
 **Steps**
 
-1. **Upgrade upload-artifact.** Change the uses reference to actions/upload-artifact@v7 or a later supported major.
+1. **Upgrade upload-artifact.** On GitHub.com, change the uses reference to actions/upload-artifact@v6 or a later supported release.
 2. **Review upload inputs.** Confirm artifact paths, names, retention-days, compression, and overwrite settings against the target release.
 
 **Verification**
@@ -64,16 +65,21 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 
 ## Related
 
+### Other versions of this product
+
+- [Unsupported actions/upload-artifact runtime](github-actions.upload-artifact.node20.html)
+- [Removed actions/upload-artifact v1 and v2](github-actions.upload-artifact.v1-v2.html)
+
 ### Same ecosystem
 
 - [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
+- [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
+- [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
+- [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
+- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
 - [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
 - [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
 - [Unsupported actions/cache runtime](github-actions.cache.node20.html)
-- [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
-- [Unsupported actions/configure-pages runtime](github-actions.configure-pages.node20.html)
-- [Unsupported actions/create-github-app-token runtime](github-actions.create-github-app-token.node20.html)
-- [Unsupported actions/deploy-pages runtime](github-actions.deploy-pages.node20.html)
 
 
 ## Data
@@ -90,9 +96,9 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "url": "https://velella.sh/offing/rules/github-actions.upload-artifact.retired.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/github-actions.upload-artifact.retired.html",
       "headline": "Retired actions/upload-artifact release — dates, impact, migration",
-      "description": "This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24.",
+      "description": "v3 of actions/upload-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-11-15",
       "keywords": [
         "removed",
         "github-actions",
@@ -106,13 +112,18 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Node 20 is no longer available in GitHub Actions",
-          "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+          "name": "Deprecation notice: v3 of the artifact actions",
+          "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/"
         },
         {
           "@type": "CreativeWork",
-          "name": "Deprecation notice for artifact actions v3",
-          "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/"
+          "name": "Notice of upcoming releases and breaking changes for GitHub Actions",
+          "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/upload-artifact v6.0.0 Node.js 24 action manifest",
+          "url": "https://github.com/actions/upload-artifact/blob/v6.0.0/action.yml"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",
@@ -132,7 +143,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "name": "What is the lifecycle status of pkg:github/actions/upload-artifact?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed as of 2026-09-23. Affected versions: vers:semver/\u003c7.0.0. Source: Node 20 is no longer available in GitHub Actions (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+            "text": "Removed as of 2025-01-30. Affected versions: vers:semver/>=3.0.0|\u003c4.0.0. Source: Deprecation notice: v3 of the artifact actions (https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/)."
           }
         },
         {
@@ -140,7 +151,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "name": "What replaces pkg:github/actions/upload-artifact?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "actions/upload-artifact@v7 or later"
+            "text": "actions/upload-artifact@v6 or later"
           }
         },
         {

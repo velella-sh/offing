@@ -44,7 +44,7 @@ function rule(partial: Partial<RegistryV2Rule> & Pick<RegistryV2Rule, "id" | "pu
     summary: "s",
     severity: "high",
     sources: [{ title: "s", url: "https://example.com" }],
-    provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "test" },
+    provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "test", method: "manual" },
     ...partial,
   };
 }

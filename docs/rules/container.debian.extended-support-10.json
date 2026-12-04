@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.debian.extended-support-10",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/debian",
+  "affectedVersions": "vers:semver/>=10.0.0|<11.0.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Debian image release line 10 Extended Long Term Support ends on 2029-06-30",
+  "summary": "Debian 10 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2029-06-30.",
+  "replacement": "A debian image on a supported release line",
+  "deadline": "2029-06-30",
+  "sources": [
+    {
+      "title": "Debian Extended LTS",
+      "url": "https://wiki.debian.org/LTS/Extended",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "Debian 13 lifecycle and release notes",
+      "url": "https://www.debian.org/releases/trixie/",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "Docker Official Image tags for Debian",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-27",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

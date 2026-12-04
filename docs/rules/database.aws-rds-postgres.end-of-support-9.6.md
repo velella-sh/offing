@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-postgres.end-of-support-9.6.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-support-9.6.html"
 image: "/assets/og/database.aws-rds-postgres.end-of-support-9.6.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/database.aws-rds-postgres.end-of-support-9.6.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ended standard support for RDS for PostgreSQL 9.6 on 2022-04-30. RDS Extende
 | Date from the source | 2022-04-30 |
 | Replacement | PostgreSQL 15 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `aws-rds` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.end-of-support-9.6` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-10-30)
-- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-10-30)
+- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-11-28)
+- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -72,11 +72,13 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 
 ### Other versions of this product
 
+- [RDS for PostgreSQL 15 Extended Support ends on 2031-02-28](database.aws-rds-postgres.end-of-extended-support-15.html)
 - [RDS for PostgreSQL 10 is past end of standard support](database.aws-rds-postgres.end-of-support-10.html)
 - [RDS for PostgreSQL 11 is past end of standard support](database.aws-rds-postgres.end-of-support-11.html)
 - [RDS for PostgreSQL 12 is past end of standard support](database.aws-rds-postgres.end-of-support-12.html)
 - [RDS for PostgreSQL 13 is past end of standard support](database.aws-rds-postgres.end-of-support-13.html)
 - [RDS for PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-rds-postgres.scheduled-end-of-support-14.html)
+- [RDS for PostgreSQL 15 standard support ends on 2028-02-29](database.aws-rds-postgres.scheduled-end-of-support-15.html)
 
 ### Same ecosystem
 
@@ -106,7 +108,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for PostgreSQL 9.6 is past end of standard support — dates, impact, migration",
       "description": "AWS ended standard support for RDS for PostgreSQL 9.6 on 2022-04-30. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "database",

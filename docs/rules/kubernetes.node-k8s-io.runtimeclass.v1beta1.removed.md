@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.node-k8s-io.runtimeclass.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.node-k8s-io.runtimeclass.v1beta1.removed.html"
 image: "/assets/og/kubernetes.node-k8s-io.runtimeclass.v1beta1.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.node-k8s-io.runtimeclass.v1beta1.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the node.k8s.io/v1beta
 | Date from the source | 2022-08-23 |
 | Replacement | node.k8s.io/v1 RuntimeClass, available since v1.20 |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.node-k8s-io.runtimeclass.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes v1.25: Combiner (release announcement, 2022-08-23)](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes v1.25: Combiner (release announcement, 2022-08-23)](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -96,7 +96,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "RuntimeClass node.k8s.io/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the node.k8s.io/v1beta1 API version of RuntimeClass is no longer served as of v1.25, which was released on 2022-08-23.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed.html"
 image: "/assets/og/kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed.json"
 ---
 
@@ -34,14 +34,14 @@ The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiser
 | Date from the source | 2023-12-13 |
 | Replacement | flowcontrol.apiserver.k8s.io/v1 FlowSchema, available since v1.29 |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
-- [Kubernetes v1.29: Mandala (release announcement, 2023-12-13)](https://kubernetes.io/blog/2023/12/13/kubernetes-v1-29-release/) (accessed 2026-10-20)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-11-28)
+- [Kubernetes v1.29: Mandala (release announcement, 2023-12-13)](https://kubernetes.io/blog/2023/12/13/kubernetes-v1-29-release/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -101,7 +101,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "FlowSchema flowcontrol.apiserver.k8s.io/v1beta2 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiserver.k8s.io/v1beta2 API version of FlowSchema is no longer served as of v1.29, which was released on 2023-12-13.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "kubernetes",

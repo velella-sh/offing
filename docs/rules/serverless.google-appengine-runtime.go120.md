@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-appengine-runtime.go120.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-appengine-runtime.go120.html"
 image: "/assets/og/serverless.google-appengine-runtime.go120.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/serverless.google-appengine-runtime.go120.json"
 ---
 
@@ -34,13 +34,13 @@ The App Engine standard environment runtime support schedule lists Go 1.20 (runt
 | Date from the source | 2024-11-01 |
 | Replacement | go124 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `serverless.google-appengine-runtime.go120` |
 
 ## Sources
 
-- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-10-30)
+- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-11-28)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Engine Go 1.20 runtime is past end of support — dates, impact, migration",
       "description": "The App Engine standard environment runtime support schedule lists Go 1.20 (runtime ID go120) with end of support on 2024-11-01 and deprecation on 2025-11-01.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "serverless",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/swift.xcode.app-store-below-15.html"
 canonical_url: "https://velella.sh/offing/rules/swift.xcode.app-store-below-15.html"
 image: "/assets/og/swift.xcode.app-store-below-15.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/swift.xcode.app-store-below-15.json"
 ---
 
@@ -34,13 +34,14 @@ Apps uploaded to App Store Connect must be built with Xcode 15 for iOS 17, iPadO
 | Date from the source | 2024-04-29 |
 | Replacement | Xcode 26 or later |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `swift.xcode.app-store-below-15` |
 
 ## Sources
 
-- [Xcode 15 — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=04292024a) (accessed 2026-10-19)
+- [Xcode 15 — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=04292024a) (accessed 2026-11-28)
+- [App Store Connect SDK minimum as of April 2026](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-11-28)
 
 ## Migration
 
@@ -91,7 +92,7 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
       "headline": "Xcode older than 15 is not accepted for App Store uploads — dates, impact, migration",
       "description": "Apps uploaded to App Store Connect must be built with Xcode 15 for iOS 17, iPadOS 17, tvOS 17, or watchOS 10 starting April 29, 2024.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "swift",
@@ -107,6 +108,11 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
           "@type": "CreativeWork",
           "name": "Xcode 15 — App Store upcoming requirements",
           "url": "https://developer.apple.com/news/upcoming-requirements/?id=04292024a"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "App Store Connect SDK minimum as of April 2026",
+          "url": "https://developer.apple.com/news/upcoming-requirements/?id=04282026a"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/swift.json",

@@ -69,7 +69,7 @@ function injectedRule(overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
     severity: "medium",
     replacement: "a maintained release",
     sources: [{ title: "Example retirement notice", url: "https://example.com/zlib" }],
-    provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test" },
+    provenance: { observedAt: "2026-10-20", reviewedAt: "2026-10-20", reviewer: "test", method: "manual" },
     ...overrides,
   };
 }

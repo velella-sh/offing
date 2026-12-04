@@ -66,7 +66,14 @@
         "type": "object",
         "required": ["title", "url"],
         "additionalProperties": false,
-        "properties": { "title": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" }, "accessedAt": { "type": "string" } }
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https://" },
+          "accessedAt": { "type": "string" },
+          "archiveUrl": { "type": "string" },
+          "archivedAt": { "type": "string" },
+          "pointer": { "type": "string" }
+        }
       }
     },
     "message": { "type": "string", "minLength": 1 },

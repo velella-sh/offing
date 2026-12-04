@@ -1,12 +1,13 @@
 import semver from "semver";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
+import { parsePurl } from "@velella/ebb/purl";
 import type { DeprecationRule, SourceUsage, UsageMatcher } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { required } from "../../required.js";
-import { loadRegistryRules, withoutSymbolRules } from "@velella/ebb/registry";
-import { isDeprecationRule, isUsageMatcher } from "../../sdk.js";
-import type { DetectorFinding, RegistryDefinition } from "../../sdk.js";
+import { isComponentImpactRule } from "../../lifecycle-event.js";
+import { validateRegistryV2 } from "@velella/ebb/registry";
+import type { DetectorFinding } from "../../sdk.js";
 import { impactFor } from "../../source-usage.js";
 import { parseVers, versContains } from "@velella/ebb/vers/index";
 import { usagesOwnedBy } from "../../workspaces.js";
@@ -27,14 +28,6 @@ export interface MatchedPackageRule {
   range: string;
   section: string;
   via?: string[];
-}
-
-async function loadRegistry<Rule>(path: string, definition: RegistryDefinition<Rule>): Promise<readonly Rule[]> {
-  const data = withoutSymbolRules(await loadDataFile(path));
-  const loaded = loadRegistryRules(data, definition).rules;
-  if (path !== "registry/npm.json" || typeof data !== "object" || data === null || !("rules" in data)) return loaded;
-  const versions = new Map((data.rules as Array<{ id: string; vers?: string }>).map((rule) => [rule.id, rule.vers]));
-  return loaded.map((rule) => ({ ...rule, vers: versions.get((rule as PackageRule).id) }));
 }
 
 function declaredVersionsAffected(vers: string, declared: string): boolean {
@@ -59,24 +52,24 @@ function declaredVersionsAffected(vers: string, declared: string): boolean {
   return ranges.some((range) => semver.intersects(declared, range));
 }
 
-export function loadPackageRules(): Promise<readonly PackageRule[]> {
-  return loadRegistry("registry/npm.json", {
-    schemaVersion: "offing.npm-registry.v1",
-    isRule: (value): value is PackageRule =>
-      isDeprecationRule(value) &&
-      typeof (value as Partial<PackageRule>).package === "string" &&
-      ((value as Partial<PackageRule>).usage === undefined ||
-        ((value as Partial<PackageRule>).usage?.every(isUsageMatcher) ?? false)),
-  });
+export async function loadPackageRules(): Promise<readonly PackageRule[]> {
+  const registry = validateRegistryV2(await loadDataFile("registry/npm.json"));
+  return registry.rules
+    .filter((rule) => isComponentImpactRule(rule) && !rule.usage?.some(({ kind }) => kind === "symbol"))
+    .flatMap((rule) => {
+      const { type, namespace, name } = parsePurl(rule.purl);
+      return type === "npm" ? [{ ...rule, package: namespace ? `${namespace}/${name}` : name }] : [];
+    });
 }
 
-export function loadNodeRules(): Promise<readonly NodeRule[]> {
-  return loadRegistry("registry/nodejs.json", {
-    schemaVersion: "offing.nodejs-registry.v1",
-    isRule: (value): value is NodeRule =>
-      isDeprecationRule(value) &&
-      (typeof (value as Partial<NodeRule>).major === "number" ||
-        typeof (value as Partial<NodeRule>).maximumMajor === "number"),
+export async function loadNodeRules(): Promise<readonly NodeRule[]> {
+  const registry = validateRegistryV2(await loadDataFile("registry/nodejs.json"));
+  return registry.rules.flatMap<NodeRule>((rule) => {
+    const hints = rule["x-nodejs"];
+    const scheduled = rule.event === "scheduled-end-of-life";
+    if (typeof hints?.major === "number") return [{ ...rule, major: hints.major, scheduled }];
+    if (typeof hints?.maximumMajor === "number") return [{ ...rule, maximumMajor: hints.maximumMajor, scheduled }];
+    return [];
   });
 }
 

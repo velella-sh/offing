@@ -30,7 +30,7 @@ const rule = (overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule => ({
   deadline: "2026-01-31",
   replacement: "Demo 2",
   sources: [{ title: "Demo lifecycle", url: "https://example.com/demo" }],
-  provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "tester" },
+  provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "tester", method: "manual" },
   ...overrides,
 });
 

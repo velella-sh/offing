@@ -2,7 +2,7 @@ import { completable, McpServer, ResourceNotFoundError, ResourceTemplate } from 
 import * as z from "zod/v4";
 
 import { OffingAgentTools } from "./agent-tools.js";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "./ebb-data.js";
 import { registerMcpTools } from "./mcp/registry.js";
 import { MIGRATE_FINDING_PROMPT, renderMigrationPrompt } from "./migration-prompt.js";
 import { ruleUri, RULE_URI_PREFIX, toRuleDocument } from "./rule-resources.js";

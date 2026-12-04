@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.helm.end-of-active-support-2",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/helm",
+  "affectedVersions": "vers:semver/>=2.0.0|<3.0.0-0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Helm 2 regular bug fixes ended",
+  "summary": "The Helm project ended regular bug-fix support for Helm 2 on 2020-08-13. Security fixes continued on a separate schedule.",
+  "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+  "deadline": "2020-08-13",
+  "sources": [
+    {
+      "title": "Helm v2 Deprecation Timeline",
+      "url": "https://docs.helm.sh/blog/helm-v2-deprecation-timeline/",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

@@ -248,6 +248,10 @@
       {
         "title": "Alpine Linux releases",
         "url": "https://alpinelinux.org/releases/"
+      },
+      {
+        "title": "Docker Official Image tags for alpine",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/alpine"
       }
     ]
   },
@@ -268,6 +272,10 @@
       {
         "title": "Alpine Linux releases",
         "url": "https://alpinelinux.org/releases/"
+      },
+      {
+        "title": "Docker Official Image tags for alpine",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/alpine"
       }
     ]
   },
@@ -288,6 +296,14 @@
       {
         "title": "Caddy release policy (vendor)",
         "url": "https://github.com/caddyserver/caddy/security"
+      },
+      {
+        "title": "Caddy 2.11.9 stable release",
+        "url": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9"
+      },
+      {
+        "title": "Docker Official Image tags for caddy",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/caddy"
       }
     ]
   },
@@ -307,6 +323,10 @@
       {
         "title": "ClickHouse security policy: supported versions",
         "url": "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md"
+      },
+      {
+        "title": "Docker Official Image tags for clickhouse",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/clickhouse"
       }
     ]
   },
@@ -331,6 +351,10 @@
       {
         "title": "Couchbase enterprise software support policy",
         "url": "https://www.couchbase.com/support-policy/enterprise-software/"
+      },
+      {
+        "title": "Docker Official Image tags for couchbase",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/couchbase"
       }
     ]
   },
@@ -350,6 +374,14 @@
       {
         "title": "Apache CouchDB security policy",
         "url": "https://docs.couchdb.org/en/stable/cve/index.html"
+      },
+      {
+        "title": "Apache CouchDB current downloads",
+        "url": "https://couchdb.apache.org/"
+      },
+      {
+        "title": "Docker Official Image tags for couchdb",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/couchdb"
       }
     ]
   },
@@ -374,6 +406,81 @@
       {
         "title": "Debian Releases",
         "url": "https://www.debian.org/releases/"
+      },
+      {
+        "title": "Docker Official Image tags for debian",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/debian"
+      }
+    ]
+  },
+  {
+    "id": "container.debian.eol-12",
+    "title": "Debian 12 image long-term support ends on June 30, 2028",
+    "summary": "The Debian 12 Official Image uses the Bookworm release line. The Debian project schedules the end of Bookworm long-term support for June 30, 2028.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/debian",
+    "vers": "vers:semver/>=12.0.0|<13.0.0",
+    "deadline": "2028-06-30",
+    "url": "/rules/container.debian.eol-12.html",
+    "sources": [
+      {
+        "title": "Debian Bookworm release information",
+        "url": "https://www.debian.org/releases/bookworm/"
+      },
+      {
+        "title": "Docker Official Images Debian library definition",
+        "url": "https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian"
+      }
+    ]
+  },
+  {
+    "id": "container.debian.extended-support-10",
+    "title": "Debian image release line 10 Extended Long Term Support ends on 2029-06-30",
+    "summary": "Debian 10 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2029-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/debian",
+    "vers": "vers:semver/>=10.0.0|<11.0.0",
+    "deadline": "2029-06-30",
+    "replacement": "A debian image on a supported release line",
+    "url": "/rules/container.debian.extended-support-10.html",
+    "sources": [
+      {
+        "title": "Debian Extended LTS",
+        "url": "https://wiki.debian.org/LTS/Extended"
+      },
+      {
+        "title": "Debian 13 lifecycle and release notes",
+        "url": "https://www.debian.org/releases/trixie/"
+      },
+      {
+        "title": "Docker Official Image tags for Debian",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/debian"
+      }
+    ]
+  },
+  {
+    "id": "container.debian.extended-support-11",
+    "title": "Debian image release line 11 Extended Long Term Support ends on 2031-06-30",
+    "summary": "Debian 11 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2031-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/debian",
+    "vers": "vers:semver/>=11.0.0|<12.0.0",
+    "deadline": "2031-06-30",
+    "replacement": "A debian image on a supported release line",
+    "url": "/rules/container.debian.extended-support-11.html",
+    "sources": [
+      {
+        "title": "Debian Extended LTS",
+        "url": "https://wiki.debian.org/LTS/Extended"
       }
     ]
   },
@@ -440,6 +547,10 @@
       {
         "title": "Drupal release policy (vendor)",
         "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule"
+      },
+      {
+        "title": "Docker Official Image tags for drupal",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/drupal"
       }
     ]
   },
@@ -460,6 +571,29 @@
       {
         "title": "Go release policy (vendor)",
         "url": "https://go.dev/doc/devel/release#policy"
+      },
+      {
+        "title": "Docker Official Image tags for golang",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/golang"
+      }
+    ]
+  },
+  {
+    "id": "container.host-alpine.end-of-support-3.21",
+    "title": "Alpine Linux 3.21 main repository support ended",
+    "summary": "The Alpine release schedule gives 2026-11-01 as the end of regular support for the main repository on the 3.21 branch. The community repository follows a separate support window.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "container",
+    "purl": "pkg:generic/alpine",
+    "vers": "vers:semver/>=3.21.0|<3.22.0",
+    "deadline": "2026-11-01",
+    "url": "/rules/container.host-alpine.end-of-support-3.21.html",
+    "sources": [
+      {
+        "title": "Alpine release branches",
+        "url": "https://alpinelinux.org/releases/"
       }
     ]
   },
@@ -480,6 +614,82 @@
       {
         "title": "Alpine Linux releases",
         "url": "https://alpinelinux.org/releases/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-alpine.eol-3.22",
+    "title": "Alpine 3.22 main support ends",
+    "summary": "Alpine ends regular 3.22 main repository support on 2027-05-01.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/alpine",
+    "vers": "vers:semver/>=3.22.0|<3.23.0",
+    "deadline": "2027-05-01",
+    "url": "/rules/container.host-alpine.eol-3.22.html",
+    "sources": [
+      {
+        "title": "Alpine release branches",
+        "url": "https://alpinelinux.org/releases/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-alpine.eol-3.23",
+    "title": "Alpine 3.23 main support ends",
+    "summary": "Alpine ends regular 3.23 main repository support on 2027-11-01.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/alpine",
+    "vers": "vers:semver/>=3.23.0|<3.24.0",
+    "deadline": "2027-11-01",
+    "url": "/rules/container.host-alpine.eol-3.23.html",
+    "sources": [
+      {
+        "title": "Alpine release branches",
+        "url": "https://alpinelinux.org/releases/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-alpine.eol-3.24",
+    "title": "Alpine 3.24 main support ends",
+    "summary": "Alpine ends regular 3.24 main repository support on 2028-06-01.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/alpine",
+    "vers": "vers:semver/>=3.24.0|<3.25.0",
+    "deadline": "2028-06-01",
+    "url": "/rules/container.host-alpine.eol-3.24.html",
+    "sources": [
+      {
+        "title": "Alpine release branches",
+        "url": "https://alpinelinux.org/releases/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-amazon-linux.end-of-active-support-2023",
+    "title": "Amazon Linux 2023 standard support ends",
+    "summary": "AWS ends standard support on 2027-06-30. Maintenance provides security updates and critical bug fixes.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:generic/amzn",
+    "vers": "vers:semver/>=2023.0.0|<2024.0.0",
+    "deadline": "2027-06-30",
+    "url": "/rules/container.host-amazon-linux.end-of-active-support-2023.html",
+    "sources": [
+      {
+        "title": "Amazon Linux 2023 release cadence",
+        "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html"
       }
     ]
   },
@@ -508,6 +718,25 @@
     ]
   },
   {
+    "id": "container.host-amazon-linux.eol-2023",
+    "title": "Amazon Linux 2023 maintenance ends",
+    "summary": "AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/amzn",
+    "vers": "vers:semver/>=2023.0.0|<2024.0.0",
+    "deadline": "2029-06-30",
+    "url": "/rules/container.host-amazon-linux.eol-2023.html",
+    "sources": [
+      {
+        "title": "Amazon Linux 2023 release cadence",
+        "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html"
+      }
+    ]
+  },
+  {
     "id": "container.host-centos.eol-8-and-older",
     "title": "CentOS Linux 8 and older are end-of-life",
     "summary": "CentOS Linux 8 reached end of life on 2021-12-31 and CentOS Linux 7 on 2024-06-30, so neither receives fixes. CentOS Stream 9 and 10 follow a different lifecycle and are not covered by this rule.",
@@ -524,6 +753,33 @@
       {
         "title": "CentOS Linux",
         "url": "https://www.centos.org/centos-linux/"
+      },
+      {
+        "title": "CentOS Stream releases",
+        "url": "https://www.centos.org/centos-stream/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-debian.end-of-active-support-12",
+    "title": "Debian 12 full support ended",
+    "summary": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:generic/debian",
+    "vers": "vers:semver/>=12.0.0|<13.0.0",
+    "deadline": "2026-07-11",
+    "url": "/rules/container.host-debian.end-of-active-support-12.html",
+    "sources": [
+      {
+        "title": "Debian Releases",
+        "url": "https://www.debian.org/releases/"
+      },
+      {
+        "title": "Updated Debian 12: 12.15 released",
+        "url": "https://www.debian.org/News/2026/2026071102"
       }
     ]
   },
@@ -548,6 +804,73 @@
       {
         "title": "Debian Long Term Support",
         "url": "https://wiki.debian.org/LTS"
+      },
+      {
+        "title": "Debian 13 lifecycle and release notes",
+        "url": "https://www.debian.org/releases/trixie/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-debian.eol-12",
+    "title": "Debian 12 long-term support ends on June 30, 2028",
+    "summary": "The Debian project schedules the end of Bookworm long-term support for June 30, 2028. During LTS, Debian covers only i386, amd64, armhf, arm64 and ppc64el.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/debian",
+    "vers": "vers:semver/>=12.0.0|<13.0.0",
+    "deadline": "2028-06-30",
+    "url": "/rules/container.host-debian.eol-12.html",
+    "sources": [
+      {
+        "title": "Debian Bookworm release information",
+        "url": "https://www.debian.org/releases/bookworm/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-debian.extended-support-10",
+    "title": "Debian 10 Extended Long Term Support ends on 2029-06-30",
+    "summary": "Debian 10 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2029-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:generic/debian",
+    "vers": "vers:semver/>=10.0.0|<11.0.0",
+    "deadline": "2029-06-30",
+    "replacement": "Debian 12 or 13",
+    "url": "/rules/container.host-debian.extended-support-10.html",
+    "sources": [
+      {
+        "title": "Debian Extended LTS",
+        "url": "https://wiki.debian.org/LTS/Extended"
+      },
+      {
+        "title": "Debian 13 lifecycle and release notes",
+        "url": "https://www.debian.org/releases/trixie/"
+      }
+    ]
+  },
+  {
+    "id": "container.host-debian.extended-support-11",
+    "title": "Debian 11 Extended Long Term Support ends on 2031-06-30",
+    "summary": "Debian 11 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2031-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/debian",
+    "vers": "vers:semver/>=11.0.0|<12.0.0",
+    "deadline": "2031-06-30",
+    "replacement": "Debian 12 or 13",
+    "url": "/rules/container.host-debian.extended-support-11.html",
+    "sources": [
+      {
+        "title": "Debian Extended LTS",
+        "url": "https://wiki.debian.org/LTS/Extended"
       }
     ]
   },
@@ -572,6 +895,34 @@
       {
         "title": "Red Hat product life cycles",
         "url": "https://access.redhat.com/product-life-cycles"
+      },
+      {
+        "title": "Red Hat Enterprise Linux lifecycle",
+        "url": "https://access.redhat.com/support/policy/updates/errata"
+      },
+      {
+        "title": "RHEL 8.10 supported upgrade paths",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview"
+      }
+    ]
+  },
+  {
+    "id": "container.host-rhel.extended-support-7",
+    "title": "Red Hat Enterprise Linux 7 Extended Life Cycle Support ends on 2029-05-31",
+    "summary": "RHEL 7 Extended Life Cycle Support (ELS) add-on provides security maintenance through 2029-05-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:generic/rhel",
+    "vers": "vers:semver/>=7.0.0|<8.0.0",
+    "deadline": "2029-05-31",
+    "replacement": "RHEL 8, 9, or 10",
+    "url": "/rules/container.host-rhel.extended-support-7.html",
+    "sources": [
+      {
+        "title": "Red Hat product life cycles",
+        "url": "https://access.redhat.com/support/policy/updates/errata"
       }
     ]
   },
@@ -620,6 +971,46 @@
     ]
   },
   {
+    "id": "container.host-ubuntu.extended-support-20.04",
+    "title": "Ubuntu 20.04 LTS extended support ends on 2035-05-31",
+    "summary": "Ubuntu 20.04 LTS receives Extended Security Maintenance through May 2030 and Legacy add-on coverage through May 2035 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:generic/ubuntu",
+    "vers": "vers:semver/>=20.0.0|<20.10.0",
+    "deadline": "2035-05-31",
+    "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
+    "url": "/rules/container.host-ubuntu.extended-support-20.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
+    "id": "container.host-ubuntu.extended-support-22.04",
+    "title": "Ubuntu 22.04 LTS extended support ends on 2037-05-31",
+    "summary": "Ubuntu 22.04 LTS receives Extended Security Maintenance through May 2032 and Legacy add-on coverage through May 2037 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:generic/ubuntu",
+    "vers": "vers:semver/>=22.0.0|<22.10.0",
+    "deadline": "2037-05-31",
+    "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
+    "url": "/rules/container.host-ubuntu.extended-support-22.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
     "id": "container.mariadb.eol-10.10-and-older",
     "title": "MariaDB image release lines 10.10 and older are end-of-life",
     "summary": "These MariaDB release lines no longer receive fixes from the vendor.",
@@ -636,13 +1027,17 @@
       {
         "title": "MariaDB release policy (vendor)",
         "url": "https://mariadb.org/about/#maintenance-policy"
+      },
+      {
+        "title": "Docker Official Image tags for mariadb",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/mariadb"
       }
     ]
   },
   {
     "id": "container.mysql.eol-8.0-and-older",
     "title": "MySQL image release lines 8.0 and older are past end-of-life",
-    "summary": "Oracle lists MySQL 8.0 and 5.7 as covered only by Sustaining Support, which means no new fixes. The mysql.com end-of-life notice refuses automated requests (HTTP 403), so it can only be reviewed by hand.",
+    "summary": "Oracle moved the listed MySQL release lines to Sustaining Support, which does not include new fixes or security updates.",
     "event": "end-of-life",
     "status": "End of life",
     "severity": "high",
@@ -656,6 +1051,10 @@
       {
         "title": "MySQL end-of-life notice",
         "url": "https://www.mysql.com/support/eol-notice.html"
+      },
+      {
+        "title": "Docker Official Image tags for mysql",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/mysql"
       }
     ]
   },
@@ -680,6 +1079,10 @@
       {
         "title": "Node.js Release Working Group schedule",
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+      },
+      {
+        "title": "Docker Official Image tags for node",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/node"
       }
     ]
   },
@@ -704,6 +1107,10 @@
       {
         "title": "Node.js Release Working Group schedule",
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+      },
+      {
+        "title": "Docker Official Image tags for node",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/node"
       }
     ]
   },
@@ -723,6 +1130,10 @@
       {
         "title": "phpMyAdmin downloads and version support policy",
         "url": "https://www.phpmyadmin.net/downloads/"
+      },
+      {
+        "title": "Docker Official Image tags for phpmyadmin",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/phpmyadmin"
       }
     ]
   },
@@ -743,6 +1154,10 @@
       {
         "title": "PostgreSQL versioning policy",
         "url": "https://www.postgresql.org/support/versioning/"
+      },
+      {
+        "title": "Docker Official Image tags for PostgreSQL",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/postgres"
       }
     ]
   },
@@ -763,6 +1178,10 @@
       {
         "title": "PostgreSQL release policy (vendor)",
         "url": "https://www.postgresql.org/support/versioning/"
+      },
+      {
+        "title": "Docker Official Image tags for PostgreSQL",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/postgres"
       }
     ]
   },
@@ -787,6 +1206,10 @@
       {
         "title": "Python release cycle (machine-readable)",
         "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "Docker Official Image tags for python",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/python"
       }
     ]
   },
@@ -811,6 +1234,10 @@
       {
         "title": "Python release cycle (machine-readable)",
         "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "Docker Official Image tags for python",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/python"
       }
     ]
   },
@@ -831,6 +1258,10 @@
       {
         "title": "Redis release policy (vendor)",
         "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      },
+      {
+        "title": "Docker Official Image tags for redis",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/redis"
       }
     ]
   },
@@ -851,6 +1282,10 @@
       {
         "title": "Redis release policy (vendor)",
         "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      },
+      {
+        "title": "Docker Official Image tags for redis",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/redis"
       }
     ]
   },
@@ -871,6 +1306,10 @@
       {
         "title": "Ruby maintenance branches",
         "url": "https://www.ruby-lang.org/en/downloads/branches/"
+      },
+      {
+        "title": "Docker Official Image tags for ruby",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/ruby"
       }
     ]
   },
@@ -891,6 +1330,10 @@
       {
         "title": "Ruby maintenance branches",
         "url": "https://www.ruby-lang.org/en/downloads/branches/"
+      },
+      {
+        "title": "Docker Official Image tags for ruby",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/ruby"
       }
     ]
   },
@@ -911,6 +1354,10 @@
       {
         "title": "Traefik release policy (vendor)",
         "url": "https://doc.traefik.io/traefik/deprecation/releases"
+      },
+      {
+        "title": "Docker Official Image tags for traefik",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/traefik"
       }
     ]
   },
@@ -931,6 +1378,10 @@
       {
         "title": "Ubuntu release cycle",
         "url": "https://ubuntu.com/about/release-cycle"
+      },
+      {
+        "title": "Docker Official Image tags for ubuntu",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu"
       }
     ]
   },
@@ -947,6 +1398,134 @@
     "deadline": "2027-06-01",
     "replacement": "An ubuntu image on a later supported release line",
     "url": "/rules/container.ubuntu.eol-22.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      },
+      {
+        "title": "Docker Official Image tags for ubuntu",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-14.04",
+    "title": "Ubuntu image release line 14.04 reached extended support end-of-life on 2029-05-31",
+    "summary": "Ubuntu 14.04 LTS receives Legacy add-on coverage through May 2029 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "high",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=14.0.0|<14.10.0",
+    "deadline": "2029-05-31",
+    "replacement": "An ubuntu image on a supported release line",
+    "url": "/rules/container.ubuntu.extended-support-14.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      },
+      {
+        "title": "Docker Official Image tags for Ubuntu",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-16.04",
+    "title": "Ubuntu image release line 16.04 reaches extended support end-of-life on 2031-05-31",
+    "summary": "Ubuntu 16.04 LTS receives Extended Security Maintenance through May 2026 and Legacy add-on coverage through May 2031 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=16.0.0|<16.10.0",
+    "deadline": "2031-05-31",
+    "replacement": "An ubuntu image on a supported release line",
+    "url": "/rules/container.ubuntu.extended-support-16.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-18.04",
+    "title": "Ubuntu image release line 18.04 reaches extended support end-of-life on 2033-05-31",
+    "summary": "Ubuntu 18.04 LTS receives Extended Security Maintenance through May 2028 and Legacy add-on coverage through May 2033 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=18.0.0|<18.10.0",
+    "deadline": "2033-05-31",
+    "replacement": "An ubuntu image on a supported release line",
+    "url": "/rules/container.ubuntu.extended-support-18.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-20.04",
+    "title": "Ubuntu image release line 20.04 reaches extended support end-of-life on 2035-05-31",
+    "summary": "Ubuntu 20.04 LTS receives Extended Security Maintenance through May 2030 and Legacy add-on coverage through May 2035 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=20.0.0|<20.10.0",
+    "deadline": "2035-05-31",
+    "replacement": "An ubuntu image on a supported release line",
+    "url": "/rules/container.ubuntu.extended-support-20.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-22.04",
+    "title": "Ubuntu image release line 22.04 reaches extended support end-of-life on 2037-05-31",
+    "summary": "Ubuntu 22.04 LTS receives Extended Security Maintenance through May 2032 and Legacy add-on coverage through May 2037 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=22.0.0|<22.10.0",
+    "deadline": "2037-05-31",
+    "replacement": "An ubuntu image on a later supported release line",
+    "url": "/rules/container.ubuntu.extended-support-22.04.html",
+    "sources": [
+      {
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  {
+    "id": "container.ubuntu.extended-support-24.04",
+    "title": "Ubuntu image release line 24.04 reaches extended support end-of-life on 2039-05-31",
+    "summary": "Ubuntu 24.04 LTS receives Extended Security Maintenance through May 2034 and Legacy add-on coverage through May 2039 via Ubuntu Pro.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "container",
+    "purl": "pkg:docker/library/ubuntu",
+    "vers": "vers:semver/>=24.0.0|<24.10.0",
+    "deadline": "2039-05-31",
+    "replacement": "An ubuntu image on a later supported release line",
+    "url": "/rules/container.ubuntu.extended-support-24.04.html",
     "sources": [
       {
         "title": "Ubuntu release cycle",
@@ -971,6 +1550,10 @@
       {
         "title": "Apache ZooKeeper release policy (vendor)",
         "url": "https://zookeeper.apache.org/releases/"
+      },
+      {
+        "title": "Docker Official Image tags for zookeeper",
+        "url": "https://github.com/docker-library/official-images/blob/master/library/zookeeper"
       }
     ]
   },
@@ -1139,7 +1722,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/<3.0.0",
     "deadline": "2023-05-10",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-2-and-older.html",
     "sources": [
       {
@@ -1163,7 +1746,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.0.0|<3.1.0",
     "deadline": "2023-08-16",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.0.html",
     "sources": [
       {
@@ -1187,7 +1770,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.1.0|<3.2.0",
     "deadline": "2023-12-06",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.1.html",
     "sources": [
       {
@@ -1211,7 +1794,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.10.0|<3.11.0",
     "deadline": "2026-02-11",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.10.html",
     "sources": [
       {
@@ -1235,7 +1818,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.11.0|<3.12.0",
     "deadline": "2026-05-18",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.11.html",
     "sources": [
       {
@@ -1259,7 +1842,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.12.0|<3.13.0",
     "deadline": "2026-08-12",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.12.html",
     "sources": [
       {
@@ -1283,7 +1866,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.2.0|<3.3.0",
     "deadline": "2024-02-15",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.2.html",
     "sources": [
       {
@@ -1307,7 +1890,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.3.0|<3.4.0",
     "deadline": "2024-05-14",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.3.html",
     "sources": [
       {
@@ -1331,7 +1914,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.4.0|<3.5.0",
     "deadline": "2024-08-07",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.4.html",
     "sources": [
       {
@@ -1355,7 +1938,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.5.0|<3.6.0",
     "deadline": "2024-12-11",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.5.html",
     "sources": [
       {
@@ -1379,7 +1962,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.6.0|<3.7.0",
     "deadline": "2025-02-12",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.6.html",
     "sources": [
       {
@@ -1403,7 +1986,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.7.0|<3.8.0",
     "deadline": "2025-05-14",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.7.html",
     "sources": [
       {
@@ -1427,7 +2010,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.8.0|<3.9.0",
     "deadline": "2025-08-13",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.8.html",
     "sources": [
       {
@@ -1451,7 +2034,7 @@
     "purl": "pkg:generic/dart",
     "vers": "vers:semver/>=3.9.0|<3.10.0",
     "deadline": "2025-11-12",
-    "replacement": "Dart 3.13 or later",
+    "replacement": "Dart 3.14 or later",
     "url": "/rules/dart.sdk.end-of-support-3.9.html",
     "sources": [
       {
@@ -1729,6 +2312,29 @@
     ]
   },
   {
+    "id": "database.aws-rds-postgres.end-of-extended-support-15",
+    "title": "RDS for PostgreSQL 15 Extended Support ends on 2031-02-28",
+    "summary": "AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 2028-03-01 through 2031-02-28 at the major engine version level. AWS has yet to designate a PostgreSQL 15 minor release as eligible.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "low",
+    "ecosystem": "database",
+    "purl": "pkg:generic/aws-rds/postgres",
+    "vers": "vers:intdot/>=15|<16",
+    "deadline": "2031-02-28",
+    "url": "/rules/database.aws-rds-postgres.end-of-extended-support-15.html",
+    "sources": [
+      {
+        "title": "Release calendars for Amazon RDS for PostgreSQL",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+      },
+      {
+        "title": "Amazon RDS Extended Support with Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html"
+      }
+    ]
+  },
+  {
     "id": "database.aws-rds-postgres.end-of-support-10",
     "title": "RDS for PostgreSQL 10 is past end of standard support",
     "summary": "AWS ended standard support for RDS for PostgreSQL 10 in April 2023 (AWS publishes only the month). RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes. Upgrade to PostgreSQL 15 or later.",
@@ -1868,6 +2474,25 @@
       {
         "title": "Using Amazon RDS Extended Support",
         "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html"
+      }
+    ]
+  },
+  {
+    "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
+    "title": "RDS for PostgreSQL 15 standard support ends on 2028-02-29",
+    "summary": "AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major engine version. Individual minor releases can lose standard support earlier.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "database",
+    "purl": "pkg:generic/aws-rds/postgres",
+    "vers": "vers:intdot/>=15|<16",
+    "deadline": "2028-02-29",
+    "url": "/rules/database.aws-rds-postgres.scheduled-end-of-support-15.html",
+    "sources": [
+      {
+        "title": "Release calendars for Amazon RDS for PostgreSQL",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     ]
   },
@@ -2516,6 +3141,10 @@
       {
         "title": "endoflife.date: MySQL",
         "url": "https://endoflife.date/mysql"
+      },
+      {
+        "title": "MySQL release retirement and upgrade notices",
+        "url": "https://www.mysql.com/support/eol-notice.html"
       }
     ]
   },
@@ -2540,6 +3169,10 @@
       {
         "title": "endoflife.date: MySQL",
         "url": "https://endoflife.date/mysql"
+      },
+      {
+        "title": "MySQL release retirement and upgrade notices",
+        "url": "https://www.mysql.com/support/eol-notice.html"
       }
     ]
   },
@@ -2637,17 +3270,36 @@
   },
   {
     "id": "database.postgresql.end-of-life-14",
-    "title": "PostgreSQL 14 reaches the end of its support on 2026-11-12",
-    "summary": "The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes. A database image tag or managed engine_version on this line will then run unsupported software.",
-    "event": "scheduled-end-of-life",
-    "status": "Scheduled end of life",
-    "severity": "low",
+    "title": "PostgreSQL 14 is end-of-life",
+    "summary": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
+    "event": "end-of-life",
+    "status": "End of life",
+    "severity": "high",
     "ecosystem": "database",
     "purl": "pkg:generic/postgresql",
     "vers": "vers:semver/>=14.0.0|<15.0.0",
     "deadline": "2026-11-12",
     "replacement": "PostgreSQL 16 or later",
     "url": "/rules/database.postgresql.end-of-life-14.html",
+    "sources": [
+      {
+        "title": "PostgreSQL versioning policy",
+        "url": "https://www.postgresql.org/support/versioning/"
+      }
+    ]
+  },
+  {
+    "id": "database.postgresql.end-of-life-15",
+    "title": "PostgreSQL 15 reaches end of life on 2027-11-11",
+    "summary": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "database",
+    "purl": "pkg:generic/postgresql",
+    "vers": "vers:semver/>=15.0.0|<16.0.0",
+    "deadline": "2027-11-11",
+    "url": "/rules/database.postgresql.end-of-life-15.html",
     "sources": [
       {
         "title": "PostgreSQL versioning policy",
@@ -2744,12 +3396,16 @@
     "purl": "pkg:generic/bun",
     "vers": "vers:semver/>=0.1.0|<1.0.0",
     "deadline": "2023-09-08",
-    "replacement": "Bun 1.1 or later",
+    "replacement": "Bun 1.4.5 or the current stable release",
     "url": "/rules/deno.bun.runtime.eol-0.x.html",
     "sources": [
       {
         "title": "Bun 1.0.0 Release",
         "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0"
+      },
+      {
+        "title": "Bun v1.4.5 security release",
+        "url": "https://bun.com/blog/release-notes/bun-v1.4.5"
       }
     ]
   },
@@ -2764,12 +3420,16 @@
     "purl": "pkg:generic/bun",
     "vers": "vers:semver/>=1.0.0|<1.1.0",
     "deadline": "2024-04-01",
-    "replacement": "Bun 1.1 or later",
+    "replacement": "Bun 1.4.5 or the current stable release",
     "url": "/rules/deno.bun.runtime.eol-1.0.html",
     "sources": [
       {
         "title": "Bun 1.1.0 Release",
         "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0"
+      },
+      {
+        "title": "Bun v1.4.5 security release",
+        "url": "https://bun.com/blog/release-notes/bun-v1.4.5"
       }
     ]
   },
@@ -2790,6 +3450,10 @@
       {
         "title": "Deno 1.0.0 Release",
         "url": "https://github.com/denoland/deno/releases/tag/v1.0.0"
+      },
+      {
+        "title": "Deno release channels and LTS maintenance",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
       }
     ]
   },
@@ -2810,6 +3474,151 @@
       {
         "title": "Deno 2.0.0 Release",
         "url": "https://github.com/denoland/deno/releases/tag/v2.0.0"
+      },
+      {
+        "title": "Deno release channels and LTS maintenance",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
+      }
+    ]
+  },
+  {
+    "id": "deno.runtime.lts-2-1.end-of-support",
+    "title": "Deno LTS 2.1 is no longer maintained",
+    "summary": "The Deno LTS table lists maintenance for the 2.1 LTS line ending on 2025-04-30. That LTS line no longer receives backported security or critical bug fixes.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "deno",
+    "purl": "pkg:generic/deno",
+    "vers": "vers:semver/>=2.1.0|<2.2.0",
+    "deadline": "2025-04-30",
+    "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
+    "url": "/rules/deno.runtime.lts-2-1.end-of-support.html",
+    "sources": [
+      {
+        "title": "Deno stability and releases (LTS)",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
+      }
+    ]
+  },
+  {
+    "id": "deno.runtime.lts-2-2.end-of-support",
+    "title": "Deno LTS 2.2 is no longer maintained",
+    "summary": "The Deno LTS table lists maintenance for the 2.2 LTS line ending on 2025-10-31. That LTS line no longer receives backported security or critical bug fixes.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "deno",
+    "purl": "pkg:generic/deno",
+    "vers": "vers:semver/>=2.2.0|<2.3.0",
+    "deadline": "2025-10-31",
+    "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
+    "url": "/rules/deno.runtime.lts-2-2.end-of-support.html",
+    "sources": [
+      {
+        "title": "Deno stability and releases (LTS)",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
+      }
+    ]
+  },
+  {
+    "id": "deno.runtime.lts-2-5.end-of-support",
+    "title": "Deno LTS 2.5 is no longer maintained",
+    "summary": "The Deno LTS table lists maintenance for the 2.5 LTS line ending on 2026-04-30. That LTS line no longer receives backported security or critical bug fixes.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "deno",
+    "purl": "pkg:generic/deno",
+    "vers": "vers:semver/>=2.5.0|<2.6.0",
+    "deadline": "2026-04-30",
+    "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
+    "url": "/rules/deno.runtime.lts-2-5.end-of-support.html",
+    "sources": [
+      {
+        "title": "Deno stability and releases (LTS)",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
+      }
+    ]
+  },
+  {
+    "id": "deno.runtime.lts-2-9.scheduled-end-of-support",
+    "title": "Deno LTS 2.9 maintenance ends on 2027-01-31",
+    "summary": "The Deno LTS table schedules maintenance for the 2.9 LTS line, starting at 2.9.3, through 2027-01-31. After that date the LTS channel moves on and 2.9 no longer receives LTS backports.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "deno",
+    "purl": "pkg:generic/deno",
+    "vers": "vers:semver/>=2.9.3|<2.10.0",
+    "deadline": "2027-01-31",
+    "replacement": "The next Deno LTS line or current stable",
+    "url": "/rules/deno.runtime.lts-2-9.scheduled-end-of-support.html",
+    "sources": [
+      {
+        "title": "Deno stability and releases (LTS)",
+        "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.api.binaryformatter.deprecated",
+    "title": "BinaryFormatter serialization methods are obsolete",
+    "summary": ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "medium",
+    "ecosystem": "dotnet",
+    "purl": "pkg:generic/dotnet",
+    "vers": "vers:semver/>=5.0.0|<9.0.0",
+    "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+    "url": "/rules/dotnet.api.binaryformatter.deprecated.html",
+    "sources": [
+      {
+        "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.api.binaryformatter.removed",
+    "title": "The in-box BinaryFormatter implementation is removed",
+    "summary": "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "high",
+    "ecosystem": "dotnet",
+    "purl": "pkg:generic/dotnet",
+    "vers": "vers:semver/>=9.0.0",
+    "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+    "url": "/rules/dotnet.api.binaryformatter.removed.html",
+    "sources": [
+      {
+        "title": "In-box BinaryFormatter implementation removed and always throws",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.package.microsoft-aspnet-mvc.end-of-support-4",
+    "title": "Microsoft ASP.NET MVC 4 reached end of support",
+    "summary": "The official ASP.NET support policy lists 2019-07-01 as the end of support for ASP.NET MVC 4. The NuGet Gallery publishes the MVC 4 runtime assemblies under Microsoft.AspNet.Mvc.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "dotnet",
+    "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+    "vers": "vers:nuget/>=4.0.0|<5.0.0-0",
+    "deadline": "2019-07-01",
+    "url": "/rules/dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html",
+    "sources": [
+      {
+        "title": "ASP.NET official support policy",
+        "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet"
+      },
+      {
+        "title": "Microsoft.AspNet.Mvc 4.0.20710 on the NuGet Gallery",
+        "url": "https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710"
       }
     ]
   },
@@ -2886,6 +3695,52 @@
     ]
   },
   {
+    "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0",
+    "title": "EF Core 8.0 reached end of support",
+    "summary": "Microsoft lists 2026-11-10 as the last supported day for the stable EF Core 8.0 release line.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "dotnet",
+    "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+    "vers": "vers:nuget/>=8.0.0|<8.1.0-0",
+    "deadline": "2026-11-10",
+    "url": "/rules/dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html",
+    "sources": [
+      {
+        "title": "EF Core releases and planning",
+        "url": "https://learn.microsoft.com/en-us/ef/core/what-is-new/"
+      },
+      {
+        "title": "Microsoft.EntityFrameworkCore 8.0.23 on the NuGet Gallery",
+        "url": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/8.0.23"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0",
+    "title": "EF Core 9.0 reached end of support",
+    "summary": "Microsoft lists 2026-11-10 as the last supported day for the stable EF Core 9.0 release line.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "dotnet",
+    "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+    "vers": "vers:nuget/>=9.0.0|<9.1.0-0",
+    "deadline": "2026-11-10",
+    "url": "/rules/dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html",
+    "sources": [
+      {
+        "title": "EF Core releases and planning",
+        "url": "https://learn.microsoft.com/en-us/ef/core/what-is-new/"
+      },
+      {
+        "title": "Microsoft.EntityFrameworkCore 9.0.12 on the NuGet Gallery",
+        "url": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/9.0.12"
+      }
+    ]
+  },
+  {
     "id": "dotnet.package.windowsazure-storage.deprecated",
     "title": "WindowsAzure.Storage is deprecated on NuGet",
     "summary": "Microsoft marked every version of WindowsAzure.Storage as deprecated (reason: Legacy) because the package has been obsolete since 2023-03-31 and is no longer maintained or monitored. The deprecation names Azure.Storage.Common as the replacement.",
@@ -2958,6 +3813,46 @@
       {
         "title": ".NET releases index (channel, support phase, end-of-life date)",
         "url": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.runtime.end-of-support-10.0",
+    "title": ".NET 10 reaches end of support on 2028-11-14",
+    "summary": ".NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "dotnet",
+    "purl": "pkg:generic/dotnet",
+    "vers": "vers:semver/>=10.0.0|<10.1.0",
+    "deadline": "2028-11-14",
+    "replacement": ".NET 10 (LTS), or the newest supported LTS release",
+    "url": "/rules/dotnet.runtime.end-of-support-10.0.html",
+    "sources": [
+      {
+        "title": ".NET and .NET Core official support policy",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      }
+    ]
+  },
+  {
+    "id": "dotnet.runtime.end-of-support-11.0",
+    "title": ".NET 11 reaches end of support on 2028-11-14",
+    "summary": ".NET 11 (Standard Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "dotnet",
+    "purl": "pkg:generic/dotnet",
+    "vers": "vers:semver/>=11.0.0|<11.1.0",
+    "deadline": "2028-11-14",
+    "replacement": ".NET 10 (LTS), or the newest supported LTS release",
+    "url": "/rules/dotnet.runtime.end-of-support-11.0.html",
+    "sources": [
+      {
+        "title": ".NET and .NET Core official support policy",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
       }
     ]
   },
@@ -3345,6 +4240,134 @@
     ]
   },
   {
+    "id": "github-actions.add-to-project.node16",
+    "title": "Unsupported actions/add-to-project Node.js 16 runtime",
+    "summary": "Versions 0.0.1 through 0.5.0 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/add-to-project",
+    "vers": "vers:semver/>=0.0.1|<0.6.0",
+    "deadline": "2024-11-12",
+    "replacement": "actions/add-to-project@v2 or later",
+    "url": "/rules/github-actions.add-to-project.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "actions/add-to-project v0.0.1 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v0.0.1/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v0.5.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v0.5.0/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v0.6.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v2.0.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.add-to-project.node20",
+    "title": "Unsupported actions/add-to-project Node.js 20 runtime",
+    "summary": "The published 0.6.x and 1.x releases declare Node.js 20. GitHub removed that runtime from Actions runners on 2026-09-23.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/add-to-project",
+    "vers": "vers:semver/>=0.6.0|<2.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "actions/add-to-project@v2 or later",
+    "url": "/rules/github-actions.add-to-project.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/add-to-project v0.6.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v1.0.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v1.0.0/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v1.0.2 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v1.0.2/action.yml"
+      },
+      {
+        "title": "actions/add-to-project v2.0.0 action manifest",
+        "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.ai-inference.node20",
+    "title": "Unsupported actions/ai-inference runtime",
+    "summary": "v1, and the 0.x tags, set runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v2 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/ai-inference",
+    "vers": "vers:semver/<2.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "actions/ai-inference@v2 or later",
+    "url": "/rules/github-actions.ai-inference.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/ai-inference v1 action.yml",
+        "url": "https://github.com/actions/ai-inference/blob/v1/action.yml"
+      },
+      {
+        "title": "actions/ai-inference v2 action.yml",
+        "url": "https://github.com/actions/ai-inference/blob/v2/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.attest.node20",
+    "title": "Unsupported actions/attest runtime",
+    "summary": "v1 and v2 set runs.using to node20, as do the v0.1 tags. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v3 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/attest",
+    "vers": "vers:semver/<3.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "actions/attest@v3 or later",
+    "url": "/rules/github-actions.attest.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/attest v2 action.yml",
+        "url": "https://github.com/actions/attest/blob/v2/action.yml"
+      },
+      {
+        "title": "actions/attest v3 action.yml",
+        "url": "https://github.com/actions/attest/blob/v3/action.yml"
+      }
+    ]
+  },
+  {
     "id": "github-actions.bake-action.node20",
     "title": "Unsupported docker/bake-action runtime",
     "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
@@ -3395,13 +4418,13 @@
   {
     "id": "github-actions.cache.node20",
     "title": "Unsupported actions/cache runtime",
-    "summary": "This release uses a retired JavaScript runtime or cache service. Version 5 moved the action to Node.js 24.",
+    "summary": "v3 sets runs.using to node16 and v4 sets it to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v5 sets runs.using to node24.",
     "event": "end-of-support",
     "status": "End of support",
     "severity": "high",
     "ecosystem": "github-actions",
     "purl": "pkg:github/actions/cache",
-    "vers": "vers:semver/<5.0.0",
+    "vers": "vers:semver/>=3.0.0|<5.0.0",
     "deadline": "2026-09-23",
     "replacement": "actions/cache@v5 or later",
     "url": "/rules/github-actions.cache.node20.html",
@@ -3411,8 +4434,44 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
       },
       {
-        "title": "actions/cache runtime and service guidance",
-        "url": "https://github.com/actions/cache#whats-new"
+        "title": "actions/cache v3 action.yml",
+        "url": "https://github.com/actions/cache/blob/v3/action.yml"
+      },
+      {
+        "title": "actions/cache v4 action.yml",
+        "url": "https://github.com/actions/cache/blob/v4/action.yml"
+      },
+      {
+        "title": "actions/cache v5 action.yml",
+        "url": "https://github.com/actions/cache/blob/v5/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.cache.service-v1-v2",
+    "title": "Retired actions/cache service",
+    "summary": "v1 and v2 of the actions/cache service were retired on 2025-03-01. Brownouts ran on 2025-02-04, 2025-02-11, and 2025-02-18. This retirement does not affect GitHub Enterprise Server.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "critical",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/cache",
+    "vers": "vers:semver/<3.0.0",
+    "deadline": "2025-03-01",
+    "replacement": "actions/cache@v5 or later",
+    "url": "/rules/github-actions.cache.service-v1-v2.html",
+    "sources": [
+      {
+        "title": "Notice of upcoming deprecations and changes in GitHub Actions services",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/"
+      },
+      {
+        "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
+        "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/"
+      },
+      {
+        "title": "actions/cache v5.0.0 Node.js 24 action manifest",
+        "url": "https://github.com/actions/cache/blob/v5.0.0/action.yml"
       }
     ]
   },
@@ -3441,9 +4500,133 @@
     ]
   },
   {
+    "id": "github-actions.codeql-action.node12",
+    "title": "Unsupported github/codeql-action runtime",
+    "summary": "v1 of github/codeql-action/init, autobuild, analyze, and upload-sarif sets runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/github/codeql-action",
+    "vers": "vers:semver/<2.0.0",
+    "deadline": "2023-08-14",
+    "replacement": "github/codeql-action/{init,autobuild,analyze,upload-sarif}@v4 or later",
+    "url": "/rules/github-actions.codeql-action.node12.html",
+    "sources": [
+      {
+        "title": "Removal of Node12 from the Actions runner",
+        "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/"
+      },
+      {
+        "title": "github/codeql-action v1 init/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v1/init/action.yml"
+      },
+      {
+        "title": "github/codeql-action v1 autobuild/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v1/autobuild/action.yml"
+      },
+      {
+        "title": "github/codeql-action v1 analyze/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v1/analyze/action.yml"
+      },
+      {
+        "title": "github/codeql-action v1 upload-sarif/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v1/upload-sarif/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.codeql-action.node16",
+    "title": "Unsupported github/codeql-action runtime",
+    "summary": "v2 of github/codeql-action/init, autobuild, analyze, and upload-sarif sets runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/github/codeql-action",
+    "vers": "vers:semver/>=2.0.0|<3.0.0",
+    "deadline": "2024-11-12",
+    "replacement": "github/codeql-action/{init,autobuild,analyze,upload-sarif}@v4 or later",
+    "url": "/rules/github-actions.codeql-action.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "github/codeql-action v2 init/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v2/init/action.yml"
+      },
+      {
+        "title": "github/codeql-action v2 autobuild/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v2/autobuild/action.yml"
+      },
+      {
+        "title": "github/codeql-action v2 analyze/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v2/analyze/action.yml"
+      },
+      {
+        "title": "github/codeql-action v2 upload-sarif/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v2/upload-sarif/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.codeql-action.node20",
+    "title": "Unsupported github/codeql-action runtime",
+    "summary": "v3 of github/codeql-action/init, autobuild, analyze, and upload-sarif sets runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v4 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/github/codeql-action",
+    "vers": "vers:semver/>=3.0.0|<4.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "github/codeql-action/{init,autobuild,analyze,upload-sarif}@v4 or later",
+    "url": "/rules/github-actions.codeql-action.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "github/codeql-action v3 init/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v3/init/action.yml"
+      },
+      {
+        "title": "github/codeql-action v3 autobuild/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v3/autobuild/action.yml"
+      },
+      {
+        "title": "github/codeql-action v3 analyze/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v3/analyze/action.yml"
+      },
+      {
+        "title": "github/codeql-action v3 upload-sarif/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v3/upload-sarif/action.yml"
+      },
+      {
+        "title": "github/codeql-action v4 init/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v4/init/action.yml"
+      },
+      {
+        "title": "github/codeql-action v4 autobuild/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v4/autobuild/action.yml"
+      },
+      {
+        "title": "github/codeql-action v4 analyze/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v4/analyze/action.yml"
+      },
+      {
+        "title": "github/codeql-action v4 upload-sarif/action.yml",
+        "url": "https://github.com/github/codeql-action/blob/v4/upload-sarif/action.yml"
+      }
+    ]
+  },
+  {
     "id": "github-actions.configure-pages.node20",
     "title": "Unsupported actions/configure-pages runtime",
-    "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
+    "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. On GitHub.com, custom Pages workflows must use actions/upload-pages-artifact@v3 and actions/deploy-pages@v4 from 2025-01-30. That requirement does not affect GitHub Enterprise Server.",
     "event": "end-of-support",
     "status": "End of support",
     "severity": "high",
@@ -3461,6 +4644,10 @@
       {
         "title": "actions/configure-pages v6.0.0 release notes",
         "url": "https://github.com/actions/configure-pages/releases/tag/v6.0.0"
+      },
+      {
+        "title": "Deprecation notice: GitHub Pages actions to require artifacts actions v4 on GitHub.com",
+        "url": "https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/"
       }
     ]
   },
@@ -3489,9 +4676,141 @@
     ]
   },
   {
+    "id": "github-actions.delete-package-versions.node12",
+    "title": "Unsupported actions/delete-package-versions runtime",
+    "summary": "v1 and v2 set runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/delete-package-versions",
+    "vers": "vers:semver/<3.0.0",
+    "deadline": "2023-08-14",
+    "replacement": "No supported major of actions/delete-package-versions is published",
+    "url": "/rules/github-actions.delete-package-versions.node12.html",
+    "sources": [
+      {
+        "title": "Removal of Node12 from the Actions runner",
+        "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/"
+      },
+      {
+        "title": "actions/delete-package-versions v2 action.yml",
+        "url": "https://github.com/actions/delete-package-versions/blob/v2/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.delete-package-versions.node16",
+    "title": "Unsupported actions/delete-package-versions runtime",
+    "summary": "v3 and v4 set runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/delete-package-versions",
+    "vers": "vers:semver/>=3.0.0|<5.0.0",
+    "deadline": "2024-11-12",
+    "replacement": "No supported major of actions/delete-package-versions is published",
+    "url": "/rules/github-actions.delete-package-versions.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "actions/delete-package-versions v4 action.yml",
+        "url": "https://github.com/actions/delete-package-versions/blob/v4/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.delete-package-versions.node20",
+    "title": "Unsupported actions/delete-package-versions runtime",
+    "summary": "v5 sets runs.using to node20, and the default branch still does. GitHub removed Node.js 20 from Actions runners on 2026-09-23. No later major is published.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/delete-package-versions",
+    "vers": "vers:semver/>=5.0.0|<6.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "No supported major of actions/delete-package-versions is published",
+    "url": "/rules/github-actions.delete-package-versions.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/delete-package-versions v5 action.yml",
+        "url": "https://github.com/actions/delete-package-versions/blob/v5/action.yml"
+      },
+      {
+        "title": "actions/delete-package-versions main action.yml",
+        "url": "https://github.com/actions/delete-package-versions/blob/main/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.dependency-review-action.node16",
+    "title": "Unsupported actions/dependency-review-action runtime",
+    "summary": "v1, v2, and v3 set runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12. v5 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/dependency-review-action",
+    "vers": "vers:semver/<4.0.0",
+    "deadline": "2024-11-12",
+    "replacement": "actions/dependency-review-action@v5 or later",
+    "url": "/rules/github-actions.dependency-review-action.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "actions/dependency-review-action v3 action.yml",
+        "url": "https://github.com/actions/dependency-review-action/blob/v3/action.yml"
+      },
+      {
+        "title": "actions/dependency-review-action v5 action.yml",
+        "url": "https://github.com/actions/dependency-review-action/blob/v5/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.dependency-review-action.node20",
+    "title": "Unsupported actions/dependency-review-action runtime",
+    "summary": "v4 sets runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v5 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/dependency-review-action",
+    "vers": "vers:semver/>=4.0.0|<5.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "actions/dependency-review-action@v5 or later",
+    "url": "/rules/github-actions.dependency-review-action.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/dependency-review-action v4 action.yml",
+        "url": "https://github.com/actions/dependency-review-action/blob/v4/action.yml"
+      },
+      {
+        "title": "actions/dependency-review-action v5 action.yml",
+        "url": "https://github.com/actions/dependency-review-action/blob/v5/action.yml"
+      }
+    ]
+  },
+  {
     "id": "github-actions.deploy-pages.node20",
     "title": "Unsupported actions/deploy-pages runtime",
-    "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
+    "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. On GitHub.com, custom Pages workflows must use actions/upload-pages-artifact@v3 and actions/deploy-pages@v4 from 2025-01-30. That requirement does not affect GitHub Enterprise Server.",
     "event": "end-of-support",
     "status": "End of support",
     "severity": "high",
@@ -3509,30 +4828,90 @@
       {
         "title": "actions/deploy-pages v5.0.0 release notes",
         "url": "https://github.com/actions/deploy-pages/releases/tag/v5.0.0"
+      },
+      {
+        "title": "Deprecation notice: GitHub Pages actions to require artifacts actions v4 on GitHub.com",
+        "url": "https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/"
       }
     ]
   },
   {
-    "id": "github-actions.download-artifact.retired",
-    "title": "Retired actions/download-artifact release",
-    "summary": "This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24.",
-    "event": "removed",
-    "status": "Removed",
-    "severity": "critical",
+    "id": "github-actions.download-artifact.node20",
+    "title": "Unsupported actions/download-artifact runtime",
+    "summary": "v4, v5, and v6 set runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v7 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
     "ecosystem": "github-actions",
     "purl": "pkg:github/actions/download-artifact",
-    "vers": "vers:semver/<7.0.0",
+    "vers": "vers:semver/>=4.0.0|<7.0.0",
     "deadline": "2026-09-23",
     "replacement": "actions/download-artifact@v7 or later",
-    "url": "/rules/github-actions.download-artifact.retired.html",
+    "url": "/rules/github-actions.download-artifact.node20.html",
     "sources": [
       {
         "title": "Node 20 is no longer available in GitHub Actions",
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
       },
       {
-        "title": "Deprecation notice for artifact actions v3",
+        "title": "actions/download-artifact v6 action.yml",
+        "url": "https://github.com/actions/download-artifact/blob/v6/action.yml"
+      },
+      {
+        "title": "actions/download-artifact v7 action.yml",
+        "url": "https://github.com/actions/download-artifact/blob/v7/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.download-artifact.retired",
+    "title": "Retired actions/download-artifact release",
+    "summary": "v3 of actions/download-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server. v1 and v2 were removed earlier, on 2024-06-30. v4 restores the artifact service and runs on Node.js 20.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "critical",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/download-artifact",
+    "vers": "vers:semver/>=3.0.0|<4.0.0",
+    "deadline": "2025-01-30",
+    "replacement": "actions/download-artifact@v7 or later",
+    "url": "/rules/github-actions.download-artifact.retired.html",
+    "sources": [
+      {
+        "title": "Deprecation notice: v3 of the artifact actions",
         "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/"
+      },
+      {
+        "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
+        "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/"
+      },
+      {
+        "title": "actions/download-artifact v7.0.0 Node.js 24 action manifest",
+        "url": "https://github.com/actions/download-artifact/blob/v7.0.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.download-artifact.v1-v2",
+    "title": "Removed actions/download-artifact v1 and v2",
+    "summary": "v1 and v2 of actions/download-artifact were removed on 2024-06-30. This removal does not affect GitHub Enterprise Server. v3 was removed later, on 2025-01-30.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "critical",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/download-artifact",
+    "vers": "vers:semver/<3.0.0",
+    "deadline": "2024-06-30",
+    "replacement": "actions/download-artifact@v7 or later",
+    "url": "/rules/github-actions.download-artifact.v1-v2.html",
+    "sources": [
+      {
+        "title": "Deprecation notice: v1 and v2 of the artifact actions",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/"
+      },
+      {
+        "title": "actions/download-artifact v7.0.0 Node.js 24 action manifest",
+        "url": "https://github.com/actions/download-artifact/blob/v7.0.0/action.yml"
       }
     ]
   },
@@ -3581,6 +4960,106 @@
       {
         "title": "actions/github-script v8 release notes",
         "url": "https://github.com/actions/github-script/releases/tag/v8"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.go-dependency-submission.node16",
+    "title": "Unsupported actions/go-dependency-submission runtime",
+    "summary": "v1 sets runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/go-dependency-submission",
+    "vers": "vers:semver/<2.0.0",
+    "deadline": "2024-11-12",
+    "replacement": "A published actions/go-dependency-submission release whose action.yml sets runs.using to node24",
+    "url": "/rules/github-actions.go-dependency-submission.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "actions/go-dependency-submission v1 action.yml",
+        "url": "https://raw.githubusercontent.com/actions/go-dependency-submission/v1/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.go-dependency-submission.node20",
+    "title": "Unsupported actions/go-dependency-submission runtime",
+    "summary": "v2 sets runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. The default branch sets runs.using to node24 and is not tagged as a major.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/go-dependency-submission",
+    "vers": "vers:semver/>=2.0.0|<3.0.0",
+    "deadline": "2026-09-23",
+    "replacement": "A published actions/go-dependency-submission release whose action.yml sets runs.using to node24",
+    "url": "/rules/github-actions.go-dependency-submission.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/go-dependency-submission v2 action.yml",
+        "url": "https://github.com/actions/go-dependency-submission/blob/v2/action.yml"
+      },
+      {
+        "title": "actions/go-dependency-submission main action.yml",
+        "url": "https://github.com/actions/go-dependency-submission/blob/main/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.hello-world-javascript-action.node12",
+    "title": "Unsupported actions/hello-world-javascript-action runtime",
+    "summary": "v1 sets runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14. No later major is published.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/hello-world-javascript-action",
+    "vers": "vers:semver/<2.0.0",
+    "deadline": "2023-08-14",
+    "replacement": "No supported major of actions/hello-world-javascript-action is published",
+    "url": "/rules/github-actions.hello-world-javascript-action.node12.html",
+    "sources": [
+      {
+        "title": "Removal of Node12 from the Actions runner",
+        "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/"
+      },
+      {
+        "title": "actions/hello-world-javascript-action v1 action.yml",
+        "url": "https://github.com/actions/hello-world-javascript-action/blob/v1/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.javascript-action.node12",
+    "title": "Unsupported actions/javascript-action runtime",
+    "summary": "v1 sets runs.using to node12. GitHub removed Node.js 12 from Actions runners on 2023-08-14. No later major is published.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/javascript-action",
+    "vers": "vers:semver/<2.0.0",
+    "deadline": "2023-08-14",
+    "replacement": "No supported major of actions/javascript-action is published",
+    "url": "/rules/github-actions.javascript-action.node12.html",
+    "sources": [
+      {
+        "title": "Removal of Node12 from the Actions runner",
+        "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/"
+      },
+      {
+        "title": "actions/javascript-action v1 action.yml",
+        "url": "https://github.com/actions/javascript-action/blob/v1/action.yml"
       }
     ]
   },
@@ -3657,6 +5136,145 @@
     ]
   },
   {
+    "id": "github-actions.publish-action.node12",
+    "title": "Unsupported actions/publish-action Node.js 12 runtime",
+    "summary": "Version 0.1.0 declare Node.js 12. GitHub removed that runtime from Actions runners on 2023-08-14.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/publish-action",
+    "vers": "vers:semver/0.1.0",
+    "deadline": "2023-08-14",
+    "replacement": "actions/publish-action v0.4.0",
+    "url": "/rules/github-actions.publish-action.node12.html",
+    "sources": [
+      {
+        "title": "Removal of Node12 from the Actions runner",
+        "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/"
+      },
+      {
+        "title": "actions/publish-action v0.1.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.1.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.2.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 release",
+        "url": "https://github.com/actions/publish-action/releases/tag/v0.4.0"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 runtime manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.publish-action.node16",
+    "title": "Unsupported actions/publish-action Node.js 16 runtime",
+    "summary": "Versions 0.2.0 through 0.2.2 declare Node.js 16. GitHub removed that runtime from Actions runners on 2024-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/publish-action",
+    "vers": "vers:semver/>=0.2.0|<0.3.0",
+    "deadline": "2024-11-12",
+    "replacement": "actions/publish-action v0.4.0",
+    "url": "/rules/github-actions.publish-action.node16.html",
+    "sources": [
+      {
+        "title": "End of life for Actions Node16",
+        "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/"
+      },
+      {
+        "title": "actions/publish-action v0.2.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.2.2 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.2.2/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.3.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.3.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 release",
+        "url": "https://github.com/actions/publish-action/releases/tag/v0.4.0"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 runtime manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.publish-action.node20",
+    "title": "Unsupported actions/publish-action Node.js 20 runtime",
+    "summary": "Version 0.3.0 declare Node.js 20. GitHub removed that runtime from Actions runners on 2026-09-23.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/publish-action",
+    "vers": "vers:semver/0.3.0",
+    "deadline": "2026-09-23",
+    "replacement": "actions/publish-action v0.4.0",
+    "url": "/rules/github-actions.publish-action.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/publish-action v0.3.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.3.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 action manifest",
+        "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml"
+      },
+      {
+        "title": "actions/publish-action v0.4.0 release",
+        "url": "https://github.com/actions/publish-action/releases/tag/v0.4.0"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.publish-immutable-action.node20",
+    "title": "Unsupported actions/publish-immutable-action Node.js 20 runtime",
+    "summary": "The v0 tag and its published releases through 0.0.4 declare Node.js 20. GitHub removed that runtime from Actions runners on 2026-09-23.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/publish-immutable-action",
+    "vers": "vers:semver/<=0.0.4",
+    "deadline": "2026-09-23",
+    "url": "/rules/github-actions.publish-immutable-action.node20.html",
+    "sources": [
+      {
+        "title": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      {
+        "title": "actions/publish-immutable-action v0 action manifest",
+        "url": "https://github.com/actions/publish-immutable-action/blob/v0/action.yml"
+      },
+      {
+        "title": "actions/publish-immutable-action v0.0.1 action manifest",
+        "url": "https://github.com/actions/publish-immutable-action/blob/v0.0.1/action.yml"
+      },
+      {
+        "title": "actions/publish-immutable-action v0.0.4 action manifest",
+        "url": "https://github.com/actions/publish-immutable-action/blob/v0.0.4/action.yml"
+      }
+    ]
+  },
+  {
     "id": "github-actions.setup-buildx-action.node20",
     "title": "Unsupported docker/setup-buildx-action runtime",
     "summary": "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
@@ -3713,9 +5331,9 @@
     "severity": "high",
     "ecosystem": "github-actions",
     "purl": "pkg:github/actions/setup-go",
-    "vers": "vers:semver/<6.0.0",
+    "vers": "vers:semver/<6.2.0",
     "deadline": "2026-09-23",
-    "replacement": "actions/setup-go@v6 or later",
+    "replacement": "actions/setup-go@v6.2.0 or later",
     "url": "/rules/github-actions.setup-go.node20.html",
     "sources": [
       {
@@ -3897,26 +5515,82 @@
     ]
   },
   {
-    "id": "github-actions.upload-artifact.retired",
-    "title": "Retired actions/upload-artifact release",
-    "summary": "This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24.",
-    "event": "removed",
-    "status": "Removed",
-    "severity": "critical",
+    "id": "github-actions.upload-artifact.node20",
+    "title": "Unsupported actions/upload-artifact runtime",
+    "summary": "v4 and v5 set runs.using to node20. GitHub removed Node.js 20 from Actions runners on 2026-09-23. v6 sets runs.using to node24.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
     "ecosystem": "github-actions",
     "purl": "pkg:github/actions/upload-artifact",
-    "vers": "vers:semver/<7.0.0",
+    "vers": "vers:semver/>=4.0.0|<6.0.0",
     "deadline": "2026-09-23",
-    "replacement": "actions/upload-artifact@v7 or later",
-    "url": "/rules/github-actions.upload-artifact.retired.html",
+    "replacement": "actions/upload-artifact@v6 or later",
+    "url": "/rules/github-actions.upload-artifact.node20.html",
     "sources": [
       {
         "title": "Node 20 is no longer available in GitHub Actions",
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
       },
       {
-        "title": "Deprecation notice for artifact actions v3",
+        "title": "actions/upload-artifact v5 action.yml",
+        "url": "https://github.com/actions/upload-artifact/blob/v5/action.yml"
+      },
+      {
+        "title": "actions/upload-artifact v6 action.yml",
+        "url": "https://github.com/actions/upload-artifact/blob/v6/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.upload-artifact.retired",
+    "title": "Retired actions/upload-artifact release",
+    "summary": "v3 of actions/upload-artifact was removed on 2025-01-30. Brownouts ran on 2025-01-09, 2025-01-16, and 2025-01-23. This removal does not affect GitHub Enterprise Server. v1 and v2 were removed earlier, on 2024-06-30. v4 restores the artifact service and runs on Node.js 20.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "critical",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/upload-artifact",
+    "vers": "vers:semver/>=3.0.0|<4.0.0",
+    "deadline": "2025-01-30",
+    "replacement": "actions/upload-artifact@v6 or later",
+    "url": "/rules/github-actions.upload-artifact.retired.html",
+    "sources": [
+      {
+        "title": "Deprecation notice: v3 of the artifact actions",
         "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/"
+      },
+      {
+        "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
+        "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/"
+      },
+      {
+        "title": "actions/upload-artifact v6.0.0 Node.js 24 action manifest",
+        "url": "https://github.com/actions/upload-artifact/blob/v6.0.0/action.yml"
+      }
+    ]
+  },
+  {
+    "id": "github-actions.upload-artifact.v1-v2",
+    "title": "Removed actions/upload-artifact v1 and v2",
+    "summary": "v1 and v2 of actions/upload-artifact were removed on 2024-06-30. This removal does not affect GitHub Enterprise Server. v3 was removed later, on 2025-01-30.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "critical",
+    "ecosystem": "github-actions",
+    "purl": "pkg:github/actions/upload-artifact",
+    "vers": "vers:semver/<3.0.0",
+    "deadline": "2024-06-30",
+    "replacement": "actions/upload-artifact@v6 or later",
+    "url": "/rules/github-actions.upload-artifact.v1-v2.html",
+    "sources": [
+      {
+        "title": "Deprecation notice: v1 and v2 of the artifact actions",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/"
+      },
+      {
+        "title": "actions/upload-artifact v6.0.0 Node.js 24 action manifest",
+        "url": "https://github.com/actions/upload-artifact/blob/v6.0.0/action.yml"
       }
     ]
   },
@@ -3995,6 +5669,44 @@
       {
         "title": "GitHub Actions: Deprecating save-state and set-output commands",
         "url": "https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/"
+      }
+    ]
+  },
+  {
+    "id": "go.api.io-ioutil.deprecated",
+    "title": "The io/ioutil package is deprecated",
+    "summary": "Go 1.16 deprecated io/ioutil. The package remains available, and Go lists replacement exports in io and os.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "medium",
+    "ecosystem": "go",
+    "purl": "pkg:generic/golang",
+    "vers": "vers:golang/>=1.16.0",
+    "replacement": "Use the corresponding io or os function listed in the Go 1.16 release notes.",
+    "url": "/rules/go.api.io-ioutil.deprecated.html",
+    "sources": [
+      {
+        "title": "Go 1.16 release notes: Deprecation of io/ioutil",
+        "url": "https://go.dev/doc/go1.16#ioutil"
+      }
+    ]
+  },
+  {
+    "id": "go.godebug.asynctimerchan.removed",
+    "title": "The asynctimerchan GODEBUG setting is removed",
+    "summary": "Go 1.27 removed asynctimerchan. Timer channels created by package time now always use synchronous behavior.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "high",
+    "ecosystem": "go",
+    "purl": "pkg:generic/golang",
+    "vers": "vers:golang/>=1.27.0",
+    "replacement": "Remove the setting and verify timer code with synchronous timer channels.",
+    "url": "/rules/go.godebug.asynctimerchan.removed.html",
+    "sources": [
+      {
+        "title": "Go 1.27 release notes: Runtime",
+        "url": "https://go.dev/doc/go1.27#runtime"
       }
     ]
   },
@@ -4255,6 +5967,476 @@
     ]
   },
   {
+    "id": "infrastructure.helm.end-of-active-support-2",
+    "title": "Helm 2 regular bug fixes ended",
+    "summary": "The Helm project ended regular bug-fix support for Helm 2 on 2020-08-13. Security fixes continued on a separate schedule.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/helm",
+    "vers": "vers:semver/>=2.0.0|<3.0.0-0",
+    "deadline": "2020-08-13",
+    "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+    "url": "/rules/infrastructure.helm.end-of-active-support-2.html",
+    "sources": [
+      {
+        "title": "Helm v2 Deprecation Timeline",
+        "url": "https://docs.helm.sh/blog/helm-v2-deprecation-timeline/"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.helm.end-of-active-support-3",
+    "title": "Helm 3 regular bug fixes ended",
+    "summary": "The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Security fixes continued on a separate schedule.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/helm",
+    "vers": "vers:semver/>=3.0.0|<4.0.0-0",
+    "deadline": "2026-09-09",
+    "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+    "url": "/rules/infrastructure.helm.end-of-active-support-3.html",
+    "sources": [
+      {
+        "title": "Helm 3 End of Life",
+        "url": "https://docs.helm.sh/blog/helm-v3-end-of-life/"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.helm.eol-2",
+    "title": "Helm 2 security support ended",
+    "summary": "The Helm project ended security fixes for Helm 2 on 2020-11-13.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/helm",
+    "vers": "vers:semver/>=2.0.0|<3.0.0-0",
+    "deadline": "2020-11-13",
+    "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+    "url": "/rules/infrastructure.helm.eol-2.html",
+    "sources": [
+      {
+        "title": "Helm 2 and the Charts Project Are Now Unsupported",
+        "url": "https://helm.sh/blog/helm-2-becomes-unsupported/"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.helm.eol-3",
+    "title": "Helm 3 security support ends",
+    "summary": "The Helm project will end security fixes for Helm 3 on 2027-02-10.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/helm",
+    "vers": "vers:semver/>=3.0.0|<4.0.0-0",
+    "deadline": "2027-02-10",
+    "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
+    "url": "/rules/infrastructure.helm.eol-3.html",
+    "sources": [
+      {
+        "title": "Helm 3 End of Life",
+        "url": "https://docs.helm.sh/blog/helm-v3-end-of-life/"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux-cip.slts-eol-4.19",
+    "title": "CIP Linux 4.19 SLTS projected end of life",
+    "summary": "The Civil Infrastructure Platform projects end of its 4.19 SLTS line in January 2029. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux-cip",
+    "vers": "vers:semver/>=4.19.0-0|<4.20.0-0",
+    "deadline": "2029-01-31",
+    "url": "/rules/infrastructure.linux-cip.slts-eol-4.19.html",
+    "sources": [
+      {
+        "title": "Civil Infrastructure Platform: Kernel maintainership",
+        "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership"
+      },
+      {
+        "title": "Civil Infrastructure Platform: CIP kernel schedule",
+        "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux-cip.slts-eol-4.4",
+    "title": "CIP Linux 4.4 SLTS projected end of life",
+    "summary": "The Civil Infrastructure Platform projects end of its 4.4 SLTS line in January 2027. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux-cip",
+    "vers": "vers:semver/>=4.4.0-0|<4.5.0-0",
+    "deadline": "2027-01-31",
+    "url": "/rules/infrastructure.linux-cip.slts-eol-4.4.html",
+    "sources": [
+      {
+        "title": "Civil Infrastructure Platform: Kernel maintainership",
+        "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership"
+      },
+      {
+        "title": "Civil Infrastructure Platform: CIP kernel schedule",
+        "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux-cip.slts-eol-5.10",
+    "title": "CIP Linux 5.10 SLTS projected end of life",
+    "summary": "The Civil Infrastructure Platform projects end of its 5.10 SLTS line in January 2031. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux-cip",
+    "vers": "vers:semver/>=5.10.0-0|<5.11.0-0",
+    "deadline": "2031-01-31",
+    "url": "/rules/infrastructure.linux-cip.slts-eol-5.10.html",
+    "sources": [
+      {
+        "title": "Civil Infrastructure Platform: Kernel maintainership",
+        "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership"
+      },
+      {
+        "title": "Civil Infrastructure Platform: CIP kernel schedule",
+        "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux-cip.slts-eol-6.1",
+    "title": "CIP Linux 6.1 SLTS projected end of life",
+    "summary": "The Civil Infrastructure Platform projects end of its 6.1 SLTS line in August 2033. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux-cip",
+    "vers": "vers:semver/>=6.1.0-0|<6.2.0-0",
+    "deadline": "2033-08-31",
+    "url": "/rules/infrastructure.linux-cip.slts-eol-6.1.html",
+    "sources": [
+      {
+        "title": "Civil Infrastructure Platform: Kernel maintainership",
+        "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership"
+      },
+      {
+        "title": "Civil Infrastructure Platform: CIP kernel schedule",
+        "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux-cip.slts-eol-6.12",
+    "title": "CIP Linux 6.12 SLTS projected end of life",
+    "summary": "The Civil Infrastructure Platform projects end of its 6.12 SLTS line in June 2035. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux-cip",
+    "vers": "vers:semver/>=6.12.0-0|<6.13.0-0",
+    "deadline": "2035-06-30",
+    "url": "/rules/infrastructure.linux-cip.slts-eol-6.12.html",
+    "sources": [
+      {
+        "title": "Civil Infrastructure Platform: Kernel maintainership",
+        "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership"
+      },
+      {
+        "title": "Civil Infrastructure Platform: CIP kernel schedule",
+        "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-5.10",
+    "title": "Upstream Linux 5.10 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 5.10 LTS line in December 2026. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=5.10.0|<5.11.0-0",
+    "deadline": "2026-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-5.10.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-5.15",
+    "title": "Upstream Linux 5.15 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 5.15 LTS line in December 2026. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=5.15.0|<5.16.0-0",
+    "deadline": "2026-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-5.15.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-6.1",
+    "title": "Upstream Linux 6.1 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 6.1 LTS line in December 2027. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=6.1.0|<6.2.0-0",
+    "deadline": "2027-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-6.1.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-6.12",
+    "title": "Upstream Linux 6.12 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 6.12 LTS line in December 2028. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=6.12.0|<6.13.0-0",
+    "deadline": "2028-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-6.12.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-6.18",
+    "title": "Upstream Linux 6.18 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 6.18 LTS line in December 2028. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=6.18.0|<6.19.0-0",
+    "deadline": "2028-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-6.18.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.linux.lts-eol-6.6",
+    "title": "Upstream Linux 6.6 LTS projected end of life",
+    "summary": "Kernel.org projects end of life for its upstream Linux 6.6 LTS line in December 2027. The project may extend this schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/linux",
+    "vers": "vers:semver/>=6.6.0|<6.7.0-0",
+    "deadline": "2027-12-31",
+    "url": "/rules/infrastructure.linux.lts-eol-6.6.html",
+    "sources": [
+      {
+        "title": "The Linux Kernel Archives: Active kernel releases",
+        "url": "https://www.kernel.org/releases.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.minio-community-binary.end-of-support",
+    "title": "MinIO Community Edition legacy binaries no longer receive updates",
+    "summary": "MinIO says historical precompiled Community Edition releases remain available for reference and no longer receive updates. Its statement gives no binary support cutoff date.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/minio-community-binary",
+    "vers": "vers:semver/*",
+    "url": "/rules/infrastructure.minio-community-binary.end-of-support.html",
+    "sources": [
+      {
+        "title": "MinIO Community Edition: Legacy binary releases",
+        "url": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases"
+      },
+      {
+        "title": "MinIO Community Edition binary release example",
+        "url": "https://github.com/minio/minio/releases/tag/RELEASE.2025-09-07T16-13-09Z"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.minio.end-of-active-support",
+    "title": "MinIO Community Edition entered maintenance mode",
+    "summary": "MinIO announced maintenance-only development for the Community Edition on 2025-12-03. The announcement allows review of critical security fixes case by case.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/minio",
+    "vers": "vers:semver/*",
+    "deadline": "2025-12-03",
+    "url": "/rules/infrastructure.minio.end-of-active-support.html",
+    "sources": [
+      {
+        "title": "MinIO Community Edition maintenance announcement",
+        "url": "https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.odoo-enterprise.end-of-standard-support-15",
+    "title": "Odoo Enterprise 15.0 standard support ended",
+    "summary": "Odoo lists October 2024 as the end of standard support for major release 15.0. Additional-fee extended support is a separate service.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/odoo-enterprise",
+    "vers": "vers:semver/>=15.0.0|<16.0.0-0",
+    "deadline": "2024-10-31",
+    "url": "/rules/infrastructure.odoo-enterprise.end-of-standard-support-15.html",
+    "sources": [
+      {
+        "title": "Odoo standard and extended support",
+        "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.odoo-enterprise.end-of-standard-support-16",
+    "title": "Odoo Enterprise 16.0 standard support ended",
+    "summary": "Odoo lists September 2025 as the end of standard support for major release 16.0. Additional-fee extended support is a separate service.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/odoo-enterprise",
+    "vers": "vers:semver/>=16.0.0|<17.0.0-0",
+    "deadline": "2025-09-30",
+    "url": "/rules/infrastructure.odoo-enterprise.end-of-standard-support-16.html",
+    "sources": [
+      {
+        "title": "Odoo standard and extended support",
+        "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.odoo-enterprise.end-of-standard-support-17",
+    "title": "Odoo Enterprise 17.0 standard support ended",
+    "summary": "Odoo lists September 2026 as the end of standard support for major release 17.0. Additional-fee extended support is a separate service.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/odoo-enterprise",
+    "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+    "deadline": "2026-09-30",
+    "url": "/rules/infrastructure.odoo-enterprise.end-of-standard-support-17.html",
+    "sources": [
+      {
+        "title": "Odoo standard and extended support",
+        "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.odoo-enterprise.end-of-standard-support-before-15",
+    "title": "Odoo Enterprise versions before 15.0 are outside standard support",
+    "summary": "Odoo groups major releases older than 15.0 together and lists them as outside standard support. The support table provides a broad cutoff rather than a date per release.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/odoo-enterprise",
+    "vers": "vers:semver/<15.0.0-0",
+    "url": "/rules/infrastructure.odoo-enterprise.end-of-standard-support-before-15.html",
+    "sources": [
+      {
+        "title": "Odoo standard and extended support",
+        "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure.odoo.end-of-security-support-through-15",
+    "title": "Odoo Community 15.0 and older are outside upstream security support",
+    "summary": "The public Odoo source repository lists 15.0 and older as unsupported under its security policy. The policy gives no support-end dates.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "infrastructure",
+    "purl": "pkg:generic/odoo",
+    "vers": "vers:semver/<16.0.0-0",
+    "url": "/rules/infrastructure.odoo.end-of-security-support-through-15.html",
+    "sources": [
+      {
+        "title": "Odoo source repository security policy",
+        "url": "https://github.com/odoo/odoo/security/policy"
+      }
+    ]
+  },
+  {
+    "id": "java.api.nashorn.removed",
+    "title": "Bundled Nashorn scripting is removed",
+    "summary": "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
+    "event": "removed",
+    "status": "Removed",
+    "severity": "high",
+    "ecosystem": "java",
+    "purl": "pkg:generic/java",
+    "vers": "vers:semver/>=15.0.0",
+    "replacement": "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+    "url": "/rules/java.api.nashorn.removed.html",
+    "sources": [
+      {
+        "title": "JEP 372: Remove the Nashorn JavaScript Engine",
+        "url": "https://openjdk.org/jeps/372"
+      },
+      {
+        "title": "OpenJDK Nashorn project README",
+        "url": "https://github.com/openjdk/nashorn#readme"
+      },
+      {
+        "title": "OpenJDK Nashorn changelog",
+        "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md"
+      }
+    ]
+  },
+  {
     "id": "java.jdk.end-of-support-12-16",
     "title": "Java 12 to 16 are no longer supported",
     "summary": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 16 as EOSL, with end of availability in September 2021.",
@@ -4366,6 +6548,49 @@
     ]
   },
   {
+    "id": "java.jdk.scheduled-end-of-support-27",
+    "title": "Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027",
+    "summary": "The Eclipse Temurin support page lists Java 27 End of Availability as March 2027 (month precision; no day-of-month is published). This rule uses Temurin availability dates only and does not mix vendor roadmaps.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "java",
+    "purl": "pkg:generic/java",
+    "vers": "vers:semver/>=27.0.0|<28.0.0",
+    "deadline": "2027-03-31",
+    "replacement": "Java 25 (LTS) or later",
+    "url": "/rules/java.jdk.scheduled-end-of-support-27.html",
+    "sources": [
+      {
+        "title": "Eclipse Temurin support",
+        "url": "https://adoptium.net/support/"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.log4j.end-of-life-1x",
+    "title": "Apache Log4j 1.x reached end of life",
+    "summary": "The Apache Logging Services Project Management Committee announced on 2015-08-05 that Log4j 1.x had reached end of life. Maven Central lists the releases under log4j:log4j.",
+    "event": "end-of-life",
+    "status": "End of life",
+    "severity": "high",
+    "ecosystem": "java",
+    "purl": "pkg:maven/log4j/log4j",
+    "vers": "vers:maven/>=1.0.0|<2.0.0",
+    "deadline": "2015-08-05",
+    "url": "/rules/java.maven.log4j.end-of-life-1x.html",
+    "sources": [
+      {
+        "title": "Download Apache Log4j 1.2 and end-of-life notice",
+        "url": "https://logging.apache.org/log4j/1.x/download.html"
+      },
+      {
+        "title": "log4j:log4j version metadata on Maven Central",
+        "url": "https://repo.maven.apache.org/maven2/log4j/log4j/maven-metadata.xml"
+      }
+    ]
+  },
+  {
     "id": "java.maven.mysql.mysql-connector-java.relocated",
     "title": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j",
     "summary": "The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: \"MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.\"",
@@ -4423,6 +6648,330 @@
     ]
   },
   {
+    "id": "java.maven.spring-boot.end-of-support-3.1",
+    "title": "Spring Boot 3.1 open-source support ended on 2024-06-30",
+    "summary": "Spring Boot 3.1 reached the end of open-source support on 2024-06-30.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.1.0|<3.2.0",
+    "deadline": "2024-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.end-of-support-3.1.html",
+    "sources": [
+      {
+        "title": "Spring Boot 3.1 support dates",
+        "url": "https://api.spring.io/projects/spring-boot/generations/3.1.x"
+      },
+      {
+        "title": "Spring Boot 4.1 support dates",
+        "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-1.5",
+    "title": "Spring Boot 1.5 commercial support ends on 2020-11-30",
+    "summary": "Commercial enterprise support for Spring Boot 1.5 ends on 2020-11-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=1.5.0|<1.6.0",
+    "deadline": "2020-11-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-1.5.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.0",
+    "title": "Spring Boot 2.0 commercial support ends on 2020-06-30",
+    "summary": "Commercial enterprise support for Spring Boot 2.0 ends on 2020-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.0.0|<2.1.0",
+    "deadline": "2020-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.0.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.1",
+    "title": "Spring Boot 2.1 commercial support ends on 2021-01-31",
+    "summary": "Commercial enterprise support for Spring Boot 2.1 ends on 2021-01-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.1.0|<2.2.0",
+    "deadline": "2021-01-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.1.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.2",
+    "title": "Spring Boot 2.2 commercial support ends on 2022-01-31",
+    "summary": "Commercial enterprise support for Spring Boot 2.2 ends on 2022-01-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.2.0|<2.3.0",
+    "deadline": "2022-01-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.2.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.3",
+    "title": "Spring Boot 2.3 commercial support ends on 2022-08-31",
+    "summary": "Commercial enterprise support for Spring Boot 2.3 ends on 2022-08-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.3.0|<2.4.0",
+    "deadline": "2022-08-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.3.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.4",
+    "title": "Spring Boot 2.4 commercial support ends on 2023-02-28",
+    "summary": "Commercial enterprise support for Spring Boot 2.4 ends on 2023-02-28.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.4.0|<2.5.0",
+    "deadline": "2023-02-28",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.4.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.5",
+    "title": "Spring Boot 2.5 commercial support ends on 2023-08-31",
+    "summary": "Commercial enterprise support for Spring Boot 2.5 ends on 2023-08-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.5.0|<2.6.0",
+    "deadline": "2023-08-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.5.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.6",
+    "title": "Spring Boot 2.6 commercial support ends on 2024-02-29",
+    "summary": "Commercial enterprise support for Spring Boot 2.6 ends on 2024-02-29.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.6.0|<2.7.0",
+    "deadline": "2024-02-29",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.6.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-2.7",
+    "title": "Spring Boot 2.7 commercial support ends on 2029-06-30",
+    "summary": "Commercial enterprise support for Spring Boot 2.7 ends on 2029-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=2.7.0|<2.8.0",
+    "deadline": "2029-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-2.7.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.0",
+    "title": "Spring Boot 3.0 commercial support ends on 2024-12-31",
+    "summary": "Commercial enterprise support for Spring Boot 3.0 ends on 2024-12-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.0.0|<3.1.0",
+    "deadline": "2024-12-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.0.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.1",
+    "title": "Spring Boot 3.1 commercial support ends on 2025-06-30",
+    "summary": "Commercial enterprise support for Spring Boot 3.1 ends on 2025-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.1.0|<3.2.0",
+    "deadline": "2025-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.1.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.2",
+    "title": "Spring Boot 3.2 commercial support ends on 2025-12-31",
+    "summary": "Commercial enterprise support for Spring Boot 3.2 ends on 2025-12-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.2.0|<3.3.0",
+    "deadline": "2025-12-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.2.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.3",
+    "title": "Spring Boot 3.3 commercial support ends on 2026-06-30",
+    "summary": "Commercial enterprise support for Spring Boot 3.3 ends on 2026-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.3.0|<3.4.0",
+    "deadline": "2026-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.3.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.4",
+    "title": "Spring Boot 3.4 commercial support ends on 2026-12-31",
+    "summary": "Commercial enterprise support for Spring Boot 3.4 ends on 2026-12-31.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.4.0|<3.5.0",
+    "deadline": "2026-12-31",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.4.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
+    "id": "java.maven.spring-boot.extended-support-3.5",
+    "title": "Spring Boot 3.5 commercial support ends on 2032-06-30",
+    "summary": "Commercial enterprise support for Spring Boot 3.5 ends on 2032-06-30.",
+    "event": "end-of-extended-support",
+    "status": "End of extended support",
+    "severity": "medium",
+    "ecosystem": "java",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "vers": "vers:maven/>=3.5.0|<3.6.0",
+    "deadline": "2032-06-30",
+    "replacement": "Spring Boot 4.1.x",
+    "url": "/rules/java.maven.spring-boot.extended-support-3.5.html",
+    "sources": [
+      {
+        "title": "Spring Boot support policy",
+        "url": "https://spring.io/projects/spring-boot#support"
+      }
+    ]
+  },
+  {
     "id": "java.maven.spring-boot.legacy-1x.end-of-support",
     "title": "Spring Boot 1.x is out of open-source support",
     "summary": "Spring Boot 1.x has reached the end of its open-source support lifecycle. Upgrade to a supported Spring Boot 4.x line; assess the 1.x-to-4.x migration in stages because it crosses multiple major releases. Commercial support availability is separate from community OSS support.",
@@ -4436,8 +6985,12 @@
     "url": "/rules/java.maven.spring-boot.legacy-1x.end-of-support.html",
     "sources": [
       {
-        "title": "Spring Boot support policy",
-        "url": "https://spring.io/projects/spring-boot#support"
+        "title": "Spring Boot 1.x end-of-life announcement",
+        "url": "https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/"
+      },
+      {
+        "title": "Spring Boot 4.1 support dates",
+        "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
       }
     ]
   },
@@ -4455,8 +7008,12 @@
     "url": "/rules/java.maven.spring-boot.legacy-2x.end-of-support.html",
     "sources": [
       {
-        "title": "Spring Boot support policy",
-        "url": "https://spring.io/projects/spring-boot#support"
+        "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
+        "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/"
+      },
+      {
+        "title": "Spring Boot 4.1 support dates",
+        "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
       }
     ]
   },
@@ -4484,6 +7041,10 @@
       {
         "title": "Spring Boot 3.5.16 — last OSS release of the 3.5.x generation",
         "url": "https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/"
+      },
+      {
+        "title": "Spring Boot 4.1 support dates",
+        "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
       }
     ]
   },
@@ -5472,7 +8033,7 @@
     "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
     "vers": "vers:semver/1.0.0-beta.1",
     "deadline": "2022-12-09",
-    "replacement": "flowcontrol.apiserver.k8s.io/v1beta2 FlowSchema",
+    "replacement": "flowcontrol.apiserver.k8s.io/v1 FlowSchema, available since v1.29",
     "url": "/rules/kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta1.removed.html",
     "sources": [
       {
@@ -5544,7 +8105,7 @@
     "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
     "vers": "vers:semver/1.0.0-beta.1",
     "deadline": "2022-12-09",
-    "replacement": "flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration",
+    "replacement": "flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration, available since v1.29",
     "url": "/rules/kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed.html",
     "sources": [
       {
@@ -6327,7 +8888,7 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
       }
     ]
   },
@@ -6347,7 +8908,7 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
       }
     ]
   },
@@ -6367,7 +8928,7 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
       }
     ]
   },
@@ -6387,7 +8948,7 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
       }
     ]
   },
@@ -6407,7 +8968,7 @@
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
-        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
       }
     ]
   },
@@ -6424,6 +8985,26 @@
     "deadline": "2025-06-01",
     "replacement": "Node.js 22 LTS or later",
     "url": "/rules/nodejs.runtime.eol-23.html",
+    "sources": [
+      {
+        "title": "Node.js Release Working Group schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      }
+    ]
+  },
+  {
+    "id": "nodejs.runtime.eol-24",
+    "title": "Node.js 24 reaches end-of-life on 2028-04-30",
+    "summary": "Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, according to the Node.js Release Working Group schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "nodejs",
+    "purl": "pkg:generic/nodejs",
+    "vers": "vers:semver/>=24.0.0|<25.0.0",
+    "deadline": "2028-04-30",
+    "replacement": "Node.js 24 LTS or later",
+    "url": "/rules/nodejs.runtime.eol-24.html",
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
@@ -6444,6 +9025,46 @@
     "deadline": "2026-06-01",
     "replacement": "Node.js 22 LTS or later",
     "url": "/rules/nodejs.runtime.eol-25.html",
+    "sources": [
+      {
+        "title": "Node.js Release Working Group schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      }
+    ]
+  },
+  {
+    "id": "nodejs.runtime.eol-26",
+    "title": "Node.js 26 reaches end-of-life on 2029-04-30",
+    "summary": "Node.js 26 is scheduled to stop receiving security and bug fixes on 2029-04-30, according to the Node.js Release Working Group schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "nodejs",
+    "purl": "pkg:generic/nodejs",
+    "vers": "vers:semver/>=26.0.0|<27.0.0",
+    "deadline": "2029-04-30",
+    "replacement": "Node.js 24 LTS or later",
+    "url": "/rules/nodejs.runtime.eol-26.html",
+    "sources": [
+      {
+        "title": "Node.js Release Working Group schedule",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+      }
+    ]
+  },
+  {
+    "id": "nodejs.runtime.eol-27",
+    "title": "Node.js 27 reaches end-of-life on 2030-04-30",
+    "summary": "Node.js 27 is scheduled to stop receiving security and bug fixes on 2030-04-30, according to the Node.js Release Working Group schedule.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "nodejs",
+    "purl": "pkg:generic/nodejs",
+    "vers": "vers:semver/>=27.0.0|<28.0.0",
+    "deadline": "2030-04-30",
+    "replacement": "Node.js 26 LTS or later",
+    "url": "/rules/nodejs.runtime.eol-27.html",
     "sources": [
       {
         "title": "Node.js Release Working Group schedule",
@@ -7871,6 +10492,10 @@
       {
         "title": "Angular Update Guide",
         "url": "https://angular.dev/update-guide"
+      },
+      {
+        "title": "Angular supported Node.js versions",
+        "url": "https://angular.dev/reference/versions"
       }
     ]
   },
@@ -7894,6 +10519,10 @@
       {
         "title": "Angular Update Guide",
         "url": "https://angular.dev/update-guide"
+      },
+      {
+        "title": "Angular supported Node.js versions",
+        "url": "https://angular.dev/reference/versions"
       }
     ]
   },
@@ -7918,6 +10547,10 @@
       {
         "title": "Angular Update Guide",
         "url": "https://angular.dev/update-guide"
+      },
+      {
+        "title": "Angular supported Node.js versions",
+        "url": "https://angular.dev/reference/versions"
       }
     ]
   },
@@ -7942,6 +10575,10 @@
       {
         "title": "Angular Update Guide",
         "url": "https://angular.dev/update-guide"
+      },
+      {
+        "title": "Angular supported Node.js versions",
+        "url": "https://angular.dev/reference/versions"
       }
     ]
   },
@@ -8125,6 +10762,24 @@
       {
         "title": "domexception registry metadata",
         "url": "https://registry.npmjs.org/domexception/latest"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.eslint-9.deprecated",
+    "title": "Published ESLint 9 versions are deprecated",
+    "summary": "npm marks the listed ESLint 9 versions as no longer supported and links to the ESLint support policy.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "medium",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/eslint",
+    "vers": "vers:npm/9.0.0|9.1.0|9.1.1|9.2.0|9.3.0|9.4.0|9.5.0|9.6.0|9.7.0|9.8.0|9.9.0|9.9.1|9.10.0|9.11.0|9.11.1|9.12.0|9.13.0|9.14.0|9.15.0|9.16.0|9.17.0|9.18.0|9.19.0|9.20.0|9.20.1|9.21.0|9.22.0|9.23.0|9.24.0|9.25.0|9.25.1|9.26.0|9.27.0|9.28.0|9.29.0|9.30.0|9.30.1|9.31.0|9.32.0|9.33.0|9.34.0|9.35.0|9.36.0|9.37.0|9.38.0|9.39.0|9.39.1|9.39.2|9.39.3|9.39.4|9.39.5",
+    "url": "/rules/npm.package.eslint-9.deprecated.html",
+    "sources": [
+      {
+        "title": "Official npm registry deprecation flags for ESLint",
+        "url": "https://registry.npmjs.org/eslint"
       }
     ]
   },
@@ -8820,7 +11475,7 @@
     "ecosystem": "npm",
     "purl": "pkg:npm/%40nuxt/types",
     "vers": "vers:npm/*",
-    "replacement": "Nuxt 3",
+    "replacement": "Nuxt 4 with its built-in TypeScript integration",
     "url": "/rules/npm.package.nuxt.types.deprecated.html",
     "sources": [
       {
@@ -8830,6 +11485,18 @@
       {
         "title": "@nuxt/types registry metadata",
         "url": "https://registry.npmjs.org/@nuxt%2ftypes/latest"
+      },
+      {
+        "title": "Nuxt 2 end-of-life announcement",
+        "url": "https://nuxt.com/blog/nuxt2-eol"
+      },
+      {
+        "title": "Nuxt release roadmap",
+        "url": "https://nuxt.com/docs/4.x/community/roadmap"
+      },
+      {
+        "title": "Nuxt 4 installation prerequisites",
+        "url": "https://nuxt.com/docs/4.x/getting-started/installation"
       }
     ]
   },
@@ -8843,7 +11510,7 @@
     "ecosystem": "npm",
     "purl": "pkg:npm/%40nuxt/typescript-build",
     "vers": "vers:npm/*",
-    "replacement": "Nuxt 3 (no TypeScript build module needed)",
+    "replacement": "Nuxt 4 with its built-in TypeScript integration",
     "url": "/rules/npm.package.nuxt.typescript-build.deprecated.html",
     "sources": [
       {
@@ -8853,6 +11520,18 @@
       {
         "title": "@nuxt/typescript-build registry metadata",
         "url": "https://registry.npmjs.org/@nuxt%2ftypescript-build/latest"
+      },
+      {
+        "title": "Nuxt 2 end-of-life announcement",
+        "url": "https://nuxt.com/blog/nuxt2-eol"
+      },
+      {
+        "title": "Nuxt release roadmap",
+        "url": "https://nuxt.com/docs/4.x/community/roadmap"
+      },
+      {
+        "title": "Nuxt 4 installation prerequisites",
+        "url": "https://nuxt.com/docs/4.x/getting-started/installation"
       }
     ]
   },
@@ -9332,6 +12011,124 @@
     ]
   },
   {
+    "id": "npm.package.types-bcryptjs.deprecated-stub",
+    "title": "@types/bcryptjs 3.0.0 is a deprecated stub",
+    "summary": "npm marks this declaration stub deprecated because bcryptjs provides its own TypeScript declarations.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/bcryptjs",
+    "vers": "vers:npm/3.0.0",
+    "replacement": "Use the declarations bundled with bcryptjs.",
+    "url": "/rules/npm.package.types-bcryptjs.deprecated-stub.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/bcryptjs@3.0.0",
+        "url": "https://registry.npmjs.org/@types%2Fbcryptjs/3.0.0"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.types-dompurify.deprecated-stub",
+    "title": "@types/dompurify 3.2.0 is a deprecated stub",
+    "summary": "npm marks this declaration stub deprecated because dompurify provides its own TypeScript declarations.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/dompurify",
+    "vers": "vers:npm/3.2.0",
+    "replacement": "Use the declarations bundled with dompurify.",
+    "url": "/rules/npm.package.types-dompurify.deprecated-stub.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/dompurify@3.2.0",
+        "url": "https://registry.npmjs.org/@types%2Fdompurify/3.2.0"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.types-jest.deprecated-26-0-5",
+    "title": "@types/jest 26.0.5 is deprecated",
+    "summary": "npm marks 26.0.5 deprecated because its mock type inference was broken. The change was reverted in 26.0.6.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/jest",
+    "vers": "vers:npm/26.0.5",
+    "replacement": "Use @types/jest 26.0.6 for the revert.",
+    "url": "/rules/npm.package.types-jest.deprecated-26-0-5.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/jest@26.0.5",
+        "url": "https://registry.npmjs.org/@types%2Fjest/26.0.5"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.types-minimatch.deprecated-stub",
+    "title": "@types/minimatch 6.0.0 is a deprecated stub",
+    "summary": "npm marks this declaration stub deprecated because minimatch provides its own TypeScript declarations.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/minimatch",
+    "vers": "vers:npm/6.0.0",
+    "replacement": "Use the declarations bundled with minimatch.",
+    "url": "/rules/npm.package.types-minimatch.deprecated-stub.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/minimatch@6.0.0",
+        "url": "https://registry.npmjs.org/@types%2Fminimatch/6.0.0"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.types-uuid.deprecated-stub",
+    "title": "@types/uuid 11.0.0 is a deprecated stub",
+    "summary": "npm marks this declaration stub deprecated because uuid provides its own TypeScript declarations.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/uuid",
+    "vers": "vers:npm/11.0.0",
+    "replacement": "Use the declarations bundled with uuid.",
+    "url": "/rules/npm.package.types-uuid.deprecated-stub.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/uuid@11.0.0",
+        "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0"
+      }
+    ]
+  },
+  {
+    "id": "npm.package.types-uuid.deprecated-uuidjs-typings",
+    "title": "@types/uuid 3.3.27 and 3.3.28 are deprecated",
+    "summary": "npm marks these uuid.js declaration releases deprecated. The notice reserves @types/uuid for the uuid package and directs uuid.js users to @types/uuidjs.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "low",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/%40types/uuid",
+    "vers": "vers:npm/3.3.27|3.3.28",
+    "replacement": "Use @types/uuidjs for the uuid.js package.",
+    "url": "/rules/npm.package.types-uuid.deprecated-uuidjs-typings.html",
+    "sources": [
+      {
+        "title": "npm registry: @types/uuid@3.3.27",
+        "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.27"
+      },
+      {
+        "title": "npm registry: @types/uuid@3.3.28",
+        "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.28"
+      }
+    ]
+  },
+  {
     "id": "npm.package.types.diff.deprecated",
     "title": "@types/diff is deprecated",
     "summary": "npm marks @types/diff as deprecated: \"This is a stub types definition. diff provides its own type definitions, so you do not need this installed.\"",
@@ -9677,6 +12474,29 @@
     ]
   },
   {
+    "id": "npm.package.uuid.deprecated-through-10",
+    "title": "uuid 10 and earlier are deprecated",
+    "summary": "npm marks uuid releases through 10.0.0 deprecated. The notice says uuid 10 and earlier no longer receive support.",
+    "event": "deprecated",
+    "status": "Deprecated",
+    "severity": "medium",
+    "ecosystem": "npm",
+    "purl": "pkg:npm/uuid",
+    "vers": "vers:npm/<=10.0.0",
+    "replacement": "Use the latest uuid release for ESM or uuid 11 for CommonJS, as directed by the npm notice.",
+    "url": "/rules/npm.package.uuid.deprecated-through-10.html",
+    "sources": [
+      {
+        "title": "npm registry: uuid@10.0.0",
+        "url": "https://registry.npmjs.org/uuid/10.0.0"
+      },
+      {
+        "title": "npm registry: uuid package metadata and per-version deprecation flags",
+        "url": "https://registry.npmjs.org/uuid"
+      }
+    ]
+  },
+  {
     "id": "npm.package.vue.eol-2",
     "title": "Vue 2 is end-of-life",
     "summary": "Vue 2 has reached end of life and is no longer actively maintained. After December 31st, 2023 it receives no updates, including security and browser compatibility fixes.",
@@ -9907,6 +12727,63 @@
     ]
   },
   {
+    "id": "php.package.laravel.framework-12.end-of-active-support",
+    "title": "Laravel 12 bug-fix support ended",
+    "summary": "Laravel 12 bug fixes ended on 2026-08-13. Security fixes continue through 2027-02-24.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "php",
+    "purl": "pkg:composer/laravel/framework",
+    "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+    "deadline": "2026-08-13",
+    "url": "/rules/php.package.laravel.framework-12.end-of-active-support.html",
+    "sources": [
+      {
+        "title": "Laravel support policy",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy"
+      }
+    ]
+  },
+  {
+    "id": "php.package.laravel.framework-12.end-of-support",
+    "title": "Laravel 12 security support ends",
+    "summary": "Laravel lists 2027-02-24 as the end of security fixes for Laravel 12.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:composer/laravel/framework",
+    "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+    "deadline": "2027-02-24",
+    "url": "/rules/php.package.laravel.framework-12.end-of-support.html",
+    "sources": [
+      {
+        "title": "Laravel support policy",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy"
+      }
+    ]
+  },
+  {
+    "id": "php.package.laravel.framework-13.end-of-support",
+    "title": "Laravel 13 security support ends",
+    "summary": "Laravel lists 2028-03-17 as the end of security fixes for Laravel 13.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:composer/laravel/framework",
+    "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+    "deadline": "2028-03-17",
+    "url": "/rules/php.package.laravel.framework-13.end-of-support.html",
+    "sources": [
+      {
+        "title": "Laravel support policy",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy"
+      }
+    ]
+  },
+  {
     "id": "php.package.sensiolabs.security-checker.abandoned",
     "title": "sensiolabs/security-checker is abandoned",
     "summary": "Packagist marks sensiolabs/security-checker as abandoned and no longer maintained, and the author points to https://github.com/fabpot/local-php-security-checker.",
@@ -9974,6 +12851,102 @@
       {
         "title": "Endings and Beginnings: Goodbye, and Please Welcome the Laminas Project!",
         "url": "https://www.zendframework.com/blog/2020-01-24-laminas-launch.html"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.end-of-active-support-8.2",
+    "title": "PHP 8.2 active support ended on 2024-12-31",
+    "summary": "The PHP supported versions table lists active support for PHP 8.2 until 2024-12-31. After that date the branch receives security fixes only until 2026-12-31.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.2.0|<8.3.0",
+    "deadline": "2024-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.end-of-active-support-8.2.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.end-of-active-support-8.3",
+    "title": "PHP 8.3 active support ended on 2025-12-31",
+    "summary": "The PHP supported versions table lists active support for PHP 8.3 until 2025-12-31. After that date the branch receives security fixes only until 2027-12-31.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.3.0|<8.4.0",
+    "deadline": "2025-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.end-of-active-support-8.3.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.end-of-active-support-8.4",
+    "title": "PHP 8.4 active support ends on 2026-12-31",
+    "summary": "The PHP supported versions table schedules the end of active support for PHP 8.4 on 2026-12-31. After that date the branch receives security fixes only until 2028-12-31.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.4.0|<8.5.0",
+    "deadline": "2026-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.end-of-active-support-8.4.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.end-of-active-support-8.5",
+    "title": "PHP 8.5 active support ends on 2027-12-31",
+    "summary": "The PHP supported versions table schedules the end of active support for PHP 8.5 on 2027-12-31. After that date the branch receives security fixes only until 2029-12-31.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.5.0|<8.6.0",
+    "deadline": "2027-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.end-of-active-support-8.5.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
       }
     ]
   },
@@ -10142,6 +13115,102 @@
       {
         "title": "PHP supported versions",
         "url": "https://www.php.net/supported-versions.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.eol-8.2",
+    "title": "PHP 8.2 reaches end of security support on 2026-12-31",
+    "summary": "The PHP supported versions table schedules the end of security support for PHP 8.2 on 2026-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.2.0|<8.3.0",
+    "deadline": "2026-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.eol-8.2.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.eol-8.3",
+    "title": "PHP 8.3 reaches end of security support on 2027-12-31",
+    "summary": "The PHP supported versions table schedules the end of security support for PHP 8.3 on 2027-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.3.0|<8.4.0",
+    "deadline": "2027-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.eol-8.3.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.eol-8.4",
+    "title": "PHP 8.4 reaches end of security support on 2028-12-31",
+    "summary": "The PHP supported versions table schedules the end of security support for PHP 8.4 on 2028-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.4.0|<8.5.0",
+    "deadline": "2028-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.eol-8.4.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
+      }
+    ]
+  },
+  {
+    "id": "php.runtime.eol-8.5",
+    "title": "PHP 8.5 reaches end of security support on 2029-12-31",
+    "summary": "The PHP supported versions table schedules the end of security support for PHP 8.5 on 2029-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "php",
+    "purl": "pkg:generic/php",
+    "vers": "vers:semver/>=8.5.0|<8.6.0",
+    "deadline": "2029-12-31",
+    "replacement": "PHP 8.5 or later",
+    "url": "/rules/php.runtime.eol-8.5.html",
+    "sources": [
+      {
+        "title": "PHP supported versions",
+        "url": "https://www.php.net/supported-versions.php"
+      },
+      {
+        "title": "PHP unsupported branches",
+        "url": "https://www.php.net/eol.php"
       }
     ]
   },
@@ -10937,6 +14006,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -10965,6 +14038,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -10989,6 +14066,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11013,6 +14094,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11037,6 +14122,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11061,6 +14150,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11085,6 +14178,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11113,6 +14210,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11141,6 +14242,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11169,6 +14274,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11197,6 +14306,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11225,6 +14338,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11253,6 +14370,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11281,6 +14402,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11309,6 +14434,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11337,6 +14466,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11365,6 +14498,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11393,6 +14530,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11421,6 +14562,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11449,6 +14594,10 @@
       {
         "title": "Django upgrade guide",
         "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/"
+      },
+      {
+        "title": "Django 5.2 supported Python versions",
+        "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/"
       }
     ]
   },
@@ -11468,6 +14617,10 @@
       {
         "title": "django-celery retirement notice",
         "url": "https://pypi.org/project/django-celery/"
+      },
+      {
+        "title": "Celery Django integration",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
       }
     ]
   },
@@ -11487,6 +14640,44 @@
       {
         "title": "django-nose project notice",
         "url": "https://pypi.org/project/django-nose/"
+      }
+    ]
+  },
+  {
+    "id": "python.package.django.end-of-active-support-5.2",
+    "title": "Django 5.2 LTS mainstream support ended",
+    "summary": "Mainstream support for Django 5.2 LTS ended on December 3, 2025. Extended support still covers security fixes and data-loss bugs through April 2028.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "python",
+    "purl": "pkg:pypi/django",
+    "vers": "vers:pypi/>=5.2|<5.3.dev0",
+    "deadline": "2025-12-03",
+    "url": "/rules/python.package.django.end-of-active-support-5.2.html",
+    "sources": [
+      {
+        "title": "Django supported versions",
+        "url": "https://www.djangoproject.com/download/#supported-versions"
+      }
+    ]
+  },
+  {
+    "id": "python.package.django.end-of-active-support-6.0",
+    "title": "Django 6.0 mainstream support ended",
+    "summary": "Mainstream support for Django 6.0 ended on August 4, 2026. Extended support still covers security fixes and data-loss bugs through April 2027.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "python",
+    "purl": "pkg:pypi/django",
+    "vers": "vers:pypi/>=6.0|<6.1.dev0",
+    "deadline": "2026-08-04",
+    "url": "/rules/python.package.django.end-of-active-support-6.0.html",
+    "sources": [
+      {
+        "title": "Django supported versions",
+        "url": "https://www.djangoproject.com/download/#supported-versions"
       }
     ]
   },
@@ -11959,6 +15150,10 @@
       {
         "title": "superlinked-server deprecation notice",
         "url": "https://pypi.org/project/superlinked-server/"
+      },
+      {
+        "title": "SIE SDK package metadata",
+        "url": "https://pypi.org/project/sie-sdk/"
       }
     ]
   },
@@ -11978,6 +15173,10 @@
       {
         "title": "superlinked legacy framework notice",
         "url": "https://pypi.org/project/superlinked/"
+      },
+      {
+        "title": "SIE SDK package metadata",
+        "url": "https://pypi.org/project/sie-sdk/"
       }
     ]
   },
@@ -12004,6 +15203,24 @@
       {
         "title": "Project status markers (PEP 792)",
         "url": "https://packaging.python.org/specifications/project-status-markers/"
+      }
+    ]
+  },
+  {
+    "id": "python.package.urllib3.end-of-support-1.26",
+    "title": "urllib3 1.26 is no longer maintained",
+    "summary": "The maintainers state that the urllib3 1.26.x release series is no longer maintained and will receive no new features or fixes.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "high",
+    "ecosystem": "python",
+    "purl": "pkg:pypi/urllib3",
+    "vers": "vers:pypi/>=1.26|<1.27.dev0",
+    "url": "/rules/python.package.urllib3.end-of-support-1.26.html",
+    "sources": [
+      {
+        "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
+        "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x"
       }
     ]
   },
@@ -12070,6 +15287,174 @@
       {
         "title": "PEP 619 — Python 3.10 release schedule",
         "url": "https://peps.python.org/pep-0619/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.11",
+    "title": "Python 3.11 reaches end-of-life in October 2027",
+    "summary": "The Python release cycle schedules Python 3.11 end of life as 2027-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.11|<3.12",
+    "deadline": "2027-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.11.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 664 — Python 3.11 release schedule",
+        "url": "https://peps.python.org/pep-0664/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.12",
+    "title": "Python 3.12 reaches end-of-life in October 2028",
+    "summary": "The Python release cycle schedules Python 3.12 end of life as 2028-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.12|<3.13",
+    "deadline": "2028-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.12.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 693 — Python 3.12 release schedule",
+        "url": "https://peps.python.org/pep-0693/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.13",
+    "title": "Python 3.13 reaches end-of-life in October 2029",
+    "summary": "The Python release cycle schedules Python 3.13 end of life as 2029-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.13|<3.14",
+    "deadline": "2029-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.13.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 719 — Python 3.13 release schedule",
+        "url": "https://peps.python.org/pep-0719/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.14",
+    "title": "Python 3.14 reaches end-of-life in October 2030",
+    "summary": "The Python release cycle schedules Python 3.14 end of life as 2030-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.14|<3.15",
+    "deadline": "2030-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.14.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 745 — Python 3.14 release schedule",
+        "url": "https://peps.python.org/pep-0745/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.15",
+    "title": "Python 3.15 reaches end-of-life in October 2031",
+    "summary": "The Python release cycle schedules Python 3.15 end of life as 2031-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.15|<3.16",
+    "deadline": "2031-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.15.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 790 — Python 3.15 release schedule",
+        "url": "https://peps.python.org/pep-0790/"
+      }
+    ]
+  },
+  {
+    "id": "python.runtime.eol-3.16",
+    "title": "Python 3.16 reaches end-of-life in October 2032",
+    "summary": "The Python release cycle schedules Python 3.16 end of life as 2032-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "python",
+    "purl": "pkg:generic/python",
+    "vers": "vers:pypi/>=3.16|<3.17",
+    "deadline": "2032-10-31",
+    "replacement": "A supported Python release",
+    "url": "/rules/python.runtime.eol-3.16.html",
+    "sources": [
+      {
+        "title": "Status of Python versions",
+        "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Python release cycle (machine-readable)",
+        "url": "https://peps.python.org/api/release-cycle.json"
+      },
+      {
+        "title": "PEP 826 — Python 3.16 release schedule",
+        "url": "https://peps.python.org/pep-0826/"
       }
     ]
   },
@@ -12998,12 +16383,31 @@
     ]
   },
   {
+    "id": "ruby.gem.rails-8.0.end-of-active-support",
+    "title": "Rails 8.0 bug-fix support ended",
+    "summary": "Rails 8.0 bug-fix support ended on 2026-05-07 after a six-month extension.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "ruby",
+    "purl": "pkg:gem/rails",
+    "vers": "vers:gem/>=8.0.0|<8.1.0",
+    "deadline": "2026-05-07",
+    "url": "/rules/ruby.gem.rails-8.0.end-of-active-support.html",
+    "sources": [
+      {
+        "title": "New Rails Releases and End of Support Announcement",
+        "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+      }
+    ]
+  },
+  {
     "id": "ruby.gem.rails-8.0.scheduled-end-of-life",
-    "title": "Rails 8.0 security support is scheduled to end",
-    "summary": "The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series.",
-    "event": "scheduled-end-of-life",
-    "status": "Scheduled end of life",
-    "severity": "low",
+    "title": "Rails 8.0 security support ended",
+    "summary": "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.",
+    "event": "end-of-life",
+    "status": "End of life",
+    "severity": "high",
     "ecosystem": "ruby",
     "purl": "pkg:gem/rails",
     "vers": "vers:gem/>=8.0.0|<8.1.0",
@@ -13016,8 +16420,50 @@
         "url": "https://rubyonrails.org/maintenance"
       },
       {
+        "title": "Rails Versions 8.0.5.2 and 8.1.4.1 have been released!",
+        "url": "https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released"
+      },
+      {
         "title": "Upgrading Ruby on Rails",
         "url": "https://guides.rubyonrails.org/upgrading_ruby_on_rails.html"
+      }
+    ]
+  },
+  {
+    "id": "ruby.gem.rails-8.1.end-of-active-support",
+    "title": "Rails 8.1 bug-fix support ended",
+    "summary": "Rails 8.1 bug-fix support ended on 2026-10-10.",
+    "event": "end-of-active-support",
+    "status": "End of active support",
+    "severity": "medium",
+    "ecosystem": "ruby",
+    "purl": "pkg:gem/rails",
+    "vers": "vers:gem/>=8.1.0|<8.2.0",
+    "deadline": "2026-10-10",
+    "url": "/rules/ruby.gem.rails-8.1.end-of-active-support.html",
+    "sources": [
+      {
+        "title": "New Rails Releases and End of Support Announcement",
+        "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+      }
+    ]
+  },
+  {
+    "id": "ruby.gem.rails-8.1.scheduled-end-of-life",
+    "title": "Rails 8.1 security support ends",
+    "summary": "Rails 8.1 security support ends on 2027-10-10.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "ruby",
+    "purl": "pkg:gem/rails",
+    "vers": "vers:gem/>=8.1.0|<8.2.0",
+    "deadline": "2027-10-10",
+    "url": "/rules/ruby.gem.rails-8.1.scheduled-end-of-life.html",
+    "sources": [
+      {
+        "title": "New Rails Releases and End of Support Announcement",
+        "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
       }
     ]
   },
@@ -13262,6 +16708,26 @@
     ]
   },
   {
+    "id": "ruby.runtime.eol-3.3",
+    "title": "Ruby 3.3 reaches end-of-life on 2027-03-31",
+    "summary": "The Ruby maintenance branches page lists Ruby 3.3 EOL as 2027-03-31 (expected). The branch is in security maintenance until then and will stop receiving fixes afterward.",
+    "event": "scheduled-end-of-life",
+    "status": "Scheduled end of life",
+    "severity": "low",
+    "ecosystem": "ruby",
+    "purl": "pkg:generic/ruby",
+    "vers": "vers:gem/>=3.3.0|<3.4.0",
+    "deadline": "2027-03-31",
+    "replacement": "Ruby 3.4 or later",
+    "url": "/rules/ruby.runtime.eol-3.3.html",
+    "sources": [
+      {
+        "title": "Ruby maintenance branches",
+        "url": "https://www.ruby-lang.org/en/downloads/branches/"
+      }
+    ]
+  },
+  {
     "id": "rust.crate.ansi-term.unmaintained",
     "title": "ansi_term is no longer maintained",
     "summary": "The maintainer has advised that ansi_term is deprecated and will not receive any maintenance.",
@@ -13350,6 +16816,30 @@
     "deadline": "2026-10-01",
     "replacement": "The latest stable Rust release",
     "url": "/rules/rust.toolchain.end-of-support-1.98-and-older.html",
+    "sources": [
+      {
+        "title": "Rust security policy",
+        "url": "https://www.rust-lang.org/policies/security"
+      },
+      {
+        "title": "Rust release notes (release dates)",
+        "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md"
+      }
+    ]
+  },
+  {
+    "id": "rust.toolchain.end-of-support-1.99-and-older",
+    "title": "Rust 1.99 is no longer supported",
+    "summary": "The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.100 was released on 2026-11-12.",
+    "event": "end-of-support",
+    "status": "End of support",
+    "severity": "medium",
+    "ecosystem": "rust",
+    "purl": "pkg:generic/rust",
+    "vers": "vers:semver/>=1.99.0|<1.100.0",
+    "deadline": "2026-11-12",
+    "replacement": "The latest stable Rust release",
+    "url": "/rules/rust.toolchain.end-of-support-1.99-and-older.html",
     "sources": [
       {
         "title": "Rust security policy",
@@ -13622,7 +17112,7 @@
     "purl": "pkg:generic/aws-lambda-runtime/dotnetcore3.1",
     "vers": "vers:semver/*",
     "deadline": "2023-04-03",
-    "replacement": "dotnet8",
+    "replacement": "dotnet10",
     "url": "/rules/serverless.aws-lambda.dotnetcore3.1.html",
     "sources": [
       {
@@ -14489,6 +17979,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Deploy .NET 10 to App Service",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
       }
     ]
   },
@@ -14513,6 +18007,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Deploy .NET 10 to App Service",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
       }
     ]
   },
@@ -14537,6 +18035,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Deploy .NET 10 to App Service",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
       }
     ]
   },
@@ -14561,6 +18063,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Deploy .NET 10 to App Service",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
       }
     ]
   },
@@ -14585,6 +18091,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Azure Functions runtime and worker support",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions"
       }
     ]
   },
@@ -14609,6 +18119,10 @@
       {
         "title": ".NET and ASP.NET Core Support Policy",
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      },
+      {
+        "title": "Azure Functions runtime and worker support",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions"
       }
     ]
   },
@@ -14657,6 +18171,10 @@
       {
         "title": "Node.js End-of-life",
         "url": "https://nodejs.org/en/about/eol"
+      },
+      {
+        "title": "Node.js runtime configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs"
       }
     ]
   },
@@ -14681,6 +18199,10 @@
       {
         "title": "Node.js End-of-life",
         "url": "https://nodejs.org/en/about/eol"
+      },
+      {
+        "title": "Node.js runtime configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs"
       }
     ]
   },
@@ -14705,6 +18227,10 @@
       {
         "title": "Node.js End-of-life",
         "url": "https://nodejs.org/en/about/eol"
+      },
+      {
+        "title": "Node.js runtime configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs"
       }
     ]
   },
@@ -14728,6 +18254,10 @@
       {
         "title": "Node.js End-of-life",
         "url": "https://nodejs.org/en/about/eol"
+      },
+      {
+        "title": "Node.js runtime configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs"
       }
     ]
   },
@@ -14752,6 +18282,10 @@
       {
         "title": "PHP: End-of-Life Versions",
         "url": "https://www.php.net/eol.php"
+      },
+      {
+        "title": "Azure App Service supported PHP stacks and patches",
+        "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html"
       }
     ]
   },
@@ -14776,6 +18310,10 @@
       {
         "title": "PHP: End-of-Life Versions",
         "url": "https://www.php.net/eol.php"
+      },
+      {
+        "title": "Azure App Service supported PHP stacks and patches",
+        "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html"
       }
     ]
   },
@@ -14800,6 +18338,10 @@
       {
         "title": "PHP: End-of-Life Versions",
         "url": "https://www.php.net/eol.php"
+      },
+      {
+        "title": "Azure App Service supported PHP stacks and patches",
+        "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html"
       }
     ]
   },
@@ -14824,6 +18366,10 @@
       {
         "title": "Status of Python versions",
         "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Azure App Service Python runtime example",
+        "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service"
       }
     ]
   },
@@ -14848,6 +18394,10 @@
       {
         "title": "Status of Python versions",
         "url": "https://devguide.python.org/versions/"
+      },
+      {
+        "title": "Azure App Service Python runtime example",
+        "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service"
       }
     ]
   },
@@ -16445,6 +19995,10 @@
       {
         "title": "Xcode 15 — App Store upcoming requirements",
         "url": "https://developer.apple.com/news/upcoming-requirements/?id=04292024a"
+      },
+      {
+        "title": "App Store Connect SDK minimum as of April 2026",
+        "url": "https://developer.apple.com/news/upcoming-requirements/?id=04282026a"
       }
     ]
   },
@@ -16600,6 +20154,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16636,6 +20194,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16664,6 +20226,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16692,6 +20258,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16720,6 +20290,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16748,6 +20322,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16776,6 +20354,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16804,6 +20386,10 @@
       {
         "title": "HashiCorp Terraform support policy",
         "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16840,6 +20426,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16876,6 +20466,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16912,6 +20506,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16948,6 +20546,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -16984,6 +20586,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -17020,6 +20626,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -17056,6 +20666,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },
@@ -17092,6 +20706,10 @@
       {
         "title": "Terraform upgrade guides",
         "url": "https://developer.hashicorp.com/terraform/language/upgrade-guides"
+      },
+      {
+        "title": "HashiCorp Terraform current stable downloads",
+        "url": "https://developer.hashicorp.com/terraform/install"
       }
     ]
   },

@@ -10,6 +10,7 @@ import { loadConfig } from "../config.js";
 import { exportRef, git } from "../diff.js";
 import type { Finding, PolicyException, ScanResult, SourceLocation } from "../domain.js";
 import { resolveLifecyclePolicy } from "../fleet-policy/load.js";
+import { reportLifecycleEvent } from "../lifecycle-event.js";
 import { OffingError } from "../offing-error.js";
 import { relativePosix } from "../paths.js";
 import { readSbomDocument } from "../sbom-scan.js";
@@ -49,7 +50,11 @@ function observation(
 function scanFinding(finding: Finding, activeRules: ReadonlyMap<string, RegistryV2Rule>): LifecycleObservation {
   const rule = activeRules.get(finding.ruleId);
   if (!rule) return { component: finding.ruleId, detector: finding.detector, location: finding.location };
-  return observation(rule.purl, finding.detector, finding.location, { ...rule, ruleId: rule.id });
+  return observation(rule.purl, finding.detector, finding.location, {
+    ...rule,
+    ruleId: rule.id,
+    event: reportLifecycleEvent(rule.event),
+  });
 }
 
 export async function repositoryObservations(result: ScanResult): Promise<LifecycleObservation[]> {

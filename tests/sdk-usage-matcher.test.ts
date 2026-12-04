@@ -35,9 +35,9 @@ const cases: [unknown, boolean][] = [
   [{ kind: "import", language: "ruby", module: " " }, false],
   [{ kind: "import", language: "ruby" }, false],
 
-  // A call matcher exists only where the scanner can attribute a call site; the JVM languages import but do not call.
-  [{ kind: "call", language: "java", module: "m", targets: ["x"] }, false],
-  [{ kind: "call", language: "kotlin", module: "m", targets: ["x"] }, false],
+  // A call matcher exists only where the scanner can attribute a call site; Ebb also models Java and Kotlin calls.
+  [{ kind: "call", language: "java", module: "m", targets: ["x"] }, true],
+  [{ kind: "call", language: "kotlin", module: "m", targets: ["x"] }, true],
   [{ kind: "call", language: "rust", module: "failure", targets: ["err_msg"] }, true],
   [{ kind: "call", language: "rust", module: "failure", targets: [] }, false],
   [{ kind: "call", language: "rust", module: "failure", targets: [" "] }, false],

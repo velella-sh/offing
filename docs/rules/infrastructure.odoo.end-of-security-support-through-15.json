@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.odoo.end-of-security-support-through-15",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/odoo",
+  "affectedVersions": "vers:semver/<16.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Odoo Community 15.0 and older are outside upstream security support",
+  "summary": "The public Odoo source repository lists 15.0 and older as unsupported under its security policy. The policy gives no support-end dates.",
+  "sources": [
+    {
+      "title": "Odoo source repository security policy",
+      "url": "https://github.com/odoo/odoo/security/policy",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

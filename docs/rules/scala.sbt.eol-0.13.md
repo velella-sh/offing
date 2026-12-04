@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/scala.sbt.eol-0.13.html"
 canonical_url: "https://velella.sh/offing/rules/scala.sbt.eol-0.13.html"
 image: "/assets/og/scala.sbt.eol-0.13.svg"
-review_date: "2026-10-27"
-last_modified_at: "2026-10-27"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/scala.sbt.eol-0.13.json"
 ---
 
@@ -34,14 +34,14 @@ The sbt download page lists the 0.13.x series as end of life on 2018-11-30 after
 | Date from the source | 2018-11-30 |
 | Replacement | sbt 1.x or sbt 2.x |
 | Evidence last seen | 2026-10-27 |
-| Reviewed | 2026-10-27 by arminazimi |
-| Review due | 2027-01-25 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `scala.sbt.eol-0.13` |
 
 ## Sources
 
-- [sbt download — release timeline](https://www.scala-sbt.org/download/) (accessed 2026-10-27)
-- [Migrating from sbt 0.13.x](https://www.scala-sbt.org/1.x/docs/Migrating-from-sbt-013x.html) (accessed 2026-10-27)
+- [sbt download — release timeline](https://www.scala-sbt.org/download/) (accessed 2026-11-28)
+- [Migrating from sbt 0.13.x](https://www.scala-sbt.org/1.x/docs/Migrating-from-sbt-013x.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
       "headline": "sbt 0.13 reached end of life — dates, impact, migration",
       "description": "The sbt download page lists the 0.13.x series as end of life on 2018-11-30 after five years. The final release in that line is 0.13.18.",
       "inLanguage": "en",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "scala",

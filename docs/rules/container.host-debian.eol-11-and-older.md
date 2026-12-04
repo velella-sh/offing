@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-debian.eol-11-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-debian.eol-11-and-older.html"
 image: "/assets/og/container.host-debian.eol-11-and-older.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.host-debian.eol-11-and-older.json"
 ---
 
@@ -34,14 +34,15 @@ Debian 11 reached the end of long-term support on 2026-08-31, and older releases
 | Date from the source | 2026-08-31 |
 | Replacement | Debian 12 or 13 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `endoflife-date` importer |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.host-debian.eol-11-and-older` |
 
 ## Sources
 
-- [Debian releases](https://www.debian.org/releases/) (accessed 2026-10-30)
-- [Debian Long Term Support](https://wiki.debian.org/LTS) (accessed 2026-10-30)
+- [Debian releases](https://www.debian.org/releases/) (accessed 2026-11-28)
+- [Debian Long Term Support](https://wiki.debian.org/LTS) (accessed 2026-11-28)
+- [Debian 13 lifecycle and release notes](https://www.debian.org/releases/trixie/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -65,6 +66,13 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ## Related
 
+### Other versions of this product
+
+- [Debian 12 full support ended](container.host-debian.end-of-active-support-12.html)
+- [Debian 12 long-term support ends on June 30, 2028](container.host-debian.eol-12.html)
+- [Debian 10 Extended Long Term Support ends on 2029-06-30](container.host-debian.extended-support-10.html)
+- [Debian 11 Extended Long Term Support ends on 2031-06-30](container.host-debian.extended-support-11.html)
+
 ### Same ecosystem
 
 - [Alpine Linux image release lines 3.20 and older are end-of-life](container.alpine.eol-3.20-and-older.html)
@@ -74,7 +82,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Couchbase Server image release lines 7.2 and older are end-of-life](container.couchbase.eol-7.2-and-older.html)
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
-- [The Dockerfile legacy "ENV key value" form is deprecated](container.dockerfile.legacy-env-format.html)
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
 
 
 ## Data
@@ -93,7 +101,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Debian 11 and older are end-of-life — dates, impact, migration",
       "description": "Debian 11 reached the end of long-term support on 2026-08-31, and older releases ended earlier. These releases no longer receive security updates from the Debian project.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",
@@ -114,6 +122,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Debian Long Term Support",
           "url": "https://wiki.debian.org/LTS"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Debian 13 lifecycle and release notes",
+          "url": "https://www.debian.org/releases/trixie/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

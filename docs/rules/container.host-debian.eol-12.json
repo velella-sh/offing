@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-debian.eol-12",
+  "ecosystem": "container",
+  "purl": "pkg:generic/debian",
+  "affectedVersions": "vers:semver/>=12.0.0|<13.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Debian 12 long-term support ends on June 30, 2028",
+  "summary": "The Debian project schedules the end of Bookworm long-term support for June 30, 2028. During LTS, Debian covers only i386, amd64, armhf, arm64 and ppc64el.",
+  "deadline": "2028-06-30",
+  "sources": [
+    {
+      "title": "Debian Bookworm release information",
+      "url": "https://www.debian.org/releases/bookworm/",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  }
+}

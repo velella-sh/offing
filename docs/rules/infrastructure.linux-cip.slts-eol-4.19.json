@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.linux-cip.slts-eol-4.19",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/linux-cip",
+  "affectedVersions": "vers:semver/>=4.19.0-0|<4.20.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "CIP Linux 4.19 SLTS projected end of life",
+  "summary": "The Civil Infrastructure Platform projects end of its 4.19 SLTS line in January 2029. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+  "deadline": "2029-01-31",
+  "sources": [
+    {
+      "title": "Civil Infrastructure Platform: Kernel maintainership",
+      "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "title": "Civil Infrastructure Platform: CIP kernel schedule",
+      "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-28",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "unreviewed"
+  }
+}

@@ -87,14 +87,14 @@ function normalizeDataLine(summary: string): string {
 async function repositoryWithoutFindings(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "offing-summary-clean-"));
   temporaryRoots.push(root);
-  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   return root;
 }
 
 async function repositoryWithFailingFinding(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "offing-summary-fail-"));
   temporaryRoots.push(root);
-  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   const workflows = join(root, ".github", "workflows");
   await mkdir(workflows, { recursive: true });
   await writeFile(join(workflows, "ci.yml"), "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n");
@@ -250,7 +250,7 @@ async function gitRepository(prefix: string): Promise<string> {
 /** The head adds a workflow that pins the unsupported checkout, so the finding sits on a line the pull request added. */
 async function repositoryWithAddedFinding(): Promise<{ root: string; base: string; head: string }> {
   const root = await gitRepository("offing-diff-annotation-");
-  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "24" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: ">=24" } }));
   git(root, ["add", "."]);
   git(root, ["commit", "-q", "-m", "base"]);
   const base = git(root, ["rev-parse", "HEAD"]).trim();

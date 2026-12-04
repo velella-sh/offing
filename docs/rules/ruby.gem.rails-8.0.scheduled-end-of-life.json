@@ -4,28 +4,37 @@
   "ecosystem": "ruby",
   "purl": "pkg:gem/rails",
   "affectedVersions": "vers:gem/>=8.0.0|<8.1.0",
-  "event": "scheduled-end-of-life",
-  "severity": "low",
-  "title": "Rails 8.0 security support is scheduled to end",
-  "summary": "The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series.",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Rails 8.0 security support ended",
+  "summary": "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.",
   "replacement": "Rails 8.1.x",
   "deadline": "2026-11-07",
   "sources": [
     {
       "title": "Ruby on Rails maintenance policy",
       "url": "https://rubyonrails.org/maintenance",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-12-03",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://rubyonrails.org/maintenance",
+      "archivedAt": "2026-10-23"
+    },
+    {
+      "title": "Rails Versions 8.0.5.2 and 8.1.4.1 have been released!",
+      "url": "https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released",
+      "accessedAt": "2026-12-03"
     },
     {
       "title": "Upgrading Ruby on Rails",
       "url": "https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
-      "accessedAt": "2026-10-23"
+      "accessedAt": "2026-12-03",
+      "archiveUrl": "https://web.archive.org/web/20261023000000/https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
+      "archivedAt": "2026-10-23"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-23",
-    "reviewedAt": "2026-10-23",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-03",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -1,4 +1,5 @@
-import { loadDataFile } from "@velella/ebb/data-source";
+import { isComponentImpactRule } from "../../lifecycle-event.js";
+import { loadDataFile } from "../../ebb-data.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { forecastVersion, withForecastVersion } from "../../forecast-version.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
@@ -234,7 +235,9 @@ async function loadRuntimeRules(
     const loaded = validateRegistryV2(await loadDataFile(source.file)).rules;
     runtimeRules.set(
       runtime,
-      loaded.filter((rule) => rule.purl === source.purl && rule.id.startsWith(source.prefix)),
+      loaded.filter(
+        (rule) => isComponentImpactRule(rule) && rule.purl === source.purl && rule.id.startsWith(source.prefix),
+      ),
     );
   }
   return runtimeRules;

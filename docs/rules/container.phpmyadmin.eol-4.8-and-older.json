@@ -13,13 +13,20 @@
     {
       "title": "phpMyAdmin downloads and version support policy",
       "url": "https://www.phpmyadmin.net/downloads/",
-      "accessedAt": "2026-10-20"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.phpmyadmin.net/downloads/",
+      "archivedAt": "2026-10-20"
+    },
+    {
+      "title": "Docker Official Image tags for phpmyadmin",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/phpmyadmin",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

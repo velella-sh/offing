@@ -309,11 +309,15 @@ Forecast from 2026-10-25 to 2027-10-25 (12 months)
     package.json:8
 
 === examples/drift/php ===
-Weather: clear
+Weather: cloudy
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 1 elsewhere
+  1 affecting this repository, 1 elsewhere
+  2026-12-31  PHP 8.2 reaches end of security support on 2026-12-31 [low] (php.runtime.eol-8.2)
+    .php-version:1
+    .tool-versions:1
+    composer.json:7
 
 3-6 months
   0 affecting this repository, 0 elsewhere
@@ -342,7 +346,10 @@ Forecast from 2026-10-25 to 2027-10-25 (12 months)
   0 affecting this repository, 1 elsewhere
 
 3-6 months
-  0 affecting this repository, 0 elsewhere
+  1 affecting this repository, 0 elsewhere
+  2027-03-31  Ruby 3.3 reaches end-of-life on 2027-03-31 [low] (ruby.runtime.eol-3.3)
+    .ruby-version:1
+    Gemfile:3
 
 6-12 months
   0 affecting this repository, 2 elsewhere

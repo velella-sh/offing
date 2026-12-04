@@ -1,11 +1,11 @@
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "../../ebb-data.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { analyzeSourceUsage } from "../../source-usage.js";
-import { validateRegistryV2 } from "@velella/ebb/registry";
+import { isSourceUsageRule, validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import { ruleFinding } from "../../rule-finding.js";
@@ -89,7 +89,7 @@ export class GoDetector implements Detector {
     const files = await goFiles(context.root);
     if (files.length === 0) return { findings: [], unclassified: [] };
 
-    const allRules = await this.loadRules();
+    const allRules = (await this.loadRules()).filter((rule) => !isSourceUsageRule(rule));
     const runtimeRules = allRules.filter((rule) => rule.purl === RUNTIME_PURL);
     const moduleRules = allRules.filter((rule) => rule.purl.startsWith("pkg:golang/"));
     const matchedModules: MatchedModule[] = [];

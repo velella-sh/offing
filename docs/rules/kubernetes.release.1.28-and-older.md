@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.release.1.28-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.release.1.28-and-older.html"
 image: "/assets/og/kubernetes.release.1.28-and-older.svg"
-review_date: "2026-11-01"
-last_modified_at: "2026-11-01"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/kubernetes.release.1.28-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ Every Kubernetes minor before 1.29 has passed its published end-of-life date; th
 | Date from the source | The source gives no day |
 | Replacement | Kubernetes 1.34 or later |
 | Evidence last seen | 2026-11-01 |
-| Reviewed | 2026-11-01 by arminazimi |
-| Review due | 2027-11-01 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `kubernetes.release.1.28-and-older` |
 
 ## Sources
 
-- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-11-01)
+- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-11-28)
 
 ## Migration
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Kubernetes 1.28 and older are end-of-life — dates, impact, migration",
       "description": "Every Kubernetes minor before 1.29 has passed its published end-of-life date; the release history page archives these lines, and the kubernetes-2 importer drafts only the five newest ended ones, so…",
       "inLanguage": "en",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "kubernetes",

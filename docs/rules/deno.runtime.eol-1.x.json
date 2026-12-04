@@ -14,13 +14,20 @@
     {
       "title": "Deno 2.0.0 Release",
       "url": "https://github.com/denoland/deno/releases/tag/v2.0.0",
-      "accessedAt": "2026-10-26"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261026000000/https://github.com/denoland/deno/releases/tag/v2.0.0",
+      "archivedAt": "2026-10-26"
+    },
+    {
+      "title": "Deno release channels and LTS maintenance",
+      "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-26",
-    "reviewedAt": "2026-10-26",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

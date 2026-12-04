@@ -132,6 +132,7 @@ async function projectWithEverything(): Promise<string> {
 async function cacheWithUnverifiableBundle(): Promise<string> {
   const root = await scratch("registry");
   await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt: "2999-01-01T00:00:00Z", minimumEbbVersion: "0.1.0" });
   const cache = await scratch("cache");

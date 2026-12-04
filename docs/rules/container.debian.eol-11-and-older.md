@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.debian.eol-11-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.debian.eol-11-and-older.html"
 image: "/assets/og/container.debian.eol-11-and-older.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/container.debian.eol-11-and-older.json"
 ---
 
@@ -34,14 +34,15 @@ These Debian releases no longer receive LTS security updates from the vendor.
 | Date from the source | 2026-08-31 |
 | Replacement | A debian image on a supported release line |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-10-26 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `container.debian.eol-11-and-older` |
 
 ## Sources
 
-- [Debian LTS](https://wiki.debian.org/LTS) (accessed 2026-10-26)
-- [Debian Releases](https://www.debian.org/releases/) (accessed 2026-10-26)
+- [Debian LTS](https://wiki.debian.org/LTS) (accessed 2026-11-28)
+- [Debian Releases](https://www.debian.org/releases/) (accessed 2026-11-28)
+- [Docker Official Image tags for debian](https://github.com/docker-library/official-images/blob/master/library/debian) (accessed 2026-11-28)
 
 ## Migration
 
@@ -65,6 +66,12 @@ These Debian releases no longer receive LTS security updates from the vendor.
 The [`container`](../detectors/container.md) detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
 
 ## Related
+
+### Other versions of this product
+
+- [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
+- [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
+- [Debian image release line 11 Extended Long Term Support ends on 2031-06-30](container.debian.extended-support-11.html)
 
 ### Same ecosystem
 
@@ -94,7 +101,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Debian image release lines 11 and older are end-of-life — dates, impact, migration",
       "description": "These Debian releases no longer receive LTS security updates from the vendor.",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "container",
@@ -115,6 +122,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Debian Releases",
           "url": "https://www.debian.org/releases/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Docker Official Image tags for debian",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/debian"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

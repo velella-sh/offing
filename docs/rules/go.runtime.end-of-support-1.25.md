@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.runtime.end-of-support-1.25.html"
 canonical_url: "https://velella.sh/offing/rules/go.runtime.end-of-support-1.25.html"
 image: "/assets/og/go.runtime.end-of-support-1.25.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/go.runtime.end-of-support-1.25.json"
 ---
 
@@ -33,14 +33,14 @@ The Go release policy supports a major release until two newer major releases ex
 | Affected versions | `vers:golang/>=1.25.0\|<1.26.0` |
 | Date from the source | 2026-08-19 |
 | Replacement | Go 1.26 or later |
-| Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-04-14 (180 days after the last review) |
+| Evidence last seen | 2026-11-15 |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-05-27 (180 days after the last review) |
 | Rule ID | `go.runtime.end-of-support-1.25` |
 
 ## Sources
 
-- [Go release history and support policy](https://go.dev/doc/devel/release) (accessed 2026-10-16)
+- [Go release history and support policy](https://go.dev/doc/devel/release) (accessed 2026-11-28)
 
 ## Migration
 
@@ -76,6 +76,8 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 
 ### Same ecosystem
 
+- [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
+- [The asynctimerchan GODEBUG setting is removed](go.godebug.asynctimerchan.removed.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
 - [github.com/cncf/udpa/go is deprecated](go.module.github.com.cncf.udpa.go.deprecated.html)
 - [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
@@ -100,7 +102,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "Go 1.25 is no longer supported — dates, impact, migration",
       "description": "The Go release policy supports a major release until two newer major releases exist. Go 1.25 support ended when Go 1.27 was released.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "go",

@@ -53,7 +53,7 @@ const rule = (overrides: Partial<RegistryV2Rule> = {}): RegistryV2Rule => ({
   replacement: "Demo 2 | or later",
   deadline: "2026-01-31",
   sources: [{ title: "Demo lifecycle", url: "https://example.com/demo", accessedAt: "2026-10-01" }],
-  provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "someone" },
+  provenance: { observedAt: "2026-10-01", reviewedAt: "2026-10-02", reviewer: "someone", method: "manual" },
   ...overrides,
 });
 
@@ -127,7 +127,8 @@ test("a page links its JSON twin, and the twin is the ebb.rule.v1 document", () 
   assert.equal(twin.deadline, fixture.deadline);
   assert.equal(twin.replacement, fixture.replacement);
   assert.deepEqual(twin.sources, fixture.sources);
-  assert.deepEqual(twin.provenance, fixture.provenance);
+  const { observedAt, reviewedAt, reviewer } = fixture.provenance;
+  assert.deepEqual(twin.provenance, { observedAt, reviewedAt, reviewer });
   assert.deepEqual(twin.migration, fixture.migration);
 });
 
@@ -212,9 +213,11 @@ test("bundled detectors are linked to their pages", async () => {
 
 test("titles are unique, follow the search-friendly pattern, and every page names its canonical URL", async () => {
   const titles = new Map<string, string>();
-  for (const item of await loadRegistries()) {
+  const registries = await loadRegistries();
+  const catalog = registries.flatMap((item) => item.rules);
+  for (const item of registries) {
     for (const entry of item.rules) {
-      const page = renderRulePage(entry, 365);
+      const page = renderRulePage(entry, 365, catalog);
       const title = /^title: (.*)$/m.exec(page)![1]!;
       assert.ok((JSON.parse(title) as string).endsWith(" — dates, impact, migration"), entry.id);
       assert.equal(titles.has(title), false, `${entry.id} repeats the title of ${titles.get(title)}`);
@@ -440,6 +443,7 @@ test("every rule field is rendered in its context and escaped there", () => {
       observedAt: "2026-10-01",
       reviewedAt: "2026-10-02",
       reviewer: "A <reviewer> | team",
+      method: "manual",
       importer: "demo-import",
     },
     migration: {

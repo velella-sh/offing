@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.runtime.end-of-support-1.1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.runtime.end-of-support-1.1.html"
 image: "/assets/og/dotnet.runtime.end-of-support-1.1.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/dotnet.runtime.end-of-support-1.1.json"
 ---
 
@@ -34,14 +34,14 @@ offing check pkg:generic/dotnet
 | Date from the source | 2019-06-27 |
 | Replacement | .NET 10 (LTS), or the newest supported .NET release |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `dotnet-1` importer |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent, drafted by the `dotnet-1` importer |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `dotnet.runtime.end-of-support-1.1` |
 
 ## Sources
 
-- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-10-19)
-- [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) (accessed 2026-10-19)
+- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-28)
+- [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) (accessed 2026-11-28)
 
 ## Migration
 
@@ -70,6 +70,8 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 ### Other versions of this product
 
 - [.NET Core 1.0 is no longer supported](dotnet.runtime.end-of-support-1.0.html)
+- [.NET 10 reaches end of support on 2028-11-14](dotnet.runtime.end-of-support-10.0.html)
+- [.NET 11 reaches end of support on 2028-11-14](dotnet.runtime.end-of-support-11.0.html)
 - [.NET Core 2.0 is no longer supported](dotnet.runtime.end-of-support-2.0.html)
 - [.NET Core 2.1 is no longer supported](dotnet.runtime.end-of-support-2.1.html)
 - [.NET Core 2.2 is no longer supported](dotnet.runtime.end-of-support-2.2.html)
@@ -79,14 +81,17 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 - [.NET 6 is no longer supported](dotnet.runtime.end-of-support-6.0.html)
 - [.NET 7 is no longer supported](dotnet.runtime.end-of-support-7.0.html)
 - [.NET 8 is no longer supported](dotnet.runtime.end-of-support-8.0.html)
-- [.NET 9 is no longer supported](dotnet.runtime.end-of-support-9.0.html)
 
 ### Same ecosystem
 
+- [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
+- [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
+- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
 - [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
 - [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
 - [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
+- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
+- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
 
 
 ## Data
@@ -105,7 +110,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": ".NET Core 1.1 is no longer supported — dates, impact, migration",
       "description": ".NET Core 1.1 (Long Term Support) reached the end of its support on 2019-06-27. Microsoft no longer ships security or quality fixes for it.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-support",
         "dotnet",

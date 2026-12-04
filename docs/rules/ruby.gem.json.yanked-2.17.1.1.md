@@ -68,13 +68,13 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 ### Same ecosystem
 
 - [Rails 7.2 is end-of-life](ruby.gem.rails-7.2.end-of-life.html)
-- [Rails 8.0 security support is scheduled to end](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
+- [Rails 8.0 security support ended](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
+- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
 - [Ruby 1.9.3 is end-of-life](ruby.runtime.eol-1.9.3.html)
 - [Ruby 2.0.0 is end-of-life](ruby.runtime.eol-2.0.0.html)
 - [Ruby 2.1 is end-of-life](ruby.runtime.eol-2.1.html)
-- [Ruby 2.2 is end-of-life](ruby.runtime.eol-2.2.html)
-- [Ruby 2.3 is end-of-life](ruby.runtime.eol-2.3.html)
-- [Ruby 2.4 is end-of-life](ruby.runtime.eol-2.4.html)
 
 
 ## Data

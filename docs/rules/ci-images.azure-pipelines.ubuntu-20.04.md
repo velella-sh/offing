@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ci-images.azure-pipelines.ubuntu-20.04.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.ubuntu-20.04.html"
 image: "/assets/og/ci-images.azure-pipelines.ubuntu-20.04.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/ci-images.azure-pipelines.ubuntu-20.04.json"
 ---
 
@@ -34,14 +34,14 @@ The Ubuntu 20.04 hosted image was fully removed on 2025-04-30, per the Azure Dev
 | Date from the source | 2025-04-30 |
 | Replacement | ubuntu-22.04, ubuntu-24.04, or ubuntu-latest |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-11-28 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.ubuntu-20.04` |
 
 ## Sources
 
-- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-10-21)
-- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-10-21)
+- [Upcoming Updates for Azure Pipelines Agents Images](https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/) (accessed 2026-11-28)
+- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "headline": "Azure Pipelines Ubuntu 20.04 hosted image is retired — dates, impact, migration",
       "description": "The Ubuntu 20.04 hosted image was fully removed on 2025-04-30, per the Azure DevOps blog deprecation plan. The Microsoft-hosted agents page lists that image as retired.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-11-28",
       "keywords": [
         "removed",
         "ci-images",

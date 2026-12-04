@@ -219,7 +219,9 @@ test("local MCP server exposes the complete scan-to-verification workflow", asyn
 test("offing mcp serves the registered tools over stdio", { timeout: 10_000 }, async () => {
   const child = spawn(process.execPath, [resolve("dist/src/cli.js"), "mcp"], {
     stdio: ["pipe", "pipe", "pipe"],
+    env: { ...process.env, OFFING_DATA_VERSION: "bundled" },
   });
+  const exited = once(child, "exit");
   const lines = createInterface({ input: child.stdout });
   const pending = new Map<number, (response: RpcResponse) => void>();
   let nextId = 1;
@@ -252,7 +254,7 @@ test("offing mcp serves the registered tools over stdio", { timeout: 10_000 }, a
     );
   } finally {
     child.stdin.end();
-    await once(child, "exit");
+    await exited;
     lines.close();
   }
 });

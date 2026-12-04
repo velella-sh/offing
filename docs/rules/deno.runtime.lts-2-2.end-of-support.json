@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "deno.runtime.lts-2-2.end-of-support",
+  "ecosystem": "deno",
+  "purl": "pkg:generic/deno",
+  "affectedVersions": "vers:semver/>=2.2.0|<2.3.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Deno LTS 2.2 is no longer maintained",
+  "summary": "The Deno LTS table lists maintenance for the 2.2 LTS line ending on 2025-10-31. That LTS line no longer receives backported security or critical bug fixes.",
+  "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
+  "deadline": "2025-10-31",
+  "sources": [
+    {
+      "title": "Deno stability and releases (LTS)",
+      "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep deno.json / deno.jsonc, CI setup, and deployment pins on one Deno release channel."
+    ],
+    "steps": [
+      {
+        "id": "upgrade-deno-runtime",
+        "title": "Upgrade Deno runtime",
+        "instructions": "Update the Deno version pin to a currently maintained release (stable or LTS) using the project's existing install path.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "deno --version",
+        "purpose": "Confirm active Deno runtime version."
+      }
+    ]
+  }
+}

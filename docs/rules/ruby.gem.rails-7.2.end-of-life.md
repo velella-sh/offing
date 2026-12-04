@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.gem.rails-7.2.end-of-life.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.gem.rails-7.2.end-of-life.html"
 image: "/assets/og/ruby.gem.rails-7.2.end-of-life.svg"
-review_date: "2026-10-23"
-last_modified_at: "2026-10-23"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/ruby.gem.rails-7.2.end-of-life.json"
 ---
 
@@ -34,15 +34,15 @@ The Rails maintenance policy no longer lists Rails 7.2.x as supported. The Rails
 | Date from the source | 2026-08-09 |
 | Replacement | Rails 8.1.x |
 | Evidence last seen | 2026-10-23 |
-| Reviewed | 2026-10-23 by arminazimi |
-| Review due | 2027-01-21 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `ruby.gem.rails-7.2.end-of-life` |
 
 ## Sources
 
-- [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance) (accessed 2026-10-23)
-- [Rails releases and end-of-support announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) (accessed 2026-10-23)
-- [Upgrading Ruby on Rails](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) (accessed 2026-10-23)
+- [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance) (accessed 2026-11-28)
+- [Rails releases and end-of-support announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) (accessed 2026-11-28)
+- [Upgrading Ruby on Rails](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -72,7 +72,10 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Other versions of this product
 
-- [Rails 8.0 security support is scheduled to end](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
+- [Rails 8.0 security support ended](ruby.gem.rails-8.0.scheduled-end-of-life.html)
+- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
+- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
 
 ### Same ecosystem
 
@@ -102,7 +105,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Rails 7.2 is end-of-life — dates, impact, migration",
       "description": "The Rails maintenance policy no longer lists Rails 7.2.x as supported. The Rails end-of-support announcement set its security support deadline to 2026-08-09.",
       "inLanguage": "en",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "ruby",

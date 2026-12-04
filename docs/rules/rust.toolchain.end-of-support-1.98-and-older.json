@@ -14,18 +14,18 @@
     {
       "title": "Rust security policy",
       "url": "https://www.rust-lang.org/policies/security",
-      "accessedAt": "2026-10-17"
+      "accessedAt": "2026-11-28"
     },
     {
       "title": "Rust release notes (release dates)",
       "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md",
-      "accessedAt": "2026-10-17"
+      "accessedAt": "2026-11-28"
     }
   ],
   "provenance": {
-    "observedAt": "2026-10-17",
-    "reviewedAt": "2026-10-17",
-    "reviewer": "arminazimi"
+    "observedAt": "2026-11-15",
+    "reviewedAt": "2026-11-28",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

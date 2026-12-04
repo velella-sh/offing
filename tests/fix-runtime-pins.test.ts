@@ -27,7 +27,7 @@ async function fix(root: string) {
   return (await runCli(["fix", root, "--dry-run"])).stdout;
 }
 
-test("moves exact pins past every active rule in one pass and keeps the v prefix", async () => {
+test("moves Python and Node.js pins to released lines without chasing future dates", async () => {
   const root = await repository({
     ".nvmrc": "v20.11.0\n",
     ".python-version": "3.9.18\n",
@@ -35,7 +35,6 @@ test("moves exact pins past every active rule in one pass and keeps the v prefix
   });
   const stdout = await fix(root);
 
-  // 22 is skipped: its scheduled end of life is an active rule, so landing there would need a second pass.
   assert.match(stdout, /^-v20\.11\.0\n\+v24\n/m);
   assert.match(stdout, /^-3\.9\.18\n\+3\.11\n/m);
   assert.match(stdout, /^-    "node": "18\.19\.0"\n\+    "node": "24"\n/m);
@@ -47,7 +46,7 @@ test("moves exact pins past every active rule in one pass and keeps the v prefix
   assert.equal(await readFile(join(root, ".nvmrc"), "utf8"), "v20.11.0\n");
 });
 
-test("moves a pin past a scheduled end-of-life line in the same pass", async () => {
+test("does not replace a scheduled Node.js line with an unreleased major", async () => {
   const root = await repository({ ".nvmrc": "v22\n", "package.json": `{\n  "name": "app"\n}\n` });
 
   assert.match(await fix(root), /^-v22\n\+v24\n/m);
@@ -64,7 +63,7 @@ test("never rewrites a range", async () => {
   assert.doesNotMatch(stdout, /\.nvmrc|\.node-version|package\.json/);
 });
 
-test("leaves a pin alone when no rule covers it", async () => {
+test("does not downgrade Python when the lowest supported line is older than its scheduled pin", async () => {
   const root = await repository({ ".nvmrc": "24\n", ".python-version": "3.13\n" });
 
   assert.equal(await fix(root), "");

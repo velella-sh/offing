@@ -174,7 +174,7 @@ test("injected rules still match only by Package URL", async () => {
       summary: "Example.",
       severity: "high",
       sources: [{ title: "Example", url: "https://example.com/scala" }],
-      provenance: { observedAt: "2026-10-27", reviewedAt: "2026-10-27", reviewer: "test" },
+      provenance: { observedAt: "2026-10-27", reviewedAt: "2026-10-27", reviewer: "test", method: "manual" },
     },
   ]);
   const root = await repository({

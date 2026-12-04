@@ -14,12 +14,16 @@
     {
       "title": "Microsoft.Azure.ServiceBus on NuGet (deprecation metadata)",
       "url": "https://www.nuget.org/packages/Microsoft.Azure.ServiceBus",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.nuget.org/packages/Microsoft.Azure.ServiceBus",
+      "archivedAt": "2026-10-19"
     },
     {
       "title": "NuGet package deprecation",
       "url": "https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
+      "archivedAt": "2026-10-19"
     }
   ],
   "provenance": {

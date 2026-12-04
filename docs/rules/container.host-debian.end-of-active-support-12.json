@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-debian.end-of-active-support-12",
+  "ecosystem": "container",
+  "purl": "pkg:generic/debian",
+  "affectedVersions": "vers:semver/>=12.0.0|<13.0.0",
+  "event": "end-of-support",
+  "severity": "medium",
+  "title": "Debian 12 full support ended",
+  "summary": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
+  "deadline": "2026-07-11",
+  "sources": [
+    {
+      "title": "Debian Releases",
+      "url": "https://www.debian.org/releases/",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "title": "Updated Debian 12: 12.15 released",
+      "url": "https://www.debian.org/News/2026/2026071102",
+      "accessedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-02",
+    "reviewedAt": "2026-12-02",
+    "reviewer": "codex-agent"
+  }
+}

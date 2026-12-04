@@ -14,17 +14,23 @@
     {
       "title": "CMake 3.31 release notes (compatibility older than 3.10 deprecated)",
       "url": "https://cmake.org/cmake/help/latest/release/3.31.html",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://cmake.org/cmake/help/latest/release/3.31.html",
+      "archivedAt": "2026-10-19"
     },
     {
       "title": "cmake_minimum_required (Changed in 3.31)",
       "url": "https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html",
+      "archivedAt": "2026-10-19"
     },
     {
       "title": "CMake 3.31.0 GitHub release",
       "url": "https://github.com/Kitware/CMake/releases/tag/v3.31.0",
-      "accessedAt": "2026-10-19"
+      "accessedAt": "2026-10-19",
+      "archiveUrl": "https://web.archive.org/web/20261019000000/https://github.com/Kitware/CMake/releases/tag/v3.31.0",
+      "archivedAt": "2026-10-19"
     }
   ],
   "provenance": {

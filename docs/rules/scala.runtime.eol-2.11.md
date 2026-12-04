@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/scala.runtime.eol-2.11.html"
 canonical_url: "https://velella.sh/offing/rules/scala.runtime.eol-2.11.html"
 image: "/assets/og/scala.runtime.eol-2.11.svg"
-review_date: "2026-10-27"
-last_modified_at: "2026-10-27"
+review_date: "2026-11-28"
+last_modified_at: "2026-11-28"
 json_twin: "/rules/scala.runtime.eol-2.11.json"
 ---
 
@@ -34,14 +34,14 @@ The Scala project's development guarantees page states that Scala 2.11 reached e
 | Date from the source | 2016-01-01 |
 | Replacement | Scala 2.13 or Scala 3 |
 | Evidence last seen | 2026-10-27 |
-| Reviewed | 2026-10-27 by arminazimi |
-| Review due | 2027-01-25 (90 days after the last review) |
+| Reviewed | 2026-11-28 by codex-agent |
+| Review due | 2027-02-26 (90 days after the last review) |
 | Rule ID | `scala.runtime.eol-2.11` |
 
 ## Sources
 
-- [Scala development guarantees — Scala 2.11 status](https://scala-lang.org/development/) (accessed 2026-10-27)
-- [Scala 2 maintenance plans](https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html) (accessed 2026-10-27)
+- [Scala development guarantees — Scala 2.11 status](https://scala-lang.org/development/) (accessed 2026-11-28)
+- [Scala 2 maintenance plans](https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html) (accessed 2026-11-28)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
       "headline": "Scala 2.11 reached end of life — dates, impact, migration",
       "description": "The Scala project's development guarantees page states that Scala 2.11 reached end-of-life in 2016. It remains available in some contexts, but it is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-11-28",
       "keywords": [
         "end-of-life",
         "scala",
