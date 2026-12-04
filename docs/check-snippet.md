@@ -77,18 +77,19 @@ A replacement can be a code fragment, a version, or an environment-file name. Re
 
 Install or refresh the [edit hooks](HOOKS.md) to check proposed writes in Claude Code, Codex, or Cursor. Findings at or above the hook gate (`medium` by default) block the tool call and include any replacement. The hook checks full writes and edits it can reconstruct from the host's payload. An unreadable source file, an unsupported payload, or an unavailable check lets the tool proceed.
 
-## Go, Java and C# syntax frontends
+## Go, Java and C# source snippets
 
-The internal frontends extract imports and syntactic call candidates from
-Go, Java and C# snippets. They load the grammar for the file extension
-on first use and reuse it during the process. The focused
-`acc-guard-coverage` fixtures exercise them from the installed npm package
-and report cold and warm parser times.
+The snippet check reports imports and calls covered by the selected Ebb
+registry. It uses the grammar for the file extension and reuses it during
+the process.
 
-The frontend output records names and locations for later rule matching.
-Go supports package aliases and dot imports. Java supports type, static
-and wildcard imports, qualified invocations and constructors. C# supports
-namespace, alias, global and static `using` directives and member calls.
-These are syntactic candidates. Project-wide type resolution, local
-shadowing and cross-file imports require additional analysis. User-facing
-lifecycle findings depend on the corresponding Ebb rules and guard wiring.
+| Language | Recognized source | Example |
+| --- | --- | --- |
+| Go | Package imports, including aliases and dot imports, and syntactically resolved calls | An import of `io/ioutil` matches the deprecated package rule. An import of `example.org/io/ioutil` identifies a different package. |
+| Java | Type, static and wildcard imports, qualified invocations and constructors | An import of `org.apache.log4j.Logger` matches the Log4j-backed binding rule. The same text in a comment has no finding. |
+| C# | Namespace, alias, global and static `using` directives, member calls and direct constructions | Constructing `Microsoft.Azure.ServiceBus.QueueClient` matches its lifecycle rule. `Other.ServiceBus.QueueClient` has no finding for that rule. |
+
+Calls through variables that require type resolution, local shadowing, and
+cross-file aliases are outside the syntax check. The snippet command
+examines one file and cannot infer the repository's target runtime. The
+`acc-guard-coverage` tests exercise these cases against the installed package.
