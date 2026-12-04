@@ -126,7 +126,7 @@ test("runCoverageDiff reads files and appends a summary", async () => {
   assert.equal(code, 1);
 });
 
-test("the CI workflow shards checks and collects coverage in one unsharded run", async () => {
+test("the CI workflow replays raw pull-request coverage and gates a single report", async () => {
   const workflow = parseYaml(await readFile(".github/workflows/ci.yml", "utf8")) as {
     jobs: {
       check: {
@@ -136,6 +136,8 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
         permissions?: Record<string, string>;
       };
       coverage: { name?: string; steps: Array<Record<string, unknown>>; needs?: unknown };
+      "coverage-pr": { steps: Array<Record<string, unknown>>; needs: string };
+      "coverage-record": { strategy?: { matrix?: Record<string, unknown> }; steps: Array<Record<string, unknown>> };
       "check-cross-os": { steps: Array<Record<string, unknown>> };
       "coverage-badge": { needs: string[] };
       "ci-ok": { needs: string[] };
@@ -150,7 +152,7 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
   assert.equal(packageJson.scripts["test:coverage:lcov"], undefined);
 
   assert.match(String(workflow.jobs.check.name), /shard/);
-  assert.deepEqual(workflow.jobs.check.strategy?.matrix?.shard, [0, 1]);
+  assert.deepEqual(workflow.jobs.check.strategy?.matrix?.shard, [0, 1, 2]);
 
   const checkSteps = workflow.jobs.check.steps;
   const checkNamed = (pattern: RegExp): Record<string, unknown> | undefined =>
@@ -162,7 +164,7 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
   // Shards prove the suite; they do not collect coverage (V8 BRDA block ids are process-local).
   assert.equal(checkEnv[COVERAGE_ENV], undefined);
   assert.equal(checkEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
-  assert.equal(checkEnv.OFFING_TEST_SHARD_COUNT, "2");
+  assert.equal(checkEnv.OFFING_TEST_SHARD_COUNT, "3");
   assert.equal(
     workflow.jobs["check-cross-os"].steps.some(
       (step) => (step.env as Record<string, string> | undefined)?.[COVERAGE_ENV] !== undefined,
@@ -179,13 +181,35 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
   assert.deepEqual(suiteRuns, [latency]);
   assert.match(String(latency.run), /node tools\/run-tests\.mjs dist\/tests\/agent-hooks-latency\.test\.js/);
 
+  const record = workflow.jobs["coverage-record"];
+  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);
+  const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
+  assert.ok(raw);
+  assert.match(String(raw.run), /run-tests\.mjs/);
+  const rawEnv = raw.env as Record<string, string>;
+  assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
+  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "2");
+  assert.ok(rawEnv.OFFING_TEST_COVERAGE_DIRECTORY);
+  assert.equal(rawEnv.OFFING_AFFECTED_FILES, undefined);
+
   assert.equal(workflow.jobs.coverage.name, "coverage");
-  assert.equal(workflow.jobs.coverage.needs, "changes");
+  assert.equal(workflow.jobs["coverage-pr"].needs, "coverage-record");
   assert.deepEqual(workflow.jobs["coverage-badge"].needs, ["check", "coverage"]);
   assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage"));
+  assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage-record"));
+  assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage-pr"));
   const coverageSteps = workflow.jobs.coverage.steps;
   const coverageNamed = (pattern: RegExp): Record<string, unknown> | undefined =>
     coverageSteps.find((step) => typeof step.name === "string" && pattern.test(step.name));
+
+  const prCoverageSteps = workflow.jobs["coverage-pr"].steps;
+  const replay = prCoverageSteps.find(
+    (step) => typeof step.name === "string" && /Replay raw V8 ranges/i.test(step.name),
+  );
+  assert.ok(replay);
+  assert.match(String(replay.run), /replay-v8-coverage\.mjs/);
+  assert.match(String(replay.run), /offing-coverage-0/);
+  assert.match(String(replay.run), /offing-coverage-1/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);
@@ -195,6 +219,7 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
   // The floors run on every pull request too, not only on pushes to main.
   const thresholds = coverageNamed(/coverage floors/i);
   assert.ok(thresholds);
+  assert.ok(prCoverageSteps.includes(thresholds));
   assert.match(String(thresholds.run), /coverage-thresholds\.js --lcov lcov\.info/);
   assert.doesNotMatch(String(thresholds.run), /test:coverage/);
 
@@ -204,6 +229,7 @@ test("the CI workflow shards checks and collects coverage in one unsharded run",
 
   const diff = coverageNamed(/Coverage diff/i);
   assert.ok(diff);
+  assert.ok(prCoverageSteps.includes(diff));
   assert.match(String(diff.run), /coverage-diff\.js/);
   assert.match(String(diff.run), /--head lcov\.info/);
   // No overall total may fall below main's report.

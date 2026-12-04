@@ -7,9 +7,8 @@
 // the test is reading it. The git diff stays after the copy.
 //
 // The suite always runs through tools/run-tests.mjs (quarantine, flaky retry, time-balanced CI
-// shards, and optional coverage). CI's Linux Node 24 shards set OFFING_CHECK_COVERAGE=1 so each
-// shard writes a partial lcov.info; a follow-up job merges those reports before the threshold,
-// per-file diff, and badge steps.
+// shards, and optional coverage). CI records coverage separately from this pipeline and evaluates
+// the thresholds and changed-file coverage against a single LCOV report.
 //
 // The committed bundle is verified only when OFFING_VERIFY_ACTION_BUNDLE=1 (release pull requests
 // and the npm publish). Every other pull request still compiles the bundle, but neither publishes nor
@@ -90,10 +89,10 @@ export interface RunCheckOptions {
   eslintCli?: string;
 }
 
-/** Set to `1` to collect coverage while running the suite; CI sets it on Linux Node 24 shards. */
+/** Set to `1` to collect a single LCOV report while running the suite. */
 export const COVERAGE_ENV = "OFFING_CHECK_COVERAGE";
 
-/** The report each coverage shard writes; CI merges shard copies into this path before gates. */
+/** The report consumed by the coverage checks. */
 export const COVERAGE_LCOV_PATH = "lcov.info";
 
 /** Same exclusions as the `test:coverage` script in package.json, so both runs measure the same files. */

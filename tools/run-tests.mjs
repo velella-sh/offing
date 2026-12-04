@@ -9,8 +9,8 @@
 //
 // Linux CI shards the suite across runners with OFFING_TEST_SHARD / OFFING_TEST_SHARD_COUNT,
 // balancing by measured file times in benchmarks/test-file-timings.json. When
-// OFFING_CHECK_COVERAGE=1 the same run writes lcov.info for the shard; CI merges the shard
-// reports before the coverage floors and diff.
+// OFFING_CHECK_COVERAGE=1 writes lcov.info for an unsharded run. Pull request coverage
+// shards export raw V8 ranges, then Node combines them before reporting LCOV.
 //
 // On a pull request, ci.yml writes the change list to OFFING_AFFECTED_FILES and only the tests
 // that can reach a changed module run (tools/run-tests-selection.ts builds the map from imports). The
@@ -475,7 +475,7 @@ async function loadQuarantine() {
 
 /**
  * @param {string[]} files absolute paths
- * @param {{ cwd?: string, env?: NodeJS.ProcessEnv, concurrencyArg?: string, budget?: import("../dist/tools/run-tests-timing.js").TestTimeBudget, coveragePath?: string }} [options]
+ * @param {{ cwd?: string, env?: NodeJS.ProcessEnv, concurrencyArg?: string, budget?: import("../dist/tools/run-tests-timing.js").TestTimeBudget, coveragePath?: string, coverageDirectory?: string }} [options]
  */
 async function runFilesWithRetry(files, options = {}) {
   const cwd = options.cwd ?? ROOT;
@@ -483,6 +483,7 @@ async function runFilesWithRetry(files, options = {}) {
   const concurrencyArg = options.concurrencyArg;
   const budget = options.budget;
   const coveragePath = options.coveragePath;
+  const coverageDirectory = options.coverageDirectory;
   const shouldRetry = env.OFFING_RETRY_FLAKY !== "0" && (env.CI === "true" || env.OFFING_RETRY_FLAKY === "1");
   /** @type {string[]} */
   const baseArgs = ["--test", concurrencyArg];
@@ -497,7 +498,14 @@ async function runFilesWithRetry(files, options = {}) {
   const junitDir = await mkdtemp(join(tmpdir(), "offing-test-junit-"));
   try {
     const junitPath = join(junitDir, "suite.xml");
-    const first = await spawnTest(filteredArgs, { cwd, env, capture: shouldRetry, junitPath, coveragePath });
+    const testEnv = { ...env };
+    delete testEnv.OFFING_TEST_COVERAGE_DIRECTORY;
+    const firstEnv = { ...testEnv };
+    if (coverageDirectory) {
+      await mkdir(coverageDirectory);
+      firstEnv.NODE_V8_COVERAGE = coverageDirectory;
+    }
+    const first = await spawnTest(filteredArgs, { cwd, env: firstEnv, capture: shouldRetry, junitPath, coveragePath });
     /** @type {{ file: string, durationMs: number }[]} */
     let timingEntries = [];
     try {
@@ -508,6 +516,9 @@ async function runFilesWithRetry(files, options = {}) {
     }
     const suiteTotalMs = timingEntries.reduce((sum, entry) => sum + entry.durationMs, 0);
     await reportTestTiming(timingEntries, suiteTotalMs);
+    if (coverageDirectory) {
+      await writeFile(join(coverageDirectory, "test-times.json"), JSON.stringify(timingEntries));
+    }
     const budgetViolations = budget ? evaluateTestTimeBudget(timingEntries, budget, suiteTotalMs) : [];
     const finishSuccessfully = async () => {
       if (budgetViolations.length === 0) return 0;
@@ -535,7 +546,7 @@ async function runFilesWithRetry(files, options = {}) {
         ["--test", concurrencyArg, file].filter((arg) => typeof arg === "string"),
         {
           cwd,
-          env,
+          env: testEnv,
           capture: true,
         },
       );
@@ -593,7 +604,7 @@ export async function affectedTestFiles(allFiles, options = {}) {
   const env = options.env ?? process.env;
   const listPath = env[AFFECTED_FILES_ENV];
   if (!listPath) return undefined;
-  if (coverageRequested(env)) {
+  if (coverageRequested(env) || env.OFFING_TEST_COVERAGE_DIRECTORY) {
     return { files: allFiles, reason: "full suite — coverage is measured on every test file", full: true };
   }
   let changed;
@@ -701,8 +712,12 @@ async function runSuite(options) {
   const budget = await loadTimeBudget();
   // A shard only sees part of the suite; keep the per-file ceiling and drop the suite total.
   const effectiveBudget = shard ? { ...budget, totalMs: Number.MAX_SAFE_INTEGER } : budget;
-  const coveragePath = !latencyOnly && coverageRequested(process.env) ? resolve(ROOT, COVERAGE_LCOV_PATH) : undefined;
-  return runFilesWithRetry(files, { concurrencyArg, budget: effectiveBudget, coveragePath });
+  const coverageDirectory = latencyOnly ? undefined : process.env.OFFING_TEST_COVERAGE_DIRECTORY;
+  const coveragePath =
+    !latencyOnly && !coverageDirectory && coverageRequested(process.env)
+      ? resolve(ROOT, COVERAGE_LCOV_PATH)
+      : undefined;
+  return runFilesWithRetry(files, { concurrencyArg, budget: effectiveBudget, coveragePath, coverageDirectory });
 }
 
 /**

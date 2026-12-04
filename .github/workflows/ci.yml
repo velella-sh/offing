@@ -145,7 +145,7 @@ jobs:
         run: node tools/check-generated-files.mjs --base "$BASE_SHA" ${RELEASE:+--release}
 
   check:
-    # Two time-balanced shards per Node version cut suite wall time; shard 0 of Node 24 owns
+    # Three time-balanced shards per Node version cut suite wall time; shard 0 of Node 24 owns
     # the Linux-only gates. Coverage is collected once in the `coverage` job: V8's LCOV BRDA
     # block ids are process-local, so partial shard reports cannot be merged into a correct
     # branch total (lines/functions merge cleanly; branches do not).
@@ -161,9 +161,9 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         node: [24, 22]
-        shard: [0, 1]
+        shard: [0, 1, 2]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 13
     permissions:
       contents: read
       actions: read
@@ -212,7 +212,7 @@ jobs:
           OFFING_VERIFY_ACTION_BUNDLE: "${{ (startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.head_commit.message, 'chore: release')) && '1' || '' }}"
           # Shard by measured file times (benchmarks/test-file-timings.json), not by file count.
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
-          OFFING_TEST_SHARD_COUNT: "2"
+          OFFING_TEST_SHARD_COUNT: "3"
           # Set on pull requests only; the merge queue and main run the whole suite.
           OFFING_AFFECTED_FILES: "${{ github.event_name == 'pull_request' && format('{0}/offing-changed-files.txt', runner.temp) || '' }}"
         run: npm run check
@@ -326,31 +326,75 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # Collect coverage once, unsharded, alongside the check matrix. V8 LCOV BRDA block ids
-  # are process-local, so merging partial reports under-counts branch coverage.
+  # Pull requests measure the whole suite in parallel and combine raw V8 ranges.
+  # LCOV branch IDs depend on the ranges seen by each process and cannot be merged.
+  coverage-record:
+    name: coverage-record (shard ${{ matrix.shard }})
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.docs_only != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - run: npm run build --silent
+      - name: Record raw V8 coverage
+        env:
+          OFFING_TEST_SHARD: "${{ matrix.shard }}"
+          OFFING_TEST_SHARD_COUNT: "2"
+          OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
+        run: node tools/run-tests.mjs
+      - name: Compress the raw coverage ranges
+        # The ranges repeat across processes, so compress the shard as one stream.
+        run: >-
+          tar --use-compress-program='zstd -1 --long=24' --create
+          --file="$RUNNER_TEMP/offing-coverage.tar.zst"
+          --directory="$RUNNER_TEMP/offing-coverage" .
+      - name: Upload the raw coverage ranges
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: offing-coverage-${{ matrix.shard }}
+          path: ${{ runner.temp }}/offing-coverage.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
   coverage:
     name: coverage
-    needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - &coverage-checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - &coverage-setup
+        uses: $/.github/actions/setup
         with:
           cache: npm
-      - run: npm run build --silent
+      - &coverage-build
+        run: npm run build --silent
       - name: Run the suite once with coverage
         env:
           OFFING_CHECK_COVERAGE: "1"
         run: node tools/run-tests.mjs
-      - name: Enforce coverage floors
+      - &coverage-floors
+        name: Enforce coverage floors
         # Reads the lcov.info the suite just wrote. Pull requests meet the same floors as main.
         run: node dist/tools/coverage-thresholds.js --lcov lcov.info --summary "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage LCOV (main)
@@ -360,7 +404,8 @@ jobs:
           name: coverage-lcov
           path: lcov.info
           retention-days: 30
-      - name: Coverage diff for changed src files
+      - &coverage-diff
+        name: Coverage diff for changed src files
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -438,6 +483,35 @@ jobs:
           name: coverage-badge
           path: ${{ runner.temp }}/coverage.json
           retention-days: 1
+
+  coverage-pr:
+    name: coverage (pull request)
+    needs: coverage-record
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - *coverage-checkout
+      - *coverage-setup
+      - *coverage-build
+      - name: Download the raw coverage ranges
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: offing-coverage-*
+          path: ${{ runner.temp }}/offing-coverage
+      - name: Replay raw V8 ranges into one LCOV report
+        run: |
+          for shard in 0 1; do
+            directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
+            tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
+          done
+          node tools/replay-v8-coverage.mjs \
+            "$RUNNER_TEMP/offing-coverage/offing-coverage-0" \
+            "$RUNNER_TEMP/offing-coverage/offing-coverage-1"
+      - *coverage-floors
+      - *coverage-diff
 
   # Pull requests compare Windows and Linux tarballs. The merge queue and main also run the
   # full suite on Windows and macOS to catch platform-specific failures before landing.
@@ -665,7 +739,7 @@ jobs:
     if: always()
     # Site budget and docs doctor are called above when a queued change touches site files.
     # Lighthouse runs in pages.yml against the Pages build artifact.
-    needs: [changes, generated-files, check, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
+    needs: [changes, generated-files, check, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
