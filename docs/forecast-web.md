@@ -71,11 +71,14 @@ Errors and repositories with no supported paths to report return an empty list.
 A run accepts up to 5 MiB of input, 10,000 declarations and 10,000
 matched lifecycle rules. Serialized records are limited to 5 MiB.
 
-The `acc-forecast-island` tests verify file, paste and repository modes with
-a signed local fixture. The `acc-forecast-link` checks exercise consent,
-cancellation, file reporting and recorded GitHub error responses.
-Mizzen and Lateen host conformance is tracked in
-[#565](https://github.com/velella-sh/offing/issues/565).
+The `tool` named export groups the same entry points for Mizzen's tool-island
+contract. The `acc-forecast-island` tests exercise file, paste and repository
+modes with a signed local fixture. CI also runs Mizzen's conformance runner
+against the browser bundle with signed Ebb data and verifies that a fragment
+without explicit host approval cannot request GitHub files. The
+`acc-forecast-link` checks exercise consent, cancellation, file reporting and
+recorded GitHub error responses. The Lateen page is tracked in
+[#729](https://github.com/velella-sh/offing/issues/729).
 
 ### Refresh the signed Ebb data pin
 

@@ -9,7 +9,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { renderForecastIcs } from "../src/forecast-ics.js";
 import { forecastDataRelease, loadForecastData, verifyBundle } from "../src/forecast-tool/data.js";
 import type { ForecastData } from "../src/forecast-tool/data.js";
-import { contractVersion, inputs, maxInputBytes, name, recordsSchema, run } from "../src/forecast-tool.js";
+import { contractVersion, inputs, maxInputBytes, name, recordsSchema, run, tool } from "../src/forecast-tool.js";
 import { runForecastTool, toForecastRecords } from "../src/forecast-tool/records.js";
 import { createReport } from "../src/forecast-tool/report.js";
 
@@ -190,6 +190,7 @@ test("acc-forecast-island file and paste use only host data and return matching 
   assert.equal(name, "offing-forecast");
   assert.equal(recordsSchema, "https://velella.sh/offing/schemas/forecast-records.v1.schema.json");
   assert.deepEqual(inputs, ["file", "paste", "url"]);
+  assert.deepEqual(tool, { contractVersion, name, inputs, maxInputBytes, recordsSchema, run });
   const privateText = '{"dependencies":{"next":"15.0.0"},"private-note":"no-upload-at-all"}';
   const { bytes, release } = await localRelease();
   const reads: string[] = [];

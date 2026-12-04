@@ -13,6 +13,10 @@ the module aggregate verified repository files into one forecast.
 
 Successful runs use the existing forecast records v1 shape. Export the same
 JSON Schema in npm for offline validation. Errors and repository selections
-with no supported files return an empty list with a message. Mizzen and Lateen
-host integration and conformance remain tracked in
-[#565](https://github.com/velella-sh/offing/issues/565).
+with no supported files return an empty list with a message. The additive
+`tool` export groups the same metadata and `run` for Mizzen's versioned
+tool-island contract. CI runs Mizzen's conformance runner on a browser bundle of
+that export with the pinned signed Ebb data. A fragment's decoded value arrives
+as a `url` input and still needs the host's separate approval capability.
+Deployment on a Lateen page is tracked in
+[#729](https://github.com/velella-sh/offing/issues/729).
