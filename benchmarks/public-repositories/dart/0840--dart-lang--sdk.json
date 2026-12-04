@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of runtime/tools/dartfuzz/pubspec.yaml reads `sdk: '>=2.10.0 <3.0.0'`. Dart publishes security updates only for the current stable release (Dart security policy, https://dart.dev/security); the page's documentation reflects Dart 3.13.7 as the current stable line."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/third-party-deps-scan.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f017eb8d9c74c497aea4577ea700abbe975aba2a, .github/workflows/third-party-deps-scan.yml:31 reads `python-version: '3.13.3' # Install the python version needed.`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

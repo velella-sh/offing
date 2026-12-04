@@ -93,6 +93,136 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 26."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/check.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:14 reads `python-version: ['3.8.18', '3.9.20', '3.10.15', '3.11.10', '3.12.9', '3.13.2']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/check.yaml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:73 reads `python-version: ['3.11.9', '3.12.9', '3.13.2']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, tox.ini:3 reads `envlist = py38,py39,py310,py311,py312,py313,lint,docs`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/check.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:14 reads `python-version: ['3.8.18', '3.9.20', '3.10.15', '3.11.10', '3.12.9', '3.13.2']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/check.yaml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:39 reads `python-version: ['3.12.9']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/check.yaml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:73 reads `python-version: ['3.11.9', '3.12.9', '3.13.2']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/check.yaml",
+      "line": 117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:117 reads `python-version: '3.12.9'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release-test.yaml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/release-test.yaml:34 reads `python-version: \"3.12.9\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release.yaml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/release.yaml:34 reads `python-version: \"3.12.9\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, tox.ini:3 reads `envlist = py38,py39,py310,py311,py312,py313,lint,docs`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/check.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:14 reads `python-version: ['3.8.18', '3.9.20', '3.10.15', '3.11.10', '3.12.9', '3.13.2']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/check.yaml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, .github/workflows/check.yaml:73 reads `python-version: ['3.11.9', '3.12.9', '3.13.2']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 937ce511474634826ee085e61412354aff4565bb, tox.ini:3 reads `envlist = py38,py39,py310,py311,py312,py313,lint,docs`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

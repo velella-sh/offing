@@ -86,24 +86,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/publish-docker.yml",
-      "line": 34,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 34 of .github/workflows/publish-docker.yml reads `uses: actions/download-artifact@v4`. Retired actions/download-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/publish-docker.yml",
-      "line": 41,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 41 of .github/workflows/publish-docker.yml reads `uses: actions/download-artifact@v4`. Retired actions/download-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.login-action.node20",
       "path": ".github/workflows/publish-docker.yml",
       "line": 54,
@@ -176,24 +158,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 117,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 117 of .github/workflows/release.yml reads `uses: actions/upload-artifact@v4`. Retired actions/upload-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 128,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 128 of .github/workflows/release.yml reads `uses: actions/upload-artifact@v4`. Retired actions/upload-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/release.yml",
       "line": 193,
@@ -254,6 +218,56 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 14 of package.json reads `\"node\": \">=16.0.0\"`. Legacy Node.js runtime is end-of-life. This Node.js release line is end-of-life and no longer receives security or bug fixes. Source: https://nodejs.org/en/about/eol. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/publish-docker.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/publish-docker.yml:34 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/publish-docker.yml",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/publish-docker.yml:41 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/release.yml:117 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 128,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/release.yml:128 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/release.yml",
+      "line": 230,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/release.yml:230 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
     }
   ]

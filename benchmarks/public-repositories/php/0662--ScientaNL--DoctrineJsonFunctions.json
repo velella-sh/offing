@@ -86,33 +86,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/coverage-comment.yml",
-      "line": 23,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/coverage-comment.yml:23 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/coverage.yml",
-      "line": 159,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/coverage.yml:159 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/coverage.yml",
-      "line": 166,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/coverage.yml:166 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.github-script.node20",
       "path": ".github/workflows/coverage-comment.yml",
       "line": 30,
@@ -122,12 +95,43 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/coverage-comment.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/coverage-comment.yml:23 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/coverage.yml",
+      "line": 159,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/coverage.yml:159 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/coverage.yml",
+      "line": 166,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/coverage.yml:166 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/coverage.yml",
       "line": 172,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/coverage.yml:172 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/coverage.yml:172 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

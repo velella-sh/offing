@@ -21,6 +21,36 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.10 compatibility in a Trove classifier at pyproject.toml line 36."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4dda4625bdc19ce5ae946c152298f70d4d4fc5ed, .python-version:1 reads `3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4dda4625bdc19ce5ae946c152298f70d4d4fc5ed, .github/workflows/test.yml:178 reads `python-version: \"3.13\"`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test.yml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4dda4625bdc19ce5ae946c152298f70d4d4fc5ed, .github/workflows/test.yml:55 reads `python-version: [ \"3.14\", \"3.14t\" ]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

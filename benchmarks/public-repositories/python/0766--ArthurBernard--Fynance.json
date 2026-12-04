@@ -113,15 +113,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 31,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/release.yml:31, which holds `uses: actions/upload-artifact@v4`; it matches the declared range of registry rule github-actions.upload-artifact.retired, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/release.yml",
       "line": 41,
@@ -137,33 +128,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/release.yml:44, which holds `uses: actions/setup-python@v5`; it matches the declared range of registry rule github-actions.setup-python.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 55,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/release.yml:55, which holds `uses: actions/upload-artifact@v4`; it matches the declared range of registry rule github-actions.upload-artifact.retired, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 70,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/release.yml:70, which holds `uses: actions/download-artifact@v4`; it matches the declared range of registry rule github-actions.download-artifact.retired, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/release.yml",
-      "line": 76,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read .github/workflows/release.yml:76, which holds `uses: actions/download-artifact@v4`; it matches the declared range of registry rule github-actions.download-artifact.retired, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
     },
     {
@@ -218,6 +182,156 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.10 compatibility in a Trove classifier at pyproject.toml line 21."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:70 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:76 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:31 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:55 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:16 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, tox.ini:4 reads `envlist = py310, py311, py312`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/badges.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/badges.yml:20 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:16 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:53 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:76 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 99,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:99 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:19 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/release.yml:46 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, tox.ini:4 reads `envlist = py310, py311, py312`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/ci.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 1ae9d0352bd3dee6a14c363e199787d1895ec985, .github/workflows/ci.yml:16 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
     }
   ]

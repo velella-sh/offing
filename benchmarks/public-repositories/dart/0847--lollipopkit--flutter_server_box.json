@@ -12,6 +12,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 15 of crates/sbm_ffi/rust-toolchain.toml reads `channel = \"1.98.1\"`. The cited Rust declaration matches a reviewed end-of-life or crate advisory rule."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/analysis.yml",
+      "line": 302,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3e2db60c8645d61519762feff87a114eccaae8a8, .github/workflows/analysis.yml:302 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/analysis.yml",
+      "line": 351,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3e2db60c8645d61519762feff87a114eccaae8a8, .github/workflows/analysis.yml:351 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/analysis.yml",
+      "line": 401,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3e2db60c8645d61519762feff87a114eccaae8a8, .github/workflows/analysis.yml:401 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/monitor-release.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 3e2db60c8645d61519762feff87a114eccaae8a8, .github/workflows/monitor-release.yml:81 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

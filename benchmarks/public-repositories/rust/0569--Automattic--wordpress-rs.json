@@ -3,5 +3,26 @@
   "commit": "7ee25d1aafe8c20b4f3be2aedf0f442bac9dbcab",
   "ecosystem": "rust",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "wp_rs_web/Dockerfile",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 7ee25d1aafe8c20b4f3be2aedf0f442bac9dbcab, wp_rs_web/Dockerfile:31 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "rust.toolchain.end-of-support-1.99-and-older",
+      "path": "rust-toolchain.toml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.rust-lang.org/policies/security",
+        "note": "At 7ee25d1aafe8c20b4f3be2aedf0f442bac9dbcab, rust-toolchain.toml:10 reads `channel = \"1.99.1\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
+      }
+    }
+  ]
 }

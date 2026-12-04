@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 18 of package.json reads `\"node\": \">=12\"`. Legacy Node.js runtime is end-of-life. This Node.js release line is end-of-life and no longer receives security or bug fixes. Source: https://nodejs.org/en/about/eol. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/main.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 622cca7b5dd4621cf85e5b517f396f94d8959d2e, .github/workflows/main.yml:13 reads `- 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

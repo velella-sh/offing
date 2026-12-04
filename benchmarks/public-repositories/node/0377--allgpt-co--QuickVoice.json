@@ -266,24 +266,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/deploy-docs.yml",
-      "line": 94,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 94 of .github/workflows/deploy-docs.yml reads `uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4`. Retired actions/upload-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/deploy-docs.yml",
-      "line": 119,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 119 of .github/workflows/deploy-docs.yml reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4`. Retired actions/download-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/deploy-mcp-server.yml",
       "line": 94,
@@ -371,6 +353,226 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 27 of .github/workflows/security-audit.yml reads `uses: actions/setup-node@v4`. Unsupported actions/setup-node runtime. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line": 119,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-docs.yml:119 reads `uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line": 94,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-docs.yml:94 reads `uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/backend-build.yml",
+      "line": 310,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/backend-build.yml:310 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:29 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:56 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:88 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 121,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:121 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 157,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:157 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 210,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:210 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 259,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:259 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 292,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:292 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-docs.yml:65 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/deploy-mcp-server.yml",
+      "line": 104,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-mcp-server.yml:104 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/deploy-mcp-server.yml",
+      "line": 218,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-mcp-server.yml:218 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/deploy-web.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/deploy-web.yml:48 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/security-audit.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/security-audit.yml:29 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "apps/console/package.json",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/console/package.json:56 reads `\"eslint\": \"^9.39.1\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "apps/docs/package.json",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/docs/package.json:31 reads `\"eslint\": \"^9\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "apps/web/package.json",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/web/package.json:52 reads `\"eslint\": \"^9.39.1\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "packages/eslint-config/package.json",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, packages/eslint-config/package.json:21 reads `\"eslint\": \"^9.39.1\",`. Published ESLint 9 versions are deprecated."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:69 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci.yml",
+      "line": 322,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:322 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
     }
   ]

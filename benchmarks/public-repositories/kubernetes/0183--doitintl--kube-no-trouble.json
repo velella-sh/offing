@@ -104,33 +104,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/main.yaml",
-      "line": 118,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 118 of .github/workflows/main.yaml reads `- uses: actions/download-artifact@v4`, a release the GitHub Actions rule github-actions.download-artifact.retired covers."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/main.yaml",
-      "line": 155,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 155 of .github/workflows/main.yaml reads `- uses: actions/download-artifact@v4`, a release the GitHub Actions rule github-actions.download-artifact.retired covers."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/main.yaml",
-      "line": 223,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 223 of .github/workflows/main.yaml reads `- uses: actions/download-artifact@v4`, a release the GitHub Actions rule github-actions.download-artifact.retired covers."
-      }
-    },
-    {
       "ruleId": "github-actions.login-action.node20",
       "path": ".github/workflows/main.yaml",
       "line": 186,
@@ -176,21 +149,52 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/main.yaml",
-      "line": 66,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 66 of .github/workflows/main.yaml reads `uses: actions/upload-artifact@v4`, a release the GitHub Actions rule github-actions.upload-artifact.retired covers."
-      }
-    },
-    {
       "ruleId": "go.runtime.end-of-support-1.23",
       "path": "go.mod",
       "line": 3,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of go.mod reads `go 1.23.0`, a release the GitHub Actions rule go.runtime.end-of-support-1.23 covers."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/main.yaml",
+      "line": 118,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:118 reads `- uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/main.yaml",
+      "line": 155,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:155 reads `- uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/main.yaml",
+      "line": 223,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:223 reads `- uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/main.yaml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:66 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

@@ -84,6 +84,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 23 of .github/workflows/release.yml reads `uses: actions/setup-node@v4`. Unsupported actions/setup-node runtime. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At dbd8bad96812be9ce96d3776c7e68e385df1b5cd, package.json:65 reads `\"eslint\": \"^9.17.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

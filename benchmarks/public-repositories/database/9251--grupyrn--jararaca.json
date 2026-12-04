@@ -102,6 +102,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of requirements.txt reads `Django==4.2.11`. The Django project lists the 4.2 release series as unsupported: it no longer receives security updates or bug fixes, and its end of extended support was April 7, 2026. (Django supported versions, https://www.djangoproject.com/download/#supported-versions)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/darker.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 18c7741ff6cc75dfafd937049c8b9dabdbaab0f0, .github/workflows/darker.yml:20 reads `python-version: \"3.11\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/django.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 18c7741ff6cc75dfafd937049c8b9dabdbaab0f0, .github/workflows/django.yml:22 reads `python-version: \"3.11\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 18c7741ff6cc75dfafd937049c8b9dabdbaab0f0, .python-version:1 reads `3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

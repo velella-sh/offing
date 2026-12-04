@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read pyproject.toml:8, which holds `requires-python = \">=3.10.0\"`; it matches the declared range of registry rule python.runtime.eol-3.10-and-older, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3e5598ee110e9e79cb16767fe62b05770abe37f3, .python-version:1 reads `3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

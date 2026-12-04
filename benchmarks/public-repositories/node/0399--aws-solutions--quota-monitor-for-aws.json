@@ -3,5 +3,16 @@
   "commit": "59b9055385fe0c0aedc53ef3bfb6b4705d4ac22c",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 59b9055385fe0c0aedc53ef3bfb6b4705d4ac22c, package.json:30 reads `\"eslint\": \"^9.39.2\",`. Published ESLint 9 versions are deprecated."
+      }
+    }
+  ]
 }

@@ -75,6 +75,36 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 20."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/pytest.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4413b27a567feee21a9e331bc60497c8458448aa, .github/workflows/pytest.yml:29 reads `python: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/pytest.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4413b27a567feee21a9e331bc60497c8458448aa, .github/workflows/pytest.yml:80 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/pytest.yml",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4413b27a567feee21a9e331bc60497c8458448aa, .github/workflows/pytest.yml:111 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

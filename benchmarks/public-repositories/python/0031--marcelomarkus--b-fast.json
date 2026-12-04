@@ -228,6 +228,16 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 22."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/docs.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 819baed5d20420ca8d2935945300f1536d3f8783, .github/workflows/docs.yml:34 reads `python-version: '3.11'`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

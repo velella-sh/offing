@@ -75,6 +75,86 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/pytest.yml line 15."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/pytest.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, .github/workflows/pytest.yml:15 reads `python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, tox.ini:3 reads `py{38,39,310,311,312,313,314}`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/pytest.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, .github/workflows/pytest.yml:15 reads `python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, tox.ini:3 reads `py{38,39,310,311,312,313,314}`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/pytest.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, .github/workflows/pytest.yml:15 reads `python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, tox.ini:3 reads `py{38,39,310,311,312,313,314}`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/pytest.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, .github/workflows/pytest.yml:15 reads `python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": "tox.ini",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2f345f3ccc67e170b5329d345acd82e146a62b1, tox.ini:3 reads `py{38,39,310,311,312,313,314}`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

@@ -30,6 +30,46 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/main.yaml line 22."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/main.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6ebc7d01cae21ebb816756727ef9f356cc9bb4c9, .github/workflows/main.yaml:22 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/main.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6ebc7d01cae21ebb816756727ef9f356cc9bb4c9, .github/workflows/main.yaml:22 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/deploy-docs.yaml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6ebc7d01cae21ebb816756727ef9f356cc9bb4c9, .github/workflows/deploy-docs.yaml:16 reads `pyversion: [\"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/main.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6ebc7d01cae21ebb816756727ef9f356cc9bb4c9, .github/workflows/main.yaml:22 reads `python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 2 of rust-toolchain.toml reads `channel = \"1.93.1\"`. Rust 1.98 and older are no longer supported. The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.99 was released on 2026-10-01. Source: https://www.rust-lang.org/policies/security. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "Dockerfile.debian",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 742464b897fc7d7cb29f11dd55e0de2bfc4d6609, Dockerfile.debian:43 reads `FROM debian:bookworm`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "Dockerfile.debug",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 742464b897fc7d7cb29f11dd55e0de2bfc4d6609, Dockerfile.debug:42 reads `FROM debian:bookworm`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
     }
   ]
 }

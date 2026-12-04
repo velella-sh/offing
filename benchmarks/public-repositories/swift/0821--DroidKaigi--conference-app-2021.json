@@ -23,24 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/android-test.yml",
-      "line": 24,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 24 of .github/workflows/android-test.yml reads `      - uses: actions/cache@v2`. This matches the github-actions.cache.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/android-test.yml",
-      "line": 36,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 36 of .github/workflows/android-test.yml reads `      - uses: actions/upload-artifact@v2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.workflow-command.set-output",
       "path": ".github/workflows/assemble-and-stage.yml",
       "line": 29,
@@ -74,15 +56,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 36 of .github/workflows/assemble-and-stage.yml reads `      - uses: actions/setup-java@v1`. This matches the github-actions.setup-java.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/assemble-and-stage.yml",
-      "line": 48,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 48 of .github/workflows/assemble-and-stage.yml reads `      - uses: actions/upload-artifact@v2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -122,15 +95,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/assemble-and-stage.yml",
-      "line": 84,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 84 of .github/workflows/assemble-and-stage.yml reads `      - uses: actions/upload-artifact@v2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/assemble-and-stage.yml",
       "line": 97,
@@ -146,15 +110,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 98 of .github/workflows/assemble-and-stage.yml reads `      - uses: actions/checkout@v2`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/assemble-and-stage.yml",
-      "line": 102,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 102 of .github/workflows/assemble-and-stage.yml reads `      - uses: actions/download-artifact@v2`. This matches the github-actions.download-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -182,15 +137,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 16 of .github/workflows/ios-commit-snapshots.yml reads `      - uses: actions/checkout@v2`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/ios-commit-snapshots.yml",
-      "line": 20,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 20 of .github/workflows/ios-commit-snapshots.yml reads `        uses: actions/cache@v2`. This matches the github-actions.cache.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -245,15 +191,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 59 of .github/workflows/ios-test.yml reads `      - uses: actions/checkout@v2`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/ios-test.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 63 of .github/workflows/ios-test.yml reads `        uses: actions/cache@v2`. This matches the github-actions.cache.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
     },
     {
@@ -437,15 +374,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/test-ios.yml",
-      "line": 45,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 45 of .github/workflows/test-ios.yml reads `      - uses: actions/upload-artifact@v2`. This matches the github-actions.upload-artifact.retired lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
-      }
-    },
-    {
       "ruleId": "swift.xcode.app-store-below-15",
       "path": "ios/.xcode-version",
       "line": 1,
@@ -461,6 +389,86 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read android/build.gradle:24 at the pinned commit: `targetSdkVersion 30`. This literal inside the Android Gradle block is below the Google Play target API floor for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/android-test.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/android-test.yml:24 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/ios-commit-snapshots.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/ios-commit-snapshots.yml:20 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/ios-test.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/ios-test.yml:63 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.v1-v2",
+      "path": ".github/workflows/assemble-and-stage.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/assemble-and-stage.yml:102 reads `- uses: actions/download-artifact@v2`. Removed actions/download-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/android-test.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/android-test.yml:36 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/assemble-and-stage.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/assemble-and-stage.yml:48 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/assemble-and-stage.yml",
+      "line": 84,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/assemble-and-stage.yml:84 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/test-ios.yml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 3fb47a7b7b245e5a7c7c66d6c18cb7d2a7b295f2, .github/workflows/test-ios.yml:45 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

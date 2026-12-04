@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/release.yml line 23."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/main.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 7bfd4d64da636500db688befbb64851078913589, .github/workflows/main.yml:32 reads `python-version: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

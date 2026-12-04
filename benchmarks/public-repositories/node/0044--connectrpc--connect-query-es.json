@@ -39,6 +39,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 57 of .github/workflows/ci.yaml reads node-version: [24.x, 22.x, 20.x], a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yaml",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 584732abf870b5561ba50052d02caf0c85635204, .github/workflows/ci.yaml:57 reads `node-version: [24.x, 22.x, 20.x]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 584732abf870b5561ba50052d02caf0c85635204, .nvmrc:1 reads `v24.5.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

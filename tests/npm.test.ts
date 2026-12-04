@@ -322,6 +322,14 @@ test("a scheduled Node.js line does not make a range report the ended lines it a
   assert.deepEqual(await new NpmDetector().scan({ root }), []);
 });
 
+test("an open range with an ended floor reports ended releases and omits scheduled releases", async () => {
+  const root = await repository({ "package.json": JSON.stringify({ engines: { node: ">=23" } }) });
+  assert.deepEqual(
+    (await new NpmDetector().scan({ root })).map(({ ruleId }) => ruleId),
+    ["nodejs.runtime.eol-23", "nodejs.runtime.eol-25"],
+  );
+});
+
 test("engines.node fixtures: concrete EOL pin is reported; lookalikes are not", async () => {
   const positive = await new NpmDetector().scan({ root: resolve(enginesFixtures, "positive") });
   assert.deepEqual(

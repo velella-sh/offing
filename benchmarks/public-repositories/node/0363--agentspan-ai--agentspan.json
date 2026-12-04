@@ -68,15 +68,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci-server.yml",
-      "line": 40,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 40 of .github/workflows/ci-server.yml reads `uses: actions/upload-artifact@v4`. Retired actions/upload-artifact release. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci-server.yml",
       "line": 65,
@@ -443,6 +434,1896 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of server/Dockerfile reads `FROM --platform=$BUILDPLATFORM node:22-alpine AS ui-builder`. Node.js image release line 22 reaches end-of-life on 2027-04-30. Node.js 22 is scheduled to stop receiving security and bug fixes on 2027-04-30, so images tagged with it will then be built on an unsupported runtime. Source: https://nodejs.org/en/about/eol. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/ci-csharp-sdk-e2e.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/ci-csharp-sdk-e2e.yml:25 reads `dotnet-version: '10.0.x'`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/release-csharp-sdk.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/release-csharp-sdk.yml:27 reads `dotnet-version: '10.0.x'`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/01_BasicAgent/Example01BasicAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/01_BasicAgent/Example01BasicAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/02_Tools/Example02Tools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/02_Tools/Example02Tools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/02a_SimpleTools/Example02aSimpleTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/02a_SimpleTools/Example02aSimpleTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/02b_MultiStepTools/Example02bMultiStepTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/02b_MultiStepTools/Example02bMultiStepTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/03_StructuredOutput/Example03StructuredOutput.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/03_StructuredOutput/Example03StructuredOutput.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/04_HttpAndMcpTools/Example04HttpAndMcpTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/04_HttpAndMcpTools/Example04HttpAndMcpTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/04_HttpTools/Example04HttpTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/04_HttpTools/Example04HttpTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/04_McpWeather/Example04McpWeather.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/04_McpWeather/Example04McpWeather.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/05_Handoffs/Example05Handoffs.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/05_Handoffs/Example05Handoffs.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/06_SequentialPipeline/Example06SequentialPipeline.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/06_SequentialPipeline/Example06SequentialPipeline.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/07_ParallelAgents/Example07ParallelAgents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/07_ParallelAgents/Example07ParallelAgents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/08_RouterAgent/Example08RouterAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/08_RouterAgent/Example08RouterAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/09_HumanInTheLoop/Example09HumanInTheLoop.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/09_HumanInTheLoop/Example09HumanInTheLoop.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/09b_HitlWithFeedback/Example09bHitlWithFeedback.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/09b_HitlWithFeedback/Example09bHitlWithFeedback.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/09c_HitlStreaming/Example09cHitlStreaming.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/09c_HitlStreaming/Example09cHitlStreaming.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/09d_HumanTool/Example09dHumanTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/09d_HumanTool/Example09dHumanTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/108_PlanExecuteRefs/Example108PlanExecuteRefs.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/108_PlanExecuteRefs/Example108PlanExecuteRefs.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/10_Guardrails/Example10Guardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/10_Guardrails/Example10Guardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/115_PlanExecutePlannerContext/Example115PlanExecutePlannerContext.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/115_PlanExecutePlannerContext/Example115PlanExecutePlannerContext.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/11_Streaming/Example11Streaming.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/11_Streaming/Example11Streaming.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/12_LongRunning/Example12LongRunning.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/12_LongRunning/Example12LongRunning.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/13_HierarchicalAgents/Example13HierarchicalAgents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/13_HierarchicalAgents/Example13HierarchicalAgents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/14_ExistingWorkers/Example14ExistingWorkers.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/14_ExistingWorkers/Example14ExistingWorkers.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/15_AgentDiscussion/Example15AgentDiscussion.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/15_AgentDiscussion/Example15AgentDiscussion.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16_Credentials/Example16Credentials.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16_Credentials/Example16Credentials.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16_RandomStrategy/Example16RandomStrategy.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16_RandomStrategy/Example16RandomStrategy.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16b_CredentialsNonIsolated/Example16bCredentialsNonIsolated.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16b_CredentialsNonIsolated/Example16bCredentialsNonIsolated.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16c_CredentialsCliTools/Example16cCredentialsCliTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16c_CredentialsCliTools/Example16cCredentialsCliTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16d_CredentialsGhCli/Example16dCredentialsGhCli.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16d_CredentialsGhCli/Example16dCredentialsGhCli.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16e_CredentialsHttpTool/Example16eCredentialsHttpTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16e_CredentialsHttpTool/Example16eCredentialsHttpTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16f_CredentialsMcpTool/Example16fCredentialsMcpTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16f_CredentialsMcpTool/Example16fCredentialsMcpTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/16h_CredentialsExternalWorker/Example16hCredentialsExternalWorker.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/16h_CredentialsExternalWorker/Example16hCredentialsExternalWorker.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/17_SwarmOrchestration/Example17SwarmOrchestration.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/17_SwarmOrchestration/Example17SwarmOrchestration.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/18_ManualSelection/Example18ManualSelection.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/18_ManualSelection/Example18ManualSelection.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/19_ComposableTermination/Example19ComposableTermination.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/19_ComposableTermination/Example19ComposableTermination.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/20_ConstrainedTransitions/Example20ConstrainedTransitions.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/20_ConstrainedTransitions/Example20ConstrainedTransitions.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/21_RegexGuardrails/Example21RegexGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/21_RegexGuardrails/Example21RegexGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/22_LlmGuardrails/Example22LlmGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/22_LlmGuardrails/Example22LlmGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/23_TokenTracking/Example23TokenTracking.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/23_TokenTracking/Example23TokenTracking.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/24_CodeExecution/Example24CodeExecution.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/24_CodeExecution/Example24CodeExecution.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/25_SemanticMemory/Example25SemanticMemory.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/25_SemanticMemory/Example25SemanticMemory.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/26_OpenTelemetryTracing/Example26OpenTelemetryTracing.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/26_OpenTelemetryTracing/Example26OpenTelemetryTracing.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/28_GPTAssistantAgent/Example28GPTAssistantAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/28_GPTAssistantAgent/Example28GPTAssistantAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/29_AgentIntroductions/Example29AgentIntroductions.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/29_AgentIntroductions/Example29AgentIntroductions.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/30_MultimodalAgent/Example30MultimodalAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/30_MultimodalAgent/Example30MultimodalAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/31_ToolGuardrails/Example31ToolGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/31_ToolGuardrails/Example31ToolGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/32_HumanGuardrail/Example32HumanGuardrail.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/32_HumanGuardrail/Example32HumanGuardrail.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/33_ExternalWorkers/Example33ExternalWorkers.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/33_ExternalWorkers/Example33ExternalWorkers.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/33b_SingleTurnTool/Example33bSingleTurnTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/33b_SingleTurnTool/Example33bSingleTurnTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/34_PromptTemplates/Example34PromptTemplates.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/34_PromptTemplates/Example34PromptTemplates.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/35_StandaloneGuardrails/Example35StandaloneGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/35_StandaloneGuardrails/Example35StandaloneGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/36_SimpleGuardrails/Example36SimpleGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/36_SimpleGuardrails/Example36SimpleGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/37_FixGuardrail/Example37FixGuardrail.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/37_FixGuardrail/Example37FixGuardrail.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/38_TechTrends/Example38TechTrends.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/38_TechTrends/Example38TechTrends.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/39_LocalCodeExecution/Example39LocalCodeExecution.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/39_LocalCodeExecution/Example39LocalCodeExecution.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/39a_DockerCodeExecution/Example39aDockerCodeExecution.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/39a_DockerCodeExecution/Example39aDockerCodeExecution.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/39c_ServerlessCodeExecution/Example39cServerlessCodeExecution.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/39c_ServerlessCodeExecution/Example39cServerlessCodeExecution.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/40_MediaGeneration/Example40MediaGeneration.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/40_MediaGeneration/Example40MediaGeneration.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/41_SequentialPipelineTools/Example41SequentialPipelineTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/41_SequentialPipelineTools/Example41SequentialPipelineTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/42_SecurityTesting/Example42SecurityTesting.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/42_SecurityTesting/Example42SecurityTesting.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/43_DataSecurityPipeline/Example43DataSecurityPipeline.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/43_DataSecurityPipeline/Example43DataSecurityPipeline.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/44_SafetyGuardrails/Example44SafetyGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/44_SafetyGuardrails/Example44SafetyGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/45_AgentTool/Example45AgentTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/45_AgentTool/Example45AgentTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/46_TransferControl/Example46TransferControl.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/46_TransferControl/Example46TransferControl.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/47_Callbacks/Example47Callbacks.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/47_Callbacks/Example47Callbacks.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/48_Planner/Example48Planner.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/48_Planner/Example48Planner.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/49_IncludeContents/Example49IncludeContents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/49_IncludeContents/Example49IncludeContents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/50_ThinkingConfig/Example50ThinkingConfig.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/50_ThinkingConfig/Example50ThinkingConfig.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/51_SharedState/Example51SharedState.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/51_SharedState/Example51SharedState.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/51b_StatefulAgentWithWaitForMessage/Example51bStatefulAgentWithWaitForMessage.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/51b_StatefulAgentWithWaitForMessage/Example51bStatefulAgentWithWaitForMessage.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/52_NestedStrategies/Example52NestedStrategies.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/52_NestedStrategies/Example52NestedStrategies.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/53_AgentLifecycleCallbacks/Example53AgentLifecycleCallbacks.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/53_AgentLifecycleCallbacks/Example53AgentLifecycleCallbacks.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/54_SoftwareBugAssistant/Example54SoftwareBugAssistant.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/54_SoftwareBugAssistant/Example54SoftwareBugAssistant.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/55_MLEngineering/Example55MLEngineering.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/55_MLEngineering/Example55MLEngineering.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/56_RagAgent/Example56RagAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/56_RagAgent/Example56RagAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/57_PlanDryRun/Example57PlanDryRun.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/57_PlanDryRun/Example57PlanDryRun.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/58_ScatterGather/Example58ScatterGather.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/58_ScatterGather/Example58ScatterGather.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/59_CodingAgent/Example59CodingAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/59_CodingAgent/Example59CodingAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/60_GithubCodingAgent/Example60GithubCodingAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/60_GithubCodingAgent/Example60GithubCodingAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/60a_GithubCodingAgentSimple/Example60aGithubCodingAgentSimple.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/60a_GithubCodingAgentSimple/Example60aGithubCodingAgentSimple.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/61_GithubCodingAgentChained/Example61GithubCodingAgentChained.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/61_GithubCodingAgentChained/Example61GithubCodingAgentChained.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/62_CliToolGuardrails/Example62CliToolGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/62_CliToolGuardrails/Example62CliToolGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/63_Deploy/Example63Deploy.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/63_Deploy/Example63Deploy.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/63b_Serve/Example63bServe.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/63b_Serve/Example63bServe.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/63c_RunByName/Example63cRunByName.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/63c_RunByName/Example63cRunByName.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/63d_ServeFromAssembly/Example63dServeFromAssembly.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/63d_ServeFromAssembly/Example63dServeFromAssembly.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/63e_RunMonitoring/Example63eRunMonitoring.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/63e_RunMonitoring/Example63eRunMonitoring.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/64_SwarmWithTools/Example64SwarmWithTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/64_SwarmWithTools/Example64SwarmWithTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/65_ParallelWithTools/Example65ParallelWithTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/65_ParallelWithTools/Example65ParallelWithTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/66_HandoffToParallel/Example66HandoffToParallel.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/66_HandoffToParallel/Example66HandoffToParallel.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/67_RouterToSequential/Example67RouterToSequential.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/67_RouterToSequential/Example67RouterToSequential.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/68_ContextCondensation/Example68ContextCondensation.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/68_ContextCondensation/Example68ContextCondensation.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/71_ApiTool/Example71ApiTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/71_ApiTool/Example71ApiTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/72_ClientReconnect/Example72ClientReconnect.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/72_ClientReconnect/Example72ClientReconnect.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/73_WorkerRestartRecovery/Example73WorkerRestartRecovery.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/73_WorkerRestartRecovery/Example73WorkerRestartRecovery.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/74_CliErrorOutput/Example74CliErrorOutput.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/74_CliErrorOutput/Example74CliErrorOutput.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/75_WaitForMessage/Example75WaitForMessage.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/75_WaitForMessage/Example75WaitForMessage.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/76_WaitForMessageStreaming/Example76WaitForMessageStreaming.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/76_WaitForMessageStreaming/Example76WaitForMessageStreaming.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/77_KafkaConsumerAgent/Example77KafkaConsumerAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/77_KafkaConsumerAgent/Example77KafkaConsumerAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/78_ApprovalWorkflow/Example78ApprovalWorkflow.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/78_ApprovalWorkflow/Example78ApprovalWorkflow.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/79_AgentMessageBus/Example79AgentMessageBus.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/79_AgentMessageBus/Example79AgentMessageBus.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/80_LiveDashboard/Example80LiveDashboard.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/80_LiveDashboard/Example80LiveDashboard.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/81_ChatRepl/Example81ChatRepl.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/81_ChatRepl/Example81ChatRepl.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/82_FanOutFanIn/Example82FanOutFanIn.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/82_FanOutFanIn/Example82FanOutFanIn.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/83_StatefulResume/Example83StatefulResume.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/83_StatefulResume/Example83StatefulResume.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/84_DeterministicStop/Example84DeterministicStop.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/84_DeterministicStop/Example84DeterministicStop.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/90_GuardrailE2eTests/Example90GuardrailE2eTests.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/90_GuardrailE2eTests/Example90GuardrailE2eTests.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/91_Skills/Example91Skills.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/91_Skills/Example91Skills.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/92_ScheduledAgent/Example92ScheduledAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/92_ScheduledAgent/Example92ScheduledAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk00_HelloWorld/ExampleAdk00HelloWorld.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk00_HelloWorld/ExampleAdk00HelloWorld.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk01_BasicAgent/ExampleAdk01BasicAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk01_BasicAgent/ExampleAdk01BasicAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk02_FunctionTools/ExampleAdk02FunctionTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk02_FunctionTools/ExampleAdk02FunctionTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk03_StructuredOutput/ExampleAdk03StructuredOutput.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk03_StructuredOutput/ExampleAdk03StructuredOutput.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk04_SubAgents/ExampleAdk04SubAgents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk04_SubAgents/ExampleAdk04SubAgents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk05_GenerationConfig/ExampleAdk05GenerationConfig.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk05_GenerationConfig/ExampleAdk05GenerationConfig.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk06_Streaming/ExampleAdk06Streaming.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk06_Streaming/ExampleAdk06Streaming.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk07_OutputKeyState/ExampleAdk07OutputKeyState.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk07_OutputKeyState/ExampleAdk07OutputKeyState.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk08_InstructionTemplating/ExampleAdk08InstructionTemplating.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk08_InstructionTemplating/ExampleAdk08InstructionTemplating.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk09_MultiToolAgent/ExampleAdk09MultiToolAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk09_MultiToolAgent/ExampleAdk09MultiToolAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk10_HierarchicalAgents/ExampleAdk10HierarchicalAgents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk10_HierarchicalAgents/ExampleAdk10HierarchicalAgents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk11_SequentialAgent/ExampleAdk11SequentialAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk11_SequentialAgent/ExampleAdk11SequentialAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk12_ParallelAgent/ExampleAdk12ParallelAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk12_ParallelAgent/ExampleAdk12ParallelAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk13_LoopAgent/ExampleAdk13LoopAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk13_LoopAgent/ExampleAdk13LoopAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk14_Callbacks/ExampleAdk14Callbacks.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk14_Callbacks/ExampleAdk14Callbacks.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk15_GlobalInstruction/ExampleAdk15GlobalInstruction.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk15_GlobalInstruction/ExampleAdk15GlobalInstruction.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk16_CustomerService/ExampleAdk16CustomerService.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk16_CustomerService/ExampleAdk16CustomerService.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk17_FinancialAdvisor/ExampleAdk17FinancialAdvisor.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk17_FinancialAdvisor/ExampleAdk17FinancialAdvisor.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk18_OrderProcessing/ExampleAdk18OrderProcessing.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk18_OrderProcessing/ExampleAdk18OrderProcessing.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk19_SupplyChain/ExampleAdk19SupplyChain.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk19_SupplyChain/ExampleAdk19SupplyChain.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk20_BlogWriter/ExampleAdk20BlogWriter.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk20_BlogWriter/ExampleAdk20BlogWriter.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk21_AgentTool/ExampleAdk21AgentTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk21_AgentTool/ExampleAdk21AgentTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk22_TransferControl/ExampleAdk22TransferControl.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk22_TransferControl/ExampleAdk22TransferControl.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk23_Callbacks/ExampleAdk23Callbacks.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk23_Callbacks/ExampleAdk23Callbacks.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk24_Planner/ExampleAdk24Planner.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk24_Planner/ExampleAdk24Planner.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk25_CamelSecurity/ExampleAdk25CamelSecurity.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk25_CamelSecurity/ExampleAdk25CamelSecurity.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk26_SafetyGuardrails/ExampleAdk26SafetyGuardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk26_SafetyGuardrails/ExampleAdk26SafetyGuardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk27_SecurityAgent/ExampleAdk27SecurityAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk27_SecurityAgent/ExampleAdk27SecurityAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk28_MoviePipeline/ExampleAdk28MoviePipeline.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk28_MoviePipeline/ExampleAdk28MoviePipeline.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk29_IncludeContents/ExampleAdk29IncludeContents.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk29_IncludeContents/ExampleAdk29IncludeContents.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk30_ThinkingConfig/ExampleAdk30ThinkingConfig.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk30_ThinkingConfig/ExampleAdk30ThinkingConfig.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk31_SharedState/ExampleAdk31SharedState.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk31_SharedState/ExampleAdk31SharedState.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk32_NestedStrategies/ExampleAdk32NestedStrategies.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk32_NestedStrategies/ExampleAdk32NestedStrategies.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk33_SoftwareBugAssistant/ExampleAdk33SoftwareBugAssistant.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk33_SoftwareBugAssistant/ExampleAdk33SoftwareBugAssistant.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk34_MlEngineering/ExampleAdk34MlEngineering.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk34_MlEngineering/ExampleAdk34MlEngineering.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Adk35_RagAgent/ExampleAdk35RagAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Adk35_RagAgent/ExampleAdk35RagAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi01_BasicAgent/ExampleOpenAi01BasicAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi01_BasicAgent/ExampleOpenAi01BasicAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi02_FunctionTools/ExampleOpenAi02FunctionTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi02_FunctionTools/ExampleOpenAi02FunctionTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi03_StructuredOutput/ExampleOpenAi03StructuredOutput.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi03_StructuredOutput/ExampleOpenAi03StructuredOutput.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi04_Handoffs/ExampleOpenAi04Handoffs.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi04_Handoffs/ExampleOpenAi04Handoffs.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi05_Guardrails/ExampleOpenAi05Guardrails.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi05_Guardrails/ExampleOpenAi05Guardrails.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi06_ModelSettings/ExampleOpenAi06ModelSettings.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi06_ModelSettings/ExampleOpenAi06ModelSettings.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi07_Streaming/ExampleOpenAi07Streaming.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi07_Streaming/ExampleOpenAi07Streaming.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi08_AgentAsTool/ExampleOpenAi08AgentAsTool.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi08_AgentAsTool/ExampleOpenAi08AgentAsTool.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi09_DynamicInstructions/ExampleOpenAi09DynamicInstructions.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi09_DynamicInstructions/ExampleOpenAi09DynamicInstructions.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/OpenAi10_MultiModel/ExampleOpenAi10MultiModel.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/OpenAi10_MultiModel/ExampleOpenAi10MultiModel.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk01_BasicAgent/ExampleSk01BasicAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk01_BasicAgent/ExampleSk01BasicAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk02_ReActTools/ExampleSk02ReActTools.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk02_ReActTools/ExampleSk02ReActTools.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk03_StructuredOutput/ExampleSk03StructuredOutput.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk03_StructuredOutput/ExampleSk03StructuredOutput.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk04_PromptTemplates/ExampleSk04PromptTemplates.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk04_PromptTemplates/ExampleSk04PromptTemplates.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk05_ChatHistory/ExampleSk05ChatHistory.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk05_ChatHistory/ExampleSk05ChatHistory.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk06_SemanticMemory/ExampleSk06SemanticMemory.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk06_SemanticMemory/ExampleSk06SemanticMemory.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk07_MultiplePlugins/ExampleSk07MultiplePlugins.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk07_MultiplePlugins/ExampleSk07MultiplePlugins.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk08_OutputParsers/ExampleSk08OutputParsers.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk08_OutputParsers/ExampleSk08OutputParsers.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk09_MultiPluginOrchestration/ExampleSk09MultiPluginOrchestration.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk09_MultiPluginOrchestration/ExampleSk09MultiPluginOrchestration.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk10_KernelPluginInstance/ExampleSk10KernelPluginInstance.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk10_KernelPluginInstance/ExampleSk10KernelPluginInstance.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk11_MathCalculator/ExampleSk11MathCalculator.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk11_MathCalculator/ExampleSk11MathCalculator.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk12_CodeReview/ExampleSk12CodeReview.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk12_CodeReview/ExampleSk12CodeReview.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk13_DocumentSummarizer/ExampleSk13DocumentSummarizer.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk13_DocumentSummarizer/ExampleSk13DocumentSummarizer.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk14_CustomerService/ExampleSk14CustomerService.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk14_CustomerService/ExampleSk14CustomerService.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk15_ResearchAssistant/ExampleSk15ResearchAssistant.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk15_ResearchAssistant/ExampleSk15ResearchAssistant.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk16_DataAnalyst/ExampleSk16DataAnalyst.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk16_DataAnalyst/ExampleSk16DataAnalyst.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk17_ContentWriter/ExampleSk17ContentWriter.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk17_ContentWriter/ExampleSk17ContentWriter.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk18_EmailDrafter/ExampleSk18EmailDrafter.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk18_EmailDrafter/ExampleSk18EmailDrafter.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk19_TranslationAgent/ExampleSk19TranslationAgent.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk19_TranslationAgent/ExampleSk19TranslationAgent.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/examples/Sk20_SentimentAnalysis/ExampleSk20SentimentAnalysis.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/examples/Sk20_SentimentAnalysis/ExampleSk20SentimentAnalysis.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/src/Conductor.AI.GoogleADK/Conductor.AI.GoogleADK.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/src/Conductor.AI.GoogleADK/Conductor.AI.GoogleADK.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/src/Conductor.AI.OpenAI/Conductor.AI.OpenAI.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/src/Conductor.AI.OpenAI/Conductor.AI.OpenAI.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/src/Conductor.AI.SemanticKernel/Conductor.AI.SemanticKernel.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/src/Conductor.AI.SemanticKernel/Conductor.AI.SemanticKernel.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/src/Conductor.AI/Conductor.AI.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/src/Conductor.AI/Conductor.AI.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/tests/Agentspan.GoogleADK.Tests/Agentspan.GoogleADK.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.GoogleADK.Tests/Agentspan.GoogleADK.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/tests/Agentspan.OpenAI.Tests/Agentspan.OpenAI.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.OpenAI.Tests/Agentspan.OpenAI.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/tests/Agentspan.SemanticKernel.Tests/Agentspan.SemanticKernel.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.SemanticKernel.Tests/Agentspan.SemanticKernel.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/tests/AgentspanE2eTests/AgentspanE2eTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/AgentspanE2eTests/AgentspanE2eTests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "sdk/csharp/tests/Conductor.AI.Tests/Conductor.AI.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Conductor.AI.Tests/Conductor.AI.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/ci-server.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/ci-server.yml:40 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/docs.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/docs.yml:42 reads `python-version: \"3.11\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/release-python-sdk.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/release-python-sdk.yml:29 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
     }
   ]

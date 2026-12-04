@@ -183,6 +183,86 @@
         "kind": "maintainer-review",
         "note": "Read src/UniversalPackages/Microsoft.Build.UniversalPackages.csproj:5 at this commit: `<TargetFrameworks>net8.0;net472</TargetFrameworks>` targets .NET 8.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, global.json:3 reads `\"version\": \"10.0.203\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Artifacts.UnitTests/Microsoft.Build.Artifacts.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/Artifacts.UnitTests/Microsoft.Build.Artifacts.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Cargo.UnitTests/Microsoft.Build.Cargo.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/Cargo.UnitTests/Microsoft.Build.Cargo.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/CentralPackageVersions.UnitTests/Microsoft.Build.CentralPackageVersions.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/CentralPackageVersions.UnitTests/Microsoft.Build.CentralPackageVersions.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/CopyOnWrite.UnitTests/Microsoft.Build.CopyOnWrite.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/CopyOnWrite.UnitTests/Microsoft.Build.CopyOnWrite.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/NoTargets.UnitTests/Microsoft.Build.NoTargets.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/NoTargets.UnitTests/Microsoft.Build.NoTargets.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Traversal.UnitTests/Microsoft.Build.Traversal.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/Traversal.UnitTests/Microsoft.Build.Traversal.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/UniversalPackages.UnitTests/Microsoft.Build.UniversalPackages.UnitTests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At eeadbd0c1d4fecbd95f5c6d4c8194726998508bc, src/UniversalPackages.UnitTests/Microsoft.Build.UniversalPackages.UnitTests.csproj:3 reads `<TargetFrameworks>net472;net8.0;net9.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

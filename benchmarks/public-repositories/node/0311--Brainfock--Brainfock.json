@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:90 at this commit: `\"gulp-util\": \"^3.0.7\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 152,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 0474cae83902539012afc22ab148f6b1ef4bbf82, package.json:152 reads `\"uuid\": \"^3.0.0\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

@@ -5,15 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/main.yml",
-      "line": 25,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:25 at this commit: `uses: actions/cache@v2`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/main.yml",
       "line": 17,
@@ -56,6 +47,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read serverless.yml:28 at this commit: `runtime: nodejs14.x`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/main.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 4d0647db1444b4175ef7d44f854888cd680b8885, .github/workflows/main.yml:25 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

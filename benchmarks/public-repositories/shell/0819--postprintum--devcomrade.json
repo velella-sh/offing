@@ -12,6 +12,46 @@
         "kind": "maintainer-review",
         "note": "Read Package/publish.ps1:1 at this commit: `#Requires -Version 6.0`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "AppLogic/AppLogic.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8a8a78243fd23954df7dc531249a9c2aac4a1b03, AppLogic/AppLogic.csproj:4 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "DevComrade/DevComrade.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8a8a78243fd23954df7dc531249a9c2aac4a1b03, DevComrade/DevComrade.csproj:5 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Tests/Tests.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8a8a78243fd23954df7dc531249a9c2aac4a1b03, Tests/Tests.csproj:4 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8a8a78243fd23954df7dc531249a9c2aac4a1b03, global.json:3 reads `\"version\": \"10.0.100\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

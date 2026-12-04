@@ -41,15 +41,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build-wheels.yml",
-      "line": 36,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build-wheels.yml:36 at this commit: `uses: actions/upload-artifact@v2`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/code-quality.yml",
       "line": 17,
@@ -92,6 +83,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.7 to actions/setup-python at .github/workflows/code-quality.yml line 15."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/build-wheels.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 50485148da262872eb1d24d09bcb0c874ae50fea, .github/workflows/build-wheels.yml:36 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

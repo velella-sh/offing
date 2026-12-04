@@ -84,6 +84,36 @@
         "kind": "maintainer-review",
         "note": "Read Inveigh/Protocols/Quiddity/Quiddity/Quiddity.csproj:4 at this commit: `<TargetFrameworks>net35;net462;net8.0</TargetFrameworks>`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/dev.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 7aea2e7213c9e89ad13fb132d048cf589c6a03f7, .github/workflows/dev.yml:23 reads `dotnet-version: 10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/release.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 7aea2e7213c9e89ad13fb132d048cf589c6a03f7, .github/workflows/release.yml:22 reads `dotnet-version: 10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Inveigh/Inveigh.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 7aea2e7213c9e89ad13fb132d048cf589c6a03f7, Inveigh/Inveigh.csproj:5 reads `<TargetFrameworks>net35;net462;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

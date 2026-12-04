@@ -3,5 +3,16 @@
   "commit": "48617da6a99dca23a7b8a18202c7b63feb594121",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/tests.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 48617da6a99dca23a7b8a18202c7b63feb594121, .github/workflows/tests.yml:31 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    }
+  ]
 }

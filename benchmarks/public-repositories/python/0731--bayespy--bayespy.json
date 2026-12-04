@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/doc.yml line 23."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/pypi.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 76db9211526ce448cb0f4ccb778c640da9763ce9, .github/workflows/pypi.yml:17 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

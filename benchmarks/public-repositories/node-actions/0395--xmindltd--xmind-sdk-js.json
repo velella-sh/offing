@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:73 at this commit: `\"istanbul\": \"^0.4.5\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At d35e820a2d09995c69bbb452d4edc42b09a13946, package.json:46 reads `\"uuid\": \"^3.3.2\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

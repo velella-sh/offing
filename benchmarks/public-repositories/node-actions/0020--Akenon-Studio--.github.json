@@ -156,6 +156,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 55 of .github/workflows/security-scan.yml reads - uses: actions/setup-python@v5, a release below the supported major."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ai-review.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4ec1ebe0faa961d26c84406fd3c1a5ca1af00311, .github/workflows/ai-review.yml:102 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/security-scan.yml",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 4ec1ebe0faa961d26c84406fd3c1a5ca1af00311, .github/workflows/security-scan.yml:57 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

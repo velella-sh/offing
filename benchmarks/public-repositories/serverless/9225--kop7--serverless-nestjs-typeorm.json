@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read serverless.yml:9 at this commit: `runtime: nodejs20.x`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 9fdd7481a5a47f5ddf69a95003db03e2e95d0161, package.json:53 reads `\"eslint\": \"^9.39.4\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

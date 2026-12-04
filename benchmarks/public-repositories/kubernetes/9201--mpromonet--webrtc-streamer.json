@@ -102,6 +102,16 @@
         "kind": "maintainer-review",
         "note": "Read deploy.yaml:38 at this commit: `apiVersion: extensions/v1beta1`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/npm.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 6284fbb69e74bf7e1c09b57d41cbe39c1d5fa294, .github/workflows/npm.yml:20 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

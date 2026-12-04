@@ -173,6 +173,56 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "Reviewed at this commit: line 97 of mqtt-client-React-Native/RNMQTTDemo/Gemfile.lock reads `ruby 2.7.4p191`. Ruby 2.7 is end-of-life. Ruby maintenance branches (https://www.ruby-lang.org/en/downloads/branches/)."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "mqtt-client-Csharp-MqttNet/pub-sub-tcp/pub-sub-tcp.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At b9378547037bdb851f6e5648976573398546dcb5, mqtt-client-Csharp-MqttNet/pub-sub-tcp/pub-sub-tcp.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "mqtt-client-Csharp-MqttNet/pub-sub-tls/pub-sub-tls.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At b9378547037bdb851f6e5648976573398546dcb5, mqtt-client-Csharp-MqttNet/pub-sub-tls/pub-sub-tls.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "mqtt-client-Csharp/MqttNetTLSClient/MqttNetClient.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At b9378547037bdb851f6e5648976573398546dcb5, mqtt-client-Csharp/MqttNetTLSClient/MqttNetClient.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "mqtt-client-Csharp/publish/publish.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At b9378547037bdb851f6e5648976573398546dcb5, mqtt-client-Csharp/publish/publish.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "mqtt-client-Csharp/subscribe/subscribe.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At b9378547037bdb851f6e5648976573398546dcb5, mqtt-client-Csharp/subscribe/subscribe.csproj:5 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

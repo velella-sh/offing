@@ -93,6 +93,26 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "Reviewed at this commit: line 61 of .github/workflows/ci.yml reads `uses: actions/upload-artifact@v3`. Retired actions/upload-artifact release (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "Dockerfile",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At a779f98bdb01e9ea8ff883a7a5a973916384c824, Dockerfile:13 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "npm.package.types-dompurify.deprecated-stub",
+      "path": "package.json",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/@types%2Fdompurify/3.2.0",
+        "note": "At a779f98bdb01e9ea8ff883a7a5a973916384c824, package.json:41 reads `\"@types/dompurify\": \"^3.0.5\",`. @types/dompurify 3.2.0 is a deprecated stub."
+      }
     }
   ]
 }

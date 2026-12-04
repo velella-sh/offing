@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
 import { loadDataFile } from "../../ebb-data.js";
+import { isComponentImpactRule } from "../../lifecycle-event.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { analyzeSourceUsage } from "../../source-usage.js";
@@ -299,7 +300,7 @@ export class DotnetDetector implements Detector {
     if (files.length === 0) return { findings: [], unclassified: [] };
 
     const rules = await this.loadRules();
-    const runtimeRules = rules.filter((rule) => rule.purl === RUNTIME_PURL);
+    const runtimeRules = rules.filter((rule) => rule.purl === RUNTIME_PURL && isComponentImpactRule(rule));
     const packageRules = nugetPackageRules(rules);
 
     const findings = new Map<string, DetectorFinding>();

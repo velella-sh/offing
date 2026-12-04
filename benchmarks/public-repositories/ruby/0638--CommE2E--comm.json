@@ -545,24 +545,6 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/desktop_release.yml",
-      "line": 23,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/desktop_release.yml:23 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/keyserver_release.yml",
-      "line": 104,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/keyserver_release.yml:104 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.login-action.node20",
       "path": ".github/workflows/keyserver_release.yml",
       "line": 111,
@@ -650,33 +632,6 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read .github/workflows/macos_ci.yml:55 at this commit: `- uses: actions/setup-node@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/keyserver_release.yml",
-      "line": 89,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/keyserver_release.yml:89 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/macos_ci.yml",
-      "line": 102,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/macos_ci.yml:102 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/windows_ci.yml",
-      "line": 101,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/windows_ci.yml:101 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
       }
     },
     {
@@ -875,6 +830,106 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read services/terraform/self-host/keyserver_secondary.tf:59 at this commit: `\"awslogs-region\"        = \"${var.region}\"`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/desktop_release.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, .github/workflows/desktop_release.yml:23 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/keyserver_release.yml",
+      "line": 104,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, .github/workflows/keyserver_release.yml:104 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/keyserver_release.yml",
+      "line": 89,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, .github/workflows/keyserver_release.yml:89 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/macos_ci.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, .github/workflows/macos_ci.yml:102 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/windows_ci.yml",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, .github/workflows/windows_ci.yml:101 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "keyserver/package.json",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, keyserver/package.json:93 reads `\"uuid\": \"^3.4.0\",`. uuid 10 and earlier are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "lib/package.json",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, lib/package.json:67 reads `\"uuid\": \"^3.4.0\",`. uuid 10 and earlier are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "native/package.json",
+      "line": 131,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, native/package.json:131 reads `\"uuid\": \"^3.4.0\"`. uuid 10 and earlier are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "web/package.json",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, web/package.json:101 reads `\"uuid\": \"^3.4.0\",`. uuid 10 and earlier are deprecated."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": "native/Gemfile.lock",
+      "line": 117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.ruby-lang.org/en/downloads/branches/",
+        "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, native/Gemfile.lock:117 reads `ruby 3.3.9p170`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
       }
     }
   ]

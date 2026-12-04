@@ -174,6 +174,26 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/ci.yml line 74."
       }
+    },
+    {
+      "ruleId": "python.package.urllib3.end-of-support-1.26",
+      "path": "requirements-dev.txt",
+      "line": 114,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, requirements-dev.txt:114 reads `urllib3==1.26.8`. urllib3 1.26 is no longer maintained."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, .github/workflows/ci.yml:18 reads `python-version: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

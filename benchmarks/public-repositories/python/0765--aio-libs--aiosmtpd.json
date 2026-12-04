@@ -30,6 +30,56 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/ci-cd.yml line 69."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci-cd.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0aef6a19bf3c43ebded54ee943aaacbff93d68bf, .github/workflows/ci-cd.yml:25 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci-cd.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0aef6a19bf3c43ebded54ee943aaacbff93d68bf, .github/workflows/ci-cd.yml:69 reads `pyver: ['3.9', '3.10', '3.11', '3.12', '3.13']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci-cd.yml",
+      "line": 141,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0aef6a19bf3c43ebded54ee943aaacbff93d68bf, .github/workflows/ci-cd.yml:141 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ci-cd.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0aef6a19bf3c43ebded54ee943aaacbff93d68bf, .github/workflows/ci-cd.yml:69 reads `pyver: ['3.9', '3.10', '3.11', '3.12', '3.13']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/ci-cd.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0aef6a19bf3c43ebded54ee943aaacbff93d68bf, .github/workflows/ci-cd.yml:69 reads `pyver: ['3.9', '3.10', '3.11', '3.12', '3.13']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
     }
   ]
 }

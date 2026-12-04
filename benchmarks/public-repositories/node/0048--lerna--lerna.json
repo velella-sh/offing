@@ -3,5 +3,36 @@
   "commit": "b00fa0321a42947bb4113bc7906021f04131d0db",
   "ecosystem": "node",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/website-deploy.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b00fa0321a42947bb4113bc7906021f04131d0db, .github/workflows/website-deploy.yml:28 reads `node-version: 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".github/workflows/website-deploy.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b00fa0321a42947bb4113bc7906021f04131d0db, .github/workflows/website-deploy.yml:50 reads `node-version: 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": "package.json",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At b00fa0321a42947bb4113bc7906021f04131d0db, package.json:11 reads `\"node\": \"26.10.0\",`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    }
+  ]
 }

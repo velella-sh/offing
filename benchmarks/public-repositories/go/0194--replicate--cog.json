@@ -5,51 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yaml",
-      "line": 172,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yaml:172 at this commit: `uses: actions/upload-artifact@v6`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yaml",
-      "line": 204,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yaml:204 at this commit: `uses: actions/upload-artifact@v6`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/ci.yaml",
-      "line": 235,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yaml:235 at this commit: `uses: actions/upload-artifact@v6`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release-build.yaml",
-      "line": 246,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/release-build.yaml:246 at this commit: `uses: actions/upload-artifact@v6`; the declaration matches the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release-build.yaml",
-      "line": 294,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/release-build.yaml:294 at this commit: `uses: actions/upload-artifact@v6`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "python.runtime.eol-3.10-and-older",
       "path": "pyproject.toml",
       "line": 19,

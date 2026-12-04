@@ -3,5 +3,16 @@
   "commit": "5e54a7f4bd1c219e5e55f502e19f7ec8ad60ddf9",
   "ecosystem": "database",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "Dockerfile",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 5e54a7f4bd1c219e5e55f502e19f7ec8ad60ddf9, Dockerfile:39 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    }
+  ]
 }

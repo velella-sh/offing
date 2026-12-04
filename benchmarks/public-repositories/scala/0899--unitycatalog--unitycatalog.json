@@ -608,15 +608,6 @@
       "line": 25
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/disabled_release-workflow.yml",
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read line 21 of .github/workflows/disabled_release-workflow.yml, which holds `uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1`; it matches the declared range of registry rule github-actions.upload-artifact.retired, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      },
-      "line": 21
-    },
-    {
       "ruleId": "nodejs.runtime.eol-18",
       "path": ".github/workflows/lint-check.yml",
       "groundTruthSource": {
@@ -776,6 +767,126 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/disabled_tutorial-tests.yml line 28."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/disabled_release-workflow.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/disabled_release-workflow.yml:21 reads `uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:27 reads `python-version: ['3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:53 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:79 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:105 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 131,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:131 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 157,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:157 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 183,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:183 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 209,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:209 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-integration-tests.yml",
+      "line": 235,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-integration-tests.yml:235 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ucai-package-build.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ucai-package-build.yml:24 reads `python-version: ['3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/ai-review.yml",
+      "line": 279,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ai-review.yml:279 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
     }
   ]

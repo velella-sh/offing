@@ -294,6 +294,26 @@
         "note": "frontend/Dockerfile:41. The build-elysia stage uses node:22-slim through the NODE_VERSION=22 default at line 1.",
         "url": "https://github.com/Arcadia-Solutions/Arcadia/blob/4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446/frontend/Dockerfile#L41"
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "backend/api/Dockerfile",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, backend/api/Dockerfile:72 reads `FROM debian:bookworm-slim AS runtime`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "tracker/arcadia_tracker/Dockerfile",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, tracker/arcadia_tracker/Dockerfile:60 reads `FROM debian:bookworm-slim AS runtime`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
     }
   ]
 }

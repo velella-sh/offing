@@ -21,6 +21,56 @@
         "kind": "maintainer-review",
         "note": "Read CliWrap/CliWrap.csproj:3 at the pinned commit: `<TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;net7.0;net10.0</TargetFrameworks>`. The listed .NET target is past end of support (https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "CliWrap.Benchmarks/CliWrap.Benchmarks.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 4b7a3d07b9934a9d7559cb0509dde9e6b286403b, CliWrap.Benchmarks/CliWrap.Benchmarks.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "CliWrap.Tests.Dummy/CliWrap.Tests.Dummy.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 4b7a3d07b9934a9d7559cb0509dde9e6b286403b, CliWrap.Tests.Dummy/CliWrap.Tests.Dummy.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "CliWrap.Tests/CliWrap.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 4b7a3d07b9934a9d7559cb0509dde9e6b286403b, CliWrap.Tests/CliWrap.Tests.csproj:3 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "CliWrap/CliWrap.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 4b7a3d07b9934a9d7559cb0509dde9e6b286403b, CliWrap/CliWrap.csproj:3 reads `<TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;net7.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 4b7a3d07b9934a9d7559cb0509dde9e6b286403b, global.json:3 reads `\"version\": \"10.0.100\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

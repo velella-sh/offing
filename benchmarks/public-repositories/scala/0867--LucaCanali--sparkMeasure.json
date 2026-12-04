@@ -5,15 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build_with_scala_and_python_tests.yml",
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read line 76 of .github/workflows/build_with_scala_and_python_tests.yml, which holds `uses: actions/download-artifact@v4`; it matches the declared range of registry rule github-actions.download-artifact.retired, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      },
-      "line": 76
-    },
-    {
       "ruleId": "github-actions.setup-python.node20",
       "path": ".github/workflows/build_with_scala_and_python_tests.yml",
       "groundTruthSource": {
@@ -23,21 +14,42 @@
       "line": 92
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build_with_scala_and_python_tests.yml",
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: read line 54 of .github/workflows/build_with_scala_and_python_tests.yml, which holds `uses: actions/upload-artifact@v4`; it matches the declared range of registry rule github-actions.upload-artifact.retired, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
-      },
-      "line": 54
-    },
-    {
       "ruleId": "python.runtime.eol-3.10-and-older",
       "path": ".github/workflows/build_with_scala_and_python_tests.yml",
       "line": 69,
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.10 to actions/setup-python at .github/workflows/build_with_scala_and_python_tests.yml line 69."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build_with_scala_and_python_tests.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, .github/workflows/build_with_scala_and_python_tests.yml:76 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/build_with_scala_and_python_tests.yml",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, .github/workflows/build_with_scala_and_python_tests.yml:54 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/build_with_scala_and_python_tests.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, .github/workflows/build_with_scala_and_python_tests.yml:69 reads `python-version: [ \"3.10\", \"3.13\" ]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
     }
   ]

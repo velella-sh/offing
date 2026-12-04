@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read runtime.txt:1 at this commit: `python-3.8.3`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".python-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 884aec1242d34e1f42ab0420618c1152dd1221f9, .python-version:1 reads `3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

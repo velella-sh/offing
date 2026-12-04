@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 16 of pyproject.toml reads `requires-python = \">=3.10\"`, a Python floor of 3.10, a release line that ended on 2026-10-01."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/nightly.yaml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2247b35ea1c47c727d7a06e51fa280e12a863ff6, .github/workflows/nightly.yaml:63 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

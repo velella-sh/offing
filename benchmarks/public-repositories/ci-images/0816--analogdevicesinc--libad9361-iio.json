@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read azure-pipelines.yml:290 at this commit: `vmImage: 'windows-2019'` selects the windows-2019 hosted image."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/doc.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 7d8e7cadd07636cafb7a87d6bcdcc4dd4fcca9b3, .github/workflows/doc.yml:14 reads `python-version: \"3.11\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

@@ -120,6 +120,16 @@
         "kind": "maintainer-review",
         "note": "Read ansible/playbooks/roles/ANXS.postgresql/tests/Dockerfile-ubuntu14.04:1 at this commit: `FROM ubuntu:14.04`: the image tag is at or below the bound of rule container.ubuntu.eol-20.04-and-older."
       }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-15",
+      "path": "docker-compose.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 15681fbaf24f3c54b16c9526cdde983a34f96d21, docker-compose.yml:4 reads `image: postgres:15.3`. PostgreSQL 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
     }
   ]
 }

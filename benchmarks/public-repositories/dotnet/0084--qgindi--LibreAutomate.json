@@ -3,5 +3,66 @@
   "commit": "0ee67843a2bd1a2d7412935a2f235496b8557c3d",
   "ecosystem": "dotnet",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/publish.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, .github/workflows/publish.yml:24 reads `dotnet-version: 10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Au.Controls/Au.Controls.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, Au.Controls/Au.Controls.csproj:4 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Au.Editor/Au.Editor.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, Au.Editor/Au.Editor.csproj:5 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Au/Au.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, Au/Au.csproj:4 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Other/BuildEvents/BuildEvents.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, Other/BuildEvents/BuildEvents.csproj:5 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "Other/DocFX/DocFX.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 0ee67843a2bd1a2d7412935a2f235496b8557c3d, Other/DocFX/DocFX.csproj:5 reads `<TargetFramework>net10.0-windows</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    }
+  ]
 }

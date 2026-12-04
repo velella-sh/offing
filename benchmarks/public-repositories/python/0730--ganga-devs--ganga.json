@@ -129,6 +129,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/release_workflow.yml:61, which holds `- uses: actions/checkout@v1`; it matches the declared range of registry rule github-actions.checkout.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci_push_testing.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, .github/workflows/ci_push_testing.yml:34 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci_push_testing.yml",
+      "line": 117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, .github/workflows/ci_push_testing.yml:117 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/ci_push_testing.yml",
+      "line": 143,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, .github/workflows/ci_push_testing.yml:143 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

@@ -32,6 +32,16 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.3.1 at .tool-versions line 3."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".tool-versions",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b26f05dc3cd4daff612cde6acb99429da23e9b5a, .tool-versions:1 reads `python 3.11.4`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

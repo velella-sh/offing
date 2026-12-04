@@ -48,6 +48,46 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/test-package.yml line 18."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/test-package.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, .github/workflows/test-package.yml:18 reads `python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', ' 3.14']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/test-package.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, .github/workflows/test-package.yml:18 reads `python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', ' 3.14']`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test-package.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, .github/workflows/test-package.yml:18 reads `python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', ' 3.14']`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-package.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, .github/workflows/test-package.yml:18 reads `python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', ' 3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
+      }
     }
   ]
 }

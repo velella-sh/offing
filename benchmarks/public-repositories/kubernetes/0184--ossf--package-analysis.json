@@ -39,6 +39,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of infra/worker/scaler.yaml reads `apiVersion: autoscaling/v2beta2` on a `kind: horizontalpodautoscaler` manifest, an API version the Kubernetes deprecated API migration guide lists as removed."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/test.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At c5c45008da694036d701ba76fe9567fc8a5b9675, .github/workflows/test.yml:20 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

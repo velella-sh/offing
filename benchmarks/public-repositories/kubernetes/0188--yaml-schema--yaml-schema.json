@@ -122,39 +122,43 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
       "path": ".github/workflows/build.yaml",
       "line": 140,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 140 of .github/workflows/build.yaml reads `uses: actions/download-artifact@v4`, a release the GitHub Actions rule github-actions.download-artifact.retired covers."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At d7b7e16f9e8aae9016aa7f3fc71d8559945c2380, .github/workflows/build.yaml:140 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/build.yaml",
       "line": 127,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 127 of .github/workflows/build.yaml reads `uses: actions/upload-artifact@v4`, a release the GitHub Actions rule github-actions.upload-artifact.retired covers."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At d7b7e16f9e8aae9016aa7f3fc71d8559945c2380, .github/workflows/build.yaml:127 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/claude-code-review.yml",
       "line": 60,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 60 of .github/workflows/claude-code-review.yml reads `uses: actions/upload-artifact@v4`, a release the GitHub Actions rule github-actions.upload-artifact.retired covers."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At d7b7e16f9e8aae9016aa7f3fc71d8559945c2380, .github/workflows/claude-code-review.yml:60 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/claude.yml",
       "line": 66,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 66 of .github/workflows/claude.yml reads `uses: actions/upload-artifact@v4`, a release the GitHub Actions rule github-actions.upload-artifact.retired covers."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At d7b7e16f9e8aae9016aa7f3fc71d8559945c2380, .github/workflows/claude.yml:66 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

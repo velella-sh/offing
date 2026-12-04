@@ -253,6 +253,26 @@
         "url": "https://go.dev/doc/devel/release",
         "note": "Reviewed at this commit: line 3 of libraries/go.mod reads `go 1.21.0`. Go 1.21 is no longer supported. Go release history and support policy (https://go.dev/doc/devel/release)."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/javascript-lint.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554, .github/workflows/javascript-lint.yml:19 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/javascript-release.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554, .github/workflows/javascript-release.yml:22 reads `node-version: \"24\"`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
     }
   ]
 }

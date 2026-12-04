@@ -12,6 +12,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .xcode-version reads `16.4`, an Xcode 15–25 release. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 26 or later starting April 28, 2026 (https://developer.apple.com/news/upcoming-requirements/?id=04282026a)."
       }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": "samples/bottom-navigation/build.gradle.kts",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://adoptium.net/support/",
+        "note": "At a374f2b6f807bb483fd4e0a4d5e57e8543b747fe, samples/bottom-navigation/build.gradle.kts:22 reads `jvmToolchain(libs.versions.jdk.get().toInt())`. Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 (deadline 2027-03-31)."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": "samples/inbox/build.gradle.kts",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://adoptium.net/support/",
+        "note": "At a374f2b6f807bb483fd4e0a4d5e57e8543b747fe, samples/inbox/build.gradle.kts:29 reads `jvmToolchain(libs.versions.jdk.get().toInt())`. Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 (deadline 2027-03-31)."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": "samples/star/build.gradle.kts",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://adoptium.net/support/",
+        "note": "At a374f2b6f807bb483fd4e0a4d5e57e8543b747fe, samples/star/build.gradle.kts:35 reads `jvmToolchain(libs.versions.jdk.get().toInt())`. Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 (deadline 2027-03-31)."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": "samples/tutorial/build.gradle.kts",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://adoptium.net/support/",
+        "note": "At a374f2b6f807bb483fd4e0a4d5e57e8543b747fe, samples/tutorial/build.gradle.kts:21 reads `jvmToolchain(libs.versions.jdk.get().toInt())`. Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 (deadline 2027-03-31)."
+      }
     }
   ]
 }

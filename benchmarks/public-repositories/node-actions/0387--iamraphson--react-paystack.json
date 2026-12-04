@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 19 of .github/workflows/node.js.yml reads node-version: [18.x, 20.x, 22.*], a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 8b4a6ba16fc3a064ca8c4096567bbfa1ad904368, package.json:62 reads `\"eslint\": \"^9.8.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

@@ -1074,6 +1074,796 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of cleanupcode.ps1 reads `#Requires -Version 7.4`, which pins PowerShell 7.4. The rule data (Ebb 0.1.1) lists PowerShell 7.4 as retired: support ended on 2026-11-10 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/Steeltoe.All.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/Steeltoe.All.yml:74 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/component-shared-workflow.yml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/component-shared-workflow.yml:64 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/package.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/package.yml:40 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/package.yml",
+      "line": 152,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/package.yml:152 reads `dotnet-version: 10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/package.yml",
+      "line": 212,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/package.yml:212 reads `dotnet-version: 10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/package.yml",
+      "line": 245,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/package.yml:245 reads `dotnet-version: 10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/scan-vulnerable-dependencies.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/scan-vulnerable-dependencies.yml:36 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/sonarcube.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/sonarcube.yml:65 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/verify-code-style.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, .github/workflows/verify-code-style.yml:35 reads `10.0.*`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Bootstrap/src/AutoConfiguration/Steeltoe.Bootstrap.AutoConfiguration.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Bootstrap/src/AutoConfiguration/Steeltoe.Bootstrap.AutoConfiguration.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Bootstrap/test/AutoConfiguration.Test/Steeltoe.Bootstrap.AutoConfiguration.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Bootstrap/test/AutoConfiguration.Test/Steeltoe.Bootstrap.AutoConfiguration.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Bootstrap/test/EmptyAutoConfiguration.Test/Steeltoe.Bootstrap.EmptyAutoConfiguration.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Bootstrap/test/EmptyAutoConfiguration.Test/Steeltoe.Bootstrap.EmptyAutoConfiguration.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Certificates/Steeltoe.Common.Certificates.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Certificates/Steeltoe.Common.Certificates.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Common/Steeltoe.Common.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Common/Steeltoe.Common.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Hosting/Steeltoe.Common.Hosting.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Hosting/Steeltoe.Common.Hosting.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Http/Steeltoe.Common.Http.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Http/Steeltoe.Common.Http.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Logging/Steeltoe.Common.Logging.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Logging/Steeltoe.Common.Logging.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/src/Net/Steeltoe.Common.Net.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/src/Net/Steeltoe.Common.Net.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Certificates.Test/Steeltoe.Common.Certificates.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Certificates.Test/Steeltoe.Common.Certificates.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Common.Test/Steeltoe.Common.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Common.Test/Steeltoe.Common.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Hosting.Test/Steeltoe.Common.Hosting.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Hosting.Test/Steeltoe.Common.Hosting.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Http.Test/Steeltoe.Common.Http.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Http.Test/Steeltoe.Common.Http.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Logging.Test/Steeltoe.Common.Logging.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Logging.Test/Steeltoe.Common.Logging.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/Net.Test/Steeltoe.Common.Net.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/Net.Test/Steeltoe.Common.Net.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Common/test/TestResources/Steeltoe.Common.TestResources.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Common/test/TestResources/Steeltoe.Common.TestResources.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/Abstractions/Steeltoe.Configuration.Abstractions.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/Abstractions/Steeltoe.Configuration.Abstractions.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/CloudFoundry/Steeltoe.Configuration.CloudFoundry.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/CloudFoundry/Steeltoe.Configuration.CloudFoundry.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/ConfigServer/Steeltoe.Configuration.ConfigServer.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/ConfigServer/Steeltoe.Configuration.ConfigServer.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/Encryption/Steeltoe.Configuration.Encryption.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/Encryption/Steeltoe.Configuration.Encryption.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/Kubernetes.ServiceBindings/Steeltoe.Configuration.Kubernetes.ServiceBindings.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/Kubernetes.ServiceBindings/Steeltoe.Configuration.Kubernetes.ServiceBindings.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/Placeholder/Steeltoe.Configuration.Placeholder.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/Placeholder/Steeltoe.Configuration.Placeholder.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/RandomValue/Steeltoe.Configuration.RandomValue.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/RandomValue/Steeltoe.Configuration.RandomValue.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/src/SpringBoot/Steeltoe.Configuration.SpringBoot.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/src/SpringBoot/Steeltoe.Configuration.SpringBoot.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/CloudFoundry.Test/Steeltoe.Configuration.CloudFoundry.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/CloudFoundry.Test/Steeltoe.Configuration.CloudFoundry.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/ConfigServer.Discovery.Test/Steeltoe.Configuration.ConfigServer.Discovery.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/ConfigServer.Discovery.Test/Steeltoe.Configuration.ConfigServer.Discovery.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/ConfigServer.Integration.Test/Steeltoe.Configuration.ConfigServer.Integration.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/ConfigServer.Integration.Test/Steeltoe.Configuration.ConfigServer.Integration.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/ConfigServer.Test/Steeltoe.Configuration.ConfigServer.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/ConfigServer.Test/Steeltoe.Configuration.ConfigServer.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/Encryption.Test/Steeltoe.Configuration.Encryption.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/Encryption.Test/Steeltoe.Configuration.Encryption.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/Kubernetes.ServiceBindings.Test/Steeltoe.Configuration.Kubernetes.ServiceBindings.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/Kubernetes.ServiceBindings.Test/Steeltoe.Configuration.Kubernetes.ServiceBindings.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/Placeholder.Test/Steeltoe.Configuration.Placeholder.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/Placeholder.Test/Steeltoe.Configuration.Placeholder.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/RandomValue.Test/Steeltoe.Configuration.RandomValue.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/RandomValue.Test/Steeltoe.Configuration.RandomValue.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Configuration/test/SpringBoot.Test/Steeltoe.Configuration.SpringBoot.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Configuration/test/SpringBoot.Test/Steeltoe.Configuration.SpringBoot.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Connectors/src/Connectors/Steeltoe.Connectors.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Connectors/src/Connectors/Steeltoe.Connectors.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Connectors/src/EntityFrameworkCore/Steeltoe.Connectors.EntityFrameworkCore.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Connectors/src/EntityFrameworkCore/Steeltoe.Connectors.EntityFrameworkCore.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Connectors/test/Connectors.Test/Steeltoe.Connectors.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Connectors/test/Connectors.Test/Steeltoe.Connectors.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Connectors/test/EntityFrameworkCore.Test/Steeltoe.Connectors.EntityFrameworkCore.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Connectors/test/EntityFrameworkCore.Test/Steeltoe.Connectors.EntityFrameworkCore.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/src/Configuration/Steeltoe.Discovery.Configuration.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/src/Configuration/Steeltoe.Discovery.Configuration.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/src/Consul/Steeltoe.Discovery.Consul.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/src/Consul/Steeltoe.Discovery.Consul.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/src/Eureka/Steeltoe.Discovery.Eureka.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/src/Eureka/Steeltoe.Discovery.Eureka.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/src/HttpClients/Steeltoe.Discovery.HttpClients.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/src/HttpClients/Steeltoe.Discovery.HttpClients.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/test/Configuration.Test/Steeltoe.Discovery.Configuration.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/test/Configuration.Test/Steeltoe.Discovery.Configuration.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/test/Consul.Test/Steeltoe.Discovery.Consul.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/test/Consul.Test/Steeltoe.Discovery.Consul.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/test/Eureka.Test/Steeltoe.Discovery.Eureka.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/test/Eureka.Test/Steeltoe.Discovery.Eureka.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Discovery/test/HttpClients.Test/Steeltoe.Discovery.HttpClients.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Discovery/test/HttpClients.Test/Steeltoe.Discovery.HttpClients.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Logging/src/Abstractions/Steeltoe.Logging.Abstractions.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Logging/src/Abstractions/Steeltoe.Logging.Abstractions.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Logging/src/DynamicConsole/Steeltoe.Logging.DynamicConsole.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Logging/src/DynamicConsole/Steeltoe.Logging.DynamicConsole.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Logging/src/DynamicSerilog/Steeltoe.Logging.DynamicSerilog.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Logging/src/DynamicSerilog/Steeltoe.Logging.DynamicSerilog.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Logging/test/DynamicConsole.Test/Steeltoe.Logging.DynamicConsole.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Logging/test/DynamicConsole.Test/Steeltoe.Logging.DynamicConsole.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Logging/test/DynamicSerilog.Test/Steeltoe.Logging.DynamicSerilog.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Logging/test/DynamicSerilog.Test/Steeltoe.Logging.DynamicSerilog.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/src/Abstractions/Steeltoe.Management.Abstractions.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/src/Abstractions/Steeltoe.Management.Abstractions.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/src/Endpoint/Steeltoe.Management.Endpoint.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/src/Endpoint/Steeltoe.Management.Endpoint.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/src/Prometheus/Steeltoe.Management.Prometheus.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/src/Prometheus/Steeltoe.Management.Prometheus.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/src/Tasks/Steeltoe.Management.Tasks.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/src/Tasks/Steeltoe.Management.Tasks.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/src/Tracing/Steeltoe.Management.Tracing.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/src/Tracing/Steeltoe.Management.Tracing.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/Endpoint.Test/Steeltoe.Management.Endpoint.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/Endpoint.Test/Steeltoe.Management.Endpoint.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/GitProperties.Build.Test/Steeltoe.Management.GitProperties.Build.Test.csproj",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/GitProperties.Build.Test/Steeltoe.Management.GitProperties.Build.Test.csproj:7 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/Prometheus.Test/Steeltoe.Management.Prometheus.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/Prometheus.Test/Steeltoe.Management.Prometheus.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/RazorPagesTestWebApp/Steeltoe.Management.Endpoint.RazorPagesTestWebApp.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/RazorPagesTestWebApp/Steeltoe.Management.Endpoint.RazorPagesTestWebApp.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/Tasks.Test/Steeltoe.Management.Tasks.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/Tasks.Test/Steeltoe.Management.Tasks.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Management/test/Tracing.Test/Steeltoe.Management.Tracing.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Management/test/Tracing.Test/Steeltoe.Management.Tracing.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/src/Authentication.JwtBearer/Steeltoe.Security.Authentication.JwtBearer.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/src/Authentication.JwtBearer/Steeltoe.Security.Authentication.JwtBearer.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/src/Authentication.OpenIdConnect/Steeltoe.Security.Authentication.OpenIdConnect.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/src/Authentication.OpenIdConnect/Steeltoe.Security.Authentication.OpenIdConnect.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/src/Authorization.Certificate/Steeltoe.Security.Authorization.Certificate.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/src/Authorization.Certificate/Steeltoe.Security.Authorization.Certificate.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/src/DataProtection.Redis/Steeltoe.Security.DataProtection.Redis.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/src/DataProtection.Redis/Steeltoe.Security.DataProtection.Redis.csproj:3 reads `<TargetFrameworks>net10.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/test/Authentication.JwtBearer.Test/Steeltoe.Security.Authentication.JwtBearer.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/test/Authentication.JwtBearer.Test/Steeltoe.Security.Authentication.JwtBearer.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/test/Authentication.OpenIdConnect.Test/Steeltoe.Security.Authentication.OpenIdConnect.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/test/Authentication.OpenIdConnect.Test/Steeltoe.Security.Authentication.OpenIdConnect.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/test/Authorization.Certificate.Test/Steeltoe.Security.Authorization.Certificate.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/test/Authorization.Certificate.Test/Steeltoe.Security.Authorization.Certificate.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Security/test/DataProtection.Redis.Test/Steeltoe.Security.DataProtection.Redis.Test.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Security/test/DataProtection.Redis.Test/Steeltoe.Security.DataProtection.Redis.Test.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/Tools/test/ConfigurationSchemaGenerator.Tests/ConfigurationSchemaGenerator.Tests.csproj",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 8497ec6f139e3dd2bc71eae9e9988c2200999126, src/Tools/test/ConfigurationSchemaGenerator.Tests/ConfigurationSchemaGenerator.Tests.csproj:3 reads `<TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

@@ -59,15 +59,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/PR.yml",
-      "line": 86,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 86 of .github/workflows/PR.yml reads `uses: actions/upload-artifact@v4.6.2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/PR.yml",
       "line": 95,
@@ -86,15 +77,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Release.yml",
-      "line": 65,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 65 of .github/workflows/Release.yml reads `uses: actions/upload-artifact@v4.6.2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/Release.yml",
       "line": 79,
@@ -104,30 +86,53 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/Release.yml",
-      "line": 162,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 162 of .github/workflows/Release.yml reads `uses: actions/upload-artifact@v4.6.2`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
       "path": ".github/workflows/Release.yml",
       "line": 178,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 178 of .github/workflows/Release.yml reads `uses: actions/download-artifact@v4.3.0`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 8d7225ff3454c8e546d09bcc4791f3cdb9f8bdd3, .github/workflows/Release.yml:178 reads `uses: actions/download-artifact@v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
       "path": ".github/workflows/Release.yml",
       "line": 212,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 212 of .github/workflows/Release.yml reads `uses: actions/download-artifact@v4.3.0`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 8d7225ff3454c8e546d09bcc4791f3cdb9f8bdd3, .github/workflows/Release.yml:212 reads `uses: actions/download-artifact@v4.3.0`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/PR.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 8d7225ff3454c8e546d09bcc4791f3cdb9f8bdd3, .github/workflows/PR.yml:86 reads `uses: actions/upload-artifact@v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Release.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 8d7225ff3454c8e546d09bcc4791f3cdb9f8bdd3, .github/workflows/Release.yml:65 reads `uses: actions/upload-artifact@v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/Release.yml",
+      "line": 162,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 8d7225ff3454c8e546d09bcc4791f3cdb9f8bdd3, .github/workflows/Release.yml:162 reads `uses: actions/upload-artifact@v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
     }
   ]

@@ -246,6 +246,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/verify-env.yml:26 at this commit: `node-version: \"20\"`; the setup-node version (read directly or from the matrix key it names) is a Node.js release line past end of life."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "packages/round-manager/package.json",
+      "line": 97,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/round-manager/package.json:97 reads `\"uuid\": \"^9.0.1\",`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }

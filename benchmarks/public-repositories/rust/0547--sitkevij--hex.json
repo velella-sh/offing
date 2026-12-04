@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 37 of Cargo.toml at this commit: `ansi_term = \"=0.12.1\"`. The RustSec advisory database lists ansi-term as unmaintained (https://rustsec.org/advisories/RUSTSEC-2021-0139.html)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": "Dockerfile",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At f4812dd815bf23aac14eb61a96de4d52a6c13d7d, Dockerfile:17 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
+      }
     }
   ]
 }

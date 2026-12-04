@@ -3,5 +3,16 @@
   "commit": "c73949ba7b3160a4aa5729223335c190de1528f8",
   "ecosystem": "node",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".node-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At c73949ba7b3160a4aa5729223335c190de1528f8, .node-version:1 reads `v24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    }
+  ]
 }

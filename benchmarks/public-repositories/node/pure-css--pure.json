@@ -3,5 +3,16 @@
   "commit": "321da651ef93df92492569551f53f17f3ba88baa",
   "ecosystem": "node",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "nodejs.runtime.eol-26",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 321da651ef93df92492569551f53f17f3ba88baa, .nvmrc:1 reads `26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
+      }
+    }
+  ]
 }

@@ -23,12 +23,13 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.service-v1-v2",
       "path": ".github/workflows/maven.yml",
       "line": 25,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/maven.yml:25 at this commit: `uses: actions/cache@v2.1.6` is a `uses:` declaration of cache; the pinned ref is in the rule's affected range."
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At 867eb67b296aaf336049e6eada92d49bfd50e9de, .github/workflows/maven.yml:25 reads `uses: actions/cache@v2.1.6`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

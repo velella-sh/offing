@@ -23,24 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/buildandrelease.yml",
-      "line": 63,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 63 of .github/workflows/buildandrelease.yml reads `- uses: actions/upload-artifact@v2`; releases of actions/upload-artifact below v7 use a retired artifact service or JavaScript runtime."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/buildandrelease.yml",
-      "line": 68,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 68 of .github/workflows/buildandrelease.yml reads `- uses: actions/upload-artifact@v2`; releases of actions/upload-artifact below v7 use a retired artifact service or JavaScript runtime."
-      }
-    },
-    {
       "ruleId": "dotnet.runtime.end-of-support-6.0",
       "path": "ChromeDevExtWarningPatcher/ChromeDevExtWarningPatcher.csproj",
       "line": 5,
@@ -74,6 +56,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 44 of .github/workflows/buildandrelease.yml reads `dotnet-version: '6.0.x'` for `actions/setup-dotnet`; the 6.0 line is a release line whose support ended on 2024-11-12 according to Microsoft's releases index."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/buildandrelease.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 936977542ecfb025b784cd457fcbfd7dffbe5f5c, .github/workflows/buildandrelease.yml:63 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.v1-v2",
+      "path": ".github/workflows/buildandrelease.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+        "note": "At 936977542ecfb025b784cd457fcbfd7dffbe5f5c, .github/workflows/buildandrelease.yml:68 reads `- uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
     }
   ]

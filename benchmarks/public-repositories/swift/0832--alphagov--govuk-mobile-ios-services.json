@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .xcode-version reads `15.3`, an Xcode 15–25 release. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 26 or later starting April 28, 2026 (https://developer.apple.com/news/upcoming-requirements/?id=04282026a)."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".ruby-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.ruby-lang.org/en/downloads/branches/",
+        "note": "At dc4477f0d89f3cea8a492d8dbb62e13ece76df8b, .ruby-version:1 reads `3.3.0`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
+      }
     }
   ]
 }

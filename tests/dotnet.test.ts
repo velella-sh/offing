@@ -164,6 +164,13 @@ test("dotnet passes detector conformance on every fixture", async () => {
   });
 });
 
+test("an API removal does not apply to a project based on its .NET target alone", async () => {
+  const root = await repository({
+    "App.csproj": "<Project><PropertyGroup><TargetFramework>net12.0</TargetFramework></PropertyGroup></Project>",
+  });
+  assert.deepEqual(await detector.scan({ root }), []);
+});
+
 test("target framework monikers: runtimes are versions, netstandard is ignored, the rest is unclassified", () => {
   assert.deepEqual(targetVersion("netcoreapp3.1"), { kind: "version", version: "3.1.0" });
   assert.deepEqual(targetVersion("net6.0"), { kind: "version", version: "6.0.0" });

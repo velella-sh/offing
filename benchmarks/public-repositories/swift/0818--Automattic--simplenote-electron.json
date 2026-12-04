@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 28 of package.json reads `    \"node\": \">= 12.14.1\",`. This matches the nodejs.runtime.legacy lifecycle rule (Node.js / npm registry)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 85,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At a5a1a86f1ada16f97f14533491d1a85313c68edb, package.json:85 reads `\"eslint\": \"9.20.1\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

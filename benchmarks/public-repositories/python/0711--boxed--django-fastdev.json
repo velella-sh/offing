@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/check_tests.yml:17, which holds `uses: actions/setup-python@v3`; it matches the declared range of registry rule github-actions.setup-python.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/check_tests.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9d5593bedee5a3a0de9fe45100d6b0fdacc401e5, .github/workflows/check_tests.yml:19 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "tox.ini",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9d5593bedee5a3a0de9fe45100d6b0fdacc401e5, tox.ini:2 reads `envlist = py312-django{30, 32, 40}`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
+      }
     }
   ]
 }

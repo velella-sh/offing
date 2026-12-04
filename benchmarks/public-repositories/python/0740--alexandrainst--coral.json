@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read .github/workflows/ci.yaml:59, which holds `uses: astral-sh/setup-uv@v6`; it matches the declared range of registry rule github-actions.setup-uv.node20, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "pyproject.toml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6902e511de407ee604ab2add7ef10be27d50de34, pyproject.toml:12 reads `requires-python = \">=3.11,<3.13\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
+      }
     }
   ]
 }

@@ -23,24 +23,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/build.yml",
-      "line": 21,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build.yml:21 at this commit: `uses: actions/cache@v1` is a `uses:` declaration of cache; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/build.yml",
-      "line": 28,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build.yml:28 at this commit: `uses: actions/cache@v1` is a `uses:` declaration of cache; the pinned ref is in the rule's affected range."
-      }
-    },
-    {
       "ruleId": "dotnet.runtime.end-of-support-5.0",
       "path": "src/Generator.Domain.UnitTest/Generator.Domain.UnitTest.csproj",
       "line": 4,
@@ -119,6 +101,26 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read src/Generator/Generator.csproj:4 at this commit: `<TargetFramework>net5.0</TargetFramework>` targets .NET 5.0, which Microsoft no longer supports."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, .github/workflows/build.yml:21 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/build.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, .github/workflows/build.yml:28 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

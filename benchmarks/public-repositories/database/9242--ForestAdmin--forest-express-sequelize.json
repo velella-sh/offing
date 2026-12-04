@@ -5,24 +5,6 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 65,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 65 of .github/workflows/build.yml reads `uses: actions/upload-artifact@v4`. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. (Node 20 is no longer available in GitHub Actions, https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.download-artifact.retired",
-      "path": ".github/workflows/build.yml",
-      "line": 89,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 89 of .github/workflows/build.yml reads `uses: actions/download-artifact@v4`. This release uses a retired artifact service or JavaScript runtime. Version 7 runs on Node.js 24. (Node 20 is no longer available in GitHub Actions, https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
       "ruleId": "container.postgres.eol-13-and-older",
       "path": "docker-compose.yml",
       "line": 4,
@@ -101,6 +83,66 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 27 of package.json reads `\"node\": \">=16\"`. This Node.js release line is end-of-life and no longer receives security or bug fixes. (Node.js end-of-life releases, https://nodejs.org/en/about/eol)."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 89,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:89 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/workflows/build.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:65 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/build.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:30 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/build.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:50 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/build.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:83 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/build.yml",
+      "line": 109,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+        "note": "At 2f254a4b2bc598719fc6a82b0af7de15e0dad5cb, .github/workflows/build.yml:109 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
     }
   ]

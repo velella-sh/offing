@@ -66,6 +66,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 83 of package.json reads `\"react-native\": \"0.81.4\",`. React Native 0.77 through 0.84 are unsupported. The React Native release schedule lists the 0.77.x through 0.84.x minor series as Unsupported. No new releases are expected, except possible fixes for very important regressions, and the Release Crew recommends upgrading as soon as possible. Source: https://github.com/reactwg/react-native-releases/blob/main/docs/support.md. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At a2f7be59eb3f118d0ff47d06c29e11e9f27115bf, package.json:77 reads `\"eslint\": \"^9.35.0\",`. Published ESLint 9 versions are deprecated."
+      }
     }
   ]
 }

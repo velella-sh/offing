@@ -3,5 +3,16 @@
   "commit": "f57094aae5d336046ced7a5e1fd1eeb37c0219d4",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.package.laravel.framework-13.end-of-support",
+      "path": "composer.lock",
+      "line": 1144,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://laravel.com/docs/13.x/releases#support-policy",
+        "note": "At f57094aae5d336046ced7a5e1fd1eeb37c0219d4, composer.lock:1144 reads `\"version\": \"v13.34.0\",`. Laravel 13 security support ends (deadline 2028-03-17)."
+      }
+    }
+  ]
 }

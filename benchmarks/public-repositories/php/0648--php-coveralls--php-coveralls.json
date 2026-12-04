@@ -41,21 +41,33 @@
       }
     },
     {
-      "ruleId": "github-actions.download-artifact.retired",
+      "ruleId": "github-actions.download-artifact.node20",
       "path": ".github/workflows/ci.yml",
       "line": 160,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:160 at this commit: `uses: actions/download-artifact@v4`; the declaration matches the rule's affected range."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, .github/workflows/ci.yml:160 reads `uses: actions/download-artifact@v4`. Unsupported actions/download-artifact runtime (deadline 2026-09-23)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
+      "ruleId": "github-actions.upload-artifact.node20",
       "path": ".github/workflows/ci.yml",
       "line": 137,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ci.yml:137 at this commit: `uses: actions/upload-artifact@v4`; the declaration matches the rule's affected range."
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, .github/workflows/ci.yml:137 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.4",
+      "path": "dev-tools/composer.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.json:17 reads `\"php\": \"8.4\"`. PHP 8.4 reaches end of security support on 2028-12-31 (deadline 2028-12-31)."
       }
     }
   ]

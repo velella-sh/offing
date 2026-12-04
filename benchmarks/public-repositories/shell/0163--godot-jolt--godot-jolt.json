@@ -5,69 +5,6 @@
   "selection": "targeted",
   "expected": [
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 64,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 64 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 123,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 123 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 195,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 195 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 245,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 245 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 299,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 299 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 409,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 409 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/package.yml",
-      "line": 416,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 416 of .github/workflows/package.yml reads `uses: actions/upload-artifact@v6`, a release of actions/upload-artifact older than v7, which the GitHub changelog lists as running on a retired artifact service or Node.js runtime (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
-      }
-    },
-    {
       "ruleId": "shell.powershell.end-of-life-7.2",
       "path": "scripts/ci_setup_linux.ps1",
       "line": 4,

@@ -2,92 +2,100 @@
   "schemaVersion": "offing.corpus-snapshot.v1",
   "detectors": {
     "android": {
-      "findings": 14,
-      "repositories": 10
+      "findings": 172,
+      "repositories": 67
     },
     "ci-images": {
-      "findings": 63,
-      "repositories": 29
+      "findings": 64,
+      "repositories": 30
     },
     "container": {
-      "findings": 1057,
-      "repositories": 118
+      "findings": 1511,
+      "repositories": 228
     },
     "cpp": {
-      "findings": 242,
-      "repositories": 20
+      "findings": 276,
+      "repositories": 30
     },
     "dart": {
-      "findings": 8,
-      "repositories": 4
+      "findings": 140,
+      "repositories": 32
     },
     "database": {
-      "findings": 26,
-      "repositories": 21
+      "findings": 67,
+      "repositories": 42
+    },
+    "deno": {
+      "findings": 75,
+      "repositories": 71
     },
     "dotnet": {
-      "findings": 581,
-      "repositories": 63
+      "findings": 980,
+      "repositories": 78
+    },
+    "elixir": {
+      "findings": 86,
+      "repositories": 36
     },
     "github-actions": {
-      "findings": 2251,
-      "repositories": 363
+      "findings": 4618,
+      "repositories": 645
     },
     "go": {
-      "findings": 114,
-      "repositories": 54
+      "findings": 169,
+      "repositories": 75
     },
     "java": {
-      "findings": 61,
-      "repositories": 14
+      "findings": 79,
+      "repositories": 25
     },
     "kubernetes": {
-      "findings": 97,
-      "repositories": 18
+      "findings": 186,
+      "repositories": 33
     },
     "nodejs": {
-      "findings": 371,
-      "repositories": 89
+      "findings": 1132,
+      "repositories": 283
     },
     "npm": {
-      "findings": 143,
-      "repositories": 66
+      "findings": 223,
+      "repositories": 118
     },
     "php": {
-      "findings": 70,
-      "repositories": 34
+      "findings": 86,
+      "repositories": 42
     },
     "python": {
-      "findings": 219,
-      "repositories": 134
+      "findings": 1066,
+      "repositories": 230
     },
     "ruby": {
-      "findings": 257,
-      "repositories": 57
+      "findings": 309,
+      "repositories": 81
     },
     "rust": {
-      "findings": 67,
-      "repositories": 41
+      "findings": 139,
+      "repositories": 103
     },
     "scala": {
-      "findings": 2,
-      "repositories": 1
+      "findings": 77,
+      "repositories": 51
     },
     "serverless": {
-      "findings": 171,
-      "repositories": 23
+      "findings": 195,
+      "repositories": 39
     },
     "shell": {
-      "findings": 102,
-      "repositories": 29
+      "findings": 211,
+      "repositories": 38
     },
     "swift": {
-      "findings": 66,
-      "repositories": 55
+      "findings": 75,
+      "repositories": 58
     },
     "terraform": {
-      "findings": 472,
-      "repositories": 14
+      "findings": 498,
+      "repositories": 20
     }
   }
 }

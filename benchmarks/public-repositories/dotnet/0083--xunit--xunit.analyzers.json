@@ -48,6 +48,56 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 28 of .github/workflows/pull-request.yaml reads `8.0.x` in the `dotnet-version` input of `actions/setup-dotnet`; Microsoft's releases index lists .NET 8 as ending support on 2026-11-10, so Offing reports it as a scheduled end of life at low severity. There is no maintainer migration yet; the source is the vendor's announced date."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/ci-signed.yaml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5332ac88e46ad223bc44a0675439e3607be838eb, .github/workflows/ci-signed.yaml:31 reads `10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/ci-unsigned.yaml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5332ac88e46ad223bc44a0675439e3607be838eb, .github/workflows/ci-unsigned.yaml:28 reads `10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": ".github/workflows/pull-request.yaml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5332ac88e46ad223bc44a0675439e3607be838eb, .github/workflows/pull-request.yaml:29 reads `10.0.x`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "global.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5332ac88e46ad223bc44a0675439e3607be838eb, global.json:3 reads `\"version\": \"10.0.100\",`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "tools/builder/build.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 5332ac88e46ad223bc44a0675439e3607be838eb, tools/builder/build.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

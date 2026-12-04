@@ -59,21 +59,53 @@
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/e2e-tests.yaml",
-      "line": 58,
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "composer-root-version-checker/composer.json",
+      "line": 31,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/e2e-tests.yaml:58 at this commit: `-   uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0`; the declaration matches the rule's affected range."
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, composer-root-version-checker/composer.json:31 reads `\"php\": \"8.2\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
       }
     },
     {
-      "ruleId": "github-actions.upload-artifact.retired",
-      "path": ".github/workflows/release.yaml",
-      "line": 82,
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "composer.json",
+      "line": 73,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/release.yaml:82 at this commit: `uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0`; the declaration matches the rule's affected range."
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, composer.json:73 reads `\"php\": \"8.2.0\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "vendor-bin/php-cs-fixer/composer.json",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, vendor-bin/php-cs-fixer/composer.json:5 reads `\"php\": \"8.2.0\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "vendor-bin/rector/composer.json",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, vendor-bin/rector/composer.json:5 reads `\"php\": \"8.2\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.3",
+      "path": "vendor-bin/phpstan/composer.json",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.php.net/supported-versions.php",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, vendor-bin/phpstan/composer.json:5 reads `\"php\": \"8.3\"`. PHP 8.3 reaches end of security support on 2027-12-31 (deadline 2027-12-31)."
       }
     }
   ]

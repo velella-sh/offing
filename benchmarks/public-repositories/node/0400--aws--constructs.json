@@ -3,5 +3,26 @@
   "commit": "763cd6ae06b69377d3bf902c17f81d0c82948833",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "github-actions.dependency-review-action.node20",
+      "path": ".github/workflows/dependency-review.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+        "note": "At 763cd6ae06b69377d3bf902c17f81d0c82948833, .github/workflows/dependency-review.yml:19 reads `uses: actions/dependency-review-action@v4`. Unsupported actions/dependency-review-action runtime (deadline 2026-09-23)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint-9.deprecated",
+      "path": "package.json",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/eslint",
+        "note": "At 763cd6ae06b69377d3bf902c17f81d0c82948833, package.json:52 reads `\"eslint\": \"^9\",`. Published ESLint 9 versions are deprecated."
+      }
+    }
+  ]
 }

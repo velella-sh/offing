@@ -93,6 +93,16 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile:9 at this commit: `ENV PORT 3000`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-15",
+      "path": "docker-compose.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At cb023bee70d6d96b4692b35c4dc49051f58e9fba, docker-compose.yml:49 reads `image: postgres:15-alpine`. PostgreSQL 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
     }
   ]
 }

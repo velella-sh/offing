@@ -75,6 +75,56 @@
         "kind": "maintainer-review",
         "note": "Read src/MicaWPF/MicaWPF.csproj:4 at this commit: `<TargetFrameworks>net461;net47;net48;net481;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>` targets .NET 9.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/MicaWPF.Core/MicaWPF.Core.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 13d5924d65f78fe4139033034b7759172b35d77f, src/MicaWPF.Core/MicaWPF.Core.csproj:4 reads `<TargetFrameworks>net461;net47;net48;net481;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/MicaWPF.Demo/MicaWPF.Demo/MicaWPF.Demo.csproj",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 13d5924d65f78fe4139033034b7759172b35d77f, src/MicaWPF.Demo/MicaWPF.Demo/MicaWPF.Demo.csproj:5 reads `<TargetFramework>net10.0-windows10.0.19041.0.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/MicaWPF.DependencyInjection/MicaWPF.DependencyInjection.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 13d5924d65f78fe4139033034b7759172b35d77f, src/MicaWPF.DependencyInjection/MicaWPF.DependencyInjection.csproj:4 reads `<TargetFrameworks>net461;net47;net48;net481;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/MicaWPF.Lite/MicaWPF.Lite.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 13d5924d65f78fe4139033034b7759172b35d77f, src/MicaWPF.Lite/MicaWPF.Lite.csproj:4 reads `<TargetFrameworks>net461;net47;net48;net481;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
+    },
+    {
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "src/MicaWPF/MicaWPF.csproj",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "note": "At 13d5924d65f78fe4139033034b7759172b35d77f, src/MicaWPF/MicaWPF.csproj:4 reads `<TargetFrameworks>net461;net47;net48;net481;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
+      }
     }
   ]
 }

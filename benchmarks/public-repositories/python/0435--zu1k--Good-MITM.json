@@ -95,15 +95,6 @@
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
-      "path": ".github/workflows/build-test.yml",
-      "line": 10,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Read .github/workflows/build-test.yml:10 at this commit: `- uses: actions/cache@v2`; the declaration matches the rule's affected range."
-      }
-    },
-    {
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/maturin.yml",
       "line": 27,
@@ -182,6 +173,16 @@
       "groundTruthSource": {
         "kind": "maintainer-review",
         "note": "Read pyproject.toml:7 at this commit: `requires-python = \">=3.7\"`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.service-v1-v2",
+      "path": ".github/workflows/build-test.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+        "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-test.yml:10 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
     }
   ]

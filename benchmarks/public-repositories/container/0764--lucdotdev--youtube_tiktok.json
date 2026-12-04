@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile.1:1 at this commit: `FROM node:14.7`: tag 14.7 is at or below the rule's 21-and-older bound."
       }
+    },
+    {
+      "ruleId": "npm.package.uuid.deprecated-through-10",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://registry.npmjs.org/uuid/10.0.0",
+        "note": "At 0b54ddbb5578fb17e142c3755ce2f9f19f1bfe64, package.json:25 reads `\"uuid\": \"^8.3.2\"`. uuid 10 and earlier are deprecated."
+      }
     }
   ]
 }
