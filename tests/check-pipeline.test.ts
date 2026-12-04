@@ -44,10 +44,10 @@ test("npm test builds first, and npm run check builds only once", () => {
   assert.match(scripts["check:plugins"]!, /^npm run build --silent && /);
   assert.match(scripts["eval:plugins"]!, /^npm run build --silent && /);
   assert.match(scripts["eval:agent-loop"]!, /^npm run build --silent && /);
-  assert.equal(scripts["prebuild:action"], "node tools/generate-codemod-registry.mjs");
+  assert.equal(scripts["prebuild:action"], "npm run build --silent");
   assert.match(
     scripts["build:action"]!,
-    /^ncc build src\/action\.ts -o dist\/action --minify --transpile-only && node tools\/copy-ebb-data\.mjs dist\/action$/,
+    /^node tools\/build-action\.mjs dist\/action && node tools\/copy-ebb-data\.mjs dist\/action$/,
   );
   const lintTargets = LINT_PATTERNS.map((pattern) => `"${pattern}"`).join(" ");
   assert.equal(scripts.lint!, `eslint ${lintTargets} --max-warnings=0`);
@@ -78,7 +78,7 @@ test("check runs the action build, tests, plugin drift, and plugin eval together
   const stagingDir = "action-staging";
   const done = runCheck({
     stagingDir,
-    nccCli: "ncc.js",
+
     // These tests are about which steps start; a local digest cache must not decide that for them.
     skipEvals: false,
     verifyActionBundle: true,
@@ -88,7 +88,7 @@ test("check runs the action build, tests, plugin drift, and plugin eval together
     run: async (_command, args) => {
       const name = stepName(args);
       if (name === "build:action") {
-        assert.deepEqual(args, ["ncc.js", "build", "src/action.ts", "-o", stagingDir, "--minify", "--transpile-only"]);
+        assert.deepEqual(args, ["tools/build-action.mjs", stagingDir]);
       }
       events.push(`${name}:start`);
       if (name !== "check:action-bundle") await gate;
@@ -129,7 +129,7 @@ test("a broken test fails check and leaves the action bundle unpublished", async
     () =>
       runCheck({
         stagingDir: "action-staging",
-        nccCli: "ncc.js",
+
         skipEvals: false,
         verifyActionBundle: true,
         publish: async () => {
@@ -147,7 +147,7 @@ test("an ordinary pull request builds the action bundle but neither publishes no
   let published = false;
   await runCheck({
     stagingDir: "action-staging",
-    nccCli: "ncc.js",
+
     skipEvals: false,
     verifyActionBundle: false,
     publish: async () => {
@@ -179,7 +179,7 @@ test("a lint violation fails check", async () => {
     () =>
       runCheck({
         stagingDir: "action-staging",
-        nccCli: "ncc.js",
+
         skipEvals: false,
         verifyActionBundle: false,
         publish: async () => {},
@@ -198,7 +198,7 @@ test("plugin drift fails check", async () => {
     () =>
       runCheck({
         stagingDir: "action-staging",
-        nccCli: "ncc.js",
+
         skipEvals: false,
         verifyActionBundle: true,
         publish: async () => {},
@@ -214,7 +214,7 @@ test("a stale action bundle fails check after the staged bundle is published", a
     () =>
       runCheck({
         stagingDir: "action-staging",
-        nccCli: "ncc.js",
+
         skipEvals: false,
         verifyActionBundle: true,
         publish: async () => {
@@ -234,7 +234,7 @@ test("a failed action build does not publish the bundle or diff it", async () =>
     () =>
       runCheck({
         stagingDir: "action-staging",
-        nccCli: "ncc.js",
+
         skipEvals: false,
         verifyActionBundle: true,
         publish: async () => {
@@ -294,7 +294,7 @@ test("check runs the suite once through run-tests.mjs when coverage is requested
   try {
     await runCheck({
       stagingDir: "action-staging",
-      nccCli: "ncc.js",
+
       skipEvals: false,
       verifyActionBundle: false,
       collectCoverage: true,
@@ -315,7 +315,7 @@ test("check keeps the project runner when coverage is off", async () => {
   const suiteCommands: string[][] = [];
   await runCheck({
     stagingDir: "action-staging",
-    nccCli: "ncc.js",
+
     skipEvals: false,
     verifyActionBundle: false,
     collectCoverage: false,
@@ -331,7 +331,7 @@ test("check skips the local latency probe when the workflow owns the measurement
   const commands: string[] = [];
   await runCheck({
     stagingDir: "action-staging",
-    nccCli: "ncc.js",
+
     skipEvals: false,
     verifyActionBundle: false,
     hookLatency: false,
@@ -352,7 +352,7 @@ test("an eval skips when its inputs are unchanged and runs again when they chang
     const lines: string[] = [];
     const options = {
       stagingDir: "action-staging",
-      nccCli: "ncc.js",
+
       verifyActionBundle: false,
       skipEvals: true,
       evalDigestFile: join(root, "dist", "eval-digests.json"),
@@ -411,7 +411,7 @@ test("a failing eval records no digest, so the next check runs it again", async 
       () =>
         runCheck({
           stagingDir: "action-staging",
-          nccCli: "ncc.js",
+
           verifyActionBundle: false,
           skipEvals: true,
           evalDigestFile: digestFile,
@@ -424,7 +424,7 @@ test("a failing eval records no digest, so the next check runs it again", async 
     await assert.rejects(readFile(digestFile, "utf8"), /ENOENT/);
     await runCheck({
       stagingDir: "action-staging",
-      nccCli: "ncc.js",
+
       verifyActionBundle: false,
       skipEvals: true,
       evalDigestFile: digestFile,
@@ -596,7 +596,7 @@ test("renderStepTimingSummary includes platform, node, and the marker", () => {
 });
 
 function stepName(args: readonly string[]): string {
-  if (args.includes("src/action.ts")) return "build:action";
+  if (args[0] === "tools/build-action.mjs") return "build:action";
   // The plain run goes through the project runner; the coverage run is a direct `node --test`.
   if (args.includes(HOOK_LATENCY_TEST)) return "test:hook-latency";
   if (args[0] === "tools/run-tests.mjs") return "test";

@@ -73,7 +73,6 @@ export interface RunCheckOptions {
   run?: CommandRunner;
   publish?: (stagingDir: string) => Promise<void>;
   stagingDir?: string;
-  nccCli?: string;
   /** Publish the staged bundle and fail when it differs from the committed one. */
   verifyActionBundle?: boolean;
   /** Ask the test runner to collect coverage. Defaults to OFFING_CHECK_COVERAGE=1. */
@@ -283,11 +282,10 @@ export async function publishActionBundle(
 ): Promise<void> {
   await mkdir(destination, { recursive: true });
   const bundle = join(destination, "index.js");
-  await cp(join(stagingDir, "index.js"), bundle);
-  await chmod(bundle, 0o755);
-  await cp(join(stagingDir, "package.json"), join(destination, "package.json"));
   for (const directory of ["registry", "data"])
     await rm(join(destination, directory), { recursive: true, force: true });
+  await cp(stagingDir, destination, { recursive: true });
+  await chmod(bundle, 0o755);
   await cp(join(ebbDirectory, "registry"), join(destination, "registry"), {
     recursive: true,
     filter: (path) => basename(path) !== "sources.lock.json",
@@ -424,7 +422,6 @@ export async function runDependentSteps(steps: readonly DependentStep[]): Promis
 export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
   const run = options.run ?? runCommand;
   const publish = options.publish ?? publishActionBundle;
-  const nccCli = options.nccCli ?? require.resolve("@vercel/ncc/dist/ncc/cli.js");
   const eslintCli = options.eslintCli ?? join(dirname(require.resolve("eslint/package.json")), "bin", "eslint.js");
   const stagingDir = options.stagingDir ?? (await mkdtemp(join(tmpdir(), "offing-action-")));
   const removeStaging = options.stagingDir === undefined;
@@ -460,8 +457,7 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
       },
       {
         id: "build:action",
-        run: () =>
-          run(process.execPath, [nccCli, "build", "src/action.ts", "-o", stagingDir, "--minify", "--transpile-only"]),
+        run: () => run(process.execPath, ["tools/build-action.mjs", stagingDir]),
       },
       {
         id: "test",
