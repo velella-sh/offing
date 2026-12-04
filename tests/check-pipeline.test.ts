@@ -252,8 +252,9 @@ test("a failed action build does not publish the bundle or diff it", async () =>
   assert.equal(diffed, false);
 });
 
-test("Windows CLI tests use one worker per core", () => {
+test("Windows and macOS CLI tests use one worker per core", () => {
   assert.deepEqual(testProcessArgs(6, "win32"), ["--test", "--test-concurrency=6", "dist/tests/**/*.test.js"]);
+  assert.deepEqual(testProcessArgs(6, "darwin"), ["--test", "--test-concurrency=6", "dist/tests/**/*.test.js"]);
   assert.deepEqual(testProcessArgs(6, "linux"), ["--test", "--test-concurrency=12", "dist/tests/**/*.test.js"]);
 });
 
