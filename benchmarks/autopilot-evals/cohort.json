@@ -8,6 +8,7 @@
     {
       "repository": "Tyrrrz/CliWrap",
       "commit": "4b7a3d07b9934a9d7559cb0509dde9e6b286403b",
+      "wave": 0,
       "lastPushAt": "2026-11-26T14:04:07Z",
       "corpus": "benchmarks/public-repositories/dotnet/Tyrrrz--CliWrap.json",
       "runner": "dotnet",
@@ -34,6 +35,7 @@
     {
       "repository": "authgear/authgear-deno",
       "commit": "341983a549350bbf22f6092d6dd9f906cdd664c1",
+      "wave": 0,
       "lastPushAt": "2026-10-27T09:13:11Z",
       "corpus": "benchmarks/public-repositories/deno/9130--authgear--authgear-deno.json",
       "runner": "go",
@@ -60,6 +62,7 @@
     {
       "repository": "cli/cli",
       "commit": "9490d204a2ba95434153dedce99898ce9f281426",
+      "wave": 0,
       "lastPushAt": "2026-11-27T12:21:32Z",
       "corpus": "benchmarks/public-repositories/go/0489--cli--cli.json",
       "runner": "go",
@@ -86,6 +89,7 @@
     {
       "repository": "elastic/crd-ref-docs",
       "commit": "fdfed81f54d565946e44564623a57ac2c11f3b06",
+      "wave": 0,
       "lastPushAt": "2026-06-11T15:25:41Z",
       "corpus": "benchmarks/public-repositories/kubernetes/0187--elastic--crd-ref-docs.json",
       "runner": "go",
@@ -113,6 +117,7 @@
     {
       "repository": "prometheus/node_exporter",
       "commit": "baf644aaa87148ab0068cd334730a6c9737cfb46",
+      "wave": 0,
       "lastPushAt": "2026-11-19T17:45:47Z",
       "corpus": "benchmarks/public-repositories/go/0058--prometheus--node_exporter.json",
       "runner": "go",
@@ -139,6 +144,7 @@
     {
       "repository": "instacart/formula",
       "commit": "423fe9bdbe70221f02ddac14adf3129818a6206f",
+      "wave": 0,
       "lastPushAt": "2026-11-11T05:07:16Z",
       "corpus": "benchmarks/public-repositories/android/0876--instacart--formula.json",
       "runner": "gradle",
@@ -165,6 +171,7 @@
     {
       "repository": "QuantumBadger/RedReader",
       "commit": "3a1ab4f32a763155c49fa233cd1314173abd22d9",
+      "wave": 1,
       "lastPushAt": "2026-10-10T15:45:39Z",
       "corpus": "benchmarks/public-repositories/android/0870--QuantumBadger--RedReader.json",
       "runner": "gradle",
@@ -191,6 +198,7 @@
     {
       "repository": "sublunarian/light-amp",
       "commit": "729161a67019730aa2352d4d5aa3b01a42f640c3",
+      "wave": 0,
       "lastPushAt": "2026-11-25T07:07:14Z",
       "corpus": "benchmarks/public-repositories/android/0905--sublunarian--light-amp.json",
       "runner": "gradle",
@@ -217,6 +225,7 @@
     {
       "repository": "freechat-fun/freechat",
       "commit": "eb3bbd1260d37a9499a34b057574e9ab8b86e766",
+      "wave": 0,
       "lastPushAt": "2026-11-27T13:34:04Z",
       "corpus": "benchmarks/public-repositories/scala/0875--freechat-fun--freechat.json",
       "runner": "maven",
@@ -243,6 +252,7 @@
     {
       "repository": "neo4j-examples/movies-java-spring-data-neo4j",
       "commit": "e009df722b0d085e31b4cc4e7f84b12b16fb8925",
+      "wave": 0,
       "lastPushAt": "2026-03-13T13:36:53Z",
       "corpus": "benchmarks/public-repositories/java/0175--neo4j-examples--movies-java-spring-data-neo4j.json",
       "runner": "maven",
@@ -270,6 +280,7 @@
     {
       "repository": "actions/toolkit",
       "commit": "7e25f67e8fd17369aa21e6e816ac99654106e0dc",
+      "wave": 0,
       "lastPushAt": "2026-11-11T23:44:40Z",
       "corpus": "benchmarks/public-repositories/node-actions/0007--actions--toolkit.json",
       "runner": "npm",
@@ -296,6 +307,7 @@
     {
       "repository": "bcomnes/npm-run-all2",
       "commit": "42aeadd27c352024a54c06b2b311703be52edf44",
+      "wave": 0,
       "lastPushAt": "2026-11-24T08:42:20Z",
       "corpus": "benchmarks/public-repositories/node/0409--bcomnes--npm-run-all2.json",
       "runner": "npm",
@@ -322,6 +334,7 @@
     {
       "repository": "BenoitZugmeyer/eslint-plugin-html",
       "commit": "4cec5bff2686e014191c2281867d8c291cd8e7ca",
+      "wave": 0,
       "lastPushAt": "2026-11-23T02:52:50Z",
       "corpus": "benchmarks/public-repositories/node/0411--BenoitZugmeyer--eslint-plugin-html.json",
       "runner": "npm",
@@ -348,6 +361,7 @@
     {
       "repository": "chalk/chalk",
       "commit": "47fc05abd46171b235e24174cd2dba83d25bf037",
+      "wave": 0,
       "lastPushAt": "2026-10-22T21:24:45Z",
       "corpus": "benchmarks/public-repositories/node/0005--chalk--chalk.json",
       "runner": "npm",
@@ -374,6 +388,7 @@
     {
       "repository": "cloudfour/lighthouse-parade",
       "commit": "e3cddd59a47c0dfac81a1178f3e0032b6d4acc8a",
+      "wave": 0,
       "lastPushAt": "2026-11-21T14:36:25Z",
       "corpus": "benchmarks/public-repositories/node/0042--cloudfour--lighthouse-parade.json",
       "runner": "npm",
@@ -401,6 +416,7 @@
     {
       "repository": "expressjs/express",
       "commit": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+      "wave": 0,
       "lastPushAt": "2026-11-19T17:49:18Z",
       "corpus": "benchmarks/public-repositories/node/0000--expressjs--express.json",
       "runner": "npm",
@@ -427,6 +443,7 @@
     {
       "repository": "fastify/fastify",
       "commit": "f736849a10a9b2ca57fb09437feb8294cda76234",
+      "wave": 0,
       "lastPushAt": "2026-11-27T16:53:36Z",
       "corpus": "benchmarks/public-repositories/node/0002--fastify--fastify.json",
       "runner": "npm",
@@ -453,6 +470,7 @@
     {
       "repository": "koajs/koa",
       "commit": "2fecd029c6ce6b79d65158d28a76538f7f6b0378",
+      "wave": 0,
       "lastPushAt": "2026-11-27T07:52:07Z",
       "corpus": "benchmarks/public-repositories/node/0003--koajs--koa.json",
       "runner": "npm",
@@ -479,6 +497,7 @@
     {
       "repository": "npm/node-semver",
       "commit": "6e05b7637396ac66522cff8731f07cfe0ef49a29",
+      "wave": 0,
       "lastPushAt": "2026-11-05T19:55:36Z",
       "corpus": "benchmarks/public-repositories/node/0009--npm--node-semver.json",
       "runner": "npm",
@@ -506,6 +525,7 @@
     {
       "repository": "sindresorhus/got",
       "commit": "05b4476913da39a47dd8e20d29e250f28b0a6dca",
+      "wave": 0,
       "lastPushAt": "2026-11-20T09:46:06Z",
       "corpus": "benchmarks/public-repositories/node/0001--sindresorhus--got.json",
       "runner": "npm",
@@ -532,6 +552,7 @@
     {
       "repository": "tj/commander.js",
       "commit": "ba6d13ddb4243e5913367734f8c159089ffe7834",
+      "wave": 0,
       "lastPushAt": "2026-11-27T04:43:51Z",
       "corpus": "benchmarks/public-repositories/node/0006--tj--commander.js.json",
       "runner": "npm",
@@ -559,6 +580,7 @@
     {
       "repository": "agentgg-dev/agentgg",
       "commit": "20cca9c1896ef4fee26c93a8730c0f46e4ca44d6",
+      "wave": 0,
       "lastPushAt": "2026-11-03T03:32:14Z",
       "corpus": "benchmarks/public-repositories/node/0365--agentgg-dev--agentgg.json",
       "runner": "pnpm",
@@ -585,6 +607,7 @@
     {
       "repository": "Agions/dramaxis",
       "commit": "3ec6a159fb4c9a969bf85e83e701772b346d654c",
+      "wave": 0,
       "lastPushAt": "2026-11-27T09:05:43Z",
       "corpus": "benchmarks/public-repositories/node/0364--Agions--dramaxis.json",
       "runner": "pnpm",
@@ -611,6 +634,7 @@
     {
       "repository": "AlbertHernandez/nestjs-service-template",
       "commit": "74daaf0f42430483d9c47afcb31b9a596d22aa21",
+      "wave": 0,
       "lastPushAt": "2026-11-13T03:03:38Z",
       "corpus": "benchmarks/public-repositories/node/0371--AlbertHernandez--nestjs-service-template.json",
       "runner": "pnpm",
@@ -638,6 +662,7 @@
     {
       "repository": "barrel/shopify-vite",
       "commit": "4ca6a12b862965858198a8bfc4bd835bafe446e3",
+      "wave": 0,
       "lastPushAt": "2026-08-17T01:08:04Z",
       "corpus": "benchmarks/public-repositories/node/0410--barrel--shopify-vite.json",
       "runner": "pnpm",
@@ -665,6 +690,7 @@
     {
       "repository": "builderz-labs/marketing-dashboard",
       "commit": "7ffbabd236a88e17901a19e745c1d9c8467277a5",
+      "wave": 0,
       "lastPushAt": "2026-11-17T04:54:56Z",
       "corpus": "benchmarks/public-repositories/node/0431--builderz-labs--marketing-dashboard.json",
       "runner": "pnpm",
@@ -691,6 +717,7 @@
     {
       "repository": "couetilc/react-social-icons",
       "commit": "3a02ba70dc892a94bac805e90b10984da5db8bd3",
+      "wave": 0,
       "lastPushAt": "2026-09-24T01:19:59Z",
       "corpus": "benchmarks/public-repositories/node/0456--couetilc--react-social-icons.json",
       "runner": "pnpm",
@@ -717,6 +744,7 @@
     {
       "repository": "d3/d3-array",
       "commit": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+      "wave": 0,
       "lastPushAt": "2026-11-09T20:11:35Z",
       "corpus": "benchmarks/public-repositories/node/0466--d3--d3-array.json",
       "runner": "pnpm",
@@ -743,6 +771,7 @@
     {
       "repository": "d3/d3-dsv",
       "commit": "485751b00344f95f0fd9aee75e262ee09eef7f88",
+      "wave": 0,
       "lastPushAt": "2026-11-03T05:49:21Z",
       "corpus": "benchmarks/public-repositories/node/0468--d3--d3-dsv.json",
       "runner": "pnpm",
@@ -769,6 +798,7 @@
     {
       "repository": "gethomepage/homepage",
       "commit": "89b0d20655ca521e55ae65097c2da4285c87a403",
+      "wave": 0,
       "lastPushAt": "2026-11-27T12:18:17Z",
       "corpus": "benchmarks/public-repositories/container/0054--gethomepage--homepage.json",
       "runner": "pnpm",
@@ -795,6 +825,7 @@
     {
       "repository": "astroufsc/chimera",
       "commit": "c7e6f0a85d63330733fea73dfa017f873fcf912d",
+      "wave": 0,
       "lastPushAt": "2026-09-15T17:55:18Z",
       "corpus": "benchmarks/public-repositories/python/0776--astroufsc--chimera.json",
       "runner": "pytest",
@@ -821,6 +852,7 @@
     {
       "repository": "cookiecutter/cookiecutter",
       "commit": "c88fbe921c97c58b65f1883ba90a0ab53cc91b34",
+      "wave": 0,
       "lastPushAt": "2026-04-01T17:46:44Z",
       "corpus": "benchmarks/public-repositories/python/0015--cookiecutter--cookiecutter.json",
       "runner": "pytest",
@@ -848,6 +880,7 @@
     {
       "repository": "encode/httpx",
       "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "wave": 0,
       "lastPushAt": "2026-11-26T16:06:39Z",
       "corpus": "benchmarks/public-repositories/python/0012--encode--httpx.json",
       "runner": "pytest",
@@ -875,6 +908,7 @@
     {
       "repository": "fastapi/fastapi",
       "commit": "4dda4625bdc19ce5ae946c152298f70d4d4fc5ed",
+      "wave": 0,
       "lastPushAt": "2026-11-24T11:14:37Z",
       "corpus": "benchmarks/public-repositories/python/0017--fastapi--fastapi.json",
       "runner": "pytest",
@@ -901,6 +935,7 @@
     {
       "repository": "flex-analytics/flexviz",
       "commit": "b8fe166eba7fbd39de8bb298ee924a29d5baedcf",
+      "wave": 0,
       "lastPushAt": "2026-10-26T16:38:06Z",
       "corpus": "benchmarks/public-repositories/rust/0567--flex-analytics--flexviz.json",
       "runner": "pytest",
@@ -927,6 +962,7 @@
     {
       "repository": "lv10/amazonapi",
       "commit": "d925670fbd81bb91892df8cafd1b78da44b25d38",
+      "wave": 0,
       "lastPushAt": "2026-10-26T04:04:52Z",
       "corpus": "benchmarks/public-repositories/python/0040--lv10--amazonapi.json",
       "runner": "pytest",
@@ -953,6 +989,7 @@
     {
       "repository": "marcelomarkus/b-fast",
       "commit": "819baed5d20420ca8d2935945300f1536d3f8783",
+      "wave": 0,
       "lastPushAt": "2026-11-27T03:41:35Z",
       "corpus": "benchmarks/public-repositories/python/0031--marcelomarkus--b-fast.json",
       "runner": "pytest",
@@ -979,6 +1016,7 @@
     {
       "repository": "nextstrain/augur",
       "commit": "49d74672ef3f07a7e87375e45c381e17dce5be83",
+      "wave": 0,
       "lastPushAt": "2026-11-20T23:02:37Z",
       "corpus": "benchmarks/public-repositories/python/0708--nextstrain--augur.json",
       "runner": "pytest",
@@ -1005,6 +1043,7 @@
     {
       "repository": "onnxsim/onnxsim",
       "commit": "29ca92fe4817df61c381e09636151a4f545071b1",
+      "wave": 0,
       "lastPushAt": "2026-11-27T08:08:55Z",
       "corpus": "benchmarks/public-repositories/android/0916--onnxsim--onnxsim.json",
       "runner": "pytest",
@@ -1031,6 +1070,7 @@
     {
       "repository": "pallets/click",
       "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "wave": 0,
       "lastPushAt": "2026-11-16T17:03:40Z",
       "corpus": "benchmarks/public-repositories/python/0019--pallets--click.json",
       "runner": "pytest",
@@ -1057,6 +1097,7 @@
     {
       "repository": "aconrad/pycobertura",
       "commit": "033b82157f29fa811f7f5eac06a30f8849aa305c",
+      "wave": 1,
       "lastPushAt": "2026-01-31T06:14:08Z",
       "corpus": "benchmarks/public-repositories/python/0733--aconrad--pycobertura.json",
       "runner": "tox",
@@ -1084,6 +1125,7 @@
     {
       "repository": "django/channels_redis",
       "commit": "6c6ec4a023f04d7400780e440c71efd2c669a757",
+      "wave": 0,
       "lastPushAt": "2026-08-20T11:56:36Z",
       "corpus": "benchmarks/public-repositories/python/0754--django--channels_redis.json",
       "runner": "tox",
@@ -1111,6 +1153,7 @@
     {
       "repository": "dpgaspar/Flask-AppBuilder",
       "commit": "30e13dc7916167fa159452322aa00d03999970f9",
+      "wave": 0,
       "lastPushAt": "2026-11-26T14:15:18Z",
       "corpus": "benchmarks/public-repositories/python/0706--dpgaspar--Flask-AppBuilder.json",
       "runner": "tox",
@@ -1137,6 +1180,7 @@
     {
       "repository": "Lawouach/WebSocket-for-Python",
       "commit": "21dc60e632b346b0575f17ae2cb5a1263df4a4df",
+      "wave": 0,
       "lastPushAt": "2026-11-26T16:12:43Z",
       "corpus": "benchmarks/public-repositories/python/0414--Lawouach--WebSocket-for-Python.json",
       "runner": "tox",
@@ -1163,6 +1207,7 @@
     {
       "repository": "n8henrie/pycookiecheat",
       "commit": "eed8f7411fd498344a7c95592893828a42d20414",
+      "wave": 0,
       "lastPushAt": "2026-10-30T20:49:17Z",
       "corpus": "benchmarks/public-repositories/python/0415--n8henrie--pycookiecheat.json",
       "runner": "tox",
@@ -1190,6 +1235,7 @@
     {
       "repository": "preply/dj_anonymizer",
       "commit": "a2b76d533f97b18b3de317b25112b8276c62e198",
+      "wave": 0,
       "lastPushAt": "2026-09-18T10:22:43Z",
       "corpus": "benchmarks/public-repositories/python/0787--preply--dj_anonymizer.json",
       "runner": "tox",
@@ -1216,6 +1262,7 @@
     {
       "repository": "psf/requests",
       "commit": "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60",
+      "wave": 0,
       "lastPushAt": "2026-11-02T16:55:12Z",
       "corpus": "benchmarks/public-repositories/python/0010--psf--requests.json",
       "runner": "tox",
@@ -1242,6 +1289,7 @@
     {
       "repository": "pytest-dev/pytest",
       "commit": "c9c19f8e62c12834ad83193a1869cc82fe9c700e",
+      "wave": 0,
       "lastPushAt": "2026-11-27T17:44:05Z",
       "corpus": "benchmarks/public-repositories/python/0014--pytest-dev--pytest.json",
       "runner": "tox",
@@ -1268,6 +1316,7 @@
     {
       "repository": "codeherence/react-native-header",
       "commit": "fa98bfb0a19f8ed27431c056caece0336ffe48ac",
+      "wave": 0,
       "lastPushAt": "2026-03-15T23:46:41Z",
       "corpus": "benchmarks/public-repositories/node/0447--codeherence--react-native-header.json",
       "runner": "yarn",
@@ -1295,6 +1344,7 @@
     {
       "repository": "excalidraw/excalidraw",
       "commit": "1caec99b290c75cda05385e637138998807a65ae",
+      "wave": 0,
       "lastPushAt": "2026-11-27T19:53:39Z",
       "corpus": "benchmarks/public-repositories/container/0051--excalidraw--excalidraw.json",
       "runner": "yarn",

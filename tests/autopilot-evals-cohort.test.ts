@@ -10,6 +10,7 @@ type TestStep = TestPlan["steps"][number];
 interface CohortRepository {
   repository: string;
   commit: string;
+  wave: number;
   lastPushAt: string;
   corpus: string;
   runner: Exclude<TestStep["tool"], "configured">;
@@ -43,6 +44,10 @@ test("acc-autopilot-evals selects 50 distinct pinned repositories across all nin
   assert.match(cohort.offingCommit, sha);
   assert.equal(cohort.repositories.length, 50);
   assert.equal(new Set(cohort.repositories.map(({ repository }) => repository.toLowerCase())).size, 50);
+  assert.deepEqual(
+    cohort.repositories.filter(({ wave }) => wave === 1).map(({ repository }) => repository),
+    ["QuantumBadger/RedReader", "aconrad/pycobertura"],
+  );
   assert.deepEqual([...new Set(cohort.repositories.map(({ runner }) => runner))].sort(), [
     "dotnet",
     "go",
@@ -57,8 +62,9 @@ test("acc-autopilot-evals selects 50 distinct pinned repositories across all nin
 
   await Promise.all(
     cohort.repositories.map(
-      async ({ baseline, commit, corpus, finding, lastPushAt, migrationPacket, repository, testCommand }) => {
+      async ({ baseline, commit, corpus, finding, lastPushAt, migrationPacket, repository, testCommand, wave }) => {
         assert.match(commit, sha, repository);
+        assert.ok(Number.isSafeInteger(wave) && wave >= 0, repository);
         const pushedAt = Date.parse(lastPushAt);
         assert.ok(pushedAt >= activitySince && pushedAt <= checkedAt, repository);
         assert.ok(Date.parse(baseline.passedAt) <= checkedAt, repository);
