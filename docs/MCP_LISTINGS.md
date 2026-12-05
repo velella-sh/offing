@@ -28,10 +28,17 @@ The date is the most recent direct check. A dash means the row has no dated veri
 | Context7 | https://context7.com/velella-sh/offing | Repository URL returns 404 | 2026-12-05 | — | Repository indexing | — | Manual |
 | DeepWiki | https://deepwiki.com/velella-sh/offing | Indexing unverified (HTTP 429) | 2026-12-05 | — | Repository indexing | — | Manual |
 | GitMCP | https://gitmcp.io/velella-sh/offing | Repository documentation page available | 2026-12-05 | — | Reads public GitHub repository documentation | — | Manual |
+| HostedMCP | https://hostedmcp.org/servers/velella-sh/offing | Public MCP listing | 2026-12-05 | `@velella/offing` | Indexes public repository metadata | Directory operator | Manual |
+| VerifyMCP | https://verifymcp.io/servers/velella-sh-offing/velella-offing | Public npm package listing | 2026-12-05 | `@velella/offing` | Scans the published npm package | Directory operator | Manual |
+| mcpcost | https://mcpcost.ulehla.dev/s/io.github.velella-sh/offing | Public MCP probe report | 2026-12-05 | `@velella/offing` | Probes the package from the official Registry | Directory operator | Manual |
 
 The official registry published [`@velella/offing@0.1.1`](https://registry.modelcontextprotocol.io/v0/servers/io.github.velella-sh%2Foffing/versions/0.1.1) on 2026-11-12 at 08:47:51.506722 UTC.
 
 When the weekly check finds a listing whose shown version differs from `server.json`, it writes the mismatches into the job summary and opens one tracking issue (or updates the open one) so a maintainer can republish or chase the directory.
+
+## Agent Skill directory
+
+The [skills.sh entry](https://www.skills.sh/velella-sh/offing/offing) lists the published `offing` Skill from `velella-sh/offing`. A direct check on 2026-12-05 confirmed the repository and Skill in the install command.
 
 ## GitHub repository metadata
 
