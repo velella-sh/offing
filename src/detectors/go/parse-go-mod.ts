@@ -87,7 +87,7 @@ function modLine(code: string, comment: string, line: number, state: ModState): 
 
 /** Parse supported go.mod declarations without file, network, or process I/O. */
 export function parseGoMod(contents: string): GoModDeclaration[] {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
 
   const declarations: GoModDeclaration[] = [];
   const state: ModState = { requireBlock: false };

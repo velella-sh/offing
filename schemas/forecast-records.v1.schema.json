@@ -62,7 +62,27 @@
         "until": { "$ref": "#/$defs/date" },
         "label": { "type": "string", "pattern": "^\\d+-\\d+ months$" },
         "total": { "$ref": "#/$defs/count" },
-        "affecting": { "$ref": "#/$defs/count" }
+        "affecting": { "$ref": "#/$defs/count" },
+        "predictions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/prediction" } }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purl", "date", "interval", "confidence", "method", "sources", "modelVersion"],
+      "properties": {
+        "purl": { "type": "string", "pattern": "^pkg:" },
+        "date": { "$ref": "#/$defs/date" },
+        "interval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["earliest", "latest"],
+          "properties": { "earliest": { "$ref": "#/$defs/date" }, "latest": { "$ref": "#/$defs/date" } }
+        },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "method": { "$ref": "#/$defs/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https://\\S+$" } },
+        "modelVersion": { "$ref": "#/$defs/text" }
       }
     },
     "finding": {

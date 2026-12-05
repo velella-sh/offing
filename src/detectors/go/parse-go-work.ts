@@ -57,7 +57,7 @@ function workLine(code: string, line: number, state: WorkState): GoWorkDeclarati
 
 /** Parse supported go.work declarations without file, network, or process I/O. */
 export function parseGoWork(contents: string): GoWorkDeclaration[] {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
 
   const declarations: GoWorkDeclaration[] = [];
   const state: WorkState = { block: undefined, malformed: false };

@@ -12,6 +12,9 @@ For a public GitHub repository, see [Public repository links](#public-repository
 The forecast groups dated events into 0–3, 3–6 and 6–12 months from today in UTC. The weather
 summarizes the nearest bucket and any coverage gaps. Use **Download .ics** to import
 dates that affect your file into a calendar, or **Copy summary** to share the text.
+The standalone page labels available runtime estimates with their confidence and
+date range. The calendar marks those events as tentative. See [Reading predicted
+end-of-life dates](PREDICTED.md) for what the model can tell you.
 
 ## Supported files
 
@@ -21,6 +24,8 @@ dates that affect your file into a calendar, or **Copy summary** to share the te
 | `package.json` | Direct, development and optional dependencies with exact versions or simple written minimums, plus explicit Node.js versions. |
 | `requirements.txt` | Package names with exact pins or written minimum versions. |
 | `pyproject.toml` | Project dependencies, optional dependencies, Poetry version strings and the declared Python version or minimum. |
+| `go.mod` or `go.work` | Declared Go releases and toolchain pins for advisory estimates. |
+| `.ruby-version` or `rust-toolchain` (including `.toml`) | Explicit Ruby or Rust releases for advisory estimates. |
 | GitHub Actions workflow | Action refs and declared Node.js, Python and .NET versions. Versioned tags, unambiguous SHA comments and SHAs listed in Ebb's data can be classified. Literal Node.js and Python matrices are supported. |
 
 ## Privacy and limits
@@ -28,7 +33,9 @@ dates that affect your file into a calendar, or **Copy summary** to share the te
 Names and contents from the local file and paste forms stay in the browser, along with
 forecast results. The page requests its assets and a fixed, signed Ebb data bundle from
 the Offing site. It verifies the bundle before using it
-and reuses the verified data while the page is open. Downloads and clipboard text are
+and reuses the verified data while the page is open. Runtime estimates travel with
+the page code. The site build verifies them against Ebb’s separately signed
+prediction dataset. Downloads and clipboard text are
 generated locally. The page needs HTTPS or localhost for signature verification and
 clipboard access.
 
@@ -45,7 +52,9 @@ Use the [terminal forecast](forecast.md) to scan a full repository.
 defines the output of the shared forecast module. The first record gives the UTC
 date range, Ebb data version, weather and counts. Each time bucket precedes the
 findings it contains. A finding's `bucketUntil` identifies its bucket, and its
-`source` links to the lifecycle evidence.
+`source` links to the lifecycle evidence. A time bucket can include an optional
+`predictions` list carrying an estimate’s range, confidence and evidence. The
+confirmed totals exclude these estimates.
 
 A `file-read` record gives a processed file's name or identifies pasted input.
 A repository forecast adds `file-skipped` records with the path and reason

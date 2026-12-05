@@ -21,7 +21,7 @@ export interface ToolchainDeclaration {
 
 /** Parse the pinned channel from a rust-toolchain(.toml) without file, network, or process I/O. */
 export function parseRustToolchain(contents: string): ToolchainDeclaration[] {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
 
   // The legacy form is a single line with the channel and no TOML structure.
   const meaningful = contents

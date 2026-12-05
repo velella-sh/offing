@@ -236,3 +236,45 @@ test("acc-forecast-link browser requires consent and aborts a superseded fragmen
     privatePaste,
   );
 });
+
+test("acc-predicted-eol shows a signed estimate after repository consent on the built page", {
+  timeout: 60_000,
+  skip: process.env.OFFING_FORECAST_BROWSER !== "1" && "Run the forecast-web browser check with Chromium installed.",
+}, async (t) => {
+  const { origin, allowed } = await serveForecast(t);
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ serviceWorkers: "block" });
+  await page.clock.setFixedTime(new Date("2026-12-05T12:00:00Z"));
+  const tree = "https://api.github.com/repos/example/prediction/git/trees/HEAD?recursive=1";
+  const raw = "https://raw.githubusercontent.com/example/prediction/HEAD/go.mod";
+  const go = "module example.com/prediction\n\ngo 1.26.0\n";
+  const external: string[] = [];
+  await page.route("**/*", (route) => {
+    const url = route.request().url();
+    if (allowed.has(url)) return route.continue();
+    external.push(url);
+    const headers = { "Access-Control-Allow-Origin": origin };
+    if (url === tree)
+      return route.fulfill({ headers, json: { truncated: false, tree: [repositoryFile("go.mod", go)] } });
+    if (url === raw) return route.fulfill({ headers, body: go });
+    return route.abort();
+  });
+
+  await page.goto(`${origin}${app}#github/example/prediction`);
+  await page.locator("#prediction-inputs").waitFor();
+  assert.deepEqual(external, []);
+  const estimate = page.getByText(
+    /pkg:generic\/golang@1\.26 \[predicted, medium confidence, 2027-01-25 to 2027-03-07\]/,
+  );
+  await page
+    .getByLabel("Drop a file here or choose one")
+    .setInputFiles({ name: "go.mod", mimeType: "text/plain", buffer: Buffer.from(go) });
+  await estimate.waitFor();
+  assert.deepEqual(external, []);
+  await page.getByRole("button", { name: "Fetch public files and run forecast" }).click();
+  await estimate.waitFor();
+  await page.getByText("Repository files · 1 read · 0 skipped", { exact: true }).click();
+  await page.getByText("Read: go.mod", { exact: true }).waitFor();
+  assert.deepEqual(external, [tree, raw]);
+});

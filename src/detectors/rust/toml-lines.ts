@@ -139,7 +139,7 @@ function readLine(reader: Reader, raw: string, number: number): boolean {
  * nothing instead of a partial result.
  */
 export function readTomlLines(contents: string): TomlLine[] | undefined {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return undefined;
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return undefined;
   const reader: Reader = {
     lines: [],
     table: "",

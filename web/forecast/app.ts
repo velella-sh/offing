@@ -1,9 +1,10 @@
 import { forecastWeather, renderForecastText } from "../../src/forecast-core.js";
 import type { RepositoryForecast } from "../../src/forecast-core.js";
+import { predictionText } from "../../src/forecast-timeline.js";
 import { calendarRecord, maxInputBytes, prepareGitHubForecast } from "../../src/forecast-tool/records.js";
 import { repositoryNetworkNotice } from "../../src/forecast-tool/remote/github.js";
 import { parseGitHubForecastInput } from "../../src/forecast-tool/remote/input.js";
-import { loadData } from "./data.js";
+import { hasBrowserPredictions, loadData } from "./data.js";
 import { createReport } from "../../src/forecast-tool/report.js";
 
 type RepositorySources = NonNullable<Awaited<ReturnType<typeof prepareGitHubForecast>>>["repository"];
@@ -24,6 +25,8 @@ const exportStatus = element("export-status");
 const repositoryInput = element<HTMLInputElement>("repository");
 const cancelFetch = element<HTMLButtonElement>("cancel-fetch");
 const repositoryFiles = element("repository-files");
+element("prediction-inputs").hidden = !hasBrowserPredictions;
+if (hasBrowserPredictions) fileInput.removeAttribute("accept");
 
 let active: ReturnType<typeof createReport> | undefined;
 let runId = 0;
@@ -46,7 +49,8 @@ function renderBuckets(forecast: RepositoryForecast, subject: string): void {
     );
     count.className = "bucket-count";
     panel.append(heading, count);
-    if (affecting.length === 0) return panel;
+    const predictions = bucket.predictions ?? [];
+    if (affecting.length === 0 && predictions.length === 0) return panel;
     const list = document.createElement("ul");
     for (const event of affecting) {
       const item = document.createElement("li");
@@ -56,6 +60,7 @@ function renderBuckets(forecast: RepositoryForecast, subject: string): void {
       item.append(date, document.createTextNode(`${event.title} (${event.severity})`));
       list.append(item);
     }
+    for (const prediction of predictions) list.append(textElement("li", predictionText(prediction)));
     panel.append(list);
     return panel;
   });
@@ -149,6 +154,7 @@ async function runRepository(): Promise<void> {
       loadData,
       new Date().toISOString().slice(0, 10),
       request.signal,
+      hasBrowserPredictions,
     );
     if (repositoryRequest !== request) return;
     if (!forecast) {

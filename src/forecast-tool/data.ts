@@ -4,6 +4,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import type { ActionVersions } from "./parse-workflow.js";
 import { isRecord, record } from "./references.js";
+import type { BrowserPrediction } from "./predictions.js";
 
 export interface ForecastSignature {
   publicKey: string;
@@ -15,19 +16,20 @@ export interface ForecastDataRelease extends ForecastSignature {
   version: string;
 }
 
-/** P-256 metadata from Ebb's Sigstore-verified data-v2026.11.11 release. */
+/** P-256 metadata from Ebb's Sigstore-verified data-v2026.12.04 release. */
 export const forecastDataRelease = Object.freeze<ForecastDataRelease>({
-  file: "ebb-data-2026.11.11.json",
-  version: "2026.11.11",
+  file: "ebb-data-2026.12.04.json",
+  version: "2026.12.04",
   publicKey:
-    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAo1P6vAF+i9CGBdoCGetyHlf+8mYs0t8DRdXXaIZVEnghewi5gkN+wUUjXfIBz/jc6gw45ye+RqB9dcbn7Gk5w==",
-  signature: "dOwXzvpzNRNF4Or/Eqv2fPRCVBcd/8o5evkSPoaUktLeN98ES//2YsmA7pRk3LVNefV9r9HB9npaxHJyxJt0Wg==",
+    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0/tKZYbyb+PrWXrRAO+SMB6bG0E306QMSViKAyJYvh8SeeOIwICwBCXsMVP/pNZODWOJF7ArAFrhKtJZRy8wwA==",
+  signature: "KmQu6u2X4/kvXGWt2D9uBe0sjAOMrYSIsB5WC5de/lez86z9fkAhu+B+Aly0S94U3iS0zCFRTyU/59QUlebaRQ==",
 });
 
 export interface ForecastData {
   version: string;
   rules: RegistryV2Rule[];
   actionVersions: ActionVersions;
+  predictions?: readonly BrowserPrediction[];
 }
 
 function base64(value: string): Uint8Array<ArrayBuffer> {
@@ -76,8 +78,7 @@ export async function verifyBundle(
   const files = record(bundle.files);
   const rules = ["npm", "nodejs", "python", "github-actions", "dotnet"].flatMap((name) => {
     const registry = files[`registry/${name}.json`];
-    return validateRegistryV2(version === forecastDataRelease.version ? withLegacyProvenance(registry) : registry)
-      .rules;
+    return validateRegistryV2(version === "2026.11.11" ? withLegacyProvenance(registry) : registry).rules;
   });
   return { version, rules, actionVersions: parseActionVersions(files["registry/github-actions-shas.json"]) };
 }

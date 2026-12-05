@@ -5,7 +5,7 @@ description: Read the estimate, range, and confidence that Ebb provides for a ru
 
 # Reading predicted end-of-life dates
 
-Offing’s local forecast can show a planning estimate for a runtime release line whose maintainer has yet to announce an end date. Read the estimate, its date range, and its confidence together. The terminal timeline labels predictions, the calendar marks them tentative, and the SVG puts them in a dedicated lane. Confirmed deadlines come from the lifecycle registry. [Forecast commands](https://velella.sh/offing/forecast/) · [Prediction format](https://velella.sh/offing/spec/predicted-eol/v1/)
+Offing’s local forecast can show a planning estimate for a runtime release line whose maintainer has yet to announce an end date. Read the estimate, its date range, and its confidence together. The terminal timeline labels predictions, the calendar marks them tentative, and the SVG puts them in a dedicated lane. On the [standalone browser forecast](https://velella.sh/offing/forecast-web/app/), selected runtime pin files can show the same estimates as text within each time bucket. Confirmed deadlines come from the lifecycle registry. [Forecast commands](https://velella.sh/offing/forecast/) · [Prediction format](https://velella.sh/offing/spec/predicted-eol/v1/)
 
 ## How Ebb estimates dates
 

@@ -33,6 +33,7 @@
         <label for="file">Drop a file here or choose one</label>
         <input id="file" type="file" accept=".json,.txt,.toml,.yml,.yaml">
         <p><code>package-lock.json</code>, <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, or a GitHub Actions workflow</p>
+        <p id="prediction-inputs" hidden>Runtime estimates: <code>go.mod</code>, <code>go.work</code>, <code>.ruby-version</code>, or <code>rust-toolchain</code> (including <code>.toml</code>)</p>
       </div>
       <label for="contents">Or paste file contents</label>
       <textarea id="contents" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>

@@ -61,6 +61,7 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0080](0080-verified-autopilot-replay.md) | Verify recorded Autopilot migrations locally | Add a pinned-container baseline and verification loop for explicit replay recordings. |
 | [0089](0089-ebb-registry-021.md) | Accept Ebb 0.2.1 registry metadata | Accept the new evidence and lifecycle fields within Offing’s v1 reports. |
 | [0091](0091-ebb-forecast-predictions.md) | Surface Ebb estimates in forecast horizons | Preserve released confidence labels and render advisory estimates alongside announced dates. |
+| [0108](0108-browser-forecast-predictions.md) | Show signed Ebb estimates in the browser forecast | Verify the separate dataset at build time and add optional predictions to the browser’s time buckets. |
 
 ## Adoption
 
