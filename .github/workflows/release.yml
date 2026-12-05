@@ -1,5 +1,4 @@
 name: Release
-
 # A version tag publishes; `dry_run` builds and checks the candidate without publishing. npm trusted publishing matches this filename.
 # Every channel's provenance is checked with slsa-verifier, so a missing or mismatched attestation fails the run. See docs/RELEASING.md for the full chain and the dry_run/release_tag manual runs.
 on:
@@ -22,15 +21,17 @@ on:
         type: boolean
         default: false
       release_gate_fixture: {description: "Use a known blocked SBOM in a dry run", type: boolean, default: false}
-
 permissions:
   contents: read
 jobs:
   action-conformance:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    uses: ./.github/workflows/action-conformance.yml # zizmor: ignore[self-repository] -- test the bundled Action on the release tag
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    uses: ./.github/workflows/action-conformance.yml # zizmor: ignore[self-repository] -- check the source candidate or packaged Action
     with:
-      action_ref: ${{ github.ref }}
+      action_ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}
+      build: ${{ github.event_name == 'workflow_dispatch' }}
   npm-candidate:
     needs: [action-conformance]
     if: >-
@@ -47,7 +48,6 @@ jobs:
     uses: ./.github/workflows/first-minute.yml # zizmor: ignore[self-repository] -- measure this release's candidate artifact
     with:
       candidate: true
-
   # The npm publish lives here, not in a reusable stage: Scorecard's Packaging check needs a publish in a workflow with its own runs.
   npm-publish:
     needs: [first-minute]
