@@ -1,0 +1,94 @@
+{
+  "refusals": [
+    {
+      "ruleId": "npm.package.babel-eslint.deprecated",
+      "path": "package.json",
+      "line": 4,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.node-sass.deprecated",
+      "path": "package.json",
+      "line": 5,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.node-sass.eol",
+      "path": "package.json",
+      "line": 5,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.rollup-plugin-terser.deprecated",
+      "path": "package.json",
+      "line": 6,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.rollup-plugin-babel.deprecated",
+      "path": "package.json",
+      "line": 7,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.i18next-parser.deprecated",
+      "path": "package.json",
+      "line": 8,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.hapi.joi.deprecated",
+      "path": "package.json",
+      "line": 9,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.jade.deprecated",
+      "path": "package.json",
+      "line": 10,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.node-pre-gyp.deprecated",
+      "path": "package.json",
+      "line": 11,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.humanwhocodes-config-array.deprecated",
+      "path": "package.json",
+      "line": 12,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.humanwhocodes-object-schema.deprecated",
+      "path": "package.json",
+      "line": 13,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "python.package.pep8.deprecated",
+      "path": "requirements.txt",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "python.package.distribute.deprecated",
+      "path": "requirements.txt",
+      "line": 2,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "python.package.imagej.deprecated",
+      "path": "requirements.txt",
+      "line": 3,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "python.package.agentops-toolkit.eol",
+      "path": "requirements.txt",
+      "line": 4,
+      "reason": "The Ebb rule does not name a successor version range."
+    }
+  ]
+}

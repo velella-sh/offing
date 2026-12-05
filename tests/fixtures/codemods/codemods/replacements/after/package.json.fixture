@@ -1,0 +1,15 @@
+{
+  "name": "app",
+  "dependencies": {
+    "babel-eslint": "^10.1.0",
+    "node-sass": "^9.0.0",
+    "rollup-plugin-terser": "^7.0.2",
+    "rollup-plugin-babel": "^4.4.0",
+    "i18next-parser": "^5.0.0",
+    "@hapi/joi": "^17.1.1",
+    "jade": "^1.11.0",
+    "node-pre-gyp": "^0.17.0",
+    "@humanwhocodes/config-array": "^0.13.0",
+    "@humanwhocodes/object-schema": "^2.0.3"
+  }
+}

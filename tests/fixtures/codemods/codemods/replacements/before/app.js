@@ -1,0 +1,10 @@
+const parser = require("babel-eslint");
+const sass = require("node-sass");
+import terser from "rollup-plugin-terser";
+import babel from "rollup-plugin-babel";
+import { transform } from "i18next-parser";
+const Joi = require("@hapi/joi");
+const jade = require("jade");
+const preGyp = require("node-pre-gyp");
+import { ConfigArray } from "@humanwhocodes/config-array";
+import { ObjectSchema } from "@humanwhocodes/object-schema";
