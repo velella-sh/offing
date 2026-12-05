@@ -3,7 +3,8 @@
 ## Public repository cohort
 
 [cohort.json](cohort.json) records the 50 repositories selected for
-`acc-autopilot-evals`.
+`acc-autopilot-evals`. See the [evaluation method](../../docs/AUTOPILOT_EVALS_METHOD.md)
+for the planned attempt, limits, and reproduction commands.
 
 1. Start with a reviewed positive in the [public-repository corpus](../public-repositories).
    Select distinct public, unarchived, non-fork repositories with a GitHub push
@@ -22,6 +23,9 @@
    corpus positive and whose migration packet has both ordered steps and
    verification commands. Record the finding ID, packet schema, step and
    command counts, and guidance source.
+5. Build the migration plan from the same frozen scan. Record the wave containing
+   the reviewed finding and use its ID as the attempt selector. The planned
+   attempt targets that finding even when other findings share its wave.
 
 The hosted job establishes a historical green baseline at the pin. The
 selection check verifies cohort integrity offline. The upstream tests and
