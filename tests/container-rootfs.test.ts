@@ -327,6 +327,21 @@ test("a symlinked runtime directory that leaves the rootfs is not listed", async
   assert.deepEqual((await containerDetector.analyze({ root })).findings, []);
 });
 
+test("the root filesystem detector resolves a codename when VERSION_ID is absent", async () => {
+  const root = await temporaryDirectory();
+  await mkdir(join(root, "etc"));
+  const osRelease = join(root, "etc/os-release");
+  await writeFile(osRelease, "ID=debian\nVERSION_CODENAME=bullseye\n");
+  const analysis = await containerDetector.analyze({ root });
+  assert.deepEqual(
+    analysis.findings.map((finding) => [finding.ruleId, finding.location]),
+    [["container.debian.eol-11-and-older", { path: "etc/os-release", line: 2 }]],
+  );
+
+  await writeFile(osRelease, "ID=debian\nVERSION_CODENAME=Bullseye\n");
+  assert.deepEqual((await containerDetector.analyze({ root })).findings, []);
+});
+
 test("os-release parsing reads quoted values and falls back to a codename", () => {
   assert.deepEqual(parseOsRelease('PRETTY_NAME="Ubuntu 22.04.3 LTS"\nID=ubuntu\nVERSION_ID="22.04"\n'), {
     id: "ubuntu",
