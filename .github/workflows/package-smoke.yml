@@ -666,6 +666,48 @@ jobs:
             printf -- '- Pinned replay verified one and three turns, preserved stops, and continued the same worktree.\n'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: acc-test-runners
+        env:
+          OFFING_DATA_VERSION: bundled
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/package-smoke"
+          bin="$out/npm-install/node_modules/.bin/offing"
+          fixture="$RUNNER_TEMP/test-runner-consumer"
+          source="$GITHUB_WORKSPACE/tests/fixtures/fix-evals/green"
+          mkdir "$fixture"
+          cp "$source/package.json.fixture" "$fixture/package.json"
+          cp "$source/package-lock.json.fixture" "$fixture/package-lock.json"
+          cp "$source/index.cjs" "$fixture/index.cjs"
+          git -C "$fixture" init --quiet
+          git -C "$fixture" add .
+          git -C "$fixture" -c user.name=Fixture -c user.email=fixture@example.invalid \
+            -c commit.gpgsign=false commit --quiet -m fixture
+          head="$(git -C "$fixture" rev-parse HEAD)"
+
+          "$bin" doctor --tests "$fixture" --json | jq -e '
+            .schemaVersion == "offing.doctor.v1" and .tests.steps == [
+              {tool: "npm", kind: "install", command: ["npm", "ci"]},
+              {tool: "npm", kind: "build", command: ["npm", "run", "build"]},
+              {tool: "npm", kind: "test", command: ["npm", "run", "test"]}
+            ]'
+          test ! -e "$fixture/junit.xml"
+          "$bin" autopilot --test-only "$fixture" | grep -Fx 'passed ["npm","run","test"]'
+          status="$(git -C "$fixture" status --porcelain --untracked-files=all)"
+          test -z "$status"
+          test "$(git -C "$fixture" rev-parse HEAD)" = "$head"
+          test "$(git -C "$fixture" worktree list --porcelain | grep -c '^worktree ')" -eq 1
+          "$bin" capabilities --json | jq -e '
+            [.capabilities[] | select(.status == "supported") | .id]
+            | index("environment.doctor") != null and index("migration.execute") != null'
+          tarball="$(ls "$out"/*.tgz)"
+          {
+            printf '### acc-test-runners\n\n'
+            printf -- '- Tarball %s (SHA-256 %s)\n' "$(basename "$tarball")" "$(sha256sum "$tarball" | cut -d ' ' -f 1)"
+            printf -- '- Installed CLI %s at %s\n' "$("$bin" --version)" "$GITHUB_SHA"
+            printf -- '- Doctor previewed the npm plan. Autopilot passed the pinned Docker test and left the checkout clean.\n'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: acc-forecast-island
         run: node --test dist/tests/forecast-tool-records.test.js
 
