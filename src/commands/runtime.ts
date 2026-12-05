@@ -32,7 +32,7 @@ import { invalidConfig, renderActionable, unreadablePath, type ActionableMessage
 import { buildForecast } from "@velella/ebb/forecast";
 import { hasPersonalConfig } from "../init-personal.js";
 import { parseMinSupportDays } from "@velella/ebb/min-support";
-import { applyPolicy, policyViolationText, supportWarning } from "../policy.js";
+import { applyRepositoryPolicy, policyViolationText, supportWarning } from "../policy.js";
 import { createMigrationPacket } from "../migration-packet.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";
 import { isIsoDate } from "@velella/ebb/registry";
@@ -62,6 +62,7 @@ import {
   requestedLookahead,
   resolveScanLifecyclePolicy,
   checkPolicyReference,
+  scanIgnorePatterns,
   scanPolicyDay,
 } from "./internal/scan-policy.js";
 
@@ -521,11 +522,14 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
   if (typeof suppressed === "number") return suppressed;
   const reviewed =
     state.command === "scan"
-      ? applyPolicy(
+      ? await applyRepositoryPolicy(
           suppressed.result,
           await resolveScanLifecyclePolicy(state, result.root, state.config),
           scanPolicyDay(state),
           requestedLookahead(state),
+          state.demo || state.optionValue("--sbom") !== undefined
+            ? undefined
+            : { ignore: scanIgnorePatterns(state, state.config) },
         )
       : suppressed.result;
   const early = await printFindings(state, reviewed, asOfValue, ctx);
@@ -551,9 +555,7 @@ async function scanWithFilters(
   let result = await scanInput(state);
   if (asOfValue !== undefined) result = await applyAsOf(result, asOfValue);
   result = supportWarning(result, minSupportDays, scanPolicyDay(state));
-  const ignorePatterns = state.args.includes("--ignore")
-    ? state.optionValues("--ignore")
-    : (state.config?.ignore ?? []);
+  const ignorePatterns = scanIgnorePatterns(state, state.config);
   if (ignorePatterns.length > 0) result = applyIgnore(result, ignorePatterns);
   if (state.selection) result = applyScanSelection(result, state.selection);
   return { result, asOfValue };

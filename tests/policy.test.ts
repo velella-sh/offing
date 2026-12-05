@@ -28,7 +28,14 @@ async function writePolicy(root: string, policy: LifecyclePolicy, failOn?: strin
 test("policy configuration grammar agrees with the published schema", async () => {
   const schema = JSON.parse(await readFile("schemas/config.v1.schema.json", "utf8"));
   const validate = new Ajv2020({ allowUnionTypes: true }).addFormat("date", isIsoDate).compile(schema);
-  const rule = { id: "planned", "days-left": 90, severity: "low", path: "services/", ecosystem: "npm" };
+  const rule = {
+    id: "planned",
+    "days-left": 90,
+    severity: "low",
+    path: "services/",
+    ecosystem: "npm",
+    "minimum-prediction-confidence": "medium",
+  };
   const exception = { path: "services/", reason: "migration", expires: "2028-02-29" };
   const valid = { policy: { rules: [rule], exceptions: [exception] } };
   assert.equal(validate(valid), true);
@@ -46,6 +53,7 @@ test("policy configuration grammar agrees with the published schema", async () =
     { rules: [{ ...rule, "days-left": "90" }] },
     { rules: [{ ...rule, "after-eol": "true" }] },
     { rules: [{ ...rule, severity: "none" }] },
+    { rules: [{ ...rule, "minimum-prediction-confidence": "certain" }] },
     { rules: [{ ...rule, path: " " }] },
     { rules: [{ ...rule, extra: true }] },
     { rules: [rule], exceptions: null },
@@ -153,4 +161,51 @@ test("the Action reads the same policy and reports expired exceptions with the r
   assert.equal(outcome.gateFailed, false);
   assert.deepEqual(JSON.parse(await readFile(reportPath, "utf8")).policy, outcome.result.policy);
   assert.match(renderFailure(outcome) ?? "", /Policy rule service failed.*Exception expired on 2027-03-31/);
+});
+
+test("Ebb predictions can block only a repository policy with an applicable confidence opt-in", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-prediction-policy-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
+  const options = { env: { OFFING_DATA_VERSION: "bundled" } };
+  const scan = (day: string, ...flags: string[]) =>
+    runCli(["scan", root, "--json", "--today", day, "--fail-on", "info", ...flags], options);
+  const opted = { id: "go-window", ecosystem: "go", "days-left": 90 } as const;
+  const day = "2026-12-05";
+  await writePolicy(root, { rules: [opted] });
+  assert.equal((await scan(day)).code, 0);
+  await writePolicy(root, { rules: [{ ...opted, "minimum-prediction-confidence": "high" }] });
+  assert.equal((await scan(day)).code, 0);
+  await writePolicy(root, { rules: [{ ...opted, "minimum-prediction-confidence": "medium", severity: "info" }] });
+  assert.equal((await scan(day)).code, 0);
+
+  const policy: LifecyclePolicy = { rules: [{ ...opted, "minimum-prediction-confidence": "medium" }] };
+  await writePolicy(root, policy);
+  const blocked = await scan(day);
+  assert.equal(blocked.code, 1, blocked.stderr);
+  assert.match(blocked.stderr, /Predicted date 2027-02-15 \(medium confidence\)/u);
+  const report: ScanResult = JSON.parse(blocked.stdout);
+  assert.deepEqual(report.findings, []);
+  const [violation] = report.policy?.violations ?? [];
+  assert.deepEqual(violation?.predicted, { date: "2027-02-15", confidence: "medium" });
+  assert.match(violation?.findingId ?? "", /^predicted:pkg:generic\/golang@1\.26:go\.mod:3$/u);
+  assert.equal((await scan(day, "--exclude", "go")).code, 0);
+  assert.equal((await scan(day, "--only", "npm")).code, 0);
+  assert.equal((await scan(day, "--ignore", "go.mod")).code, 0);
+  assert.equal((await scan("2026-11-01")).code, 0);
+  const action = await runGitHubAction({
+    root,
+    today: day,
+    reportPath: join(root, "action.json"),
+    failOnSeverity: "info",
+  });
+  assert.equal(action.failed, true);
+  assert.equal(action.gateFailed, false);
+  assert.deepEqual(action.result.policy?.violations, report.policy?.violations);
+
+  await writePolicy(root, { ...policy, exceptions: [{ path: "go.mod", expires: day, reason: "Upgrade booked" }] });
+  assert.equal((await scan(day)).code, 0);
+  const expired = await scan("2026-12-06");
+  assert.equal(expired.code, 1);
+  assert.match(expired.stderr, /Exception expired on 2026-12-05/u);
 });

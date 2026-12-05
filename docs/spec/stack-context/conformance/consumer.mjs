@@ -20,7 +20,7 @@ function cli(argv, input = "", cwd = workspace) {
   return result;
 }
 
-async function mcp() {
+async function mcp(expectedStack = /Stack context: .*nodejs 18/) {
   const child = spawn(command, [...args, "mcp"], { cwd: workspace, env, stdio: ["pipe", "pipe", "inherit"] });
   const input = createInterface({ input: child.stdout });
   const lines = input[Symbol.asyncIterator]();
@@ -40,7 +40,7 @@ async function mcp() {
     send("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "freshness-check", version: "1" } }, 1);
     const { instructions } = await receive(1);
     assert.match(instructions, /Offing performs deterministic deprecation analysis/);
-    assert.match(instructions, /Stack context: .*nodejs 18/);
+    assert.match(instructions, expectedStack);
     send("notifications/initialized");
     send("tools/list", {}, 2);
     assert.equal((await receive(2)).tools.filter(({ name }) => name === "stack_context").length, 1);
@@ -94,9 +94,7 @@ try {
   await writeFile(join(workspace, "package.json"), packageJson);
   await writeFile(join(workspace, ".nvmrc"), "18\n");
   await writeFile(join(workspace, ".tool-versions"), "golang 1.25\n");
-  await writeFile(join(workspace, ".python-version"), "3.12\n");
   await writeFile(join(workspace, "index.cjs"), 'const util = require("node:util");\nutil.isArray([]);\n');
-  await writeFile(join(workspace, "main.py"), "from datetime import datetime\nprint(datetime.utcnow())\n");
   const miss = cli(["hook", "session-start", "claude-code"], "{}");
   assert.equal(miss.stdout, "");
   assert.match(miss.stderr, /^Offing stack context unavailable:[^\n]*\n$/);
@@ -115,9 +113,6 @@ try {
   assert(context.avoid.some(({ kind, ruleId, replacement }) =>
     kind === "api" && ruleId === "nodejs.symbol.util.isarray" && replacement === "Array.isArray()",
   ));
-  assert(context.avoid.some(({ kind, ruleId, replacement }) =>
-    kind === "api" && ruleId === "python.symbol.datetime.utcnow" && replacement === "datetime.now(datetime.UTC)",
-  ));
   const payload = JSON.stringify({ hook_event_name: "SessionStart", cwd: workspace });
   const hook = cli(["hook", "session-start", "claude-code"], payload);
   assert.deepEqual(hookContext(hook), context);
@@ -126,6 +121,31 @@ try {
   const stale = cli(["hook", "session-start", "claude-code"], payload);
   assert.equal(stale.stdout, "");
   assert.match(stale.stderr, /^Offing stack context unavailable:[^\n]*\n$/);
+  await writeFile(join(workspace, "index.cjs"), 'const util = require("node:util");\nutil.isArray([]);\n');
+  await writeFile(join(workspace, ".python-version"), "3.12\n");
+  await writeFile(join(workspace, "main.py"), "from datetime import datetime\nprint(datetime.utcnow())\n");
+  cli(["scan", ".", "--json"]);
+  const mixed = await mcp();
+  await checkStackContext(mixed);
+  assert(mixed.omitted > 0);
+  assert.equal(mixed.components[0]?.component, "nodejs");
+  assert.equal(mixed.avoid[0]?.ruleId, "npm.package.request.deprecated");
+
+  // Give Python and the modeled Go line room to show their positive evidence.
+  await rm(join(workspace, ".nvmrc"));
+  await writeFile(join(workspace, ".tool-versions"), "golang 1.26\n");
+  cli(["scan", ".", "--json"]);
+  const predictedContext = await mcp(/Stack context: .*predicted end of life/);
+  await checkStackContext(predictedContext);
+  const estimatedGo = predictedContext.components.find(({ component }) => component === "go");
+  assert.equal(estimatedGo.endOfLife, null);
+  assert.equal(estimatedGo.predicted.date, "2027-02-15");
+  assert.equal(estimatedGo.predicted.confidence, "medium");
+  assert(predictedContext.avoid.some(({ kind, ruleId, replacement }) =>
+    kind === "api" && ruleId === "python.symbol.datetime.utcnow" && replacement === "datetime.now(datetime.UTC)",
+  ));
+  const predictedHook = cli(["hook", "session-start", "claude-code"], payload);
+  assert.deepEqual(hookContext(predictedHook), predictedContext);
   const examples = process.env.OFFING_FRESHNESS_EXAMPLES;
   if (examples) await verifyWarmExamples(examples);
   console.log("acc-freshness-context: packaged hook, MCP tool, resource, instructions, schema and budget passed");

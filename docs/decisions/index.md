@@ -126,3 +126,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0092](0092-ebb-image-base-os.md) | Report Ebb’s reviewed base operating systems in image lineage | Attach versioned base OS evidence to official image links. |
 | [0094](0094-prediction-interchange.md) | Exchange advisory Ebb predictions | Add separately labeled SARIF and SBOM evidence and keep release gates advisory. |
 | [0098](0098-check-snippet-runtime-target.md) | Report declared runtime targets in snippet checks | Compare explicit project evidence with Ebb rules while preserving snippet isolation. |
+| [0107](0107-policy-and-stack-predictions.md) | Use labeled predictions in policy and stack context | Keep modeled dates distinct and gate them only by explicit confidence. |

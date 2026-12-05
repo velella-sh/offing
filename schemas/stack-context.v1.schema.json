@@ -218,6 +218,43 @@
           "items": {
             "$ref": "#/$defs/line"
           }
+        },
+        "predicted": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date",
+            "interval",
+            "confidence"
+          ],
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "interval": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "earliest",
+                "latest"
+              ],
+              "properties": {
+                "earliest": {
+                  "$ref": "#/$defs/date"
+                },
+                "latest": {
+                  "$ref": "#/$defs/date"
+                }
+              }
+            }
+          }
         }
       }
     },

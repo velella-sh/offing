@@ -8,7 +8,8 @@ import { isDeepStrictEqual } from "node:util";
 import { ScanCache } from "./scan-cache.js";
 import { builtInScanSignatures, cachedBuiltInFindings, scanWithBuiltIns } from "./scan-builtins.js";
 import { analyzeSourceUsage } from "./source-usage.js";
-import { buildStackContext, stackApiContracts, type StackContext } from "./stack-context.js";
+import { predictComponent, predictionAsOf } from "./predicted/model.js";
+import { attachStackPredictions, buildStackContext, stackApiContracts, type StackContext } from "./stack-context.js";
 import { readRuntimePins } from "./upgrade/target-lifecycle.js";
 
 async function readCachedFindings(root: string, scannedAt: string, version: string) {
@@ -49,10 +50,15 @@ export async function readStackContext(
   const contracts = stackApiContracts(rules, pins, scannedAt.slice(0, 10));
   const usages = contracts.length === 0 ? [] : await analyzeSourceUsage(root, contracts);
   const observed = new Set(usages.filter(({ usages }) => usages.length > 0).map(({ contractId }) => contractId));
-  return buildStackContext(
+  const context = buildStackContext(
     { findings, scannedAt, data: dataInfoFrom(active, new Date(scannedAt)) },
     rules,
     pins,
     observed,
+  );
+  const asOf = predictionAsOf(active, context.asOf);
+  if (!asOf) return context;
+  return attachStackPredictions(context, (runtime, version) =>
+    predictComponent(`pkg:generic/${runtime === "go" ? "golang" : runtime}`, version.replace(/^v/u, ""), asOf),
   );
 }

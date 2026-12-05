@@ -2,6 +2,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { parseVersLenient, versionScheme } from "@velella/ebb/vers";
 
 import { severityValues, type ScanResult, type Severity, type SourceUsageContract } from "./domain.js";
+import type { ForecastPrediction } from "./predicted/model.js";
 import { estimateTokens, serialized } from "./mcp/limit.js";
 import { RUNTIME_RULE_PREFIXES, type RuntimePin } from "./upgrade/target-lifecycle.js";
 import { coversVersion, excludesVersion } from "./what-if/target.js";
@@ -22,6 +23,8 @@ interface SupportedLine {
   source: string;
 }
 
+type StackPrediction = Pick<ForecastPrediction, "date" | "interval" | "confidence">;
+
 interface Component {
   kind: "runtime";
   component: string;
@@ -31,6 +34,7 @@ interface Component {
   ruleId: string | null;
   source: string | null;
   supportedVersions: SupportedLine[];
+  predicted?: StackPrediction;
 }
 
 interface Avoid {
@@ -223,13 +227,30 @@ export function buildStackContext(
   return context;
 }
 
+/** Attach only the estimates that fit after the reviewed entries have been ranked and bounded. */
+export function attachStackPredictions(
+  context: StackContext,
+  predict: (runtime: string, version: string) => ForecastPrediction | undefined,
+): StackContext {
+  for (const component of context.components) {
+    if (component.endOfLife !== null) continue;
+    const prediction = predict(component.component, component.inUse);
+    if (!prediction) continue;
+    const { date, interval, confidence } = prediction;
+    component.predicted = { date, interval, confidence };
+    if (estimateTokens(serialized(context)) > STACK_CONTEXT_TOKEN_LIMIT) delete component.predicted;
+  }
+  return context;
+}
+
+function stackComponentSummary({ component, inUse, endOfLife, predicted }: Component): string {
+  const identity = `${component} ${inUse}`;
+  if (predicted) return `${identity} (predicted end of life ${predicted.date} (${predicted.confidence} confidence))`;
+  return `${identity} (${endOfLife === null ? "no data for this pin" : `end of life ${endOfLife}`})`;
+}
+
 export function stackSummary(context: StackContext): string {
-  const parts = context.components
-    .slice(0, 3)
-    .map(
-      ({ component, inUse, endOfLife }) =>
-        `${component} ${inUse}${endOfLife === null ? " (no data for this pin)" : ` (end of life ${endOfLife})`}`,
-    );
+  const parts = context.components.slice(0, 3).map(stackComponentSummary);
   const total = context.avoid.length;
   if (total > 0)
     parts.push(`${total} observed package or API ${total === 1 ? "warning" : "warnings"} in stack_context`);

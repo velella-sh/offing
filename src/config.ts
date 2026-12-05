@@ -4,7 +4,7 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { parseAutopilotConfig, type AutopilotConfig } from "./autopilot/limits/config.js";
 import type { LifecyclePolicy, PolicyException, PolicyRule, ScanResult, Severity } from "./domain.js";
-import { severityValues } from "./domain.js";
+import { predictionConfidenceValues, severityValues } from "./domain.js";
 import { OffingError } from "./offing-error.js";
 
 export const CONFIG_FILE_NAME = ".offing.json";
@@ -137,7 +137,7 @@ function validPolicyScope(value: { path?: string; ecosystem?: string }): boolean
 function parsePolicyRule(value: unknown, location: string): PolicyRule {
   const rule = policyObject<PolicyRule>(
     value,
-    ["id", "days-left", "after-eol", "severity", "ecosystem", "path"],
+    ["id", "days-left", "after-eol", "severity", "ecosystem", "path", "minimum-prediction-confidence"],
     location,
   );
   if (!nonblank(rule.id) || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(rule.id)) {
@@ -155,6 +155,10 @@ function parsePolicyRule(value: unknown, location: string): PolicyRule {
   }
   if (rule.severity !== undefined && !severityValues.includes(rule.severity)) {
     throw new ConfigError(`Invalid policy severity at ${location}.`);
+  }
+  const confidence = rule["minimum-prediction-confidence"];
+  if (confidence !== undefined && !predictionConfidenceValues.includes(confidence)) {
+    throw new ConfigError(`Invalid policy minimum-prediction-confidence at ${location}: use low, medium, or high.`);
   }
   return { ...rule, id: rule.id };
 }
