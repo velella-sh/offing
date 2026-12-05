@@ -93,30 +93,30 @@
         "snapshotSha256": "c2700c2d60dc731f5866b49baa27fedca92e3117deca95100ca34e0661884447"
       },
       "inputs": {
-        "registryRules": 782,
-        "corpusRepositories": 1647,
+        "registryRules": 922,
+        "corpusRepositories": 1652,
         "snapshotProducts": 44,
         "snapshotCycles": 835
       },
       "known": {
         "products": 43,
-        "measured": 214,
-        "agree": 205,
+        "measured": 239,
+        "agree": 230,
         "disagree": 9,
-        "groundTruthRules": 256,
-        "groundTruthMeasured": 101,
-        "groundTruthAgree": 94,
+        "groundTruthRules": 291,
+        "groundTruthMeasured": 118,
+        "groundTruthAgree": 111,
         "groundTruthDisagree": 7,
         "vendorChecked": 11
       },
       "files": [
         {
           "path": "benchmarks/comparison/endoflife-date.json",
-          "sha256": "9ad326be86e79319f6fbba1a48b97933e2d42040f8c43074bb4e6f70b38d9839"
+          "sha256": "146dd1d151155fd3c48c8947775bc965b0bb89fccbb0b88aeb308bbbb60dfa11"
         },
         {
           "path": "benchmarks/comparison/endoflife-date.md",
-          "sha256": "2ec461275c8303e3ccdfae6becae8b558fa854fa8b1577ad4fb927de4ab9662a"
+          "sha256": "107b57a548d3af793670f641e4baa8b5f385f22510991f78ad5ed7556327d937"
         }
       ]
     },

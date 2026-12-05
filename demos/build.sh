@@ -209,6 +209,9 @@ case ${1:-} in
       node dist/tools/demo-manifest.js --write-captions
       render_guard_agent "$build_dir/agent"
       mv -- "$build_dir/agent/guard-agent.mp4" docs/demos/guard-agent.mp4
+    elif [[ $tape == demos/agent-review.tape ]]; then
+      node dist/tools/demo-manifest.js --write-captions
+      vhs "$tape"
     else
       vhs "$tape"
     fi
@@ -222,6 +225,7 @@ case ${1:-} in
 esac
 
 node dist/tools/demo-manifest.js --write-captions
+vhs demos/agent-review.tape
 for name in guard forecast; do
   vhs "demos/$name.tape" -o "$build_dir/$name-source.gif,$build_dir/$name-source.mp4"
   ffmpeg -v error -nostdin -y -i "$build_dir/$name-source.mp4" \

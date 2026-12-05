@@ -31,6 +31,19 @@ To exercise the path with zero provider cost, use `agent: replay` and point `aut
 `offing.agent-replay.v1` JSON recording. Replay uses the pinned container and requires no provider key.
 Both drivers use the same [Autopilot guardrails](AUTOPILOT_SAFETY.md).
 
+## Bound a run
+
+Set the run and turn limits in `autopilot.budget.run` and `autopilot.budget.turn` in the committed
+`.offing.json`. Both accept `wallTimeMs`, `turns`, `tokens`, and `costCents`. The template sets
+`autopilot-wall-time-ms` to 300,000 milliseconds and `autopilot-cost-cents` to 100 US cents.
+The workflow inputs can lower the whole-run limits. The Job Summary lists the effective limits
+and recorded usage. Approve a provider-side spending limit before a real Claude run.
+
+Before enabling a schedule, manually dispatch on the default branch and review the Job Summary,
+the verification verdict and the proof artifact. Leave `autopilot-open-red` at its default
+`false` so stopped migrations stay out of pull requests. The run can still provide reviewable
+proof and logs for a stopped wave with edits.
+
 ## Review a wave
 
 Each wave publishes to `offing/autopilot/<wave>`. When the bot still owns that branch and pull request, the next
@@ -47,3 +60,18 @@ offing proof verify ./offing-proof.json --repo ./project
 ```
 
 The [Action v1 contract](spec/action/v1.md#autopilot) lists the input defaults, outputs and exit behavior.
+
+## Verify the packed workflow
+
+In the [hosted replay check](https://github.com/velella-sh/offing/actions/runs/47543989021), Package
+Smoke installed the packed manual workflow in a clean fixture repository. A local Git remote and
+a GitHub API fixture handled pull request operations. The run used no provider key for replay.
+
+Download `offing-autopilot-fixture-evidence` from the run's artifacts. Artifacts expire after
+14 days. A maintainer can dispatch Package Smoke with `autopilot_action_only: true` to
+generate a fresh copy. Compare
+`done/offing-proof.json` and `stopped/offing-proof.json`. The first records one resolved
+lifecycle finding and a passing approved test. The second records a failed approved test after
+the lifecycle finding cleared. Both include the test log digest and recorded cost. The replay
+covers the workflow's safety and proof behavior. The published Action still needs a manual
+dispatch in a clean GitHub consumer, and the guide's live example depends on an approved rollout.
