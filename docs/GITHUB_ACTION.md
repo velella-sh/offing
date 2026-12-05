@@ -244,7 +244,7 @@ For fork pull requests, Offing writes the same report to the job summary and ski
 
 ### Agent-authored pull requests
 
-In `mode: diff`, Offing checks changed JavaScript, TypeScript and Python source lines for deprecated and removed APIs from Ebb. It also checks new direct npm dependencies in changed manifests, including standalone packages inside a repository. Findings use the pull request head commit and point to the source or declaration line.
+In `mode: diff`, Offing checks changed JavaScript, TypeScript, Python, Go, Java and C# source lines for deprecated and removed APIs using Ebb's source usage rules. It also checks new direct npm dependencies in changed manifests, including standalone packages inside a repository. Findings use the pull request head commit and point to the source or declaration line.
 
 The job summary and the existing optional PR comment include a **Stale choices this agent introduced** section when Offing recognizes an agent. The section records which signal matched and lists the finding location, replacement and evidence. Offing checks the PR author login, a recognized branch prefix in the base repository, and recognized `Co-authored-by` trailers in up to 256 commits reachable from head and absent from base. Branch and trailer matches are heuristics and grant no permissions. Scanning uses local Git objects and stays offline.
 

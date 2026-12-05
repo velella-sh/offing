@@ -777,6 +777,67 @@ test("acc-ai-pr-review reports committed source and dependency findings through 
   );
 });
 
+test("acc-ai-pr-review annotates only changed Java, Go and .NET lifecycle usage", async () => {
+  const { root } = await gitRepositoryWithFinding();
+  const sources = {
+    "Demo.java": "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\nclass Demo {}\n",
+    "demo.go": 'package demo\nimport old "io/ioutil"\nfunc load() { _, _ = old.ReadFile("demo.txt") }\n',
+    "Demo.cs":
+      "class Demo { void Save(System.IO.Stream stream, object value) {\n  new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value);\n} }\n",
+  };
+  await mkdir(join(root, "unchanged"));
+  for (const [path, source] of Object.entries(sources)) {
+    await writeFile(join(root, "unchanged", path), source);
+  }
+  git(root, ["add", "."]);
+  git(root, ["commit", "-q", "-m", "Record existing lifecycle usage"]);
+  const base = git(root, ["rev-parse", "HEAD"]).trim();
+  for (const [path, source] of Object.entries(sources)) {
+    await writeFile(join(root, path), source);
+    await writeFile(join(root, "unchanged", path), source + "// Unrelated edit\n");
+  }
+  git(root, ["add", "."]);
+  git(root, ["commit", "-q", "-m", "Add new lifecycle usage and unrelated edits"]);
+  const head = git(root, ["rev-parse", "HEAD"]).trim();
+  const eventPath = join(root, "event.json");
+  await writeFile(eventPath, JSON.stringify({ pull_request: { base: { sha: base }, head: { sha: head } } }));
+  const run = await runActionFixture(
+    root,
+    {
+      INPUT_MODE: "diff",
+      "INPUT_FAIL-ON-SEVERITY": "none",
+      GITHUB_EVENT_PATH: eventPath,
+      OFFING_DATA_VERSION: "bundled",
+    },
+    process.env.OFFING_ACTION_FOR_REVIEW_TEST,
+  );
+  assert.equal(run.code, 0);
+  assert.deepEqual(
+    [...run.stdout.matchAll(/^::(?:error|warning|notice) file=([^,]+),line=(\d+),/gmu)].map(([, path, line]) => [
+      path,
+      line,
+    ]),
+    [
+      ["Demo.cs", "2"],
+      ["Demo.cs", "2"],
+      ["demo.go", "2"],
+      ["Demo.java", "1"],
+    ],
+  );
+  const report = JSON.parse(await readFile(join(root, ".runner", "offing-report.json"), "utf8")) as {
+    findings: Finding[];
+  };
+  assert.deepEqual(
+    report.findings.map(({ ruleId, location }) => [ruleId, location.path, location.line]),
+    [
+      ["dotnet.api.binaryformatter.deprecated", "Demo.cs", 2],
+      ["dotnet.api.binaryformatter.removed", "Demo.cs", 2],
+      ["go.api.io-ioutil.deprecated", "demo.go", 2],
+      ["java.api.nashorn.removed", "Demo.java", 1],
+    ],
+  );
+});
+
 async function readAgentReviewTemplate(): Promise<Record<string, string>> {
   const template = parseYaml(await readFile(resolve("templates/workflows/offing-agent-review.yml"), "utf8")) as {
     on: { pull_request: { types: string[] } };
