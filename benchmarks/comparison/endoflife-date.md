@@ -5,16 +5,16 @@
 This page applies the protocol in [the comparison method](../docs/COMPARISON_METHOD.md) to the endoflife.date product data. It compares product coverage and the lifecycle dates both sides publish, using the pinned corpus as the sample. Results are published as they are, including where Offing loses.
 
 * Snapshot: 2026-11-06, 44 products with 835 release cycles.
-* Offing: 782 registry rules across 416 product families.
-* Ground truth: 1647 repositories, 11193 expected findings, 256 distinct rules.
+* Offing: 922 registry rules across 445 product families.
+* Ground truth: 1652 repositories, 12434 expected findings, 291 distinct rules.
 
 ## Product coverage
 
 | Measure | Value |
 | --- | ---: |
 | endoflife.date products in the snapshot | 489 |
-| Offing registry rules | 782 |
-| Offing product families (distinct purls) | 416 |
+| Offing registry rules | 922 |
+| Offing product families (distinct purls) | 445 |
 | Families mapped to an endoflife.date product | 104 |
 | endoflife.date products with at least one Offing rule | 43 |
 | endoflife.date products with no Offing rule | 446 |
@@ -23,12 +23,12 @@ The coverage gap runs both ways: endoflife.date is broader across products, whil
 
 | Reason | Families | Rules | Examples |
 | --- | ---: | ---: | --- |
-| `package-level` | 142 | 175 | pkg:cargo/ansi_term, pkg:cargo/atty, pkg:cargo/failure, pkg:cargo/tempdir, pkg:composer/doctrine/cache |
+| `package-level` | 153 | 212 | pkg:cargo/ansi_term, pkg:cargo/atty, pkg:cargo/failure, pkg:cargo/tempdir, pkg:composer/doctrine/cache |
 | `managed-runtime` | 75 | 86 | pkg:generic/azure-app-service/dotnet, pkg:generic/azure-app-service/dotnet-isolated, pkg:generic/azure-app-service/java, pkg:generic/azure-app-service/node, pkg:generic/azure-app-service/php |
+| `github-actions` | 40 | 54 | pkg:generic/github-actions/add-path, pkg:generic/github-actions/save-state, pkg:generic/github-actions/set-env, pkg:generic/github-actions/set-output, pkg:github/actions/add-to-project |
 | `api-retirement` | 44 | 52 | pkg:generic/helm-repository/incubator, pkg:generic/helm-repository/stable, pkg:generic/kubernetes/admissionregistration.k8s.io/MutatingWebhookConfiguration, pkg:generic/kubernetes/admissionregistration.k8s.io/ValidatingWebhookConfiguration, pkg:generic/kubernetes/apiextensions.k8s.io/CustomResourceDefinition |
-| `github-actions` | 29 | 29 | pkg:generic/github-actions/add-path, pkg:generic/github-actions/save-state, pkg:generic/github-actions/set-env, pkg:generic/github-actions/set-output, pkg:github/actions/cache |
+| `no-product` | 12 | 47 | pkg:generic/dart, pkg:generic/google-cloud-sql-mysql, pkg:generic/google-cloud-sql-postgresql, pkg:generic/helm, pkg:generic/java |
 | `different-support-model` | 4 | 23 | pkg:generic/azure-aks, pkg:generic/azure-kubernetes-service, pkg:generic/google-gke, pkg:generic/google-kubernetes-engine |
-| `no-product` | 5 | 23 | pkg:generic/dart, pkg:generic/google-cloud-sql-mysql, pkg:generic/google-cloud-sql-postgresql, pkg:generic/java, pkg:generic/sbt |
 | `store-policy` | 2 | 6 | pkg:generic/android/targetSdk, pkg:maven/com.android.billingclient/billing |
 | `ci-image-retirement` | 3 | 5 | pkg:generic/azure-pipelines/macos-image, pkg:generic/azure-pipelines/ubuntu-image, pkg:generic/azure-pipelines/windows-image |
 | `toolchain-policy` | 4 | 5 | pkg:generic/cmake, pkg:generic/cmake-generator/visual-studio-12-2013, pkg:generic/cmake-module/cmake-find-frameworks, pkg:generic/cmake-module/find-gdal |
@@ -40,13 +40,13 @@ The coverage gap runs both ways: endoflife.date is broader across products, whil
 
 | Product | Offing rules | Offing families | endoflife.date cycles | Measured | Agree | Disagree |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| alpine-linux | 3 | 2 | 32 | 3 | 3 | 0 |
+| alpine-linux | 7 | 2 | 32 | 7 | 7 | 0 |
 | amazon-aurora-postgresql | 4 | 1 | 8 | 4 | 4 | 0 |
 | amazon-eks | 11 | 1 | 20 | 9 | 9 | 0 |
 | amazon-elasticache-redis | 3 | 1 | 4 | 3 | 3 | 0 |
-| amazon-linux | 1 | 1 | 17 | 1 | 1 | 0 |
+| amazon-linux | 3 | 1 | 17 | 2 | 2 | 0 |
 | amazon-rds-mysql | 2 | 1 | 18 | 2 | 2 | 0 |
-| amazon-rds-postgresql | 6 | 1 | 10 | 5 | 5 | 0 |
+| amazon-rds-postgresql | 8 | 1 | 10 | 6 | 6 | 0 |
 | apache-couchdb | 1 | 1 | 4 | 0 | 0 | 0 |
 | aws-lambda | 52 | 52 | 52 | 52 | 52 | 0 |
 | azure-database-for-mysql | 1 | 1 | 3 | 1 | 1 | 0 |
@@ -56,32 +56,32 @@ The coverage gap runs both ways: endoflife.date is broader across products, whil
 | centos | 1 | 1 | 4 | 1 | 1 | 0 |
 | clickhouse | 1 | 1 | 22 | 0 | 0 | 0 |
 | couchbase-server | 1 | 1 | 22 | 1 | 1 | 0 |
-| debian | 2 | 2 | 18 | 2 | 2 | 0 |
-| deno | 2 | 1 | 11 | 1 | 1 | 0 |
-| dotnet | 12 | 1 | 13 | 12 | 12 | 0 |
+| debian | 9 | 2 | 18 | 4 | 4 | 0 |
+| deno | 6 | 1 | 11 | 4 | 4 | 0 |
+| dotnet | 16 | 1 | 13 | 13 | 13 | 0 |
 | drupal | 1 | 1 | 21 | 1 | 1 | 0 |
 | elixir | 2 | 1 | 17 | 2 | 2 | 0 |
 | erlang | 2 | 1 | 13 | 2 | 0 | 2 |
-| go | 7 | 2 | 18 | 7 | 7 | 0 |
+| go | 9 | 2 | 18 | 7 | 7 | 0 |
 | kubernetes | 9 | 1 | 22 | 8 | 8 | 0 |
 | mariadb | 1 | 1 | 30 | 1 | 1 | 0 |
 | mongodb | 16 | 1 | 33 | 16 | 16 | 0 |
 | mysql | 3 | 2 | 23 | 3 | 2 | 1 |
-| nodejs | 82 | 2 | 26 | 8 | 8 | 0 |
-| php | 7 | 1 | 23 | 7 | 7 | 0 |
+| nodejs | 85 | 2 | 26 | 10 | 10 | 0 |
+| php | 15 | 1 | 23 | 11 | 11 | 0 |
 | phpmyadmin | 1 | 1 | 13 | 0 | 0 | 0 |
-| postgresql | 7 | 2 | 32 | 6 | 6 | 0 |
+| postgresql | 8 | 2 | 32 | 7 | 7 | 0 |
 | powershell | 7 | 1 | 10 | 7 | 7 | 0 |
-| python | 72 | 2 | 18 | 4 | 4 | 0 |
+| python | 78 | 2 | 18 | 9 | 9 | 0 |
 | redis | 5 | 2 | 12 | 5 | 5 | 0 |
-| rhel | 1 | 1 | 7 | 1 | 1 | 0 |
-| ruby | 14 | 2 | 15 | 14 | 10 | 4 |
-| rust | 1 | 1 | 71 | 1 | 1 | 0 |
+| rhel | 2 | 1 | 7 | 1 | 1 | 0 |
+| ruby | 15 | 2 | 15 | 15 | 11 | 4 |
+| rust | 2 | 1 | 71 | 1 | 1 | 0 |
 | scala | 2 | 1 | 15 | 0 | 0 | 0 |
 | sles | 1 | 1 | 25 | 1 | 1 | 0 |
 | terraform | 18 | 1 | 18 | 16 | 15 | 1 |
 | traefik | 1 | 1 | 21 | 1 | 0 | 1 |
-| ubuntu | 3 | 2 | 45 | 3 | 3 | 0 |
+| ubuntu | 11 | 2 | 45 | 3 | 3 | 0 |
 | zookeeper | 1 | 1 | 6 | 1 | 1 | 0 |
 
 ## Date agreement
@@ -90,17 +90,17 @@ A cycle is measured only when endoflife.date publishes an end date for every cyc
 
 | Sample | Measured | Agree | Disagree | Agreement |
 | --- | ---: | ---: | ---: | ---: |
-| All 782 registry rules | 214 | 205 | 9 | 95.8% |
-| Ground-truth set (256 distinct rules) | 101 | 94 | 7 | 93.1% |
+| All 922 registry rules | 239 | 230 | 9 | 96.2% |
+| Ground-truth set (291 distinct rules) | 118 | 111 | 7 | 94.1% |
 
 | Bucket | All registry rules | Ground-truth set |
 | --- | ---: | ---: |
-| Not a mapped product | 411 | 145 |
-| Not a lifecycle event | 142 | 2 |
+| Not a mapped product | 497 | 161 |
+| Not a lifecycle event | 166 | 2 |
 | No snapshot entry | 0 | 0 |
-| No release cycle in range | 2 | 1 |
+| No release cycle in range | 6 | 2 |
 | No date in the Offing rule | 9 | 3 |
-| No end date in endoflife.date | 4 | 4 |
+| No end date in endoflife.date | 5 | 5 |
 
 ## Where the data differs
 
