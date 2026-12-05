@@ -161,7 +161,7 @@ The pointer is published as `more.v1.schema.json`. Every tool schema carries the
 | `verify_migration` | `finding_id`, `repository_path?` | `offing.verification.v1` (`verification.v1.schema.json`) | Re-scan and check a finding observed earlier in the session. |
 | `check_dependency` | `purl`, `version?` | `offing.check.v1` (`check.v1.schema.json`) | Check one package before adding it; reads no repository. When a rule names a replacement, it is the first field of the answer and `status` the second. |
 | `check_upgrade` | `target`, `path?` | `offing.upgrade.v1` (`upgrade.v1.schema.json`) | Whether the project can move to a target runtime, from lockfiles and manifests; `unknown` means no evidence was found, not that the upgrade is safe. |
-| `check_snippet` | `path`, `content` | `offing.check-snippet.v1` (`check-snippet.v1.schema.json`) | What Offing flags in one snippet before it is written, checked in an isolated temporary directory; locations are relative to the snippet. Call it before writing package manifests, Dockerfiles, CI workflows, and Kubernetes manifests, and Node.js or Python code that calls an API. Reads no repository. |
+| `check_snippet` | `path`, `content`, `project?` | `offing.check-snippet.v1` (`check-snippet.v1.schema.json`) | Lifecycle findings from a proposed snippet, with optional declared runtime evidence. Reads no repository. |
 | `agent_guard` | [Guard v1 request fields](spec/agent-guard/v1.md#request) | `offing.agent-guard.response.v1` (`agent-guard-response.v1.schema.json`) | Return an allow, warn, or block decision for a proposed operation with its evidence. |
 | `forecast_repository` | `repository_path?`, `months?`, `as_of?` | `ebb.forecast.v1` (`forecast.v1.schema.json`) | What reaches a dated end of life in the coming months: buckets by how many months away each event is, listing the events that affect this repository, then the same events by month. |
 | `recommend_version` | `product`, `minimumSupportDays?`, `as_of?` | `offing.recommend.v1` (`recommend.v1.schema.json`) | Which release line to write today (a name such as `node`, or a Package URL), from bundled lifecycle data only: the recommended line and its end date, alternatives, lines to avoid, and sources. `no-data` is not a statement that any version is safe. |
@@ -221,6 +221,8 @@ The `toolSelection` section of each output holds the numbers. The ranking and th
 ### Checking a snippet before writing it
 
 `check_snippet` answers "if I write this content to this path, what would Offing flag?" before the file exists. Pass the intended repository-relative `path` — `Dockerfile`, `.github/workflows/ci.yml`, `package.json` — and the exact `content`. Offing writes only that one file into a temporary directory, runs all built-in detectors against it, and returns the findings with paths and lines relative to the snippet, plus a `message` that says when the snippet is clean. The temporary directory is always removed, and the real repository is never read or written.
+
+For Go, Java, and C# runtime evidence, pass `project` with the project file's relative `path` and exact `content`. See [supported declarations](check-snippet.md#go-java-and-c-source-snippets).
 
 ### Planning ahead with the forecast
 

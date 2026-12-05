@@ -45,7 +45,7 @@ _offing() {
     dependabot-config) opts="--data-version" ;;
     fix) opts="--dry-run --show --no-animation --data-version" ;;
     check) opts="--fail-on --json --format --data-version" ;;
-    check-snippet) opts="--path --json" ;;
+    check-snippet) opts="--path --project-file --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;
     usage) opts="--file --json" ;;
     mcp) opts="" ;;

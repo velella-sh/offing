@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { resolve } from "node:path";
+import { mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { test } from "node:test";
 
-import { readStream, snippetPathFrom } from "../src/commands/check-snippet.js";
+import { readStream, snippetArguments } from "../src/commands/check-snippet.js";
 import type { CommandContext } from "../src/commands/types.js";
 
 function recordingContext(): { ctx: CommandContext; failures: string[] } {
@@ -20,7 +22,11 @@ function recordingContext(): { ctx: CommandContext; failures: string[] } {
 
 test("the snippet path is the value after --path, and --json is allowed", () => {
   const { ctx } = recordingContext();
-  assert.equal(snippetPathFrom(["check-snippet", "--path", "Dockerfile", "--json"], ctx), "Dockerfile");
+  assert.deepEqual(snippetArguments(["check-snippet", "--path", "Dockerfile", "--json"], ctx), { path: "Dockerfile" });
+  assert.deepEqual(snippetArguments(["check-snippet", "--project-file", "go.mod", "--path", "main.go"], ctx), {
+    path: "main.go",
+    projectFile: "go.mod",
+  });
 });
 
 test("a missing, valueless, or unknown argument is a usage failure", () => {
@@ -28,10 +34,11 @@ test("a missing, valueless, or unknown argument is a usage failure", () => {
     ["check-snippet"],
     ["check-snippet", "--path"],
     ["check-snippet", "--path", "--json"],
+    ["check-snippet", "--path", "main.go", "--project-file"],
     ["check-snippet", "--wat"],
   ]) {
     const { ctx, failures } = recordingContext();
-    assert.equal(snippetPathFrom(args, ctx), 2, args.join(" "));
+    assert.equal(snippetArguments(args, ctx), 2, args.join(" "));
     assert.equal(failures.length, 1);
   }
 });
@@ -91,4 +98,29 @@ test("check-snippet rejects a path outside the repository", () => {
   const result = checkSnippetCli(["--path", "../timeutil.py"]);
   assert.equal(result.status, 2);
   assert.match(result.stderr, /path must stay inside the repository/);
+});
+
+test("the CLI reads only explicitly supplied project files and reports the target range", async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), "offing-snippet-project-"));
+  t.after(() => rm(cwd, { force: true, recursive: true }));
+  const project = "build.gradle.kts";
+  await writeFile(join(cwd, project), "java { toolchain { languageVersion.set(JavaLanguageVersion.of(17)) } }\n");
+  const run = (...args: string[]) =>
+    spawnSync(process.execPath, [resolve("dist/src/cli.js"), "check-snippet", "--path", "Main.java", ...args], {
+      input: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
+      cwd,
+      encoding: "utf8",
+      env: { ...process.env, OFFING_DATA_VERSION: "bundled" },
+    });
+  assert.equal(JSON.parse(run("--json").stdout).findings[0].runtime, undefined);
+  const result = run("--project-file", project);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /17 at build\.gradle\.kts:1 \(rule applies\)/u);
+  assert.match(result.stdout, /Removed from: 15\.0\.0/u);
+  assert.equal(run("--project-file", "../build.gradle.kts").status, 2);
+  assert.equal(run("--project-file", "missing.kts").status, 2);
+  if (process.platform !== "win32") {
+    await symlink(project, join(cwd, "linked.kts"));
+    assert.equal(run("--project-file", "linked.kts").status, 2);
+  }
 });

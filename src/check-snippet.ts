@@ -8,6 +8,7 @@ import { scanRepository } from "./engine/index.js";
 import { OffingError } from "./offing-error.js";
 import { sortFindings } from "./engine/resolve.js";
 import { required } from "./required.js";
+import type { SnippetProjectFile, SnippetRuntime } from "./snippet-runtime.js";
 import { snippetSymbolFindings } from "./snippet-symbols.js";
 
 export const CHECK_SNIPPET_SCHEMA_VERSION = "offing.check-snippet.v1" as const;
@@ -24,7 +25,10 @@ export type SnippetFinding = Omit<Finding, "replacement"> & {
   code: string;
   replacement: string | null;
   source: EvidenceSource;
+  runtime?: SnippetRuntime;
 };
+
+export type SnippetInput = { path: string; content: string; project?: SnippetProjectFile };
 
 export interface SnippetCheck {
   schemaVersion: typeof CHECK_SNIPPET_SCHEMA_VERSION;
@@ -74,16 +78,20 @@ function describeFindings(findings: readonly Finding[], content: string): Snippe
 /**
  * Checks one file snippet in isolation: the content is written as the only file of a temporary
  * directory, at the intended repository-relative path, and every built-in detector reads it there.
- * The real repository is never read or written, and the temporary directory is removed even when
- * the scan throws.
+ * The caller may supply one project file separately as evidence. This function never reads or writes
+ * the real repository and removes its temporary directory even when the scan throws.
  */
 export async function checkSnippet(
-  input: { path: string; content: string },
+  input: SnippetInput,
   options: { scan?: typeof scanRepository } = {},
 ): Promise<SnippetCheck> {
-  const { path, content } = input;
+  const { path, content, project } = input;
   const problem = snippetInputProblem(path, content);
   if (problem) throw new SnippetInputError(problem);
+  if (project) {
+    const projectProblem = snippetInputProblem(project.path, project.content);
+    if (projectProblem) throw new SnippetInputError(`Invalid project file: ${projectProblem}`);
+  }
 
   const scan = options.scan ?? scanRepository;
   const directory = await mkdtemp(join(tmpdir(), "offing-snippet-"));
@@ -91,7 +99,7 @@ export async function checkSnippet(
     await mkdir(dirname(join(directory, path)), { recursive: true });
     await writeFile(join(directory, path), content, "utf8");
     const result = await scan(directory, builtInDetectors);
-    const symbols = options.scan ? [] : await snippetSymbolFindings(path, content);
+    const symbols = options.scan ? [] : await snippetSymbolFindings(path, content, undefined, project);
     const findings = describeFindings([...result.findings, ...symbols], content);
     return {
       schemaVersion: CHECK_SNIPPET_SCHEMA_VERSION,
