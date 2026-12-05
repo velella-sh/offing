@@ -22,6 +22,7 @@ export function reviewRange(root: string, base: string, head: string): { base: s
 }
 
 const maximumLockfileBytes = 20_000_000;
+const reviewedSourceLanguages = new Set(["javascript", "typescript", "python", "go", "java", "csharp"]);
 
 /** Reads a bounded regular Git blob. Null means a present entry could not be inspected. */
 export function committedText(
@@ -136,7 +137,7 @@ async function reviewPath(
 ): Promise<Finding[]> {
   const packageManifest = posix.basename(path) === "package.json";
   const language = languageFor(path);
-  if (!packageManifest && language !== "javascript" && language !== "typescript" && language !== "python") return [];
+  if (!packageManifest && (!language || !reviewedSourceLanguages.has(language))) return [];
   const contents = committedText(root, refs.head, path);
   if (typeof contents !== "string") return [];
   return packageManifest
