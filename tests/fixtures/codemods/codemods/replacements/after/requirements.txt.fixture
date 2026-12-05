@@ -1,0 +1,4 @@
+pep8==1.7.1
+distribute==0.7.3
+imagej==1.0.0
+agentops-toolkit==0.1.0

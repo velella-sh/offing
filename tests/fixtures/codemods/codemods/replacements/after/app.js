@@ -1,0 +1,10 @@
+const parser = require("@babel/eslint-parser");
+const sass = require("sass");
+import terser from "@rollup/plugin-terser";
+import babel from "@rollup/plugin-babel";
+import { transform } from "i18next-cli";
+const Joi = require("joi");
+const jade = require("pug");
+const preGyp = require("@mapbox/node-pre-gyp");
+import { ConfigArray } from "@eslint/config-array";
+import { ObjectSchema } from "@eslint/object-schema";
