@@ -76,8 +76,11 @@ Do not raise it to make a single change pass.
 - Run only the test files a change can reach, from an import map
   ([`tools/run-tests-selection.ts`](../tools/run-tests-selection.ts)). Shared paths, configuration,
   fixtures, the registry, and the map's own code run everything.
-- The two `coverage-record` shards run the full suite between them. The `coverage-pr` job combines
-  their raw V8 ranges before Node assigns LCOV branch IDs, then enforces the coverage floors and diff.
+- The two `coverage-record` shards run the full suite between them. They use
+  [coverage timings](../benchmarks/coverage-file-timings.json) from instrumented Ubuntu Node 24 runs.
+  Refresh these estimates by taking the median per file from `test-times.json` in both raw V8 coverage
+  archives of several recent code pull requests. The `coverage-pr` job combines the raw V8 ranges
+  before Node assigns LCOV branch IDs, then enforces the coverage floors and diff.
 - `npm run check` on Windows with Node 24 (path and line-ending bugs before merge).
 - Quality gate against `origin/main`, dependency audit, Action cold-start budget, generated docs
   and data checks, coverage floors and per-file coverage diff — on the Linux Node 24 job.

@@ -8,9 +8,9 @@
 // until a person fixes the file or moves the date forward, so a skip never becomes permanent.
 //
 // Linux CI shards the suite across runners with OFFING_TEST_SHARD / OFFING_TEST_SHARD_COUNT,
-// balancing by measured file times in benchmarks/test-file-timings.json. When
+// balancing by measured file times in benchmarks/test-file-timings.json.
 // OFFING_CHECK_COVERAGE=1 writes lcov.info for an unsharded run. Pull request coverage
-// shards export raw V8 ranges, then Node combines them before reporting LCOV.
+// shards use coverage-file-timings.json, then Node combines their raw V8 ranges before reporting LCOV.
 //
 // On a pull request, ci.yml writes the change list to OFFING_AFFECTED_FILES and only the tests
 // that can reach a changed module run (tools/run-tests-selection.ts builds the map from imports). The
@@ -82,6 +82,7 @@ function realpathOrResolve(path) {
 export const QUARANTINE_PATH = "tests/quarantine.json";
 export const TIME_BUDGET_PATH = "benchmarks/test-time-budget.json";
 export const FILE_TIMINGS_PATH = "benchmarks/test-file-timings.json";
+const COVERAGE_FILE_TIMINGS_PATH = "benchmarks/coverage-file-timings.json";
 export const AFFECTED_FILES_ENV = "OFFING_AFFECTED_FILES";
 export const FLAKY_MARKER = "<!-- offing-flaky-tests -->";
 export const FLAKY_LOG_PREFIX = "offing-flaky-tests:";
@@ -570,11 +571,12 @@ async function runFilesWithRetry(files, options = {}) {
   }
 }
 
-async function loadFileTimings() {
+/** @param {string} timingsPath */
+async function loadFileTimings(timingsPath) {
   try {
-    return parseTestFileTimings(await readFile(resolve(ROOT, FILE_TIMINGS_PATH), "utf8"));
+    return parseTestFileTimings(await readFile(resolve(ROOT, timingsPath), "utf8"));
   } catch (error) {
-    throw new Error(`cannot read ${FILE_TIMINGS_PATH}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`cannot read ${timingsPath}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -690,15 +692,17 @@ async function runSuite(options) {
   // A standalone latency run needs the normal CI flake retry, without coverage instrumentation or test sharding.
   const latencyOnly = files.length === 1 && files[0] === resolve(ROOT, HOOK_LATENCY_TEST);
   const shard = latencyOnly ? undefined : parseShardEnv(process.env);
+  const coverageDirectory = latencyOnly ? undefined : process.env.OFFING_TEST_COVERAGE_DIRECTORY;
   if (shard && files.length > 0) {
-    const timings = await loadFileTimings();
+    const timingsPath = coverageDirectory ? COVERAGE_FILE_TIMINGS_PATH : FILE_TIMINGS_PATH;
+    const timings = await loadFileTimings(timingsPath);
     const assignment = selectShardFiles(files, (file) => durationMsForFile(file, timings), shard.index, shard.count);
     files = assignment.files;
     const balance = narrowed
       ? "affected subset, not balanced against the committed timings"
       : shardLoadsWithinTolerance(assignment.loadsMs)
         ? "within 20%"
-        : "OUTSIDE 20% — update benchmarks/test-file-timings.json";
+        : `OUTSIDE 20% — update ${timingsPath}`;
     process.stdout.write(
       `Test shard ${shard.index + 1}/${shard.count}: ${files.length} file(s), planned ${formatTestDuration(assignment.loadMs)} (${balance}; loads ${assignment.loadsMs.map(formatTestDuration).join(", ")}).\n`,
     );
@@ -712,7 +716,6 @@ async function runSuite(options) {
   const budget = await loadTimeBudget();
   // A shard only sees part of the suite; keep the per-file ceiling and drop the suite total.
   const effectiveBudget = shard ? { ...budget, totalMs: Number.MAX_SAFE_INTEGER } : budget;
-  const coverageDirectory = latencyOnly ? undefined : process.env.OFFING_TEST_COVERAGE_DIRECTORY;
   const coveragePath =
     !latencyOnly && !coverageDirectory && coverageRequested(process.env)
       ? resolve(ROOT, COVERAGE_LCOV_PATH)
