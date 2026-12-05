@@ -348,6 +348,11 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
+      - name: Save the compiled coverage sources
+        if: matrix.shard == 0
+        run: >-
+          tar --use-compress-program='zstd -1 --long=24' --create
+          --file="$RUNNER_TEMP/offing-coverage-dist.tar.zst" dist
       - name: Record raw V8 coverage
         env:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
@@ -364,7 +369,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: offing-coverage-${{ matrix.shard }}
-          path: ${{ runner.temp }}/offing-coverage.tar.zst
+          path: ${{ runner.temp }}/offing-coverage*.tar.zst
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
@@ -387,8 +392,7 @@ jobs:
         uses: $/.github/actions/setup
         with:
           cache: npm
-      - &coverage-build
-        run: npm run build --silent
+      - run: npm run build --silent
       - name: Run the suite once with coverage
         env:
           OFFING_CHECK_COVERAGE: "1"
@@ -495,7 +499,6 @@ jobs:
     steps:
       - *coverage-checkout
       - *coverage-setup
-      - *coverage-build
       - name: Download the raw coverage ranges
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -503,6 +506,8 @@ jobs:
           path: ${{ runner.temp }}/offing-coverage
       - name: Replay raw V8 ranges into one LCOV report
         run: |
+          # Use the exact compiled sources from the same run that recorded the ranges.
+          tar --zstd --extract --file="$RUNNER_TEMP/offing-coverage/offing-coverage-0/offing-coverage-dist.tar.zst"
           for shard in 0 1; do
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
