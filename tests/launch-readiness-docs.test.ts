@@ -44,19 +44,17 @@ function replay(...recorded: RecordedCheck[]): typeof fetch {
   };
 }
 
-test("reports recorded command success and prior PR link evidence without claiming full launch coverage", async () => {
+test("reports checked launch commands and prior link evidence while the README review remains outstanding", async () => {
   const { commands, links } = await recordings();
   const result = await readLaunchDocs(replay(commands, links), { commit: commands.run.head_sha, date });
   assert.equal(result.status, "amber");
   assert.equal(
     result.observed,
-    "Packed launch commands passed (current revision) · Built launch links passed (prior PR check at 2ff5d594) · Full launch docs and README evidence incomplete",
+    "Packed launch commands passed (current revision) · Built launch links passed (prior PR check at 2ff5d594) · README rendering evidence pending",
   );
   assert.deepEqual(result.evidence, [
     `${base}/actions/runs/46125092398/job/140917824318#step:6:1`,
     `${base}/actions/runs/46127003792/job/140923705098#step:9:1`,
-    `${base}/issues/282`,
-    `${base}/issues/287`,
     `${base}/issues/301`,
   ]);
 });

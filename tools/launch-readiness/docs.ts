@@ -17,7 +17,7 @@ const checks = [
 
 const maxRuns = 5;
 const exactEvents = new Set(["workflow_dispatch", "schedule", "push", "merge_group"]);
-const pendingFullChecks = [282, 287, 301];
+const readmeRenderingIssue = `${repository}/issues/301`;
 type DocsCheck = (typeof checks)[number];
 type Query = { commit: string; date: string };
 type Outcome = { result: "passed" | "failed" | "missing"; source: string };
@@ -115,10 +115,7 @@ export async function readLaunchDocs(fetcher: typeof fetch, query: Query) {
     status,
     observed:
       observations.map(({ label, result, scope }) => `${label} ${result} (${scope})`).join(" · ") +
-      " · Full launch docs and README evidence incomplete",
-    evidence: [
-      ...observations.map(({ source }) => source),
-      ...pendingFullChecks.map((issue) => `${repository}/issues/${issue}`),
-    ],
+      " · README rendering evidence pending",
+    evidence: [...observations.map(({ source }) => source), readmeRenderingIssue],
   } as const;
 }
