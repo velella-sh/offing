@@ -5,8 +5,12 @@ import { builtInDetectors } from "../../detectors/index.js";
 import { applyScanSelection, findRepositories, renderMultiScanText, scanProjects } from "../../engine/index.js";
 import { resolveLifecyclePolicy } from "../../fleet-policy/load.js";
 import { fetchRemotePolicy } from "../../fleet-policy/remote.js";
-import { applyPolicy, findingsAtSeverity, parseLookahead, policyViolationText } from "../../policy.js";
+import { applyRepositoryPolicy, findingsAtSeverity, parseLookahead, policyViolationText } from "../../policy.js";
 import type { CommandContext, Gated } from "../types.js";
+
+export function scanIgnorePatterns(state: Gated, config: OffingConfig | undefined): readonly string[] {
+  return state.args.includes("--ignore") ? state.optionValues("--ignore") : (config?.ignore ?? []);
+}
 
 export function scanPolicyDay(state: Gated): string {
   return state.optionValue("--as-of") ?? state.optionValue("--today") ?? new Date().toISOString().slice(0, 10);
@@ -94,11 +98,12 @@ export async function multiScanPhase(
     multi.projects.map(async (project) => {
       const selected = state.selection ? applyScanSelection(project.result, state.selection) : project.result;
       const config = await loadConfig(project.result.root);
-      const result = applyPolicy(
+      const result = await applyRepositoryPolicy(
         selected,
         await resolveScanLifecyclePolicy(state, project.result.root, config),
         today,
         lookahead,
+        { ignore: scanIgnorePatterns(state, config) },
       );
       return { ...project, findings: result.findings.length, result };
     }),

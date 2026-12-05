@@ -188,10 +188,14 @@ export interface PolicyScope {
   path?: string;
 }
 
+export const predictionConfidenceValues = ["low", "medium", "high"] as const;
+export type PredictionConfidence = (typeof predictionConfidenceValues)[number];
+
 export interface PolicyRule extends PolicyScope {
   id: string;
   "days-left"?: number;
   "after-eol"?: boolean;
+  "minimum-prediction-confidence"?: PredictionConfidence;
   severity?: Severity;
 }
 
@@ -210,6 +214,7 @@ export interface PolicyViolation {
   rule: string;
   findingId: string;
   path: string;
+  predicted?: { date: string; confidence: PredictionConfidence };
   expiredException?: Pick<PolicyException, "expires" | "reason">;
 }
 

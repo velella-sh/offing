@@ -6,7 +6,7 @@ import type { Finding, ScanResult } from "../domain.js";
 import { renderJson, renderSarif } from "../reporters.js";
 import { loadConfig } from "../config.js";
 import { resolveLifecyclePolicy } from "../fleet-policy/load.js";
-import { applyPolicy, findingsAtSeverity } from "../policy.js";
+import { applyRepositoryPolicy, findingsAtSeverity } from "../policy.js";
 import { changedLines, planFixSuggestions, selectChangedAnnotations } from "./diff.js";
 import { parseAnnotations, parseGate } from "./inputs.js";
 import { annotationFor, renderBadge } from "./render.js";
@@ -14,6 +14,10 @@ import { repositoryPredictions } from "../predicted/forecast.js";
 import { runReleaseGate } from "./release-gate.js";
 import { scanInMode } from "./scan.js";
 import type { AnnotationScope, GitHubActionOptions, GitHubActionOutcome, LineRange } from "./types.js";
+
+function scansWholeRepository(options: GitHubActionOptions): boolean {
+  return options.mode !== "diff" && !options.sbom && !options.paths?.length;
+}
 
 async function writeReports(
   options: GitHubActionOptions,
@@ -25,10 +29,9 @@ async function writeReports(
   if (!options.sarifPath) return { reportPath };
   const sarifPath = resolve(options.sarifPath);
   await mkdir(dirname(sarifPath), { recursive: true });
-  const predictions =
-    options.mode !== "diff" && !options.sbom && !options.paths?.length
-      ? await repositoryPredictions(result.root, options.today ?? result.scannedAt.slice(0, 10))
-      : undefined;
+  const predictions = scansWholeRepository(options)
+    ? await repositoryPredictions(result.root, options.today ?? result.scannedAt.slice(0, 10))
+    : undefined;
   await writeFile(sarifPath, `${renderSarif(result, { predictions })}\n`, "utf8");
   return { reportPath, sarifPath };
 }
@@ -96,7 +99,13 @@ export async function runGitHubAction(options: GitHubActionOptions): Promise<Git
   const { expiredFailure, diff, packages, agent } = scanned;
   const today = options.today ?? scanned.result.scannedAt.slice(0, 10);
   const releaseGate = await runReleaseGate(root, options, policy, today);
-  const result = applyPolicy(scanned.result, policy, today);
+  const result = await applyRepositoryPolicy(
+    scanned.result,
+    policy,
+    today,
+    undefined,
+    scansWholeRepository(options) ? { ignore: config?.ignore } : undefined,
+  );
   const { reportPath, sarifPath } = await writeReports(options, result);
 
   const gateFailed = findingsAtSeverity(result.findings, gate).length > 0;

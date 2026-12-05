@@ -293,3 +293,34 @@ test("published policy templates validate with an active organization and team e
     assert.ok(policy.document.policy.rules?.some(({ id }) => id === "runtime"));
   }
 });
+
+test("fleet policy can tighten a prediction confidence threshold and guards against weakening it", async (t) => {
+  const root = await fixture(t);
+  const confidence = "minimum-prediction-confidence";
+  const setOrganization = (minimum: string | undefined, allowLoosen?: string[]) =>
+    writeFile(
+      join(root, "org.json"),
+      json({
+        schemaVersion: "offing.fleet-policy.v1",
+        allowLoosen,
+        policy: { rules: [{ id: "runtime", "days-left": 30, [confidence]: minimum }] },
+      }),
+    );
+  const loadWithRepositoryThreshold = async (minimum: string) => {
+    await writeFile(
+      join(root, ".offing.json"),
+      json({
+        extends: "org.json",
+        policy: { rules: [{ id: "runtime", [confidence]: minimum }] },
+      }),
+    );
+    return loadFleetPolicy({ root, today, config: await loadConfig(root) });
+  };
+  await setOrganization(undefined);
+  assert.equal((await loadWithRepositoryThreshold("low"))?.policy.rules[0]?.[confidence], "low");
+  await setOrganization("medium");
+  assert.equal((await loadWithRepositoryThreshold("low"))?.rules[0]?.origins[confidence]?.layer, "repository");
+  await assert.rejects(loadWithRepositoryThreshold("high"), /loosens rule runtime \(minimum-prediction-confidence\)/u);
+  await setOrganization("medium", [confidence]);
+  assert.equal((await loadWithRepositoryThreshold("high"))?.policy.rules[0]?.[confidence], "high");
+});

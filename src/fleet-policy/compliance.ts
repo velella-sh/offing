@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { loadConfig } from "../config.js";
 import type { ScanResult } from "../domain.js";
-import { applyPolicy } from "../policy.js";
+import { applyRepositoryPolicy } from "../policy.js";
 import { loadFleetPolicy, type FleetPolicyOptions } from "./load.js";
 import { FleetPolicyError } from "./merge.js";
 
@@ -27,7 +27,9 @@ export async function fleetPolicyCompliance(
     const config = options.config ?? (await loadConfig(options.root));
     const effective = await loadFleetPolicy({ ...options, config });
     if (!effective) return { status: "invalid", policy, violations: 0, reason: "invalid-policy" };
-    const result = applyPolicy(report, effective.policy, options.today);
+    const result = await applyRepositoryPolicy(report, effective.policy, options.today, undefined, {
+      ignore: config?.ignore,
+    });
     const violations = result.policy?.violations.length ?? 0;
     return {
       status: violations > 0 ? "violation" : "compliant",

@@ -9,7 +9,7 @@ import { scanManifestFile } from "../src/cache-paths.js";
 import { estimateTokens, serialized } from "../src/mcp/limit.js";
 import { scanWithBuiltIns } from "../src/scan-builtins.js";
 import { analyzeSourceUsage } from "../src/source-usage.js";
-import { buildStackContext, stackApiContracts, STACK_CONTEXT_TOKEN_LIMIT } from "../src/stack-context.js";
+import { buildStackContext, stackApiContracts, stackSummary, STACK_CONTEXT_TOKEN_LIMIT } from "../src/stack-context.js";
 import { readStackContext } from "../src/stack-context-local.js";
 import { readRuntimePins } from "../src/upgrade/target-lifecycle.js";
 
@@ -102,4 +102,25 @@ test("current cache input digests invalidate a same-size, same-mtime edit withou
   assert(!after.avoid.some(({ ruleId }) => ruleId === "npm.package.request.deprecated"));
   assert.equal(await readFile(pkg, "utf8"), manifest("express"));
   assert.equal(await readFile(scanManifest, "utf8"), cachedManifest);
+});
+
+test("stack context labels a released Ebb estimate without supplying an announced date", async (t) => {
+  const root = await fixture(t);
+  await writeFile(join(root, ".tool-versions"), "golang 1.26\nnodejs 22\n");
+  const report = await readStackContext(root, "scan", "2026-12-05T00:00:00.000Z");
+  const go = report.components.find(({ component }) => component === "go");
+  assert.deepEqual(go?.predicted, {
+    date: "2027-02-15",
+    confidence: "medium",
+    interval: { earliest: "2027-01-25", latest: "2027-03-07" },
+  });
+  assert.equal(go?.endOfLife, null);
+  assert.equal(go.status, "no-data");
+  assert(report.components.find(({ component }) => component === "nodejs")?.endOfLife);
+  assert.equal(report.components.find(({ component }) => component === "nodejs")?.predicted, undefined);
+  assert.match(stackSummary(report), /predicted end of life 2027-02-15 \(medium confidence\)/u);
+  assert(estimateTokens(serialized(report)) <= STACK_CONTEXT_TOKEN_LIMIT);
+
+  const earlier = await readStackContext(root, "scan", "2026-11-01T00:00:00.000Z");
+  assert(!earlier.components.some(({ predicted }) => predicted));
 });

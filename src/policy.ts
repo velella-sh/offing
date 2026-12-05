@@ -11,8 +11,9 @@ import type {
   ScanResult,
   Severity,
 } from "./domain.js";
-import { severityValues } from "./domain.js";
+import { predictionConfidenceValues, severityValues } from "./domain.js";
 import { scanSelectorMatches } from "./engine/resolve.js";
+import type { RuntimePrediction } from "./predicted/forecast.js";
 
 export type SeverityGate = Severity | "none";
 
@@ -82,38 +83,126 @@ function policyViolation(
   today: string,
 ): PolicyViolation[] {
   if (!matchesRule(rule, finding, today)) return [];
-  const match = matchingPolicyException(exceptions, finding.detector, finding.ruleId, finding.location.path, today);
+  return checkedViolation(
+    rule.id,
+    finding.id,
+    finding.location.path,
+    finding.detector,
+    finding.ruleId,
+    exceptions,
+    today,
+  );
+}
+
+function checkedViolation(
+  rule: string,
+  findingId: string,
+  path: string,
+  detector: string,
+  ruleId: string,
+  exceptions: readonly PolicyException[],
+  today: string,
+): PolicyViolation[] {
+  const match = matchingPolicyException(exceptions, detector, ruleId, path, today);
   if (match && match.expires >= today) return [];
   const expired = match;
   return [
     {
-      rule: rule.id,
-      findingId: finding.id,
-      path: finding.location.path,
+      rule,
+      findingId,
+      path,
       ...(expired ? { expiredException: { expires: expired.expires, reason: expired.reason } } : {}),
     },
   ];
 }
 
-export function applyPolicy(
+function predictionRuleId(runtime: string): string {
+  return `${runtime}.runtime.predicted-eol`;
+}
+
+function predictionViolation(
+  rule: PolicyRule,
+  prediction: RuntimePrediction,
+  exceptions: readonly PolicyException[],
+  today: string,
+): PolicyViolation[] {
+  const minimum = rule["minimum-prediction-confidence"];
+  const { estimate, runtime, path, line } = prediction;
+  const { date, confidence, purl } = estimate;
+  const ruleId = predictionRuleId(runtime);
+  if (minimum === undefined || rule.severity !== undefined) return [];
+  if (predictionConfidenceValues.indexOf(confidence) < predictionConfidenceValues.indexOf(minimum)) return [];
+  if (rule.ecosystem !== undefined && !scanSelectorMatches(rule.ecosystem, runtime, ruleId)) return [];
+  if (rule.path !== undefined && !matchesIgnorePattern([rule.path], path)) return [];
+  if (!matchesDeadline(rule, date, today)) return [];
+  return checkedViolation(rule.id, `predicted:${purl}:${path}:${line}`, path, runtime, ruleId, exceptions, today).map(
+    (violation) => ({ ...violation, predicted: { date, confidence } }),
+  );
+}
+
+function applyPolicy(
   result: ScanResult,
   policy: LifecyclePolicy | undefined,
   today: string,
   lookahead?: number,
+  predictions: readonly RuntimePrediction[] = [],
 ): ScanResult {
   if (policy === undefined && lookahead === undefined) return result;
   const rules = [...(policy?.rules ?? [])];
   if (lookahead !== undefined) rules.push({ id: "--lookahead", "days-left": lookahead });
-  const violations = rules.flatMap((rule) =>
-    result.findings.flatMap((finding) => policyViolation(rule, finding, policy?.exceptions ?? [], today)),
-  );
+  const exceptions = policy?.exceptions ?? [];
+  const violations = rules.flatMap((rule) => [
+    ...result.findings.flatMap((finding) => policyViolation(rule, finding, exceptions, today)),
+    ...predictions.flatMap((prediction) => predictionViolation(rule, prediction, exceptions, today)),
+  ]);
   return { ...result, policy: { violations } };
+}
+
+function predictionSelected(prediction: RuntimePrediction, result: ScanResult, ignore: readonly string[]): boolean {
+  if (matchesIgnorePattern(ignore, prediction.path)) return false;
+  const matches = (scope: string) =>
+    scanSelectorMatches(scope, prediction.runtime, predictionRuleId(prediction.runtime));
+  return (
+    (!result.selection?.only?.length || result.selection.only.some(matches)) &&
+    !result.selection?.exclude?.some(matches)
+  );
+}
+
+/** Evaluate opted-in estimates only for a repository scan, using the same scope as its reviewed findings. */
+export async function applyRepositoryPolicy(
+  result: ScanResult,
+  policy: LifecyclePolicy | undefined,
+  today: string,
+  lookahead?: number,
+  repository?: { ignore?: readonly string[] | undefined },
+): Promise<ScanResult> {
+  const requiresEstimates = policy?.rules.some(
+    (rule) => rule["minimum-prediction-confidence"] !== undefined && rule.severity === undefined,
+  );
+  if (repository === undefined || !requiresEstimates) return applyPolicy(result, policy, today, lookahead);
+
+  const { repositoryPredictionEvidence } = await import("./predicted/forecast.js");
+  const matches = (await repositoryPredictionEvidence(result.root, today)).filter((prediction) =>
+    predictionSelected(prediction, result, repository.ignore ?? []),
+  );
+  const unique = [
+    ...new Map(
+      matches.map((prediction) => [
+        JSON.stringify([prediction.estimate.purl, prediction.path, prediction.line]),
+        prediction,
+      ]),
+    ).values(),
+  ].sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line || a.estimate.purl.localeCompare(b.estimate.purl));
+  return applyPolicy(result, policy, today, lookahead, unique);
 }
 
 export function policyViolationText(violation: PolicyViolation): string {
   const expired = violation.expiredException;
   return (
     `Policy rule ${violation.rule} failed for ${violation.path} (${violation.findingId}).` +
+    (violation.predicted
+      ? ` Predicted date ${violation.predicted.date} (${violation.predicted.confidence} confidence).`
+      : "") +
     (expired ? ` Exception expired on ${expired.expires}: ${expired.reason}.` : "")
   );
 }

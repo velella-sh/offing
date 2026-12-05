@@ -34,6 +34,42 @@ Use `--as-of YYYY-MM-DD` or `--today YYYY-MM-DD` to reproduce a decision. Config
 `--min-support-days` continues to raise upcoming findings to warning severity. Explicit
 policy exceptions leave those legacy gates unchanged.
 
+## Opt in to predicted runtime dates
+
+An explicit repository policy rule can add modeled Ebb dates by setting
+`minimum-prediction-confidence` to `low`, `medium`, or `high`. Combine it with
+a date window and the relevant scope. For example, this rule includes medium
+and high confidence estimates for Go declarations whose predicted date is
+within 90 days.
+
+```json
+{
+  "policy": {
+    "rules": [
+      {
+        "id": "plan-go-upgrade",
+        "ecosystem": "go",
+        "days-left": 90,
+        "after-eol": false,
+        "minimum-prediction-confidence": "medium"
+      }
+    ]
+  }
+}
+```
+
+A modeled violation keeps its declaration path and includes a `predicted`
+object with the date and confidence. The `findingId` starts with
+`predicted:` for this policy-only evidence. The scan findings, severity
+thresholds and Release Gate retain their existing semantics. Rules that
+require a severity cannot match estimates, since the model assigns confidence.
+The date reference, scopes, ignore and ecosystem selections, and ordered
+exceptions also apply to predictions. Prediction policies read repository
+declarations on full scans, including repository scans run by the Action and
+Fleet. SBOM and Action changed-line or selected-path scans evaluate only
+their existing lifecycle findings.
+
+
 ## Plan upgrades in services
 
 Fail for upcoming deadlines within 90 days anywhere under a `services` directory. The

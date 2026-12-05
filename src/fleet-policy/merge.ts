@@ -1,7 +1,20 @@
-import { severityValues, type LifecyclePolicy, type PolicyException, type PolicyRule } from "../domain.js";
+import {
+  predictionConfidenceValues,
+  severityValues,
+  type LifecyclePolicy,
+  type PolicyException,
+  type PolicyRule,
+} from "../domain.js";
 import { ConfigError } from "../config.js";
 
-export const ruleKeys = ["days-left", "after-eol", "severity", "path", "ecosystem"] as const;
+export const ruleKeys = [
+  "days-left",
+  "after-eol",
+  "severity",
+  "path",
+  "ecosystem",
+  "minimum-prediction-confidence",
+] as const;
 type RuleKey = (typeof ruleKeys)[number];
 export type RelaxationKey = RuleKey | "exceptions";
 
@@ -52,6 +65,15 @@ function tightens(before: PolicyRule, after: PolicyRule, key: RuleKey): boolean 
         after[key] !== undefined &&
         severityValues.indexOf(after[key]) <= severityValues.indexOf(before[key])
       );
+    case "minimum-prediction-confidence": {
+      const previous = before[key];
+      const next = after[key];
+      return (
+        next !== undefined &&
+        (previous === undefined ||
+          predictionConfidenceValues.indexOf(next) <= predictionConfidenceValues.indexOf(previous))
+      );
+    }
     case "after-eol":
     case "path":
     case "ecosystem":

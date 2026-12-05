@@ -782,6 +782,27 @@
                         "pattern": "\\S"
                       }
                     }
+                  },
+                  "predicted": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "date",
+                      "confidence"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "confidence": {
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ]
+                      }
+                    }
                   }
                 }
               }
@@ -6252,6 +6273,27 @@
                         "pattern": "\\S"
                       }
                     }
+                  },
+                  "predicted": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "date",
+                      "confidence"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "confidence": {
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ]
+                      }
+                    }
                   }
                 }
               }
@@ -8215,6 +8257,43 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/line"
+              }
+            },
+            "predicted": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "interval",
+                "confidence"
+              ],
+              "properties": {
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "confidence": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "interval": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "earliest",
+                    "latest"
+                  ],
+                  "properties": {
+                    "earliest": {
+                      "$ref": "#/$defs/date"
+                    },
+                    "latest": {
+                      "$ref": "#/$defs/date"
+                    }
+                  }
+                }
               }
             }
           }

@@ -23,7 +23,8 @@
           "severity",
           "path",
           "ecosystem",
-          "exceptions"
+          "exceptions",
+          "minimum-prediction-confidence"
         ]
       }
     },
@@ -114,6 +115,13 @@
           "type": "string",
           "pattern": "\\S",
           "description": "Repository-relative path or ignore-style glob."
+        },
+        "minimum-prediction-confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
         }
       }
     },
