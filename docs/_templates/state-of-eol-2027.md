@@ -40,9 +40,21 @@ The static upgrade analyzers evaluated Node.js 22 and Python 3.13 on the same sp
 
 Reviewed lineage alone exposed ended support in :field[lineage] observed Dockerfiles. The file denominator includes Dockerfiles with retained lineage inputs. No-data affected :field[lineageNoData] and unknown lineage affected :field[lineageUnknown]. Lineage input was unavailable for :field[lineageUnavailable] repositories, where the number of Dockerfiles is unknown. The calculation uses literal producer links from pinned trees and reviewed base-OS mappings. It excludes `COPY --from` ancestry, and a direct ended base in the same Dockerfile takes precedence. No external image registry was queried.
 
+## Supplementary end-of-life predictions
+
+:field[predictionSummary]
+
+The ranking counts each repository once per matched release line. A repository can declare several lines. A Go minimum version or toolchain in a manifest is a declaration. These files provide no evidence of what ran. The model omits releases with an announced end-of-life in the signed data. Its predictions have an estimated date, range, and confidence. [How to read Ebb predictions](/PREDICTED/)
+
+::record-table{from="state-of-eol-2027-predictions" caption="Most common unannounced end-of-life predictions" columns='[{"field":"line","label":"Release line"},{"field":"repositories","label":"Repositories","kind":"number"},{"field":"date","label":"Predicted end"},{"field":"interval","label":"Estimated range"},{"field":"confidence","label":"Confidence"},{"field":"method","label":"Method"},{"field":"modelVersion","label":"Model version"}]'}
+
+### Model evidence by release line
+
+:field[predictionSources]
+
 ## Limits and reproduction
 
-The cohort describes popular GitHub repositories visible to search, including collections and documentation. The scan only observes recognized files and rules. This study has no published model evidence for predicted end-of-life dates. An observed finding is positive evidence. An empty scan can reflect compatible software, absent inputs, or a detector gap. The headline no-data column counts successful scans with at least one observed gap. Unknown coverage counts unavailable and incomplete scans, including scans with truncation or diagnostics. These groups can overlap, and a dated finding in an incomplete scan still contributes to the observed measure. Complete scans without a dated event have their own column for the two forward-looking measures.
+The cohort describes popular GitHub repositories visible to search, including collections and documentation. The scan only observes recognized files and rules. The headline table uses the original scan date. The later prediction supplement has its own date and uses the same repository commits. An observed finding is positive evidence. An empty scan can reflect compatible software, absent inputs, or a detector gap. The headline no-data column counts successful scans with at least one observed gap. Unknown coverage counts unavailable and incomplete scans, including scans with truncation or diagnostics. These groups can overlap, and a dated finding in an incomplete scan still contributes to the observed measure. Complete scans without a dated event have their own column for the two forward-looking measures.
 
 Run `npm ci` then `npm run state-of-eol` to rebuild the same collections from the committed data. The cohort README gives the exact pin format and demonstrates how to collect fresh evidence separately. [Reproduction commands](https://github.com/velella-sh/offing/tree/main/benchmarks/state-of-eol)
 

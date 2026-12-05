@@ -46,3 +46,11 @@ Use the collector for the additional research evidence. Check out the acquisitio
 node dist/tools/state-of-eol/scan.js --out /path/to/new-scan --jobs 4
 npm run state-of-eol -- --scan /path/to/new-scan --archive /path/to/new-study.json.gz --out /path/to/new-report-data
 ```
+
+## Prediction supplement
+
+The [supplement evidence](2027-prediction-evidence.json) binds a later Ebb model to the original archive's SHA-256. `npm run state-of-eol` checks that the file list is exactly the set of prediction inputs recorded in the archive and rebuilds the ranking offline. The evidence records the public repository, commit, file path, full file SHA-256, and the explicit version and line found by Offing. It also retains the model projection, including the version ranges with announced end-of-life dates, and a digest of the resulting ranking. Reproduction fails if a future version matcher returns a different ranking.
+
+To audit a captured pin, fetch its recorded path from `https://raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>` and check the full SHA-256 before parsing. URL-encode each path segment. Read `go.mod`, `go.work`, `.ruby-version`, `rust-toolchain` and `rust-toolchain.toml` through `readPredictionInputs` in `src/forecast-tool/predictions.ts`. A file with an empty `pins` array has no supported explicit version. Repository files are parsed as text.
+
+To reproduce the model projection, use the exact Ebb npm version recorded in the supplement and download the lifecycle JSON, its Sigstore bundle, `DATASET-SHA256SUMS`, and its Sigstore bundle from the [2026.12.04 data release](https://github.com/velella-sh/ebb/releases/tag/data-v2026.12.04). Invoke `buildPredictions` in `web/forecast/predictions.ts` with those four files. The builder verifies the signed manifest and compares the lifecycle JSON and prediction table hashes before projecting the model. The report counts a repository once for each matching line and preserves the earlier study date for its original figures.

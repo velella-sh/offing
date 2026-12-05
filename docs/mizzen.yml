@@ -29,7 +29,7 @@ collections:
     id: id
     template: _templates/state-of-eol-2027.md
     permalink: /reports/{id}/
-    markdown: [scanner]
+    markdown: [scanner, predictionSummary, predictionSources]
   state-of-eol-2027-gallery:
     source: _data/state-of-eol-2027-gallery.json
     id: id
@@ -38,6 +38,9 @@ collections:
     markdown: [forecasts]
   state-of-eol-2027-headlines:
     source: _data/state-of-eol-2027-headlines.json
+    id: id
+  state-of-eol-2027-predictions:
+    source: _data/state-of-eol-2027-predictions.json
     id: id
   state-of-eol-2027-ecosystems:
     source: _data/state-of-eol-2027-ecosystems.json

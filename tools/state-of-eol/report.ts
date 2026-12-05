@@ -14,6 +14,7 @@ import {
   measuredRows,
   upgradeBreakdown,
 } from "./metrics.js";
+import { loadStudyPredictionSupplement } from "./predictions.js";
 import { defaultCohort } from "./scan.js";
 
 export const defaultArchive = "benchmarks/state-of-eol/2027-raw.json.gz";
@@ -69,7 +70,8 @@ export function evaluateStudy(archive: StudyArchive, cohort: number) {
   };
 }
 
-type Report = Awaited<ReturnType<typeof evaluateStudy>>;
+type Report = ReturnType<typeof evaluateStudy>;
+type Supplement = Awaited<ReturnType<typeof loadStudyPredictionSupplement>>;
 
 function headlineRows(report: Report) {
   const { ended, median, common } = report.headlines;
@@ -114,7 +116,48 @@ function headlineRows(report: Report) {
   ];
 }
 
-function documentationRecord(report: Report, rawDigest: string) {
+function predictionSummary(supplement: Supplement, cohort: number): string {
+  if (!supplement) return "This scan archive has no corresponding prediction supplement.";
+  const { model, files, repositoriesWithFiles, repositoriesWithPins } = supplement;
+  const unmeasured = cohort - repositoriesWithFiles;
+  const release = `https://github.com/velella-sh/ebb/releases/tag/data-v${model.bundleVersion}`;
+  return `The ${model.asOf} supplement reread ${files} Go, Ruby and Rust pin files at the study's exact commits. ${repositoriesWithPins} of the ${repositoriesWithFiles} repositories with recorded inputs contained an explicit version. The other ${unmeasured} cohort repositories had no applicable path recorded by the scan. [Signed Ebb bundle ${model.bundleVersion}](${release}) · [Normalized pin evidence](https://github.com/velella-sh/offing/blob/main/benchmarks/state-of-eol/2027-prediction-evidence.json)`;
+}
+
+function predictionLine(purl: string): string {
+  return purl.replace(/^pkg:generic\/(golang|ruby|rust)@/u, (_, name: string) => {
+    if (name === "golang") return "Go ";
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} `;
+  });
+}
+
+function predictionSources(supplement: Supplement): string {
+  return (
+    supplement?.rankings
+      .map(
+        ({ purl, sources }) =>
+          `- ${predictionLine(purl)} · ${sources.map((url, index) => `[Source ${index + 1}](${url})`).join(" · ")}`,
+      )
+      .join("\n") ?? "Model sources are unavailable for this scan archive."
+  );
+}
+
+function predictionRows(supplement: Supplement) {
+  return (supplement?.rankings ?? []).map(
+    ({ purl, interval, confidence, date, method, modelVersion, repositories }) => ({
+      id: purl,
+      line: predictionLine(purl),
+      repositories,
+      date,
+      interval: `${interval.earliest} to ${interval.latest}`,
+      confidence,
+      method,
+      modelVersion,
+    }),
+  );
+}
+
+function documentationRecord(report: Report, rawDigest: string, supplement: Supplement) {
   const plan = report.provenance[0]?.plan;
   return [
     {
@@ -136,11 +179,13 @@ function documentationRecord(report: Report, rawDigest: string) {
       lineageNoData: divide(report.lineage.noData, report.lineage.denominator),
       lineageUnknown: divide(report.lineage.unknown, report.lineage.denominator),
       lineageUnavailable: report.lineage.unavailableRepositories,
+      predictionSummary: predictionSummary(supplement, report.coverage.cohort),
+      predictionSources: predictionSources(supplement),
     },
   ];
 }
 
-function collectionSources(report: Report, rawDigest: string) {
+function collectionSources(report: Report, rawDigest: string, supplement: Supplement) {
   const { cohort } = report.coverage;
   const ecosystems = report.ecosystems.map(({ unknown, noData, ...row }) => ({
     ...row,
@@ -166,12 +211,13 @@ function collectionSources(report: Report, rawDigest: string) {
     })),
   );
   return {
-    [`${reportId}.json`]: stringify({ ...report, rawDigest }),
-    [`${reportId}-run.json`]: stringify(documentationRecord(report, rawDigest)),
+    [`${reportId}.json`]: stringify({ ...report, rawDigest, predictionSupplement: supplement ?? null }),
+    [`${reportId}-run.json`]: stringify(documentationRecord(report, rawDigest, supplement)),
     [`${reportId}-gallery.json`]: stringify([
       { id: reportId, forecasts: report.gallery.map(({ forecast }) => `- ${forecast}`).join("\n") },
     ]),
     [`${reportId}-headlines.json`]: stringify(headlineRows(report)),
+    [`${reportId}-predictions.json`]: stringify(predictionRows(supplement)),
     [`${reportId}-ecosystems.json`]: stringify(ecosystems),
     [`${reportId}-actions.json`]: stringify(actions),
     [`${reportId}-blockers.json`]: stringify(blockers),
@@ -193,7 +239,9 @@ export async function renderStudyCollections(root: string, archivePath = resolve
   const cohort = await readCohort(cohortPath);
   const archive = await loadStudyArchive(archivePath, cohort, evidenceDigest(await readFile(cohortPath)));
   const report = evaluateStudy(archive, cohort.repositories.length);
-  return collectionSources(report, evidenceDigest(await readFile(archivePath)));
+  const rawDigest = evidenceDigest(await readFile(archivePath));
+  const supplement = await loadStudyPredictionSupplement(root, archive, rawDigest);
+  return collectionSources(report, rawDigest, supplement);
 }
 
 async function main(args: string[]): Promise<void> {
