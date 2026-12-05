@@ -352,13 +352,18 @@ test("acc-launch-readiness verifies the published demos and links stale or missi
   const manifest = join(demoRoot, "docs/demos/manifest.json");
   const base = `https://github.com/velella-sh/offing/blob/${commit}/`;
 
+  const recorded = await readFile(manifest, "utf8");
+  const { recordings } = JSON.parse(recorded) as { recordings: { outputs: unknown[] }[] };
+  const outputCount = recordings.reduce((count, { outputs }) => count + outputs.length, 0);
   const green = await collect();
   assert.equal(check(green)?.status, "green");
-  assert.match(check(green)?.observed ?? "", /v0\.1\.1 · 3 released recordings and 9 output files verified/u);
+  assert.equal(
+    check(green)?.observed,
+    `v0.1.1 · ${recordings.length} released recordings and ${outputCount} output files verified`,
+  );
   assert.ok(check(green)?.evidence.includes(base + "docs/demos/manifest.json"));
   assert.match(renderReadiness(green), /Release demos \| green \| v0\.1\.1/u);
 
-  const recorded = await readFile(manifest, "utf8");
   await writeFile(manifest, recorded.replace('"offingVersion": "0.1.1"', '"offingVersion": "0.1.0"'));
   const stale = await collect();
   assert.equal(check(stale)?.status, "red");

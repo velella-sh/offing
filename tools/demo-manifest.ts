@@ -22,6 +22,10 @@ const recordings = [
     outputs: ["docs/demos/guard.gif", "docs/demos/guard.mp4", "docs/demos/guard.srt"],
   },
   {
+    tape: "demos/agent-review.tape",
+    outputs: ["docs/demos/agent-review.gif", "docs/demos/agent-review.srt"],
+  },
+  {
     tape: "demos/guard-agent.tape",
     outputs: ["docs/demos/guard-agent.mp4", "docs/demos/guard-agent.srt"],
   },
