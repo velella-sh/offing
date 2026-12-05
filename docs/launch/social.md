@@ -4,117 +4,76 @@ title: Social drafts
 
 # Social posts
 
-Short posts for X, Bluesky, Mastodon, and LinkedIn, plus a four-post thread.
-Attach the image named in each section and use the alt text from
-[screenshots.md](screenshots.md). Character counts below include the text as
-written; check them again if you edit before posting.
+## X and Bluesky thread
 
-## X and Bluesky
-
-X allows 280 characters and Bluesky allows 300. This post fits both.
-
-**Image:** `../assets/screenshots/html-report.webp`
-
-```text
-Your update bot says a newer version exists. Offing tells you what is end-of-life, where this repo uses it, and which source backs the claim. Local-first, offline scans, no account.
-
-npx @velella/offing scan .
-
-https://github.com/velella-sh/offing
-```
-
-**Character count:** 259.
-
-**Alt text:** Offing HTML report from the demo project, showing three
-findings with a high-severity deprecated package, its file location,
-replacement, and source.
-
-## Mastodon
-
-Mastodon's default limit is 500 characters, though some instances raise or
-lower it. This post fits the default.
-
-**Image:** `../assets/screenshots/treemap.webp`
-
-```text
-Offing is a local-first CLI that finds end-of-life runtimes, deprecated packages, and retired GitHub Actions at the exact file and line. Every finding has severity, a replacement, and an authoritative source. Scans are offline, need no account, and never execute repository code. It also runs as a local MCP server, a GitHub Action, and an Agent Skill, with a baseline so CI gates new findings, not accepted ones.
-
-npx @velella/offing scan .
-
-https://github.com/velella-sh/offing
-```
-
-**Character count:** 491.
-
-**Alt text:** Treemap of Offing findings by file, sized by severity-weighted
-finding count and colored by the highest severity in each file.
-
-## LinkedIn
-
-**Image:** `../assets/screenshots/job-summary.webp`
-
-```text
-Most dependency tools answer one question: is there a newer version? Offing answers another: what in this repository is about to stop working, where is it used, and what evidence says so?
-
-Offing is a local-first CLI that finds end-of-life runtimes, deprecated packages, and retired GitHub Actions at the exact file and line. Each finding carries severity, a replacement, an authoritative source, and migration context for a human or coding agent. Scans make no network requests, need no account, and never execute repository code.
-
-It runs as a CLI, a local MCP server, a GitHub Action, and an Agent Skill. A baseline accepts known findings with an owner, reason, and expiry, so CI gates new findings, not accepted ones.
-
-npx @velella/offing scan .
-
-https://github.com/velella-sh/offing
-```
-
-**Alt text:** GitHub Actions job summary from Offing showing two high and one
-medium finding, with file locations and evidence labels.
-
-## Thread
-
-Use the thread when one post is not enough. Each post fits X and Bluesky limits.
+The two clips use the published Offing `0.1.1` package. Attach the matching
+video and captions for posts 2 and 3. Each post fits both services.
+[X character limits](https://docs.x.com/fundamentals/counting-characters) · [Bluesky post limits](https://bsky.network/docs/intent-links/)
 
 **Post 1**
 
 ```text
-Dependency bots tell you a newer version exists. They rarely tell you which removal will break your repo, where it is used, or what evidence backs the claim. I maintain Offing, a local-first CLI for that question. 1/4
+I maintain Offing, a local CLI for lifecycle deadlines in a checkout. The forecast shows where a dated runtime, package, or Action is used. The terminal guard checks a proposed install before the package manager starts.
 ```
 
 **Post 2**
 
 ```text
-Scan a checkout and get every end-of-life runtime, deprecated package, and retired GitHub Action at the exact file and line, with severity, replacement, source, and migration context. 2/4
+This Offing 0.1.1 recording shows a GitHub Actions workflow with an upcoming checkout runtime deadline. The forecast lists the deadline and the workflow line. Try the example: https://velella.sh/offing/launch/forecast-in-30-seconds/
 ```
 
-**Image for post 2:** `../assets/screenshots/html-report.webp` with the same alt
-text as the X post.
+[Forecast clip](https://velella.sh/offing/demos/forecast.mp4) · [Forecast captions](https://velella.sh/offing/demos/forecast.srt)
+
+The forecast video shows a terminal grouping lifecycle events by date and
+pointing to the affected workflow line in a demo checkout.
 
 **Post 3**
 
 ```text
-Scans are offline, need no account, and never execute repository code. Baseline known findings; gate CI only on new ones. GitHub Action, GitLab component, local MCP server, and Agent Skill. 3/4
+The 0.1.1 terminal guard refuses an offline dry run for deprecated request@2.88.2 before npm starts. Published project hooks give after-edit feedback. The pre-write hook examples use a checkout build. https://velella.sh/offing/launch/guard-in-one-command/
 ```
+
+[Guard clip](https://velella.sh/offing/demos/guard.mp4) · [Guard captions](https://velella.sh/offing/demos/guard.srt)
+
+The guard video shows a refused npm command, the package deprecation, its
+evidence URL, and a short native fetch example.
 
 **Post 4**
 
 ```text
-Try: npx @velella/offing scan . Then tell me which lifecycle risks your current tooling misses. https://github.com/velella-sh/offing 4/4
+In recorded Codex and Cursor runs with a checkout build, Offing denied 153 of 160 requested risky edits (95.6%) and blocked 0 of 40 clean controls. The tasks and models were fixed. https://velella.sh/offing/BENCHMARKS/#agent-guardrail-benchmark
 ```
 
-## Where to post
+[Pinned benchmark and raw results](https://github.com/velella-sh/offing/blob/0558ad6638bbfab5dad2fbf4e12d040c57f9ff2a/docs/BENCHMARKS.md#agent-guardrail-benchmark)
 
-- **X and Bluesky:** use the single post first. Quote-post or reply with the
-  thread only if there is interest.
-- **Mastodon:** use the Mastodon post on a technology or open-source instance.
-  Add the image's alt text; do not rely on the platform to generate it.
-- **LinkedIn:** use the LinkedIn post and one image. Keep the first two lines
-  readable before the "see more" fold; they already carry the hook.
-- **Dev communities:** if a community reposts the thread, link to the original
-  instead of reposting the same text.
+## Mastodon
 
-## Notes
+Attach `../assets/screenshots/treemap.webp`.
 
-- Disclose that you maintain the project where the platform or community
-  requires it, and do not ask for upvotes, boosts, or likes.
-- Do not add engagement bait, emojis, or hashtag blocks. One or two relevant
-  hashtags on LinkedIn are enough if you want them.
-- Keep the `no-data` and scope language out of the short posts only because there
-  is no room; the linked documentation carries the limits.
+```text
+Offing finds lifecycle deadlines locally in a repository and shows the files and lines that use the affected versions. Its terminal guard can check a proposed install before the package manager starts.
+
+In recorded Codex and Cursor runs with a checkout build, Offing denied 153 of 160 requested risky edits (95.6%) and blocked 0 of 40 clean controls. The benchmark used fixed tasks and one model per host.
+
+https://velella.sh/offing/BENCHMARKS/#agent-guardrail-benchmark
+```
+
+Alt text for the image describes a treemap of findings by file, sized by
+severity-weighted finding count and colored by each file's highest severity.
+
+## LinkedIn
+
+Attach `../assets/screenshots/job-summary.webp`.
+
+```text
+Offing shows lifecycle deadlines in a checkout and points to the file and line using each affected version. The GitHub Action can report findings during review.
+
+The 0.1.1 demo starts with a forecast for a GitHub Actions checkout runtime. A second recording shows the terminal guard refusing a deprecated package before npm starts. Its published agent hooks give after-edit feedback.
+
+In recorded Codex and Cursor runs with a checkout build, Offing denied 153 of 160 requested risky edits (95.6%) and blocked 0 of 40 clean controls. The benchmark used fixed tasks and one model per host.
+
+https://velella.sh/offing/BENCHMARKS/#agent-guardrail-benchmark
+```
+
+Alt text for the image describes a GitHub Actions job summary showing two high
+and one medium finding, with file locations and evidence labels.

@@ -16,28 +16,25 @@ Follow a [recorded Autopilot upgrade](https://velella.sh/offing/launch/let-autop
 
 The [State of EOL 2027 outreach drafts](https://velella.sh/offing/launch/state-of-eol-2027/) cover the dated study and its interactive gallery.
 
-Ready-to-post drafts for the Offing launch. Every claim in these drafts is
-backed by a file in this repository; the [fact check](#fact-check) maps each
-claim to its source. Adjust the first-person opening, confirm the release tag,
-and read the channel's rules before posting.
+Launch materials for maintainers. Use the author notes for Hacker News and
+Reddit to write in your own words. Review the social drafts and editorial note
+against the current release and the channel's rules before sharing them.
 
 | Draft | Channel | What it is for |
 | --- | --- | --- |
-| [show-hn.md](https://velella.sh/offing/launch/show-hn/) | Hacker News (Show HN) | Submission title, plain-text body, and a first comment for the author |
-| [reddit-devops.md](https://velella.sh/offing/launch/reddit-devops/) | r/devops | Text post aimed at platform and DevOps teams, with CI setup and limits |
-| [newsletters.md](https://velella.sh/offing/launch/newsletters/) | Newsletters | Subject lines and 50, 100, and 200-word blurbs for editors |
-| [social.md](https://velella.sh/offing/launch/social/) | X, Bluesky, Mastodon, LinkedIn | Short posts, a thread, and alt text |
+| [show-hn.md](https://velella.sh/offing/launch/show-hn/) | Hacker News (Show HN) | Author notes with the forecast, guard, and benchmark evidence |
+| [reddit-devops.md](https://velella.sh/offing/launch/reddit-devops/) | r/devops, r/programming | Separate author notes for the weekly promotion thread and a technical write-up |
+| [newsletters.md](https://velella.sh/offing/launch/newsletters/) | Newsletters | A 150-word note and five editorial suggestion routes |
+| [social.md](https://velella.sh/offing/launch/social/) | X, Bluesky, Mastodon, LinkedIn | A four-post thread, two standalone drafts, and clip captions |
 | [screenshots.md](https://velella.sh/offing/launch/screenshots/) | Any channel | The existing screenshots, what each shows, and where to use it |
 
 ## Before you post
 
 - Post one channel at a time and stay to answer replies. Cross-posting the same
   text everywhere on the same day reads as a campaign.
-- Personalize the first-person opening in Show HN, r/devops, and LinkedIn. The
-  drafts are written in the maintainer's voice.
-- Use the current release or install command from the repository. Confirm any
-  tag printed in a draft, including `v0.7.1` in the r/devops snippet, before
-  posting.
+- Use the current release or install command from the repository. Keep the
+  version shown in a recording and the version used for a benchmark tied to
+  the evidence for each.
 - Keep the claims as written. Do not add stars, download counts, user counts, or
   "fastest" or "best" claims. The project publishes adoption numbers only from
   reproducible public sources ([ADOPTION.md](https://velella.sh/offing/ADOPTION/)).
@@ -67,6 +64,7 @@ and read the channel's rules before posting.
 | Ecosystem coverage and maturity levels | [COMPATIBILITY.md](https://velella.sh/offing/COMPATIBILITY/) |
 | A package with no rule reports `no-data`, which is not a claim of safety | [README.md](https://github.com/velella-sh/offing/blob/main/README.md), [QUICKSTART.md](https://velella.sh/offing/QUICKSTART/) |
 | Corpus results, including false positives and false negatives | [VALIDATION.md](https://velella.sh/offing/VALIDATION/) |
+| In recorded Codex and Cursor runs, pre-write hooks denied 153 of 160 requested risky edits (95.6%) and blocked 0 of 40 clean controls | [Pinned guardrail benchmark](https://github.com/velella-sh/offing/blob/0558ad6638bbfab5dad2fbf4e12d040c57f9ff2a/docs/BENCHMARKS.md#agent-guardrail-benchmark) |
 | Scope limits and approved brand language | [DISTRIBUTION_BRAND.md](https://velella.sh/offing/DISTRIBUTION_BRAND/), [PRODUCT.md](https://velella.sh/offing/PRODUCT/) |
 
 ## Assets
