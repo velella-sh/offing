@@ -42,7 +42,7 @@ Each snapshot records the distinct public repositories whose `.github/workflows`
 
 | Metric | Source |
 | --- | --- |
-| `npmWeeklyDownloads` | npm's public download API, last week, package `offing` |
+| `npmWeeklyDownloads` | npm's public download API, last week, package `@velella/offing` |
 | `mcpRegistryListed` | Whether the official MCP Registry has an entry whose repository is `velella-sh/offing` |
 | `skillsShInstalls` | The install count published on the skills.sh page of the Offing skill |
 | `docsPageViews` | Pageviews of the documentation site in the 30 days ending on the snapshot date, from its public GoatCounter visitor counter |

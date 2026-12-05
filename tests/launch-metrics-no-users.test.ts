@@ -9,10 +9,20 @@ import { collectLaunchMetrics, isoWeek, writeSnapshot } from "../tools/launch-me
 
 const github = "https://api.github.com/repos/velella-sh/offing";
 const npm = "https://api.npmjs.org/downloads/point/last-week/@velella/offing";
+const npmSearch = "https://registry.npmjs.org/-/v1/search?text=%40velella%2Foffing";
 const registry = "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.velella-sh%2Foffing/versions/latest";
 const publicResponses = new Map<string, unknown>([
   [github, { stargazers_count: 6, forks_count: 2, owners: ["not in the snapshot"] }],
   [npm, { package: "@velella/offing", downloads: 120, start: "2026-11-16", end: "2026-11-22" }],
+  [
+    npmSearch,
+    {
+      objects: [
+        { package: { name: "offing" }, dependents: 90 },
+        { package: { name: "@velella/offing" }, dependents: 0 },
+      ],
+    },
+  ],
   [
     registry,
     {
@@ -23,7 +33,7 @@ const publicResponses = new Map<string, unknown>([
 ]);
 const date = new Date("2026-11-23T07:23:00Z");
 
-test("collects only aggregates from the three anonymous public endpoints and rejects redirects", async () => {
+test("collects only aggregates from the anonymous public endpoints and rejects redirects", async () => {
   const calls: string[] = [];
   const snapshot = await collectLaunchMetrics(date, async (input, init) => {
     assert.equal(typeof input, "string");
@@ -37,14 +47,38 @@ test("collects only aggregates from the three anonymous public endpoints and rej
     calls.push(url);
     return Response.json(publicResponses.get(url));
   });
-  assert.deepEqual(calls.sort(), [github, npm, registry].sort());
+  assert.deepEqual(calls.sort(), [github, npm, npmSearch, registry].sort());
   assert.deepEqual(snapshot, {
     date: "2026-11-23",
     week: "2026-W48",
     github: { stars: 6, forks: 2 },
-    npm: { downloads: 120, start: "2026-11-16", end: "2026-11-22" },
+    npm: { downloads: 120, start: "2026-11-16", end: "2026-11-22", dependents: 0 },
     listings: { officialRegistry: 1 },
   });
+});
+
+test("accepts npm's decimal-string counts and preserves availability of the other metrics", async () => {
+  const searchHit = (dependents: unknown) =>
+    Response.json({ objects: [{ package: { name: "@velella/offing" }, dependents }] });
+  const observations = [
+    [searchHit("123"), 123],
+    [searchHit(""), undefined],
+    [searchHit(-1), undefined],
+    [searchHit("9007199254740992"), undefined],
+    [Response.json({ objects: [{ package: { name: "offing" }, dependents: 12 }] }), undefined],
+    [new Response(null, { status: 503 }), undefined],
+    [new Response("invalid JSON"), undefined],
+    [new Error("network error"), undefined],
+  ] as const;
+  for (const [response, expected] of observations) {
+    const snapshot = await collectLaunchMetrics(date, async (input) => {
+      if (input !== npmSearch) return Response.json(publicResponses.get(String(input)));
+      if (response instanceof Error) throw response;
+      return response;
+    });
+    assert.equal(snapshot.npm.dependents, expected);
+    assert.equal(snapshot.npm.downloads, 120);
+  }
 });
 
 test("GitHub rate limiting fails clearly and a missing registry listing counts as zero", async () => {

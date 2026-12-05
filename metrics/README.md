@@ -8,6 +8,7 @@ Offing's weekly snapshots use public, aggregate data. Collection runs in this re
 | --- | --- | --- |
 | `github.stars`, `github.forks` | [GitHub repository API](https://api.github.com/repos/velella-sh/offing) | Repository totals on the recorded UTC date |
 | `npm.downloads` | [npm downloads API](https://api.npmjs.org/downloads/point/last-week/@velella/offing) | Rolling seven days, with the inclusive UTC dates reported by npm in `npm.start` and `npm.end` |
+| `npm.dependents` | [npm registry search](https://registry.npmjs.org/-/v1/search?text=%40velella%2Foffing) | npm's indexed dependents count for the exact package `@velella/offing` on the recorded UTC date |
 | `listings.officialRegistry` | [Official MCP Registry API](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.velella-sh%2Foffing/versions/latest) | One if the latest entry for Offing is active on the recorded UTC date, zero if absent or inactive |
 
 Directories without an anonymous public source for an Offing listing count are omitted. The chart uses separate scales for GitHub stars and npm downloads. Point spacing follows the ISO week calendar.
@@ -22,7 +23,7 @@ To verify the baseline and exercise `npm run metrics:adoption` in a clean checko
 
 ## Recording snapshots
 
-Build with `npm run build`, then run `node dist/tools/launch-metrics/index.js` from the repository root. It prints the snapshot and writes `metrics/YYYY-Www.json` and `metrics/chart.svg`. A repeat in the same UTC week updates that week's file. Earlier files are preserved. An API failure stops collection before it writes a snapshot.
+Build with `npm run build`, then run `node dist/tools/launch-metrics/index.js` from the repository root. It prints the snapshot and writes `metrics/YYYY-Www.json` and `metrics/chart.svg`. A repeat in the same UTC week updates that week's file. Earlier files are preserved. A failure from a required API stops collection before it writes a snapshot. The dependents count is optional because the npm search index can lag or omit packages. Without a usable exact match, the snapshot omits the field. [npm search index coverage](https://docs.npmjs.com/searching-for-and-choosing-packages-to-download/)
 
 [Launch metrics](../.github/workflows/metrics.yml) runs on Mondays at 07:23 UTC and opens a pull request when the files change. It keeps one open pull request per week. GitHub requires a maintainer with write access to approve CI on pull requests created with the workflow token.
 
