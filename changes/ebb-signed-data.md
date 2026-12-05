@@ -1,1 +1,0 @@
-- Continue to verify and use older signed lifecycle data bundles after upgrading to Ebb 0.2.1. (#1232)

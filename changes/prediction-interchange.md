@@ -1,1 +1,0 @@
-- Include Ebb end-of-life predictions in SARIF and enriched SBOMs, and report them as advisory warnings in release gates.

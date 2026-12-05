@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.1
+      - uses: velella-sh/offing@v0.1.2
         with:
           upload-report: "false"
 ```
@@ -165,9 +165,9 @@ Use `--format teams` with a Teams workflow URL, or `--format webhook` with any e
 The [v1 contract](spec/action/v1.md) defines every input and output, the exit
 status, the permissions each feature needs, and which files are written or
 uploaded. The contract version describes the interface. Git refs in the
-examples select published releases. The examples below use `v0.1.1`, which
-uploads the JSON report by default. Releases implementing the v1 contract
-keep it on the runner unless you set `upload-report: true`.
+examples select release tags. Starting with `v0.1.2`, the Action keeps the JSON
+report on the runner unless you set `upload-report: true`. Version `v0.1.1`
+uploads the report by default.
 
 The job summary shows how many findings there are per severity, the ten most severe findings with their location and a link to the evidence each one cites, the age of the lifecycle data, and a warning when the data is stale. When there are more than ten findings, it says how many more there are; the JSON report artifact lists them all.
 
@@ -187,7 +187,7 @@ The outputs describe the findings that remain after baseline comparison, so a la
 The scan step must pass for the steps after it to run, so this example sets `fail-on-severity: none` and leaves the decision to the later steps:
 
 ```yaml
-- uses: velella-sh/offing@v0.1.1
+- uses: velella-sh/offing@v0.1.2
   id: offing
   with:
     fail-on-severity: none
@@ -211,7 +211,7 @@ Monorepos should not need one job per package. Set `paths` to a multi-line list 
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.1
+- uses: velella-sh/offing@v0.1.2
   with:
     paths: |
       packages/*
@@ -291,7 +291,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ github.event.issue.number }}/head
-      - uses: velella-sh/offing@v0.1.1
+      - uses: velella-sh/offing@v0.1.2
         with:
           commands: "true"
 ```
@@ -330,7 +330,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.1
+      - uses: velella-sh/offing@v0.1.2
         with:
           tracking-issue: "true"
           fail-on-severity: none # the issue is the signal; do not fail the schedule
@@ -349,7 +349,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects, so fetch their history
-  - uses: velella-sh/offing@v0.1.1
+  - uses: velella-sh/offing@v0.1.2
     with:
       mode: diff
 ```
@@ -370,7 +370,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects
-  - uses: velella-sh/offing@v0.1.1
+  - uses: velella-sh/offing@v0.1.2
     with:
       mode: diff
       suggest-fixes: "true"
@@ -442,7 +442,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.1
+      - uses: velella-sh/offing@v0.1.2
         id: scan
         with:
           upload-badge: true
@@ -502,7 +502,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: velella-sh/offing@v0.1.1
+  - uses: velella-sh/offing@v0.1.2
     with:
       upload-sarif: true
 ```
