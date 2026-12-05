@@ -32,10 +32,8 @@ When the weekly check finds a listing whose shown version differs from `server.j
 
 ## GitHub repository metadata
 
-On 2026-11-28 UTC, the [repository About section](https://github.com/velella-sh/offing) showed `Local-first end-of-life and deprecation scanner. See what's in the offing. Fix it before it lands.` The public topics included `end-of-life`, `deprecation`, `mcp`, `ai-agents` and `github-actions`.
-
-The [maintainer decision](https://github.com/velella-sh/org/blob/c23e4c2f20189061c2059e08369ad1c83eb737b7/offing/DECISIONS.md#L11) contains the approved About text.
+The [repository About section](https://github.com/velella-sh/offing) uses the description approved in the [maintainer decision](https://github.com/velella-sh/org/blob/c23e4c2f20189061c2059e08369ad1c83eb737b7/offing/DECISIONS.md#L11).
 
 > Finds deprecated and end-of-life runtimes, packages and GitHub Actions, with a source for every finding. Runs locally, in CI, or inside your coding agent.
 
-[#139](https://github.com/velella-sh/offing/issues/139) tracks matching the repository About setting to that text.
+The public topics include `end-of-life`, `deprecation`, `mcp`, `ai-agents` and `github-actions`.
