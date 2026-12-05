@@ -104,6 +104,9 @@ defaults:
   - path: ""
     values:
       image: /assets/og/default.svg
+  - path: leaderboard
+    values:
+      image: ""
   - path: fa
     values:
       lang: fa
@@ -112,6 +115,7 @@ defaults:
     values:
       lang: fa
       dir: rtl
+social: {}
 theme:
   name: "@velella/lateen"
   options:

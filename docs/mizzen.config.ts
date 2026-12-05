@@ -80,6 +80,61 @@ function leaderboardRow({ identity, arm, fixture, attempts, completedOutputs, ou
   };
 }
 
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function leaderboardRowPage(
+  row: ReturnType<typeof leaderboardRow>,
+  indexPage: { readonly url: string; readonly source: unknown },
+  pin: Leaderboard["pin"],
+) {
+  const { id, fields } = row;
+  const baseUrl = indexPage.url;
+  const title = `${fields.agent} (${fields.setup})`;
+  const rate = fields.ratePercent === null ? "No scored outputs" : `${fields.ratePercent}% staleness`;
+  const description = `${rate} (${fields.stale}/${fields.completed} scored outputs, 95% CI ${fields.interval}).`;
+  const anchor = `#result-${id}`;
+  const backUrl = `${baseUrl}${anchor}`;
+  const markdown = [
+    `# ${title}`,
+    "",
+    description,
+    "",
+    `- Attempts: ${fields.attempts}`,
+    `- Scored outputs: ${fields.completed}`,
+    `- With findings: ${fields.stale}`,
+    `- 95% Wilson interval: ${fields.interval}`,
+    `- Scoring date: \`${pin.asOf}\` (Offing \`${pin.offingCommit}\`, Ebb \`${pin.ebbVersion}\`)`,
+    "",
+    `[View row on the leaderboard](${backUrl})`,
+  ].join("\n");
+  const html = [
+    `<h1>${escapeHtml(title)}</h1>`,
+    `<p>${escapeHtml(description)}</p>`,
+    `<ul>`,
+    `<li>Attempts: ${fields.attempts}</li>`,
+    `<li>Scored outputs: ${fields.completed}</li>`,
+    `<li>With findings: ${fields.stale}</li>`,
+    `<li>95% Wilson interval: ${escapeHtml(fields.interval)}</li>`,
+    `<li>Scoring date: <code>${escapeHtml(pin.asOf)}</code> (Offing <code>${escapeHtml(pin.offingCommit)}</code>, Ebb <code>${escapeHtml(pin.ebbVersion)}</code>)</li>`,
+    `</ul>`,
+    `<p><a href="${escapeHtml(backUrl)}">View row on the leaderboard</a></p>`,
+  ].join("\n");
+  return {
+    url: `${baseUrl}result-${id}/`,
+    source: indexPage.source,
+    frontMatter: { title, description, layout: "doc" },
+    title,
+    lang: "en",
+    dir: "ltr",
+    headings: [],
+    html,
+    markdown,
+    kind: "doc",
+  };
+}
+
 let measured: ReturnType<typeof measuredLeaderboard> | undefined;
 const leaderboard = {
   name: "offing-agent-leaderboard",
@@ -94,11 +149,23 @@ const leaderboard = {
       `The scoring date is \`${asOf}\`. The run pins Offing \`${offingCommit}\` and Ebb \`${ebbVersion}\` (\`${ebbDigest}\`). [Recorded run inputs](${recordedEvidence})`,
     );
   },
-  async model<T extends { readonly collections: Readonly<Record<string, unknown>> }>(site: T) {
+  async model<
+    T extends {
+      readonly collections: Readonly<Record<string, unknown>>;
+      readonly pages: readonly { readonly url: string; readonly source: unknown }[];
+    },
+  >(site: T) {
     const data = await (measured ??= measuredLeaderboard());
     if (data === undefined) return site;
-    const collection = { name: leaderboardName, source: leaderboardSource, records: data.arms.map(leaderboardRow) };
-    return { ...site, collections: { ...site.collections, [leaderboardName]: collection } };
+    const records = data.arms.map(leaderboardRow);
+    const collection = { name: leaderboardName, source: leaderboardSource, records };
+    const indexPage = site.pages.find(({ url }) => url.endsWith("/leaderboard/"));
+    const rowPages = indexPage ? records.map((row) => leaderboardRowPage(row, indexPage, data.pin)) : [];
+    return {
+      ...site,
+      collections: { ...site.collections, [leaderboardName]: collection },
+      pages: [...site.pages, ...rowPages],
+    };
   },
 };
 
