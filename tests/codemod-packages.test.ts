@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { after, test, type TestContext } from "node:test";
+import { promisify } from "node:util";
 
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { builtInDetectors } from "../src/detectors/index.js";
@@ -23,10 +25,22 @@ async function withSyntheticRanges(
   const npm = validateRegistryV2(structuredClone(read("registry/npm.json")));
   const python = validateRegistryV2(structuredClone(read("registry/python.json")));
   const boom = npm.rules.find(({ id }) => id === "npm.package.boom.deprecated");
+  const nodeSassDep = npm.rules.find(({ id }) => id === "npm.package.node-sass.deprecated");
+  const nodeSassEol = npm.rules.find(({ id }) => id === "npm.package.node-sass.eol");
   const sklearn = python.rules.find(({ id }) => id === "python.package.sklearn.deprecated");
+  const pep8 = python.rules.find(({ id }) => id === "python.package.pep8.deprecated");
+  const distribute = python.rules.find(({ id }) => id === "python.package.distribute.deprecated");
+  const imagej = python.rules.find(({ id }) => id === "python.package.imagej.deprecated");
+  const agentops = python.rules.find(({ id }) => id === "python.package.agentops-toolkit.eol");
   assert.ok(boom?.replacements?.[0] && sklearn?.replacements?.[0]);
   boom.replacements[0].vers = npmVers;
+  if (nodeSassDep?.replacements?.[0]) nodeSassDep.replacements[0].vers = npmVers;
+  if (nodeSassEol?.replacements?.[0]) nodeSassEol.replacements[0].vers = npmVers;
   sklearn.replacements[0].vers = pythonVers;
+  if (pep8?.replacements?.[0]) pep8.replacements[0].vers = pythonVers;
+  if (distribute?.replacements?.[0]) distribute.replacements[0].vers = pythonVers;
+  if (imagej?.replacements?.[0]) imagej.replacements[0].vers = pythonVers;
+  if (agentops?.replacements?.[0]) agentops.replacements[0].vers = pythonVers;
   t.mock.method(active, "readSync", (path: string) => {
     if (path === "registry/npm.json") return npm;
     if (path === "registry/python.json") return python;
@@ -139,4 +153,99 @@ test("acc-replacements: unsafe declaration shapes and collisions report a refusa
     assert.deepEqual(plan.patches, []);
     assert.ok(plan.refusals.some(({ reason }) => expected.test(reason)));
   }
+});
+
+const exec = promisify(execFile);
+
+test("acc-replacements: registered npm and PyPI codemods rewrite imports and deduplicate overlapping rules", async (t) => {
+  await withSyntheticRanges(t);
+  const root = await repository({
+    "package.json": `${JSON.stringify({
+      name: "sample",
+      dependencies: {
+        "babel-eslint": "^10.1.0",
+        "node-sass": "^9.0.0",
+        "rollup-plugin-terser": "^7.0.2",
+        "rollup-plugin-babel": "^4.4.0",
+        "i18next-parser": "^5.0.0",
+        "@hapi/joi": "^17.1.1",
+        jade: "^1.11.0",
+        "node-pre-gyp": "^0.17.0",
+        "@humanwhocodes/config-array": "^0.13.0",
+        "@humanwhocodes/object-schema": "^2.0.3",
+      },
+    })}\n`,
+    "app.js": `${[
+      'const parser = require("babel-eslint");',
+      'const sass = require("node-sass");',
+      'import terser from "rollup-plugin-terser";',
+      'import babel from "rollup-plugin-babel";',
+      'import { transform } from "i18next-parser";',
+      'const Joi = require("@hapi/joi");',
+      'const jade = require("jade");',
+      'const preGyp = require("node-pre-gyp");',
+      'import { ConfigArray } from "@humanwhocodes/config-array";',
+      'import { ObjectSchema } from "@humanwhocodes/object-schema";',
+    ].join("\n")}\n`,
+    "requirements.txt": "pep8==1.7.1\ndistribute==0.7.3\nimagej==1.0.0\nagentops-toolkit==0.1.0\n",
+    "check.py": "import pep8\nimport pep8 as p\nfrom pep8 import StyleGuide\nimport imagej\n",
+  });
+  const plan = await fix(root);
+  assert.deepEqual(
+    plan.patches.map(({ path }) => path),
+    ["app.js", "check.py", "package.json", "requirements.txt"],
+  );
+  await applyPatches(root, plan.patches);
+  const app = await readFile(join(root, "app.js"), "utf8");
+  for (const successor of [
+    "@babel/eslint-parser",
+    "sass",
+    "@rollup/plugin-terser",
+    "@rollup/plugin-babel",
+    "i18next-cli",
+    "joi",
+    "pug",
+    "@mapbox/node-pre-gyp",
+    "@eslint/config-array",
+    "@eslint/object-schema",
+  ]) {
+    assert.ok(app.includes(`"${successor}"`), `expected ${successor} in app.js`);
+  }
+  assert.equal(
+    await readFile(join(root, "check.py"), "utf8"),
+    "import pycodestyle as pep8\nimport pycodestyle as p\nfrom pycodestyle import StyleGuide\nimport imagej\n",
+  );
+  const reqs = await readFile(join(root, "requirements.txt"), "utf8");
+  assert.equal(reqs, "pycodestyle==1.2.3\nsetuptools==1.2.3\npyimagej==1.2.3\nagentops-accelerator==1.2.3\n");
+  assert.match(await readFile(join(root, "package.json"), "utf8"), /"sass":"\^10\.0\.0"/);
+});
+
+test("acc-replacements: offing fix --dry-run prints the replacement diff without modifying files", async () => {
+  const before = 'const Boom = require("boom");\n';
+  const manifestBefore = '{"name":"sample","dependencies":{"boom":"^3.2.2"}}\n';
+  const root = await repository({ "package.json": manifestBefore, "index.js": before });
+  const cli = resolve("dist/src/cli.js");
+  const { stdout, stderr } = await exec(process.execPath, [cli, "fix", root, "--dry-run", "--data-version", "bundled"]);
+  assert.match(stdout, /^--- a\/index\.js/m);
+  assert.match(stdout, /^\-const Boom = require\("boom"\);/m);
+  assert.match(stdout, /^\+const Boom = require\("@hapi\/boom"\);/m);
+  assert.match(stderr, /1 patch printed; nothing was written/);
+  assert.equal(await readFile(join(root, "index.js"), "utf8"), before);
+  assert.equal(await readFile(join(root, "package.json"), "utf8"), manifestBefore);
+
+  const { stdout: jsonOut } = await exec(process.execPath, [
+    cli,
+    "fix",
+    root,
+    "--dry-run",
+    "--json",
+    "--data-version",
+    "bundled",
+  ]);
+  const report = JSON.parse(jsonOut) as { patches: Array<{ path: string }>; refusals: Array<{ path: string }> };
+  assert.deepEqual(
+    report.patches.map(({ path }) => path),
+    ["index.js"],
+  );
+  assert.ok(report.refusals.some(({ path }) => path === "package.json"));
 });

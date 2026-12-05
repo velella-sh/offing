@@ -14,20 +14,38 @@ const compatibleRules = [
   "npm.package.sntp.deprecated",
   "npm.package.koa-router.deprecated",
   "npm.package.sourcemap-codec.deprecated",
+  "npm.package.babel-eslint.deprecated",
+  "npm.package.node-sass.deprecated",
+  "npm.package.node-sass.eol",
+  "npm.package.rollup-plugin-terser.deprecated",
+  "npm.package.rollup-plugin-babel.deprecated",
+  "npm.package.i18next-parser.deprecated",
+  "npm.package.hapi.joi.deprecated",
+  "npm.package.jade.deprecated",
+  "npm.package.node-pre-gyp.deprecated",
+  "npm.package.humanwhocodes-config-array.deprecated",
+  "npm.package.humanwhocodes-object-schema.deprecated",
 ];
 
+const pythonImportRules = ["python.package.pep8.deprecated"];
+
 /** Compatibility was reviewed against the bundled pair. A downloaded rule may remove or supersede it. */
-async function compatibleRenames(activeRules: readonly RegistryV2Rule[]): Promise<ReadonlyMap<string, PackageRename>> {
-  const { rules } = await import("@velella/ebb/data/npm");
+async function compatibleRenames(
+  activeRules: readonly RegistryV2Rule[],
+  ecosystem: "npm" | "pypi" = "npm",
+  ids: readonly string[] = compatibleRules,
+): Promise<ReadonlyMap<string, PackageRename>> {
+  const { rules } =
+    ecosystem === "npm" ? await import("@velella/ebb/data/npm") : await import("@velella/ebb/data/python");
   const renames = new Map<string, PackageRename>();
-  for (const id of compatibleRules) {
+  for (const id of ids) {
     const reviewed = standaloneSuccessor(
       rules.find((rule) => rule.id === id),
-      "npm",
+      ecosystem,
     );
     const active = standaloneSuccessor(
       activeRules.find((rule) => rule.id === id),
-      "npm",
+      ecosystem,
     );
     if (active && active.from === reviewed?.from && active.to === reviewed.to) renames.set(id, active);
   }
@@ -57,9 +75,16 @@ export const renameCodemodsFixer = defineCodemod({
   async plan(result, refuse) {
     if (result.findings.length === 0) return [];
     const npm = result.findings.some(({ ruleId }) => ruleId.startsWith("npm.package."));
+    const hasPep8 = result.findings.some(({ ruleId }) => pythonImportRules.includes(ruleId));
     const rules = npm ? validateRegistryV2(await loadDataFile("registry/npm.json")).rules : [];
-    const renames = npm ? await compatibleRenames(rules) : new Map<string, PackageRename>();
-    const compatible = result.findings.filter(({ ruleId }) => compatibleRules.includes(ruleId));
+    const pyRules = hasPep8 ? validateRegistryV2(await loadDataFile("registry/python.json")).rules : [];
+    const renames = new Map<string, PackageRename>([
+      ...(npm ? await compatibleRenames(rules, "npm", compatibleRules) : []),
+      ...(hasPep8 ? await compatibleRenames(pyRules, "pypi", pythonImportRules) : []),
+    ]);
+    const compatible = result.findings.filter(
+      ({ ruleId }) => compatibleRules.includes(ruleId) || pythonImportRules.includes(ruleId),
+    );
     const { edits, tracked } = renameTargets(compatible, renames, refuse);
     const patches: FilePatch[] = [];
     const originals = new Map<string, string[]>();
@@ -170,14 +195,29 @@ function refuseUnrenamed(
   }
 }
 
-/** Replaces only the quoted module specifier at the observed column. */
+/** Replaces only the quoted module specifier at the observed column, or a reviewed Python import. */
 function renameSpecifier(line: string, [column, { from, to }]: [number, PackageRename]): string {
   const start = column - 1;
   const finish = start + from.length;
   const quote = line[start - 1];
-  if (quote !== '"' && quote !== "'" && quote !== "`") return line;
+  if (quote !== '"' && quote !== "'" && quote !== "`") {
+    return from === "pep8" ? renamePythonImport(line, start, finish, from, to) : line;
+  }
   if (line.slice(start, finish) !== from || line[finish] !== quote) return line;
   return line.slice(0, start) + to + line.slice(finish);
+}
+
+function renamePythonImport(line: string, start: number, finish: number, from: string, to: string): string {
+  if (line.slice(start, finish) !== from) return line;
+  const prefix = line.slice(0, start).trimEnd();
+  if (prefix === "from" && (line[finish] === "." || line[finish] === " " || line[finish] === "\t")) {
+    return line.slice(0, start) + to + line.slice(finish);
+  }
+  if (prefix !== "import") return line;
+  if (line.slice(finish).startsWith(" as ")) return line.slice(0, start) + to + line.slice(finish);
+  return finish === line.length || /^[\s#]/.test(line[finish] ?? "")
+    ? `${line.slice(0, start)}${to} as ${from}${line.slice(finish)}`
+    : line;
 }
 
 /** Why no import specifier was renamed: a subpath import names the package but is not the package itself. */

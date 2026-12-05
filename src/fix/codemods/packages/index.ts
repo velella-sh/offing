@@ -90,19 +90,31 @@ async function subpathRefusal(root: string, from: string): Promise<string | unde
   return undefined;
 }
 
-async function reviewedPython(): Promise<PackageRename | undefined> {
+const reviewedPythonRules = [
+  "python.package.sklearn.deprecated",
+  "python.package.distribute.deprecated",
+  "python.package.pep8.deprecated",
+  "python.package.imagej.deprecated",
+  "python.package.agentops-toolkit.eol",
+];
+
+async function reviewedPython(): Promise<ReadonlyMap<string, PackageRename>> {
   const { rules } = await import("@velella/ebb/data/python");
-  // Ebb's migration explicitly says that only the distribution changes and existing imports still use sklearn.
-  return standaloneSuccessor(
-    rules.find(({ id }) => id === "python.package.sklearn.deprecated"),
-    "pypi",
-  );
+  const renames = new Map<string, PackageRename>();
+  for (const id of reviewedPythonRules) {
+    const candidate = standaloneSuccessor(
+      rules.find((rule) => rule.id === id),
+      "pypi",
+    );
+    if (candidate) renames.set(id, candidate);
+  }
+  return renames;
 }
 
 interface Context {
   npm: ReadonlyMap<string, PackageRename>;
   skippedImports: ReadonlySet<string>;
-  python: PackageRename | undefined;
+  python: ReadonlyMap<string, PackageRename>;
 }
 
 async function editsFor(
@@ -115,7 +127,7 @@ async function editsFor(
   const { from, to, vers } = candidate;
   if (!vers) return "The Ebb rule does not name a successor version range.";
   if (finding.dependencyPath) return "The deprecated package is transitive.";
-  const reviewed = format === "npm" ? context.npm.get(finding.ruleId) : context.python;
+  const reviewed = format === "npm" ? context.npm.get(finding.ruleId) : context.python.get(finding.ruleId);
   if (reviewed?.from !== from || reviewed.to !== to || context.skippedImports.has(finding.id)) {
     return "The Ebb successor needs a manual migration before the dependency can be replaced.";
   }
@@ -132,6 +144,25 @@ async function editsFor(
   return subpath ?? { before: source.text, edits };
 }
 
+function buildManifestPatch(
+  path: string,
+  { before, edits, findings, changed }: { before: string; edits: Edit[]; findings: Finding[]; changed: boolean },
+  refuse: Refuse | undefined,
+): FilePatch[] {
+  if (changed) {
+    for (const finding of findings) refuse?.(finding, "The dependency manifest changed during planning.");
+    return [];
+  }
+  const deduped = uniqueEdits(edits);
+  if (deduped.some((edit, index) => (deduped[index - 1]?.end ?? 0) > edit.start)) {
+    for (const finding of findings)
+      refuse?.(finding, "Overlapping successor declarations prevent an unambiguous swap.");
+    return [];
+  }
+  const patch = patchFor(path, before, deduped, true);
+  return patch ? [patch] : [];
+}
+
 export async function planManifestReplacements(
   result: ScanResult,
   npmRules: readonly RegistryV2Rule[],
@@ -141,7 +172,8 @@ export async function planManifestReplacements(
 ): Promise<FilePatch[]> {
   const hasPython = result.findings.some(({ ruleId }) => ruleId.startsWith("python.package."));
   const pythonRules = hasPython ? validateRegistryV2(await loadDataFile("registry/python.json")).rules : [];
-  const context = { npm, skippedImports, python: hasPython ? await reviewedPython() : undefined };
+  const python = hasPython ? await reviewedPython() : new Map<string, PackageRename>();
+  const context = { npm, skippedImports, python };
   const manifestEdits = new Map<string, { before: string; edits: Edit[]; findings: Finding[]; changed: boolean }>();
   for (const finding of result.findings) {
     const path = finding.location.path;
@@ -164,18 +196,16 @@ export async function planManifestReplacements(
     group.findings.push(finding);
     manifestEdits.set(path, group);
   }
-  return [...manifestEdits].flatMap(([path, { before, edits, findings, changed }]) => {
-    if (changed) {
-      for (const finding of findings) refuse?.(finding, "The dependency manifest changed during planning.");
-      return [];
-    }
-    edits.sort((a, b) => a.start - b.start);
-    if (edits.some((edit, index) => (edits[index - 1]?.end ?? 0) > edit.start)) {
-      for (const finding of findings)
-        refuse?.(finding, "Overlapping successor declarations prevent an unambiguous swap.");
-      return [];
-    }
-    const patch = patchFor(path, before, edits, true);
-    return patch ? [patch] : [];
-  });
+  return [...manifestEdits].flatMap(([path, group]) => buildManifestPatch(path, group, refuse));
+}
+
+function uniqueEdits(edits: Edit[]): Edit[] {
+  const sorted = [...edits].sort((a, b) => a.start - b.start || a.end - b.end);
+  return sorted.filter(
+    (edit, index) =>
+      index === 0 ||
+      sorted[index - 1]?.start !== edit.start ||
+      sorted[index - 1]?.end !== edit.end ||
+      sorted[index - 1]?.replacement !== edit.replacement,
+  );
 }
