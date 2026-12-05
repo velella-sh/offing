@@ -17,7 +17,15 @@ const routes = {
     "forecast and plan across repositories": "launch/every-repository-at-once/",
     "preview and review a lifecycle fix pull request": "launch/fix-it-in-one-pull-request/",
   },
-  "launch/fix-it-in-one-pull-request/": { "Scheduled fix PR guide": "FIX_PR/" },
+  "launch/fix-it-in-one-pull-request/": {
+    "Scheduled fix PR guide": "FIX_PR/",
+    "example receipt": "FIX_PR/#example-receipt-from-a-sandbox-run",
+  },
+  "launch/prove-what-you-ship/": {
+    "Alpine 3.18 sample SBOM": "ATTESTATION/#generate-at-build-time",
+    "release gate examples": "RELEASE_GATE/",
+    "attestation reference": "ATTESTATION/",
+  },
   "launch/every-repository-at-once/": {
     "Fleet guide": "FLEET/",
     "Fleet forecast guide": "FLEET_FORECAST/",
@@ -27,6 +35,8 @@ const routes = {
 const pages = [
   "launch/README.md",
   "launch/FAQ.md",
+  "launch/offing-and-ebb.md",
+  "launch/screenshots.md",
   "launch/let-autopilot-do-the-upgrade.md",
   "launch/every-repository-at-once.md",
   "launch/fix-it-in-one-pull-request.md",
@@ -35,6 +45,14 @@ const pages = [
   "FLEET.md",
   "FLEET_FORECAST.md",
   "CAMPAIGNS.md",
+  "ATTESTATION.md",
+  "RELEASE_GATE.md",
+];
+const navigationRoutes = [
+  "launch/offing-and-ebb/",
+  "launch/screenshots/",
+  "launch/fix-it-in-one-pull-request/",
+  "launch/every-repository-at-once/",
 ];
 
 test("the built launch FAQ, index and guides link to existing site routes", async (t) => {
@@ -57,6 +75,8 @@ test("the built launch FAQ, index and guides link to existing site routes", asyn
     await mkdir(dirname(join(source, page)), { recursive: true });
     await copyFile(join("docs", page), join(source, page));
   }
+  await mkdir(join(source, "_data"));
+  await copyFile("docs/_data/navigation.yml", join(source, "_data/navigation.yml"));
   const config = { title: "Offing", base: "/offing", url: new URL(siteUrl).origin };
   await writeFile(join(source, "mizzen.yml"), JSON.stringify(config));
   await promisify(execFile)(
@@ -66,6 +86,7 @@ test("the built launch FAQ, index and guides link to existing site routes", asyn
   );
 
   await checkBuiltRoutes(out);
+  await checkLaunchNavigation(out);
 
   const campaign = join(out, "CAMPAIGNS", "index.html");
   const html = await readFile(campaign, "utf8");
@@ -86,5 +107,15 @@ async function checkBuiltRoutes(out: string): Promise<void> {
       const destination = await readFile(join(out, page, "index.html"), "utf8");
       if (fragment) assert.ok(destination.includes(`id="${fragment}"`), target);
     }
+  }
+}
+
+async function checkLaunchNavigation(out: string): Promise<void> {
+  const html = await readFile(join(out, "launch", "index.html"), "utf8");
+  const navigation = html.match(/<nav\b[^>]* class="sidebar-nav"[^>]*>([\s\S]+?)<\/nav>/u)?.[1];
+  assert.ok(navigation, "the launch page renders the site navigation");
+  for (const route of navigationRoutes) {
+    assert.ok(navigation.includes(`href="/offing/${route}"`), `navigation links ${route}`);
+    await access(join(out, route, "index.html"));
   }
 }
