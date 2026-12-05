@@ -49,7 +49,7 @@ test("launch drafts use the headline and controls from the recorded live guardra
   const rate = `${((denied / risky.length) * 100).toFixed(1)}%`;
   const riskyClaim = `${denied} of ${risky.length} requested risky edits (${rate})`;
   const cleanClaim = `${cleanDenials} of ${clean.length} clean controls`;
-  for (const draft of ["show-hn.md", "reddit-devops.md", "social.md", "newsletters.md", "FAQ-answers.md"]) {
+  for (const draft of ["show-hn.md", "reddit-devops.md", "social.md", "newsletters.md", "faq-answers.md"]) {
     const content = (await readFile(join(root, "docs/launch", draft), "utf8")).replace(/\s+/gu, " ");
     assert.ok(content.includes(riskyClaim), `${draft} must include the recorded denial count and rate`);
     assert.ok(content.includes(cleanClaim), `${draft} must include the recorded clean controls`);

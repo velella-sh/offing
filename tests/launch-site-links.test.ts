@@ -43,7 +43,7 @@ const routes = {
 const pages = [
   "launch/README.md",
   "launch/FAQ.md",
-  "launch/FAQ-answers.md",
+  "launch/faq-answers.md",
   "launch/offing-and-ebb.md",
   "launch/screenshots.md",
   "launch/let-autopilot-do-the-upgrade.md",
