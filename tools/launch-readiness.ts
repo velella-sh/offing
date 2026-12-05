@@ -13,6 +13,7 @@ import {
   p0Issues,
   publishedRelease,
   readAdoption,
+  readinessFetch,
   releaseCommit,
   releaseScorecard,
   releaseUrl,
@@ -221,7 +222,8 @@ async function main(args: string[]) {
   const { out, ...input } = options(args);
   const date = new Date().toISOString().slice(0, 10);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  const report = await collectReadiness({ ...input, date, commit }, fetch, "metrics");
+  const fetcher = readinessFetch(fetch, process.env.OFFING_READINESS_GITHUB_TOKEN);
+  const report = await collectReadiness({ ...input, date, commit }, fetcher, "metrics");
   await mkdir(out, { recursive: true });
   await Promise.all([
     nodeFileSystem.writeTextAtomically(join(out, `${date}.json`), `${JSON.stringify(report, null, 2)}\n`),

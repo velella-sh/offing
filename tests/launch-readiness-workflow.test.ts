@@ -20,7 +20,7 @@ test("uses weekly and published-release routes and isolates the verify-only work
     workflow.jobs["update-issue"]?.if ?? "",
     /event_name == 'schedule' \|\| needs\.collect\.outputs\.published == 'true'/,
   );
-  assert.deepEqual(workflow.jobs.collect?.permissions, { actions: "read", contents: "read" });
+  assert.deepEqual(workflow.jobs.collect?.permissions, { actions: "read", contents: "read", issues: "read" });
   assert.deepEqual(workflow.jobs["update-issue"]?.permissions, { contents: "read", issues: "write" });
   const reusable = await readFile(".github/workflows/launch-readiness-report.yml", "utf8");
   assert.match(reusable, /path: metrics\/launch-readiness\//);
