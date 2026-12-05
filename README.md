@@ -46,9 +46,9 @@ The dependency guard stops a dry-run install of deprecated `request@2.88.2` befo
 - [GitHub Action (`velella-sh/offing@v0.1.1`)](https://velella.sh/offing/GITHUB_ACTION/), [versioned Action contract](https://velella.sh/offing/spec/action/v1/), and [onboarding App](https://velella.sh/offing/ONBOARDING_APP/).
 - [Validation](https://velella.sh/offing/VALIDATION/), [roadmap](https://velella.sh/offing/ROADMAP/) and [architecture](https://velella.sh/offing/ARCHITECTURE/).
 
-**Fix evaluation, November 28, 2026.** [50 of 60 pinned repositories were measured, and workflow validation stayed green in all 45 GitHub Actions fixer cases](https://github.com/velella-sh/offing/blob/main/benchmarks/fix-evals/results/2026-11-28/report.json). [See per-fixer and agent results](https://velella.sh/offing/fix-evals/).
+**Fix evaluation.** [On November 28, 2026, Offing measured 50 of 60 pinned repositories, and workflow validation stayed green in all 45 GitHub Actions fixer cases](https://velella.sh/offing/fix-evals/). [Raw run report](https://github.com/velella-sh/offing/blob/main/benchmarks/fix-evals/results/2026-11-28/report.json).
 
-**State of EOL 2027.** The study analyzed 1,000 of 1,000 pinned public GitHub repositories and found at least one runtime past end of life in 383 of the 1,000 successful scans. [Read the report, methodology, and evidence gaps](https://velella.sh/offing/reports/state-of-eol-2027/).
+**[State of EOL 2027.](https://velella.sh/offing/reports/state-of-eol-2027/)** The study [analyzed 1,000 of 1,000 pinned public GitHub repositories and found at least one runtime past end of life in 383 of the 1,000 successful scans](https://velella.sh/offing/reports/state-of-eol-2027/#lifecycle-findings).
 
 With Offing built from this checkout, run these commands from the repository you want to assess.
 
