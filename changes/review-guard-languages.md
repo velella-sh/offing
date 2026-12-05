@@ -1,1 +1,0 @@
-- Check changed Go, Java and C# source lines for deprecated and removed APIs in GitHub Action diff reviews.

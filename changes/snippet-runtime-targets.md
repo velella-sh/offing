@@ -1,1 +1,0 @@
-- Let snippet checks compare Go, Java, and C# lifecycle findings with explicitly supplied project runtime evidence.

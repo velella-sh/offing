@@ -1,1 +1,0 @@
-- Register reviewed npm and PyPI package replacement codemods and document dry-run diffs in `docs/CODEMODS.md`.
