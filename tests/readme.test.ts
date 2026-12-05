@@ -23,6 +23,7 @@ function isEvidenceLink(target: string): boolean {
   const page = target.slice(SITE_URL.length).split("#", 1)[0];
   return (
     /^\/(?:dashboard|compare)(?:\/[a-z0-9-]+)?\/$/u.test(page ?? "") ||
+    /^\/leaderboard\/result-[a-f0-9]{16}\/$/u.test(page ?? "") ||
     ["/COMPARISON/", "/leaderboard/", "/fix-evals/", "/reports/state-of-eol-2027/"].includes(page ?? "")
   );
 }
@@ -47,9 +48,13 @@ test("the README links its quantitative claims directly to published evidence", 
 test("README claim checks distinguish evidence links from nearby links and literal examples", () => {
   const claim = "The blind set found 2,807 comparable pairs in agreement";
   const source = `${SITE_URL}/compare/#measured-results`;
+  const leaderboardClaim = "The cohort found a stale choice in 1 of 5 scored outputs";
+  const leaderboardRow = `${SITE_URL}/leaderboard/result-0123456789abcdef/`;
   const examples =
     "Run Node.js 22 with `offing check pkg:npm/request@2.88.2 --horizon 90`.\n```sh\nnode --version 22\n```";
   assert.deepEqual(unsourcedNumbers(`${examples}\n[${claim}](${source}).`), []);
+  assert.deepEqual(unsourcedNumbers(`[${leaderboardClaim}](${leaderboardRow}).`), []);
+  assert.equal(unsourcedNumbers(`[${leaderboardClaim}](${SITE_URL}/leaderboard/other/).`).length, 1);
   assert.equal(unsourcedNumbers(`${claim}. [Measured results](${source}).`).length, 1);
   assert.equal(unsourcedNumbers(`[${claim}](${SITE_URL}/QUICKSTART/).`).length, 1);
   assert.equal(unsourcedNumbers(`[${claim}](https://example.com/offing/compare/).`).length, 1);
