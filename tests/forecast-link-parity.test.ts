@@ -146,7 +146,7 @@ test("acc-forecast-link compares the same supported files on all 20 pinned publi
   const pins: PinnedRepository[] = JSON.parse(await readFile(join(fixtureDir, "parity-pins.json"), "utf8"));
   assert.equal(pins.length, 20);
   assert.equal(new Set(pins.map(({ repository }) => repository)).size, 20);
-  const data = await loadForecastData((file) => readFile(join("dist/forecast-web", file)));
+  const data = await loadForecastData((file) => readFile(join("docs/forecast", file)));
   assert.equal(data.version, forecastDataRelease.version);
   for (const { repository, commit } of pins) {
     assert.match(commit, /^[a-f\d]{40}$/);

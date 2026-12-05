@@ -3,8 +3,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { predictEol } from "@velella/ebb/predict";
+import { isDatedEnd, predictEol, predictions } from "@velella/ebb/predict";
 import { validateRegistryV2 } from "@velella/ebb/registry";
+import { rulesFor } from "@velella/ebb/rules-for";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
 import { renderForecastIcs } from "../src/forecast-ics.js";
@@ -12,10 +13,24 @@ import { forecastDataRelease, loadForecastData, verifyBundle } from "../src/fore
 import type { ForecastData } from "../src/forecast-tool/data.js";
 import { contractVersion, inputs, maxInputBytes, name, recordsSchema, run, tool } from "../src/forecast-tool.js";
 import { runForecastTool, toForecastRecords } from "../src/forecast-tool/records.js";
-import { browserPrediction } from "../src/forecast-tool/predictions.js";
+import { browserPrediction, type BrowserPrediction } from "../src/forecast-tool/predictions.js";
 import { createReport, createRepositoryReport } from "../src/forecast-tool/report.js";
 import { reportPrediction } from "../src/predicted/presentation.js";
-import { projectPredictions } from "../web/forecast/predictions.js";
+
+function projectPredictions(identities: readonly string[]): BrowserPrediction[] {
+  return [...new Set(identities)].flatMap((identity) => {
+    const datedRanges = rulesFor(identity)
+      .filter(isDatedEnd)
+      .map(({ vers }) => vers);
+    return predictions(identity).map((prediction) => ({
+      identity,
+      datedRanges,
+      lineVers: prediction.lineVers,
+      asOf: prediction.dataVersion.replaceAll(".", "-"),
+      estimate: reportPrediction(prediction),
+    }));
+  });
+}
 
 const readJson = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 const [schema, installed] = await Promise.all([

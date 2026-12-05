@@ -430,7 +430,7 @@ test("acc-state-of-eol builds the real report collection and accessible chart wi
   const selection = await readCohort(defaultCohort);
   const pins = new Map(selection.repositories.map(({ repository, commit }) => [repository, commit]));
   const links = [
-    ...gallery.matchAll(/href="https:\/\/velella\.sh\/offing\/forecast-web\/app\/#([^"]+)"[^>]*>([^<]+)<\/a>/g),
+    ...gallery.matchAll(/href="https:\/\/velella\.sh\/offing\/forecast\/app\/#([^"]+)"[^>]*>([^<]+)<\/a>/g),
   ];
   assert.equal(links.length, 50);
   assert.equal(new Set(links.map(([, , label]) => label)).size, 50);

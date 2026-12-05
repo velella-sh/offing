@@ -269,6 +269,7 @@ redirects:
   /detectors/terraform.html: /detectors/terraform/
   /differential-report.html: /differential-report/
   /fa/QUICKSTART.html: /fa/QUICKSTART/
+  /forecast-web/app/: /forecast/app/
   /generated-files.html: /generated-files/
   /guides/agent-dependency-guard.html: /guides/agent-dependency-guard/
   /i18n/fa/QUICKSTART.html: /i18n/fa/QUICKSTART/

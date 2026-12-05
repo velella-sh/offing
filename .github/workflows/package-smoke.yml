@@ -820,6 +820,7 @@ jobs:
           evidence="$RUNNER_TEMP/campaign-demo-browser"
           node dist/tools/build-dashboard-data.js --today run-date
           node dist/tools/build-campaign-demo.js
+          node dist/tools/build-forecast-island.js
           "$tools/node_modules/.bin/mizzen" build docs --theme "$tools/node_modules/@velella/lateen" --out "$site/offing" --workers auto
           mkdir "$evidence"
           docker run --rm --platform linux/amd64 --network none --shm-size=1g --workdir /repo \

@@ -229,18 +229,18 @@ jobs:
           else
             npm run check
           fi
-      - name: Check forecast web size and browser privacy
+      - name: Check forecast island size and browser privacy
         if: matrix.node == 24 && matrix.shard == 0
         env:
           OFFING_FORECAST_BROWSER: "1"
         run: |
-          npm run build:forecast-web
+          npm run build:forecast-island
+          npm ci --prefix .github/site-tools --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
-          npm run test:forecast-web
+          npm run test:forecast-island
       - name: acc-forecast-island (Mizzen tool contract)
         if: matrix.node == 24 && matrix.shard == 0
         run: |
-          npm ci --prefix .github/site-tools --no-audit --no-fund
           bash .github/scripts/check-forecast-island.sh
       - name: Check committed agent leaderboard data
         if: matrix.node == 24 && matrix.shard == 0
@@ -625,6 +625,8 @@ jobs:
         run: node dist/tools/build-data-api.js
       - name: Build Campaign Board demo data
         run: node dist/tools/build-campaign-demo.js
+      - name: Build forecast island assets
+        run: node dist/tools/build-forecast-island.js
       - name: Install the site tools
         run: |
           mkdir "$RUNNER_TEMP/site-tools"
