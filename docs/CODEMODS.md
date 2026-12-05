@@ -30,8 +30,33 @@ blocks the swap because the fixer cannot resolve the successor's dependency grap
 names the lockfile. Hashed, generated, included, or constrained requirements also need manual review.
 
 Ebb 0.2.1 supplies npm successor ranges for `natives` and two Nuxt 2 tooling packages, which require
-application changes before the manifest can be swapped, and supplies no versioned PyPI successors. The
-import-only rewrites for the five reviewed npm successors still work independently.
+application changes before the manifest can be swapped, and supplies no versioned PyPI successors.
+
+| npm import | Reviewed successor |
+| --- | --- |
+| `boom` | `@hapi/boom` |
+| `cryptiles` | `@hapi/cryptiles` |
+| `koa-router` | `@koa/router` |
+| `sntp` | `@hapi/sntp` |
+| `sourcemap-codec` | `@jridgewell/sourcemap-codec` |
+
+Offing v0.1.1 can preview these import rewrites. Try the `boom` rewrite in a disposable directory.
+
+```bash
+example=$(mktemp -d)
+printf '%s\n' '{"dependencies":{"boom":"^3.2.2"}}' > "$example/package.json"
+printf '%s\n' 'const Boom = require("boom");' > "$example/index.cjs"
+offing fix "$example" --dry-run --data-version bundled
+```
+
+The diff changes the import to `require("@hapi/boom")`. The dry run leaves both files untouched, and
+the proposed patch contains only `index.cjs`. Review the successor version and dependency setup before
+applying the import patch. A build from this checkout also explains the missing successor range in
+`offing fix "$example" --dry-run --json --data-version bundled` under `refusals`.
+
+When adding a replacement, record the successor and supported range in Ebb with evidence. Review
+import compatibility before enabling an automatic rewrite, then verify the exact diff and refusal
+cases with the `acc-replacements` tests.
 
 ## Dockerfile legacy syntax
 
