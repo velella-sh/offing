@@ -55,6 +55,25 @@ function checkUnsignedAttestation() {
   assert.match(result.stdout, /alpine@3\.18[^\n]*: 1 days? left/u);
 }
 
+function checkFixPreview() {
+  const project = join(root, "fix-guide");
+  mkdirSync(project);
+  const dockerfile = join(project, "Dockerfile");
+  const original = 'FROM node:24\nMAINTAINER Example Team\nENV MESSAGE hello "world"\n';
+  writeFileSync(dockerfile, original);
+  const preview = run(project, ["fix", ".", "--dry-run"]).stdout;
+  assert.match(preview, /^\+LABEL org\.opencontainers\.image\.authors="Example Team"$/mu);
+  const plan = JSON.parse(run(project, ["fix", ".", "--dry-run", "--json"]).stdout);
+  assert.equal(plan.schemaVersion, "offing.fix.v1");
+  assert.equal(plan.patches.length, 1);
+  assert.equal(plan.refusals.length, 1);
+  assert.equal(plan.refusals[0].path, "Dockerfile");
+  assert.equal(plan.refusals[0].line, 3);
+  assert.match(plan.refusals[0].reason, /value contains a quote/u);
+  assert.equal(readFileSync(dockerfile, "utf8"), original);
+  console.log("acc-launch-docs: packed fix preview showed a patch and a refusal without changing the source");
+}
+
 function checkRecordedFleet() {
   const project = join(root, "fleet-guide");
   const fixture = "tests/fixtures/campaign-20";
@@ -110,6 +129,7 @@ function checkReadmeQuickstart() {
 
 try {
   checkReadmeQuickstart();
+  checkFixPreview();
   const forecast = join(root, "forecast");
   cpSync(new URL("../../examples/forecast/actions-before/", import.meta.url), forecast, { recursive: true });
   const output = run(forecast, ["forecast", ".", "--as-of", "2026-08-01", "--months", "3"]).stdout;
