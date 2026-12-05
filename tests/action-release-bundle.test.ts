@@ -16,6 +16,7 @@ interface Step {
   run?: string;
   uses?: string;
   if?: string;
+  "continue-on-error"?: boolean;
   with?: Record<string, unknown>;
   env?: Record<string, string>;
 }
@@ -61,6 +62,19 @@ test("the Release workflow builds the Action bundle only when main gains a versi
     /git ls-remote --tags .*"refs\/tags\/v\$version"/,
     "a version that is already tagged is left alone",
   );
+});
+
+test("the release candidate passes fresh consumer verification before upload", () => {
+  const { steps } = candidate.jobs.pack;
+  const pack = steps.findIndex(({ run }) => run?.includes("npm pack "));
+  const smoke = steps.findIndex(({ run }) => run?.includes(".github/scripts/check-release-candidate-consumer.sh"));
+  const upload = steps.findIndex(({ with: inputs }) => inputs?.name === "first-minute-candidate");
+  assert.ok(pack >= 0 && pack < smoke && smoke < upload);
+  assert.equal(steps[smoke]?.if, undefined);
+  assert.equal(steps[smoke]?.["continue-on-error"], undefined);
+  assert.match(steps[smoke]?.run ?? "", /"\$RUNNER_TEMP"\/offing-candidate\/\*\.tgz$/u);
+  assert.equal(steps[upload]?.if, undefined);
+  assert.equal(steps[upload]?.with?.path, "${{ runner.temp }}/offing-candidate/*.tgz");
 });
 
 test("the publish guard accepts only the release branch tip that adds the bundle", async (t) => {
