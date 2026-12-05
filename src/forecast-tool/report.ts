@@ -5,16 +5,16 @@ import { versContains } from "@velella/ebb/vers";
 import { installedPythonRule } from "../detectors/github-actions-runtime.js";
 import { matchingRuntimeRules, runtimeRuleContext } from "../detectors/npm/runtime-rules.js";
 import type { UnclassifiedReference } from "../domain.js";
+import type { ForecastPrediction } from "../predicted/presentation.js";
 import { buildForecastReport } from "../forecast-core.js";
 import { parseNpm } from "./parse-lock.js";
 import { parsePyproject, parseRequirements } from "./parse-python.js";
 import { parseWorkflow } from "./parse-workflow.js";
 import type { ForecastData } from "./data.js";
+import { browserPrediction, readPredictionInputs } from "./predictions.js";
 import type { Reference } from "./references.js";
 
-function readReferences(contents: string, data: ForecastData, path?: string): Reference[] {
-  const text = contents.replace(/^\uFEFF/, "");
-  if (!text.trim()) throw new Error("Choose a file or paste its contents.");
+function readStandardReferences(text: string, data: ForecastData, path?: string): Reference[] {
   if (/(?:^|\/)requirements\.txt$/i.test(path ?? "")) return parseRequirements(text, path);
   if (/\.json$/i.test(path ?? "") || /^\s*\{/.test(text)) return parseNpm(text, path);
   if (/\.toml$/i.test(path ?? "") || /^\s*\[(?:project|build-system|tool\.)/m.test(text)) {
@@ -23,6 +23,16 @@ function readReferences(contents: string, data: ForecastData, path?: string): Re
   if (/\.ya?ml$/i.test(path ?? "") || /^jobs\s*:/m.test(text)) return parseWorkflow(text, path, data.actionVersions);
   if (!path || /\.txt$/i.test(path)) return parseRequirements(text, path);
   throw new Error("Choose a supported npm, Python or GitHub Actions file.");
+}
+
+function readReferences(contents: string, data: ForecastData, path?: string): Reference[] {
+  const text = contents.replace(/^\uFEFF/, "");
+  if (!text.trim()) throw new Error("Choose a file or paste its contents.");
+  if (path && data.predictions?.length) {
+    const runtime = readPredictionInputs(text, path);
+    if (runtime) return runtime;
+  }
+  return readStandardReferences(text, data, path);
 }
 
 function matchingRules(
@@ -54,6 +64,17 @@ function matchingRules(
   return rules.filter((rule) => versContains(rule.vers, version));
 }
 
+function indexRules(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
+  const indexed = new Map<string, RegistryV2Rule[]>();
+  for (const rule of rules) {
+    if (rule.usage?.length) continue;
+    const entries = indexed.get(rule.purl) ?? [];
+    entries.push(rule);
+    indexed.set(rule.purl, entries);
+  }
+  return indexed;
+}
+
 function reportFromReferences(
   references: Reference[],
   data: ForecastData,
@@ -61,20 +82,17 @@ function reportFromReferences(
   root: string,
   limit = Infinity,
 ) {
-  const indexed = new Map<string, RegistryV2Rule[]>();
-  for (const rule of data.rules) {
-    if (rule.usage?.length) continue;
-    const entries = indexed.get(rule.purl) ?? [];
-    entries.push(rule);
-    indexed.set(rule.purl, entries);
-  }
-
+  const indexed = indexRules(data.rules);
+  const predictions = new Map<string, ForecastPrediction>();
   const findings: LifecycleFinding[] = [];
   const replacements: Array<{ id: string; replacement?: string }> = [];
   const noData: UnclassifiedReference[] = [];
   for (const { purl, version, location, runtime } of references) {
+    const estimate = version && browserPrediction(data.predictions ?? [], purl, version, today);
+    if (estimate) predictions.set(estimate.purl, estimate);
     const rules = indexed.get(purl);
     if (!rules || !version) {
+      if (estimate) continue;
       noData.push({
         component: purl,
         reference: version ? `${purl}@${version}` : purl,
@@ -92,7 +110,16 @@ function reportFromReferences(
       if (rule.replacement) replacements.push({ id, replacement: rule.replacement });
     }
   }
-  const forecast = buildForecastReport({ root, findings }, data.rules, today, 12, noData);
+  const forecast = buildForecastReport(
+    { root, findings },
+    data.rules,
+    today,
+    12,
+    noData,
+    [...predictions.values()].sort(
+      (left, right) => left.date.localeCompare(right.date) || left.purl.localeCompare(right.purl),
+    ),
+  );
   return { forecast, replacements, checked: references.length };
 }
 

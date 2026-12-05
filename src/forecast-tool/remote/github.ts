@@ -1,4 +1,5 @@
 import type { ForecastSkippedFile } from "../../forecast-tool-types.js";
+import { isPredictionInput } from "../predictions.js";
 import { isRecord } from "../references.js";
 import { gitBlobSha, readBounded } from "./body.js";
 import { parseGitHubForecastInput } from "./input.js";
@@ -35,11 +36,18 @@ function safePath(path: string): boolean {
   return path.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
 }
 
-function asCandidate(entry: unknown): TreeFile | ForecastSkippedFile | undefined {
+function supportedPath(path: string, includePredictionInputs: boolean): boolean {
+  return (
+    safePath(path) &&
+    (manifest.test(path) || workflow.test(path) || (includePredictionInputs && isPredictionInput(path)))
+  );
+}
+
+function asCandidate(entry: unknown, includePredictionInputs: boolean): TreeFile | ForecastSkippedFile | undefined {
   if (!isRecord(entry)) return;
   const { path, size, sha, mode, type } = entry;
   if (type !== "blob" || (mode !== "100644" && mode !== "100755")) return;
-  if (typeof path !== "string" || !safePath(path) || !(manifest.test(path) || workflow.test(path))) return;
+  if (typeof path !== "string" || !supportedPath(path, includePredictionInputs)) return;
   if (
     typeof size !== "number" ||
     !Number.isSafeInteger(size) ||
@@ -52,14 +60,14 @@ function asCandidate(entry: unknown): TreeFile | ForecastSkippedFile | undefined
   return { path, size, sha };
 }
 
-function selectFiles(tree: unknown) {
+function selectFiles(tree: unknown, includePredictionInputs: boolean) {
   if (!isRecord(tree) || !Array.isArray(tree.tree) || typeof tree.truncated !== "boolean") {
     throw new Error("GitHub returned an invalid repository tree.");
   }
   if (tree.truncated) throw new Error("GitHub truncated the repository tree. Choose a smaller repository or ref.");
   const candidates = new Map<string, TreeFile | ForecastSkippedFile>();
   for (const entry of tree.tree) {
-    const file = asCandidate(entry);
+    const file = asCandidate(entry, includePredictionInputs);
     if (!file) continue;
     if (candidates.has(file.path)) throw new Error("GitHub returned a duplicate repository path.");
     candidates.set(file.path, file);
@@ -174,6 +182,7 @@ export async function readGitHubForecastFiles(
   input: { kind: "url"; value: string },
   fetchPublic: typeof fetch,
   signal?: AbortSignal,
+  includePredictionInputs = false,
 ) {
   signal?.throwIfAborted();
   const { owner, repo, ref } = parseGitHubForecastInput(input.value);
@@ -182,7 +191,7 @@ export async function readGitHubForecastFiles(
   const response = await get(fetchPublic, url, signal);
   const tree = parseTree(await readBounded(response, maxTreeBytes, "GitHub repository tree"));
   const files: ForecastFile[] = [];
-  const { selected, skipped, omitted } = selectFiles(tree);
+  const { selected, skipped, omitted } = selectFiles(tree, includePredictionInputs);
   for (const file of selected) {
     const read = await readFile(fetchPublic, `${owner}/${repo}/${encodedRef}`, file, signal);
     if ("reason" in read) skipped.push(read);

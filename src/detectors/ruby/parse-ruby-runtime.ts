@@ -26,7 +26,7 @@ export const PINNED_RUBY_VERSION = /^(?:ruby-)?[1-9][0-9]*\.[0-9]+(?:\.[0-9]+)*(
  * with no supported version, more than one version, or an unsupported line returns nothing.
  */
 export function parseRubyVersion(contents: string): RubyRuntimeDeclaration[] {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
 
   const declarations: RubyRuntimeDeclaration[] = [];
   for (const [index, rawLine] of contents.split(/\r?\n/).entries()) {

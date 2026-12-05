@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
+import { predictEol } from "@velella/ebb/predict";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
@@ -11,7 +12,10 @@ import { forecastDataRelease, loadForecastData, verifyBundle } from "../src/fore
 import type { ForecastData } from "../src/forecast-tool/data.js";
 import { contractVersion, inputs, maxInputBytes, name, recordsSchema, run, tool } from "../src/forecast-tool.js";
 import { runForecastTool, toForecastRecords } from "../src/forecast-tool/records.js";
-import { createReport } from "../src/forecast-tool/report.js";
+import { browserPrediction } from "../src/forecast-tool/predictions.js";
+import { createReport, createRepositoryReport } from "../src/forecast-tool/report.js";
+import { reportPrediction } from "../src/predicted/presentation.js";
+import { projectPredictions } from "../web/forecast/predictions.js";
 
 const readJson = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 const [schema, installed] = await Promise.all([
@@ -94,6 +98,63 @@ test("projects browser file and paste fixtures into the same dated buckets, data
     );
     assert.deepEqual(toForecastRecords(fileReport, data.version), result, path);
   }
+});
+
+test("acc-predicted-eol matches the Ebb API at published runtime boundaries", () => {
+  const cases = [
+    ["pkg:generic/golang", ["1.25.0", "1.25.99", "1.26", "1.26.0", "1.26.99", "1.27.0", "1.28.0"]],
+    ["pkg:generic/ruby", ["3.3.0", "3.3.99", "3.4.0", "3.4.99", "3.5.0", "4.0.0", "4.1.0"]],
+    ["pkg:generic/rust", ["1.99.0", "1.99.99", "1.100.0", "1.100.1", "1.101.0"]],
+  ] as const;
+  const projected = projectPredictions(cases.map(([identity]) => identity));
+  assert.ok(projected.length > 0);
+  for (const [identity, versions] of cases) {
+    for (const version of versions) {
+      const prediction = predictEol(identity, version);
+      assert.deepEqual(
+        browserPrediction(projected, identity, version, "2026-12-05"),
+        prediction ? reportPrediction(prediction) : undefined,
+        `${identity}@${version}`,
+      );
+    }
+  }
+  assert.equal(browserPrediction(projected, "pkg:generic/golang", "1.26.0", "2026-11-27"), undefined);
+  const go = projected.find(({ estimate }) => estimate.purl === "pkg:generic/golang@1.26");
+  assert.ok(go);
+  // A dated patch can overlap a modeled line without superseding the entire line.
+  const narrowerDatedRange = { ...go, datedRanges: [...go.datedRanges, "vers:golang/=1.26.2"] };
+  assert.ok(browserPrediction([narrowerDatedRange], go.identity, "1.26.1", "2026-12-05"));
+  assert.equal(browserPrediction([narrowerDatedRange], go.identity, "1.26.2", "2026-12-05"), undefined);
+});
+
+test("acc-predicted-eol emits schema-valid advisory page data and preserves the no-table record bytes", () => {
+  const files = [
+    { path: "go.mod", contents: "module example.com/forecast\n\ngo 1.26.0\n" },
+    { path: "go.work", contents: "go 1.26.0\n" },
+    { path: "rust-toolchain.toml", contents: '[toolchain]\nchannel = "1.100.0"\n' },
+    { path: ".ruby-version", contents: "3.4.0\n" },
+    { path: "web/package.json", contents: '{"dependencies":{"next":"15.0.0"}}' },
+  ];
+  const asOf = "2026-12-05";
+  const records = (release: ForecastData, inputs = files) => {
+    const { report, read, skipped } = createRepositoryReport(inputs, release, asOf, "github/example/repo");
+    return toForecastRecords(report, release.version, { read, skipped, omitted: 0 });
+  };
+  const withData = records({
+    ...data,
+    predictions: projectPredictions(["pkg:generic/golang", "pkg:generic/ruby", "pkg:generic/rust"]),
+  });
+  const expected = withData.records.flatMap((entry) => (entry.kind === "time-bucket" ? (entry.predictions ?? []) : []));
+  assert.deepEqual(
+    expected.map(({ purl }) => purl),
+    ["pkg:generic/rust@1.100", "pkg:generic/golang@1.26"],
+  );
+  assert.ok(matchesSchema(withData), JSON.stringify(matchesSchema.errors));
+  assert.match(withData.records.find((entry) => entry.kind === "downloadable-file")?.content ?? "", /STATUS:TENTATIVE/);
+  const previous = records(data, files.slice(-1));
+  const noTable = records({ ...data, predictions: [] }, files.slice(-1));
+  assert.equal(JSON.stringify(noTable), JSON.stringify(previous));
+  assert.ok(!JSON.stringify(noTable).includes('"predictions"'));
 });
 
 test("keeps rule sources and no-data evidence distinct and rejects malformed records", () => {

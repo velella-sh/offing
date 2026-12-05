@@ -106,8 +106,14 @@ export async function prepareGitHubForecast(
   loadData: () => Promise<ForecastData>,
   today: string,
   signal: AbortSignal,
+  includePredictionInputs = false,
 ) {
-  const { files, skipped, omitted } = await readGitHubForecastFiles({ kind: "url", value }, fetchPublic, signal);
+  const { files, skipped, omitted } = await readGitHubForecastFiles(
+    { kind: "url", value },
+    fetchPublic,
+    signal,
+    includePredictionInputs,
+  );
   signal.throwIfAborted();
   if (!files.length && !skipped.length) return undefined;
   const data = await loadData();
