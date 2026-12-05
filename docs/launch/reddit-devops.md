@@ -1,114 +1,47 @@
 ---
-title: r/devops draft
+title: Reddit author notes
 ---
 
-# r/devops
+# Reddit author notes
 
-r/devops is a text-first subreddit. Use a self-post, disclose that you maintain
-the project, and check the current rules on self-promotion before submitting. The
-draft is written for platform and DevOps readers rather than for application
-developers.
+## r/devops weekly thread
 
-## Post
+Use the latest moderator-posted Weekly Self Promotion Thread and identify
+yourself as the maintainer. Open with a CI operation, such as deciding which
+existing findings should have an owner and expiry before gating new ones.
+[Example moderator thread](https://www.reddit.com/r/devops/comments/1y921o7/weekly_self_promotion_thread/)
 
-- **Subreddit:** r/devops
-- **Title:** `Offing: offline lifecycle checks for CI, with a baseline and a severity gate`
-- **Flair:** use the channel's current tools or projects flair if one is
-  required.
-- **Media to attach:** `../assets/screenshots/job-summary.webp` and
-  `../assets/screenshots/pr-comment.webp`. Reddit does not resolve repository
-  relative paths, so upload the files from
-  [screenshots.md](screenshots.md) instead of pasting the path.
+- Show the checkout runtime deadline and its workflow location. Explain that
+  the forecast tells the team when to migrate, while the Action can report
+  new findings at a configurable severity.
+  [Forecast example](forecast-in-30-seconds.md) · [Action configuration](../GITHUB_ACTION.md)
+- For a separate local check, point to the published terminal guard recording.
+  It shows a deprecated npm package refused before npm starts.
+  [Guard example](guard-in-one-command.md)
+- Benchmark evidence, if it comes up in the thread. Offing’s hooks denied
+  **153 of 160 requested risky edits (95.6%)** and blocked **0 of 40 clean
+  controls** in recorded Codex and Cursor runs. The benchmark fixes the
+  tasks and the model per host. Published `0.1.1` project hooks give after-edit
+  feedback. The benchmark exercises pre-write hooks from source.
+  [Pinned method and data](https://github.com/velella-sh/offing/blob/0558ad6638bbfab5dad2fbf4e12d040c57f9ff2a/docs/BENCHMARKS.md#agent-guardrail-benchmark)
+- Invite discussion about treating missing evidence as unknown or setting a
+  review date on accepted findings.
 
-```markdown
-I maintain Offing, an open-source CLI that finds end-of-life runtimes,
-deprecated packages, and retired GitHub Actions in a repository, and shows the
-exact file and line for each one.
+## r/programming technical write-up
 
-The operational problem: a base image, runtime, or Action gets retired, and the
-build breaks or a review finds it months later. Update bots tell you that a
-newer version exists; they do not tell you which removal affects this
-repository, where the affected API is used, or what evidence supports the
-claim.
+Use these facts to write an original technical explanation in your own words.
+Check the current rules and share it only if the explanation fits the forum.
+Moderators restrict LLM-related topics and generated text, so keep the topic
+on the detector’s implementation.
+[Moderator rules announcement](https://www.reddit.com/r/programming/comments/1tlh5aj/announcement_weve_updated_the_rules_and_april_is/)
 
-Offing scans the checkout locally. It reads manifests, lockfiles, workflow
-files, and runtime pins; a scan makes no network requests, needs no token, and
-never executes repository code. Each finding carries severity, the location, a
-replacement, an authoritative source, and migration context.
-
-For CI:
-
-- The GitHub Action writes annotations, a job summary, an optional pull request
-  comment, and optional SARIF for code scanning, then enforces a severity gate.
-- The GitLab CI/CD component writes a JSON report and a Code Quality report and
-  uses the same gate inputs.
-- A baseline accepts existing findings with an owner, reason, and expiry, so the
-  gate fires on new findings, not the ones you accepted.
-- Output formats include text, JSON, compact, SARIF, HTML, and Code Quality.
-
-A minimal GitHub Actions step:
-
-    - uses: actions/checkout@v7
-    - uses: velella-sh/offing@v0.1.1
-      with:
-        baseline: .offing-baseline.json
-        fail-on-severity: high
-
-Use the current release tag from the repository; v0.7.1 is the version
-documented in the Action guide at the time this draft was written.
-
-Run it locally first:
-
-    npx @velella/offing scan .
-    npx @velella/offing baseline .
-
-It requires Node.js 22 or newer. Coverage is deliberately uneven and marked in
-the compatibility matrix: Node.js, npm, Python, and GitHub Actions are
-Supported, while containers, Kubernetes, the JVM, .NET, Go, Rust, Ruby, PHP,
-Terraform, and others are Beta or Experimental. A package with no rule is
-reported as no-data, not as safe.
-
-It is not a vulnerability scanner and does not replace Renovate or Dependabot.
-It does not open migration pull requests or run migration commands. `offing
-fix` prints deterministic patches, writes only when you ask for a local branch,
-and never guesses a deprecation without a published source.
-
-If you run dependency policy across many repositories, what would you need
-before putting this in a required check? I am especially interested in
-false-positive boundaries, baseline expiry policy, and how you route findings to
-owners.
-
-Repository: https://github.com/velella-sh/offing
-Docs: https://velella.sh/offing/
-```
-
-## First comment
-
-Use the first comment for the screenshots and for the limits, so the post stays
-readable.
-
-```markdown
-Two captures from the GitHub Action, both from the deliberately outdated demo
-project:
-
-- Job summary: `../assets/screenshots/job-summary.webp`
-- Pull request comment: `../assets/screenshots/pr-comment.webp`
-
-The screenshots show example findings from `examples/demo`, not a real
-customer. Counts can differ from a current scan because the bundled rules
-change between releases.
-
-Things it intentionally does not do: scan for CVEs, replace an update bot,
-change code without an explicit command, or claim coverage of an ecosystem
-without a reviewed rule.
-```
-
-## Notes
-
-- Lead with the operational problem, not the feature list. The draft does that;
-  keep the order.
-- If someone asks for a detector for their stack, point at the
-  [compatibility matrix](../COMPATIBILITY.md) and ask for the declaration forms
-  they actually use. Do not promise a date.
-- [VALIDATION.md](../VALIDATION.md) has the public corpus method if the thread
-  questions precision.
+- Open with a parser question. How can a tool match an Action’s bundled runtime
+  to a dated rule from the literal `uses:` declaration in YAML?
+- Walk through `uses: actions/checkout@v4` on line 7 of the example workflow.
+  The rule for `pkg:github/actions/checkout` covers versions below 5.0.0.
+  Explain how parsing retains the location so the forecast can show the
+  September 23, 2026 deadline and rule ID beside the declaration.
+  [Runnable example](forecast-in-30-seconds.md) · [Exact rule reference](https://velella.sh/offing/rules/github-actions.checkout.node20.html)
+- Explain the limits of static evidence, including declarations whose version
+  cannot be resolved and ecosystems with incomplete lifecycle coverage.
+  [Compatibility and coverage](../COMPATIBILITY.md)
