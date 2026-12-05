@@ -1,5 +1,6 @@
 import { commands } from "./commands/index.generated.js";
 import type { CliCommand } from "./commands/types.js";
+import { predictionConfidenceValues } from "./domain.js";
 
 export const completionShells = ["bash", "zsh", "fish"] as const;
 export type CompletionShell = (typeof completionShells)[number];
@@ -13,6 +14,7 @@ interface CommandSpec {
 }
 
 const severities = "info low medium high critical none";
+const confidences = predictionConfidenceValues.join(" ");
 const globalFlags = ["--help", "--version"];
 const formats = "text json sarif rdjson compact html mermaid";
 
@@ -115,6 +117,7 @@ _offing() {
   case "$prev" in
     --format) COMPREPLY=($(compgen -W "${formats}" -- "$cur")); return ;;
     --fail-on) COMPREPLY=($(compgen -W "${severities}" -- "$cur")); return ;;
+    --min-confidence) COMPREPLY=($(compgen -W "${confidences}" -- "$cur")); return ;;
     --on-expired) COMPREPLY=($(compgen -W "resurface fail" -- "$cur")); return ;;
     --file|--output|--baseline|--all|--before|--svg) COMPREPLY=($(compgen -f -- "$cur")); return ;;
   esac
@@ -153,6 +156,7 @@ _offing() {
   case "$words[CURRENT-1]" in
     --format) compadd ${formats}; return ;;
     --fail-on) compadd ${severities}; return ;;
+    --min-confidence) compadd ${confidences}; return ;;
     --on-expired) compadd resurface fail; return ;;
     --file|--output|--baseline|--all|--before|--svg) _files; return ;;
   esac
@@ -178,6 +182,7 @@ const fish = (): string => {
     `complete -c offing -n '__fish_seen_subcommand_from scan check' -l fail-on -x -a '${severities}'`,
     `complete -c offing -n '__fish_seen_subcommand_from scan' -l format -x -a '${formats}'`,
     `complete -c offing -n '__fish_seen_subcommand_from forecast' -l format -x -a '${formats}'`,
+    `complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -x -a '${confidences}'`,
     `complete -c offing -n '__fish_seen_subcommand_from scan' -l on-expired -x -a 'resurface fail'`,
     ...COMMANDS.flatMap(({ name, flags }) =>
       flags
@@ -185,6 +190,7 @@ const fish = (): string => {
           (flag) =>
             !(flag === "--fail-on" && (name === "scan" || name === "check")) &&
             !(flag === "--format" && name === "scan") &&
+            !(flag === "--min-confidence" && name === "forecast") &&
             !(flag === "--on-expired" && name === "scan"),
         )
         .map((flag) => `complete -c offing -n '__fish_seen_subcommand_from ${name}' -l ${flag.slice(2)}`),

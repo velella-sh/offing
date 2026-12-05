@@ -157,7 +157,7 @@ function positionalWords(args: readonly string[]): string[] {
   for (let index = 1; index < args.length; index += 1) {
     const argument = args[index];
     if (!argument) continue;
-    if (valueOptions.has(argument)) {
+    if (valueOptions.has(argument) || (args[0] === "forecast" && argument === "--min-confidence")) {
       index += 1;
     } else if (args[0] === "forecast" && argument === "--ics" && optionalFileOperand(args[index + 1])) {
       index += 1;

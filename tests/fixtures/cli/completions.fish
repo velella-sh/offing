@@ -73,6 +73,7 @@ complete -c offing -n '__fish_seen_subcommand_from proof' -a 'verify'
 complete -c offing -n '__fish_seen_subcommand_from scan check' -l fail-on -x -a 'info low medium high critical none'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l format -x -a 'text json sarif rdjson compact html mermaid'
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l format -x -a 'text json sarif rdjson compact html mermaid'
+complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -x -a 'low medium high'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l on-expired -x -a 'resurface fail'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l demo
 complete -c offing -n '__fish_seen_subcommand_from scan' -l sbom
@@ -105,6 +106,7 @@ complete -c offing -n '__fish_seen_subcommand_from forecast' -l ics
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l force
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l target
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l effort
+complete -c offing -n '__fish_seen_subcommand_from forecast' -l no-predicted
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l fleet
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l by
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l card

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -285,4 +286,104 @@ test("acc-predicted-eol keeps the previous shape before the model snapshot and w
     assert.ok(output.buckets.every((bucket) => !Object.hasOwn(bucket, "predictions")));
     await checkForecast(output);
   }
+});
+
+async function predictionFilterForecast(root: string, ...flags: string[]): Promise<RepositoryForecast> {
+  const args = [
+    "forecast",
+    ...flags,
+    root,
+    "--as-of",
+    "2026-12-01",
+    "--months",
+    "24",
+    "--data-version",
+    "bundled",
+    "--json",
+  ];
+  const packedCli = process.env.OFFING_FORECAST_TEST_CLI;
+  if (packedCli !== undefined) {
+    return JSON.parse(execFileSync(process.execPath, [packedCli, ...args], { encoding: "utf8" }));
+  }
+  const result = await runCli(args);
+  assert.equal(result.code, 0, result.stderr);
+  return JSON.parse(result.stdout);
+}
+
+test("acc-predicted-eol filters estimates while preserving announced deadlines", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-forecast-filter-"));
+  roots.push(root);
+  await Promise.all([
+    writeFile(join(root, "go.mod"), "module example.com/forecast\n\ngo 1.26.0\n"),
+    writeFile(join(root, ".ruby-version"), "3.4.0\n"),
+    writeFile(join(root, "package.json"), JSON.stringify({ engines: { node: "22" } })),
+  ]);
+  const all = await predictionFilterForecast(root);
+  const low = await predictionFilterForecast(root, "--min-confidence", "low");
+  const medium = await predictionFilterForecast(root, "--min-confidence=medium");
+  const high = await predictionFilterForecast(root, "--min-confidence", "high");
+  const hidden = await predictionFilterForecast(root, "--no-predicted");
+  assert.deepEqual(await predictionFilterForecast(root, "--no-predicted", "--min-confidence=medium"), hidden);
+  assert.deepEqual(low, all);
+  assert.deepEqual(
+    all.predictions?.map(({ confidence }) => confidence),
+    ["medium", "low"],
+  );
+  assert.deepEqual(
+    medium.predictions,
+    all.predictions?.filter(({ confidence }) => confidence === "medium"),
+  );
+  assert.ok(all.buckets.some(({ events }) => events.some(({ ruleId }) => ruleId === "nodejs.runtime.eol-22")));
+  for (const forecast of [medium, high, hidden]) {
+    await checkForecast(forecast);
+    assert.deepEqual(forecast.groups, all.groups);
+    assert.deepEqual(
+      forecast.buckets.map(({ events }) => events),
+      all.buckets.map(({ events }) => events),
+    );
+    assert.equal(forecast.total, all.total);
+    assert.equal(forecast.affecting, all.affecting);
+    assert.deepEqual(
+      forecast.buckets.flatMap((bucket) => bucket.predictions ?? []),
+      forecast.predictions ?? [],
+    );
+  }
+  for (const forecast of [high, hidden]) {
+    assert.equal(Object.hasOwn(forecast, "predictions"), false);
+    assert.ok(forecast.buckets.every((bucket) => !Object.hasOwn(bucket, "predictions")));
+  }
+  if (process.env.OFFING_FORECAST_TEST_CLI === undefined) {
+    const text = await runCli([
+      "forecast",
+      root,
+      "--as-of",
+      "2026-12-01",
+      "--data-version",
+      "bundled",
+      "--no-predicted",
+    ]);
+    assert.equal(text.code, 0, text.stderr);
+    assert.match(text.stdout, /nodejs\.runtime\.eol-22/);
+    assert.doesNotMatch(text.stdout, /\[predicted,/);
+  }
+});
+
+test("forecast refuses malformed or unsupported prediction filter arguments", async () => {
+  for (const flags of [
+    ["--min-confidence"],
+    ["--min-confidence", "LOW"],
+    ["--min-confidence=0.5"],
+    ["--min-confidence=high", "--min-confidence", "low"],
+    ["--no-predicted=false"],
+  ]) {
+    const result = await runCli(["forecast", ".", ...flags]);
+    assert.equal(result.code, 2);
+    assert.match(result.stderr, /--min-confidence|--no-predicted/);
+  }
+  const fleet = await runCli(["forecast", "--fleet", "fleet.json", "--no-predicted"]);
+  assert.equal(fleet.code, 2);
+  assert.match(fleet.stderr, /Unknown fleet forecast option/);
+  const whatIf = await runCli(["forecast", "--target", "nodejs@22", "--min-confidence=high"]);
+  assert.equal(whatIf.code, 2);
+  assert.match(whatIf.stderr, /Unknown what-if option/);
 });

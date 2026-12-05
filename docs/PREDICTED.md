@@ -16,6 +16,9 @@ Each estimate includes its source URLs and model version. The current example an
 
 ## How to read confidence
 
+Run `offing forecast . --min-confidence medium` to keep medium and high estimates,
+or `offing forecast . --no-predicted` to hide all estimates. Both commands keep announced deadlines.
+
 | Label | Historical range coverage for the product and method |
 | --- | --- |
 | High | At least eight scored release lines and a hit rate of at least 90%. |

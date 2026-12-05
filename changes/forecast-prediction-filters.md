@@ -1,0 +1,1 @@
+- Filter repository forecast estimates with `--min-confidence` or hide them with `--no-predicted`.

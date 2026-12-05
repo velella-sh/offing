@@ -7,7 +7,12 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { declarationLine, declaredDependencies, parsePackageManifest } from "./detectors/npm/manifest.js";
 import type { PackageManifest } from "./detectors/npm/manifest.js";
-import type { ScanResult, UnclassifiedReference } from "./domain.js";
+import {
+  predictionConfidenceValues,
+  type PredictionConfidence,
+  type ScanResult,
+  type UnclassifiedReference,
+} from "./domain.js";
 import type { ScanOptions } from "./engine/index.js";
 import { sortReferences } from "./engine/resolve.js";
 import { readBoundedFile } from "./package-files.js";
@@ -76,14 +81,20 @@ export async function noDataComponents(
 }
 
 /** Add coverage information to the existing dated forecast without recomputing any events. */
-export async function buildRepositoryForecast(result: ScanResult, months: number): Promise<RepositoryForecast> {
+export async function buildRepositoryForecast(
+  result: ScanResult,
+  months: number,
+  minimum: PredictionConfidence | false = "low",
+): Promise<RepositoryForecast> {
   const rules = await repositoryForecastRules(result);
   const today = result.scannedAt.slice(0, 10);
   const [noData, predictions] = await Promise.all([
     noDataComponents(result, rules),
-    repositoryPredictions(result.root, today),
+    minimum === false ? [] : repositoryPredictions(result.root, today),
   ]);
-  return buildForecastReport(result, rules, today, months, noData, predictions);
+  const floor = minimum === false ? 0 : predictionConfidenceValues.indexOf(minimum);
+  const visible = predictions.filter(({ confidence }) => predictionConfidenceValues.indexOf(confidence) >= floor);
+  return buildForecastReport(result, rules, today, months, noData, visible);
 }
 
 /** Load the reviewed line dates for container rules omitted from Ebb's default forecast catalog. */

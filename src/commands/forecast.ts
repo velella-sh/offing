@@ -1,8 +1,10 @@
 import { link, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import process from "node:process";
+import { parseArgs } from "node:util";
 
 import { DEFAULT_FORECAST_MONTHS, MAX_FORECAST_MONTHS } from "@velella/ebb/forecast";
+import { predictionConfidenceValues, type PredictionConfidence } from "../domain.js";
 import { buildRepositoryForecast, renderForecastText, replayScanOptions } from "../forecast.js";
 import type { RepositoryForecast } from "../forecast.js";
 import { renderForecastIcs } from "../forecast-ics.js";
@@ -65,6 +67,25 @@ function forecastMonthsFailure(months: number, ctx: CommandContext): number | un
   return undefined;
 }
 
+function predictionFilter(args: string[], ctx: CommandContext): PredictionConfidence | false | number {
+  const { values } = parseArgs({
+    args,
+    options: {
+      "no-predicted": { type: "boolean" },
+      "min-confidence": { type: "string", multiple: true },
+    },
+    strict: false,
+  });
+  const hide = values["no-predicted"];
+  if (hide !== undefined && hide !== true) return ctx.fail("usage", "--no-predicted does not take a value.");
+  const minimum = values["min-confidence"];
+  const confidence = predictionConfidenceValues.find((value) => value === minimum?.[0]);
+  if (minimum !== undefined && (minimum.length !== 1 || confidence === undefined)) {
+    return ctx.fail("usage", "--min-confidence must be specified once as low, medium, or high.");
+  }
+  return hide ? false : (confidence ?? "low");
+}
+
 /** Prints the forecast in the selected mode: the SVG, the mermaid block, the timeline, JSON, or text. */
 function printForecast(forecast: RepositoryForecast, modes: ForecastModes): void {
   if (modes.svg) {
@@ -119,22 +140,26 @@ export const command = {
     "--force",
     "--target",
     "--effort",
+    "--no-predicted",
+    "--min-confidence",
     ...fleetForecastFlags,
   ],
   example: "offing forecast . --months 6",
   usage: [
-    "  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--svg [--animate] | --timeline | --json | --format mermaid]   # what reaches end of life next, by horizon",
-    "  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] --ics [file] [--force]   # export the forecast as a calendar",
+    "  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] [--svg [--animate] | --timeline | --json | --format mermaid]   # what reaches end of life next, by horizon",
+    "  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] --ics [file] [--force]   # export the forecast as a calendar",
     "  offing forecast --fleet <organization|group|fleet.json> [--as-of <YYYY-MM-DD>] [--by owner|repository | --json | --card [--theme light|dark] | --ics <dir> | --digest <dir>]",
     "  offing forecast [path] --target <runtime@version> [--target <runtime@version>] [--effort] [--format markdown|json]",
     "  offing forecast --fleet <fleet.json> --target <runtime@version> [--format markdown|json]",
   ],
   usageSlots: [13, 14],
-  run(args, ctx, readOnly = false) {
+  async run(args, ctx, readOnly = false) {
     if (args.some((arg) => arg === "--target" || arg.startsWith("--target=") || arg === "--effort"))
       return runWhatIf(args, ctx);
     const scanOptions = (state: Gated) => ({ noCache: readOnly || state.noCache });
     if (args.some((arg) => fleetForecastFlags.includes(arg.split("=")[0] ?? arg))) return runFleetForecast(args, ctx);
+    const filter = predictionFilter(args, ctx);
+    if (typeof filter === "number") return filter;
     return afterGates("forecast", args, ctx, async (state: Gated) => {
       const early = await repositoryPhase(state, ctx);
       if (early !== undefined) return early;
@@ -165,7 +190,7 @@ export const command = {
         state.pathArgument,
         asOfValue === undefined ? scanOptions(state) : replayScanOptions(asOfValue),
       );
-      const forecast = await buildRepositoryForecast(scan, months);
+      const forecast = await buildRepositoryForecast(scan, months, filter);
       if (modes.ics) {
         const calendar = renderForecastIcs(forecast, scan.findings);
         if (file !== undefined) return writeCalendar(file, calendar, force, ctx);
