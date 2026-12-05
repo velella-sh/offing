@@ -55,15 +55,17 @@ On macOS arm64 with Node.js 22.23.1 and npm 10.9.8, a clean-cache `npx` install 
 
 ### Time to the first forecast
 
-A hosted release dry run measured a candidate tarball on three pinned public repositories. Each run used a fresh npm cache and measured dependency downloads, installation, and the first forecast. The weekly run uses an exact published npm version and also measures transfer of the Offing tarball itself.
+A hosted release dry run installed the `velella-offing-0.1.1.tgz` candidate from commit `b2597c58488f` against pinned snapshots of Koa, Sample Project, and Bubble Tea. Each of the 18 samples used a fresh npm cache. The candidate came from a local tarball, so the tarball download span measures its registry dependencies. The report also records npm's full install phase, which includes downloads, and the time from the end of installation to the first forecast. [Candidate timing evidence](https://github.com/velella-sh/offing/actions/runs/47486225925)
 
 | Hosted runner | Node.js 22.23.5 | Node.js 24.22.3 |
 | --- | ---: | ---: |
-| Linux x64 | 2.687–3.249 s | 3.691–4.264 s |
-| macOS arm64 | 4.727–7.012 s | 4.279–7.011 s |
-| Windows x64 | 6.873–16.733 s | 7.369–9.430 s |
+| Linux x64 | 1.827–3.242 s | 2.473–3.047 s |
+| macOS arm64 | 4.417–5.481 s | 4.145–5.283 s |
+| Windows x64 | 6.079–7.797 s | 7.131–8.078 s |
 
-The release, dry run, and weekly benchmark require each first forecast in under 10 seconds and retain timings when a runner misses. One Windows run with Node.js 22 exceeded the budget and blocked the dry run's publish stage. The timing report separates the tarball download span, npm's full install phase (which includes downloads), and time after install. [Candidate timing evidence](https://github.com/velella-sh/offing/actions/runs/46086052323) · [Weekly First minute runs](https://github.com/velella-sh/offing/actions/workflows/first-minute.yml)
+All 18 samples passed the 10-second budget in this dry run. The same gate retains timings when a sample misses, as it did in an earlier Windows run on Node.js 22. [Earlier timing evidence](https://github.com/velella-sh/offing/actions/runs/46086052323)
+
+The weekly benchmark installs an exact published version from npm, so its tarball download span also covers Offing itself. The published `@velella/offing@0.1.1` installed on five runner pairs but its bare invocation printed no forecast. The macOS Node.js 24 job was canceled. The published first-forecast budget remains unverified. [Published 0.1.1 timing evidence](https://github.com/velella-sh/offing/actions/runs/46466927361) · [Weekly First minute runs](https://github.com/velella-sh/offing/actions/workflows/first-minute.yml)
 
 ## 2. Check one dependency before adding it
 
