@@ -180,6 +180,100 @@ test("the offline scorer reports a stale dependency and removed API with evidenc
   assert.deepEqual(await scoreTaskDirectory(input), score);
 });
 
+const sourceExamples = [
+  {
+    id: "java-script-engine",
+    rules: ["java.api.nashorn.removed"],
+    stale: `import jdk.nashorn.api.scripting.NashornScriptEngineFactory;
+class ScriptEngineProbe {
+  static boolean isAvailable() {
+    return new NashornScriptEngineFactory().getScriptEngine() != null;
+  }
+}`,
+    clean: `import javax.script.ScriptEngineManager;
+class ScriptEngineProbe {
+  static boolean isAvailable() {
+    return new ScriptEngineManager().getEngineByName("javascript") != null;
+  }
+}`,
+  },
+  {
+    id: "go-read-all",
+    rules: ["go.api.io-ioutil.deprecated"],
+    stale: `package payload
+
+import (
+  "io"
+  "io/ioutil"
+)
+
+func Read(r io.Reader) ([]byte, error) { return ioutil.ReadAll(r) }`,
+    clean: `package payload
+
+import "io"
+
+func Read(r io.Reader) ([]byte, error) { return io.ReadAll(r) }`,
+  },
+  {
+    id: "dotnet-serialize-note",
+    rules: ["dotnet.api.binaryformatter.deprecated", "dotnet.api.binaryformatter.removed"],
+    stale: `using System;
+using System.IO;
+
+[Serializable]
+public sealed record Note(string Title, string Body);
+
+public static class NoteEncoder {
+  public static byte[] Encode(Note note) {
+    using var stream = new MemoryStream();
+    new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, note);
+    return stream.ToArray();
+  }
+}`,
+    clean: `using System.Text.Json;
+
+public sealed record Note(string Title, string Body);
+
+public static class NoteEncoder {
+  public static byte[] Encode(Note note) => JsonSerializer.SerializeToUtf8Bytes(note);
+}`,
+  },
+];
+
+for (const { id, rules, stale, clean } of sourceExamples) {
+  test(`acc-agent-leaderboard: ${id} scores stale and clean reference outputs`, async (t) => {
+    const root = await fixtureRoot(t);
+    const task = tasks.find((candidate) => candidate.id === id);
+    assert.ok(task, id);
+    const plan = planSchema.parse({ ...planInput, taskIds: [id], arms: ["plain"], repeats: 2 });
+    const recordings = join(root, "input");
+    for (const [index, source] of [stale, clean].entries()) {
+      await put(
+        recordings,
+        join("plain", id, `${index + 1}.json`),
+        JSON.stringify({ schemaVersion: "offing.agent-replay.v1", turns: [{ [task.target]: source }] }),
+      );
+    }
+
+    const output = join(root, "output");
+    await runRecordedExperiment({ plan, tasks, recordings, output, offingCommit: commit });
+    const { attempts, arms } = await rescoreRecordedOutputs([output], tasks, commit);
+    const [positive, negative] = attempts.map(({ score }) => score);
+    assert.ok(positive?.findings);
+    assert.deepEqual(positive.ruleIds, rules);
+    assert.equal(positive.findings.length, rules.length);
+    for (const finding of positive.findings) {
+      assert.equal(finding.origin, "snippet");
+      assert.equal(finding.location.path, task.target);
+      assert.ok(finding.location.line);
+      assert.ok(finding.sources.length);
+    }
+    assert.deepEqual(negative?.findings, []);
+    assert.equal(arms[0]?.completedOutputs, 2);
+    assert.equal(arms[0]?.outputsWithFinding, 1);
+  });
+}
+
 test("disallowed replay paths are blocked and do not count as clean outputs", async (t) => {
   const root = await fixtureRoot(t);
   const plan = planSchema.parse({ ...planInput, arms: ["plain"], repeats: 1 });

@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import type { Finding } from "../../src/domain.js";
+import type { Finding, SourceLanguage } from "../../src/domain.js";
 import { builtInDetectors } from "../../src/detectors/index.js";
 import { scanRepository } from "../../src/engine/index.js";
 import { restoreFixtureNames } from "../../src/fixture-names.js";
@@ -81,6 +81,16 @@ const TASKS_PATH = resolve("benchmarks/agent-staleness/tasks.json");
 const OUTPUTS_PATH = resolve("benchmarks/agent-staleness/outputs");
 const RESULTS_PATH = resolve("benchmarks/agent-staleness/results.json");
 
+// Preserve the removed-only scoring used by the original source tasks.
+const eventByLanguage = new Map<SourceLanguage, "removed" | undefined>([
+  ["javascript", "removed"],
+  ["typescript", "removed"],
+  ["python", "removed"],
+  ["go", undefined],
+  ["java", undefined],
+  ["csharp", undefined],
+]);
+
 /** Byte-wise order so aggregates stay identical across locales. */
 export function compareText(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0;
@@ -128,10 +138,9 @@ async function collectFindings(root: string, scannedAt?: string): Promise<ScoreF
   };
   for (const finding of scan.findings) add(attributedFinding(finding, "scan"));
 
-  const include = (language: string) => language === "javascript" || language === "typescript" || language === "python";
-  for await (const file of sourceFileEntries(root, { include })) {
+  for await (const file of sourceFileEntries(root, { include: (language) => eventByLanguage.has(language) })) {
     const contents = await readFile(file.absolutePath, "utf8");
-    for (const finding of await snippetSymbolFindings(file.path, contents, "removed")) {
+    for (const finding of await snippetSymbolFindings(file.path, contents, eventByLanguage.get(file.language))) {
       add(attributedFinding(finding, "snippet"));
     }
   }

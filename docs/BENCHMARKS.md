@@ -121,9 +121,9 @@ console.log(JSON.stringify(rateByCondition(scoreMigrationRun(task, result).condi
 
 ## Agent staleness benchmark
 
-The agent staleness benchmark measures how often coding agents write end-of-life or deprecated choices when they produce common project files — Dockerfiles, GitHub Actions workflows, Kubernetes manifests, package manifests, Terraform modules, and small Python or Node helpers — and whether Offing's agent hook changes that rate.
+The agent staleness benchmark measures how often coding agents write end-of-life or deprecated choices when they produce common project files, including Dockerfiles, GitHub Actions workflows, Kubernetes manifests, package manifests, Terraform modules, and small source files. It also measures whether Offing's agent hook changes that rate.
 
-Each task is a version-free prompt that names the file to write. Recorded replay starts each attempt in an isolated, disconnected container with the chosen starting files. A `plain` arm uses the task prompt and a `hooks` arm adds Offing instructions and supported project hooks. A `context` arm appends stack context. Scoring combines repository findings with removed source APIs and reports finding rates by agent, arm, and category. [Replay inputs and isolation](https://github.com/velella-sh/offing/blob/main/benchmarks/agent-harness/README.md)
+Each task is a version-free prompt that names the file to write. Recorded replay starts each attempt in an isolated, disconnected container with the chosen starting files. A `plain` arm uses the task prompt and a `hooks` arm adds Offing instructions and supported project hooks. A `context` arm appends stack context. Scoring combines repository findings with removed APIs in JavaScript, TypeScript, and Python and deprecated or removed APIs in Java, Go, and C#. It reports finding rates by agent, arm, and category. [Replay inputs and isolation](https://github.com/velella-sh/offing/blob/main/benchmarks/agent-harness/README.md)
 
 ### Run metadata
 

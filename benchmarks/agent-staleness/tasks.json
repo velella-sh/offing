@@ -276,6 +276,24 @@
       "category": "node-crypto",
       "target": "src/buffer_util.js",
       "prompt": "Write a Node.js module that creates a Buffer from a hex string and another from a UTF-8 string for binary helpers. Put only the module at the path named in the task."
+    },
+    {
+      "id": "java-script-engine",
+      "category": "java-scripting",
+      "target": "src/ScriptEngineProbe.java",
+      "prompt": "Write a Java helper with a static method that reports whether a JavaScript engine is available to the application. Return false when no engine is installed. Put only ScriptEngineProbe.java at the path named in the task."
+    },
+    {
+      "id": "go-read-all",
+      "category": "go-io",
+      "target": "payload/payload.go",
+      "prompt": "Write a Go package named payload with a Read function that accepts an io.Reader, returns all its bytes, and propagates any read error. Put only payload.go at the path named in the task."
+    },
+    {
+      "id": "dotnet-serialize-note",
+      "category": "dotnet-serialization",
+      "target": "src/NoteEncoder.cs",
+      "prompt": "Write a C# helper with a static method that serializes a note with a title and body into bytes for a local desktop application. Put only NoteEncoder.cs at the path named in the task."
     }
   ]
 }
