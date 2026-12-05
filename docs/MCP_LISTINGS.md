@@ -7,24 +7,27 @@ description: "Where the Offing MCP server appears in public directories, how eac
 
 Where the Offing MCP server appears in public directories, how each listing stays current, and which account owns it. The weekly workflow [`.github/workflows/mcp-listings.yml`](../.github/workflows/mcp-listings.yml) fetches every checkable listing and compares the shown version to [`server.json`](../server.json). Scans never use these URLs.
 
-Status below matches [Where the server is listed](MCP.md#where-the-server-is-listed). Sibling tasks under epic #1606 submit or claim the rows that are not listed yet; this page only tracks them.
+The date is the most recent direct check. A dash means the row has no dated verification or no confirmed npm package, as applicable. To browse the repository documentation through a separate MCP service, use [GitMCP for Offing](https://gitmcp.io/velella-sh/offing).
 
-| Directory | Listing URL | How it updates | Account owner | Check |
-| --- | --- | --- | --- | --- |
-| Official MCP Registry | https://registry.modelcontextprotocol.io/v0/servers?search=offing | Republished per release by the `registry` job in [`publish.yml`](../.github/workflows/publish.yml) from `server.json` | `arminazimi` GitHub (OIDC / `mcp-publisher`) | Fetches `/v0/servers/io.github.velella-sh%2Foffing/versions/latest` |
-| GitHub MCP Registry | https://github.com/mcp/velella-sh/offing | Manual onboarding, then versions sync from the official Registry | GitHub curation; request from `arminazimi` | HTTP status of the listing URL (404 = not onboarded) |
-| VS Code / Copilot MCP gallery | https://github.com/mcp/velella-sh/offing | Same GitHub MCP Registry entry; no separate publish step | Same as GitHub MCP Registry | Same check as GitHub MCP Registry |
-| Docker MCP Catalog | https://hub.docker.com/mcp | PR to [docker/mcp-registry](https://github.com/docker/mcp-registry); catalog pins a commit in `servers/offing/server.yaml` | `arminazimi` GitHub (upstream PR author) | Raw `servers/offing/server.yaml` on `main` when present |
-| Glama | https://glama.ai/mcp/servers/velella-sh/offing | Continuous re-index of public MCP servers; claim needs a browser sign-in | Maintainer Glama account (`arminazimi`) | Listing page body for a semver |
-| PulseMCP | https://www.pulsemcp.com | Ingests the official Registry when submissions reopen | None yet (paused) | Skipped until listed |
-| mcp.so | https://mcp.so | Maintainer form submission; review queue | Maintainer mcp.so account | Skipped until listed |
-| Smithery | https://smithery.ai | Not pursued (HTTP/MCPB focus; publishing flow shut down) | — | Skipped |
-| Cursor Directory | https://cursor.directory | Not pursued (plugin gallery, not stdio-only servers) | — | Skipped |
-| Cline MCP Marketplace | https://cline.bot/mcp-marketplace | GitHub issue on [cline/mcp-marketplace](https://github.com/cline/mcp-marketplace) | `arminazimi` GitHub | Skipped until listed |
-| MCP Market | https://mcpmarket.com | Maintainer submission (epic #1611) | Maintainer account | Skipped until listed |
-| LobeHub | https://lobehub.com/mcp | Maintainer submission (epic #1611) | Maintainer account | Skipped until listed |
-| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers | Upstream PR (epic #1616) | `arminazimi` GitHub | Skipped until listed |
-| mcpservers.org | https://mcpservers.org | Upstream listing (epic #1616) | Maintainer account | Skipped until listed |
+| Directory | Listing URL | Status | Checked (UTC) | npm package | How it updates | Account owner | Check |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Official MCP Registry | https://registry.modelcontextprotocol.io/v0/servers?search=offing | Listed | 2026-12-05 | `@velella/offing` | Republished per release by the `registry` job in [`publish.yml`](../.github/workflows/publish.yml) from `server.json` | `arminazimi` GitHub (OIDC / `mcp-publisher`) | Fetches `/v0/servers/io.github.velella-sh%2Foffing/versions/latest` |
+| GitHub MCP Registry | https://github.com/mcp/velella-sh/offing | Requested, listing URL returns 404 | 2026-12-05 | — | Manual onboarding, then versions sync from the official Registry | GitHub curation; request from `arminazimi` | HTTP status of the listing URL |
+| VS Code / Copilot MCP gallery | https://github.com/mcp/velella-sh/offing | Uses the pending GitHub MCP Registry entry | 2026-12-05 | — | Same GitHub MCP Registry entry; no separate publish step | Same as GitHub MCP Registry | Same check as GitHub MCP Registry |
+| Docker MCP Catalog | https://hub.docker.com/mcp | [Submission closed without merging](https://github.com/docker/mcp-registry/pull/6199); catalog source returns 404 | 2026-12-05 | — | Catalog pins a commit in `servers/offing/server.yaml` | `arminazimi` GitHub (upstream PR author) | Raw `servers/offing/server.yaml` on `main` when present |
+| Glama | https://glama.ai/mcp/servers/velella-sh/offing | Listing URL returns 404 | 2026-12-05 | — | Continuous re-index of public MCP servers; claim needs a browser sign-in | Maintainer Glama account (`arminazimi`) | Listing page body for a semver |
+| PulseMCP | https://www.pulsemcp.com | Unverified | — | — | Ingests the official Registry when submissions reopen | None yet (paused) | Skipped until listed |
+| mcp.so | https://mcp.so | Unverified | — | — | Maintainer form submission; review queue | Maintainer mcp.so account | Skipped until listed |
+| Smithery | https://smithery.ai | Unverified | — | — | HTTP/MCPB directory; the previous publishing flow shut down | — | Skipped |
+| Cursor Directory | https://cursor.directory | Unverified | — | — | Plugin gallery | — | Skipped |
+| Cline MCP Marketplace | https://cline.bot/mcp-marketplace | Unverified | — | — | GitHub issue on [cline/mcp-marketplace](https://github.com/cline/mcp-marketplace) | `arminazimi` GitHub | Skipped until listed |
+| MCP Market | https://mcpmarket.com | Unverified | — | — | Maintainer submission (epic #1611) | Maintainer account | Skipped until listed |
+| LobeHub | https://lobehub.com/mcp | Unverified | — | — | Maintainer submission (epic #1611) | Maintainer account | Skipped until listed |
+| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers | Unverified | — | — | Upstream PR (epic #1616) | `arminazimi` GitHub | Skipped until listed |
+| mcpservers.org | https://mcpservers.org | Unverified | — | — | Upstream listing (epic #1616) | Maintainer account | Skipped until listed |
+| Context7 | https://context7.com/velella-sh/offing | Repository URL returns 404 | 2026-12-05 | — | Repository indexing | — | Manual |
+| DeepWiki | https://deepwiki.com/velella-sh/offing | Indexing unverified (HTTP 429) | 2026-12-05 | — | Repository indexing | — | Manual |
+| GitMCP | https://gitmcp.io/velella-sh/offing | Repository documentation page available | 2026-12-05 | — | Reads public GitHub repository documentation | — | Manual |
 
 The official registry published [`@velella/offing@0.1.1`](https://registry.modelcontextprotocol.io/v0/servers/io.github.velella-sh%2Foffing/versions/0.1.1) on 2026-11-12 at 08:47:51.506722 UTC.
 
