@@ -32,15 +32,33 @@ names the lockfile. Hashed, generated, included, or constrained requirements als
 Ebb 0.2.1 supplies npm successor ranges for `natives` and two Nuxt 2 tooling packages, which require
 application changes before the manifest can be swapped, and supplies no versioned PyPI successors.
 
-| npm import | Reviewed successor |
+| npm package | Reviewed successor |
 | --- | --- |
+| `@hapi/joi` | `joi` |
+| `@humanwhocodes/config-array` | `@eslint/config-array` |
+| `@humanwhocodes/object-schema` | `@eslint/object-schema` |
+| `babel-eslint` | `@babel/eslint-parser` |
 | `boom` | `@hapi/boom` |
 | `cryptiles` | `@hapi/cryptiles` |
+| `i18next-parser` | `i18next-cli` |
+| `jade` | `pug` |
 | `koa-router` | `@koa/router` |
+| `node-pre-gyp` | `@mapbox/node-pre-gyp` |
+| `node-sass` | `sass` |
+| `rollup-plugin-babel` | `@rollup/plugin-babel` |
+| `rollup-plugin-terser` | `@rollup/plugin-terser` |
 | `sntp` | `@hapi/sntp` |
 | `sourcemap-codec` | `@jridgewell/sourcemap-codec` |
 
-Offing v0.1.1 can preview these import rewrites. Try the `boom` rewrite in a disposable directory.
+| PyPI package | Reviewed successor |
+| --- | --- |
+| `agentops-toolkit` | `agentops-accelerator` |
+| `distribute` | `setuptools` |
+| `imagej` | `pyimagej` |
+| `pep8` | `pycodestyle` |
+| `sklearn` | `scikit-learn` |
+
+Offing previews import and manifest rewrites in `offing fix --dry-run`. Try the `boom` rewrite in a disposable directory.
 
 ```bash
 example=$(mktemp -d)
@@ -54,9 +72,15 @@ the proposed patch contains only `index.cjs`. Review the successor version and d
 applying the import patch. A build from this checkout also explains the missing successor range in
 `offing fix "$example" --dry-run --json --data-version bundled` under `refusals`.
 
+An unverified replacement is refused when the active Ebb rule omits a successor version range, when the
+successor is not in the reviewed compatible set (because it requires manual application changes), when a
+lockfile prevents settling the dependency graph offline, or when subpath imports or ambiguous manifest
+declarations make an automatic swap unsafe.
+
 When adding a replacement, record the successor and supported range in Ebb with evidence. Review
-import compatibility before enabling an automatic rewrite, then verify the exact diff and refusal
-cases with the `acc-replacements` tests.
+import compatibility before registering the rule ID in `src/fix/codemods/index.ts` (npm) or
+`src/fix/codemods/packages/index.ts` (PyPI), then verify the exact diff and refusal cases with the
+`acc-replacements` tests.
 
 ## Dockerfile legacy syntax
 
