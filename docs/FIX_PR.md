@@ -20,7 +20,7 @@ A later run updates the bot branch only when all its extra commits match the bot
 
 ## Example receipt from a sandbox run
 
-A workflow run in a private GitHub sandbox built the Action from Offing commit `4a7f627c` and opened a pull request that replaced `MAINTAINER` with an authors label in `Dockerfile`. The run uploaded `offing-fix-pr-1` with the patch, fix plan, and verification result. The pull request and artifact are available to sandbox members.
+A workflow run in a private GitHub sandbox built the Action from Offing commit `4a7f627c` and opened a pull request that replaced `MAINTAINER` with an authors label in `Dockerfile`. The run uploaded `offing-fix-pr-1` with the patch, fix plan, and verification result. A second run updated the same pull request. The pull request and artifact are available to sandbox members.
 
 ![GitHub Fix PR receipt showing one resolved finding, two remaining, and zero introduced](https://velella.sh/offing/assets/fix-pr/sandbox-receipt.png)
 
