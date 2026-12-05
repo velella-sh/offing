@@ -14,11 +14,11 @@
     "cycles": 835
   },
   "offing": {
-    "registryRules": 782,
-    "productFamilies": 416,
-    "groundTruthRepositories": 1647,
-    "groundTruthRecords": 11193,
-    "groundTruthRules": 256
+    "registryRules": 922,
+    "productFamilies": 445,
+    "groundTruthRepositories": 1652,
+    "groundTruthRecords": 12434,
+    "groundTruthRules": 291
   },
   "coverage": {
     "endoflifeProducts": 489,
@@ -470,8 +470,8 @@
       "zentyal",
       "zerto"
     ],
-    "offingRules": 782,
-    "offingProductFamilies": 416,
+    "offingRules": 922,
+    "offingProductFamilies": 445,
     "sharedProducts": [
       "alpine-linux",
       "amazon-aurora-postgresql",
@@ -522,8 +522,8 @@
       {
         "code": "package-level",
         "description": "The rule is a per-package deprecation or support claim. endoflife.date publishes some framework cycles, but not a per-package deprecation date, so this comparison scores release-cycle products only.",
-        "families": 142,
-        "rules": 175,
+        "families": 153,
+        "rules": 212,
         "examples": [
           "pkg:cargo/ansi_term",
           "pkg:cargo/atty",
@@ -546,6 +546,19 @@
         ]
       },
       {
+        "code": "github-actions",
+        "description": "endoflife.date publishes no GitHub Actions product; the rule is about an action's runtime.",
+        "families": 40,
+        "rules": 54,
+        "examples": [
+          "pkg:generic/github-actions/add-path",
+          "pkg:generic/github-actions/save-state",
+          "pkg:generic/github-actions/set-env",
+          "pkg:generic/github-actions/set-output",
+          "pkg:github/actions/add-to-project"
+        ]
+      },
+      {
         "code": "api-retirement",
         "description": "The rule retires a Kubernetes API version or a Helm repository, not a release cycle of a product.",
         "families": 44,
@@ -559,16 +572,16 @@
         ]
       },
       {
-        "code": "github-actions",
-        "description": "endoflife.date publishes no GitHub Actions product; the rule is about an action's runtime.",
-        "families": 29,
-        "rules": 29,
+        "code": "no-product",
+        "description": "endoflife.date publishes no product with a release cycle for this purl.",
+        "families": 12,
+        "rules": 47,
         "examples": [
-          "pkg:generic/github-actions/add-path",
-          "pkg:generic/github-actions/save-state",
-          "pkg:generic/github-actions/set-env",
-          "pkg:generic/github-actions/set-output",
-          "pkg:github/actions/cache"
+          "pkg:generic/dart",
+          "pkg:generic/google-cloud-sql-mysql",
+          "pkg:generic/google-cloud-sql-postgresql",
+          "pkg:generic/helm",
+          "pkg:generic/java"
         ]
       },
       {
@@ -581,19 +594,6 @@
           "pkg:generic/azure-kubernetes-service",
           "pkg:generic/google-gke",
           "pkg:generic/google-kubernetes-engine"
-        ]
-      },
-      {
-        "code": "no-product",
-        "description": "endoflife.date publishes no product with a release cycle for this purl.",
-        "families": 5,
-        "rules": 23,
-        "examples": [
-          "pkg:generic/dart",
-          "pkg:generic/google-cloud-sql-mysql",
-          "pkg:generic/google-cloud-sql-postgresql",
-          "pkg:generic/java",
-          "pkg:generic/sbt"
         ]
       },
       {
@@ -661,28 +661,28 @@
   },
   "agreement": {
     "all": {
-      "rules": 782,
-      "measured": 214,
-      "agree": 205,
+      "rules": 922,
+      "measured": 239,
+      "agree": 230,
       "disagree": 9,
-      "notComparable": 411,
-      "notLifecycleEvent": 142,
+      "notComparable": 497,
+      "notLifecycleEvent": 166,
       "noSnapshot": 0,
-      "noCycle": 2,
+      "noCycle": 6,
       "noRuleDate": 9,
-      "noEndoflifeDate": 4
+      "noEndoflifeDate": 5
     },
     "groundTruth": {
-      "rules": 256,
-      "measured": 101,
-      "agree": 94,
+      "rules": 291,
+      "measured": 118,
+      "agree": 111,
       "disagree": 7,
-      "notComparable": 145,
+      "notComparable": 161,
       "notLifecycleEvent": 2,
       "noSnapshot": 0,
-      "noCycle": 1,
+      "noCycle": 2,
       "noRuleDate": 3,
-      "noEndoflifeDate": 4
+      "noEndoflifeDate": 5
     }
   },
   "correctness": {
@@ -794,11 +794,11 @@
   "products": [
     {
       "product": "alpine-linux",
-      "offingRules": 3,
+      "offingRules": 7,
       "offingFamilies": 2,
       "endoflifeCycles": 32,
-      "measured": 3,
-      "agree": 3,
+      "measured": 7,
+      "agree": 7,
       "disagree": 0
     },
     {
@@ -830,11 +830,11 @@
     },
     {
       "product": "amazon-linux",
-      "offingRules": 1,
+      "offingRules": 3,
       "offingFamilies": 1,
       "endoflifeCycles": 17,
-      "measured": 1,
-      "agree": 1,
+      "measured": 2,
+      "agree": 2,
       "disagree": 0
     },
     {
@@ -848,11 +848,11 @@
     },
     {
       "product": "amazon-rds-postgresql",
-      "offingRules": 6,
+      "offingRules": 8,
       "offingFamilies": 1,
       "endoflifeCycles": 10,
-      "measured": 5,
-      "agree": 5,
+      "measured": 6,
+      "agree": 6,
       "disagree": 0
     },
     {
@@ -938,29 +938,29 @@
     },
     {
       "product": "debian",
-      "offingRules": 2,
+      "offingRules": 9,
       "offingFamilies": 2,
       "endoflifeCycles": 18,
-      "measured": 2,
-      "agree": 2,
+      "measured": 4,
+      "agree": 4,
       "disagree": 0
     },
     {
       "product": "deno",
-      "offingRules": 2,
+      "offingRules": 6,
       "offingFamilies": 1,
       "endoflifeCycles": 11,
-      "measured": 1,
-      "agree": 1,
+      "measured": 4,
+      "agree": 4,
       "disagree": 0
     },
     {
       "product": "dotnet",
-      "offingRules": 12,
+      "offingRules": 16,
       "offingFamilies": 1,
       "endoflifeCycles": 13,
-      "measured": 12,
-      "agree": 12,
+      "measured": 13,
+      "agree": 13,
       "disagree": 0
     },
     {
@@ -992,7 +992,7 @@
     },
     {
       "product": "go",
-      "offingRules": 7,
+      "offingRules": 9,
       "offingFamilies": 2,
       "endoflifeCycles": 18,
       "measured": 7,
@@ -1037,20 +1037,20 @@
     },
     {
       "product": "nodejs",
-      "offingRules": 82,
+      "offingRules": 85,
       "offingFamilies": 2,
       "endoflifeCycles": 26,
-      "measured": 8,
-      "agree": 8,
+      "measured": 10,
+      "agree": 10,
       "disagree": 0
     },
     {
       "product": "php",
-      "offingRules": 7,
+      "offingRules": 15,
       "offingFamilies": 1,
       "endoflifeCycles": 23,
-      "measured": 7,
-      "agree": 7,
+      "measured": 11,
+      "agree": 11,
       "disagree": 0
     },
     {
@@ -1064,11 +1064,11 @@
     },
     {
       "product": "postgresql",
-      "offingRules": 7,
+      "offingRules": 8,
       "offingFamilies": 2,
       "endoflifeCycles": 32,
-      "measured": 6,
-      "agree": 6,
+      "measured": 7,
+      "agree": 7,
       "disagree": 0
     },
     {
@@ -1082,11 +1082,11 @@
     },
     {
       "product": "python",
-      "offingRules": 72,
+      "offingRules": 78,
       "offingFamilies": 2,
       "endoflifeCycles": 18,
-      "measured": 4,
-      "agree": 4,
+      "measured": 9,
+      "agree": 9,
       "disagree": 0
     },
     {
@@ -1100,7 +1100,7 @@
     },
     {
       "product": "rhel",
-      "offingRules": 1,
+      "offingRules": 2,
       "offingFamilies": 1,
       "endoflifeCycles": 7,
       "measured": 1,
@@ -1109,16 +1109,16 @@
     },
     {
       "product": "ruby",
-      "offingRules": 14,
+      "offingRules": 15,
       "offingFamilies": 2,
       "endoflifeCycles": 15,
-      "measured": 14,
-      "agree": 10,
+      "measured": 15,
+      "agree": 11,
       "disagree": 4
     },
     {
       "product": "rust",
-      "offingRules": 1,
+      "offingRules": 2,
       "offingFamilies": 1,
       "endoflifeCycles": 71,
       "measured": 1,
@@ -1163,7 +1163,7 @@
     },
     {
       "product": "ubuntu",
-      "offingRules": 3,
+      "offingRules": 11,
       "offingFamilies": 2,
       "endoflifeCycles": 45,
       "measured": 3,
