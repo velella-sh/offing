@@ -80,3 +80,19 @@ test("acc-demo-tapes reproducibly generates exact captions and rejects changed c
     /Invalid caption cue 1/u,
   );
 });
+
+test("every media link on the demos page resolves to a verified manifest entry", async () => {
+  await verifyDemoManifest(root);
+  const page = await readFile(join(root, "docs/demos/README.md"), "utf8");
+  const inventory = JSON.parse(await readFile(join(root, manifest), "utf8")) as {
+    recordings: { outputs: { path: string }[] }[];
+    supplemental: { path: string }[];
+  };
+  const pageLinks = new Set(
+    [...page.matchAll(/\]\(([\w.-]+\.(?:gif|mp4|srt))\)/gu)].map((match) => `docs/demos/${match[1]}`),
+  );
+  for (const { path } of [...inventory.recordings.flatMap(({ outputs }) => outputs), ...inventory.supplemental]) {
+    if (path.startsWith("docs/demos/")) assert.ok(pageLinks.delete(path), `Missing demo link for ${path}`);
+  }
+  assert.deepEqual([...pageLinks], []);
+});

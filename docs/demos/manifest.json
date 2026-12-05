@@ -57,6 +57,25 @@
     },
     {
       "tape": {
+        "path": "demos/agent-review.tape",
+        "sha256": "32f6703a3ac361dab5545ab93e4c5131c0742be235aee6e64b1bd947972868d9",
+        "bytes": 1636
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/agent-review.gif",
+          "sha256": "6ada25a4717106a2e2ea6975ea28b31f2f5014f473b31b63e2f81a99ab44747b",
+          "bytes": 62668
+        },
+        {
+          "path": "docs/demos/agent-review.srt",
+          "sha256": "2ebd72bd73d2a5573719a0d1577cd464cd13a7dfc77b2f5780ab91f6072111ef",
+          "bytes": 227
+        }
+      ]
+    },
+    {
+      "tape": {
         "path": "demos/guard-agent.tape",
         "sha256": "1d660ee552da94c085eb305aa82c3a68816f9cb7ee6ba9e48d6a4bab6a536ad1",
         "bytes": 1453
