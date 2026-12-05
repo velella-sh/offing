@@ -178,8 +178,13 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.ok(checkSteps.indexOf(latency) < checkSteps.indexOf(check));
   assert.equal(checkEnv.OFFING_HOOK_LATENCY, "0");
   const suiteRuns = checkSteps.filter((step) => /test:coverage|run-tests\.mjs|--test\b/.test(String(step.run ?? "")));
-  assert.deepEqual(suiteRuns, [latency]);
+  assert.deepEqual(suiteRuns, [latency, check]);
   assert.match(String(latency.run), /node tools\/run-tests\.mjs dist\/tests\/agent-hooks-latency\.test\.js/);
+  assert.match(
+    String(check.run),
+    /"\$GITHUB_EVENT_NAME" == pull_request && "\$OFFING_TEST_SHARD" != 0 && "\$OFFING_VERIFY_ACTION_BUNDLE" != 1/,
+  );
+  assert.match(String(check.run), /npm run build --silent\s+node tools\/run-tests\.mjs\s+else\s+npm run check/);
 
   const record = workflow.jobs["coverage-record"];
   assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);

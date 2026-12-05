@@ -215,7 +215,16 @@ jobs:
           OFFING_TEST_SHARD_COUNT: "3"
           # Set on pull requests only; the merge queue and main run the whole suite.
           OFFING_AFFECTED_FILES: "${{ github.event_name == 'pull_request' && format('{0}/offing-changed-files.txt', runner.temp) || '' }}"
-        run: npm run check
+        run: |
+          set -euo pipefail
+          # Shard 0 keeps the full gate on each Node version. Other ordinary PR shards
+          # need the same compiled tests, but repeating lint and the Action build competes for CPU.
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$OFFING_TEST_SHARD" != 0 && "$OFFING_VERIFY_ACTION_BUNDLE" != 1 ]]; then
+            npm run build --silent
+            node tools/run-tests.mjs
+          else
+            npm run check
+          fi
       - name: Check forecast web size and browser privacy
         if: matrix.node == 24 && matrix.shard == 0
         env:
