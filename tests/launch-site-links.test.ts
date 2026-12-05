@@ -16,6 +16,13 @@ const routes = {
   "launch/": {
     "forecast and plan across repositories": "launch/every-repository-at-once/",
     "preview and review a lifecycle fix pull request": "launch/fix-it-in-one-pull-request/",
+    "agents that write today's code": "launch/agents-that-write-todays-code/",
+  },
+  "launch/agents-that-write-todays-code/": {
+    "Agent staleness leaderboard": "leaderboard/",
+    "Inline lifecycle reviews for coding agents": "AGENT_REVIEW/",
+    "Stack context": "STACK_CONTEXT/",
+    "Check a snippet before writing": "check-snippet/",
   },
   "launch/fix-it-in-one-pull-request/": {
     "Scheduled fix PR guide": "FIX_PR/",
@@ -41,6 +48,13 @@ const pages = [
   "launch/every-repository-at-once.md",
   "launch/fix-it-in-one-pull-request.md",
   "launch/prove-what-you-ship.md",
+  "launch/agents-that-write-todays-code.md",
+  "leaderboard/index.md",
+  "AGENT_REVIEW.md",
+  "STACK_CONTEXT.md",
+  "check-snippet.md",
+  "HOOKS.md",
+  "MCP.md",
   "FIX_PR.md",
   "FLEET.md",
   "FLEET_FORECAST.md",
@@ -53,6 +67,7 @@ const navigationRoutes = [
   "launch/screenshots/",
   "launch/fix-it-in-one-pull-request/",
   "launch/every-repository-at-once/",
+  "launch/agents-that-write-todays-code/",
 ];
 
 test("the built launch FAQ, index and guides link to existing site routes", async (t) => {

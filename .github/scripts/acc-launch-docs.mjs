@@ -126,6 +126,44 @@ function checkFixPreview() {
   console.log("acc-launch-docs: packed fix preview showed a patch and a refusal without changing the source");
 }
 
+function checkAgentsGuide() {
+  const project = join(root, "agents-guide");
+  mkdirSync(project);
+  writeFileSync(join(project, "package.json"), JSON.stringify({ name: "agents-guide-demo", version: "1.0.0" }));
+  assert.equal(spawnSync("git", ["init", "-q", project]).status, 0);
+  runGuide(project, "offing scan .");
+  assert.match(runGuide(project, "offing init --hooks --dry-run").stdout, /Would create \.git\/hooks\/pre-push/u);
+
+  const snippetCases = [
+    [
+      `printf '%s\\n' 'import "io/ioutil"' | offing check-snippet --path main.go --json`,
+      "main.go",
+      'import "io/ioutil"\n',
+      "go.api.io-ioutil.deprecated",
+    ],
+    [
+      `printf '%s\\n' 'import org.apache.log4j.Logger;' | offing check-snippet --path Demo.java --json`,
+      "Demo.java",
+      "import org.apache.log4j.Logger;\n",
+      "java.maven.org.slf4j.slf4j-log4j12.relocated",
+    ],
+    [
+      `printf '%s\\n' 'class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }' | offing check-snippet --path Program.cs --json`,
+      "Program.cs",
+      "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }\n",
+      "dotnet.api.binaryformatter.removed",
+    ],
+  ];
+  for (const [command, filePath, input, expectedRule] of snippetCases) {
+    assert.ok(documented.has(command), `Expected launch guide command: ${command}`);
+    const parsed = JSON.parse(run(project, ["check-snippet", "--path", filePath, "--json"], 0, { input }).stdout);
+    assert.equal(parsed.schemaVersion, "offing.check-snippet.v1");
+    assert.ok(parsed.findings.some(({ ruleId }) => ruleId === expectedRule), `${filePath}: ${expectedRule}`);
+    exercised.add(command);
+  }
+  console.log("acc-launch-docs: agents guide scan, hook preview, and Go/Java/C# snippet checks passed");
+}
+
 function checkRecordedFleet() {
   const project = join(root, "fleet-guide");
   const fixture = "tests/fixtures/campaign-20";
@@ -240,6 +278,7 @@ try {
   checkAutopilotPreview();
   checkUnsignedAttestation();
   checkRecordedFleet();
+  checkAgentsGuide();
   reportLaunchCommands();
   console.log("acc-launch-docs: packed Autopilot preview and unsigned lifecycle attestation examples passed");
   console.log("acc-launch-docs: installed forecast, dependency refusal, data status, and three host setup/replay/removal flows passed");

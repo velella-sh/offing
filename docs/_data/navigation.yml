@@ -59,6 +59,8 @@ main:
         url: /launch/every-repository-at-once/
       - title: "Prove what you ship"
         url: /launch/prove-what-you-ship/
+      - title: "Agents that write today's code"
+        url: /launch/agents-that-write-todays-code/
       - title: "FAQ"
         url: /launch/FAQ/
       - title: "Troubleshoot hooks"
