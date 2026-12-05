@@ -13,7 +13,11 @@ const routes = {
     "Fleet walkthrough": "launch/every-repository-at-once/",
     "artifact and release gate walkthrough": "launch/prove-what-you-ship/",
   },
-  "launch/": { "forecast and plan across repositories": "launch/every-repository-at-once/" },
+  "launch/": {
+    "forecast and plan across repositories": "launch/every-repository-at-once/",
+    "preview and review a lifecycle fix pull request": "launch/fix-it-in-one-pull-request/",
+  },
+  "launch/fix-it-in-one-pull-request/": { "Scheduled fix PR guide": "FIX_PR/" },
   "launch/every-repository-at-once/": {
     "Fleet guide": "FLEET/",
     "Fleet forecast guide": "FLEET_FORECAST/",
@@ -25,13 +29,15 @@ const pages = [
   "launch/FAQ.md",
   "launch/let-autopilot-do-the-upgrade.md",
   "launch/every-repository-at-once.md",
+  "launch/fix-it-in-one-pull-request.md",
   "launch/prove-what-you-ship.md",
+  "FIX_PR.md",
   "FLEET.md",
   "FLEET_FORECAST.md",
   "CAMPAIGNS.md",
 ];
 
-test("the built launch FAQ, index and Fleet guide link to existing site routes", async (t) => {
+test("the built launch FAQ, index and guides link to existing site routes", async (t) => {
   const tools = resolve(process.env.OFFING_SITE_TOOLS ?? ".github/site-tools");
   const mizzen = join(tools, "node_modules/@velella/mizzen/bin/mizzen.js");
   const theme = join(tools, "node_modules/@velella/lateen");

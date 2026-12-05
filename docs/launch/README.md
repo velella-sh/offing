@@ -10,6 +10,7 @@ For setup and support, use the [forecast guide](https://velella.sh/offing/launch
 [troubleshooting guide](https://velella.sh/offing/launch/TROUBLESHOOTING/).
 
 Use one pinned Fleet capture to [forecast and plan across repositories](https://velella.sh/offing/launch/every-repository-at-once/).
+See how to [preview and review a lifecycle fix pull request](https://velella.sh/offing/launch/fix-it-in-one-pull-request/).
 Follow a [recorded Autopilot upgrade](https://velella.sh/offing/launch/let-autopilot-do-the-upgrade/) or walk through
 [signing and gating a release](https://velella.sh/offing/launch/prove-what-you-ship/).
 
