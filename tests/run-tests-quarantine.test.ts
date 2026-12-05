@@ -99,6 +99,42 @@ after(async () => {
   for (const root of tempRoots) await rm(root, { recursive: true, force: true });
 });
 
+test("raw coverage uses its own timing profile when assigning test files", async () => {
+  const root = await fakeRepo(quarantineText([]));
+  const benchmarks = join(root, "benchmarks");
+  await rm(benchmarks);
+  await mkdir(benchmarks);
+  await symlink(resolve("benchmarks/test-time-budget.json"), join(benchmarks, "test-time-budget.json"));
+  await writeFile(join(root, "dist/tests/other.test.js"), DUMMY_SOURCE.replace("dummy passes", "other passes"));
+  for (const [file, dummy, other] of [
+    ["test-file-timings.json", 3_000, 1_000],
+    ["coverage-file-timings.json", 1_000, 3_000],
+  ] as const) {
+    await writeFile(
+      join(benchmarks, file),
+      JSON.stringify({
+        schemaVersion: "offing.test-file-timings.v1",
+        durations: { "tests/dummy.test.ts": dummy, "tests/other.test.ts": other },
+      }),
+    );
+  }
+
+  const env = { ...runnerEnv("pull_request"), OFFING_TEST_SHARD: "0", OFFING_TEST_SHARD_COUNT: "2" };
+  for (const [coverage, expected, excluded] of [
+    [undefined, "dummy passes", "other passes"],
+    [join(root, "raw"), "other passes", "dummy passes"],
+  ] as const) {
+    const result = spawnSync(process.execPath, ["tools/run-tests.mjs"], {
+      cwd: root,
+      env: coverage ? { ...env, OFFING_TEST_COVERAGE_DIRECTORY: coverage } : env,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    assert.ok(result.stdout.includes(expected), result.stdout);
+    assert.ok(!result.stdout.includes(excluded), result.stdout);
+  }
+});
+
 test("raw coverage replay combines the exercised paths from both test runs", async () => {
   const root = await fakeRepo(quarantineText([]));
   const replay = "tools/replay-v8-coverage.mjs";
