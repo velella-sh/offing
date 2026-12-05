@@ -113,7 +113,7 @@ test("container passes detector conformance on every fixture", async () => {
 test("Ubuntu and Debian codenames are resolved to release lines", async () => {
   const root = await repository({
     Dockerfile:
-      "FROM ubuntu:bionic\nFROM debian:buster-slim\nFROM alpine:3.12\nFROM debian:10\nFROM ubuntu:18.04\nFROM ubuntu:focal\n",
+      "FROM ubuntu:bionic\nFROM debian:buster-slim\nFROM alpine:3.12\nFROM debian:10\nFROM ubuntu:18.04\nFROM ubuntu:focal\nFROM debian:BUSTER\nFROM ubuntu:BIONIC\n",
   });
   const analysis = await containerDetector.analyze({ root });
   assert.deepEqual(
@@ -127,7 +127,10 @@ test("Ubuntu and Debian codenames are resolved to release lines", async () => {
       ["container.ubuntu.eol-20.04-and-older", 6],
     ],
   );
-  assert.deepEqual(analysis.unclassified, []);
+  assert.deepEqual(
+    analysis.unclassified?.map(({ reference }) => reference),
+    ["debian:BUSTER", "ubuntu:BIONIC"],
+  );
 });
 
 test("Ruby 3.3 is reported as scheduled end-of-life while later release lines are not", async () => {
