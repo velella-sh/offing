@@ -14,10 +14,12 @@ import {
   type RunMeta,
   type ScoringPin,
 } from "./contract.js";
+import { holdoutFilename, readHoldout, tasksForHoldout } from "./holdout.js";
 
 interface RecordPath {
   meta: RunMeta;
   path: string;
+  task: StalenessTask;
 }
 
 async function directories(path: string): Promise<string[]> {
@@ -33,12 +35,16 @@ async function readJson(root: string, file: string): Promise<unknown> {
   return JSON.parse(data.toString("utf8"));
 }
 
-async function readRecords(root: string): Promise<RecordPath[]> {
+async function readRecords(root: string, publicTasks: readonly StalenessTask[]): Promise<RecordPath[]> {
   const plan = planSchema.parse(await readJson(root, "plan.json"));
+  const holdout = plan.holdoutSha256 ? await readHoldout(join(root, holdoutFilename)) : undefined;
+  const tasks = tasksForHoldout(plan, publicTasks, holdout);
   const records: RecordPath[] = [];
   for (const arm of await directories(root)) {
     armSchema.parse(arm);
     for (const task of await directories(join(root, arm))) {
+      const definition = tasks.find(({ id }) => id === task);
+      if (!definition) throw new Error("Unknown benchmark task: " + task);
       for (const attempt of await directories(join(root, arm, task))) {
         const path = join(root, arm, task, attempt);
         const meta = metaSchema.parse(await readJson(path, "meta.json"));
@@ -55,7 +61,7 @@ async function readRecords(root: string): Promise<RecordPath[]> {
           !isDeepStrictEqual(meta.identity, plan.identity)
         )
           throw new Error("Run metadata does not match the replay plan: " + path);
-        records.push({ meta, path });
+        records.push({ meta, path, task: definition });
       }
     }
   }
@@ -102,14 +108,8 @@ function summarizeAttempts(attempts: readonly ScoredAttempt[]) {
     });
 }
 
-async function scoreRecordedAttempt(
-  record: RecordPath,
-  tasks: readonly StalenessTask[],
-  pin: ScoringPin,
-): Promise<ScoredAttempt> {
-  const { meta, path } = record;
-  const task = tasks.find(({ id }) => id === meta.taskId);
-  if (!task) throw new Error("Unknown committed benchmark task: " + meta.taskId);
+async function scoreRecordedAttempt(record: RecordPath, pin: ScoringPin): Promise<ScoredAttempt> {
+  const { meta, path, task } = record;
   if (meta.status !== "completed" || !meta.outputSha256) return { meta };
   const bytes = await readRecordedTarget(path, task.target);
   if (!bytes || createHash("sha256").update(bytes).digest("hex") !== meta.outputSha256) {
@@ -137,7 +137,7 @@ export async function rescoreRecordedOutputs(
   offingCommit?: string,
   requiredSource?: RunMeta["source"],
 ) {
-  const records = (await Promise.all(roots.map(readRecords))).flat();
+  const records = (await Promise.all(roots.map((root) => readRecords(root, tasks)))).flat();
   const first = records[0];
   if (!first) throw new Error("Pass at least one recorded output directory.");
   if (requiredSource && records.some(({ meta }) => meta.source !== requiredSource)) {
@@ -152,6 +152,6 @@ export async function rescoreRecordedOutputs(
     seen.add(key);
   }
   const attempts: ScoredAttempt[] = [];
-  for (const record of records) attempts.push(await scoreRecordedAttempt(record, tasks, pin));
+  for (const record of records) attempts.push(await scoreRecordedAttempt(record, pin));
   return { schemaVersion: "offing.agent-replay-results.v1", pin, attempts, arms: summarizeAttempts(attempts) };
 }

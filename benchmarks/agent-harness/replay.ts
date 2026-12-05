@@ -14,6 +14,7 @@ import {
   type RunMeta,
   type ScoringPin,
 } from "./contract.js";
+import { holdoutFilename, privatePath, tasksForHoldout } from "./holdout.js";
 import { replaySandboxTask, type TaskSandbox } from "./sandbox.js";
 import { sessionPrompt } from "./session.js";
 
@@ -32,6 +33,7 @@ interface RunOptions {
   recordings: string;
   output: string;
   offingCommit: string;
+  holdout?: Buffer | undefined;
   sandbox?: TaskSandbox;
 }
 
@@ -149,16 +151,21 @@ async function runAttempt(options: RunOptions, entry: Attempt, pin: ScoringPin):
 
 /** Replay approved recordings with the selected backend. Neither backend executes the generated target. */
 export async function runRecordedExperiment(options: RunOptions): Promise<RunMeta[]> {
-  const attempts = await attemptsFor(options);
+  const { holdout, plan } = options;
+  const tasks = tasksForHoldout(plan, options.tasks, holdout);
+  const output = holdout ? await privatePath(options.output, true) : options.output;
+  const run = { ...options, tasks, output };
+  const attempts = await attemptsFor(run);
   const pin = await bundledScoringPin(options.offingCommit, options.plan.asOf);
-  await mkdir(options.output);
+  await mkdir(output, holdout ? { mode: 0o700 } : {});
   try {
     const results: RunMeta[] = [];
-    for (const attempt of attempts) results.push(await runAttempt(options, attempt, pin));
-    await writeFile(join(options.output, "plan.json"), JSON.stringify(options.plan, null, 2) + "\n", { flag: "wx" });
+    for (const attempt of attempts) results.push(await runAttempt(run, attempt, pin));
+    if (holdout) await writeFile(join(output, holdoutFilename), holdout, { flag: "wx" });
+    await writeFile(join(output, "plan.json"), JSON.stringify(plan, null, 2) + "\n", { flag: "wx" });
     return results;
   } catch (error) {
-    await rm(options.output, { recursive: true, force: true });
+    await rm(output, { recursive: true, force: true });
     throw error;
   }
 }
