@@ -160,7 +160,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(packageJson.scripts["test:coverage:lcov"], undefined);
 
   assert.match(String(workflow.jobs.check.name), /shard/);
-  // Only ordinary PRs use the two required Node 24 coverage shards in place of secondary check jobs.
+  // Only ordinary PRs use the required Node 24 coverage shards in place of secondary check jobs.
   assert.deepEqual(workflow.jobs.check.strategy?.matrix, {
     os: ["ubuntu-latest"],
     node: [24, 22],
@@ -211,7 +211,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(workflow.jobs.check.if, "needs.changes.outputs.docs_only != 'true'");
   assert.equal(record.if, `github.event_name == 'pull_request' && ${workflow.jobs.check.if}`);
   assert.equal(record["runs-on"], "ubuntu-latest");
-  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);
+  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2]);
   const recordSetup = record.steps.find((step) => step.uses === "$/.github/actions/setup");
   assert.deepEqual(recordSetup?.with, { "node-version": "24", cache: "npm" });
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
@@ -219,7 +219,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(raw.run), /run-tests\.mjs/);
   const rawEnv = raw.env as Record<string, string>;
   assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
-  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "2");
+  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "3");
   assert.ok(rawEnv.OFFING_TEST_COVERAGE_DIRECTORY);
   assert.equal(rawEnv.OFFING_AFFECTED_FILES, undefined);
 
@@ -239,9 +239,10 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
     (step) => typeof step.name === "string" && /Replay raw V8 ranges/i.test(step.name),
   );
   assert.ok(replay);
-  assert.match(String(replay.run), /replay-v8-coverage\.mjs/);
-  assert.match(String(replay.run), /offing-coverage-0/);
-  assert.match(String(replay.run), /offing-coverage-1/);
+  assert.match(String(replay.run), /offing-coverage-0\/offing-coverage-dist\.tar\.zst/);
+  assert.match(String(replay.run), /for shard in 0 1 2; do/);
+  assert.match(String(replay.run), /shards\+=\("\$directory"\)/);
+  assert.match(String(replay.run), /replay-v8-coverage\.mjs "\$\{shards\[@\]\}"/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);
