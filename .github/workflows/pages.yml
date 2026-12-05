@@ -88,6 +88,8 @@ jobs:
         run: node dist/tools/build-data-api.js
       - name: Build Campaign Board demo data
         run: node dist/tools/build-campaign-demo.js
+      - name: Build forecast island assets
+        run: node dist/tools/build-forecast-island.js
       - name: Install the site tools
         # Mizzen builds the site and Lateen is its theme; both are pinned so a build never changes under us.
         run: |
@@ -113,8 +115,6 @@ jobs:
           if-no-files-found: ignore
       - name: Publish and check the public JSON schemas
         run: node docs/spec/schemas/check.mjs --stage schemas --directory docs/_site/schemas
-      - name: Build the browser forecast
-        run: npm run build:forecast-web -- docs/_site/forecast-web/app
       - name: Check the site keeps its dot-folders
         # The Mizzen network reads /.mizzen/manifest.json, and agents read /.well-known/.
         run: test -f docs/_site/.mizzen/manifest.json && test -d docs/_site/.well-known

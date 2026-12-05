@@ -30,7 +30,7 @@ function galleryProjects(rows: StudyArchive["rows"]) {
     .filter(({ capture }) => capture?.coverage?.filesRead.some((path) => paths.test(path)))
     .slice(0, 50)
     .map(({ repository, commit }) => {
-      const url = new URL("https://velella.sh/offing/forecast-web/app/");
+      const url = new URL("https://velella.sh/offing/forecast/app/");
       url.hash = `github/${repository}@${encodeURIComponent(commit)}`;
       return { repository, commit, forecast: `[${repository}](${url.href})` };
     });

@@ -36,6 +36,14 @@ test("docs/ contains no .html, .css, or .js files other than the domain verifica
   assert.deepEqual(await findUnexpectedDocAssets(resolve("docs")), []);
 });
 
+test("repository has no standalone web/ site HTML or CSS left", async () => {
+  const entries = await readdir(resolve("."), { withFileTypes: true });
+  assert.equal(
+    entries.some((entry) => entry.name === "web"),
+    false,
+  );
+});
+
 test("findUnexpectedDocAssets allows the domain verification file and flags unexpected HTML, CSS, and JS assets", async () => {
   const root = await mkdtemp(join(tmpdir(), "offing-doc-assets-"));
   temporaryRoots.push(root);

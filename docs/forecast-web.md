@@ -5,7 +5,7 @@ description: Check a local dependency file or a public GitHub repository for lif
 
 # Browser lifecycle forecast
 
-[Open the browser forecast](https://velella.sh/offing/forecast-web/app/).
+[Open the browser forecast](https://velella.sh/offing/forecast/app/).
 
 For a private or local file, drop or choose it, or paste its contents and select **Run forecast**.
 For a public GitHub repository, see [Public repository links](#public-repository-links).
@@ -103,18 +103,18 @@ the two unsigned integers to 32 bytes each and concatenating them.
 [DER conversion from the previous build](https://github.com/velella-sh/offing/blob/8fd233c724e165665cd1188e9168671edd2bdf1e/web/forecast/build.ts#L22-L40)
 
 Update the file name, version, public key and signature in
-`src/forecast-tool/data.ts`. Run `npm run build:forecast-web` to verify
+`src/forecast-tool/data.ts`. Run `npm run build:forecast-island` to verify
 both the Sigstore attestation and the embedded key and signature against
 the downloaded bytes.
 
 ## Public repository links
 
 Enter `github/<owner>/<repo>` in the browser's **Public GitHub repository**
-field, or [open a public repository link](https://velella.sh/offing/forecast-web/app/#github/expressjs/express).
+field, or [open a public repository link](https://velella.sh/offing/forecast/app/#github/expressjs/express).
 A URL fragment fills the field without making requests. Review the notice
 and select **Fetch public files and run forecast** to approve the lookup.
 After submission you can copy the address to share the selected repository.
-For repeatable results, [link to a commit](https://velella.sh/offing/forecast-web/app/#github/expressjs/express@a419aa7350389a275ab45fde2e849ed1f02449ef)
+For repeatable results, [link to a commit](https://velella.sh/offing/forecast/app/#github/expressjs/express@a419aa7350389a275ab45fde2e849ed1f02449ef)
 with `github/<owner>/<repo>@<commit-sha>`. Tags and branch names also work,
 with `HEAD` as the default ref. To stop a fetch, select **Cancel fetch**,
 change the repository or start a local forecast.
@@ -167,6 +167,6 @@ tested CLI. From an Offing checkout, build the browser data and opt in to the
 20 public repository comparisons.
 
 ```sh
-npm run build:forecast-web
+npm run build:forecast-island
 OFFING_FORECAST_PARITY=1 node --test dist/tests/forecast-link-parity.test.js
 ```

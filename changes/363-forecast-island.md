@@ -1,0 +1,1 @@
+- Serve the browser forecast through a Mizzen and Lateen `tool-island` page at `/forecast/app/`, removing the standalone `web/forecast/` HTML, CSS, and build pipeline (`#363`, `#729`, `#771`, `#803`, `#832`).

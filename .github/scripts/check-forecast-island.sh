@@ -11,7 +11,7 @@ node_modules/.bin/esbuild src/forecast-tool.ts \
 printf '%s' 'github/example/project' > "$output/repository.txt"
 
 .github/site-tools/node_modules/.bin/mizzen tool check "$output/tool.js" \
-  --data "${1:-dist/forecast-web}" \
+  --data "${1:-docs/forecast}" \
   --input file=tests/fixtures/forecast-web/package-lock-v2.json \
   --input paste=tests/fixtures/forecast-web/requirements.txt.fixture \
   --input paste=tests/fixtures/forecast-web/pyproject.toml.fixture \

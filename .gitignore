@@ -20,6 +20,8 @@ docs/_data/fix-evals-*.json
 docs/_data/state-of-eol-2027*.json
 docs/_data/campaign-demo-*.json
 docs/api/v1/
+docs/forecast/tool.ts
+docs/forecast/ebb-data-*.json
 dist/*
 coverage/
 lcov.info

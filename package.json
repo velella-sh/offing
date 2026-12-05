@@ -105,7 +105,7 @@
   ],
   "scripts": {
     "build": "node tools/generate-commands-index.mjs && node tools/generate-codemod-registry.mjs && tsc -b tsconfig.json && node -e \"const fs=require('fs');fs.cpSync('src/usage/queries','dist/src/usage/queries',{recursive:true});fs.cpSync('src/usage/vendor','dist/src/usage/vendor',{recursive:true})\" && node tools/copy-public-declarations.mjs",
-    "build:forecast-web": "npm run build --silent && node dist/web/forecast/build.js",
+    "build:forecast-island": "npm run build --silent && node dist/tools/build-forecast-island.js",
     "prebuild:action": "npm run build --silent",
     "build:action": "node tools/build-action.mjs dist/action && node tools/copy-ebb-data.mjs dist/action",
     "build:plugins": "npm run build --silent && node dist/tools/plugin-packages.js",
@@ -116,7 +116,7 @@
     "example": "npm run build --silent && node dist/tools/examples.js",
     "mcp": "npm run build --silent && node dist/src/cli.js mcp",
     "test": "npm run build --silent && node tools/run-tests.mjs",
-    "test:forecast-web": "node --test dist/tests/forecast-web-privacy.test.js",
+    "test:forecast-island": "node --test dist/tests/forecast-web-privacy.test.js",
     "test:fuzz": "npm run build --silent && node --test dist/tests/fuzz/parsers.test.js",
     "test:mutation": "stryker run",
     "test:coverage": "npm run build --silent && node --test --experimental-test-coverage --test-coverage-exclude=\"dist/tests/**\" --test-coverage-exclude=\"dist/benchmarks/**\" --test-coverage-exclude=\"dist/action/**\" --test-coverage-exclude=\"dist/src/usage/vendor/**\" --test-coverage-exclude=\"integrations/github-app/replay.mjs\" --test-coverage-lines=93 --test-coverage-branches=87 --test-coverage-functions=93 --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=lcov.info \"dist/tests/**/*.test.js\"",

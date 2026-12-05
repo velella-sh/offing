@@ -50,6 +50,8 @@ jobs:
         run: npm run build:dashboard --silent
       - name: Build Campaign Board demo data
         run: node dist/tools/build-campaign-demo.js
+      - name: Build forecast island assets
+        run: npm run build:forecast-island --silent
       - name: Install the site tools
         run: |
           mkdir "$RUNNER_TEMP/site-tools"
