@@ -125,17 +125,6 @@ The agent staleness benchmark measures how often coding agents write end-of-life
 
 Each task is a version-free prompt that names the file to write. Recorded replay starts each attempt in an isolated, disconnected container with the chosen starting files. A `plain` arm uses the task prompt and a `hooks` arm adds Offing instructions and supported project hooks. A `context` arm appends stack context. Scoring combines repository findings with removed APIs in JavaScript, TypeScript, and Python and deprecated or removed APIs in Java, Go, and C#. It reports finding rates by agent, arm, and category. [Replay inputs and isolation](https://github.com/velella-sh/offing/blob/main/benchmarks/agent-harness/README.md)
 
-### Run metadata
-
-| Field                              | Value         |
-| ---------------------------------- | ------------- |
-| Page published                     | 2026-11-07    |
-| Benchmark implementation           | this section  |
-| Measured run                       | none recorded |
-| Agents and model versions measured | none recorded |
-
-Measured results require captured edits with explicit agent and model versions. The local benchmark accepts recorded inputs. The repository ships hand-written **seed** outputs under `outputs/seed/` so scoring stays tested in `npm run check`.
-
 ### Limits
 
 - Prompt wording affects what agents write; the task set is fixed and version-free so runs stay comparable, but it is not a census of every prompt an engineer might type.
@@ -159,14 +148,7 @@ npm run bench:staleness:run -- --list
 
 ### Results
 
-There are no measured agent rows yet. The seed aggregate from `npm run bench:staleness:score` (hand-written outputs, not a model) is:
-
-| Agent | Arm   | Tasks with finding / tasks | Share  |
-| ----- | ----- | -------------------------: | -----: |
-| seed  | plain |                        7 / 9 | 0.7778 |
-| seed  | hooks |                        0 / 7 | 0.0000 |
-
-Per-category seed rows and rule ids are in [`benchmarks/agent-staleness/results.json`](../benchmarks/agent-staleness/results.json). Replace this table when the maintainer commits the first three-agent run.
+The [agent staleness leaderboard](leaderboard/index.md) shows measured results and links to their recorded run inputs when available. Follow the [first measured run](https://github.com/velella-sh/offing/issues/996) for progress. Offline scorer tests use hand-written seed outputs.
 
 ### Artefacts
 
