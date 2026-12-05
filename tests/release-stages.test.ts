@@ -82,6 +82,20 @@ test("release.yml calls verify, build, publish-per-channel, and smoke stages", a
   assert.match(orchestrator.jobs["publish-npm"]!.if ?? "", /inputs\.dry_run/);
 });
 
+test("release dry runs check the exact source Action while tag pushes check the packaged Action", async () => {
+  const release = parse(await readFile(join(workflowsDir, "release.yml"), "utf8"));
+  const conformance = release.jobs["action-conformance"];
+  assert.equal(conformance.uses, "./.github/workflows/action-conformance.yml");
+  assert.match(conformance.if, /github.event_name == 'push' && startsWith\(github.ref, 'refs\/tags\/v'\)/u);
+  assert.match(conformance.if, /github.event_name == 'workflow_dispatch' && inputs.dry_run/u);
+  assert.equal(
+    conformance.with.action_ref,
+    "${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}",
+  );
+  assert.equal(conformance.with.build, "${{ github.event_name == 'workflow_dispatch' }}");
+  assert.deepEqual(release.jobs["npm-candidate"].needs, ["action-conformance"]);
+});
+
 test("a dry run passes dry_run into every stage and publishes nothing from those stages", async () => {
   const files = [
     "publish.yml",

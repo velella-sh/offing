@@ -27,7 +27,7 @@ Every gate must pass on the commit you will tag. None of them is optional.
 
 The last weekly run of the corpus workflow should also be green. If either is red, fix or explain it before tagging.
 
-Run `gh workflow run release.yml -f dry_run=true -f from=vX.Y.Z` to collect first-minute evidence for an unpublished candidate. Use the latest published tag for the notes baseline. The check requires a forecast in under 10 seconds on each supported runner pair and uploads its timing artifacts even when a pair misses the budget. The exact candidate must pass the same check before npm publication. The published package is also measured by the weekly [First minute workflow](../.github/workflows/first-minute.yml).
+Run `gh workflow run release.yml -f dry_run=true -f from=vX.Y.Z` to collect first-minute evidence for an unpublished candidate. Use the latest published tag for the notes baseline. The dry run builds the Action from the selected commit and runs the same consumer conformance check used on the packaged release tag. The check requires a forecast in under 10 seconds on each supported runner pair and uploads its timing artifacts even when a pair misses the budget. The exact candidate must pass the same check before npm publication. The published package is also measured by the weekly [First minute workflow](../.github/workflows/first-minute.yml).
 
 ## Action bundles on release tags
 
@@ -149,10 +149,10 @@ Trusted publishing needs the package to name its publisher. On npmjs.com, open t
 
 ## Steps
 
-1. **Update the changelog.** Draft the entries from conventional commits with `npm run release:notes` (or run the *Release notes* workflow, which uploads the same text). Pull requests add their entries as fragments in `changes/`; the command below moves those fragments into the section, followed by the commit-derived bullets:
+1. **Update the changelog.** Draft the entries from conventional commits with `npm run release:notes -- --from v0.1.1` (or supply the previous tag as `from` to the *Release* workflow dry run). Replace `v0.1.1` with the latest published tag. Release tags are outside `main` ancestry, so the explicit range selects the correct baseline. Pull requests add their entries as fragments in `changes/`; the command below moves those fragments into the section, followed by the commit-derived bullets:
 
    ```bash
-   node dist/tools/changelog.js --write X.Y.Z --date YYYY-MM-DD
+   node dist/tools/changelog.js --write X.Y.Z --date YYYY-MM-DD --from v0.1.1
    ```
 
    Only `feat`, `fix`, and breaking commits become entries; `docs`, `test`, `ci`, and `chore` commits are left out. The command moves the hand-written `Unreleased` bullets and the `changes/` fragments into a new `## X.Y.Z - YYYY-MM-DD` section, appends the generated bullets, deletes the fragments, and leaves an empty `## Unreleased` above. Read the section, remove duplicates, and make each bullet a clear imperative sentence.
