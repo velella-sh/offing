@@ -13,6 +13,7 @@ Use one pinned Fleet capture to [forecast and plan across repositories](https://
 See how to [preview and review a lifecycle fix pull request](https://velella.sh/offing/launch/fix-it-in-one-pull-request/).
 Follow a [recorded Autopilot upgrade](https://velella.sh/offing/launch/let-autopilot-do-the-upgrade/) or walk through
 [signing and gating a release](https://velella.sh/offing/launch/prove-what-you-ship/).
+See how [agents that write today's code](https://velella.sh/offing/launch/agents-that-write-todays-code/) combine the leaderboard, inline PR review, stack context, and Go, Java, and .NET snippet checks.
 
 The [State of EOL 2027 outreach drafts](https://velella.sh/offing/launch/state-of-eol-2027/) cover the dated study and its interactive gallery.
 
