@@ -5,7 +5,12 @@ import { join, resolve } from "node:path";
 import { Socket } from "node:net";
 import { test, type TestContext } from "node:test";
 import { collectReadiness, renderReadiness } from "../tools/launch-readiness.js";
-import { countMilestoneIssues } from "../tools/launch-readiness/evidence.js";
+import {
+  countMilestoneIssues,
+  githubApi,
+  publishedRelease,
+  readinessFetch,
+} from "../tools/launch-readiness/evidence.js";
 import { checkSitemap, sitemapUrl } from "../tools/launch-readiness/site.js";
 import { readColdInstall } from "../tools/launch-readiness/timing.js";
 import { assertReadinessParity } from "./launch-readiness-parity.js";
@@ -22,6 +27,30 @@ async function temporary(context: TestContext): Promise<string> {
 
 const sitemap = (...urls: string[]) => `<urlset>${urls.map((url) => `<url><loc>${url}</loc></url>`).join("")}</urlset>`;
 const html = (title: string) => `<!doctype html><html><head><title>${title}</title></head></html>`;
+
+test("uses the workflow token for the exact release API and keeps other requests anonymous", async () => {
+  const auth = new Map<string, string | null>();
+  const release = `${githubApi}/releases/tags/v0.1.1`;
+  const fetcher: typeof fetch = async (input, init) => {
+    const address = String(input);
+    const token = new Headers(init?.headers).get("authorization");
+    auth.set(address, token);
+    if (address === release && token) {
+      assert.equal(init?.redirect, "manual");
+      return Response.json({ tag_name: "v0.1.1", published_at: "2026-11-12T08:50:33Z", draft: false });
+    }
+    return new Response(null, { status: 403 });
+  };
+  const authenticated = readinessFetch(fetcher, "test-token");
+  assert.equal(await publishedRelease(readinessFetch(fetcher, undefined), "0.1.1"), undefined);
+  assert.equal(auth.get(release), null);
+  assert.equal((await publishedRelease(authenticated, "0.1.1"))?.version, "0.1.1");
+  assert.equal(auth.get(release), "Bearer test-token");
+  for (const address of [home, `${githubApi}-other/issues`, `${githubApi}/%2e%2e/other/issues`]) {
+    await authenticated(address);
+    assert.equal(auth.get(address), null);
+  }
+});
 
 async function siteFixture(context: TestContext): Promise<string> {
   const directory = await temporary(context);

@@ -9,6 +9,17 @@ export const milestoneIssues = (milestone: number): string => `${repository}/mil
 export const releaseUrl = `${repository}/releases`;
 export const scorecardUrl = "https://api.securityscorecards.dev/projects/github.com/velella-sh/offing";
 
+export function readinessFetch(fetcher: typeof fetch, token: string | undefined): typeof fetch {
+  if (!token) return fetcher;
+  return (input, init) => {
+    const url = typeof input === "string" ? URL.parse(input) : null;
+    if (!url?.href.startsWith(`${githubApi}/`)) return fetcher(input, init);
+    const headers = new Headers(init?.headers);
+    headers.set("authorization", `Bearer ${token}`);
+    return fetcher(input, { ...init, headers, redirect: "manual" });
+  };
+}
+
 export function publicGet(
   fetcher: typeof fetch,
   address: string,

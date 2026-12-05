@@ -22,6 +22,7 @@ on:
 permissions:
   actions: read
   contents: read
+  issues: read
 
 jobs:
   report:
@@ -46,6 +47,7 @@ jobs:
         id: generate
         env:
           MILESTONE: ${{ vars.OFFING_LAUNCH_READINESS_MILESTONE || '1' }}
+          OFFING_READINESS_GITHUB_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
           VERIFY_ONLY: ${{ inputs.verify_only }}
         run: |
