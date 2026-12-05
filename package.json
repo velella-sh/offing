@@ -203,6 +203,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "bundleDependencies": [
+    "cross-spawn"
+  ],
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@eslint/js": "^10.0.1",
