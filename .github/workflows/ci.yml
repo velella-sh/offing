@@ -145,7 +145,7 @@ jobs:
         run: node tools/check-generated-files.mjs --base "$BASE_SHA" ${RELEASE:+--release}
 
   check:
-    # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the two
+    # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the
     # required coverage-record shards already run the full Node 24 suite. The remaining check
     # shards select affected tests on pull requests and run the entire suite on the merge queue
     # and main.
@@ -348,9 +348,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2]
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 6
     permissions:
       contents: read
     steps:
@@ -370,7 +370,7 @@ jobs:
       - name: Record raw V8 coverage
         env:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
-          OFFING_TEST_SHARD_COUNT: "2"
+          OFFING_TEST_SHARD_COUNT: "3"
           OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
         run: node tools/run-tests.mjs
       - name: Compress the raw coverage ranges
@@ -522,13 +522,13 @@ jobs:
         run: |
           # Use the exact compiled sources from the same run that recorded the ranges.
           tar --zstd --extract --file="$RUNNER_TEMP/offing-coverage/offing-coverage-0/offing-coverage-dist.tar.zst"
-          for shard in 0 1; do
+          shards=()
+          for shard in 0 1 2; do
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
+            shards+=("$directory")
           done
-          node tools/replay-v8-coverage.mjs \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-0" \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-1"
+          node tools/replay-v8-coverage.mjs "${shards[@]}"
       - *coverage-floors
       - *coverage-diff
 
