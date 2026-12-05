@@ -66,6 +66,11 @@ test("the built launch FAQ, index and guides link to existing site routes", asyn
   );
 
   await checkBuiltRoutes(out);
+
+  const campaign = join(out, "CAMPAIGNS", "index.html");
+  const html = await readFile(campaign, "utf8");
+  await writeFile(campaign, html.replaceAll('id="replay-the-recorded-nodejs-18-to-22-campaign"', ""));
+  await assert.rejects(checkBuiltRoutes(out), /CAMPAIGNS\/#replay-the-recorded-nodejs-18-to-22-campaign/u);
 });
 
 async function checkBuiltRoutes(out: string): Promise<void> {
