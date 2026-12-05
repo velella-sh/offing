@@ -35,6 +35,8 @@ location, including the declaration line for npm dependencies. The forecast cove
 | `--months <n>` | Set the horizon to a whole number from 1 to 36. Default 12. |
 | `--as-of <YYYY-MM-DD>` | Use the specified day at midnight UTC. Default is today's UTC date. `--today` is an alias. |
 | `--data-version <version>` | Pin the lifecycle data. Use `bundled` for the data shipped with this build. |
+| `--no-predicted` | Hide every predicted end-of-life date. |
+| `--min-confidence <low\|medium\|high>` | Keep predictions at or above the selected confidence. The default `low` includes all predictions. |
 | `--no-cache` | Run a fresh scan. An explicit reference day also uses a fresh scan. |
 | `--json` or `--format json` | Print the versioned forecast document. |
 | `--format text` | Print the default terminal report. It uses plain labels with or without `NO_COLOR`. |
@@ -43,7 +45,10 @@ location, including the declaration line for npm dependencies. The forecast cove
 | `--format mermaid` | Print a Mermaid Gantt chart grouped by ecosystem. |
 | `--ics [file]` | Export an [iCalendar file](forecast-calendar.md) to stdout or the named file. Add `--force` to replace an existing file. |
 
-An invalid horizon or date exits with status 2. A replay uses the files present when you
+Prediction filters apply to a repository forecast. Announced dates remain visible.
+`--no-predicted` hides every estimate when both flags are present. See [how to read predictions](PREDICTED.md).
+
+An invalid horizon, date, or confidence exits with status 2. A replay uses the files present when you
 run the command. To repeat a forecast, use the same checkout, date, and data version.
 
 ## JSON contract

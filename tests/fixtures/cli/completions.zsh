@@ -10,6 +10,7 @@ _offing() {
   case "$words[CURRENT-1]" in
     --format) compadd text json sarif rdjson compact html mermaid; return ;;
     --fail-on) compadd info low medium high critical none; return ;;
+    --min-confidence) compadd low medium high; return ;;
     --on-expired) compadd resurface fail; return ;;
     --file|--output|--baseline|--all|--before|--svg) _files; return ;;
   esac
@@ -25,7 +26,7 @@ _offing() {
     proof) compadd verify ;;
         scan) _arguments '--demo' '--sbom' '--json' '--format' '--baseline' '--baseline-warn-days' '--on-expired' '--today' '--write-status' '--interactive' '--fail-on' '--lookahead' '--policy' '--policy-online' '--all' '--by-owner' '--data-version' '--only' '--exclude' '*:path:_files' ;;
         baseline) _arguments '--output' '--data-version' '*:path:_files' ;;
-        forecast) _arguments '--months' '--as-of' '--today' '--svg' '--animate' '--timeline' '--json' '--format' '--data-version' '--ics' '--force' '--target' '--effort' '--fleet' '--by' '--card' '--theme' '--digest' '--previous' '--owners' '--gitlab' '--gitlab-url' '*:path:_files' ;;
+        forecast) _arguments '--months' '--as-of' '--today' '--svg' '--animate' '--timeline' '--json' '--format' '--data-version' '--ics' '--force' '--target' '--effort' '--no-predicted' '--min-confidence' '--fleet' '--by' '--card' '--theme' '--digest' '--previous' '--owners' '--gitlab' '--gitlab-url' '*:path:_files' ;;
         forecast) _arguments '--months' '--as-of' '--today' '--timeline' '--json' '--format' '--data-version' '*:path:_files' ;;
         countdown) _arguments '--as-of' '--limit' '--json' '--once' '--no-animation' '--no-cache' '--data-version' '*:path:_files' ;;
         plan) _arguments '--json' '--wave' '--data-version' '*:path:_files' ;;

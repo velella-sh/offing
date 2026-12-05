@@ -11,6 +11,7 @@ _offing() {
   case "$prev" in
     --format) COMPREPLY=($(compgen -W "text json sarif rdjson compact html mermaid" -- "$cur")); return ;;
     --fail-on) COMPREPLY=($(compgen -W "info low medium high critical none" -- "$cur")); return ;;
+    --min-confidence) COMPREPLY=($(compgen -W "low medium high" -- "$cur")); return ;;
     --on-expired) COMPREPLY=($(compgen -W "resurface fail" -- "$cur")); return ;;
     --file|--output|--baseline|--all|--before|--svg) COMPREPLY=($(compgen -f -- "$cur")); return ;;
   esac
@@ -26,7 +27,7 @@ _offing() {
     proof) opts="verify" ;;
     scan) opts="--demo --sbom --json --format --baseline --baseline-warn-days --on-expired --today --write-status --interactive --fail-on --lookahead --policy --policy-online --all --by-owner --data-version --only --exclude" ;;
     baseline) opts="--output --data-version" ;;
-    forecast) opts="--months --as-of --today --svg --animate --timeline --json --format --data-version --ics --force --target --effort --fleet --by --card --theme --digest --previous --owners --gitlab --gitlab-url" ;;
+    forecast) opts="--months --as-of --today --svg --animate --timeline --json --format --data-version --ics --force --target --effort --no-predicted --min-confidence --fleet --by --card --theme --digest --previous --owners --gitlab --gitlab-url" ;;
     forecast) opts="--months --as-of --today --timeline --json --format --data-version" ;;
     countdown) opts="--as-of --limit --json --once --no-animation --no-cache --data-version" ;;
     plan) opts="--json --wave --data-version" ;;
