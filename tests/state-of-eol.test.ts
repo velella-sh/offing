@@ -21,6 +21,7 @@ import {
   upgradeBreakdown,
   type Measured,
 } from "../tools/state-of-eol/metrics.js";
+import { summarizeStudyPredictions } from "../tools/state-of-eol/predictions.js";
 import { renderStudyCollections } from "../tools/state-of-eol/report.js";
 import { defaultCohort } from "../tools/state-of-eol/scan.js";
 
@@ -276,6 +277,65 @@ test("the State of EOL outreach drafts carry the dated report link and fit the s
   }
 });
 
+test("the prediction supplement ranks unannounced lines once per repository", () => {
+  const purl = "pkg:generic/golang";
+  const sha256 = "a".repeat(64);
+  const file = (repository: string, version: string) => ({
+    repository,
+    commit,
+    path: "go.mod",
+    status: "ok" as const,
+    sha256,
+    pins: [{ purl: "pkg:generic/golang" as const, version, line: 2 }],
+  });
+  const snapshot: Parameters<typeof summarizeStudyPredictions>[0] = {
+    sourceArchive: { asOf, sha256 },
+    model: {
+      asOf: "2026-12-04",
+      bundleVersion: "2026.12.04",
+      runtimePackageVersion: "0.2.1",
+      dataSha256: sha256,
+      tableSha256: sha256,
+      rankingSha256: sha256,
+    },
+    observations: [
+      file("example/a", "1.26.1"),
+      { ...file("example/a", "1.26.2"), path: "nested/go.mod" },
+      file("example/b", "1.26.2"),
+      { ...file("example/b", "1.27.1"), path: "go.work" },
+      file("example/c", "1.26.3"),
+      file("example/d", "1.25.0"),
+      { ...file("example/e", "1.26.0"), pins: [] },
+    ],
+    projection: [26, 27].map((minor) => ({
+      identity: purl,
+      asOf: "2026-11-28",
+      datedRanges: ["vers:golang/>=1.26.3|<1.27.0"],
+      lineVers: `vers:golang/>=1.${minor}.0|<1.${minor + 1}.0`,
+      estimate: {
+        purl: `${purl}@1.${minor}`,
+        date: "2027-02-15",
+        interval: { earliest: "2027-01-25", latest: "2027-03-07" },
+        confidence: "medium",
+        method: "policy",
+        sources: ["https://go.dev/doc/devel/release"],
+        modelVersion: "1.0.0",
+      },
+    })),
+  };
+  const result = summarizeStudyPredictions(snapshot);
+  assert.deepEqual(
+    result.rankings.map(({ purl, repositories }) => [purl, repositories]),
+    [
+      [`${purl}@1.26`, 2],
+      [`${purl}@1.27`, 1],
+    ],
+  );
+  assert.equal(result.repositoriesWithFiles, 5);
+  assert.equal(result.repositoriesWithPins, 4);
+  assert.deepEqual(summarizeStudyPredictions({ ...snapshot, model: { ...snapshot.model, asOf } }).rankings, []);
+});
+
 test("acc-state-of-eol builds the real report collection and accessible chart with pinned site tools", async (t) => {
   const tools = resolve(process.env.OFFING_SITE_TOOLS ?? ".github/site-tools");
   const mizzen = join(tools, "node_modules/@velella/mizzen/bin/mizzen.js");
@@ -295,8 +355,13 @@ test("acc-state-of-eol builds the real report collection and accessible chart wi
   await writeFile(join(docs, "mizzen.yml"), JSON.stringify({ title: "Offing", base: "/offing", collections }));
   const data = await renderStudyCollections(".", process.env.OFFING_STATE_OF_EOL_TEST_ARCHIVE);
   const reportData = data["state-of-eol-2027.json"] ?? assert.fail("Missing study report");
-  const report: { coverage: { scanned: number; cohort: number }; headlines: { ended: { count: number } } } =
-    JSON.parse(reportData);
+  const report: {
+    asOf: string;
+    coverage: { scanned: number; cohort: number };
+    headlines: { ended: { count: number } };
+    predictions: { status: string };
+    predictionSupplement: NonNullable<ReturnType<typeof summarizeStudyPredictions>>;
+  } = JSON.parse(reportData);
   const readme = await readFile("README.md", "utf8");
   const scanned = report.coverage.scanned.toLocaleString("en");
   const cohort = report.coverage.cohort.toLocaleString("en");
@@ -342,6 +407,23 @@ test("acc-state-of-eol builds the real report collection and accessible chart wi
   }
   assert.match(html, /Repositories with findings by detector/);
   assert.match(html, /GitHub Actions runtime declarations/);
+  assert.equal(report.asOf, asOf);
+  assert.equal(report.predictions.status, "unavailable");
+  const { model, rankings } = report.predictionSupplement;
+  assert.ok(model.asOf > report.asOf);
+  assert.ok(rankings.length > 0);
+  assert.match(html, /Most common unannounced end-of-life predictions/);
+  assert.ok(html.includes(`href="https://github.com/velella-sh/ebb/releases/tag/data-v${model.bundleVersion}"`));
+  for (const { purl, repositories, confidence, sources } of rankings) {
+    const version = purl.split("@").at(-1);
+    const row = [...html.matchAll(/<tr>([^\n]*?)<\/tr>/gu)].find(([, cells]) =>
+      cells?.includes(` ${version}</td>`),
+    )?.[1];
+    assert.ok(row, `Missing ${purl} prediction row`);
+    assert.ok(row.includes(`data-value="${repositories}">${repositories}</td>`));
+    assert.ok(row.includes(`data-value="${confidence}">${confidence}</td>`));
+    for (const source of sources) assert.ok(html.includes(`href="${source}"`));
+  }
   assert.match(html, /2027-raw\.json\.gz/);
   assert.doesNotMatch(html, /:field\[/);
   const gallery = await readFile(join(out, "gallery/state-of-eol-2027/index.html"), "utf8");
