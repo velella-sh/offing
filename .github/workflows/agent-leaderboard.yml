@@ -1,0 +1,96 @@
+name: Agent leaderboard
+
+# Monthly rescore and pull-request automation for the agent staleness leaderboard.
+# Offline rescoring and tests always run key-free; PR creation runs only when enabled by maintainers.
+on:
+  schedule:
+    - cron: "19 6 1 * *" # Monthly on the 1st at 06:19 UTC.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify offline rescore only without opening a pull request
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: agent-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  offline-rescore:
+    name: Offline rescore and verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Build Offing
+        run: npm run build --silent
+      - name: Run harness and leaderboard tests
+        run: node --test dist/tests/agent-harness.test.js dist/tests/agent-leaderboard.test.js
+      - name: Verify committed leaderboard data
+        run: npm run leaderboard -- --check-committed
+
+  publish:
+    name: Rescore recorded outputs and open PR
+    needs: offline-rescore
+    if: ${{ !inputs.dry_run && vars.AGENT_LEADERBOARD_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Rescore recorded outputs
+        id: rescore
+        run: |
+          npm run build --silent
+          recorded_dir="benchmarks/agent-staleness/outputs/recorded"
+          if [[ ! -d "$recorded_dir" ]] || [[ -z "$(find "$recorded_dir" -mindepth 1 -maxdepth 1 -type d -print -quit)" ]]; then
+            echo "No recorded outputs committed yet."
+            exit 0
+          fi
+          npm run leaderboard
+          npm run leaderboard -- --check-committed
+          git add -- docs/_data/agent-leaderboard.json
+          echo "run_date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - name: Open a pull request for updated leaderboard data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_DATE: ${{ steps.rescore.outputs.run_date }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "The leaderboard data is already current."
+            exit 0
+          fi
+          prefix="automation/agent-leaderboard-$RUN_DATE"
+          open_branches="$(gh pr list --base main --json headRefName --jq '.[].headRefName' --limit 1000)"
+          if grep -F "${prefix}-" <<< "$open_branches" > /dev/null; then
+            echo "A pull request for $RUN_DATE is already open."
+            exit 0
+          fi
+          title="chore(leaderboard): refresh agent leaderboard data for $RUN_DATE"
+          branch="$prefix-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "$title"
+          git -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          body="Refreshed \`docs/_data/agent-leaderboard.json\` via offline rescore of recorded outputs."
+          gh pr create --base main --head "$branch" --title "$title" --body "$body"
+        shell: bash

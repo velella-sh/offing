@@ -17,7 +17,10 @@ async function previewSite(root: string) {
   await mkdir(join(root, "schemas"));
   await copyFile("docs/leaderboard/index.md", join(docs, "leaderboard/index.md"));
   await copyFile("docs/mizzen.config.ts", join(docs, "mizzen.config.ts"));
-  await writeFile(join(docs, "mizzen.yml"), "title: Offing\nbase: /offing\n");
+  await writeFile(
+    join(docs, "mizzen.yml"),
+    'title: Offing\nurl: https://velella.sh\nbase: /offing\nsocial: {}\ndefaults:\n  - path: ""\n    values:\n      image: /assets/og/default.svg\n  - path: leaderboard\n    values:\n      image: ""\n',
+  );
   return docs;
 }
 
@@ -77,4 +80,8 @@ test("acc-agent-leaderboard renders measured rows, row links, and a fixture-free
   const anchor = /id="(result-[a-f0-9]{16})"/u.exec(html)?.[1];
   assert.ok(anchor);
   assert.ok(html.includes(`href="#${anchor}"`));
+  const rowHtml = await readFile(join(out, "leaderboard", anchor, "index.html"), "utf8");
+  assert.ok(rowHtml.includes(`assets/social/leaderboard/${anchor}.png`), "row page points to social card");
+  assert.ok(rowHtml.includes(`#${anchor}`), "row page links back to leaderboard anchor");
+  await access(join(out, "assets/social/leaderboard", `${anchor}.png`));
 });

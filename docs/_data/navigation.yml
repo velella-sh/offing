@@ -27,6 +27,8 @@ main:
         url: /CI/
       - title: "Hooks"
         url: /HOOKS/
+      - title: "Agent PR review"
+        url: /AGENT_REVIEW/
       - title: "Organization rollout"
         url: /ORG_ROLLOUT/
       - title: "Privacy"
@@ -73,6 +75,10 @@ main:
         url: /AGENT_SKILLS/
       - title: "Local MCP server"
         url: /MCP/
+      - title: "Stack context"
+        url: /STACK_CONTEXT/
+      - title: "Check a snippet"
+        url: /check-snippet/
       - title: "Migration packets"
         url: /MIGRATION_PACKETS/
       - title: "Migration plans"
@@ -111,6 +117,8 @@ main:
         url: /VALIDATION/
       - title: "Benchmarks"
         url: /BENCHMARKS/
+      - title: "Agent staleness leaderboard"
+        url: /leaderboard/
       - title: "Fix evaluation"
         url: /fix-evals/
       - title: "Measured comparison"
