@@ -145,14 +145,10 @@ jobs:
         run: node tools/check-generated-files.mjs --base "$BASE_SHA" ${RELEASE:+--release}
 
   check:
-    # Three time-balanced shards per Node version cut suite wall time; shard 0 of Node 24 owns
-    # the Linux-only gates. Coverage is collected once in the `coverage` job: V8's LCOV BRDA
-    # block ids are process-local, so partial shard reports cannot be merged into a correct
-    # branch total (lines/functions merge cleanly; branches do not).
-    #
-    # On a pull request these shards run only the tests the change can reach (an import map, see
-    # tools/run-tests-selection.ts); the merge queue and main run every test file, and `coverage` keeps
-    # measuring the whole suite on both.
+    # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the two
+    # required coverage-record shards already run the full Node 24 suite. The remaining check
+    # shards select affected tests on pull requests and run the entire suite on the merge queue
+    # and main.
     name: check (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }})
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
@@ -162,6 +158,14 @@ jobs:
         os: [ubuntu-latest]
         node: [24, 22]
         shard: [0, 1, 2]
+        pr_coverage: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}"
+        exclude:
+          - node: 24
+            shard: 1
+            pr_coverage: true
+          - node: 24
+            shard: 2
+            pr_coverage: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 13
     permissions:
@@ -335,7 +339,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # Pull requests measure the whole suite in parallel and combine raw V8 ranges.
+  # Pull requests test the whole Node 24 suite in parallel and combine raw V8 ranges.
   # LCOV branch IDs depend on the ranges seen by each process and cannot be merged.
   coverage-record:
     name: coverage-record (shard ${{ matrix.shard }})
@@ -355,6 +359,7 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup
         with:
+          node-version: "24"
           cache: npm
       - run: npm run build --silent
       - name: Save the compiled coverage sources

@@ -131,13 +131,21 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
     jobs: {
       check: {
         name?: string;
+        if?: string;
+        needs?: string;
         strategy?: { matrix?: Record<string, unknown> };
         steps: Array<Record<string, unknown>>;
         permissions?: Record<string, string>;
       };
       coverage: { name?: string; steps: Array<Record<string, unknown>>; needs?: unknown };
       "coverage-pr": { steps: Array<Record<string, unknown>>; needs: string };
-      "coverage-record": { strategy?: { matrix?: Record<string, unknown> }; steps: Array<Record<string, unknown>> };
+      "coverage-record": {
+        if?: string;
+        needs?: string;
+        "runs-on"?: string;
+        strategy?: { matrix?: Record<string, unknown> };
+        steps: Array<Record<string, unknown>>;
+      };
       "check-cross-os": { steps: Array<Record<string, unknown>> };
       "coverage-badge": { needs: string[] };
       "ci-ok": { needs: string[] };
@@ -152,7 +160,18 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(packageJson.scripts["test:coverage:lcov"], undefined);
 
   assert.match(String(workflow.jobs.check.name), /shard/);
-  assert.deepEqual(workflow.jobs.check.strategy?.matrix?.shard, [0, 1, 2]);
+  // Only ordinary PRs use the two required Node 24 coverage shards in place of secondary check jobs.
+  assert.deepEqual(workflow.jobs.check.strategy?.matrix, {
+    os: ["ubuntu-latest"],
+    node: [24, 22],
+    shard: [0, 1, 2],
+    pr_coverage:
+      "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}",
+    exclude: [
+      { node: 24, shard: 1, pr_coverage: true },
+      { node: 24, shard: 2, pr_coverage: true },
+    ],
+  });
 
   const checkSteps = workflow.jobs.check.steps;
   const checkNamed = (pattern: RegExp): Record<string, unknown> | undefined =>
@@ -187,7 +206,14 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(check.run), /npm run build --silent\s+node tools\/run-tests\.mjs\s+else\s+npm run check/);
 
   const record = workflow.jobs["coverage-record"];
+  assert.equal(record.needs, "changes");
+  assert.equal(record.needs, workflow.jobs.check.needs);
+  assert.equal(workflow.jobs.check.if, "needs.changes.outputs.docs_only != 'true'");
+  assert.equal(record.if, `github.event_name == 'pull_request' && ${workflow.jobs.check.if}`);
+  assert.equal(record["runs-on"], "ubuntu-latest");
   assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);
+  const recordSetup = record.steps.find((step) => step.uses === "$/.github/actions/setup");
+  assert.deepEqual(recordSetup?.with, { "node-version": "24", cache: "npm" });
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
   assert.ok(raw);
   assert.match(String(raw.run), /run-tests\.mjs/);
@@ -200,6 +226,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(workflow.jobs.coverage.name, "coverage");
   assert.equal(workflow.jobs["coverage-pr"].needs, "coverage-record");
   assert.deepEqual(workflow.jobs["coverage-badge"].needs, ["check", "coverage"]);
+  assert.ok(workflow.jobs["ci-ok"].needs.includes("check"));
   assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage"));
   assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage-record"));
   assert.ok(workflow.jobs["ci-ok"].needs.includes("coverage-pr"));
