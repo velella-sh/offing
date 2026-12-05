@@ -1,1 +1,0 @@
-- Resolve Debian and Ubuntu release codenames with Ebb's packaged table in Docker tags and root filesystems.

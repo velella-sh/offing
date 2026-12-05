@@ -1,1 +1,0 @@
-- Record npm's indexed dependents count in weekly launch metrics and the readiness report. (#1279)

@@ -1,1 +1,0 @@
-- Check Go, Java, and C# source snippets for the lifecycle usage rules in the selected Ebb registry.
