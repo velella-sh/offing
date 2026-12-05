@@ -6,8 +6,7 @@ import { languageFor } from "./source-files.js";
 import {
   type RuntimeRegistry,
   type SnippetProjectFile,
-  type SnippetRuntime,
-  snippetRuntime,
+  snippetRuntimeSummary,
   snippetTargetDeclarations,
 } from "./snippet-runtime.js";
 import { moduleMatches } from "./usage/module-matches.js";
@@ -77,13 +76,13 @@ async function guardFindings(
   registry: RuntimeRegistry,
   rules: readonly RegistryV2Rule[],
   project?: SnippetProjectFile,
-): Promise<Array<Finding & { runtime?: SnippetRuntime }>> {
+): Promise<Finding[]> {
   const symbols = await analyzeGuardSymbols(path, content);
   if (!symbols) return [];
   const declarations = project ? snippetTargetDeclarations(language, project) : [];
-  const findings = new Map<string, Finding & { runtime?: SnippetRuntime }>();
+  const findings = new Map<string, Finding>();
   for (const rule of rules) {
-    const runtime = project ? snippetRuntime(registry, rule, project.path, declarations) : undefined;
+    const runtime = project ? snippetRuntimeSummary(registry, rule, project.path, declarations) : undefined;
     for (const matcher of rule.usage ?? []) {
       if (matcher.language !== language) continue;
       const matches =
@@ -96,7 +95,7 @@ async function guardFindings(
             : [];
       for (const { line, column } of matches) {
         const finding = symbolFinding(rule, { path, line, column }, registry);
-        findings.set(finding.id, runtime ? { ...finding, runtime } : finding);
+        findings.set(finding.id, runtime ? { ...finding, summary: `${finding.summary} ${runtime}` } : finding);
       }
     }
   }
@@ -108,7 +107,7 @@ export async function snippetSymbolFindings(
   content: string,
   event?: "removed",
   project?: SnippetProjectFile,
-): Promise<Array<Finding & { runtime?: SnippetRuntime }>> {
+): Promise<Finding[]> {
   const language = languageFor(path);
   const registry = language && registryByLanguage[language];
   if (!language || !registry) return [];

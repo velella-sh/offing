@@ -21,11 +21,6 @@ interface TargetDeclaration {
   line: number;
 }
 
-export interface SnippetRuntime {
-  removalVersion?: string;
-  targets: Array<TargetDeclaration & { path: string; applies: boolean }>;
-}
-
 function goTarget(content: string): TargetDeclaration[] {
   const declarations = parseGoMod(content).filter(({ kind }) => kind === "go");
   const [target] = declarations;
@@ -59,12 +54,12 @@ export function snippetTargetDeclarations(language: SourceLanguage, file: Snippe
   });
 }
 
-export function snippetRuntime(
+export function snippetRuntimeSummary(
   registry: RuntimeRegistry,
   rule: RegistryV2Rule,
   path: string,
   declarations: readonly TargetDeclaration[],
-): SnippetRuntime | undefined {
+): string | undefined {
   if (!declarations.length || rule.purl !== runtimePurls[registry]) return undefined;
   const range = parseVers(rule.vers);
   const [bound] = range.constraints;
@@ -74,11 +69,15 @@ export function snippetRuntime(
       : undefined;
   const targets = declarations.flatMap((declaration) => {
     try {
-      return [{ ...declaration, path, applies: versContains(range, declaration.version) }];
+      const applies = versContains(range, declaration.version);
+      return [
+        `${declaration.declared} at ${path}:${declaration.line} (${applies ? "rule applies" : "outside rule range"})`,
+      ];
     } catch {
       return [];
     }
   });
-  if (targets.length) return { targets, ...(removalVersion === undefined ? {} : { removalVersion }) };
-  return undefined;
+  if (!targets.length) return undefined;
+  const removal = removalVersion === undefined ? "" : ` Removed from: ${removalVersion}.`;
+  return `Declared runtime targets: ${targets.join(", ")}.${removal}`;
 }

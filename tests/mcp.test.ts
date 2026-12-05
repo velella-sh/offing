@@ -599,10 +599,10 @@ test("check_snippet reports explicit project runtime evidence without reading th
       },
     });
     const { findings } = result.structuredContent as import("../src/check-snippet.js").SnippetCheck;
-    assert.deepEqual(findings[0]?.runtime, {
-      removalVersion: "15.0.0",
-      targets: [{ path: "build.gradle.kts", line: 1, declared: "17", version: "17.0.0", applies: true }],
-    });
+    assert.match(
+      findings[0]?.summary ?? "",
+      /17 at build\.gradle\.kts:1 \(rule applies\)\. Removed from: 15\.0\.0\.$/u,
+    );
   } finally {
     await client.close();
   }

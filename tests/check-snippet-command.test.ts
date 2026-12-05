@@ -112,7 +112,7 @@ test("the CLI reads only explicitly supplied project files and reports the targe
       encoding: "utf8",
       env: { ...process.env, OFFING_DATA_VERSION: "bundled" },
     });
-  assert.equal(JSON.parse(run("--json").stdout).findings[0].runtime, undefined);
+  assert.doesNotMatch(JSON.parse(run("--json").stdout).findings[0].summary, /Declared runtime targets/u);
   const result = run("--project-file", project);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /17 at build\.gradle\.kts:1 \(rule applies\)/u);

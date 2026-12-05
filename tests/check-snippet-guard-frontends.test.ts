@@ -194,9 +194,7 @@ test("acc-guard-coverage reports Ebb applicability for explicit Go, Java, and C#
     content: 'package main\nimport "io/ioutil"\n',
     project: { path: "go.mod", content: "module example.com/demo\n\ngo 1.16\n" },
   });
-  assert.deepEqual(go.findings[0]?.runtime, {
-    targets: [{ path: "go.mod", line: 3, declared: "1.16", version: "1.16", applies: true }],
-  });
+  assert.match(go.findings[0]?.summary ?? "", /Declared runtime targets: 1\.16 at go\.mod:3 \(rule applies\)\.$/u);
   const java = await checkSnippet({
     path: "Main.java",
     content: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
@@ -205,10 +203,10 @@ test("acc-guard-coverage reports Ebb applicability for explicit Go, Java, and C#
       content: "java { toolchain { languageVersion = JavaLanguageVersion.of(11) } }",
     },
   });
-  assert.deepEqual(java.findings[0]?.runtime, {
-    removalVersion: "15.0.0",
-    targets: [{ path: "server/build.gradle", line: 1, declared: "11", version: "11.0.0", applies: false }],
-  });
+  assert.match(
+    java.findings[0]?.summary ?? "",
+    /11 at server\/build\.gradle:1 \(outside rule range\)\. Removed from: 15\.0\.0\.$/u,
+  );
   const dotnet = await checkSnippet({
     path: "Program.cs",
     content:
@@ -219,14 +217,9 @@ test("acc-guard-coverage reports Ebb applicability for explicit Go, Java, and C#
         "<Project><PropertyGroup><TargetFrameworks>net8.0;net9.0;netstandard2.0</TargetFrameworks></PropertyGroup></Project>",
     },
   });
-  const targets = dotnet.findings.find(({ ruleId }) => ruleId === "dotnet.api.binaryformatter.removed")?.runtime;
-  assert.deepEqual(targets, {
-    removalVersion: "9.0.0",
-    targets: [
-      { path: "app.csproj", line: 1, declared: "net8.0", version: "8.0.0", applies: false },
-      { path: "app.csproj", line: 1, declared: "net9.0", version: "9.0.0", applies: true },
-    ],
-  });
+  const targets = dotnet.findings.find(({ ruleId }) => ruleId === "dotnet.api.binaryformatter.removed")?.summary;
+  assert.match(targets ?? "", /net8\.0 at app\.csproj:1 \(outside rule range\)/u);
+  assert.match(targets ?? "", /net9\.0 at app\.csproj:1 \(rule applies\)\. Removed from: 9\.0\.0\.$/u);
 });
 
 test("acc-guard-coverage keeps the original findings for ambiguous or unrelated project declarations", async () => {

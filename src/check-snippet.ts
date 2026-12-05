@@ -8,7 +8,7 @@ import { scanRepository } from "./engine/index.js";
 import { OffingError } from "./offing-error.js";
 import { sortFindings } from "./engine/resolve.js";
 import { required } from "./required.js";
-import type { SnippetProjectFile, SnippetRuntime } from "./snippet-runtime.js";
+import type { SnippetProjectFile } from "./snippet-runtime.js";
 import { snippetSymbolFindings } from "./snippet-symbols.js";
 
 export const CHECK_SNIPPET_SCHEMA_VERSION = "offing.check-snippet.v1" as const;
@@ -25,7 +25,6 @@ export type SnippetFinding = Omit<Finding, "replacement"> & {
   code: string;
   replacement: string | null;
   source: EvidenceSource;
-  runtime?: SnippetRuntime;
 };
 
 export type SnippetInput = { path: string; content: string; project?: SnippetProjectFile };

@@ -77,7 +77,7 @@ The JSON response has `schemaVersion` (`offing.check-snippet.v1`), `path`, `find
 | `code` | The source line at the finding, trimmed to 240 characters |
 | `replacement` | The reviewed replacement from the data, or `null` when the rule supplies none |
 | `source` | The first authoritative reference, also included in `sources` |
-| `runtime` | When supplied project evidence matches a runtime rule, its declared targets, relative file and line, range applicability, and removal version when Ebb defines a single inclusive lower bound |
+| `summary` | The rule explanation. With explicit matching project evidence, it includes the declared targets, relative file and line, range comparison, and removal version when Ebb provides a single inclusive lower bound |
 
 A replacement can be a code fragment, a version, or an environment-file name. Review the finding's evidence and any migration guidance before applying it. An empty array means no rule matched.
 

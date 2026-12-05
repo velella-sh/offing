@@ -2,13 +2,7 @@ import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 import process from "node:process";
 
-import {
-  checkSnippet,
-  MAX_SNIPPET_CONTENT_BYTES,
-  SnippetInputError,
-  snippetInputProblem,
-  type SnippetFinding,
-} from "../check-snippet.js";
+import { checkSnippet, MAX_SNIPPET_CONTENT_BYTES, SnippetInputError, snippetInputProblem } from "../check-snippet.js";
 import { relativePosix } from "../paths.js";
 import { renderFindingText } from "../reporters.js";
 import { readRunnerText } from "../test-runners/files.js";
@@ -63,17 +57,6 @@ async function loadProjectFile(path: string) {
   return { path: relative, content };
 }
 
-function renderSnippetFinding({ replacement, runtime, ...finding }: SnippetFinding): string {
-  const base = renderFindingText(replacement === null ? finding : { ...finding, replacement });
-  if (!runtime) return base;
-  const targets = runtime.targets.map(
-    ({ applies, declared, path, line }) =>
-      `- ${declared} at ${path}:${line} (${applies ? "rule applies" : "outside rule range"})`,
-  );
-  const removal = runtime.removalVersion === undefined ? [] : [`Removed from: ${runtime.removalVersion}`];
-  return [base, "", "Declared runtime targets:", ...targets, ...removal].join("\n");
-}
-
 export function readStream(stream: NodeJS.ReadableStream): Promise<string> {
   return new Promise<string>((resolveSnippet, rejectSnippet) => {
     const chunks: Buffer[] = [];
@@ -106,7 +89,12 @@ export const command: CliCommand = {
         const check = await checkSnippet({ path: options.path, content, ...(project ? { project } : {}) });
         const text = state.json
           ? JSON.stringify(check, null, 2)
-          : [check.message, ...check.findings.map(renderSnippetFinding)].join("\n\n");
+          : [
+              check.message,
+              ...check.findings.map(({ replacement, ...finding }) =>
+                renderFindingText(replacement === null ? finding : { ...finding, replacement }),
+              ),
+            ].join("\n\n");
         process.stdout.write(`${text}\n`);
         return 0;
       } catch (error) {
