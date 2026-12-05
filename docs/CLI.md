@@ -366,14 +366,15 @@ An unused package is not reported as safe: `no-data` means Offing has no rule fo
 ### `check-snippet`
 
 ```bash
-offing check-snippet --path <path> [--json]   # content arrives on stdin
+offing check-snippet --path <path> [--project-file <path>] [--json]   # content arrives on stdin
 ```
 
-Answers "if I write this content to this path, what would Offing flag?" before the file exists. Pipe the snippet on stdin and pass the intended repository-relative path with `--path` — `Dockerfile`, `.github/workflows/ci.yml`, `package.json`. Offing writes only that one file into a temporary directory, runs every built-in detector against it, and prints the findings with paths and lines relative to the snippet. The temporary directory is always removed, and the real repository is never read or written.
+Pipe the proposed snippet on stdin and pass its intended repository-relative path with `--path`. Offing checks the snippet in a temporary directory and prints findings with locations relative to the snippet. By default it reads no repository files. The optional project file supplies runtime evidence for [Go, Java and C#](check-snippet.md#go-java-and-c-source-snippets).
 
 | Flag | What it does |
 | --- | --- |
 | `--path <path>` | The repository-relative path the snippet is meant to be written to; it decides which detector reads it. Required. |
+| `--project-file <path>` | A project file relative to the current directory. Supported files are `go.mod`, `build.gradle`, `build.gradle.kts`, and `.csproj` files. |
 | `--json` | Print the structured check result (`offing.check-snippet.v1`). |
 
 Paths that are absolute, contain `..`, or exceed 256 characters are rejected, as is content over 1 MB.

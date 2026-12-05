@@ -7,7 +7,7 @@ description: Check proposed code and configuration offline and get evidence-back
 
 Use `offing check-snippet` or the MCP tool `check_snippet` to check the proposed contents of one file. Pass the intended repository-relative path and the exact file text. The filename and directory decide which rules apply. For example, give GitHub Actions workflows a path under `.github/workflows/`.
 
-Offing checks the input locally in isolation. It cannot resolve dependencies, imports, runtime pins, or template values from other files. For a version-specific migration, compare the rule's evidence with the actual runtime your project targets.
+Offing checks the input locally in isolation. Supply a project file explicitly to compare Go, Java, or C# findings against its declared target. Offing does not walk the repository or resolve dependencies, imports, or template values from other files.
 
 ## Supported rule kinds
 
@@ -52,6 +52,13 @@ YAML
 
 A successful check exits zero, including when findings are present. Use the JSON output to act on findings programmatically.
 
+To compare a proposed Java import against the project's declared Gradle toolchain, run from the project directory:
+
+```sh
+printf '%s\n' 'import jdk.nashorn.api.scripting.NashornScriptEngineFactory;' |
+  offing check-snippet --path src/main/java/Demo.java --project-file build.gradle.kts
+```
+
 ## MCP and JSON output
 
 Call `check_snippet` on an [Offing MCP server](MCP.md) with these arguments:
@@ -70,8 +77,11 @@ The JSON response has `schemaVersion` (`offing.check-snippet.v1`), `path`, `find
 | `code` | The source line at the finding, trimmed to 240 characters |
 | `replacement` | The reviewed replacement from the data, or `null` when the rule supplies none |
 | `source` | The first authoritative reference, also included in `sources` |
+| `summary` | The rule explanation. With explicit matching project evidence, it includes the declared targets, relative file and line, range comparison, and removal version when Ebb provides a single inclusive lower bound |
 
 A replacement can be a code fragment, a version, or an environment-file name. Review the finding's evidence and any migration guidance before applying it. An empty array means no rule matched.
+
+In MCP, supply the optional `project` object with the project file's relative `path` and exact `content`. The server does not read the file itself.
 
 ## Agent hooks
 
@@ -89,7 +99,20 @@ the process.
 | Java | Type, static and wildcard imports, qualified invocations and constructors | An import of `org.apache.log4j.Logger` matches the Log4j-backed binding rule. The same text in a comment has no finding. |
 | C# | Namespace, alias, global and static `using` directives, member calls and direct constructions | Constructing `Microsoft.Azure.ServiceBus.QueueClient` matches its lifecycle rule. `Other.ServiceBus.QueueClient` has no finding for that rule. |
 
+For runtime rules, supply `go.mod` for the `go` directive, `build.gradle`
+or `build.gradle.kts` for a single literal Java toolchain, or a `.csproj`
+file for literal `TargetFramework` or `TargetFrameworks` declarations.
+Go's directive is the declared minimum. The bundled Ebb `io/ioutil` rule
+identifies deprecation from Go 1.16 and has no removal version. For Nashorn,
+the Ebb removal starts at Java 15. For BinaryFormatter, it starts at .NET 9,
+so a .NET 8 and .NET 9 multitarget project receives a separate comparison
+for each target. These comparisons annotate the finding and preserve the
+guard's existing severity decision.
+
 Calls through variables that require type resolution, local shadowing, and
-cross-file aliases are outside the syntax check. The snippet command
-examines one file and cannot infer the repository's target runtime. The
-`acc-guard-coverage` tests exercise these cases against the installed package.
+cross-file aliases are outside the syntax check. Project evidence is
+limited to the supplied file. Offing does not execute build tools, evaluate
+dynamic or conditional settings, infer the JDK from a compiler language
+level, or treat .NET Framework and .NET Standard targets as .NET releases.
+The `acc-guard-coverage` tests exercise matching and clean cases, as well
+as target comparisons, against the installed package.

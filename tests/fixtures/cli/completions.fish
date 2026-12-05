@@ -176,6 +176,7 @@ complete -c offing -n '__fish_seen_subcommand_from check' -l json
 complete -c offing -n '__fish_seen_subcommand_from check' -l format
 complete -c offing -n '__fish_seen_subcommand_from check' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l path
+complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l project-file
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l json
 complete -c offing -n '__fish_seen_subcommand_from guard' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from guard' -l allow

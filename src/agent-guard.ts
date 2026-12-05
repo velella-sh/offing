@@ -1,5 +1,5 @@
 import type { CheckDependencyInput } from "./check-dependency.js";
-import type { SnippetFinding } from "./check-snippet.js";
+import type { SnippetFinding, SnippetInput } from "./check-snippet.js";
 import { severityValues, type Severity } from "./domain.js";
 
 export const GUARD_REQUEST_VERSION = "offing.agent-guard.request.v1" as const;
@@ -93,7 +93,7 @@ function mostSevere(findings: readonly SnippetFinding[]): SnippetFinding | undef
   }, undefined);
 }
 
-export async function assessGuardSnippet(input: GuardSnippet, gate: AgentGuardGate = "high") {
+export async function assessGuardSnippet(input: SnippetInput, gate: AgentGuardGate = "high") {
   const { checkSnippet } = await import("./check-snippet.js");
   const check = await checkSnippet(input);
   const finding = mostSevere(check.findings);

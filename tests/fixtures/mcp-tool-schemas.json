@@ -3895,6 +3895,23 @@
           "type": "string",
           "minLength": 1,
           "description": "The exact content the agent intends to write."
+        },
+        "project": {
+          "description": "The relative path and exact contents of go.mod, a Gradle build file, or a .csproj file.",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ]
         }
       },
       "required": [

@@ -558,6 +558,14 @@ test("every tool advertises an outputSchema, and its structured content validate
       ["check_dependency", { purl: "pkg:npm/express" }],
       ["check_upgrade", { path: root, target: "php@8.4" }],
       ["check_snippet", { path: "Dockerfile", content: "FROM node:16\n" }],
+      [
+        "check_snippet",
+        {
+          path: "Demo.java",
+          content: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;",
+          project: { path: "build.gradle.kts", content: "jvmToolchain(17)" },
+        },
+      ],
       ["agent_guard", { schemaVersion: "offing.agent-guard.request.v1", purl: "pkg:npm/request@2.88.2" }],
       ["forecast_repository", { repository_path: root, as_of: "2026-10-29" }],
       ["plan_migrations", { repository_path: root }],
@@ -574,6 +582,27 @@ test("every tool advertises an outputSchema, and its structured content validate
       );
     }
     assert.deepEqual(new Set(calls.map(([name]) => name)), new Set(MCP_TOOL_NAMES), "every tool is exercised");
+  } finally {
+    await client.close();
+  }
+});
+
+test("check_snippet reports explicit project runtime evidence without reading the repository", async () => {
+  const client = await connectTestClient();
+  try {
+    const result = await client.request("tools/call", {
+      name: "check_snippet",
+      arguments: {
+        path: "Demo.java",
+        content: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;",
+        project: { path: "build.gradle.kts", content: "jvmToolchain(17)" },
+      },
+    });
+    const { findings } = result.structuredContent as import("../src/check-snippet.js").SnippetCheck;
+    assert.match(
+      findings[0]?.summary ?? "",
+      /17 at build\.gradle\.kts:1 \(rule applies\)\. Removed from: 15\.0\.0\.$/u,
+    );
   } finally {
     await client.close();
   }

@@ -20,10 +20,14 @@ export function registerCheckSnippet(server: McpServer, tools: OffingAgentTools)
           "The intended repository-relative path, for example Dockerfile, .github/workflows/ci.yml, or package.json. It decides which detector reads the snippet.",
         ),
       content: z.string().min(1).describe("The exact content the agent intends to write."),
+      project: z
+        .object({ path: z.string().min(1), content: z.string() })
+        .optional()
+        .describe("The relative path and exact contents of go.mod, a Gradle build file, or a .csproj file."),
     }),
-    async handler(_context, { path, content }) {
+    async handler(_context, { path, content, project }) {
       try {
-        return success((await assessGuardSnippet({ path, content })).check);
+        return success((await assessGuardSnippet({ path, content, ...(project ? { project } : {}) })).check);
       } catch (error) {
         return failure(error);
       }

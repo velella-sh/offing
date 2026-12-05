@@ -3,6 +3,12 @@ import { type RegistryV2Rule, validateRegistryV2 } from "@velella/ebb/registry";
 
 import type { Finding, SourceLanguage, SourceLocation } from "./domain.js";
 import { languageFor } from "./source-files.js";
+import {
+  type RuntimeRegistry,
+  type SnippetProjectFile,
+  snippetRuntimeSummary,
+  snippetTargetDeclarations,
+} from "./snippet-runtime.js";
 import { moduleMatches } from "./usage/module-matches.js";
 import { analyzeGuardSymbols, parsedUsages } from "./usage/parsers.js";
 
@@ -67,13 +73,16 @@ async function guardFindings(
   path: string,
   content: string,
   language: SourceLanguage,
-  registry: Registry,
+  registry: RuntimeRegistry,
   rules: readonly RegistryV2Rule[],
+  project?: SnippetProjectFile,
 ): Promise<Finding[]> {
   const symbols = await analyzeGuardSymbols(path, content);
   if (!symbols) return [];
+  const declarations = project ? snippetTargetDeclarations(language, project) : [];
   const findings = new Map<string, Finding>();
   for (const rule of rules) {
+    const runtime = project ? snippetRuntimeSummary(registry, rule, project.path, declarations) : undefined;
     for (const matcher of rule.usage ?? []) {
       if (matcher.language !== language) continue;
       const matches =
@@ -86,20 +95,26 @@ async function guardFindings(
             : [];
       for (const { line, column } of matches) {
         const finding = symbolFinding(rule, { path, line, column }, registry);
-        findings.set(finding.id, finding);
+        findings.set(finding.id, runtime ? { ...finding, summary: `${finding.summary} ${runtime}` } : finding);
       }
     }
   }
   return [...findings.values()];
 }
 
-export async function snippetSymbolFindings(path: string, content: string, event?: "removed"): Promise<Finding[]> {
+export async function snippetSymbolFindings(
+  path: string,
+  content: string,
+  event?: "removed",
+  project?: SnippetProjectFile,
+): Promise<Finding[]> {
   const language = languageFor(path);
   const registry = language && registryByLanguage[language];
   if (!language || !registry) return [];
   const candidates = await usageRules(registry);
   const rules = event ? candidates.filter((rule) => rule.event === event) : candidates;
-  if (registry !== "nodejs" && registry !== "python") return guardFindings(path, content, language, registry, rules);
+  if (registry !== "nodejs" && registry !== "python")
+    return guardFindings(path, content, language, registry, rules, project);
   const matches = await parsedUsages(
     { absolutePath: path, path, language },
     content,

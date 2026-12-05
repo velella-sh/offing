@@ -125,3 +125,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0088](0088-campaign-host-publication.md) | Publish approved campaign changes | Checkpoint proof-bound branches and review requests, refresh host evidence and track progress in a private operations issue. |
 | [0092](0092-ebb-image-base-os.md) | Report Ebb’s reviewed base operating systems in image lineage | Attach versioned base OS evidence to official image links. |
 | [0094](0094-prediction-interchange.md) | Exchange advisory Ebb predictions | Add separately labeled SARIF and SBOM evidence and keep release gates advisory. |
+| [0098](0098-check-snippet-runtime-target.md) | Report declared runtime targets in snippet checks | Compare explicit project evidence with Ebb rules while preserving snippet isolation. |

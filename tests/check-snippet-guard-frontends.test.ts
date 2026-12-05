@@ -187,3 +187,68 @@ for (const { path, positive, negative, rules, findingCount } of releasedGuardCas
     assert.deepEqual((await checkSnippet({ path, content: negative })).findings, []);
   });
 }
+
+test("acc-guard-coverage reports Ebb applicability for explicit Go, Java, and C# targets", async () => {
+  const go = await checkSnippet({
+    path: "main.go",
+    content: 'package main\nimport "io/ioutil"\n',
+    project: { path: "go.mod", content: "module example.com/demo\n\ngo 1.16\n" },
+  });
+  assert.match(go.findings[0]?.summary ?? "", /Declared runtime targets: 1\.16 at go\.mod:3 \(rule applies\)\.$/u);
+  const java = await checkSnippet({
+    path: "Main.java",
+    content: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
+    project: {
+      path: "server/build.gradle",
+      content: "java { toolchain { languageVersion = JavaLanguageVersion.of(11) } }",
+    },
+  });
+  assert.match(
+    java.findings[0]?.summary ?? "",
+    /11 at server\/build\.gradle:1 \(outside rule range\)\. Removed from: 15\.0\.0\.$/u,
+  );
+  const dotnet = await checkSnippet({
+    path: "Program.cs",
+    content:
+      "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }",
+    project: {
+      path: "app.csproj",
+      content:
+        "<Project><PropertyGroup><TargetFrameworks>net8.0;net9.0;netstandard2.0</TargetFrameworks></PropertyGroup></Project>",
+    },
+  });
+  const targets = dotnet.findings.find(({ ruleId }) => ruleId === "dotnet.api.binaryformatter.removed")?.summary;
+  assert.match(targets ?? "", /net8\.0 at app\.csproj:1 \(outside rule range\)/u);
+  assert.match(targets ?? "", /net9\.0 at app\.csproj:1 \(rule applies\)\. Removed from: 9\.0\.0\.$/u);
+});
+
+test("acc-guard-coverage keeps the original findings for ambiguous or unrelated project declarations", async () => {
+  const input = {
+    path: "Main.java",
+    content: "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
+  };
+  const isolated = await checkSnippet(input);
+  assert.ok(isolated.findings.length);
+  for (const project of [
+    { path: "go.mod", content: "go 1.26" },
+    { path: "build.gradle", content: "sourceCompatibility = JavaVersion.VERSION_17" },
+    { path: "build.gradle.kts", content: "jvmToolchain(runtimeVersion)" },
+    { path: "build.gradle.kts", content: "jvmToolchain(11)\njvmToolchain(17)" },
+  ]) {
+    assert.deepEqual(await checkSnippet({ ...input, project }), isolated);
+  }
+  assert.deepEqual(
+    (
+      await checkSnippet({
+        ...input,
+        content: `// ${input.content}`,
+        project: { path: "build.gradle", content: "jvmToolchain(21)" },
+      })
+    ).findings,
+    [],
+  );
+  await assert.rejects(
+    checkSnippet({ ...input, project: { path: "../build.gradle", content: "" } }),
+    /Invalid project file/u,
+  );
+});
