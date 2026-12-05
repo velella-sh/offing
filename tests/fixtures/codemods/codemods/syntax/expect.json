@@ -1,3 +1,34 @@
 {
-  "refusals": []
+  "refusals": [
+    {
+      "ruleId": "npm.package.boom.deprecated",
+      "path": "package.json",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.cryptiles.deprecated",
+      "path": "package.json",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.koa-router.deprecated",
+      "path": "package.json",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.sntp.deprecated",
+      "path": "package.json",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    },
+    {
+      "ruleId": "npm.package.sourcemap-codec.deprecated",
+      "path": "package.json",
+      "line": 1,
+      "reason": "The Ebb rule does not name a successor version range."
+    }
+  ]
 }
