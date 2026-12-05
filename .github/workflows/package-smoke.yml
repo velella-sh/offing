@@ -645,6 +645,8 @@ jobs:
         run: |
           package="$RUNNER_TEMP/package-smoke/npm-install/node_modules/@velella/offing"
           OFFING_GUARD_FRONTENDS_MODULE="$package/dist/src/usage/parsers.js" node --test dist/tests/check-snippet-guard-frontends.test.js
+          OFFING_GUARD_SNIPPET_MODULE="$package/dist/src/check-snippet.js" node --test dist/tests/check-snippet-perf.test.js
+          OFFING_INSTALLED_HOOK_CLI="$package/dist/src/cli.js" node --test --test-name-pattern=acc-guard-coverage dist/tests/agent-hooks-e2e/installed.test.js
 
       - name: acc-autopilot-loop
         run: |

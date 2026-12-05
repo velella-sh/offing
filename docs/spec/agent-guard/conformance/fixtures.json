@@ -100,6 +100,90 @@
     }
   },
   {
+    "id": "go-ioutil",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "example.go",
+        "content": "package demo\nimport \"io/ioutil\"\nvar _ = ioutil.Discard\n"
+      }
+    },
+    "expected": {
+      "decision": "warn",
+      "replacement": "Use the corresponding io or os function listed in the Go 1.16 release notes.",
+      "source": "https://go.dev/doc/go1.16#ioutil"
+    }
+  },
+  {
+    "id": "go-ioutil-lookalike",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "example.go",
+        "content": "package demo\nimport \"example.org/io/ioutil\"\nvar _ = ioutil.Discard\n"
+      }
+    },
+    "expected": {
+      "decision": "allow"
+    }
+  },
+  {
+    "id": "java-nashorn",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "Demo.java",
+        "content": "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\nclass Demo {}\n"
+      }
+    },
+    "expected": {
+      "decision": "block",
+      "replacement": "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+      "source": "https://openjdk.org/jeps/372"
+    }
+  },
+  {
+    "id": "java-nashorn-lookalike",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "Demo.java",
+        "content": "import other.jdk.nashorn.api.scripting.NashornScriptEngineFactory;\nclass Demo {}\n"
+      }
+    },
+    "expected": {
+      "decision": "allow"
+    }
+  },
+  {
+    "id": "csharp-binaryformatter",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "Demo.cs",
+        "content": "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }\n"
+      }
+    },
+    "expected": {
+      "decision": "block",
+      "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+      "source": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal"
+    }
+  },
+  {
+    "id": "csharp-binaryformatter-lookalike",
+    "request": {
+      "schemaVersion": "offing.agent-guard.request.v1",
+      "snippet": {
+        "path": "Demo.cs",
+        "content": "class Demo { void Run() { new Other.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }\n"
+      }
+    },
+    "expected": {
+      "decision": "allow"
+    }
+  },
+  {
     "id": "multiple-subjects",
     "request": {
       "schemaVersion": "offing.agent-guard.request.v1",
