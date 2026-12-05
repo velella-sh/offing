@@ -9,7 +9,7 @@ export const armSchema = z.enum(["plain", "hooks", "context"]);
 export type Arm = z.infer<typeof armSchema>;
 export const defaultRepeats = 5;
 
-const caseName = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+export const caseName = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 const identity = z.strictObject({
   agent: caseName,
@@ -40,6 +40,7 @@ export const planSchema = z.strictObject({
   arms: z.array(armSchema).nonempty().default(["plain", "hooks", "context"]),
   repeats: z.number().int().min(1).max(100).default(defaultRepeats),
   fixture: z.enum(["demo", "gallery/nodejs"]).optional(),
+  holdoutSha256: sha256.optional(),
 });
 export type ReplayPlan = z.infer<typeof planSchema>;
 

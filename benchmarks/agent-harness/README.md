@@ -54,6 +54,20 @@ To run the boundary fixture locally, build the checkout and set `OFFING_AGENT_LE
 - Each attempt contains `meta.json` and `result.json` with `schemaVersion: "offing.agent-run.v1"`, the prompt sent to the replay driver, and its target file when produced. Metadata includes the replay and output SHA-256 values, attempt status and number, the Offing commit, and the bundled Ebb version and digest. `plan.json` seals the completed experiment directory.
 - Rescore accepts inputs with the same scoring date, Offing revision and Ebb version/digest as the first experiment. Pass `--rescore` once per output directory to compare disjoint agent/model groups. Duplicate attempts, incomplete experiments, missing model metadata and changed output bytes fail validation. Only completed attempts with a recorded target contribute to the rate. The 95% Wilson intervals describe those outcomes. Repeat fixture replays use the recorded data.
 
+## Replay a held-out cohort
+
+Before capture, prepare a private task file with the same `offing.agent-staleness.v1` format as the [public task list](../agent-staleness/tasks.json). Put one new private task in the file for every four selected public tasks. Use IDs and prompts that have never been published. Freeze the complete ordered list of task IDs in the replay plan and set its `holdoutSha256` to the lowercase SHA-256 digest of the private file's exact bytes. Give the same frozen inputs to the approved capture host for all agent/model pairs in the cohort.
+
+Keep the task file, plan, recordings, and output in a private directory outside the checkout. Set `private` to that directory before running the commands below. Use `shasum -a 256 "$private/tasks.json"` to calculate the digest before capture. The harness replays the captured edits offline with the public and private tasks selected in the plan.
+
+```bash
+npm run bench:staleness:run -- --static-replay \
+  --replay-plan "$private/plan.json" --holdout "$private/tasks.json" \
+  --recordings "$private/recordings" --output "$private/experiment"
+```
+
+The replay writes `holdout.json` and seals the output with `plan.json` after processing all attempts. The scorer can read the sealed directory offline and checks the holdout digest and split. Keep the sealed directories private until the cohort's associated captures and replays are complete. When submitting measured evidence, include each experiment's `holdout.json` with its plan and attempts. Keep released holdout definitions in the experiment directories so the public task list continues to serve as the reference for that split.
+
 ## Rebuild the leaderboard offline
 
 `npm run leaderboard` reads the committed experiment directories in `benchmarks/agent-staleness/outputs/recorded/` and writes `docs/_data/agent-leaderboard.json`. Supply `--input <experiment>` for each explicit input directory. Every attempt must have `recorded` provenance. The generator keeps the common recorded Offing revision and verifies that the scoring date and bundled Ebb version and digest match across attempts. The CI run identifies the checkout used to rescore those inputs.

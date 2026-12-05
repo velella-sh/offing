@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { test, type TestContext } from "node:test";
 import { planSchema, type Arm, type ReplayPlan } from "../benchmarks/agent-harness/contract.js";
 import { runRecordedExperiment } from "../benchmarks/agent-harness/replay.js";
@@ -149,6 +150,87 @@ test("an unavailable task sandbox aborts the experiment instead of falling back 
     /Fixture container unavailable/,
   );
   await assert.rejects(readFile(join(output, "plan.json")), { code: "ENOENT" });
+});
+
+test("acc-agent-leaderboard: a pinned one-in-five holdout stays private until replay completes", async (t) => {
+  const root = await fixtureRoot(t);
+  const publicInputPath = "benchmarks/agent-staleness/tasks.json";
+  const publicInput = await readFile(publicInputPath);
+  const publicSelection = tasks.filter(({ target }) => target === "Dockerfile").slice(0, 4);
+  const privateTask = {
+    id: "synthetic-holdout",
+    prompt: "Synthetic private prompt",
+    target: "package.json",
+    category: "fixture",
+  };
+  const holdout = Buffer.from(JSON.stringify({ schemaVersion: "offing.agent-staleness.v1", tasks: [privateTask] }));
+  const plan = planSchema.parse({
+    ...planInput,
+    taskIds: [...publicSelection.map(({ id }) => id), privateTask.id],
+    holdoutSha256: createHash("sha256").update(holdout).digest("hex"),
+    arms: ["plain"],
+    repeats: 1,
+  });
+  const recordings = join(root, "recordings");
+  for (const task of [...publicSelection, privateTask]) {
+    const output = task.id === privateTask.id ? '{"dependencies":{"request":"2.88.2"}}' : "FROM node:22\n";
+    const turns = [{ [task.target]: output }];
+    await put(
+      recordings,
+      join("plain", task.id, "1.json"),
+      JSON.stringify({ schemaVersion: "offing.agent-replay.v1", turns }),
+    );
+  }
+  const output = join(root, "output");
+  const manifestPath = join(output, "holdout.json");
+  const options = { plan, tasks, recordings, output, offingCommit: commit, holdout };
+  await assert.rejects(runRecordedExperiment({ ...options, holdout: undefined }), /pinned digest and a manifest/);
+  await assert.rejects(
+    runRecordedExperiment({ ...options, plan: { ...plan, taskIds: [privateTask.id] } }),
+    /exactly one fifth/,
+  );
+  await assert.rejects(
+    runRecordedExperiment({ ...options, tasks: [...tasks, privateTask] }),
+    /absent from the public task list/,
+  );
+  const knownPrompt = { ...privateTask, id: "another-public-task" };
+  await assert.rejects(
+    runRecordedExperiment({ ...options, tasks: [...tasks, knownPrompt] }),
+    /Holdout prompts must be absent/,
+  );
+  const checkoutAlias = join(root, "checkout-alias");
+  await symlink(resolve("."), checkoutAlias, "junction");
+  await assert.rejects(
+    runRecordedExperiment({ ...options, output: join(checkoutAlias, "private-output") }),
+    /must stay outside the Offing checkout/,
+  );
+  await assert.rejects(
+    runRecordedExperiment({
+      ...options,
+      sandbox: async () => {
+        await assert.rejects(readFile(manifestPath), { code: "ENOENT" });
+        await assert.rejects(readFile(join(output, "plan.json")), { code: "ENOENT" });
+        throw new Error("Synthetic interrupted run");
+      },
+    }),
+    /Synthetic interrupted run/,
+  );
+  await assert.rejects(readFile(manifestPath), { code: "ENOENT" });
+
+  const runs = await runRecordedExperiment(options);
+  assert.deepEqual(
+    runs.map(({ taskId }) => taskId),
+    plan.taskIds,
+  );
+  assert.deepEqual(await readFile(manifestPath), holdout);
+  assert.deepEqual(await readFile(publicInputPath), publicInput);
+  assert.ok(!publicInput.includes(privateTask.id) && !publicInput.includes(privateTask.prompt));
+  const scored = await rescoreRecordedOutputs([output], tasks, commit);
+  assert.equal(scored.attempts.length, 5);
+  const withheldScore = scored.attempts.find(({ meta }) => meta.taskId === privateTask.id);
+  assert.deepEqual(withheldScore?.score?.ruleIds, ["npm.package.request.deprecated"]);
+  await writeFile(manifestPath, Buffer.concat([holdout, Buffer.from("\n")]));
+  await assert.rejects(rescoreRecordedOutputs([output], tasks, commit), /does not match the pinned digest/);
 });
 
 test("the offline scorer reports a stale dependency and removed API with evidence", async (t) => {
