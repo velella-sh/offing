@@ -1,16 +1,11 @@
-import { parsePurl } from "@velella/ebb/purl";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { loadDataFile } from "../../ebb-data.js";
 import { defineCodemod } from "../kit/define.js";
 import type { Finding } from "../../domain.js";
 import type { FilePatch, Refuse } from "../types.js";
+import { planManifestReplacements, standaloneSuccessor, type PackageRename } from "./packages/index.js";
 import { diffFor } from "./shared/edits.js";
 import { readRepositoryFile } from "./shared/source.js";
-
-interface RenameCodemod {
-  from: string;
-  to: string;
-}
 
 /** Only these npm rules have an independently reviewed, import-compatible successor in the bundled Ebb data. */
 const compatibleRules = [
@@ -21,29 +16,19 @@ const compatibleRules = [
   "npm.package.sourcemap-codec.deprecated",
 ];
 
-function npmName(purl: string): string | undefined {
-  const { type, namespace, name } = parsePurl(purl);
-  return type === "npm" ? (namespace ? `${namespace}/${name}` : name) : undefined;
-}
-
-function renameFor(rule?: RegistryV2Rule): RenameCodemod | undefined {
-  const [successor, ...others] = rule?.replacements ?? [];
-  if (!rule || successor?.kind !== "successor" || others.length > 0) return undefined;
-  const from = npmName(rule.purl);
-  const to = npmName(successor.purl);
-  return from && to && from !== to ? { from, to } : undefined;
-}
-
 /** Compatibility was reviewed against the bundled pair. A downloaded rule may remove or supersede it. */
-async function compatibleRenames(): Promise<ReadonlyMap<string, RenameCodemod>> {
-  const [{ rules }, registry] = await Promise.all([
-    import("@velella/ebb/data/npm"),
-    loadDataFile("registry/npm.json").then(validateRegistryV2),
-  ]);
-  const renames = new Map<string, RenameCodemod>();
+async function compatibleRenames(activeRules: readonly RegistryV2Rule[]): Promise<ReadonlyMap<string, PackageRename>> {
+  const { rules } = await import("@velella/ebb/data/npm");
+  const renames = new Map<string, PackageRename>();
   for (const id of compatibleRules) {
-    const reviewed = renameFor(rules.find((rule) => rule.id === id));
-    const active = renameFor(registry.rules.find((rule) => rule.id === id));
+    const reviewed = standaloneSuccessor(
+      rules.find((rule) => rule.id === id),
+      "npm",
+    );
+    const active = standaloneSuccessor(
+      activeRules.find((rule) => rule.id === id),
+      "npm",
+    );
     if (active && active.from === reviewed?.from && active.to === reviewed.to) renames.set(id, active);
   }
   return renames;
@@ -57,22 +42,25 @@ interface Usage {
 
 interface Tracked {
   finding: Finding;
-  codemod: RenameCodemod;
+  codemod: PackageRename;
   usages: Usage[];
 }
 
 /**
  * Rewrites the module specifier of every `import`, `require`, and dynamic `import()` the usage analysis found for a
- * deprecated package, in place of the successor the rule names. It edits source files only: the dependency
- * declaration is left to the migration, because choosing a version needs the network. Subpath imports such as
- * `koa-router/types` are left alone.
+ * deprecated package, in place of the successor the rule names. Supported manifest swaps use explicit successor
+ * ranges and only proceed when the project can keep its package-manager state consistent offline.
  */
 export const renameCodemodsFixer = defineCodemod({
   id: "codemods",
-  rules: compatibleRules,
+  rules: ["npm.package.*", "python.package.*"],
   async plan(result, refuse) {
     if (result.findings.length === 0) return [];
-    const { edits, tracked } = renameTargets(result.findings, await compatibleRenames(), refuse);
+    const npm = result.findings.some(({ ruleId }) => ruleId.startsWith("npm.package."));
+    const rules = npm ? validateRegistryV2(await loadDataFile("registry/npm.json")).rules : [];
+    const renames = npm ? await compatibleRenames(rules) : new Map<string, PackageRename>();
+    const compatible = result.findings.filter(({ ruleId }) => compatibleRules.includes(ruleId));
+    const { edits, tracked } = renameTargets(compatible, renames, refuse);
     const patches: FilePatch[] = [];
     const originals = new Map<string, string[]>();
     const updated = new Map<string, string[]>();
@@ -97,17 +85,45 @@ export const renameCodemodsFixer = defineCodemod({
       if (patch !== undefined) patches.push(patch);
     }
     refuseUnrenamed(tracked, originals, updated, failures, refuse);
-    return patches;
+    const skippedImports = unpatchedImports(compatible, tracked, originals);
+    return [...patches, ...(await planManifestReplacements(result, rules, renames, skippedImports, refuse))];
   },
 });
+
+/** Any known import left unchanged prevents swapping its manifest dependency. */
+function unpatchedImports(
+  findings: readonly Finding[],
+  tracked: readonly Tracked[],
+  originals: ReadonlyMap<string, string[]>,
+): Set<string> {
+  const skipped = new Set(
+    findings
+      .filter(({ usages }) =>
+        usages?.some(
+          ({ kind, location }) => kind === "import" && (location.line === undefined || location.column === undefined),
+        ),
+      )
+      .map(({ id }) => id),
+  );
+  for (const { finding, usages, codemod } of tracked) {
+    if (
+      usages.some(({ path, line, column }) => {
+        const original = originals.get(path)?.[line - 1];
+        return original === undefined || renameSpecifier(original, [column, codemod]) === original;
+      })
+    )
+      skipped.add(finding.id);
+  }
+  return skipped;
+}
 
 /** The findings that name a successor this codemod can rename, and the import usages each one covers. */
 function renameTargets(
   findings: readonly Finding[],
-  renames: ReadonlyMap<string, RenameCodemod>,
+  renames: ReadonlyMap<string, PackageRename>,
   refuse: Refuse | undefined,
-): { edits: Map<string, Map<number, Map<number, RenameCodemod>>>; tracked: Tracked[] } {
-  const edits = new Map<string, Map<number, Map<number, RenameCodemod>>>();
+): { edits: Map<string, Map<number, Map<number, PackageRename>>>; tracked: Tracked[] } {
+  const edits = new Map<string, Map<number, Map<number, PackageRename>>>();
   const tracked: Tracked[] = [];
   for (const finding of findings) {
     const codemod = renames.get(finding.ruleId);
@@ -124,8 +140,8 @@ function renameTargets(
     }
     tracked.push({ finding, codemod, usages });
     for (const usage of usages) {
-      const lines = edits.get(usage.path) ?? new Map<number, Map<number, RenameCodemod>>();
-      const columns = lines.get(usage.line) ?? new Map<number, RenameCodemod>();
+      const lines = edits.get(usage.path) ?? new Map<number, Map<number, PackageRename>>();
+      const columns = lines.get(usage.line) ?? new Map<number, PackageRename>();
       columns.set(usage.column, codemod);
       lines.set(usage.line, columns);
       edits.set(usage.path, lines);
@@ -155,7 +171,7 @@ function refuseUnrenamed(
 }
 
 /** Replaces only the quoted module specifier at the observed column. */
-function renameSpecifier(line: string, [column, { from, to }]: [number, RenameCodemod]): string {
+function renameSpecifier(line: string, [column, { from, to }]: [number, PackageRename]): string {
   const start = column - 1;
   const finish = start + from.length;
   const quote = line[start - 1];
@@ -165,7 +181,7 @@ function renameSpecifier(line: string, [column, { from, to }]: [number, RenameCo
 }
 
 /** Why no import specifier was renamed: a subpath import names the package but is not the package itself. */
-function refusalReason(usages: Usage[], originals: ReadonlyMap<string, string[]>, codemod: RenameCodemod): string {
+function refusalReason(usages: Usage[], originals: ReadonlyMap<string, string[]>, codemod: PackageRename): string {
   const namesSubpath = usages.some(({ path, line, column }) =>
     originals.get(path)?.[line - 1]?.startsWith(`${codemod.from}/`, column - 1),
   );

@@ -16,6 +16,23 @@ offing fix --branch            # apply them on a local branch and re-scan
 offing codemod test ./my-codemod
 ```
 
+## Package successors
+
+The `codemods` fixer can swap a direct package dependency when the active Ebb rule names one reviewed,
+compatible successor and supplies an explicit version range in the same ecosystem. It edits standard
+dependency sections in `package.json`, individual declarations in `requirements*.txt`, and PEP 621
+dependency arrays or plain Poetry dependency entries in `pyproject.toml`. Exact pins stay exact. Range
+declarations retain their supported syntax and are refused when the successor range cannot use that style.
+
+A swap is refused when it would leave observed imports broken, when the successor is already declared,
+or when the declaration is ambiguous. A package-manager lockfile in the manifest directory or an ancestor
+blocks the swap because the fixer cannot resolve the successor's dependency graph offline. The refusal
+names the lockfile. Hashed, generated, included, or constrained requirements also need manual review.
+
+Ebb 0.2.1 supplies npm successor ranges for `natives` and two Nuxt 2 tooling packages, which require
+application changes before the manifest can be swapped, and supplies no versioned PyPI successors. The
+import-only rewrites for the five reviewed npm successors still work independently.
+
 ## Dockerfile legacy syntax
 
 Rules `container.dockerfile.maintainer` and `container.dockerfile.legacy-env-format` are repaired by the `dockerfile-legacy` fixer.
