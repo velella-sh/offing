@@ -31,4 +31,6 @@ For CI, set up the scheduled workflow once the Action ref that it targets is pub
 
 Start with the evidence table in the pull request body. In the verification section, the receipt identifies the selected findings and the verification result names the findings resolved, remaining, or introduced. Open the linked workflow run to download its patch, fix plan, and `offing-verify-result.json`. Check the **Files changed** tab and the reported refusals before you merge.
 
+A real sandbox run applied the `MAINTAINER` rewrite and produced a receipt with one resolved finding, two remaining notices, and zero introduced findings. The [example receipt](https://velella.sh/offing/FIX_PR/#example-receipt-from-a-sandbox-run) shows how the workflow outcome and verification result can differ.
+
 Offing ran a read-only plan on its own files. Its acceptance fixture used a local Git remote and simulated GitHub responses to open and update the same fixture PR. Use the run's **Artifacts** section while `acc-fix-pr-evidence-1` is available. The fixture's verification result records one resolved finding and zero introduced, and `fixture-summary.md` records what happened on the repeat run. [Offing dogfood run](https://github.com/velella-sh/offing/actions/runs/46095880332)

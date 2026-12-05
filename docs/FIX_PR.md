@@ -17,3 +17,15 @@ The pull request begins with its evidence table, then lists patches by fixer, re
 A later run updates the bot branch only when all its extra commits match the bot's recorded author, committer and fix subject. An explicit Git lease rejects a branch changed after inspection. A human commit causes a notice on the open PR. Fork runs and rejected writes are explained in the job summary.
 
 [Offing's dry-run workflow](https://github.com/velella-sh/offing/blob/main/.github/workflows/offing-fix-pr.yml) runs a read-only fix plan on Offing's tracked files and reports the result in the job summary. It excludes the intentionally outdated test fixtures, examples and benchmark outputs. The [recorded dogfood run](https://github.com/velella-sh/offing/actions/runs/46095880332) also exercised opening and updating one fixture PR through a local Git remote and simulated GitHub responses. Download `acc-fix-pr-evidence-1` from the run's **Artifacts** section while it is available to inspect the fixture's verification result, patch, fix plan and summary.
+
+## Example receipt from a sandbox run
+
+A workflow run in a private GitHub sandbox built the Action from Offing commit `4a7f627c` and opened a pull request that replaced `MAINTAINER` with an authors label in `Dockerfile`. The run uploaded `offing-fix-pr-1` with the patch, fix plan, and verification result. A second run updated the same pull request. The pull request and artifact are available to sandbox members.
+
+![GitHub Fix PR receipt showing one resolved finding, two remaining, and zero introduced](https://velella.sh/offing/assets/fix-pr/sandbox-receipt.png)
+
+| Resolved | Remaining | Introduced |
+| --- | --- | --- |
+| 1 | 2 | 0 |
+
+The receipt was **Partially resolved**. Two notices about the future Node.js 24 end-of-life date remained in the sandbox workflows, so the verification result reported `failed`. The suggested commands were `not-run`. The workflow succeeded at opening the pull request and uploading its evidence. Review the remaining findings and run your project's checks before merging.
