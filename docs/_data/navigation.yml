@@ -49,14 +49,22 @@ main:
         url: /launch/guard-in-one-command/
       - title: "Coding agent guides"
         url: /guides/
+      - title: "How Offing uses Ebb"
+        url: /launch/offing-and-ebb/
+      - title: "Fix it in one pull request"
+        url: /launch/fix-it-in-one-pull-request/
       - title: "Let Autopilot do the upgrade"
         url: /launch/let-autopilot-do-the-upgrade/
+      - title: "Every repository at once"
+        url: /launch/every-repository-at-once/
       - title: "Prove what you ship"
         url: /launch/prove-what-you-ship/
       - title: "FAQ"
         url: /launch/FAQ/
       - title: "Troubleshoot hooks"
         url: /launch/TROUBLESHOOTING/
+      - title: "Screenshot guide"
+        url: /launch/screenshots/
   - title: Use with agents
     children:
       - title: "Agent Skill"
