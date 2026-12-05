@@ -6,9 +6,9 @@ import { pathToFileURL } from "node:url";
 import { writeChart } from "./chart.js";
 import { collectGitHub, GITHUB_REPOSITORY } from "./github.js";
 import { collectListings, MCP_LISTING } from "./listings.js";
-import { collectNpm, NPM_DOWNLOADS } from "./npm.js";
+import { collectNpm, NPM_DOWNLOADS, NPM_SEARCH } from "./npm.js";
 
-const publicEndpoints = new Set([GITHUB_REPOSITORY, NPM_DOWNLOADS, MCP_LISTING]);
+const publicEndpoints = new Set([GITHUB_REPOSITORY, NPM_DOWNLOADS, NPM_SEARCH, MCP_LISTING]);
 const dayMilliseconds = 86_400_000;
 
 export function isoWeek(date: Date): string {

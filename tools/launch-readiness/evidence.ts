@@ -138,11 +138,12 @@ export async function readAdoption(directory: string, date: string, commit: stri
     if (metric.date > date) continue;
     const github = object(metric.github);
     const npm = object(metric.npm);
+    const npmDependents = count(npm.dependents);
     const range = isDate(npm.start) && isDate(npm.end) ? ` (${npm.start} to ${npm.end})` : "";
     const measures = {
       Stars: count(github.stars),
       Forks: count(github.forks),
-      Dependents: count(github.dependents),
+      [npmDependents === undefined ? "Dependents" : "npm dependents"]: npmDependents ?? count(github.dependents),
       [`npm downloads${range}`]: count(npm.downloads),
       "Public workflow usage": count(github.publicWorkflowUsage),
     };

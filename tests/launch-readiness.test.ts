@@ -143,7 +143,7 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
   const directory = await siteFixture(context);
   await writeFile(
     join(directory, "2026-W47.json"),
-    JSON.stringify({ date: "2026-11-20", github: { stars: 0, forks: 1 }, npm: { downloads: 7 } }),
+    JSON.stringify({ date: "2026-11-20", github: { stars: 0, forks: 1 }, npm: { downloads: 7, dependents: 0 } }),
   );
   await writeFile(
     join(directory, "2026-W48.json"),
@@ -174,7 +174,7 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
   assert.equal(checks.get("Adoption")?.status, "amber");
   assert.match(
     checks.get("Adoption")?.observed ?? "",
-    /Stars 0 .* Forks 1 .* Dependents unavailable .* npm downloads 7 .* Public workflow usage unavailable/,
+    /Stars 0 .* Forks 1 .* npm dependents 0 .* npm downloads 7 .* Public workflow usage unavailable/,
   );
   assert.deepEqual(checks.get("Adoption")?.evidence, [
     `https://github.com/velella-sh/offing/blob/${commit}/metrics/2026-W47.json`,

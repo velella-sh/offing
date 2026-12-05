@@ -28,7 +28,7 @@ Run from a checkout with Git and Node.js 22 or newer. Supply the GitHub mileston
 npm run launch-readiness -- --milestone 1
 ```
 
-The command writes a Markdown and JSON report dated in UTC under `metrics/launch-readiness/`. Pass `--out <directory>` to write elsewhere. The issue counts query public GitHub data and exclude pull requests. Adoption reads the latest eligible [weekly snapshot](../metrics/README.md) through the report date and links to the checked-out commit. Stars, forks, dependents, npm downloads, and public workflow usage each display the recorded count, including zero, or `unavailable`. The download row includes the recorded date range when present. The current weekly collector records stars, forks, and npm downloads.
+The command writes a Markdown and JSON report dated in UTC under `metrics/launch-readiness/`. Pass `--out <directory>` to write elsewhere. The issue counts query public GitHub data and exclude pull requests. Adoption reads the latest eligible weekly snapshot through the report date and links to the checked-out commit. Each measure displays the recorded count, including zero, or `unavailable`. The download count includes the recorded date range when present. The report labels the optional npm search count as `npm dependents` and can still read the older `github.dependents` field. [Weekly snapshot sources](../metrics/README.md)
 
 Supply the extracted `docs-site` artifact from the Pages run that deployed the site, with its run ID. Extract it on a case-sensitive filesystem so paths such as `DETECTORS/` and `detectors/` remain distinct. [Pages runs](https://github.com/velella-sh/offing/actions/workflows/pages.yml)
 
