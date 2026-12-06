@@ -1,0 +1,71 @@
+# The only workflow left enabled in an Offing Autopilot evaluation copy.
+# tools/autopilot-evals/copies.ts commits it on top of the pinned upstream commit and pins the
+# Offing Action to the released commit named by actionRef in benchmarks/autopilot-evals/evaluation.json.
+name: Offing Autopilot evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: Wave recorded for this row in the cohort
+        required: true
+      wall-time-ms:
+        description: Approved run wall-time cap
+        required: true
+      turns:
+        description: Approved run turn cap
+        required: true
+      tokens:
+        description: Approved run token cap
+        required: true
+      cost-cents:
+        description: Approved run cost cap in US cents
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offing-autopilot-evaluation
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true # zizmor: ignore[artipacked] -- Autopilot publishes its wave branch to this evaluation copy.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install the pinned agent
+        run: npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.330
+      - uses: velella-sh/offing@OFFING_ACTION_REF
+        env:
+          OFFING_ACTION_AUTOPILOT_KEY: ${{ secrets.OFFING_AUTOPILOT_CLAUDE_KEY }}
+          TMPDIR: ${{ runner.temp }}
+        with:
+          autopilot: "true"
+          agent: claude
+          agent-key-secret: OFFING_AUTOPILOT_CLAUDE_KEY
+          autopilot-wave: ${{ inputs.wave }}
+          autopilot-wall-time-ms: ${{ inputs.wall-time-ms }}
+          autopilot-turns: ${{ inputs.turns }}
+          autopilot-tokens: ${{ inputs.tokens }}
+          autopilot-cost-cents: ${{ inputs.cost-cents }}
+          autopilot-open-red: "true"
+      - name: Keep the Autopilot run record
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: offing-autopilot-run
+          path: ${{ runner.temp }}/offing-autopilot-*/autopilot-run.v1.json
+          if-no-files-found: warn
+          retention-days: 14

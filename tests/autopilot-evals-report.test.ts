@@ -57,12 +57,12 @@ test("rejects live labels, dry-run success, contradictory evidence, and escaped 
   const path = await copyFixture(t);
   const original = await readFile(path, "utf8");
   for (const [before, after, message] of [
-    ['"source": "synthetic-fixture"', '"source": "live"', /Expected a synthetic/],
+    ['"source": "synthetic-fixture"', '"source": "live"', /Expected Autopilot evaluation results/],
     ['"mode": "prepare"', '"mode": "dry-run"', /does not match the attempted/],
     ['"state": "done"', '"state": "tests"', /Last Autopilot phase disagrees/],
     ['"stopReason": "run.turns"', '"stopReason": "test-failed"', /outcome disagrees/],
     ['"schemaVersion": "offing.proof.v1"', '"schemaVersion": "unrecognized"', /Invalid proof schema/],
-    ['"file": "exhausted.txt"', '"file": "../exhausted.txt"', /Expected a synthetic/],
+    ['"file": "exhausted.txt"', '"file": "../exhausted.txt"', /Expected Autopilot evaluation results/],
     ['"id": "failed-case"', '"id": "green-case"', /Duplicate fixture case/],
   ] as const) {
     await writeFile(path, original.replace(before, after));
