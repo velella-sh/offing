@@ -19,7 +19,7 @@ const lastFailure = z.strictObject({
 const common = { id: caseId };
 const attempted = { ...common, run: z.unknown(), proof: z.unknown() };
 const fixture = z.strictObject({
-  source: z.literal("synthetic-fixture"),
+  source: z.enum(["synthetic-fixture", "public-cohort"]),
   rows: z
     .array(
       z.discriminatedUnion("outcome", [
@@ -131,7 +131,7 @@ export async function reportAutopilotFixture(path: string) {
   const bytes = await readRegular(path);
   const document = parseBoundedJson(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   const input = fixture.safeParse(document?.value);
-  if (!input.success) throw new Error("Expected a synthetic Autopilot evaluation fixture.");
+  if (!input.success) throw new Error("Expected Autopilot evaluation results.");
   const checkRun = await runValidator();
   const recorded: Measurements[] = [];
   const nonGreen: Array<{
