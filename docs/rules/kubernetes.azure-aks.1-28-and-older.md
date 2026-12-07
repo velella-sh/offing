@@ -1,12 +1,12 @@
 ---
 title: "AKS 1.28 and earlier clusters are no longer supported — dates, impact, migration"
-description: "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that."
+description: "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that. Versions before 1.29 are past both windows."
 layout: doc
 permalink: "/rules/kubernetes.azure-aks.1-28-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.azure-aks.1-28-and-older.html"
 image: "/assets/og/kubernetes.azure-aks.1-28-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.azure-aks.1-28-and-older.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/azure-aks
 ```
 
-AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that. Versions before 1.29 are no longer listed on the AKS supported-versions page and are past both windows.
+AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that. Versions before 1.29 are past both windows. The historical release calendar records the end of long-term support for 1.27 and 1.28.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ AKS supports a generally available Kubernetes version for 12 months, with opt-in
 | Date from the source | The source gives no day |
 | Replacement | Azure Kubernetes Service 1.35 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.azure-aks.1-28-and-older` |
 
 ## Sources
 
-- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-11-28)
+- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-12-06)
 
 ## Migration
 
@@ -103,9 +103,9 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "url": "https://velella.sh/offing/rules/kubernetes.azure-aks.1-28-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/kubernetes.azure-aks.1-28-and-older.html",
       "headline": "AKS 1.28 and earlier clusters are no longer supported — dates, impact, migration",
-      "description": "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that.",
+      "description": "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that. Versions before 1.29 are past both windows.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "kubernetes",

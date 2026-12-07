@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.youyo.aws-cdk-github-actions",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/youyo/aws-cdk-github-actions",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "youyo/aws-cdk-github-actions is archived",
+  "summary": "The owner archived the GitHub Action repository youyo/aws-cdk-github-actions. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: youyo/aws-cdk-github-actions",
+      "url": "https://github.com/youyo/aws-cdk-github-actions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260511142345/https://github.com/youyo/aws-cdk-github-actions",
+      "archivedAt": "2026-05-11"
+    },
+    {
+      "title": "GitHub archived flag: youyo/aws-cdk-github-actions",
+      "url": "https://api.github.com/repos/youyo/aws-cdk-github-actions",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

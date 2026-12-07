@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/grafana/grafana-agent-operator",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "grafana/grafana-agent-operator Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (0.5.2) deprecated.",
+  "sources": [
+    {
+      "title": "grafana Helm chart index",
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "grafana/grafana-agent-operator on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/grafana/grafana-agent-operator",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20230501094723id_/https://artifacthub.io/packages/helm/grafana/grafana-agent-operator",
+      "archivedAt": "2023-05-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.microsoft.hnslib.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/microsoft/hnslib",
+  "affectedVersions": "vers:golang/v0.0.15",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Microsoft/hnslib versions retracted by its author",
+  "summary": "v0.0.15: Retract v0.0.15 because it's not a valid version.",
+  "sources": [
+    {
+      "title": "github.com/Microsoft/hnslib v0.1.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/!microsoft/hnslib/@v/v0.1.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Microsoft/hnslib/e115dd146a54d9478263f9a41388fd71c4fedc61/go.mod",
+      "archivedAt": "2026-03-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

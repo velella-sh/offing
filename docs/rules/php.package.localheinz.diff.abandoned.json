@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.localheinz.diff.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/localheinz/diff",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "localheinz/diff is abandoned",
+  "summary": "Packagist marks localheinz/diff as abandoned and no longer maintained, and the author suggests using sebastian/diff instead.",
+  "replacement": "sebastian/diff",
+  "sources": [
+    {
+      "title": "localheinz/diff on Packagist",
+      "url": "https://packagist.org/packages/localheinz/diff",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004543/https://packagist.org/packages/localheinz/diff",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "localheinz/diff Composer metadata",
+      "url": "https://repo.packagist.org/p2/localheinz/diff.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004615/https://repo.packagist.org/p2/localheinz/diff.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

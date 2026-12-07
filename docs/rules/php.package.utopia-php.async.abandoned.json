@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.utopia-php.async.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/utopia-php/async",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "utopia-php/async is abandoned",
+  "summary": "Packagist marks utopia-php/async as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "utopia-php/async on Packagist",
+      "url": "https://packagist.org/packages/utopia-php/async",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "utopia-php/async Composer metadata",
+      "url": "https://repo.packagist.org/p2/utopia-php/async.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

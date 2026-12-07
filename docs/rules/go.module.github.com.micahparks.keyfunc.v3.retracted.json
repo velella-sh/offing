@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.micahparks.keyfunc.v3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/micahparks/keyfunc/v3",
+  "affectedVersions": "vers:golang/>=v3.0.0|<=v3.3.5|>=v3.3.6|<=v3.3.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/MicahParks/keyfunc/v3 versions retracted by its author",
+  "summary": "v3.3.6 through v3.3.7: Potential race condition in refresh goroutine: https://github.com/MicahParks/jwkset/pull/42. v3.3.0: Incorrect return type in keyfunc.Keyfunc interface. v3.0.0 through v3.3.5: HTTP client only overwrites and appends JWK to local cache during refresh: https://github.com/MicahParks/jwkset/issues/40.",
+  "sources": [
+    {
+      "title": "github.com/MicahParks/keyfunc/v3 v3.9.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/!micah!parks/keyfunc/v3/@v/v3.9.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/MicahParks/keyfunc/23955c1115302a3dac32814c0611f6ac13ac63d2/go.mod",
+      "archivedAt": "2026-11-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

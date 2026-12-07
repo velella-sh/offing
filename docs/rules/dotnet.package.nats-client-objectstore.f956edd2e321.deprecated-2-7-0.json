@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nats-client-objectstore.f956edd2e321.deprecated-2-7-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NATS.Client.ObjectStore",
+  "affectedVersions": "vers:nuget/2.7.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NATS.Client.ObjectStore is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of NATS.Client.ObjectStore as deprecated (reasons: Other). The publisher's message: \"This package might create issues with transient dependencies because serialization interfaces are moved to different assemblies. Please use 2.7.1 or later versions where this was fixed with type forwarding.\"",
+  "replacement": "NATS.Client.ObjectStore",
+  "sources": [
+    {
+      "title": "NATS.Client.ObjectStore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nats.client.objectstore/page/2.5.14/3.4.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nats.client.objectstore.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

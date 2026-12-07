@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.containerd.nydus.snapshotter.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/containerd/nydus-snapshotter",
+  "affectedVersions": "vers:golang/v0.3.0|v0.11.0|v0.11.1|v0.11.2|v0.11.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/containerd/nydus-snapshotter versions retracted by its author",
+  "summary": "v0.11.3: no rationale in go.mod. v0.11.2: no rationale in go.mod. v0.11.1: no rationale in go.mod. v0.11.0: no rationale in go.mod. v0.3.0: retagged: cd604c1b597558ea045a79c4f80a8c780909801b -> 85653575c7dafb6b06548478ee1dc61ac5905d00.",
+  "sources": [
+    {
+      "title": "github.com/containerd/nydus-snapshotter v0.16.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/containerd/nydus-snapshotter/@v/v0.16.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/containerd/nydus-snapshotter/814d0628cc9fa7c47da01115f04f27c818756cea/go.mod",
+      "archivedAt": "2026-10-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

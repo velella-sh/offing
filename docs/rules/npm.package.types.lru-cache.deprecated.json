@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.lru-cache.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/lru-cache",
+  "affectedVersions": "vers:npm/7.10.8|7.10.10",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/lru-cache is deprecated",
+  "summary": "This is a stub types definition. lru-cache provides its own type definitions, so you do not need this installed.",
+  "replacement": "lru-cache",
+  "sources": [
+    {
+      "title": "@types/lru-cache on npm",
+      "url": "https://www.npmjs.com/package/@types/lru-cache",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250708064246/https://www.npmjs.com/package/@types/lru-cache",
+      "archivedAt": "2025-07-08"
+    },
+    {
+      "title": "@types/lru-cache registry metadata",
+      "url": "https://registry.npmjs.org/@types%2flru-cache",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

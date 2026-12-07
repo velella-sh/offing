@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.core-js.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/core-js",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "core-js majors 0–2 are deprecated",
+  "summary": "core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.",
+  "sources": [
+    {
+      "title": "core-js on npm",
+      "url": "https://www.npmjs.com/package/core-js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260716060936/https://www.npmjs.com/package/core-js",
+      "archivedAt": "2026-07-16"
+    },
+    {
+      "title": "core-js registry metadata",
+      "url": "https://registry.npmjs.org/core-js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250711024746/https://registry.npmjs.org/core-js",
+      "archivedAt": "2025-07-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

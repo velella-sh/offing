@@ -1086,6 +1086,16 @@
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
         "note": "At 71d6720f68e1f25ee02bbef7c3e843591870639a, aws-dotnet-rest-api-with-dynamodb/tests/DotNetServerless.Tests/DotNetServerless.Tests.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "aws-dotnet-rest-api-with-dynamodb/tests/DotNetServerless.Tests/DotNetServerless.Tests.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 71d6720f68e1f25ee02bbef7c3e843591870639a, aws-dotnet-rest-api-with-dynamodb/tests/DotNetServerless.Tests/DotNetServerless.Tests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

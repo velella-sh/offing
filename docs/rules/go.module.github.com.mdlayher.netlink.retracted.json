@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.mdlayher.netlink.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/mdlayher/netlink",
+  "affectedVersions": "vers:golang/v1.10.0|v1.11.0|v1.11.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/mdlayher/netlink versions retracted by its author",
+  "summary": "v1.11.1: contains a bug where `netlink.Conn.Receive` blocks concurrent calls to `netlink.Conn.Send` when blocking in `recvmsg`.. v1.11.0: contains a bug where `netlink.Conn.Receive` and `netlink.Conn.ReceiveIter` reject valid netlink messages whose header length is not aligned.. v1.10.0: contains a critical bug where `netlink.Conn.Receive` and `netlink.Conn.ReceiveIter` would panic if the received message was unaligned..",
+  "sources": [
+    {
+      "title": "github.com/mdlayher/netlink v1.11.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/mdlayher/netlink/@v/v1.11.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/mdlayher/netlink/847c7b8181120b0e93dd7174b64914995edcfade/go.mod",
+      "archivedAt": "2026-05-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

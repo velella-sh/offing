@@ -264,6 +264,66 @@
         "kind": "maintainer-review",
         "note": "Read nodejs-example-telemetry-api-extension/template.yaml:24 at this commit: `Runtime: nodejs16.x`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "cache-extension-demo/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, cache-extension-demo/go.mod:6 reads \"github.com/aws/aws-sdk-go v1.36.12\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "go-example-adaptive-batching-extension/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, go-example-adaptive-batching-extension/go.mod:6 reads \"github.com/aws/aws-sdk-go v1.35.17\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "go-example-crash-uploader-extension/go.mod",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, go-example-crash-uploader-extension/go.mod:3 reads \"require github.com/aws/aws-sdk-go v1.34.31\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "go-example-logs-api-extension/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, go-example-logs-api-extension/go.mod:6 reads \"github.com/aws/aws-sdk-go v1.35.17\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "kinesis-stream-logs-extension-demo/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, kinesis-stream-logs-extension-demo/go.mod:6 reads \"github.com/aws/aws-sdk-go v1.35.17\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "kinesisfirehose-logs-extension-demo/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At cfed93e212d6415115d6a0a8a10885cded5a2b3b, kinesisfirehose-logs-extension-demo/go.mod:6 reads \"github.com/aws/aws-sdk-go v1.35.17\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
     }
   ]
 }

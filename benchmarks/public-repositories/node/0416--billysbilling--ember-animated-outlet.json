@@ -3,5 +3,16 @@
   "commit": "848e17180afae27612f0d36ac59c080470ff3434",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.express.major-0.deprecated",
+      "path": "package.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/express",
+        "note": "At 848e17180afae27612f0d36ac59c080470ff3434, package.json:12 reads \"\\\"express\\\": \\\"~3.1.0\\\"\". Ebb 0.2.2: express majors 0–3 are deprecated."
+      }
+    }
+  ]
 }

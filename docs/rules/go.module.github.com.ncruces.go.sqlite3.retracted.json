@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ncruces.go.sqlite3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ncruces/go-sqlite3",
+  "affectedVersions": "vers:golang/v0.4.0|v0.23.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/ncruces/go-sqlite3 versions retracted by its author",
+  "summary": "v0.23.2: tagged from the wrong branch. v0.4.0: tagged from the wrong branch.",
+  "sources": [
+    {
+      "title": "github.com/ncruces/go-sqlite3 v0.38.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/ncruces/go-sqlite3/@v/v0.38.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/ncruces/go-sqlite3/bcc92cb738b95a539eb16eae0bc20edae43f7274/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

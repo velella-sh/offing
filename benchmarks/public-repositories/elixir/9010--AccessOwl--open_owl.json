@@ -72,6 +72,26 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 19.6.0 at .tool-versions line 3."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-24",
+      "path": ".tool-versions",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/erlang/otp/security/policy",
+        "note": "At 2ced9f72db6689b036ee4434ec8bb338e3858f2e, .tool-versions:1 reads \"elixir 1.14.3-otp-24\". Ebb 0.2.2: Erlang/OTP 24 no longer receives security updates."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-24",
+      "path": ".tool-versions",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/erlang/otp/security/policy",
+        "note": "At 2ced9f72db6689b036ee4434ec8bb338e3858f2e, .tool-versions:2 reads \"erlang 24.2.1\". Ebb 0.2.2: Erlang/OTP 24 no longer receives security updates."
+      }
     }
   ]
 }

@@ -7,33 +7,35 @@
   "event": "end-of-life",
   "severity": "high",
   "title": "Couchbase Server image release lines 7.2 and older are end-of-life",
-  "summary": "These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027).",
+  "summary": "These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule.",
   "replacement": "A couchbase image on a supported release line",
-  "deadline": "2026-07-31",
+  "deadline": "2026-08-01",
   "sources": [
     {
-      "title": "Couchbase software lifecycle schedules",
+      "title": "Couchbase Software Lifecycle Schedules",
       "url": "https://www.couchbase.com/support-policy/EOL/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.couchbase.com/support-policy/EOL/",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205032153/https://www.couchbase.com/support-policy/EOL/",
+      "archivedAt": "2026-12-05"
     },
     {
       "title": "Couchbase enterprise software support policy",
       "url": "https://www.couchbase.com/support-policy/enterprise-software/",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.couchbase.com/support-policy/enterprise-software/",
-      "archivedAt": "2026-10-20"
+      "archiveUrl": "https://web.archive.org/web/20260516024404/https://www.couchbase.com/support-policy/enterprise-software/",
+      "archivedAt": "2026-05-16"
     },
     {
       "title": "Docker Official Image tags for couchbase",
       "url": "https://github.com/docker-library/official-images/blob/master/library/couchbase",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261021193813/https://github.com/docker-library/official-images/blob/master/library/couchbase",
+      "archivedAt": "2026-10-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

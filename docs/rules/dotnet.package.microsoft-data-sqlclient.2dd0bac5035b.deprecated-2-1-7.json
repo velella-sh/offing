@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-2-1-7",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Data.SqlClient",
+  "affectedVersions": "vers:nuget/2.1.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Data.SqlClient is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.Data.SqlClient as deprecated (reasons: Other). The publisher's message: \"This version is out of support.\"",
+  "sources": [
+    {
+      "title": "Microsoft.Data.SqlClient NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.data.sqlclient/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.data.sqlclient.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

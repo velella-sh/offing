@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.quartz-serialization-json.5262c985a8b4.deprecated-4-0-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Quartz.Serialization.Json",
+  "affectedVersions": "vers:nuget/4.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Quartz.Serialization.Json is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Quartz.Serialization.Json as deprecated (reasons: Legacy). The publisher's message: \"Renamed in 4.0. The 4.0.1 shim depends on the new id.\"",
+  "replacement": "Quartz.Serialization.Newtonsoft",
+  "sources": [
+    {
+      "title": "Quartz.Serialization.Json NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/quartz.serialization.json/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/quartz.serialization.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel-lang.native-currency-names.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel-lang/native-currency-names",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laravel-lang/native-currency-names is abandoned",
+  "summary": "Packagist marks laravel-lang/native-currency-names as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "laravel-lang/native-currency-names on Packagist",
+      "url": "https://packagist.org/packages/laravel-lang/native-currency-names",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260609122345/https://packagist.org/packages/laravel-lang/native-currency-names",
+      "archivedAt": "2026-06-09"
+    },
+    {
+      "title": "laravel-lang/native-currency-names Composer metadata",
+      "url": "https://repo.packagist.org/p2/laravel-lang/native-currency-names.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

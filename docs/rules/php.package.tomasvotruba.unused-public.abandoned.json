@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.tomasvotruba.unused-public.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/tomasvotruba/unused-public",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "tomasvotruba/unused-public is abandoned",
+  "summary": "Packagist marks tomasvotruba/unused-public as abandoned and no longer maintained, and the author suggests using shipmonk/dead-code-detector instead.",
+  "replacement": "shipmonk/dead-code-detector",
+  "sources": [
+    {
+      "title": "tomasvotruba/unused-public on Packagist",
+      "url": "https://packagist.org/packages/tomasvotruba/unused-public",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260412135824/https://packagist.org/packages/tomasvotruba/unused-public",
+      "archivedAt": "2026-04-12"
+    },
+    {
+      "title": "tomasvotruba/unused-public Composer metadata",
+      "url": "https://repo.packagist.org/p2/tomasvotruba/unused-public.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

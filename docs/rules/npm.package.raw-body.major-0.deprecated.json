@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.raw-body.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/raw-body",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "raw-body majors 0–1 are deprecated",
+  "summary": "No longer maintained. Please upgrade to a stable version.",
+  "sources": [
+    {
+      "title": "raw-body on npm",
+      "url": "https://www.npmjs.com/package/raw-body",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250815132254/https://www.npmjs.com/package/raw-body",
+      "archivedAt": "2025-08-15"
+    },
+    {
+      "title": "raw-body registry metadata",
+      "url": "https://registry.npmjs.org/raw-body",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260814221210/https://registry.npmjs.org/raw-body",
+      "archivedAt": "2026-08-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

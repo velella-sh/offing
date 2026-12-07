@@ -79,13 +79,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
+- [@apollo/server majors 4 are deprecated](npm.package.apollo.server.major-4.deprecated.html)
 - [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
-- [babel-preset-es2015 is deprecated](npm.package.babel-preset-es2015.deprecated.html)
-- [boom is deprecated](npm.package.boom.deprecated.html)
-- [cryptiles is deprecated](npm.package.cryptiles.deprecated.html)
-- [crypto-js is deprecated](npm.package.crypto-js.deprecated.html)
-- [domexception is deprecated](npm.package.domexception.deprecated.html)
+- [attr-accept majors 3 are deprecated](npm.package.attr-accept.major-3.deprecated.html)
+- [auth0 majors 6 are deprecated](npm.package.auth0.major-6.deprecated.html)
+- [aws-cdk majors 3 are deprecated](npm.package.aws-cdk.major-3.deprecated.html)
 
 
 ## Data

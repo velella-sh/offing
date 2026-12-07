@@ -9,19 +9,41 @@
   "title": "Typing.ByteString is deprecated",
   "summary": "Python 3.9 deprecates typing.ByteString, to be removed in Python 3.17.",
   "replacement": "collections.abc.Buffer, or an explicit union",
+  "deadline": "2020-10-05",
   "sources": [
     {
       "title": "Python deprecations: pending removal in 3.17",
       "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261119211302/https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
+      "archivedAt": "2026-11-19"
+    },
+    {
+      "title": "CPython release entry confirms typing.ByteString deprecation and planned removal",
+      "url": "https://github.com/python/cpython/blob/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst",
+      "archivedAt": "2025-09-18"
+    },
+    {
+      "title": "Python 3.9 typing module",
+      "url": "https://docs.python.org/3.9/library/typing.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Doc/library/typing.rst",
+      "archivedAt": "2020-10-05"
+    },
+    {
+      "title": "PEP 596 release schedule",
+      "url": "https://peps.python.org/pep-0596/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0596.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

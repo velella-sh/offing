@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.itext7.deprecated-8-0-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/itext7",
+  "affectedVersions": "vers:nuget/>=8.0.1|<=8.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "itext7 is deprecated on NuGet",
+  "summary": "NuGet marks 3 listed stable version(s) of itext7 as deprecated (reasons: Other). The publisher's message: \"we have renamed the package itext7 to itext\"",
+  "replacement": "itext",
+  "sources": [
+    {
+      "title": "itext7 NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/itext7/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/itext7.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

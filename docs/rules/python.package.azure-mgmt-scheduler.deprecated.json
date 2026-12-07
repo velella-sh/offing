@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-mgmt-scheduler.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-mgmt-scheduler",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "azure-mgmt-scheduler is deprecated on PyPI",
+  "summary": "PyPI lists azure-mgmt-scheduler 7.0.0 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "azure-mgmt-scheduler latest release metadata",
+      "url": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260623211241/https://pypi.org/pypi/azure-mgmt-scheduler/json",
+      "archivedAt": "2026-06-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.smidge-nuglify.97f96b33618e.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Smidge.Nuglify",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=4.6.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Smidge.Nuglify is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of Smidge.Nuglify as deprecated (reasons: Legacy, Other). The publisher's message: \"Nuglify is now shipped as part of the core of Smidge 5.0.0, just use the main Smidge library now.\"",
+  "replacement": "Smidge",
+  "sources": [
+    {
+      "title": "Smidge.Nuglify NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/smidge.nuglify/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/smidge.nuglify.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

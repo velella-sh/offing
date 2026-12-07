@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.mongodb.end-of-life-3.2",
+  "ecosystem": "database",
+  "purl": "pkg:generic/mongodb",
+  "affectedVersions": "vers:semver/>=3.2.0|<3.3.0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "MongoDB 3.2 is end-of-life",
+  "summary": "The MongoDB Server lifecycle schedule lists 2018-09-30 as the end of life date for MongoDB 3.2.",
+  "deadline": "2018-09-30",
+  "sources": [
+    {
+      "title": "MongoDB Server lifecycle schedule",
+      "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+      "archivedAt": "2026-11-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

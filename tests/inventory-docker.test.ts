@@ -121,7 +121,11 @@ test("runInventory reports affected containers, base images, and no-data ids", a
   assert.equal(composeApi?.check.status, "affected");
 
   const composeWorker = find("worker", "/1/Image");
-  assert.equal(composeWorker?.check.status, "not-affected");
+  assert.equal(composeWorker?.check.status, "affected");
+  assert.deepEqual(
+    composeWorker?.check.findings.map(({ ruleId }) => ruleId),
+    ["container.redis.eol-7.2"],
+  );
 
   const composeDb = find("db", "/1/Image");
   assert.equal(composeDb?.check.status, "affected");

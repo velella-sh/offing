@@ -27,7 +27,7 @@ test("the Node.js registry carries 72 symbol-level rules with official evidence"
   assert.equal(rules.length, 72);
   for (const rule of rules) {
     assert.ok(
-      rule.sources.every((source) => source.url.startsWith("https://nodejs.org/")),
+      rule.sources.some((source) => source.url.startsWith("https://nodejs.org/")),
       `${rule.id} cites nodejs.org`,
     );
     assert.ok(

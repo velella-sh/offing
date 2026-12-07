@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/nodejs.runtime.eol-27.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.eol-27.html"
 image: "/assets/og/nodejs.runtime.eol-27.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/nodejs.runtime.eol-27.json"
 ---
 
@@ -34,13 +34,13 @@ Node.js 27 is scheduled to stop receiving security and bug fixes on 2030-04-30, 
 | Date from the source | 2030-04-30 |
 | Replacement | Node.js 26 LTS or later |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-11-27 (365 days after the last review) |
+| Reviewed | 2026-12-05 by arminazimi |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-27` |
 
 ## Sources
 
-- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-11-27)
+- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -107,7 +107,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Node.js 27 reaches end-of-life on 2030-04-30 — dates, impact, migration",
       "description": "Node.js 27 is scheduled to stop receiving security and bug fixes on 2030-04-30, according to the Node.js Release Working Group schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-05",
       "keywords": [
         "scheduled-end-of-life",
         "nodejs",

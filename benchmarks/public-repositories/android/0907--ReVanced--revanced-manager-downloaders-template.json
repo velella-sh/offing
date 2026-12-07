@@ -57,6 +57,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 40 of .github/workflows/release.yml reads `uses: actions/setup-node@v4`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "build.gradle.kts",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 14e7a50779268c1aad276b7bf1ec1c511f38a185, build.gradle.kts:21 reads \"targetSdk = 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.repo-sync.pull-request",
+      "path": ".github/workflows/open_pull_request.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/repo-sync/pull-request",
+        "note": "At 14e7a50779268c1aad276b7bf1ec1c511f38a185, .github/workflows/open_pull_request.yml:21 reads \"uses: repo-sync/pull-request@v2\". Ebb 0.2.2: repo-sync/pull-request is archived."
+      }
     }
   ]
 }

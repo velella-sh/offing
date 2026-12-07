@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.uudashr.gocognit.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/uudashr/gocognit",
+  "affectedVersions": "vers:golang/v1.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/uudashr/gocognit versions retracted by its author",
+  "summary": "v1.1.1: Accidentally published..",
+  "sources": [
+    {
+      "title": "github.com/uudashr/gocognit v1.3.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/uudashr/gocognit/@v/v1.3.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/uudashr/gocognit/e304e0317bef7ab5888217553be77ae89cb24ec3/go.mod",
+      "archivedAt": "2026-10-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

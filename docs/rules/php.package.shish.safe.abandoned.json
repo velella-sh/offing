@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.shish.safe.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/shish/safe",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "shish/safe is abandoned",
+  "summary": "Packagist marks shish/safe as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "shish/safe on Packagist",
+      "url": "https://packagist.org/packages/shish/safe",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423032950/https://packagist.org/packages/shish/safe",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "shish/safe Composer metadata",
+      "url": "https://repo.packagist.org/p2/shish/safe.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

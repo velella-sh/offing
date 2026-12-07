@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.locale.resetlocale.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.locale.resetlocale.html"
 image: "/assets/og/python.symbol.locale.resetlocale.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.locale.resetlocale.json"
 ---
 
 # Locale.resetlocale has been removed
 
-**Removed.** The source gives no day. Replacement: locale.setlocale(locale.LC_ALL, ""). Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
+**Removed** as of 2024-10-07. Replacement: locale.setlocale(locale.LC_ALL, ""). Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.13 removed locale.resetlocale, so using it raises an error.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-07 |
 | Replacement | locale.setlocale(locale.LC_ALL, "") |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.locale.resetlocale` |
 
 ## Sources
 
-- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-10-21)
+- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-12-06)
+- [CPython removal of locale.resetlocale](https://github.com/python/cpython/blob/0cb6b9b0db5df6b3f902e86eb3d4a1e504afb851/Misc/NEWS.d/next/Library/2023-05-23-04-01-27.gh-issue-104783.QyhIoq.rst) (accessed 2026-12-05)
+- [PEP 719 release schedule](https://peps.python.org/pep-0719/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Locale.resetlocale has been removed — dates, impact, migration",
       "description": "Python 3.13 removed locale.resetlocale, so using it raises an error.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython removal of locale.resetlocale",
+          "url": "https://github.com/python/cpython/blob/0cb6b9b0db5df6b3f902e86eb3d4a1e504afb851/Misc/NEWS.d/next/Library/2023-05-23-04-01-27.gh-issue-104783.QyhIoq.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
+            "text": "Removed as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
           }
         },
         {

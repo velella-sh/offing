@@ -1,13 +1,13 @@
 ---
 title: "Is Angular end of life? — versions, dates, sources"
-description: "Angular has releases that are out of support. @angular/core v18 and older are no longer supported. The source gives no day."
+description: "Angular has releases that are out of support. @angular/core v19 is no longer supported as of 2026-05-19."
 permalink: "/eol/npm-angular-core.html"
 canonical_url: "https://velella.sh/offing/eol/npm-angular-core.html"
 ---
 
 # Is Angular end of life?
 
-**Angular has releases that are out of support.** @angular/core v18 and older are no longer supported. The source gives no day. This page lists 5 reviewed lifecycle rules for `pkg:npm/%40angular/core`, with the status, date, and source for each.
+**Angular has releases that are out of support.** @angular/core v19 is no longer supported as of 2026-05-19. This page lists 5 reviewed lifecycle rules for `pkg:npm/%40angular/core`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,8 +19,8 @@ offing check pkg:npm/%40angular/core
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [@angular/core v18 and older are no longer supported](../rules/npm.package.angular.core.v18-and-older.end-of-support.html) | End of support | The source gives no day | `vers:npm/<19.0.0-0` | [Angular release and support schedule](https://angular.dev/reference/releases), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
-| [@angular/core v19 is no longer supported](../rules/npm.package.angular.core.v19.end-of-support.html) | End of support | The source gives no day | `vers:npm/>=19.0.0-0\|<20.0.0-0` | [Angular release and support schedule](https://angular.dev/reference/releases), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
+| [@angular/core v19 is no longer supported](../rules/npm.package.angular.core.v19.end-of-support.html) | End of support | 2026-05-19 | `vers:npm/>=19.0.0-0\|<20.0.0-0` | [Angular release schedule for v19](https://github.com/angular/angular/blob/8a7f955f0fd7484cfc23e6e3fe91453973908f1f/adev/src/content/reference/releases.md), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
+| [@angular/core v18 and older are no longer supported](../rules/npm.package.angular.core.v18-and-older.end-of-support.html) | End of support | 2025-11-21 | `vers:npm/<19.0.0-0` | [Angular release schedule for v18](https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
 | [@angular/core v22 reaches end of life on 2028-06-30](../rules/npm.package.angular.core.v22.scheduled-end-of-life.html) | Scheduled end of life | 2028-06-30 | `vers:npm/>=22.0.0-0\|<23.0.0-0` | [Angular release and support schedule](https://angular.dev/reference/releases), [Angular Update Guide](https://angular.dev/update-guide) |
 | [@angular/core v21 reaches end of life on 2027-06-30](../rules/npm.package.angular.core.v21.scheduled-end-of-life.html) | Scheduled end of life | 2027-06-30 | `vers:npm/>=21.0.0-0\|<22.0.0-0` | [Angular release and support schedule](https://angular.dev/reference/releases), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
 | [@angular/core v20 reaches end of life on 2026-11-28](../rules/npm.package.angular.core.v20.scheduled-end-of-life.html) | Scheduled end of life | 2026-11-28 | `vers:npm/>=20.0.0-0\|<21.0.0-0` | [Angular release and support schedule](https://angular.dev/reference/releases), [Angular Update Guide](https://angular.dev/update-guide), [Angular supported Node.js versions](https://angular.dev/reference/versions) |
@@ -41,7 +41,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Angular end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Angular has releases that are out of support. @angular/core v18 and older are no longer supported. The source gives no day. This page lists 5 reviewed lifecycle rules for pkg:npm/%40angular/core, with the status, date, and source for each."
+        "text": "Angular has releases that are out of support. @angular/core v19 is no longer supported as of 2026-05-19. This page lists 5 reviewed lifecycle rules for pkg:npm/%40angular/core, with the status, date, and source for each."
       }
     },
     {

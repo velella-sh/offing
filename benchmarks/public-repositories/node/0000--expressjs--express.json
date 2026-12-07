@@ -121,6 +121,26 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At a419aa7350389a275ab45fde2e849ed1f02449ef, .github/workflows/ci.yml:49 reads `node-version: [18, 19, 20, 21, 22, 23, 24, 25, 26]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At a419aa7350389a275ab45fde2e849ed1f02449ef, package.json:70 reads \"\\\"eslint\\\": \\\"8.47.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.supertest.major-0.deprecated",
+      "path": "package.json",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/supertest",
+        "note": "At a419aa7350389a275ab45fde2e849ed1f02449ef, package.json:79 reads \"\\\"supertest\\\": \\\"^6.3.0\\\",\". Ebb 0.2.2: supertest majors 0–6 are deprecated."
+      }
     }
   ]
 }

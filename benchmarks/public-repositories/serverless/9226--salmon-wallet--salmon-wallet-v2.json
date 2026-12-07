@@ -130,6 +130,26 @@
         "url": "https://registry.npmjs.org/eslint",
         "note": "At c0eff002c4f9106e16d4e9665a92e6f41c5978c0, package.json:102 reads `\"eslint\": \"^9.39.1\",`. Published ESLint 9 versions are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.deprecated",
+      "path": "package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/aws-sdk",
+        "note": "At c0eff002c4f9106e16d4e9665a92e6f41c5978c0, package.json:27 reads \"\\\"aws-sdk\\\": \\\"^2.1281.0\\\",\". Ebb 0.2.2: aws-sdk is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At c0eff002c4f9106e16d4e9665a92e6f41c5978c0, package.json:102 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

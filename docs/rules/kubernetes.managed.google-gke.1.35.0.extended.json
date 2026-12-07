@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.managed.google-gke.1.35.0.extended",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/google-gke",
+  "affectedVersions": "vers:semver/>=1.35.0|<1.36.0",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Google Kubernetes Engine 1.35 reaches the end of extended support",
+  "summary": "Google Kubernetes Engine lists 2028-02-11 as the extended support boundary for 1.35.",
+  "deadline": "2028-02-11",
+  "sources": [
+    {
+      "title": "Google Kubernetes Engine calendar, 1.35: extended support",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

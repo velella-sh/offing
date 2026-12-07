@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-loader.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-loader",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-loader is abandoned",
+  "summary": "Packagist marks zendframework/zend-loader as abandoned and no longer maintained, and the author suggests using laminas/laminas-loader instead.",
+  "replacement": "laminas/laminas-loader",
+  "sources": [
+    {
+      "title": "zendframework/zend-loader on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-loader",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260812085750/https://packagist.org/packages/zendframework/zend-loader",
+      "archivedAt": "2026-08-12"
+    },
+    {
+      "title": "zendframework/zend-loader Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-loader.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -65,8 +65,8 @@ export const PRIORITY_PRODUCTS: readonly { readonly purl: string; readonly name:
   { purl: "pkg:composer/laravel/framework", name: "Laravel" },
   { purl: "pkg:maven/org.springframework.boot/spring-boot", name: "Spring Boot" },
   { purl: "pkg:generic/powershell", name: "PowerShell" },
-  { purl: "pkg:generic/azure-kubernetes-service", name: "Azure Kubernetes Service" },
-  { purl: "pkg:generic/google-kubernetes-engine", name: "Google Kubernetes Engine" },
+  { purl: "pkg:generic/azure-aks", name: "Azure Kubernetes Service" },
+  { purl: "pkg:generic/google-gke", name: "Google Kubernetes Engine" },
   { purl: "pkg:generic/amazon-eks", name: "Amazon EKS" },
   { purl: "pkg:generic/rust", name: "Rust" },
   { purl: "pkg:generic/dart", name: "Dart" },
@@ -181,6 +181,11 @@ function slugPart(value: string): string {
 /** Stable page slug for a Package URL. See the file header for the mapping. */
 export function productSlug(purl: string): string {
   const parsed = parsePurl(canonicalPurl(purl));
+  // Keep the published answer-page URLs after Ebb consolidated the managed Kubernetes rules.
+  if (parsed.type === "generic" && !parsed.namespace) {
+    if (parsed.name === "azure-aks") return "azure-kubernetes-service";
+    if (parsed.name === "google-gke") return "google-kubernetes-engine";
+  }
   const name = slugPart(parsed.name);
   if (!parsed.namespace) return name;
   if (parsed.type === "docker" && parsed.namespace === "library") return `docker-${name}`;

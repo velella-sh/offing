@@ -47,7 +47,13 @@ export interface Violation {
   minPrecision: number;
 }
 
-export const detectorOf = (ruleId: string): string => ruleId.split(".")[0] ?? ruleId;
+/** Managed Kubernetes rules are shared with Terraform, which reports them in HCL declarations. */
+export function detectorOf(ruleId: string, path?: string): string {
+  if (path?.endsWith(".tf") && /^kubernetes\.(?:managed\.)?(?:amazon-eks|google-gke|azure-aks)\./.test(ruleId)) {
+    return "terraform";
+  }
+  return ruleId.split(".")[0] ?? ruleId;
+}
 
 export interface ScoredResult {
   findings: Array<{ ruleId: string; path: string; line?: number }>;
@@ -70,9 +76,14 @@ export function scoreDetectors(results: ScoredResult[]): Record<string, Detector
   for (const result of results) {
     const unexpected = new Set(result.unexpected);
     for (const finding of result.findings) {
-      entry(detectorOf(finding.ruleId))[unexpected.has(findingKey(finding)) ? "fp" : "tp"]++;
+      entry(detectorOf(finding.ruleId, finding.path))[unexpected.has(findingKey(finding)) ? "fp" : "tp"]++;
     }
-    for (const key of result.missing) entry(detectorOf(key)).fn++;
+    for (const key of result.missing) {
+      const separator = key.indexOf(":");
+      const ruleId = key.slice(0, separator);
+      const path = key.slice(separator + 1, key.lastIndexOf(":"));
+      entry(detectorOf(ruleId, path)).fn++;
+    }
   }
   return Object.fromEntries(
     [...scores.entries()]
@@ -162,7 +173,7 @@ export function countEvidence(
     repository: string;
     ecosystem: string;
     selection?: "blind" | "targeted";
-    expected: ReadonlyArray<{ ruleId: string }>;
+    expected: ReadonlyArray<{ ruleId: string; path?: string }>;
   }>,
   detector: string,
   ecosystems: readonly string[],
@@ -173,7 +184,7 @@ export function countEvidence(
   let repositories = 0;
   let blindRepositories = 0;
   for (const entry of corpus) {
-    const own = entry.expected.filter((finding) => detectorOf(finding.ruleId) === detector);
+    const own = entry.expected.filter((finding) => detectorOf(finding.ruleId, finding.path) === detector);
     if (own.length > 0) {
       withFindings.add(entry.repository);
       expectedFindings += own.length;

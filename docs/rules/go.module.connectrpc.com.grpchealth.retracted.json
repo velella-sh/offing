@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.connectrpc.com.grpchealth.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/connectrpc.com/grpchealth",
+  "affectedVersions": "vers:golang/v1.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "connectrpc.com/grpchealth versions retracted by its author",
+  "summary": "v1.1.1: module cache poisoned, use v1.1.2.",
+  "sources": [
+    {
+      "title": "connectrpc.com/grpchealth v1.5.0 go.mod",
+      "url": "https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/connectrpc/grpchealth-go/371aedad91aa7575d1d48e0e1439fb241be90b70/go.mod",
+      "archivedAt": "2026-04-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

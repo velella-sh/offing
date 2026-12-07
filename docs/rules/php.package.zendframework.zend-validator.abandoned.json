@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-validator.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-validator",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-validator is abandoned",
+  "summary": "Packagist marks zendframework/zend-validator as abandoned and no longer maintained, and the author suggests using laminas/laminas-validator instead.",
+  "replacement": "laminas/laminas-validator",
+  "sources": [
+    {
+      "title": "zendframework/zend-validator on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-validator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260617134906/https://packagist.org/packages/zendframework/zend-validator",
+      "archivedAt": "2026-06-17"
+    },
+    {
+      "title": "zendframework/zend-validator Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-validator.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

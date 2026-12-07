@@ -14,17 +14,23 @@
     {
       "title": "Notice of upcoming deprecations and changes in GitHub Actions services",
       "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20260520154203/https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+      "archivedAt": "2026-05-20"
     },
     {
       "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
       "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261110004300/https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "actions/cache v5.0.0 Node.js 24 action manifest",
       "url": "https://github.com/actions/cache/blob/v5.0.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/cache/a7833574556fa59680c1b7cb190c1735db73ebf0/action.yml",
+      "archivedAt": "2025-12-11"
     }
   ],
   "provenance": {

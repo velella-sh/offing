@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.postgres.eol-13-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.postgres.eol-13-and-older.html"
 image: "/assets/og/container.postgres.eol-13-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.postgres.eol-13-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ The PostgreSQL project no longer releases fixes for these major versions.
 | Date from the source | 2025-11-13 |
 | Replacement | A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade) |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.postgres.eol-13-and-older` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
-- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-11-28)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-05)
+- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-12-05)
 
 ## Migration
 
@@ -69,6 +69,11 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [PostgreSQL image release line 14 reaches end-of-life on 2026-11-12](container.postgres.eol-14-and-older.html)
+- [PostgreSQL image release line 15 reaches end of life on 2027-11-11](container.postgres.eol-15.html)
+- [PostgreSQL image release line 16 reaches end of life on 2028-11-09](container.postgres.eol-16.html)
+- [PostgreSQL image release line 17 reaches end of life on 2029-11-08](container.postgres.eol-17.html)
+- [PostgreSQL image release line 18 reaches end of life on 2030-11-14](container.postgres.eol-18.html)
+- [PostgreSQL image release line 19 reaches end of life on 2031-11-19](container.postgres.eol-19.html)
 
 ### Same ecosystem
 
@@ -98,7 +103,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "PostgreSQL image major versions 13 and older are end-of-life — dates, impact, migration",
       "description": "The PostgreSQL project no longer releases fixes for these major versions.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",

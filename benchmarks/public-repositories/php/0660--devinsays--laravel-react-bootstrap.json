@@ -75,6 +75,46 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:7688 at this commit: `\"php\": \"^7.4.0\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "package.json",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At 20d8a411f295081d066db49e038136f64dc1aa4f, package.json:32 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.13.0\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 20d8a411f295081d066db49e038136f64dc1aa4f, package.json:35 reads \"\\\"eslint\\\": \\\"^7.27.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At 20d8a411f295081d066db49e038136f64dc1aa4f, composer.json:9 reads \"\\\"fruitcake/laravel-cors\\\": \\\"^1.0\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.lock",
+      "line": 485,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At 20d8a411f295081d066db49e038136f64dc1aa4f, composer.lock:485 reads \"\\\"version\\\": \\\"v1.0.6\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
     }
   ]
 }

@@ -32,6 +32,26 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.9.0 at .tool-versions line 1."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 59763ca5f1b9c6853546c22fa665f5e1eb0124b5, package.json:86 reads \"\\\"eslint\\\": \\\"^8.40.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.recharts.major-0.deprecated",
+      "path": "package.json",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/recharts",
+        "note": "At 59763ca5f1b9c6853546c22fa665f5e1eb0124b5, package.json:67 reads \"\\\"recharts\\\": \\\"^2.10.4\\\",\". Ebb 0.2.2: recharts majors 0–2 are deprecated."
+      }
     }
   ]
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.django-nose.maintenance-only.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.django-nose.maintenance-only.html"
 image: "/assets/og/python.package.django-nose.maintenance-only.svg"
-review_date: "2026-11-07"
-last_modified_at: "2026-11-07"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.django-nose.maintenance-only.json"
 ---
 
@@ -34,13 +34,13 @@ The package states that it is in maintenance mode and recommends pytest or Djang
 | Date from the source | The source gives no day |
 | Replacement | pytest-django or Django unittest |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-07 by arminazimi |
-| Review due | 2027-11-07 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.django-nose.maintenance-only` |
 
 ## Sources
 
-- [django-nose project notice](https://pypi.org/project/django-nose/) (accessed 2026-11-07)
+- [django-nose project notice](https://pypi.org/project/django-nose/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "django-nose is maintenance-only — dates, impact, migration",
       "description": "The package states that it is in maintenance mode and recommends pytest or Django unittest for new projects.",
       "inLanguage": "en",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.nose.maintenance-only.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.nose.maintenance-only.html"
 image: "/assets/og/python.package.nose.maintenance-only.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.nose.maintenance-only.json"
 ---
 
@@ -34,13 +34,13 @@ The project warns that nose has been in maintenance mode for years and recommend
 | Date from the source | The source gives no day |
 | Replacement | pytest, nose2, or unittest |
 | Evidence last seen | 2026-10-14 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.nose.maintenance-only` |
 
 ## Sources
 
-- [nose note to users](https://nose.readthedocs.io/en/latest/) (accessed 2026-10-16)
+- [nose note to users](https://nose.readthedocs.io/en/latest/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "nose is maintenance-only — dates, impact, migration",
       "description": "The project warns that nose has been in maintenance mode for years and recommends alternatives for new projects.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

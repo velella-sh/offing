@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.inflector.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/inflector",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/inflector is abandoned",
+  "summary": "Packagist marks symfony/inflector as abandoned and no longer maintained, and the author points to EnglishInflector from the String component.",
+  "replacement": "symfony/string",
+  "sources": [
+    {
+      "title": "symfony/inflector on Packagist",
+      "url": "https://packagist.org/packages/symfony/inflector",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260815164823/https://packagist.org/packages/symfony/inflector",
+      "archivedAt": "2026-08-15"
+    },
+    {
+      "title": "symfony/inflector Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/inflector.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

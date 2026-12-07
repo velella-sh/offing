@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.php.tags-8.0",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/php",
+  "affectedVersions": "vers:semver/8.0.30-alpine|8.0.30-alpine3.16|8.0.30-apache|8.0.30-apache-bullseye|8.0.30-apache-buster|8.0.30-bullseye|8.0.30-buster|8.0.30-cli|8.0.30-cli-alpine|8.0.30-cli-alpine3.16|8.0.30-cli-bullseye|8.0.30-cli-buster|8.0.30-fpm|8.0.30-fpm-alpine|8.0.30-fpm-alpine3.16|8.0.30-fpm-bullseye|8.0.30-fpm-buster|8.0.30-zts|8.0.30-zts-alpine|8.0.30-zts-alpine3.16|8.0.30-zts-bullseye|8.0.30-zts-buster|8.0.30",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "php official image release line 8.0 has ended",
+  "summary": "The vendor marks the product release used by these tags as end-of-life on 2023-11-26. Docker Official Images declares the affected tags at the recorded commit.",
+  "deadline": "2023-11-26",
+  "sources": [
+    {
+      "title": "PHP unsupported branches",
+      "url": "https://www.php.net/eol.php",
+      "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+      "archivedAt": "2026-12-03",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Docker Official Images library/php",
+      "url": "https://github.com/docker-library/official-images/blob/fcd3fe4e6fb7448031c2de6582d5966a1003b54e/library/php",
+      "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/fcd3fe4e6fb7448031c2de6582d5966a1003b54e/library/php",
+      "archivedAt": "2023-11-27",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

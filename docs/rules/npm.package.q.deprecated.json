@@ -13,22 +13,22 @@
     {
       "title": "q package deprecation notice",
       "url": "https://www.npmjs.com/package/q",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/q",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250812191251/https://www.npmjs.com/package/q",
+      "archivedAt": "2025-08-12"
     },
     {
       "title": "q registry metadata",
       "url": "https://registry.npmjs.org/q/latest",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/q/latest",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240202191534/https://registry.npmjs.org/q/latest",
+      "archivedAt": "2024-02-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-3-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.ApplicationInsights.Kubernetes",
+  "affectedVersions": "vers:nuget/3.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.ApplicationInsights.Kubernetes is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.ApplicationInsights.Kubernetes as deprecated (reasons: Legacy). The publisher's message: \"Please upgrade to 6.x as soon as possible. File a GitHub issue if you can't upgrade.\"",
+  "replacement": "Microsoft.ApplicationInsights.Kubernetes",
+  "sources": [
+    {
+      "title": "Microsoft.ApplicationInsights.Kubernetes NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.kubernetes/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.applicationinsights.kubernetes.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

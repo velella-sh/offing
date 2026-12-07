@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.nunomaduro.pao.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/nunomaduro/pao",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "nunomaduro/pao is abandoned",
+  "summary": "Packagist marks nunomaduro/pao as abandoned and no longer maintained, and the author suggests using laravel/pao instead.",
+  "replacement": "laravel/pao",
+  "sources": [
+    {
+      "title": "nunomaduro/pao on Packagist",
+      "url": "https://packagist.org/packages/nunomaduro/pao",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206005938/https://packagist.org/packages/nunomaduro/pao",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "nunomaduro/pao Composer metadata",
+      "url": "https://repo.packagist.org/p2/nunomaduro/pao.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010002/https://repo.packagist.org/p2/nunomaduro/pao.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

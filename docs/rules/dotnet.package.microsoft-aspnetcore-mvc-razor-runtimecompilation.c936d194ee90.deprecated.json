@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-mvc-razor-runtimecompilation.c936d194ee90.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation",
+  "affectedVersions": "vers:nuget/>=3.0.0|<=11.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation is deprecated on NuGet",
+  "summary": "NuGet marks 184 listed stable version(s) of Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation as deprecated (reasons: Other). The publisher's message: \"This package is now deprecated - see https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/razor-runtime-compilation-obsolete for more details\"",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/3.0.0-preview3-19153-02/5.0.6.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.razor.runtimecompilation.json"
+    },
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/5.0.7/7.0.0-rc.2.22476.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.razor.runtimecompilation.json"
+    },
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/7.0.0/9.0.0-preview.1.24081.5.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.razor.runtimecompilation.json"
+    },
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/9.0.0-preview.2.24128.4/11.0.0-preview.7.26381.103.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.razor.runtimecompilation.json"
+    },
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/11.0.0-rc.1.26425.128/11.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.razor.runtimecompilation.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

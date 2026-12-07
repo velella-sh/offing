@@ -3,5 +3,16 @@
   "commit": "89bc270963a510244fd9740485e6289403dbd673",
   "ecosystem": "scala",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "requirements.txt",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 89bc270963a510244fd9740485e6289403dbd673, requirements.txt:21 reads \"mkdocs-material==9.2.5\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
+    }
+  ]
 }

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.locale.getdefaultlocale.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.locale.getdefaultlocale.html"
 image: "/assets/og/python.symbol.locale.getdefaultlocale.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.locale.getdefaultlocale.json"
 ---
 
 # locale.getdefaultlocale is deprecated
 
-**Deprecated.** The source gives no day. Replacement: locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale(). Source: [What's New in Python 3.11](https://docs.python.org/3/whatsnew/3.11.html).
+**Deprecated** as of 2022-10-24. Replacement: locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale(). Source: [What's New in Python 3.11](https://docs.python.org/3/whatsnew/3.11.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Python 3.11 deprecates locale.getdefaultlocale(), to be removed in Python 3.15.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.11` |
-| Date from the source | The source gives no day |
+| Date from the source | 2022-10-24 |
 | Replacement | locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.locale.getdefaultlocale` |
 
 ## Sources
 
-- [What's New in Python 3.11](https://docs.python.org/3/whatsnew/3.11.html) (accessed 2026-10-21)
+- [What's New in Python 3.11](https://docs.python.org/3/whatsnew/3.11.html) (accessed 2026-12-06)
+- [PEP 664 release schedule](https://peps.python.org/pep-0664/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "locale.getdefaultlocale is deprecated — dates, impact, migration",
       "description": "Python 3.11 deprecates locale.getdefaultlocale(), to be removed in Python 3.15.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -121,6 +122,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.11",
           "url": "https://docs.python.org/3/whatsnew/3.11.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.11. Source: What's New in Python 3.11 (https://docs.python.org/3/whatsnew/3.11.html)."
+            "text": "Deprecated as of 2022-10-24. Affected versions: vers:pypi/>=3.11. Source: What's New in Python 3.11 (https://docs.python.org/3/whatsnew/3.11.html)."
           }
         },
         {

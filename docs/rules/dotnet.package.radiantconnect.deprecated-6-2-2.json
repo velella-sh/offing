@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.radiantconnect.deprecated-6-2-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/RadiantConnect",
+  "affectedVersions": "vers:nuget/>=6.2.2|<=9.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "RadiantConnect is deprecated on NuGet",
+  "summary": "NuGet marks 10 listed stable version(s) of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy). The publisher's message: \"Please upgrade to latest version, 9.4.* and below have critical bugs and need major revision\"",
+  "replacement": "RadiantConnect",
+  "sources": [
+    {
+      "title": "RadiantConnect NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/radiantconnect/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/radiantconnect.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

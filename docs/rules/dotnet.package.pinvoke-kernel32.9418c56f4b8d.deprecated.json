@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.pinvoke-kernel32.9418c56f4b8d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/PInvoke.Kernel32",
+  "affectedVersions": "vers:nuget/>=0.1.501|<=0.7.124",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "PInvoke.Kernel32 is deprecated on NuGet",
+  "summary": "NuGet marks 26 listed stable version(s) of PInvoke.Kernel32 as deprecated (reasons: Legacy). The publisher's message: \"CsWin32 provides complete Win32 SDK and WDK APIs, generated exactly as needed by your library or application, without any added runtime dependencies. See https://github.com/dotnet/pinvoke/issues/565 for details.\"",
+  "replacement": "Microsoft.Windows.CsWin32",
+  "sources": [
+    {
+      "title": "PInvoke.Kernel32 NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/pinvoke.kernel32/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pinvoke.kernel32.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

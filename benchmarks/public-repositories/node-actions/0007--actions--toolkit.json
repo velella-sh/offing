@@ -130,6 +130,16 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 7e25f67e8fd17369aa21e6e816ac99654106e0dc, .github/workflows/unit-tests.yml:23 reads `node-version: [20.x, 24.x]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 7e25f67e8fd17369aa21e6e816ac99654106e0dc, package.json:23 reads \"\\\"eslint\\\": \\\"^8.0.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

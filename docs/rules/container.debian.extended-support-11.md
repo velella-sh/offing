@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.debian.extended-support-11.html"
 canonical_url: "https://velella.sh/offing/rules/container.debian.extended-support-11.html"
 image: "/assets/og/container.debian.extended-support-11.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.debian.extended-support-11.json"
 ---
 
@@ -34,13 +34,13 @@ Debian 11 Extended Long Term Support (ELTS) is a commercial offering by Freexian
 | Date from the source | 2031-06-30 |
 | Replacement | A debian image on a supported release line |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-11-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.debian.extended-support-11` |
 
 ## Sources
 
-- [Debian Extended LTS](https://wiki.debian.org/LTS/Extended) (accessed 2026-11-27)
+- [Debian Extended LTS](https://wiki.debian.org/LTS/Extended) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -52,6 +52,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
 - [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
+- [Debian 13 image long-term support ends on 2030-06-30](container.debian.eol-13.html)
 - [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
 
 ### Same ecosystem
@@ -82,7 +83,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Debian image release line 11 Extended Long Term Support ends on 2031-06-30 — dates, impact, migration",
       "description": "Debian 11 Extended Long Term Support (ELTS) is a commercial offering by Freexian endorsed on the Debian wiki, extending security coverage through 2031-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "container",

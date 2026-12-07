@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.everon.collection.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/everon/collection",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "everon/collection is abandoned",
+  "summary": "Packagist marks everon/collection as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "everon/collection on Packagist",
+      "url": "https://packagist.org/packages/everon/collection",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235524/https://packagist.org/packages/everon/collection",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "everon/collection Composer metadata",
+      "url": "https://repo.packagist.org/p2/everon/collection.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235547/https://repo.packagist.org/p2/everon/collection.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

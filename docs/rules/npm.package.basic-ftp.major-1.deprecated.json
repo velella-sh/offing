@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.basic-ftp.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/basic-ftp",
+  "affectedVersions": "vers:npm/>=1.0.0|<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "basic-ftp majors 1–4 are deprecated",
+  "summary": "Security vulnerability fixed in 5.2.1, please upgrade",
+  "sources": [
+    {
+      "title": "basic-ftp on npm",
+      "url": "https://www.npmjs.com/package/basic-ftp",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250830074337/https://www.npmjs.com/package/basic-ftp",
+      "archivedAt": "2025-08-30"
+    },
+    {
+      "title": "basic-ftp registry metadata",
+      "url": "https://registry.npmjs.org/basic-ftp",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260131230355/https://registry.npmjs.org/basic-ftp",
+      "archivedAt": "2026-01-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

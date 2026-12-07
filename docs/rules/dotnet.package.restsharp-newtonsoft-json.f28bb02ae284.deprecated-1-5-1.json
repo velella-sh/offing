@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/RestSharp.Newtonsoft.Json",
+  "affectedVersions": "vers:nuget/1.5.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "RestSharp.Newtonsoft.Json is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: \"RestSharp now uses Newtonsoft.JSON as the default serializer.\"",
+  "replacement": "RestSharp",
+  "sources": [
+    {
+      "title": "RestSharp.Newtonsoft.Json NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/restsharp.newtonsoft.json/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/restsharp.newtonsoft.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

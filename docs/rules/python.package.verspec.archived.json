@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.verspec.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/verspec",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "verspec is archived on PyPI",
+  "summary": "PyPI marks verspec as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "verspec project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/verspec/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709224551/https://pypi.org/simple/verspec/",
+      "archivedAt": "2025-07-09"
+    },
+    {
+      "title": "verspec publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/verspec/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241018083045/https://pypi.org/pypi/verspec/json",
+      "archivedAt": "2024-10-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

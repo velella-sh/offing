@@ -13,12 +13,21 @@
     {
       "title": "Odoo standard and extended support",
       "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20260224170213/https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "archivedAt": "2026-02-24"
+    },
+    {
+      "title": "Odoo standard vs. extended support",
+      "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+      "archivedAt": "2026-03-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-28",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

@@ -39,6 +39,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 24 of .github/workflows/publish.yml reads `uses: actions/setup-java@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/publish.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At 36488af57ba786073fe663401097777144bf5101, .github/workflows/publish.yml:38 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
     }
   ]
 }

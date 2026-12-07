@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.postgresql.end-of-life-16",
+  "ecosystem": "database",
+  "purl": "pkg:generic/postgresql",
+  "affectedVersions": "vers:semver/>=16.0.0|<17.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "PostgreSQL 16 reaches end of life on 2028-11-09",
+  "summary": "The PostgreSQL Global Development Group lists 2028-11-09 as the final release date for major version 16. Community bug and security fixes end after that release.",
+  "deadline": "2028-11-09",
+  "sources": [
+    {
+      "title": "PostgreSQL versioning policy",
+      "url": "https://www.postgresql.org/support/versioning/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-11-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

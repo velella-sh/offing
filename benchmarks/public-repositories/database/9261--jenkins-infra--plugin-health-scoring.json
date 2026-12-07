@@ -3,5 +3,26 @@
   "commit": "e82aea699545efce036e6b109a7b1588486001d3",
   "ecosystem": "database",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.postgres.eol-17",
+      "path": "compose.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At e82aea699545efce036e6b109a7b1588486001d3, compose.yml:22 reads \"image: postgres:17.9-alpine\". Ebb 0.2.2: PostgreSQL image release line 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-17",
+      "path": "compose.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At e82aea699545efce036e6b109a7b1588486001d3, compose.yml:22 reads \"image: postgres:17.9-alpine\". Ebb 0.2.2: PostgreSQL 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    }
+  ]
 }

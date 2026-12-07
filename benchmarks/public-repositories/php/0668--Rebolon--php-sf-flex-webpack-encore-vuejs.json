@@ -75,6 +75,96 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:8688 at this commit: `\"php\": \"^7.4\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.bootstrap.major-3.deprecated",
+      "path": "package.json",
+      "line": 90,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/bootstrap",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, package.json:90 reads \"\\\"bootstrap\\\": \\\"^4.3.1\\\",\". Ebb 0.2.2: bootstrap majors 3–4 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.graphql.major-14.deprecated",
+      "path": "package.json",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/graphql",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, package.json:69 reads \"\\\"graphql\\\": \\\"^14.1.1\\\",\". Ebb 0.2.2: graphql majors 14 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, package.json:80 reads \"\\\"vue\\\": \\\"^2.6.8\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 217,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:217 reads \"\\\"version\\\": \\\"1.11.1\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.common.abandoned",
+      "path": "composer.lock",
+      "line": 439,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/common",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:439 reads \"\\\"version\\\": \\\"3.1.0\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.laminas.laminas-zendframework-bridge.abandoned",
+      "path": "composer.lock",
+      "line": 1604,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/laminas/laminas-zendframework-bridge",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:1604 reads \"\\\"version\\\": \\\"1.1.1\\\",\". Ebb 0.2.2: laminas/laminas-zendframework-bridge is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.php-cs-fixer.diff.abandoned",
+      "path": "composer.lock",
+      "line": 7753,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/php-cs-fixer/diff",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:7753 reads \"\\\"version\\\": \\\"v1.3.1\\\",\". Ebb 0.2.2: php-cs-fixer/diff is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.sensio.framework-extra-bundle.abandoned",
+      "path": "composer.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sensio/framework-extra-bundle",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.json:17 reads \"\\\"sensio/framework-extra-bundle\\\": \\\"^5.5\\\",\". Ebb 0.2.2: sensio/framework-extra-bundle is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.sensio.framework-extra-bundle.abandoned",
+      "path": "composer.lock",
+      "line": 2781,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sensio/framework-extra-bundle",
+        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:2781 reads \"\\\"version\\\": \\\"v5.6.1\\\",\". Ebb 0.2.2: sensio/framework-extra-bundle is abandoned."
+      }
     }
   ]
 }

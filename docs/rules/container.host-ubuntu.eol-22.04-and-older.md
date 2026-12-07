@@ -1,18 +1,18 @@
 ---
 title: "Ubuntu releases before 22.04 LTS are past standard support — dates, impact, migration"
-description: "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier."
+description: "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date."
 layout: doc
 permalink: "/rules/container.host-ubuntu.eol-22.04-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-ubuntu.eol-22.04-and-older.html"
 image: "/assets/og/container.host-ubuntu.eol-22.04-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.host-ubuntu.eol-22.04-and-older.json"
 ---
 
 # Ubuntu releases before 22.04 LTS are past standard support
 
-**End of life** as of 2025-05-31. Replacement: An Ubuntu release in standard support, such as 24.04 LTS. Source: [Ubuntu release cycle](https://ubuntu.com/about/release-cycle).
+**End of life** as of 2025-05-29. Replacement: An Ubuntu release in standard support, such as 24.04 LTS. Source: [Ubuntu release cycle](https://ubuntu.com/about/release-cycle).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/ubuntu
 ```
 
-Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier. Extended Security Maintenance is a separate paid subscription.
+These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,20 @@ Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standa
 | Ecosystem | `container` |
 | Component | `pkg:generic/ubuntu` |
 | Affected versions | `vers:semver/<22.0.0` |
-| Date from the source | 2025-05-31 |
+| Date from the source | 2025-05-29 |
 | Replacement | An Ubuntu release in standard support, such as 24.04 LTS |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.host-ubuntu.eol-22.04-and-older` |
 
 ## Sources
 
 - [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-28)
+- [Ubuntu Release Team release archive](https://ubuntu.com/project/docs/release-team/list-of-releases/) (accessed 2026-12-05)
+- [Ubuntu 14.04 basic support ended 25 April 2019](https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html) (accessed 2026-12-05)
+- [Ubuntu 18.04 standard support ended 31 May 2023](https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html) (accessed 2026-12-05)
+- [Ubuntu 20.04 standard support ended 29 May 2025](https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -66,6 +70,10 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ### Other versions of this product
 
+- [Ubuntu 22.04 LTS standard support ends in 2027-05](container.host-ubuntu.eol-22.04.html)
+- [Ubuntu 24.04 LTS standard support ends in 2029-05](container.host-ubuntu.eol-24.04.html)
+- [Ubuntu 26.04 LTS standard support ends in 2031-05](container.host-ubuntu.eol-26.04.html)
+- [Ubuntu 26.10 standard support ends in 2027-07](container.host-ubuntu.eol-26.10.html)
 - [Ubuntu 20.04 LTS extended support ends on 2035-05-31](container.host-ubuntu.extended-support-20.04.html)
 - [Ubuntu 22.04 LTS extended support ends on 2037-05-31](container.host-ubuntu.extended-support-22.04.html)
 
@@ -95,9 +103,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.host-ubuntu.eol-22.04-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.host-ubuntu.eol-22.04-and-older.html",
       "headline": "Ubuntu releases before 22.04 LTS are past standard support — dates, impact, migration",
-      "description": "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier.",
+      "description": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -113,6 +121,26 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Ubuntu release cycle",
           "url": "https://ubuntu.com/about/release-cycle"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",
@@ -132,7 +160,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:generic/ubuntu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2025-05-31. Affected versions: vers:semver/\u003c22.0.0. Source: Ubuntu release cycle (https://ubuntu.com/about/release-cycle)."
+            "text": "End of life as of 2025-05-29. Affected versions: vers:semver/\u003c22.0.0. Source: Ubuntu release cycle (https://ubuntu.com/about/release-cycle)."
           }
         },
         {

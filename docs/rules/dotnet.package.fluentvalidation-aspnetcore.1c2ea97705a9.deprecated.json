@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.fluentvalidation-aspnetcore.1c2ea97705a9.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/FluentValidation.AspNetCore",
+  "affectedVersions": "vers:nuget/>=6.4.0|<=11.3.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "FluentValidation.AspNetCore is deprecated on NuGet",
+  "summary": "NuGet marks 80 listed stable version(s) of FluentValidation.AspNetCore as deprecated (reasons: Legacy).",
+  "replacement": "FluentValidation",
+  "sources": [
+    {
+      "title": "FluentValidation.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/6.4.0-beta1/8.4.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fluentvalidation.aspnetcore.json"
+    },
+    {
+      "title": "FluentValidation.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/8.5.0-preview1/11.1.3.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fluentvalidation.aspnetcore.json"
+    },
+    {
+      "title": "FluentValidation.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/11.2.0/11.3.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fluentvalidation.aspnetcore.json"
+    },
+    {
+      "title": "FluentValidation maintainer migration guidance",
+      "url": "https://github.com/FluentValidation/FluentValidation.AspNetCore",
+      "archiveUrl": "https://raw.githubusercontent.com/FluentValidation/FluentValidation.AspNetCore/e891499e1e83dcc1310076ff10dc8a2bcc739563/.github/README.md",
+      "archivedAt": "2025-06-03",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

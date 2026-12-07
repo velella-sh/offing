@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.langchain-experimental.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/langchain-experimental",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "langchain-experimental is archived on PyPI",
+  "summary": "PyPI marks langchain-experimental as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "langchain-experimental project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/langchain-experimental/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709215152/https://pypi.org/simple/langchain-experimental/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

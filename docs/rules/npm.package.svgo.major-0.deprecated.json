@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.svgo.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/svgo",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "svgo majors 0–1 are deprecated",
+  "summary": "This SVGO version is no longer supported. Upgrade to v2.x.x.",
+  "sources": [
+    {
+      "title": "svgo on npm",
+      "url": "https://www.npmjs.com/package/svgo",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250830074954/https://www.npmjs.com/package/svgo",
+      "archivedAt": "2025-08-30"
+    },
+    {
+      "title": "svgo registry metadata",
+      "url": "https://registry.npmjs.org/svgo",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260815004534/https://registry.npmjs.org/svgo",
+      "archivedAt": "2026-08-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

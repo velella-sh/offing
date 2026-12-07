@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.go.redsync.redsync.v4.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/go-redsync/redsync/v4",
+  "affectedVersions": "vers:golang/v4.14.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/go-redsync/redsync/v4 versions retracted by its author",
+  "summary": "v4.14.0: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/go-redsync/redsync/v4 v4.18.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/go-redsync/redsync/v4/@v/v4.18.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/go-redsync/redsync/bf91415b639c4063e557bdfd462910bf7b0afafc/go.mod",
+      "archivedAt": "2026-10-25"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

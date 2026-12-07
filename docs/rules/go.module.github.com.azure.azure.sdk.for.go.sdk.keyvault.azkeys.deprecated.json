@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azkeys.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/keyvault/azkeys",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/azure-sdk-for-go/sdk/keyvault/azkeys is deprecated",
+  "summary": "The latest github.com/Azure/azure-sdk-for-go/sdk/keyvault/azkeys module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys instead\"",
+  "replacement": "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys",
+  "sources": [
+    {
+      "title": "github.com/Azure/azure-sdk-for-go/sdk/keyvault/azkeys v0.10.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/keyvault/azkeys/@v/v0.10.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-go/e9e6b6281766a4e71ea0ee0b7268692009e2794b/sdk/keyvault/azkeys/go.mod",
+      "archivedAt": "2023-04-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

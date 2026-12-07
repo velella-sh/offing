@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-code.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-code",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-code is abandoned",
+  "summary": "Packagist marks zendframework/zend-code as abandoned and no longer maintained, and the author suggests using laminas/laminas-code instead.",
+  "replacement": "laminas/laminas-code",
+  "sources": [
+    {
+      "title": "zendframework/zend-code on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-code",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260412084731/https://packagist.org/packages/zendframework/zend-code",
+      "archivedAt": "2026-04-12"
+    },
+    {
+      "title": "zendframework/zend-code Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-code.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

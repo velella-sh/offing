@@ -48,6 +48,26 @@
         "kind": "maintainer-review",
         "note": "Read package.json:41 at this commit: `\"node-sass\": \"^9.0.0\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 18ed1e0550a5bd4dc6905344bf99ed6a5b9e2841, package.json:39 reads \"\\\"eslint\\\": \\\"^8.56.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue-i18n.major-0.deprecated",
+      "path": "package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue-i18n",
+        "note": "At 18ed1e0550a5bd4dc6905344bf99ed6a5b9e2841, package.json:27 reads \"\\\"vue-i18n\\\": \\\"^9.9.1\\\",\". Ebb 0.2.2: vue-i18n majors 0–10 are deprecated."
+      }
     }
   ]
 }

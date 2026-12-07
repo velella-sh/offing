@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.ignore.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/ignore",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ignore majors 0–2 are deprecated",
+  "summary": "several bugs fixed in v3.2.1",
+  "sources": [
+    {
+      "title": "ignore on npm",
+      "url": "https://www.npmjs.com/package/ignore",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251208203341/https://www.npmjs.com/package/ignore",
+      "archivedAt": "2025-12-08"
+    },
+    {
+      "title": "ignore registry metadata",
+      "url": "https://registry.npmjs.org/ignore",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260701230937/https://registry.npmjs.org/ignore",
+      "archivedAt": "2026-07-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

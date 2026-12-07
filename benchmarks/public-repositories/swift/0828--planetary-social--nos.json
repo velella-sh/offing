@@ -40,6 +40,16 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "At 0ea8218450de1000e75bf12e21dccbfbbbdb4913, .ruby-version:1 reads `3.3.6`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.contributor-assistant.github-action",
+      "path": ".github/workflows/cla.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/contributor-assistant/github-action",
+        "note": "At 0ea8218450de1000e75bf12e21dccbfbbbdb4913, .github/workflows/cla.yml:24 reads \"uses: contributor-assistant/github-action@v2.3.0\". Ebb 0.2.2: contributor-assistant/github-action is archived."
+      }
     }
   ]
 }

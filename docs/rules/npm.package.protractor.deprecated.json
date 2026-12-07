@@ -8,26 +8,34 @@
   "severity": "high",
   "title": "Protractor is deprecated",
   "summary": "The Protractor maintainers deprecated the package and announced end-of-life for Summer 2023.",
+  "deadline": "2022-08-10",
   "sources": [
     {
       "title": "protractor package deprecation notice",
       "url": "https://www.npmjs.com/package/protractor",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/protractor",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250426093801/https://www.npmjs.com/package/protractor",
+      "archivedAt": "2025-04-26"
     },
     {
       "title": "protractor registry metadata",
       "url": "https://registry.npmjs.org/protractor/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-05",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/protractor/latest",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "Angular: the decision to deprecate Protractor",
+      "url": "https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250522015922/https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+      "archivedAt": "2025-05-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

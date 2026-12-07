@@ -69,6 +69,11 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [PostgreSQL image major versions 13 and older are end-of-life](container.postgres.eol-13-and-older.html)
+- [PostgreSQL image release line 15 reaches end of life on 2027-11-11](container.postgres.eol-15.html)
+- [PostgreSQL image release line 16 reaches end of life on 2028-11-09](container.postgres.eol-16.html)
+- [PostgreSQL image release line 17 reaches end of life on 2029-11-08](container.postgres.eol-17.html)
+- [PostgreSQL image release line 18 reaches end of life on 2030-11-14](container.postgres.eol-18.html)
+- [PostgreSQL image release line 19 reaches end of life on 2031-11-19](container.postgres.eol-19.html)
 
 ### Same ecosystem
 

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.read-pkg-up.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/read-pkg-up",
+  "affectedVersions": "vers:npm/11.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "read-pkg-up is deprecated",
+  "summary": "Renamed to read-package-up",
+  "replacement": "read-package-up",
+  "sources": [
+    {
+      "title": "read-pkg-up on npm",
+      "url": "https://www.npmjs.com/package/read-pkg-up",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250904161609/https://www.npmjs.com/package/read-pkg-up",
+      "archivedAt": "2025-09-04"
+    },
+    {
+      "title": "read-pkg-up registry metadata",
+      "url": "https://registry.npmjs.org/read-pkg-up",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260206220342/https://registry.npmjs.org/read-pkg-up",
+      "archivedAt": "2026-02-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

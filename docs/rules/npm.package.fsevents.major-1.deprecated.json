@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.fsevents.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/fsevents",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "fsevents majors 1 are deprecated",
+  "summary": "Upgrade to fsevents v2 to mitigate potential security issues",
+  "sources": [
+    {
+      "title": "fsevents on npm",
+      "url": "https://www.npmjs.com/package/fsevents",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250901035356/https://www.npmjs.com/package/fsevents",
+      "archivedAt": "2025-09-01"
+    },
+    {
+      "title": "fsevents registry metadata",
+      "url": "https://registry.npmjs.org/fsevents",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261117010238/https://registry.npmjs.org/fsevents",
+      "archivedAt": "2026-11-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -40,7 +40,7 @@ async function vueRules(): Promise<RegistryV2Rule[]> {
   const registry = validateRegistryV2(
     JSON.parse(await readFile("node_modules/@velella/ebb/registry/npm.json", "utf8")),
   );
-  return registry.rules.filter((rule) => rule.purl === "pkg:npm/vue");
+  return registry.rules.filter((rule) => rule.purl === "pkg:npm/vue" && rule.event === "end-of-life");
 }
 
 test("the Vue 2 end-of-life rule is sourced, dated, and covers Vue 2 only", async () => {
@@ -61,7 +61,7 @@ test("the Vue 2 end-of-life rule is sourced, dated, and covers Vue 2 only", asyn
   for (const source of rule?.sources ?? []) assert.match(source.url, /^https:\/\//, source.url);
 });
 
-test("every Vue rule has migration guidance with real verification commands", async () => {
+test("the Vue end-of-life rule has migration guidance with real verification commands", async () => {
   for (const rule of await vueRules()) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     for (const check of rule.migration?.verification ?? []) assert.match(check.command, /^npm /, rule.id);
@@ -71,8 +71,8 @@ test("every Vue rule has migration guidance with real verification commands", as
 test("reports Vue 2 declared in package.json with its lockfile version and the importing files", async () => {
   const findings = await new NpmDetector().scan({ root: resolve(fixtures, "positive") });
 
-  assert.equal(findings.length, 1);
-  const [finding] = findings;
+  assert.deepEqual(findings.map(({ ruleId }) => ruleId).sort(), [RULE_ID, "npm.package.vue.major-2.deprecated"]);
+  const finding = findings.find(({ ruleId }) => ruleId === RULE_ID);
   assert.equal(finding?.ruleId, RULE_ID);
   assert.equal(finding?.location.path, "package.json");
   assert.equal(finding?.location.line, 5);
@@ -101,8 +101,8 @@ test("creates a migration packet for the Vue 2 finding that names the declaratio
 test("a declared Vue 2 range is reported when no lockfile is available", async () => {
   const root = await repository({ "package.json": JSON.stringify({ dependencies: { vue: "^2.6.14" } }) });
   const findings = await new NpmDetector().scan({ root });
-  assert.equal(findings.length, 1);
-  assert.match(findings[0]?.summary ?? "", /resolved: not found in a supported lockfile/);
+  assert.deepEqual(findings.map(({ ruleId }) => ruleId).sort(), [RULE_ID, "npm.package.vue.major-2.deprecated"]);
+  for (const finding of findings) assert.match(finding.summary, /resolved: not found in a supported lockfile/);
 });
 
 test("a resolved Vue 3 release is not reported even when the manifest range allows Vue 2", async () => {

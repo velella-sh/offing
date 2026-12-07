@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-postgres.end-of-extended-support-15.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-extended-support-15.html"
 image: "/assets/og/database.aws-rds-postgres.end-of-extended-support-15.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/database.aws-rds-postgres.end-of-extended-support-15.json"
 ---
 
@@ -33,13 +33,13 @@ AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 20
 | Affected versions | `vers:intdot/>=15\|<16` |
 | Date from the source | 2031-02-28 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-03-02 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.end-of-extended-support-15` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-02)
+- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-06)
 - [Amazon RDS Extended Support with Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-02)
 
 ## Detected by
@@ -60,14 +60,14 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 
 ### Same ecosystem
 
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
 - [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
 - [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
 - [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
 - [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
 - [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
 - [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
-- [ElastiCache for Redis OSS 4 is past end of standard support](database.aws-elasticache-redis.end-of-support-4.html)
-- [ElastiCache for Redis OSS 5 is past end of standard support](database.aws-elasticache-redis.end-of-support-5.html)
 
 
 ## Data
@@ -86,7 +86,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for PostgreSQL 15 Extended Support ends on 2031-02-28 — dates, impact, migration",
       "description": "AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 2028-03-01 through 2031-02-28 at the major engine version level.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "database",

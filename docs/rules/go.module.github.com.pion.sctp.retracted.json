@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.pion.sctp.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/pion/sctp",
+  "affectedVersions": "vers:golang/v1.8.12",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/pion/sctp versions retracted by its author",
+  "summary": "v1.8.12: Retract version with ZeroChecksum misinterpretation (bi-directional/global handling).",
+  "sources": [
+    {
+      "title": "github.com/pion/sctp v1.12.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/pion/sctp/@v/v1.12.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/pion/sctp/cd43d6f9eae082e623216798e872dcb8c8333019/go.mod",
+      "archivedAt": "2026-11-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

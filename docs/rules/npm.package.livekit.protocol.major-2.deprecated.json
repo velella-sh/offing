@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.livekit.protocol.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40livekit/protocol",
+  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@livekit/protocol majors 2 are deprecated",
+  "summary": "This version has been deprecated",
+  "sources": [
+    {
+      "title": "@livekit/protocol on npm",
+      "url": "https://www.npmjs.com/package/@livekit/protocol",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250807170453/https://www.npmjs.com/package/@livekit/protocol",
+      "archivedAt": "2025-08-07"
+    },
+    {
+      "title": "@livekit/protocol registry metadata",
+      "url": "https://registry.npmjs.org/@livekit%2fprotocol",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

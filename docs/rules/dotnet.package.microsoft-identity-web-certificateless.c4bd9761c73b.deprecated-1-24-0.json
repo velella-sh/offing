@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-web-certificateless.c4bd9761c73b.deprecated-1-24-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Web.Certificateless",
+  "affectedVersions": "vers:nuget/>=1.24.0|<=2.21.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Web.Certificateless is deprecated on NuGet",
+  "summary": "NuGet marks 50 listed stable version(s) of Microsoft.Identity.Web.Certificateless as deprecated (reasons: Legacy). The publisher's message: \"Move to Microsoft.Identity.Web.* latest. See https://aka.ms/IdWeb/LTS for details.\"",
+  "replacement": "Microsoft.Identity.Web.Certificateless",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Web.Certificateless NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.certificateless/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.certificateless.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

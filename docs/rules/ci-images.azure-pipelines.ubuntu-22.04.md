@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ci-images.azure-pipelines.ubuntu-22.04.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.ubuntu-22.04.html"
 image: "/assets/og/ci-images.azure-pipelines.ubuntu-22.04.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/ci-images.azure-pipelines.ubuntu-22.04.json"
 ---
 
@@ -34,13 +34,13 @@ The Ubuntu 22.04 hosted image deprecation starts on 2026-09-17 and its scheduled
 | Date from the source | 2027-04-17 |
 | Replacement | ubuntu-latest, ubuntu-24.04, or ubuntu-26.04 |
 | Evidence last seen | 2026-10-18 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.ubuntu-22.04` |
 
 ## Sources
 
-- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule) (accessed 2026-11-28)
+- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule) (accessed 2026-12-06)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "headline": "Azure Pipelines Ubuntu 22.04 hosted image is scheduled for removal — dates, impact, migration",
       "description": "The Ubuntu 22.04 hosted image deprecation starts on 2026-09-17 and its scheduled removal is 2027-04-17, per Microsoft's hosted image deprecation schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "ci-images",

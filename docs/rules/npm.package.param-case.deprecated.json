@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.param-case.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/param-case",
+  "affectedVersions": "vers:npm/4.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "param-case is deprecated",
+  "summary": "Use `change-case`",
+  "sources": [
+    {
+      "title": "param-case on npm",
+      "url": "https://www.npmjs.com/package/param-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250813132249/https://www.npmjs.com/package/param-case",
+      "archivedAt": "2025-08-13"
+    },
+    {
+      "title": "param-case registry metadata",
+      "url": "https://registry.npmjs.org/param-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260815010146/https://registry.npmjs.org/param-case",
+      "archivedAt": "2026-08-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

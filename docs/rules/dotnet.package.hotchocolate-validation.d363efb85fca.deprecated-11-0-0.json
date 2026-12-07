@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/HotChocolate.Validation",
+  "affectedVersions": "vers:nuget/>=11.0.0|<=11.3.8",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "HotChocolate.Validation is deprecated on NuGet",
+  "summary": "NuGet marks 22 listed stable version(s) of HotChocolate.Validation as deprecated (reasons: CriticalBugs). The publisher's message: \"The validation component has a critical bug that can be used for denial of service attacks. We have provided fixes for this issue with 12.22.0 and 13.7.0. Make sure to upgrade to one of these packages or newer.\"",
+  "replacement": "HotChocolate.Validation",
+  "sources": [
+    {
+      "title": "HotChocolate.Validation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.0-preview.135/11.0.6.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.validation.json"
+    },
+    {
+      "title": "HotChocolate.Validation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.7-rc.0/11.1.0-preview.59.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.validation.json"
+    },
+    {
+      "title": "HotChocolate.Validation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.1.0-preview.60/11.2.0-preview.20.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.validation.json"
+    },
+    {
+      "title": "HotChocolate.Validation NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.2.0-preview.21/12.0.0-preview.25.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.validation.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

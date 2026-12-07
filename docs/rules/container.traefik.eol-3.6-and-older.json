@@ -7,26 +7,28 @@
   "event": "end-of-life",
   "severity": "high",
   "title": "Traefik image release lines 3.6 and older are end-of-life",
-  "summary": "These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16.",
+  "summary": "Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase.",
   "replacement": "A traefik image on a supported release line",
-  "deadline": "2026-08-16",
+  "deadline": "2026-09-07",
   "sources": [
     {
-      "title": "Traefik release policy (vendor)",
-      "url": "https://doc.traefik.io/traefik/deprecation/releases",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://doc.traefik.io/traefik/deprecation/releases",
-      "archivedAt": "2026-10-20"
+      "title": "Traefik Proxy release policy and maintenance status",
+      "url": "https://doc.traefik.io/traefik/deprecation/releases/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261116072242/https://doc.traefik.io/traefik/deprecation/releases/",
+      "archivedAt": "2026-11-16"
     },
     {
       "title": "Docker Official Image tags for traefik",
       "url": "https://github.com/docker-library/official-images/blob/master/library/traefik",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261118142714/https://github.com/docker-library/official-images/blob/master/library/traefik",
+      "archivedAt": "2026-11-18"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

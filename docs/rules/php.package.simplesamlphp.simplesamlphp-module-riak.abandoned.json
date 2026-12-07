@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-riak.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-riak",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-riak is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-riak as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-riak on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-riak",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260510044410/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-riak",
+      "archivedAt": "2026-05-10"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-riak Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-riak.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

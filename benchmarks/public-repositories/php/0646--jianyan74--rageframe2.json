@@ -21,6 +21,96 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:6037 at this commit: `\"version\": \"v6.2.3\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.codeception.phpunit-wrapper.abandoned",
+      "path": "composer.lock",
+      "line": 8880,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/codeception/phpunit-wrapper",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:8880 reads \"\\\"version\\\": \\\"6.8.2\\\",\". Ebb 0.2.2: codeception/phpunit-wrapper is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.moontoast.math.abandoned",
+      "path": "composer.json",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/moontoast/math",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.json:41 reads \"\\\"moontoast/math\\\": \\\"^1.1\\\",\". Ebb 0.2.2: moontoast/math is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.moontoast.math.abandoned",
+      "path": "composer.lock",
+      "line": 3784,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/moontoast/math",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:3784 reads \"\\\"version\\\": \\\"1.2.1\\\",\". Ebb 0.2.2: moontoast/math is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.php-http.guzzle6-adapter.abandoned",
+      "path": "composer.lock",
+      "line": 4702,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/php-http/guzzle6-adapter",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:4702 reads \"\\\"version\\\": \\\"v2.0.1\\\",\". Ebb 0.2.2: php-http/guzzle6-adapter is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.php-http.message-factory.abandoned",
+      "path": "composer.lock",
+      "line": 4914,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/php-http/message-factory",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:4914 reads \"\\\"version\\\": \\\"v1.0.2\\\",\". Ebb 0.2.2: php-http/message-factory is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 9967,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:9967 reads \"\\\"version\\\": \\\"5.0.10\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.tightenco.collect.abandoned",
+      "path": "composer.lock",
+      "line": 7669,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/tightenco/collect",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:7669 reads \"\\\"version\\\": \\\"v8.0.4\\\",\". Ebb 0.2.2: tightenco/collect is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.yiisoft.yii2-swiftmailer.abandoned",
+      "path": "composer.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.json:17 reads \"\\\"yiisoft/yii2-swiftmailer\\\": \\\"~2.0.0 || ~2.1.0\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.yiisoft.yii2-swiftmailer.abandoned",
+      "path": "composer.lock",
+      "line": 8519,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+        "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:8519 reads \"\\\"version\\\": \\\"2.1.2\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
+      }
     }
   ]
 }

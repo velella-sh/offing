@@ -14,12 +14,16 @@
     {
       "title": "PHP supported versions",
       "url": "https://www.php.net/supported-versions.php",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+      "archivedAt": "2026-11-29"
     },
     {
       "title": "PHP unsupported branches",
       "url": "https://www.php.net/eol.php",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+      "archivedAt": "2026-11-29"
     }
   ],
   "provenance": {

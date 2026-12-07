@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-ml-onnxruntime-gpu-linux.3744a93b349d.deprecated-1-21-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.ML.OnnxRuntime.Gpu.Linux",
+  "affectedVersions": "vers:nuget/1.21.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.ML.OnnxRuntime.Gpu.Linux is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.ML.OnnxRuntime.Gpu.Linux as deprecated (reasons: Other). The publisher's message: \"1.21.1 has Cuda 11 dependencies. 1.21.2 should be used instead, which has Cuda 12 dependencies.\"",
+  "replacement": "Microsoft.ML.OnnxRuntime.Gpu.Linux",
+  "sources": [
+    {
+      "title": "Microsoft.ML.OnnxRuntime.Gpu.Linux NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.ml.onnxruntime.gpu.linux/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.ml.onnxruntime.gpu.linux.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

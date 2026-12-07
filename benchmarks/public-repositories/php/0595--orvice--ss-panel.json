@@ -93,6 +93,136 @@
         "kind": "maintainer-review",
         "note": "Read package.json:24 at this commit: `\"vue\": \"^2.0.1\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.vue-i18n.major-0.deprecated",
+      "path": "package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue-i18n",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, package.json:26 reads \"\\\"vue-i18n\\\": \\\"^5.0.3\\\",\". Ebb 0.2.2: vue-i18n majors 0–10 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, package.json:24 reads \"\\\"vue\\\": \\\"^2.0.1\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.container-interop.container-interop.abandoned",
+      "path": "composer.lock",
+      "line": 131,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/container-interop/container-interop",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:131 reads \"\\\"version\\\": \\\"1.2.0\\\",\". Ebb 0.2.2: container-interop/container-interop is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 217,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:217 reads \"\\\"version\\\": \\\"v1.5.0\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.guzzle.guzzle.abandoned",
+      "path": "composer.lock",
+      "line": 555,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/guzzle/guzzle",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:555 reads \"\\\"version\\\": \\\"v3.9.3\\\",\". Ebb 0.2.2: guzzle/guzzle is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.paypal.rest-api-sdk-php.abandoned",
+      "path": "composer.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/paypal/rest-api-sdk-php",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.json:14 reads \"\\\"paypal/rest-api-sdk-php\\\": \\\"^1.12\\\",\". Ebb 0.2.2: paypal/rest-api-sdk-php is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.paypal.rest-api-sdk-php.abandoned",
+      "path": "composer.lock",
+      "line": 1730,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/paypal/rest-api-sdk-php",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:1730 reads \"\\\"version\\\": \\\"1.13.0\\\",\". Ebb 0.2.2: paypal/rest-api-sdk-php is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phploc.phploc.abandoned",
+      "path": "composer.lock",
+      "line": 3782,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phploc/phploc",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:3782 reads \"\\\"version\\\": \\\"4.0.1\\\",\". Ebb 0.2.2: phploc/phploc is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 4294,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:4294 reads \"\\\"version\\\": \\\"4.0.4\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.sebastian.finder-facade.abandoned",
+      "path": "composer.lock",
+      "line": 4631,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sebastian/finder-facade",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:4631 reads \"\\\"version\\\": \\\"1.2.2\\\",\". Ebb 0.2.2: sebastian/finder-facade is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.sebastian.phpcpd.abandoned",
+      "path": "composer.lock",
+      "line": 4813,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sebastian/phpcpd",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:4813 reads \"\\\"version\\\": \\\"3.0.1\\\",\". Ebb 0.2.2: sebastian/phpcpd is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 2808,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:2808 reads \"\\\"version\\\": \\\"v3.3.13\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.theseer.fdomdocument.abandoned",
+      "path": "composer.lock",
+      "line": 5260,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/theseer/fdomdocument",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:5260 reads \"\\\"version\\\": \\\"1.6.6\\\",\". Ebb 0.2.2: theseer/fdomdocument is abandoned."
+      }
     }
   ]
 }

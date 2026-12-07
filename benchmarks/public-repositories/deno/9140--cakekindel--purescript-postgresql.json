@@ -13,6 +13,26 @@
         "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
         "note": "Reviewed at this commit: line 1 of .tool-versions reads `bun 1.0.11`. Bun 1.0.x is outside the supported release lines after the Bun 1.1.0 release (https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0); the bundled rule covers the 1.0.x line."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "docker-compose.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At c0fa2e9f6055c0b0d3c3b23adb87fa7dff37347a, docker-compose.yml:4 reads \"image: 'postgres:16-bookworm'\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "docker-compose.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At c0fa2e9f6055c0b0d3c3b23adb87fa7dff37347a, docker-compose.yml:4 reads \"image: 'postgres:16-bookworm'\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
     }
   ]
 }

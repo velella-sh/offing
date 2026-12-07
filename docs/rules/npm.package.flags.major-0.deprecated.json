@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.flags.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/flags",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "flags majors 0 are deprecated",
+  "summary": "The package formerly known as flags has been renamed to flg. Migrate from flags to flg at your convenience to ensure you receive upcoming releases and avoid this deprecation notice. See https://github.com/dpup/node-flags#package-name-update",
+  "replacement": "flg",
+  "sources": [
+    {
+      "title": "flags on npm",
+      "url": "https://www.npmjs.com/package/flags",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250226095558/https://www.npmjs.com/package/flags",
+      "archivedAt": "2025-02-26"
+    },
+    {
+      "title": "flags registry metadata",
+      "url": "https://registry.npmjs.org/flags",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

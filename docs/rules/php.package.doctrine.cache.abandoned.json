@@ -8,26 +8,34 @@
   "severity": "high",
   "title": "doctrine/cache is abandoned",
   "summary": "Packagist marks doctrine/cache as abandoned and no longer maintained.",
+  "replacement": "Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter.",
   "sources": [
     {
       "title": "doctrine/cache on Packagist",
       "url": "https://packagist.org/packages/doctrine/cache",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/doctrine/cache",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205235009/https://packagist.org/packages/doctrine/cache",
+      "archivedAt": "2026-12-05"
     },
     {
       "title": "doctrine/cache Composer metadata",
       "url": "https://repo.packagist.org/p2/doctrine/cache.json",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/doctrine/cache.json",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205235031/https://repo.packagist.org/p2/doctrine/cache.json",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Doctrine Cache deprecation notice",
+      "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260622150123/https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+      "archivedAt": "2026-06-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

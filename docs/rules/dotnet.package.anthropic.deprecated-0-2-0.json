@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.anthropic.deprecated-0-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Anthropic",
+  "affectedVersions": "vers:nuget/>=0.2.0|<=3.7.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Anthropic is deprecated on NuGet",
+  "summary": "NuGet marks 22 listed stable version(s) of Anthropic as deprecated (reasons: Other). The publisher's message: \"This version was published by tryAGI, not Anthropic. The Anthropic package is now the official Anthropic SDK for C# (v10+, currently in beta). To continue using the tryAGI community SDK, switch to the tryAGI.Anthropic package instead.\"",
+  "replacement": "tryAGI.Anthropic",
+  "sources": [
+    {
+      "title": "Anthropic NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/anthropic/page/0.0.0-dev.35/3.4.2-dev.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/anthropic.json"
+    },
+    {
+      "title": "Anthropic NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/anthropic/page/3.4.2-dev.3/12.37.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/anthropic.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

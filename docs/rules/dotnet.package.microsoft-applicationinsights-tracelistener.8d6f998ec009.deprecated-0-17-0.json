@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-applicationinsights-tracelistener.8d6f998ec009.deprecated-0-17-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.ApplicationInsights.TraceListener",
+  "affectedVersions": "vers:nuget/>=0.17.0|<=2.22.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.ApplicationInsights.TraceListener is deprecated on NuGet",
+  "summary": "NuGet marks 34 listed stable version(s) of Microsoft.ApplicationInsights.TraceListener as deprecated (reasons: Other). The publisher's message: \"This version is deprecated. Please use the most recent version.\"",
+  "replacement": "Microsoft.ApplicationInsights.TraceListener",
+  "sources": [
+    {
+      "title": "Microsoft.ApplicationInsights.TraceListener NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.tracelistener/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.applicationinsights.tracelistener.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

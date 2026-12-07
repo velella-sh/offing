@@ -40,7 +40,7 @@
       "ruleId": "npm.package.hapi.joi.deprecated",
       "path": "package.json",
       "line": 9,
-      "reason": "The Ebb rule does not name a successor version range."
+      "reason": "The successor version range cannot be represented in the existing npm version style."
     },
     {
       "ruleId": "npm.package.jade.deprecated",

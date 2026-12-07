@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "terraform.provider.google.resource.google-beyondcorp-application.removed",
+  "ecosystem": "terraform",
+  "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+  "affectedVersions": "vers:semver/>=7.0.0|<=8.12.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "google_beyondcorp_application was removed in Terraform google 7.0.0",
+  "summary": "HashiCorp's Terraform google documentation records this removal starting at provider version 7.0.0. The range ends at the newest corroborating provider schema.",
+  "deadline": "2025-08-26",
+  "sources": [
+    {
+      "title": "Google v6 BeyondCorp Application documentation",
+      "url": "https://github.com/hashicorp/terraform-provider-google/blob/956f510990a78614a06730c34e93779171c5e8f7/website/docs/r/beyondcorp_application.html.markdown",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-google/956f510990a78614a06730c34e93779171c5e8f7/website/docs/r/beyondcorp_application.html.markdown",
+      "archivedAt": "2025-09-19",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Google v7 upgrade guide",
+      "url": "https://github.com/hashicorp/terraform-provider-google/blob/77b58540aa711f6b49a5d8b39fa3b25111b037cf/website/docs/guides/version_7_upgrade.html.markdown#resource-google_beyondcorp_application-is-now-removed",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-google/77b58540aa711f6b49a5d8b39fa3b25111b037cf/website/docs/guides/version_7_upgrade.html.markdown",
+      "archivedAt": "2025-08-25",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

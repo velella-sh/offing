@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.zod-to-json-schema.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/zod-to-json-schema",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "zod-to-json-schema majors 0 are deprecated",
+  "summary": "You should upgrade to 3.6.1 due to bug fixes and a more complete API.",
+  "sources": [
+    {
+      "title": "zod-to-json-schema on npm",
+      "url": "https://www.npmjs.com/package/zod-to-json-schema",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "zod-to-json-schema registry metadata",
+      "url": "https://registry.npmjs.org/zod-to-json-schema",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

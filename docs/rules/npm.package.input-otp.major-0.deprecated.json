@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.input-otp.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/input-otp",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "input-otp majors 0 are deprecated",
+  "summary": "please run: npm install input-otp@latest (or 1.1.0)",
+  "sources": [
+    {
+      "title": "input-otp on npm",
+      "url": "https://www.npmjs.com/package/input-otp",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250517162459/https://www.npmjs.com/package/input-otp",
+      "archivedAt": "2025-05-17"
+    },
+    {
+      "title": "input-otp registry metadata",
+      "url": "https://registry.npmjs.org/input-otp",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

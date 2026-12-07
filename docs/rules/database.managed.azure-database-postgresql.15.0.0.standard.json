@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.azure-database-postgresql.15.0.0.standard",
+  "ecosystem": "database",
+  "purl": "pkg:generic/azure-database-postgresql",
+  "affectedVersions": "vers:semver/>=15.0.0|<16.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Azure Database for PostgreSQL flexible server 15 reaches the end of standard support",
+  "summary": "Azure Database for PostgreSQL flexible server lists 2027-11-11 as the standard support boundary for 15.",
+  "replacement": "Plan an upgrade to Azure Database for PostgreSQL flexible server 16.",
+  "deadline": "2027-11-11",
+  "sources": [
+    {
+      "title": "Azure Database for PostgreSQL flexible server calendar, 15: standard support",
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

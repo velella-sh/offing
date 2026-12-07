@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.golang.jwt.jwt.v4.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/golang-jwt/jwt/v4",
+  "affectedVersions": "vers:golang/v4.4.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/golang-jwt/jwt/v4 versions retracted by its author",
+  "summary": "v4.4.0: Contains a backwards incompatible change to the Claims interface..",
+  "sources": [
+    {
+      "title": "github.com/golang-jwt/jwt/v4 v4.5.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.5.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/golang-jwt/jwt/2f0e9add62078527821828c76865661aa7718a84/go.mod",
+      "archivedAt": "2025-03-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

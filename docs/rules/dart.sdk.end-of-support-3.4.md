@@ -1,18 +1,18 @@
 ---
 title: "Dart 3.4 no longer receives security updates — dates, impact, migration"
-description: "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-07."
+description: "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-06."
 layout: doc
 permalink: "/rules/dart.sdk.end-of-support-3.4.html"
 canonical_url: "https://velella.sh/offing/rules/dart.sdk.end-of-support-3.4.html"
 image: "/assets/og/dart.sdk.end-of-support-3.4.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-07"
+last_modified_at: "2026-12-07"
 json_twin: "/rules/dart.sdk.end-of-support-3.4.json"
 ---
 
 # Dart 3.4 no longer receives security updates
 
-**End of support** as of 2024-08-07. Replacement: Dart 3.14 or later. Source: [Dart security policy](https://dart.dev/security).
+**End of support** as of 2024-08-06. Replacement: Dart 3.14 or later. Source: [Dart security policy](https://dart.dev/security).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/dart
 ```
 
-The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-07.
+The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-06.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,17 +31,18 @@ The Dart security policy commits security updates only for the most recent stabl
 | Ecosystem | `dart` |
 | Component | `pkg:generic/dart` |
 | Affected versions | `vers:semver/>=3.4.0\|<3.5.0` |
-| Date from the source | 2024-08-07 |
+| Date from the source | 2024-08-06 |
 | Replacement | Dart 3.14 or later |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-07 by antigravity-agent |
+| Review due | 2027-03-07 (90 days after the last review) |
 | Rule ID | `dart.sdk.end-of-support-3.4` |
 
 ## Sources
 
-- [Dart security policy](https://dart.dev/security) (accessed 2026-11-28)
-- [Dart changelog](https://dart.dev/changelog) (accessed 2026-11-28)
+- [Dart security policy](https://dart.dev/security) (accessed 2026-12-06)
+- [Dart changelog](https://dart.dev/changelog) (accessed 2026-12-06)
+- [Dart 3.8.0 changelog](https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md) (accessed 2026-12-07)
 
 ## Migration
 
@@ -104,9 +105,9 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
       "url": "https://velella.sh/offing/rules/dart.sdk.end-of-support-3.4.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dart.sdk.end-of-support-3.4.html",
       "headline": "Dart 3.4 no longer receives security updates — dates, impact, migration",
-      "description": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-07.",
+      "description": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-06.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-07",
       "keywords": [
         "end-of-support",
         "dart",
@@ -127,6 +128,11 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Dart changelog",
           "url": "https://dart.dev/changelog"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dart.json",
@@ -146,7 +152,7 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:generic/dart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support as of 2024-08-07. Affected versions: vers:semver/>=3.4.0|\u003c3.5.0. Source: Dart security policy (https://dart.dev/security)."
+            "text": "End of support as of 2024-08-06. Affected versions: vers:semver/>=3.4.0|\u003c3.5.0. Source: Dart security policy (https://dart.dev/security)."
           }
         },
         {

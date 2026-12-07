@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.nodemailer.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/nodemailer",
+  "affectedVersions": "vers:npm/!=1.0.0-rc.1|!=2.0.0-beta.0|!=2.0.0-beta.1|!=2.0.0-beta.2|!=2.0.0-rc.1|!=2.0.0-rc.2|!=2.1.0-beta.0|!=2.1.0-beta.1|!=2.1.0-beta.2|!=2.1.0-beta.3|!=2.1.0-rc.0|!=2.1.0-rc.1|!=2.2.0-beta.0|!=2.2.0-beta.1|!=2.2.0-beta.2|!=2.2.0-beta.3|!=2.2.0-beta.4|!=2.2.0-beta.5|!=2.2.0-beta.6|!=2.2.0-rc.7|!=2.2.0-rc.8|!=2.2.0-rc.9|!=2.2.0-rc.10|!=2.2.0-rc.11|!=2.3.0-beta.0|!=2.3.0-beta.1|!=2.3.0-rc.2|!=2.3.0-rc.3|!=2.3.1-rc.0|!=2.4.0-beta.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "nodemailer majors 0–3 are deprecated",
+  "summary": "All versions below 4.0.1 of Nodemailer are deprecated. See https://nodemailer.com/status/",
+  "sources": [
+    {
+      "title": "nodemailer on npm",
+      "url": "https://www.npmjs.com/package/nodemailer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260415182652/https://www.npmjs.com/package/nodemailer",
+      "archivedAt": "2026-04-15"
+    },
+    {
+      "title": "nodemailer registry metadata",
+      "url": "https://registry.npmjs.org/nodemailer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260418161549/https://registry.npmjs.org/nodemailer",
+      "archivedAt": "2026-04-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

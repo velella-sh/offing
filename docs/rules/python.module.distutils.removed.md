@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.module.distutils.removed.html"
 canonical_url: "https://velella.sh/offing/rules/python.module.distutils.removed.html"
 image: "/assets/og/python.module.distutils.removed.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.module.distutils.removed.json"
 ---
 
 # The distutils module was removed in Python 3.12
 
-**Removed.** The source gives no day. Replacement: setuptools. Source: [PEP 632 — Deprecate distutils module](https://peps.python.org/pep-0632/).
+**Removed** as of 2023-10-02. Replacement: setuptools. Source: [PEP 632 — Deprecate distutils module](https://peps.python.org/pep-0632/).
 
 Check a version:
 
@@ -31,17 +31,18 @@ Python 3.12 removed distutils (PEP 632), so importing it raises ModuleNotFoundEr
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | setuptools |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.module.distutils.removed` |
 
 ## Sources
 
-- [PEP 632 — Deprecate distutils module](https://peps.python.org/pep-0632/) (accessed 2026-10-30)
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-10-30)
+- [PEP 632 — Deprecate distutils module](https://peps.python.org/pep-0632/) (accessed 2026-12-05)
+- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-12-05)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -106,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "The distutils module was removed in Python 3.12 — dates, impact, migration",
       "description": "Python 3.12 removed distutils (PEP 632), so importing it raises ModuleNotFoundError; use setuptools or another build backend.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-05",
       "keywords": [
         "removed",
         "python",
@@ -127,6 +128,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -146,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: PEP 632 — Deprecate distutils module (https://peps.python.org/pep-0632/)."
+            "text": "Removed as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: PEP 632 — Deprecate distutils module (https://peps.python.org/pep-0632/)."
           }
         },
         {

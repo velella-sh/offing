@@ -58,6 +58,26 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 9be8fd024c8665553ad59c3cae3ae327359de811, package.json:90 reads `\"uuid\": \"^9.0.0\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 126,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 9be8fd024c8665553ad59c3cae3ae327359de811, package.json:126 reads \"\\\"eslint\\\": \\\"^8.2.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.glob.major-1.deprecated",
+      "path": "package.json",
+      "line": 138,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/glob",
+        "note": "At 9be8fd024c8665553ad59c3cae3ae327359de811, package.json:138 reads \"\\\"glob\\\": \\\"^7.1.4\\\",\". Ebb 0.2.2: glob majors 1–11 are deprecated."
+      }
     }
   ]
 }

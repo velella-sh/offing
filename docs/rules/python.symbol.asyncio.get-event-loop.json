@@ -9,19 +9,34 @@
   "title": "asyncio.get_event_loop warns when it has to create a loop",
   "summary": "In Python 3.12 the default event loop policy's get_event_loop() emits a DeprecationWarning when there is no current event loop and it decides to create one.",
   "replacement": "asyncio.run() at entry points, or asyncio.get_running_loop() inside coroutines",
+  "deadline": "2023-10-02",
   "sources": [
     {
       "title": "What's New in Python 3.12",
-      "url": "https://docs.python.org/3/whatsnew/3.12.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.12.html",
-      "archivedAt": "2026-10-21"
+      "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
+      "archivedAt": "2026-11-23"
+    },
+    {
+      "title": "PEP 693 release schedule",
+      "url": "https://peps.python.org/pep-0693/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261124193511/https://peps.python.org/pep-0693/",
+      "archivedAt": "2026-11-24"
+    },
+    {
+      "title": "asyncio event loop documentation",
+      "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261203214203/https://docs.python.org/3/library/asyncio-eventloop.html",
+      "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

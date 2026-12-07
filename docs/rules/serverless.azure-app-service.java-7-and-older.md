@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.azure-app-service.java-7-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.java-7-and-older.html"
 image: "/assets/og/serverless.azure-app-service.java-7-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/serverless.azure-app-service.java-7-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ Community support for Java 7 ended on 2022-07-29 and Azure App Service retired J
 | Date from the source | 2022-07-29 |
 | Replacement | App Service Java 8 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.java-7-and-older` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
+- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-12-05)
 - [Temurin Support](https://adoptium.net/support/) (accessed 2026-11-28)
 
 ## Migration
@@ -95,7 +95,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Service Java 7 and earlier stacks are retired — dates, impact, migration",
       "description": "Community support for Java 7 ended on 2022-07-29 and Azure App Service retired Java 7, so a JAVA|7 or older app runs a runtime the platform no longer patches.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "serverless",

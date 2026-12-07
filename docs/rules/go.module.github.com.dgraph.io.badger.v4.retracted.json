@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.dgraph.io.badger.v4.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/dgraph-io/badger/v4",
+  "affectedVersions": "vers:golang/v4.0.0|v4.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/dgraph-io/badger/v4 versions retracted by its author",
+  "summary": "v4.0.0: see #1888 and #1889. v4.3.0: see #2113 and #2121.",
+  "sources": [
+    {
+      "title": "github.com/dgraph-io/badger/v4 v4.9.6 go.mod",
+      "url": "https://proxy.golang.org/github.com/dgraph-io/badger/v4/@v/v4.9.6.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/dgraph-io/badger/fbd8d2eefad8be8757249767255faf989945b599/go.mod",
+      "archivedAt": "2026-08-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

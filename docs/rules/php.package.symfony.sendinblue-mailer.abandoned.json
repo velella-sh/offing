@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.sendinblue-mailer.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/sendinblue-mailer",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/sendinblue-mailer is abandoned",
+  "summary": "Packagist marks symfony/sendinblue-mailer as abandoned and no longer maintained, and the author suggests using symfony/brevo-mailer instead.",
+  "replacement": "symfony/brevo-mailer",
+  "sources": [
+    {
+      "title": "symfony/sendinblue-mailer on Packagist",
+      "url": "https://packagist.org/packages/symfony/sendinblue-mailer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260609155434/https://packagist.org/packages/symfony/sendinblue-mailer",
+      "archivedAt": "2026-06-09"
+    },
+    {
+      "title": "symfony/sendinblue-mailer Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/sendinblue-mailer.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -13,22 +13,22 @@
     {
       "title": "babel-preset-es2015 package deprecation notice",
       "url": "https://www.npmjs.com/package/babel-preset-es2015",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/babel-preset-es2015",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251207040305/https://www.npmjs.com/package/babel-preset-es2015",
+      "archivedAt": "2025-12-07"
     },
     {
       "title": "babel-preset-es2015 registry metadata",
       "url": "https://registry.npmjs.org/babel-preset-es2015/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/babel-preset-es2015/latest",
       "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

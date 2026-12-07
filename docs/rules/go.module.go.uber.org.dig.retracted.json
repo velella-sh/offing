@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.uber.org.dig.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.uber.org/dig",
+  "affectedVersions": "vers:golang/v1.16.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.uber.org/dig versions retracted by its author",
+  "summary": "v1.16.0: bad release.",
+  "sources": [
+    {
+      "title": "go.uber.org/dig v1.19.0 go.mod",
+      "url": "https://proxy.golang.org/go.uber.org/dig/@v/v1.19.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/uber-go/dig/af45368b8ef9faaff2102eceac6535b62bebb185/go.mod",
+      "archivedAt": "2025-05-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

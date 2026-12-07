@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.Authentication.Certificate",
+  "affectedVersions": "vers:nuget/>=5.0.0|<=5.0.17",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.Authentication.Certificate is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.Authentication.Certificate as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.Authentication.Certificate NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/3.0.0-preview6.19307.2/5.0.9.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.authentication.certificate.json"
+    },
+    {
+      "title": "Microsoft.AspNetCore.Authentication.Certificate NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/5.0.10/7.0.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.authentication.certificate.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

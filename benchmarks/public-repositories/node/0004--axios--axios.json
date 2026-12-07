@@ -297,6 +297,16 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 43968f294eaf79dabf0fcc2c05fd9add6a4faf12, .github/workflows/verify-build-reproducibility.yml:34 reads `node-version: 26.x`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.github.ai-moderator",
+      "path": ".github/workflows/moderator.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/github/ai-moderator",
+        "note": "At 43968f294eaf79dabf0fcc2c05fd9add6a4faf12, .github/workflows/moderator.yml:26 reads \"uses: github/ai-moderator@81159c370785e295c97461ade67d7c33576e9319 # v1.1.4\". Ebb 0.2.2: github/ai-moderator is archived."
+      }
     }
   ]
 }

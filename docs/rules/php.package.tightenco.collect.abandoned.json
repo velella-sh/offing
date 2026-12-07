@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.tightenco.collect.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/tightenco/collect",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "tightenco/collect is abandoned",
+  "summary": "Packagist marks tightenco/collect as abandoned and no longer maintained, and the author suggests using illuminate/collections instead.",
+  "replacement": "illuminate/collections",
+  "sources": [
+    {
+      "title": "tightenco/collect on Packagist",
+      "url": "https://packagist.org/packages/tightenco/collect",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260613130150/https://packagist.org/packages/tightenco/collect",
+      "archivedAt": "2026-06-13"
+    },
+    {
+      "title": "tightenco/collect Composer metadata",
+      "url": "https://repo.packagist.org/p2/tightenco/collect.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

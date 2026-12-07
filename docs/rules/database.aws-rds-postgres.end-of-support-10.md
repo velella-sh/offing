@@ -1,18 +1,18 @@
 ---
 title: "RDS for PostgreSQL 10 is past end of standard support — dates, impact, migration"
-description: "AWS ended standard support for RDS for PostgreSQL 10 in April 2023 (AWS publishes only the month)."
+description: "AWS ended support for RDS for PostgreSQL 10 on 2023-04-17. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes."
 layout: doc
 permalink: "/rules/database.aws-rds-postgres.end-of-support-10.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-support-10.html"
 image: "/assets/og/database.aws-rds-postgres.end-of-support-10.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/database.aws-rds-postgres.end-of-support-10.json"
 ---
 
 # RDS for PostgreSQL 10 is past end of standard support
 
-**End of support.** The source gives no day. Replacement: PostgreSQL 15 or later. Source: [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html).
+**End of support** as of 2023-04-17. Replacement: PostgreSQL 15 or later. Source: [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/aws-rds/postgres
 ```
 
-AWS ended standard support for RDS for PostgreSQL 10 in April 2023 (AWS publishes only the month). RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes. Upgrade to PostgreSQL 15 or later.
+AWS ended support for RDS for PostgreSQL 10 on 2023-04-17. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes. Upgrade to PostgreSQL 15 or later.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,17 +31,17 @@ AWS ended standard support for RDS for PostgreSQL 10 in April 2023 (AWS publishe
 | Ecosystem | `database` |
 | Component | `pkg:generic/aws-rds/postgres` |
 | Affected versions | `vers:intdot/>=10\|<11` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-04-17 |
 | Replacement | PostgreSQL 15 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `aws-rds` importer |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `aws-rds` importer |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.end-of-support-10` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-11-28)
-- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-11-28)
+- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-05)
+- [AWS announcement of the RDS PostgreSQL 10 end-of-life date](https://aws.amazon.com/blogs/database/upgrade-amazon-aurora-postgresql-and-amazon-rds-for-postgresql-version-10/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -82,14 +82,14 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 
 ### Same ecosystem
 
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
 - [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
 - [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
 - [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
 - [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
 - [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
 - [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
-- [ElastiCache for Redis OSS 4 is past end of standard support](database.aws-elasticache-redis.end-of-support-4.html)
-- [ElastiCache for Redis OSS 5 is past end of standard support](database.aws-elasticache-redis.end-of-support-5.html)
 
 
 ## Data
@@ -106,9 +106,9 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "url": "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-support-10.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-support-10.html",
       "headline": "RDS for PostgreSQL 10 is past end of standard support — dates, impact, migration",
-      "description": "AWS ended standard support for RDS for PostgreSQL 10 in April 2023 (AWS publishes only the month).",
+      "description": "AWS ended support for RDS for PostgreSQL 10 on 2023-04-17. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "database",
@@ -122,13 +122,13 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Release calendars for Amazon RDS for PostgreSQL",
-          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+          "name": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html"
         },
         {
           "@type": "CreativeWork",
-          "name": "Using Amazon RDS Extended Support",
-          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html"
+          "name": "AWS announcement of the RDS PostgreSQL 10 end-of-life date",
+          "url": "https://aws.amazon.com/blogs/database/upgrade-amazon-aurora-postgresql-and-amazon-rds-for-postgresql-version-10/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/database.json",
@@ -148,7 +148,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
           "name": "What is the lifecycle status of pkg:generic/aws-rds/postgres?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:intdot/>=10|\u003c11. Source: Release calendars for Amazon RDS for PostgreSQL (https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html)."
+            "text": "End of support as of 2023-04-17. Affected versions: vers:intdot/>=10|\u003c11. Source: Using Amazon RDS Extended Support (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)."
           }
         },
         {

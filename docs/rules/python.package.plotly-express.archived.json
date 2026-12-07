@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.plotly-express.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/plotly-express",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "plotly-express is archived on PyPI",
+  "summary": "PyPI marks plotly-express as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "plotly-express project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/plotly-express/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709220557/https://pypi.org/simple/plotly-express/",
+      "archivedAt": "2025-07-09"
+    },
+    {
+      "title": "plotly-express publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/plotly-express/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241019212441/https://pypi.org/pypi/plotly-express/json",
+      "archivedAt": "2024-10-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

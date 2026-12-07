@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.azure.sdk.for.go.sdk.messaging.azservicebus.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/messaging/azservicebus",
+  "affectedVersions": "vers:golang/v1.1.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus versions retracted by its author",
+  "summary": "v1.1.2: Breaks customers in situations where close is slow/infinite..",
+  "sources": [
+    {
+      "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus v1.11.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azservicebus/@v/v1.11.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-go/7792debc7e87e22baca89191fde85d1f334fb532/sdk/messaging/azservicebus/go.mod",
+      "archivedAt": "2026-10-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

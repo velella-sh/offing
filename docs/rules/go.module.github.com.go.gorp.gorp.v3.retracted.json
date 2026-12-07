@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.go.gorp.gorp.v3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/go-gorp/gorp/v3",
+  "affectedVersions": "vers:golang/>=v3.0.0|<=v3.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/go-gorp/gorp/v3 versions retracted by its author",
+  "summary": "v3.0.0 through v3.0.3: Versions prior to 3.0.4 had a vulnerability in the dependency graph. While we don't directly use yaml, I'm not comfortable encouraging people to use versions with a CVE - so prior versions are retracted. See CVE-2019-11254.",
+  "sources": [
+    {
+      "title": "github.com/go-gorp/gorp/v3 v3.1.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/go-gorp/gorp/v3/@v/v3.1.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/go-gorp/gorp/2db0f5e22596df067c3d4edf9b2f3e0727cc31ca/go.mod",
+      "archivedAt": "2022-10-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

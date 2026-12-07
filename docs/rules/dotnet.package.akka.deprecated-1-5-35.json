@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.akka.deprecated-1-5-35",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Akka",
+  "affectedVersions": "vers:nuget/>=1.5.35|<=1.5.36",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Akka is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Akka as deprecated (reasons: Other). The publisher's message: \"Akka.NET v1.5.35 and 36 created some DLL hell issues with the Microsoft BCL for Akka.NET plugins that were not dual-targeted to .NET 6 and as a result are not suitable for production use. Please upgrade to Akka.NET v1.5.37.\"",
+  "replacement": "Akka",
+  "sources": [
+    {
+      "title": "Akka NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/akka/page/1.5.6/1.5.61.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/akka.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

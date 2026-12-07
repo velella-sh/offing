@@ -62,6 +62,16 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.7.0 at .tool-versions line 3."
       }
+    },
+    {
+      "ruleId": "database.redis.end-of-life-6.2",
+      "path": ".devcontainer/docker-compose.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At 5dd4eed72ac0a7c39eccbc90884cbf6b830db427, .devcontainer/docker-compose.yml:16 reads \"image: redis:6.2\". Ebb 0.2.2: Redis 6.2 reaches end of life on 2027-04-01 (deadline 2027-04-01)."
+      }
     }
   ]
 }

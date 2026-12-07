@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.shabbyrobe.gocovmerge.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/shabbyrobe/gocovmerge",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/shabbyrobe/gocovmerge is deprecated",
+  "summary": "The latest github.com/shabbyrobe/gocovmerge module declares: \"This repo has moved to https://git.sr.ht/~shabbyrobe/gocovmerge. The new import path is go.shabbyrobe.org/gocovmerge.\"",
+  "replacement": "go.shabbyrobe.org/gocovmerge",
+  "sources": [
+    {
+      "title": "github.com/shabbyrobe/gocovmerge v0.0.0-20230507112040-c3350d9342df go.mod",
+      "url": "https://proxy.golang.org/github.com/shabbyrobe/gocovmerge/@v/v0.0.0-20230507112040-c3350d9342df.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/shabbyrobe/gocovmerge/c3350d9342dfc12645facb66c79690d9c09c1e38/go.mod",
+      "archivedAt": "2023-05-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

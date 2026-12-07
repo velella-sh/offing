@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-appengine-runtime.java8.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-appengine-runtime.java8.html"
 image: "/assets/og/serverless.google-appengine-runtime.java8.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.google-appengine-runtime.java8.json"
 ---
 
@@ -34,13 +34,13 @@ The App Engine standard environment runtime support schedule lists Java 8 (runti
 | Date from the source | 2024-01-31 |
 | Replacement | java21 or java25 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.google-appengine-runtime.java8` |
 
 ## Sources
 
-- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-11-28)
+- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Engine Java 8 runtime is past end of support — dates, impact, migration",
       "description": "The App Engine standard environment runtime support schedule lists Java 8 (runtime ID java8) with end of support on 2024-01-31, deprecation on 2026-01-31, and decommission on 2027-01-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "serverless",

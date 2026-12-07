@@ -87,6 +87,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 2bb7ab4c344692f8549aef8441edafc9af614450, .mise.toml:48 reads `python = \"3.14.6\"`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "npm.package.opentelemetry.sdk-trace-base.deprecated",
+      "path": "package.json",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@opentelemetry/sdk-trace-base",
+        "note": "At 2bb7ab4c344692f8549aef8441edafc9af614450, package.json:41 reads \"\\\"@opentelemetry/sdk-trace-base\\\": \\\"^2.9.0\\\",\". Ebb 0.2.2: @opentelemetry/sdk-trace-base is deprecated."
+      }
     }
   ]
 }

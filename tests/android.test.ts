@@ -158,7 +158,7 @@ test("a Play Billing major outside the bundled rules is not a finding", async ()
 test("SDK, plugin, and catalog declarations alone yield no findings when no rule names them", async () => {
   const root = await repository({
     "app/build.gradle":
-      "android {\n    compileSdk 34\n    defaultConfig {\n        minSdk 21\n        targetSdk 35\n        buildToolsVersion '34.0.0'\n    }\n}\n",
+      "android {\n    compileSdk 34\n    defaultConfig {\n        minSdk 21\n        targetSdk 36\n        buildToolsVersion '34.0.0'\n    }\n}\n",
     "settings.gradle":
       "plugins {\n    id 'com.android.application' version '8.5.2' apply false\n    id 'org.jetbrains.kotlin.android' version '1.9.24' apply false\n}\n",
     "gradle/libs.versions.toml": '[versions]\nagp = "8.5.2"\nkotlin = "1.9.24"\n',

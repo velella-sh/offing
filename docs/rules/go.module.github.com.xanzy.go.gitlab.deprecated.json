@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.xanzy.go.gitlab.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/xanzy/go-gitlab",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/xanzy/go-gitlab is deprecated",
+  "summary": "The latest github.com/xanzy/go-gitlab module declares: \"This module has been migrated to gitlab.com/gitlab-org/api/client-go. See https://gitlab.com/gitlab-org/api/client-go\"",
+  "replacement": "gitlab.com/gitlab-org/api/client-go",
+  "sources": [
+    {
+      "title": "github.com/xanzy/go-gitlab v0.115.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/xanzy/go-gitlab/@v/v0.115.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/xanzy/go-gitlab/bbe76a5236058324a274de5a853f71a819aa07c6/go.mod",
+      "archivedAt": "2024-12-10"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

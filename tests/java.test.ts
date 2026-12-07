@@ -57,6 +57,7 @@ async function expected(
     severity: severity ?? rule.severity,
     location: { path, line },
     replacement: rule.replacement!,
+    ...(rule.deadline ? { deadline: rule.deadline } : {}),
     migration: rule.migration!,
     sources: rule.sources,
   };

@@ -56,7 +56,7 @@ test("GitHub Action refs are matched by major, with or without the v and minor p
 });
 
 test("a package with no rule is no-data, never described as safe", async () => {
-  const check = await checkDependency("pkg:npm/express@4.0.0");
+  const check = await checkDependency("pkg:npm/offing-no-review-fixture@1.0.0");
   assert.equal(check.status, "no-data");
   assert.deepEqual(check.findings, []);
   assert.equal("severity" in check, false);

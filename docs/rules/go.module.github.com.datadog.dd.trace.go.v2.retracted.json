@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.datadog.dd.trace.go.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/datadog/dd-trace-go/v2",
+  "affectedVersions": "vers:golang/v2.0.0-20240516153256-8d6fa2bea61d|>=v2.0.0-beta.1|<=v2.0.0-beta.11|>=v2.0.0-rc.1|<=v2.0.0-rc.22|v2.12.0-dev",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/DataDog/dd-trace-go/v2 versions retracted by its author",
+  "summary": "v2.12.0-dev: Tags point to a commit orphaned by an accidental squash-merge; superseded by v2.12.0-dev.1. v2.0.0-rc.1 through v2.0.0-rc.22: no rationale in go.mod. v2.0.0-beta.1 through v2.0.0-beta.11: no rationale in go.mod. v2.0.0-20240516153256-8d6fa2bea61d: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/DataDog/dd-trace-go/v2 v2.12.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/v2/@v/v2.12.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/DataDog/dd-trace-go/2b09354014897e167caf1fd7616d2380897bc16a/go.mod",
+      "archivedAt": "2026-11-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

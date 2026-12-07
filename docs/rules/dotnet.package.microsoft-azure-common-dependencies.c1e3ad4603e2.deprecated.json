@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.Common.Dependencies",
+  "affectedVersions": "vers:nuget/1.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.Common.Dependencies is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.Common.Dependencies NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.common.dependencies/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.common.dependencies.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

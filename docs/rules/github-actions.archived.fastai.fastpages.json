@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.fastai.fastpages",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/fastai/fastpages",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "fastai/fastpages is archived",
+  "summary": "The owner archived the GitHub Action repository fastai/fastpages. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: fastai/fastpages",
+      "url": "https://github.com/fastai/fastpages",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260624095307/https://github.com/fastai/fastpages",
+      "archivedAt": "2026-06-24"
+    },
+    {
+      "title": "GitHub archived flag: fastai/fastpages",
+      "url": "https://api.github.com/repos/fastai/fastpages",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

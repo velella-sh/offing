@@ -3,5 +3,16 @@
   "commit": "42b6afa6e20a27f938a45e676665e57d26422cea",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.package.laravel.lumen-framework.abandoned",
+      "path": "composer.json",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/laravel/lumen-framework",
+        "note": "At 42b6afa6e20a27f938a45e676665e57d26422cea, composer.json:32 reads \"\\\"laravel/lumen-framework\\\": \\\"^7.0|^8.0\\\",\". Ebb 0.2.2: laravel/lumen-framework is abandoned."
+      }
+    }
+  ]
 }

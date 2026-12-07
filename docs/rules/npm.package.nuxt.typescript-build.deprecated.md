@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.nuxt.typescript-build.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.nuxt.typescript-build.deprecated.html"
 image: "/assets/og/npm.package.nuxt.typescript-build.deprecated.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/npm.package.nuxt.typescript-build.deprecated.json"
 ---
 
@@ -35,14 +35,14 @@ npm marks @nuxt/typescript-build as deprecated: "Nuxt 2 has reached EOL and is n
 | Replacement | Nuxt 4 with its built-in TypeScript integration |
 | Replacement requires | Node.js 22.0.0 or newer |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `npm-deprecated` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `npm.package.nuxt.typescript-build.deprecated` |
 
 ## Sources
 
 - [@nuxt/typescript-build on npm](https://www.npmjs.com/package/@nuxt/typescript-build) (accessed 2026-11-28)
-- [@nuxt/typescript-build registry metadata](https://registry.npmjs.org/@nuxt%2ftypescript-build/latest) (accessed 2026-11-28)
+- [@nuxt/typescript-build registry metadata](https://registry.npmjs.org/@nuxt%2ftypescript-build/latest) (accessed 2026-12-05)
 - [Nuxt 2 end-of-life announcement](https://nuxt.com/blog/nuxt2-eol) (accessed 2026-11-28)
 - [Nuxt release roadmap](https://nuxt.com/docs/4.x/community/roadmap) (accessed 2026-11-28)
 - [Nuxt 4 installation prerequisites](https://nuxt.com/docs/4.x/getting-started/installation) (accessed 2026-11-28)
@@ -77,8 +77,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -97,7 +97,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@nuxt/typescript-build is deprecated — dates, impact, migration",
       "description": "npm marks @nuxt/typescript-build as deprecated: \"Nuxt 2 has reached EOL and is no longer actively maintained. See https://nuxt.com/blog/nuxt2-eol for more details.\"",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "npm",

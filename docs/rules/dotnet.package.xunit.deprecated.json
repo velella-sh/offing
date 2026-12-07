@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.xunit.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/xunit",
+  "affectedVersions": "vers:nuget/>=1.7.0.1540|<=2.9.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "xunit is deprecated on NuGet",
+  "summary": "NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy). The publisher's message: \"This package will only be updated for security issues. All future feature work has moved onto v3. Guide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\"",
+  "replacement": "xunit.v3",
+  "sources": [
+    {
+      "title": "xunit on NuGet (deprecation metadata)",
+      "url": "https://www.nuget.org/packages/xunit",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261114024342id_/https://www.nuget.org/packages/xunit",
+      "archivedAt": "2026-11-14"
+    },
+    {
+      "title": "xunit NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205150633id_/https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

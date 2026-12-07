@@ -93,6 +93,46 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:8626 at this commit: `\"php\": \"^7.3\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.bootstrap.major-3.deprecated",
+      "path": "package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/bootstrap",
+        "note": "At ff97dfe709e4dd71d5c08c16ede35d54637a0c04, package.json:14 reads \"\\\"bootstrap\\\": \\\"^4.0.0\\\",\". Ebb 0.2.2: bootstrap majors 3–4 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At ff97dfe709e4dd71d5c08c16ede35d54637a0c04, package.json:30 reads \"\\\"vue\\\": \\\"^2.5.7\\\"\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.maximebf.debugbar.abandoned",
+      "path": "composer.lock",
+      "line": 6364,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/maximebf/debugbar",
+        "note": "At ff97dfe709e4dd71d5c08c16ede35d54637a0c04, composer.lock:6364 reads \"\\\"version\\\": \\\"v1.17.3\\\",\". Ebb 0.2.2: maximebf/debugbar is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 8464,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At ff97dfe709e4dd71d5c08c16ede35d54637a0c04, composer.lock:8464 reads \"\\\"version\\\": \\\"v4.4.31\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

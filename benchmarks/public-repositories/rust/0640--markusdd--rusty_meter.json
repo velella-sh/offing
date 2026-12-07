@@ -48,6 +48,96 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 8 of rust-toolchain reads `channel = \"1.95.0\"`. Rust 1.98 and older are no longer supported. The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.99 was released on 2026-10-01. Source: https://www.rust-lang.org/policies/security. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/release.yml",
+      "line": 218,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/release.yml:218 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/rust.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:23 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/rust.yml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:55 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/rust.yml",
+      "line": 71,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:71 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release.yml",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/release.yml:105 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release.yml",
+      "line": 264,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/release.yml:264 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:17 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:49 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:65 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

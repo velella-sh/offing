@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hapi.topo.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40hapi/topo",
+  "affectedVersions": "vers:npm/>=3.0.0|<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@hapi/topo majors 3–4 are deprecated",
+  "summary": "This version has been deprecated and is no longer supported or maintained",
+  "sources": [
+    {
+      "title": "@hapi/topo on npm",
+      "url": "https://www.npmjs.com/package/@hapi/topo",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123715/https://www.npmjs.com/package/@hapi/topo",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@hapi/topo registry metadata",
+      "url": "https://registry.npmjs.org/@hapi%2ftopo",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

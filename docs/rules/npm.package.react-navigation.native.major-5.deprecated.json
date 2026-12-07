@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.react-navigation.native.major-5.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40react-navigation/native",
+  "affectedVersions": "vers:npm/>=5.0.0|<7.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@react-navigation/native majors 5–6 are deprecated",
+  "summary": "This version is no longer supported",
+  "sources": [
+    {
+      "title": "@react-navigation/native on npm",
+      "url": "https://www.npmjs.com/package/@react-navigation/native",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423214550/https://www.npmjs.com/package/@react-navigation/native",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@react-navigation/native registry metadata",
+      "url": "https://registry.npmjs.org/@react-navigation%2fnative",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

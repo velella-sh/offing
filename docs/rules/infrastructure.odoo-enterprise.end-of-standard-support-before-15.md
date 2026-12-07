@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.odoo-enterprise.end-of-standard-support-before-15.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.odoo-enterprise.end-of-standard-support-before-15.html"
 image: "/assets/og/infrastructure.odoo-enterprise.end-of-standard-support-before-15.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.odoo-enterprise.end-of-standard-support-before-15.json"
 ---
 
@@ -33,13 +33,14 @@ Odoo groups major releases older than 15.0 together and lists them as outside st
 | Affected versions | `vers:semver/<15.0.0-0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.odoo-enterprise.end-of-standard-support-before-15` |
 
 ## Sources
 
 - [Odoo standard and extended support](https://www.odoo.com/documentation/18.0/administration/supported_versions.html) (accessed 2026-11-28)
+- [Odoo standard vs. extended support](https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -81,7 +82,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Odoo Enterprise versions before 15.0 are outside standard support — dates, impact, migration",
       "description": "Odoo groups major releases older than 15.0 together and lists them as outside standard support. The support table provides a broad cutoff rather than a date per release.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "infrastructure",
@@ -97,6 +98,11 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "Odoo standard and extended support",
           "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/infrastructure.json",

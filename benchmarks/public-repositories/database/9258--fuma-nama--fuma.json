@@ -13,6 +13,26 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At b29f454384a80f344611cdeb7b905cafc0288bc6, .github/workflows/release.yml:27 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "compose.yaml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b29f454384a80f344611cdeb7b905cafc0288bc6, compose.yaml:3 reads \"image: postgres:16.4\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "compose.yaml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b29f454384a80f344611cdeb7b905cafc0288bc6, compose.yaml:3 reads \"image: postgres:16.4\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
     }
   ]
 }

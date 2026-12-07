@@ -12,6 +12,46 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:84 at this commit: `\"version\": \"v1.2.0\",` for package doctrine/cache; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At be27402d892e46c27302af6d957af485b5ee88f3, composer.lock:13 reads \"\\\"version\\\": \\\"v1.1.2\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.common.abandoned",
+      "path": "composer.lock",
+      "line": 220,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/common",
+        "note": "At be27402d892e46c27302af6d957af485b5ee88f3, composer.lock:220 reads \"\\\"version\\\": \\\"v2.4.1\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 727,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At be27402d892e46c27302af6d957af485b5ee88f3, composer.lock:727 reads \"\\\"version\\\": \\\"1.2.3\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 862,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At be27402d892e46c27302af6d957af485b5ee88f3, composer.lock:862 reads \"\\\"version\\\": \\\"v2.3.6\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

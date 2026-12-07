@@ -14,12 +14,21 @@
     {
       "title": "Node.js Release Working Group schedule",
       "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+      "archivedAt": "2026-11-03"
+    },
+    {
+      "title": "Node.js 24.11.0 LTS announcement and support schedule",
+      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/nodejs.org/19b8d5fd0e565740846e906f3eb5fd75ed421ecd/apps/site/pages/en/blog/release/v24.11.0.md",
+      "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
+    "reviewedAt": "2026-12-05",
     "reviewer": "unreviewed"
   },
   "migration": {

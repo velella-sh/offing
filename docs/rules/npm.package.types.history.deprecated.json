@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.history.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/history",
+  "affectedVersions": "vers:npm/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/history is deprecated",
+  "summary": "This is a stub types definition. history provides its own type definitions, so you do not need this installed.",
+  "replacement": "history",
+  "sources": [
+    {
+      "title": "@types/history on npm",
+      "url": "https://www.npmjs.com/package/@types/history",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423124517/https://www.npmjs.com/package/@types/history",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@types/history registry metadata",
+      "url": "https://registry.npmjs.org/@types%2fhistory",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260107191018/https://registry.npmjs.org/@types%2fhistory",
+      "archivedAt": "2026-01-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

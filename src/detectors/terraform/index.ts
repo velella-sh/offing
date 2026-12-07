@@ -106,11 +106,11 @@ const ENGINE_PURLS: Readonly<Record<string, string>> = {
   mongodb: "pkg:generic/mongodb",
 };
 
-/** The Package URL of each managed Kubernetes product as written in `registry/terraform.json`. */
+/** The current Package URL of each managed product in Ebb's Kubernetes registry. */
 const MANAGED_KUBERNETES_PURLS: Readonly<Record<ManagedKubernetesProduct, string>> = {
   "amazon-eks": "pkg:generic/amazon-eks",
-  "google-kubernetes-engine": "pkg:generic/google-kubernetes-engine",
-  "azure-kubernetes-service": "pkg:generic/azure-kubernetes-service",
+  "google-kubernetes-engine": "pkg:generic/google-gke",
+  "azure-kubernetes-service": "pkg:generic/azure-aks",
 };
 
 function isPlanJsonFileName(name: string): boolean {
@@ -454,7 +454,10 @@ function scanManagedKubernetes(scan: TerraformScan, path: string, declaration: M
     });
     return;
   }
-  const rules = scan.byPurl.get(purlIdentity(MANAGED_KUBERNETES_PURLS[declaration.product])) ?? [];
+  const rules =
+    scan.byPurl.get(`pkg:generic/${declaration.product}`) ??
+    scan.byPurl.get(MANAGED_KUBERNETES_PURLS[declaration.product]) ??
+    [];
   const rule = ruleForPartialVersion(rules, declaration.value);
   if (rule) {
     const target =
@@ -543,11 +546,14 @@ export class TerraformDetector implements Detector {
     extensions: [".tf"],
   };
 
-  /** `loadRules` lets tests supply rules; by default they come from the bundled or downloaded `registry/terraform.json` and `registry/database.json`. */
+  /** `loadRules` lets tests supply rules in place of the active Ebb registries. */
   constructor(
     private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () => [
       ...validateRegistryV2(await loadDataFile("registry/terraform.json")).rules,
       ...validateRegistryV2(await loadDataFile("registry/database.json")).rules,
+      ...validateRegistryV2(await loadDataFile("registry/kubernetes.json")).rules.filter((rule) =>
+        Object.values(MANAGED_KUBERNETES_PURLS).includes(rule.purl),
+      ),
     ],
   ) {}
 

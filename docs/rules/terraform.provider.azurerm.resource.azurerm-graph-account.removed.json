@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "terraform.provider.azurerm.resource.azurerm-graph-account.removed",
+  "ecosystem": "terraform",
+  "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+  "affectedVersions": "vers:semver/>=4.0.0|<=5.16.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "azurerm_graph_account was removed in Terraform azurerm 4.0.0",
+  "summary": "HashiCorp's Terraform azurerm documentation records this removal starting at provider version 4.0.0. The range ends at the newest corroborating provider schema.",
+  "deadline": "2024-08-22",
+  "sources": [
+    {
+      "title": "AzureRM v3 Graph Account documentation",
+      "url": "https://github.com/hashicorp/terraform-provider-azurerm/blob/42a67742eb980e14eeab4ca0ed98d5c38c0fe414/website/docs/r/graph_account.html.markdown",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/42a67742eb980e14eeab4ca0ed98d5c38c0fe414/website/docs/r/graph_account.html.markdown",
+      "archivedAt": "2025-02-28",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "AzureRM v4 upgrade guide",
+      "url": "https://github.com/hashicorp/terraform-provider-azurerm/blob/83622ed3ea75ef9dbbe6faf34b33473b21f10cca/website/docs/guides/4.0-upgrade-guide.html.markdown#azurerm_graph_account",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/83622ed3ea75ef9dbbe6faf34b33473b21f10cca/website/docs/guides/4.0-upgrade-guide.html.markdown",
+      "archivedAt": "2024-08-22",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

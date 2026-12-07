@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.app-metrics-health-abstractions.a5449fb2e09d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/App.Metrics.Health.Abstractions",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=3.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "App.Metrics.Health.Abstractions is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of App.Metrics.Health.Abstractions as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "App.Metrics.Health.Abstractions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/app.metrics.health.abstractions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/app.metrics.health.abstractions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

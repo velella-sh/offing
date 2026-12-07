@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.elastic.go.elasticsearch.v8.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/elastic/go-elasticsearch/v8",
+  "affectedVersions": "vers:golang/v8.18.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/elastic/go-elasticsearch/v8 versions retracted by its author",
+  "summary": "v8.18.0: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/elastic/go-elasticsearch/v8 v8.19.7 go.mod",
+      "url": "https://proxy.golang.org/github.com/elastic/go-elasticsearch/v8/@v/v8.19.7.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/elastic/go-elasticsearch/a5e31f9079718ed356f5cfe1959c95b3b33c4be4/go.mod",
+      "archivedAt": "2026-08-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

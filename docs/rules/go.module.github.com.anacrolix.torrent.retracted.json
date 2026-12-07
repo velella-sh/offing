@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.anacrolix.torrent.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/anacrolix/torrent",
+  "affectedVersions": "vers:golang/>=v1.29.0|<=v1.53.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/anacrolix/torrent versions retracted by its author",
+  "summary": "v1.39.0: Doesn't signal interest to peers if choked when piece priorities change.. v1.34.0 through v1.38.1: peer-requesting doesn't scale. v1.29.0 through v1.53.2: Indefinite outgoing requests on storage write errors. https://github.com/anacrolix/torrent/issues/889.",
+  "sources": [
+    {
+      "title": "github.com/anacrolix/torrent v1.64.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.64.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/anacrolix/torrent/f75c3e3c4cb0fc9948148911add42ee543fa6079/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

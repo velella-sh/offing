@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/go.module.github.com.golang.protobuf.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.golang.protobuf.deprecated.html"
 image: "/assets/og/go.module.github.com.golang.protobuf.deprecated.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/go.module.github.com.golang.protobuf.deprecated.json"
 ---
 
 # github.com/golang/protobuf is deprecated
 
-**Deprecated.** The source gives no day. Replacement: google.golang.org/protobuf. Source: [github.com/golang/protobuf v1.5.4 go.mod](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod).
+**Deprecated** as of 2021-03-29. Replacement: google.golang.org/protobuf. Source: [github.com/golang/protobuf v1.5.4 go.mod](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod).
 
 Check a version:
 
@@ -31,17 +31,19 @@ The latest github.com/golang/protobuf module declares: "Use the "google.golang.o
 | Ecosystem | `go` |
 | Component | `pkg:golang/github.com/golang/protobuf` |
 | Affected versions | `vers:golang/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2021-03-29 |
 | Replacement | google.golang.org/protobuf |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-04-18 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `go.module.github.com.golang.protobuf.deprecated` |
 
 ## Sources
 
-- [github.com/golang/protobuf v1.5.4 go.mod](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod) (accessed 2026-10-20)
+- [github.com/golang/protobuf v1.5.4 go.mod](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod) (accessed 2026-12-06)
 - [Go module deprecation reference](https://go.dev/ref/mod#go-mod-file-module-deprecation) (accessed 2026-10-20)
+- [github.com/golang/protobuf v1.5.2 go.mod (first release with the Deprecated directive)](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.mod) (accessed 2026-12-06)
+- [github.com/golang/protobuf v1.5.2 release info](https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.info) (accessed 2026-12-06)
 
 ## Migration
 
@@ -70,12 +72,12 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 
 - [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
 - [The asynctimerchan GODEBUG setting is removed](go.godebug.asynctimerchan.removed.html)
+- [charm.land/bubbletea/v2 versions retracted by its author](go.module.charm.land.bubbletea.v2.retracted.html)
+- [charm.land/lipgloss/v2 versions retracted by its author](go.module.charm.land.lipgloss.v2.retracted.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
-- [github.com/cncf/udpa/go is deprecated](go.module.github.com.cncf.udpa.go.deprecated.html)
-- [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
-- [github.com/streadway/amqp is deprecated](go.module.github.com.streadway.amqp.deprecated.html)
-- [go.opentelemetry.io/otel/exporters/zipkin is deprecated](go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated.html)
-- [Go 1.20 and older are no longer supported](go.runtime.end-of-support-1.20-and-older.html)
+- [cloud.google.com/go/spanner versions retracted by its author](go.module.cloud.google.com.go.spanner.retracted.html)
+- [cloud.google.com/go/storage versions retracted by its author](go.module.cloud.google.com.go.storage.retracted.html)
+- [connectrpc.com/connect versions retracted by its author](go.module.connectrpc.com.connect.retracted.html)
 
 
 ## Data
@@ -94,7 +96,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/golang/protobuf is deprecated — dates, impact, migration",
       "description": "The latest github.com/golang/protobuf module declares: \"Use the \"google.golang.org/protobuf\" module instead.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "go",
@@ -115,6 +117,16 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "@type": "CreativeWork",
           "name": "Go module deprecation reference",
           "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com/golang/protobuf v1.5.2 go.mod (first release with the Deprecated directive)",
+          "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.mod"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com/golang/protobuf v1.5.2 release info",
+          "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.info"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/go.json",
@@ -134,7 +146,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "name": "What is the lifecycle status of pkg:golang/github.com/golang/protobuf?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:golang/*. Source: github.com/golang/protobuf v1.5.4 go.mod (https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod)."
+            "text": "Deprecated as of 2021-03-29. Affected versions: vers:golang/*. Source: github.com/golang/protobuf v1.5.4 go.mod (https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod)."
           }
         },
         {

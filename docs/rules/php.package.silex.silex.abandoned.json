@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.silex.silex.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/silex/silex",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "silex/silex is abandoned",
+  "summary": "Packagist marks silex/silex as abandoned and no longer maintained, and the author suggests using symfony/flex instead.",
+  "replacement": "symfony/flex",
+  "sources": [
+    {
+      "title": "silex/silex on Packagist",
+      "url": "https://packagist.org/packages/silex/silex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260719182538/https://packagist.org/packages/silex/silex",
+      "archivedAt": "2026-07-19"
+    },
+    {
+      "title": "silex/silex Composer metadata",
+      "url": "https://repo.packagist.org/p2/silex/silex.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

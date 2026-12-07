@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.wi2l.jsondiff.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/wi2l/jsondiff",
+  "affectedVersions": "vers:golang/v0.5.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/wI2L/jsondiff versions retracted by its author",
+  "summary": "v0.5.1: checksum mismatch: git tag has been rewritten. See github.com/wI2L/jsondiff/issues/21.",
+  "sources": [
+    {
+      "title": "github.com/wI2L/jsondiff v0.7.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/w!i2!l/jsondiff/@v/v0.7.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/wI2L/jsondiff/96f1ab423de2f5c285ac71da9ab22fa208f11557/go.mod",
+      "archivedAt": "2026-11-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

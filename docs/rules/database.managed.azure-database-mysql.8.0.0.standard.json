@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.azure-database-mysql.8.0.0.standard",
+  "ecosystem": "database",
+  "purl": "pkg:generic/azure-database-mysql",
+  "affectedVersions": "vers:semver/>=8.0.0|<8.1.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Azure Database for MySQL flexible server 8.0 reaches the end of standard support",
+  "summary": "Azure Database for MySQL flexible server lists 2027-01-31 as the standard support boundary for 8.0.",
+  "deadline": "2027-01-31",
+  "sources": [
+    {
+      "title": "Azure Database for MySQL flexible server calendar, 8.0: standard support",
+      "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

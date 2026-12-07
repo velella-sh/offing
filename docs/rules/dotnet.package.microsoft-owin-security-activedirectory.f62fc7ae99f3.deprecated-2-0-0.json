@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-owin-security-activedirectory.f62fc7ae99f3.deprecated-2-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Owin.Security.ActiveDirectory",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=3.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Owin.Security.ActiveDirectory is deprecated on NuGet",
+  "summary": "NuGet marks 6 listed stable version(s) of Microsoft.Owin.Security.ActiveDirectory as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.Owin.Security.ActiveDirectory NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.owin.security.activedirectory/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.owin.security.activedirectory.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

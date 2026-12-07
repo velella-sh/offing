@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.asyncio-requests.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.asyncio-requests.deprecated.html"
 image: "/assets/og/python.package.asyncio-requests.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.asyncio-requests.deprecated.json"
 ---
 
 # asyncio-requests is retired
 
-**Deprecated.** The source gives no day. Replacement: asyncio-gateway. Source: [asyncio-gateway migration notice](https://pypi.org/project/asyncio-gateway/).
+**Deprecated** as of 2026-08-19. Replacement: asyncio-gateway. Source: [asyncio-gateway migration notice](https://pypi.org/project/asyncio-gateway/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer states that asyncio-requests is retired and that development cont
 | Ecosystem | `python` |
 | Component | `pkg:pypi/asyncio-requests` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-08-19 |
 | Replacement | asyncio-gateway |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.asyncio-requests.deprecated` |
 
 ## Sources
 
 - [asyncio-gateway migration notice](https://pypi.org/project/asyncio-gateway/) (accessed 2026-10-16)
+- [asyncio-gateway 1.0.0 rename](https://github.com/ajyadav013/asyncio-gateway/releases/tag/v1.0.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -90,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "asyncio-requests is retired — dates, impact, migration",
       "description": "The maintainer states that asyncio-requests is retired and that development continues under the asyncio-gateway name.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -106,6 +107,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "asyncio-gateway migration notice",
           "url": "https://pypi.org/project/asyncio-gateway/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "asyncio-gateway 1.0.0 rename",
+          "url": "https://github.com/ajyadav013/asyncio-gateway/releases/tag/v1.0.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +131,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/asyncio-requests?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: asyncio-gateway migration notice (https://pypi.org/project/asyncio-gateway/)."
+            "text": "Deprecated as of 2026-08-19. Affected versions: vers:pypi/*. Source: asyncio-gateway migration notice (https://pypi.org/project/asyncio-gateway/)."
           }
         },
         {

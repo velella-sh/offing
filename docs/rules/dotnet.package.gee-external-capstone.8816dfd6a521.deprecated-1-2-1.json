@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.gee-external-capstone.8816dfd6a521.deprecated-1-2-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Gee.External.Capstone",
+  "affectedVersions": "vers:nuget/>=1.2.1|<=1.2.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Gee.External.Capstone is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Gee.External.Capstone as deprecated (reasons: Legacy).",
+  "replacement": "Gee.External.Capstone",
+  "sources": [
+    {
+      "title": "Gee.External.Capstone NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/gee.external.capstone/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/gee.external.capstone.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

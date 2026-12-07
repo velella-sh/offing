@@ -9,19 +9,27 @@
   "title": "apisec-code-bolt was renamed",
   "summary": "The maintainer states that apisec-code-bolt was renamed to apisec-surface and receives no further releases under the old name.",
   "replacement": "apisec-surface",
+  "deadline": "2026-10-07",
   "sources": [
     {
       "title": "apisec-surface rename notice",
       "url": "https://pypi.org/project/apisec-surface/",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/apisec-surface/",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "apisec-surface release history (PyPI JSON API; 0.1.13 uploaded 2026-10-07)",
+      "url": "https://pypi.org/pypi/apisec-surface/json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205230342/https://pypi.org/pypi/apisec-surface/json",
+      "archivedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

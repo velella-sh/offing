@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nlog-extended.6a798db3631d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NLog.Extended",
+  "affectedVersions": "vers:nuget/>=2.0.0.2000|<=4.7.15",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NLog.Extended is deprecated on NuGet",
+  "summary": "NuGet marks 46 listed stable version(s) of NLog.Extended as deprecated (reasons: Legacy). The publisher's message: \"NLog.Extended nuget-package will no longer be released, and should be removed as dependency. If you depend on the MSMQ-target, then please change dependency to NLog.MSMQ nuget-package.\"",
+  "replacement": "NLog.MSMQ",
+  "sources": [
+    {
+      "title": "NLog.Extended NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nlog.extended/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nlog.extended.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

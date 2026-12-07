@@ -9,6 +9,7 @@
   "title": "asyncio-requests is retired",
   "summary": "The maintainer states that asyncio-requests is retired and that development continues under the asyncio-gateway name.",
   "replacement": "asyncio-gateway",
+  "deadline": "2026-08-19",
   "sources": [
     {
       "title": "asyncio-gateway migration notice",
@@ -16,12 +17,19 @@
       "accessedAt": "2026-10-16",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/asyncio-gateway/",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "asyncio-gateway 1.0.0 rename",
+      "url": "https://github.com/ajyadav013/asyncio-gateway/releases/tag/v1.0.0",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/ajyadav013/asyncio-gateway/11d6e26c4c3893f84983d5c8375dd713b8233113/CHANGELOG.md",
+      "archivedAt": "2026-08-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -31,6 +31,16 @@
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
         "note": "At 347f2bb679cb1c7a06ad556c068795642abed0e5, tests/FsKafka.Integration/FsKafka.Integration.fsproj:4 reads `<TargetFrameworks>net8.0;net10.0</TargetFrameworks>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/FsKafka.Integration/FsKafka.Integration.fsproj",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 347f2bb679cb1c7a06ad556c068795642abed0e5, tests/FsKafka.Integration/FsKafka.Integration.fsproj:21 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

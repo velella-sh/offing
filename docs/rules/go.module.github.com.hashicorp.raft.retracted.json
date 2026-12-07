@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.hashicorp.raft.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/hashicorp/raft",
+  "affectedVersions": "vers:golang/v1.1.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/hashicorp/raft versions retracted by its author",
+  "summary": "v1.1.3: Deleted original tag; module checksum may not be accurate..",
+  "sources": [
+    {
+      "title": "github.com/hashicorp/raft v1.8.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/hashicorp/raft/@v/v1.8.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/raft/0f543c056e7e577a54b819a62116335c9661a13a/go.mod",
+      "archivedAt": "2026-09-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

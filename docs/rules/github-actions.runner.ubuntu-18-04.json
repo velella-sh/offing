@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.runner.ubuntu-18-04",
+  "ecosystem": "github-actions",
+  "purl": "pkg:generic/github-runner/ubuntu-18.04",
+  "affectedVersions": "vers:semver/*",
+  "event": "removed",
+  "severity": "high",
+  "title": "GitHub Actions runner ubuntu-18.04 is retired",
+  "summary": "GitHub's announcement dates the retirement of the ubuntu-18.04 hosted runner label to 2023-04-03.",
+  "deadline": "2023-04-03",
+  "sources": [
+    {
+      "title": "The Ubuntu 18.04 Actions runner image will begin deprecation on 2022/08/08 and will be fully unsupported by 2023/04/03",
+      "url": "https://github.com/actions/runner-images/issues/6002",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260825094052/https://github.com/actions/runner-images/issues/6002",
+      "archivedAt": "2026-08-25"
+    },
+    {
+      "title": "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+      "url": "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

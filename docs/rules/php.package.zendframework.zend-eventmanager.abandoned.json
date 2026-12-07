@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-eventmanager.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-eventmanager",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-eventmanager is abandoned",
+  "summary": "Packagist marks zendframework/zend-eventmanager as abandoned and no longer maintained, and the author suggests using laminas/laminas-eventmanager instead.",
+  "replacement": "laminas/laminas-eventmanager",
+  "sources": [
+    {
+      "title": "zendframework/zend-eventmanager on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-eventmanager",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260521202039/https://packagist.org/packages/zendframework/zend-eventmanager",
+      "archivedAt": "2026-05-21"
+    },
+    {
+      "title": "zendframework/zend-eventmanager Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-eventmanager.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

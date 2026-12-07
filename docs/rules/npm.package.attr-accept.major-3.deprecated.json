@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.attr-accept.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/attr-accept",
+  "affectedVersions": "vers:npm/>=3.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "attr-accept majors 3 are deprecated",
+  "summary": "This version was accidental",
+  "sources": [
+    {
+      "title": "attr-accept on npm",
+      "url": "https://www.npmjs.com/package/attr-accept",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250830074233/https://www.npmjs.com/package/attr-accept",
+      "archivedAt": "2025-08-30"
+    },
+    {
+      "title": "attr-accept registry metadata",
+      "url": "https://registry.npmjs.org/attr-accept",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20220803075711/https://registry.npmjs.org/attr-accept",
+      "archivedAt": "2022-08-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

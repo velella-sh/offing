@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.NETCore.Runtime.Native",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.NETCore.Runtime.Native is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.NETCore.Runtime.Native NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.runtime.native/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.netcore.runtime.native.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

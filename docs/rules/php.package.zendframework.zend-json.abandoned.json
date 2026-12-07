@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-json.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-json",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-json is abandoned",
+  "summary": "Packagist marks zendframework/zend-json as abandoned and no longer maintained, and the author suggests using laminas/laminas-json instead.",
+  "replacement": "laminas/laminas-json",
+  "sources": [
+    {
+      "title": "zendframework/zend-json on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260615082602/https://packagist.org/packages/zendframework/zend-json",
+      "archivedAt": "2026-06-15"
+    },
+    {
+      "title": "zendframework/zend-json Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-json.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

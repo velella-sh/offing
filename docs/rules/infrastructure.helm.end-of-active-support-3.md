@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.helm.end-of-active-support-3.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.helm.end-of-active-support-3.html"
 image: "/assets/og/infrastructure.helm.end-of-active-support-3.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.helm.end-of-active-support-3.json"
 ---
 
@@ -34,13 +34,13 @@ The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Securit
 | Date from the source | 2026-09-09 |
 | Replacement | Follow the Helm upgrade documentation to move to a maintained release. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.helm.end-of-active-support-3` |
 
 ## Sources
 
-- [Helm 3 End of Life](https://docs.helm.sh/blog/helm-v3-end-of-life/) (accessed 2026-11-28)
+- [Helm 3 End of Life](https://docs.helm.sh/blog/helm-v3-end-of-life/) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Helm 3 regular bug fixes ended — dates, impact, migration",
       "description": "The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Security fixes continued on a separate schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-active-support",
         "infrastructure",

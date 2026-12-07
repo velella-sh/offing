@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.google.golang.org.genai.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/google.golang.org/genai",
+  "affectedVersions": "vers:golang/v1.11.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "google.golang.org/genai versions retracted by its author",
+  "summary": "v1.11.0: Retracted due to breaking change on GenerateVideos.",
+  "sources": [
+    {
+      "title": "google.golang.org/genai v1.80.0 go.mod",
+      "url": "https://proxy.golang.org/google.golang.org/genai/@v/v1.80.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/googleapis/go-genai/27375d075c00f610108cf372a47ad59d26f155c5/go.mod",
+      "archivedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -93,9 +93,9 @@ async function rawEvidence(detector: string, ecosystems: readonly string[]) {
       if (!file.endsWith(".json")) continue;
       const entry = JSON.parse(await readFile(resolve(root, bucket.name, file), "utf8")) as {
         repository: string;
-        expected: Array<{ ruleId: string }>;
+        expected: Array<{ ruleId: string; path?: string }>;
       };
-      const own = entry.expected.filter((finding) => detectorOf(finding.ruleId) === detector);
+      const own = entry.expected.filter((finding) => detectorOf(finding.ruleId, finding.path) === detector);
       if (own.length > 0) {
         withFindings.add(entry.repository);
         expectedFindings += own.length;

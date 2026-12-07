@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.typed-ast.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/typed-ast",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "typed-ast is archived on PyPI",
+  "summary": "PyPI marks typed-ast as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "typed-ast project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/typed-ast/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195416/https://pypi.org/simple/typed-ast/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "typed-ast publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/typed-ast/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260627015559/https://pypi.org/pypi/typed-ast/json",
+      "archivedAt": "2026-06-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.daltcore.lara-pdf-merger.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/daltcore/lara-pdf-merger",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "daltcore/lara-pdf-merger is abandoned",
+  "summary": "Packagist marks daltcore/lara-pdf-merger as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "daltcore/lara-pdf-merger on Packagist",
+      "url": "https://packagist.org/packages/daltcore/lara-pdf-merger",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234618/https://packagist.org/packages/daltcore/lara-pdf-merger",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "daltcore/lara-pdf-merger Composer metadata",
+      "url": "https://repo.packagist.org/p2/daltcore/lara-pdf-merger.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234641/https://repo.packagist.org/p2/daltcore/lara-pdf-merger.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

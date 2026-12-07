@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Rest.ClientRuntime.Azure.Authentication",
+  "affectedVersions": "vers:nuget/>=0.11.0|<=2.4.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Rest.ClientRuntime.Azure.Authentication is deprecated on NuGet",
+  "summary": "NuGet marks 17 listed stable version(s) of Microsoft.Rest.ClientRuntime.Azure.Authentication as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package. If you are looking for the latest packages to interact with Azure Active Directory, please use the https://www.nuget.org/packages/Azure.Identity/, and you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme?view=azure-dotnet. This package will continue to receive critical bug fixes until September 2023, we strongly encourage you to upgrade.\"",
+  "replacement": "Azure.Identity",
+  "sources": [
+    {
+      "title": "Microsoft.Rest.ClientRuntime.Azure.Authentication NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.rest.clientruntime.azure.authentication/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.rest.clientruntime.azure.authentication.json"
+    },
+    {
+      "title": "Azure.Identity NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/azure.identity.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

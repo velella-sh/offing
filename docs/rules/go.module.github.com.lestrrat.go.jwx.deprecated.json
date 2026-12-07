@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.lestrrat.go.jwx.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/lestrrat-go/jwx",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/lestrrat-go/jwx is deprecated",
+  "summary": "The latest github.com/lestrrat-go/jwx module declares: \"This version of github.com/lestrrat-go/jwx is deprecated. Please use github.com/lestrrat-go/jwx/v3 or newer instead.\"",
+  "replacement": "github.com/lestrrat-go/jwx/v3",
+  "sources": [
+    {
+      "title": "github.com/lestrrat-go/jwx v1.2.31 go.mod",
+      "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/26ecf5d02cf6226f49e703bdddcae54dcf5ae0da/go.mod",
+      "archivedAt": "2025-04-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

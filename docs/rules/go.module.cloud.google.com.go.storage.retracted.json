@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.cloud.google.com.go.storage.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/cloud.google.com/go/storage",
+  "affectedVersions": "vers:golang/>=v1.25.0|<=v1.27.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "cloud.google.com/go/storage versions retracted by its author",
+  "summary": "v1.25.0 through v1.27.0: due to https://github.com/googleapis/google-cloud-go/issues/6857.",
+  "sources": [
+    {
+      "title": "cloud.google.com/go/storage v1.71.1 go.mod",
+      "url": "https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-cloud-go/84f687f56b6b7a30c2f0fc3ca77a2ae41f06aceb/storage/go.mod",
+      "archivedAt": "2026-11-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

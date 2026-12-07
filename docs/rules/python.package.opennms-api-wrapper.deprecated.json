@@ -9,19 +9,27 @@
   "title": "opennms-api-wrapper was renamed",
   "summary": "The maintainer renamed opennms-api-wrapper to python-opennms and states that no further releases will be published under the old name.",
   "replacement": "python-opennms",
+  "deadline": "2026-08-19",
   "sources": [
     {
       "title": "opennms-api-wrapper rename notice",
       "url": "https://pypi.org/project/opennms-api-wrapper/",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-05",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/opennms-api-wrapper/",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "Published 0.6.0 deprecation notice",
+      "url": "https://github.com/cnewkirk/python-opennms/blob/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/cnewkirk/python-opennms/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md",
+      "archivedAt": "2026-08-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

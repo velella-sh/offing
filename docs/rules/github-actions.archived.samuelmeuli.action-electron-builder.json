@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.samuelmeuli.action-electron-builder",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/samuelmeuli/action-electron-builder",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "samuelmeuli/action-electron-builder is archived",
+  "summary": "The owner archived the GitHub Action repository samuelmeuli/action-electron-builder. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: samuelmeuli/action-electron-builder",
+      "url": "https://github.com/samuelmeuli/action-electron-builder",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260325130828/https://github.com/samuelmeuli/action-electron-builder",
+      "archivedAt": "2026-03-25"
+    },
+    {
+      "title": "GitHub archived flag: samuelmeuli/action-electron-builder",
+      "url": "https://api.github.com/repos/samuelmeuli/action-electron-builder",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

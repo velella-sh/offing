@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.azure-functions.runtime-2-x-and-3-x.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-functions.runtime-2-x-and-3-x.html"
 image: "/assets/og/serverless.azure-functions.runtime-2-x-and-3-x.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.azure-functions.runtime-2-x-and-3-x.json"
 ---
 
@@ -34,13 +34,13 @@ Azure Functions lists runtime versions 2.x and 3.x as retired, both at end of ex
 | Date from the source | 2022-12-13 |
 | Replacement | Azure Functions 4.x |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.azure-functions.runtime-2-x-and-3-x` |
 
 ## Sources
 
-- [Compare Azure Functions runtime versions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions) (accessed 2026-11-28)
+- [Compare Azure Functions runtime versions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions) (accessed 2026-12-06)
 
 ## Migration
 
@@ -98,7 +98,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "Azure Functions runtime 2.x and 3.x are out of support — dates, impact, migration",
       "description": "Azure Functions lists runtime versions 2.x and 3.x as retired, both at end of extended support since 2022-12-13.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "serverless",

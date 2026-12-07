@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.specflow-nunit.274e3f5b64de.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SpecFlow.NUnit",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=3.9.74",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SpecFlow.NUnit is deprecated on NuGet",
+  "summary": "NuGet marks 52 listed stable version(s) of SpecFlow.NUnit as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "SpecFlow.NUnit NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/specflow.nunit/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/specflow.nunit.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

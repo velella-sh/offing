@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.bouncycastle.deprecated-1-8-9",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/BouncyCastle",
+  "affectedVersions": "vers:nuget/1.8.9",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "BouncyCastle is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of BouncyCastle as deprecated (reasons: Legacy). The publisher's message: \"This package is no longer maintainted. Please, use official BouncyCastle.Cryptography package. See https://www.bouncycastle.org/csharp/\"",
+  "replacement": "BouncyCastle.Cryptography",
+  "sources": [
+    {
+      "title": "BouncyCastle NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/bouncycastle/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/bouncycastle.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

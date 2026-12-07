@@ -9,19 +9,34 @@
   "title": "Glob.glob0 and glob.glob1 are deprecated",
   "summary": "Python 3.13 deprecates glob.glob0 and glob.glob1.",
   "replacement": "glob.glob() with a path-like root_dir",
+  "deadline": "2024-10-07",
   "sources": [
     {
       "title": "What's New in Python 3.13",
       "url": "https://docs.python.org/3/whatsnew/3.13.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.13.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+      "archivedAt": "2024-10-07"
+    },
+    {
+      "title": "CPython 3.13 deprecation entry for glob0 and glob1",
+      "url": "https://github.com/python/cpython/blob/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst",
+      "archivedAt": "2024-04-01"
+    },
+    {
+      "title": "PEP 719 release schedule",
+      "url": "https://peps.python.org/pep-0719/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

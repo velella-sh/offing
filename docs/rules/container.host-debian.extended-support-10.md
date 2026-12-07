@@ -52,8 +52,10 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [Debian 12 full support ended](container.host-debian.end-of-active-support-12.html)
+- [Debian 13 full support ends on 2028-08-09](container.host-debian.end-of-active-support-13.html)
 - [Debian 11 and older are end-of-life](container.host-debian.eol-11-and-older.html)
 - [Debian 12 long-term support ends on June 30, 2028](container.host-debian.eol-12.html)
+- [Debian 13 reaches end of life on 2030-06-30](container.host-debian.eol-13.html)
 - [Debian 11 Extended Long Term Support ends on 2031-06-30](container.host-debian.extended-support-11.html)
 
 ### Same ecosystem

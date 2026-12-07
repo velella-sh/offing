@@ -364,6 +364,36 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, .github/workflows/tests.yml:34 reads `node-version: [26.x]`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-15",
+      "path": "packages/integrations/composes/docker-compose.postgres15.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, packages/integrations/composes/docker-compose.postgres15.yml:5 reads \"image: postgres:15\". Ebb 0.2.2: PostgreSQL image release line 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/axe-api/package.json",
+      "line": 96,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, packages/axe-api/package.json:96 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.glob.major-1.deprecated",
+      "path": "packages/axe-api/package.json",
+      "line": 103,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/glob",
+        "note": "At 81deacdf696dfe3fc022cb9ce85c0bf0013c2f8a, packages/axe-api/package.json:103 reads \"\\\"glob\\\": \\\"^11.1.0\\\",\". Ebb 0.2.2: glob majors 1–11 are deprecated."
+      }
     }
   ]
 }

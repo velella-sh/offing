@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.ubuntu.extended-support-18.04.html"
 canonical_url: "https://velella.sh/offing/rules/container.ubuntu.extended-support-18.04.html"
 image: "/assets/og/container.ubuntu.extended-support-18.04.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.ubuntu.extended-support-18.04.json"
 ---
 
@@ -34,13 +34,13 @@ Ubuntu 18.04 LTS receives Extended Security Maintenance through May 2028 and Leg
 | Date from the source | 2033-05-31 |
 | Replacement | An ubuntu image on a supported release line |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-11-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.ubuntu.extended-support-18.04` |
 
 ## Sources
 
-- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-27)
+- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -86,7 +86,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ubuntu image release line 18.04 reaches extended support end-of-life on 2033-05-31 — dates, impact, migration",
       "description": "Ubuntu 18.04 LTS receives Extended Security Maintenance through May 2028 and Legacy add-on coverage through May 2033 via Ubuntu Pro.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "container",

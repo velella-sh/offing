@@ -13,17 +13,21 @@
     {
       "title": "Civil Infrastructure Platform: Kernel maintainership",
       "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+      "archivedAt": "2026-03-10"
     },
     {
       "title": "Civil Infrastructure Platform: CIP kernel schedule",
       "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+      "archivedAt": "2026-07-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-28",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.azjezz.psl.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/azjezz/psl",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "azjezz/psl is abandoned",
+  "summary": "Packagist marks azjezz/psl as abandoned and no longer maintained, and the author suggests using php-standard-library/php-standard-library instead.",
+  "replacement": "php-standard-library/php-standard-library",
+  "sources": [
+    {
+      "title": "azjezz/psl on Packagist",
+      "url": "https://packagist.org/packages/azjezz/psl",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233448/https://packagist.org/packages/azjezz/psl",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "azjezz/psl Composer metadata",
+      "url": "https://repo.packagist.org/p2/azjezz/psl.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233511/https://repo.packagist.org/p2/azjezz/psl.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

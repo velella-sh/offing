@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.django.end-of-active-support-5.2.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.django.end-of-active-support-5.2.html"
 image: "/assets/og/python.package.django.end-of-active-support-5.2.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.django.end-of-active-support-5.2.json"
 ---
 
 # Django 5.2 LTS mainstream support ended
 
-**End of active support** as of 2025-12-03. Source: [Django supported versions](https://www.djangoproject.com/download/#supported-versions).
+**End of active support** as of 2025-12-03. Replacement: Django 6.1 or a newer supported release. Source: [Django supported versions](https://www.djangoproject.com/download/#supported-versions).
 
 Check a version:
 
@@ -32,14 +32,16 @@ Mainstream support for Django 5.2 LTS ended on December 3, 2025. Extended suppor
 | Component | `pkg:pypi/django` |
 | Affected versions | `vers:pypi/>=5.2\|<5.3.dev0` |
 | Date from the source | 2025-12-03 |
+| Replacement | Django 6.1 or a newer supported release |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-12-02 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.django.end-of-active-support-5.2` |
 
 ## Sources
 
-- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-12-02)
+- [Django supported versions](https://www.djangoproject.com/download/#supported-versions) (accessed 2026-12-06)
+- [Django 6.0 released](https://www.djangoproject.com/weblog/2025/dec/03/django-60-released/) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -90,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Django 5.2 LTS mainstream support ended — dates, impact, migration",
       "description": "Mainstream support for Django 5.2 LTS ended on December 3, 2025. Extended support still covers security fixes and data-loss bugs through April 2028.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-active-support",
         "python",
@@ -106,6 +108,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Django supported versions",
           "url": "https://www.djangoproject.com/download/#supported-versions"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Django 6.0 released",
+          "url": "https://www.djangoproject.com/weblog/2025/dec/03/django-60-released/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -126,6 +133,14 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of active support as of 2025-12-03. Affected versions: vers:pypi/>=5.2|\u003c5.3.dev0. Source: Django supported versions (https://www.djangoproject.com/download/#supported-versions)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:pypi/django?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Django 6.1 or a newer supported release"
           }
         },
         {

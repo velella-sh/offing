@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.phploc.phploc.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/phploc/phploc",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "phploc/phploc is abandoned",
+  "summary": "Packagist marks phploc/phploc as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "phploc/phploc on Packagist",
+      "url": "https://packagist.org/packages/phploc/phploc",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011315/https://packagist.org/packages/phploc/phploc",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "phploc/phploc Composer metadata",
+      "url": "https://repo.packagist.org/p2/phploc/phploc.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011338/https://repo.packagist.org/p2/phploc/phploc.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

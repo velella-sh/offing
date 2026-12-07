@@ -8,22 +8,27 @@
   "severity": "medium",
   "title": "Debian 12 full support ended",
   "summary": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
+  "replacement": "Debian 13 (trixie)",
   "deadline": "2026-07-11",
   "sources": [
     {
       "title": "Debian Releases",
       "url": "https://www.debian.org/releases/",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+      "archivedAt": "2026-12-02"
     },
     {
       "title": "Updated Debian 12: 12.15 released",
       "url": "https://www.debian.org/News/2026/2026071102",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128035930/https://www.debian.org/News/2026/2026071102",
+      "archivedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   }
 }

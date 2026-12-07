@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nuget-core.4126b2f538dc.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NuGet.Core",
+  "affectedVersions": "vers:nuget/>=1.0.1120.104|<=2.14.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NuGet.Core is deprecated on NuGet",
+  "summary": "NuGet marks 36 listed stable version(s) of NuGet.Core as deprecated (reasons: Legacy). The publisher's message: \"NuGet.Core is part of NuGet client v2 APIs. They have been replaced by NuGet client v3 and later APIs. https://docs.microsoft.com/en-us/nuget/reference/nuget-client-sdk\"",
+  "replacement": "NuGet.Protocol",
+  "sources": [
+    {
+      "title": "NuGet.Core NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.core/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.core.json"
+    },
+    {
+      "title": "NuGet Client SDK and NuGet.Protocol guidance",
+      "url": "https://learn.microsoft.com/en-us/nuget/reference/nuget-client-sdk",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260809053109/https://learn.microsoft.com/en-us/nuget/reference/nuget-client-sdk",
+      "archivedAt": "2026-08-09"
+    },
+    {
+      "title": "NuGet.Protocol NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/6.11.2/8.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

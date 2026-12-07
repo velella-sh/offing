@@ -1,18 +1,18 @@
 ---
 title: "url.parse is deprecated — dates, impact, migration"
-description: "Node.js deprecates url.parse() because its behavior is not standardized and error-prone with security implications (DEP0169): documentation-only since v19.0.0 and v18.13.0, application runtime…"
+description: "Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on October 17, 2022 and backported it to v18.13.0 on January 5, 2023."
 layout: doc
 permalink: "/rules/nodejs.symbol.url.parse.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.url.parse.html"
 image: "/assets/og/nodejs.symbol.url.parse.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.url.parse.json"
 ---
 
 # url.parse is deprecated
 
-**Deprecated.** The source gives no day. Replacement: The WHATWG URL API, new URL(). Source: [Node.js deprecations: DEP0169 url.parse](https://nodejs.org/api/deprecations.html).
+**Deprecated** as of 2022-10-17. Replacement: The WHATWG URL API, new URL(). Source: [Node.js deprecations: DEP0169 url.parse](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/nodejs
 ```
 
-Node.js deprecates url.parse() because its behavior is not standardized and error-prone with security implications (DEP0169): documentation-only since v19.0.0 and v18.13.0, application runtime warning since v24.0.0.
+Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on October 17, 2022 and backported it to v18.13.0 on January 5, 2023. Node.js v24.0.0 added a runtime warning for application code. The function is not standardized and can parse URLs inconsistently.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,18 @@ Node.js deprecates url.parse() because its behavior is not standardized and erro
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=18.13.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2022-10-17 |
 | Replacement | The WHATWG URL API, new URL() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.url.parse` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0169 url.parse](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0169 url.parse](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js 18.13.0 changelog records url.parse() deprecation](https://github.com/nodejs/node/blob/v18.13.0/doc/changelogs/CHANGELOG_V18.md) (accessed 2026-12-05)
+- [Node.js release history](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -103,9 +105,9 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/nodejs.symbol.url.parse.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/nodejs.symbol.url.parse.html",
       "headline": "url.parse is deprecated — dates, impact, migration",
-      "description": "Node.js deprecates url.parse() because its behavior is not standardized and error-prone with security implications (DEP0169): documentation-only since v19.0.0 and v18.13.0, application runtime…",
+      "description": "Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on October 17, 2022 and backported it to v18.13.0 on January 5, 2023.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "nodejs",
@@ -121,6 +123,16 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0169 url.parse",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js 18.13.0 changelog records url.parse() deprecation",
+          "url": "https://github.com/nodejs/node/blob/v18.13.0/doc/changelogs/CHANGELOG_V18.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release history",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=18.13.0. Source: Node.js deprecations: DEP0169 url.parse (https://nodejs.org/api/deprecations.html)."
+            "text": "Deprecated as of 2022-10-17. Affected versions: vers:semver/>=18.13.0. Source: Node.js deprecations: DEP0169 url.parse (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

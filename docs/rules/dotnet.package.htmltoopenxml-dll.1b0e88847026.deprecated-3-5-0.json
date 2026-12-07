@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-5-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/HtmlToOpenXml.dll",
+  "affectedVersions": "vers:nuget/3.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "HtmlToOpenXml.dll is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reasons: Legacy). The publisher's message: \"This package has been finally renamed to HtmlToOpenXml (without the .dll suffix)\"",
+  "replacement": "HtmlToOpenXml",
+  "sources": [
+    {
+      "title": "HtmlToOpenXml.dll NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/htmltoopenxml.dll.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

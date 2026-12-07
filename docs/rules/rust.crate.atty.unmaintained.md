@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/rust.crate.atty.unmaintained.html"
 canonical_url: "https://velella.sh/offing/rules/rust.crate.atty.unmaintained.html"
 image: "/assets/og/rust.crate.atty.unmaintained.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/rust.crate.atty.unmaintained.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer of atty has published an official notice that the crate is no lon
 | Date from the source | The source gives no day |
 | Replacement | std:\:io:\:IsTerminal (stable since Rust 1.70), or the is-terminal crate for older compilers |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2026-12-01 (45 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-01-20 (45 days after the last review) |
 | Rule ID | `rust.crate.atty.unmaintained` |
 
 ## Sources
 
-- [RustSec advisory RUSTSEC-2024-0375](https://rustsec.org/advisories/RUSTSEC-2024-0375.html) (accessed 2026-10-17)
+- [RustSec advisory RUSTSEC-2024-0375](https://rustsec.org/advisories/RUSTSEC-2024-0375.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -67,6 +67,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
 - [tempdir is no longer maintained](rust.crate.tempdir.unmaintained.html)
+- [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 - [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
 
@@ -87,7 +88,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "headline": "atty is no longer maintained — dates, impact, migration",
       "description": "The maintainer of atty has published an official notice that the crate is no longer under development and that users should rely on the standard library's IsTerminal trait.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "rust",

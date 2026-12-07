@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.phpunit.dbunit.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/phpunit/dbunit",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "phpunit/dbunit is abandoned",
+  "summary": "Packagist marks phpunit/dbunit as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "phpunit/dbunit on Packagist",
+      "url": "https://packagist.org/packages/phpunit/dbunit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011432/https://packagist.org/packages/phpunit/dbunit",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "phpunit/dbunit Composer metadata",
+      "url": "https://repo.packagist.org/p2/phpunit/dbunit.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011455/https://repo.packagist.org/p2/phpunit/dbunit.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

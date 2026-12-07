@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.benbjohnson.immutable.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/benbjohnson/immutable",
+  "affectedVersions": "vers:golang/v0.4.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/benbjohnson/immutable versions retracted by its author",
+  "summary": "v0.4.2: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/benbjohnson/immutable v0.4.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/benbjohnson/immutable/@v/v0.4.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/benbjohnson/immutable/590e6a681ee3707d1f9d864828d370b90314629d/go.mod",
+      "archivedAt": "2023-01-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

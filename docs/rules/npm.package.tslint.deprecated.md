@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.tslint.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.tslint.deprecated.html"
 image: "/assets/og/npm.package.tslint.deprecated.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/npm.package.tslint.deprecated.json"
 ---
 
 # tslint is deprecated
 
-**Deprecated.** The source gives no day. Replacement: ESLint with typescript-eslint. Source: [tslint on npm](https://www.npmjs.com/package/tslint).
+**Deprecated** as of 2020-01-21. Replacement: ESLint with typescript-eslint. Source: [tslint on npm](https://www.npmjs.com/package/tslint).
 
 Check a version:
 
@@ -31,17 +31,18 @@ npm marks tslint as deprecated: "TSLint has been deprecated in favor of ESLint. 
 | Ecosystem | `npm` |
 | Component | `pkg:npm/tslint` |
 | Affected versions | `vers:npm/6.0.0\|6.1.0\|6.1.1\|6.1.2\|6.1.3` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-01-21 |
 | Replacement | ESLint with typescript-eslint |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi, drafted by the `npm-deprecated` importer |
-| Review due | 2027-10-17 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `npm.package.tslint.deprecated` |
 
 ## Sources
 
-- [tslint on npm](https://www.npmjs.com/package/tslint) (accessed 2026-10-17)
-- [tslint version metadata](https://registry.npmjs.org/tslint) (accessed 2026-10-17)
+- [tslint on npm](https://www.npmjs.com/package/tslint) (accessed 2026-12-05)
+- [tslint version metadata](https://registry.npmjs.org/tslint) (accessed 2026-12-05)
+- [TSLint 6.0.0 release and npm deprecation notice](https://github.com/palantir/tslint/releases/tag/6.0.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -72,8 +73,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -92,7 +93,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "tslint is deprecated — dates, impact, migration",
       "description": "npm marks tslint as deprecated: \"TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "npm",
@@ -113,6 +114,11 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "tslint version metadata",
           "url": "https://registry.npmjs.org/tslint"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "TSLint 6.0.0 release and npm deprecation notice",
+          "url": "https://github.com/palantir/tslint/releases/tag/6.0.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",
@@ -132,7 +138,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/tslint?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/6.0.0|6.1.0|6.1.1|6.1.2|6.1.3. Source: tslint on npm (https://www.npmjs.com/package/tslint)."
+            "text": "Deprecated as of 2020-01-21. Affected versions: vers:npm/6.0.0|6.1.0|6.1.1|6.1.2|6.1.3. Source: tslint on npm (https://www.npmjs.com/package/tslint)."
           }
         },
         {

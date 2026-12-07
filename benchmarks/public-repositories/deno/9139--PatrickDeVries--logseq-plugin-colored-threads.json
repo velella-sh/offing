@@ -43,6 +43,36 @@
         "url": "https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/",
         "note": "Reviewed at this commit: line 41 of .github/workflows/publish.yml reads `echo \"::set-output name=tag_name::$(git tag --sort version:refname | tail -n 1)\"`. Deprecated GitHub Actions ::set-output command (https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/publish.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At b1973068cc09a5be3a7fb9acebdde9bf134fb9a3, .github/workflows/publish.yml:56 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/publish.yml",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At b1973068cc09a5be3a7fb9acebdde9bf134fb9a3, .github/workflows/publish.yml:67 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At b1973068cc09a5be3a7fb9acebdde9bf134fb9a3, package.json:25 reads \"\\\"eslint\\\": \\\"8.56.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

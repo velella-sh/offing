@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.lukechampine.com.blake3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/lukechampine.com/blake3",
+  "affectedVersions": "vers:golang/v1.4.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "lukechampine.com/blake3 versions retracted by its author",
+  "summary": "v1.4.0: https://github.com/lukechampine/blake3/pull/26.",
+  "sources": [
+    {
+      "title": "lukechampine.com/blake3 v1.5.3 go.mod",
+      "url": "https://proxy.golang.org/lukechampine.com/blake3/@v/v1.5.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/lukechampine/blake3/b2deac5d63afd765283710ed9edcf5515e7bf804/go.mod",
+      "archivedAt": "2026-11-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

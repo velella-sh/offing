@@ -40,6 +40,16 @@
         "url": "https://registry.npmjs.org/@types%2Fbcryptjs/3.0.0",
         "note": "At 737526230a9c5907f1a253dd82d93c828526790b, package.json:76 reads `\"@types/bcryptjs\": \"^3.0.0\",`. @types/bcryptjs 3.0.0 is a deprecated stub."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 737526230a9c5907f1a253dd82d93c828526790b, package.json:92 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

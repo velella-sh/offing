@@ -107,6 +107,26 @@
         "url": "https://www.php.net/supported-versions.php",
         "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, vendor-bin/phpstan/composer.json:5 reads `\"php\": \"8.3\"`. PHP 8.3 reaches end of security support on 2027-12-31 (deadline 2027-12-31)."
       }
+    },
+    {
+      "ruleId": "php.package.localheinz.diff.abandoned",
+      "path": "composer-root-version-checker/composer.lock",
+      "line": 801,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/localheinz/diff",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, composer-root-version-checker/composer.lock:801 reads \"\\\"version\\\": \\\"1.3.0\\\",\". Ebb 0.2.2: localheinz/diff is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.localheinz.diff.abandoned",
+      "path": "composer.lock",
+      "line": 3975,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/localheinz/diff",
+        "note": "At ea4413e085d58718437c4df3a5bf45cea455db73, composer.lock:3975 reads \"\\\"version\\\": \\\"1.3.0\\\",\". Ebb 0.2.2: localheinz/diff is abandoned."
+      }
     }
   ]
 }

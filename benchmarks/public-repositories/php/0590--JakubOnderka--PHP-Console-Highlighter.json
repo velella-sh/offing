@@ -3,5 +3,16 @@
   "commit": "b08a9a309511b90de6ec8851542956f5f02c5d6d",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-color.abandoned",
+      "path": "composer.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-color",
+        "note": "At b08a9a309511b90de6ec8851542956f5f02c5d6d, composer.json:19 reads \"\\\"jakub-onderka/php-console-color\\\": \\\"~0.2\\\"\". Ebb 0.2.2: jakub-onderka/php-console-color is abandoned."
+      }
+    }
+  ]
 }

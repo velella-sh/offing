@@ -324,7 +324,10 @@ test("a symlinked runtime directory that leaves the rootfs is not listed", async
     t.skip("symbolic links are not available");
     return;
   }
-  assert.deepEqual((await containerDetector.analyze({ root })).findings, []);
+  assert.deepEqual(
+    (await containerDetector.analyze({ root })).findings.map(({ ruleId }) => ruleId),
+    ["container.debian.eol-13"],
+  );
 });
 
 test("the root filesystem detector resolves a codename when VERSION_ID is absent", async () => {

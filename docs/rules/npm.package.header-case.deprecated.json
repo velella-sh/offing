@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.header-case.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/header-case",
+  "affectedVersions": "vers:npm/3.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "header-case is deprecated",
+  "summary": "Use `import { trainCase } from change-case`",
+  "sources": [
+    {
+      "title": "header-case on npm",
+      "url": "https://www.npmjs.com/package/header-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250828180956/https://www.npmjs.com/package/header-case",
+      "archivedAt": "2025-08-28"
+    },
+    {
+      "title": "header-case registry metadata",
+      "url": "https://registry.npmjs.org/header-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317072037/https://registry.npmjs.org/header-case",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

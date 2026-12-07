@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.azure.event.hubs.go.v3.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/azure-event-hubs-go/v3",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/azure-event-hubs-go/v3 is deprecated",
+  "summary": "The latest github.com/Azure/azure-event-hubs-go/v3 module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs instead\"",
+  "replacement": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs/v2",
+  "sources": [
+    {
+      "title": "github.com/Azure/azure-event-hubs-go/v3 v3.6.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/azure-event-hubs-go/v3/@v/v3.6.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-event-hubs-go/3dc3aeb6144e5d79a70d32f023f9d5990f81569d/go.mod",
+      "archivedAt": "2024-01-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

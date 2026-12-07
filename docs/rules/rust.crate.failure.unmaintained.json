@@ -13,15 +13,22 @@
     {
       "title": "RustSec advisory RUSTSEC-2020-0036",
       "url": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
-      "accessedAt": "2026-10-17",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
-      "archivedAt": "2026-10-17"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
+      "archivedAt": "2024-02-10"
+    },
+    {
+      "title": "failure maintainer deprecation notice",
+      "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+      "archivedAt": "2020-05-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-10-17",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

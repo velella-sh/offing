@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.gostaticanalysis.analysisutil.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/gostaticanalysis/analysisutil",
+  "affectedVersions": "vers:golang/v0.6.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/gostaticanalysis/analysisutil versions retracted by its author",
+  "summary": "v0.6.3: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/gostaticanalysis/analysisutil v0.7.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/gostaticanalysis/analysisutil/@v/v0.7.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/gostaticanalysis/analysisutil/46ce2733e96f13fd7afd5b37d919b73267d9fea4/go.mod",
+      "archivedAt": "2021-03-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

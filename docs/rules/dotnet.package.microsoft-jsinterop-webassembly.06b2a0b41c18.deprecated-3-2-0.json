@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-jsinterop-webassembly.06b2a0b41c18.deprecated-3-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.JSInterop.WebAssembly",
+  "affectedVersions": "vers:nuget/>=3.2.0|<=5.0.17",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.JSInterop.WebAssembly is deprecated on NuGet",
+  "summary": "NuGet marks 20 listed stable version(s) of Microsoft.JSInterop.WebAssembly as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.JSInterop.WebAssembly NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.jsinterop.webassembly/page/3.2.0-preview2.20160.5/6.0.25.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.jsinterop.webassembly.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

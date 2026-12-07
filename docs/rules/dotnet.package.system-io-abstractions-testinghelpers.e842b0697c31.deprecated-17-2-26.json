@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.IO.Abstractions.TestingHelpers",
+  "affectedVersions": "vers:nuget/17.2.26",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.IO.Abstractions.TestingHelpers is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of System.IO.Abstractions.TestingHelpers as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change and will be re-published as v18.\"",
+  "sources": [
+    {
+      "title": "System.IO.Abstractions.TestingHelpers NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.io.abstractions.testinghelpers/page/16.1.13/19.2.63.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.io.abstractions.testinghelpers.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

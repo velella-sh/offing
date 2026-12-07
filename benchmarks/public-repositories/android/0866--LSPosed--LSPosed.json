@@ -138,6 +138,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 2 of magisk-loader/src/main/jni/CMakeLists.txt reads `cmake_minimum_required(VERSION 3.4.1)`. The cited CMake declaration matches a reviewed removal rule."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.gradle.gradle-build-action",
+      "path": ".github/workflows/core.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/gradle/gradle-build-action",
+        "note": "At df74d83eb03a44cc6ad268841ac2ada28d077c77, .github/workflows/core.yml:62 reads \"uses: gradle/gradle-build-action@v2\". Ebb 0.2.2: gradle/gradle-build-action is archived."
+      }
     }
   ]
 }

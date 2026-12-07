@@ -111,6 +111,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 96 of package.json reads `\"node\": \">= 16.0.0\"`. Legacy Node.js runtime is end-of-life. This Node.js release line is end-of-life and no longer receives security or bug fixes. Source: https://nodejs.org/en/about/eol. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At fa98bfb0a19f8ed27431c056caece0336ffe48ac, package.json:69 reads \"\\\"eslint\\\": \\\"^8.4.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

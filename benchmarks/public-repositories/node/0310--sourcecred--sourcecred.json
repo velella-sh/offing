@@ -93,6 +93,56 @@
         "kind": "maintainer-review",
         "note": "Read packages/sourcecred/Dockerfile:15 at this commit: `ENV SOURCECRED_DIRECTORY ${SOURCECRED_DEFAULT_DIRECTORY}`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "packages/grainIntegration-merkle/package.json",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/grainIntegration-merkle/package.json:10 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.8.3\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "packages/sourcecred/package.json",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/sourcecred/package.json:77 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.8.3\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/grainIntegration-merkle/package.json",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/grainIntegration-merkle/package.json:23 reads \"\\\"eslint\\\": \\\"^6.1.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/sourcecred/package.json",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/sourcecred/package.json:92 reads \"\\\"eslint\\\": \\\"^7.8.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "packages/sourcecred/package.json",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/sourcecred/package.json:68 reads \"\\\"rimraf\\\": \\\"^3.0.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.motion.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/motion",
+  "affectedVersions": "vers:npm/<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "motion majors 0–4 are deprecated",
+  "summary": "Use pundle-cli instead",
+  "replacement": "pundle-cli",
+  "sources": [
+    {
+      "title": "motion on npm",
+      "url": "https://www.npmjs.com/package/motion",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250707073722/https://www.npmjs.com/package/motion",
+      "archivedAt": "2025-07-07"
+    },
+    {
+      "title": "motion registry metadata",
+      "url": "https://registry.npmjs.org/motion",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260206220340/https://registry.npmjs.org/motion",
+      "archivedAt": "2026-02-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/elixir.erlang.eol-25.html"
 canonical_url: "https://velella.sh/offing/rules/elixir.erlang.eol-25.html"
 image: "/assets/og/elixir.erlang.eol-25.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-07"
+last_modified_at: "2026-12-07"
 json_twin: "/rules/elixir.erlang.eol-25.json"
 ---
 
@@ -34,14 +34,15 @@ Erlang/OTP supports the last three major releases with security updates. OTP 25 
 | Date from the source | 2025-05-21 |
 | Replacement | Erlang/OTP 27 or later |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-07 by antigravity-agent |
+| Review due | 2027-03-07 (90 days after the last review) |
 | Rule ID | `elixir.erlang.eol-25` |
 
 ## Sources
 
 - [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy) (accessed 2026-11-28)
 - [OTP 28.0 release](https://github.com/erlang/otp/releases/tag/OTP-28.0) (accessed 2026-11-28)
+- [Erlang/OTP news](https://www.erlang.org/news) (accessed 2026-12-07)
 
 ## Migration
 
@@ -69,6 +70,8 @@ The `elixir` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Other versions of this product
 
+- [Erlang/OTP 23 no longer receives security updates](elixir.erlang.eol-23.html)
+- [Erlang/OTP 24 no longer receives security updates](elixir.erlang.eol-24.html)
 - [Erlang/OTP 26 no longer receives security updates](elixir.erlang.eol-26.html)
 
 ### Same ecosystem
@@ -94,7 +97,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "headline": "Erlang/OTP 25 no longer receives security updates — dates, impact, migration",
       "description": "Erlang/OTP supports the last three major releases with security updates. OTP 25 left that window when OTP 28 shipped on 2025-05-21, so the release no longer receives security updates from the…",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-07",
       "keywords": [
         "end-of-life",
         "elixir",
@@ -115,6 +118,11 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "OTP 28.0 release",
           "url": "https://github.com/erlang/otp/releases/tag/OTP-28.0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Erlang/OTP news",
+          "url": "https://www.erlang.org/news"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/elixir.json",

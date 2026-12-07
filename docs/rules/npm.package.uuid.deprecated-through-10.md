@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.uuid.deprecated-through-10.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.uuid.deprecated-through-10.html"
 image: "/assets/og/npm.package.uuid.deprecated-through-10.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/npm.package.uuid.deprecated-through-10.json"
 ---
 
@@ -34,14 +34,16 @@ npm marks uuid releases through 10.0.0 deprecated. The notice says uuid 10 and e
 | Date from the source | The source gives no day |
 | Replacement | Use the latest uuid release for ESM or uuid 11 for CommonJS, as directed by the npm notice. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `npm.package.uuid.deprecated-through-10` |
 
 ## Sources
 
-- [npm registry: uuid@10.0.0](https://registry.npmjs.org/uuid/10.0.0) (accessed 2026-11-28)
-- [npm registry: uuid package metadata and per-version deprecation flags](https://registry.npmjs.org/uuid) (accessed 2026-11-28)
+- [npm registry: uuid@10.0.0](https://registry.npmjs.org/uuid/10.0.0) (accessed 2026-12-05)
+- [npm registry: uuid package metadata and per-version deprecation flags](https://registry.npmjs.org/uuid) (accessed 2026-12-05)
+- [uuid package support for ESM and CommonJS](https://github.com/uuidjs/uuid/blob/v14.0.3/README.md) (accessed 2026-12-05)
+- [uuid 11 usage with CommonJS](https://github.com/uuidjs/uuid/blob/v11.1.0/README.md) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -57,8 +59,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -77,7 +79,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "uuid 10 and earlier are deprecated — dates, impact, migration",
       "description": "npm marks uuid releases through 10.0.0 deprecated. The notice says uuid 10 and earlier no longer receive support.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "npm",
@@ -98,6 +100,16 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "npm registry: uuid package metadata and per-version deprecation flags",
           "url": "https://registry.npmjs.org/uuid"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "uuid package support for ESM and CommonJS",
+          "url": "https://github.com/uuidjs/uuid/blob/v14.0.3/README.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "uuid 11 usage with CommonJS",
+          "url": "https://github.com/uuidjs/uuid/blob/v11.1.0/README.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",

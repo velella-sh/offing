@@ -111,6 +111,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 11 of .github/workflows/release.yml reads `node-version: 18.x`. Node.js 18 is end-of-life. Node.js 18 no longer receives security or bug fixes. Source: https://github.com/nodejs/Release/blob/main/schedule.json. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 85bb07b18b25bf2b250b2b6e7edac4f5491d5a38, package.json:51 reads \"\\\"eslint\\\": \\\"^7.30.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.testing-library.react-native.major-4.deprecated",
+      "path": "package.json",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@testing-library/react-native",
+        "note": "At 85bb07b18b25bf2b250b2b6e7edac4f5491d5a38, package.json:44 reads \"\\\"@testing-library/react-native\\\": \\\"^7.2.0\\\",\". Ebb 0.2.2: @testing-library/react-native majors 4–12 are deprecated."
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.app-metrics-formatters-prometheus.9053689750e2.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/App.Metrics.Formatters.Prometheus",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=4.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "App.Metrics.Formatters.Prometheus is deprecated on NuGet",
+  "summary": "NuGet marks 11 listed stable version(s) of App.Metrics.Formatters.Prometheus as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "App.Metrics.Formatters.Prometheus NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/app.metrics.formatters.prometheus/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/app.metrics.formatters.prometheus.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -39,6 +39,16 @@
         "kind": "maintainer-review",
         "note": "Read fvim.fsproj:4 at this commit: `<TargetFramework>net6.0</TargetFramework>` targets .NET 6.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0",
+      "path": "fvim.fsproj",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/avalonia.diagnostics/index.json",
+        "note": "At ee4316c505072cd22ec41f62f1b3081399bf308a, fvim.fsproj:93 reads \"<PackageReference Include=\\\"Avalonia.Diagnostics\\\" Version=\\\"0.10.19\\\" />\". Ebb 0.2.2: Avalonia.Diagnostics is deprecated on NuGet."
+      }
     }
   ]
 }

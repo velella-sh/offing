@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.sqlglotrs.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/sqlglotrs",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "sqlglotrs is deprecated on PyPI",
+  "summary": "Deprecated: use sqlglotc instead",
+  "sources": [
+    {
+      "title": "sqlglotrs latest release metadata",
+      "url": "https://pypi.org/pypi/sqlglotrs/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195612/https://pypi.org/pypi/sqlglotrs/json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.octokit.app.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40octokit/app",
+  "affectedVersions": "vers:npm/>=1.0.0|<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@octokit/app majors 1–4 are deprecated",
+  "summary": "'@octokit/app' will be repurposed in future. Use '@octokit/auth-app' instead",
+  "replacement": "@octokit/auth-app",
+  "sources": [
+    {
+      "title": "@octokit/app on npm",
+      "url": "https://www.npmjs.com/package/@octokit/app",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250915140040/https://www.npmjs.com/package/@octokit/app",
+      "archivedAt": "2025-09-15"
+    },
+    {
+      "title": "@octokit/app registry metadata",
+      "url": "https://registry.npmjs.org/@octokit%2fapp",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

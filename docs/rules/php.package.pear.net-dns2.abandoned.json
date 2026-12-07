@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.pear.net-dns2.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/pear/net_dns2",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "pear/net_dns2 is abandoned",
+  "summary": "Packagist marks pear/net_dns2 as abandoned and no longer maintained, and the author suggests using mikepultz/netdns2 instead.",
+  "replacement": "mikepultz/netdns2",
+  "sources": [
+    {
+      "title": "pear/net_dns2 on Packagist",
+      "url": "https://packagist.org/packages/pear/net_dns2",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010740/https://packagist.org/packages/pear/net_dns2",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "pear/net_dns2 Composer metadata",
+      "url": "https://repo.packagist.org/p2/pear/net_dns2.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010746/https://repo.packagist.org/p2/pear/net_dns2.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Lime.Protocol",
+  "affectedVersions": "vers:nuget/>=0.1.0|<=0.8.107",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Lime.Protocol is deprecated on NuGet",
+  "summary": "NuGet marks 504 listed stable version(s) of Lime.Protocol as deprecated (reasons: Legacy). The publisher's message: \"We aim to continually improve our services and products, and this includes bringing new improvements or even detecting possible problems and correcting them as soon as possible. In this regard, we will deprecate older versions of these libraries, specifically from SDK versions 0.7.265 and Lime Protocol 0.12.2 onwards. So stay tuned and update as soon as possible.\"",
+  "replacement": "Lime.Protocol",
+  "sources": [
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.0/0.1.154.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.155/0.2.226.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.228/0.2.307.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.308/0.2.373.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.374/0.3.11.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.3.14/0.5.7.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.5.8/0.6.42.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.6.43/0.7.66-beta.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.67-beta/0.7.173-beta.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.174-beta/0.8.28-beta.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    },
+    {
+      "title": "Lime.Protocol NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.8.29-beta/0.9.8-beta.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/lime.protocol.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

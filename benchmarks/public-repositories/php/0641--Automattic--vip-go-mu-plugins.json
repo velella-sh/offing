@@ -40,6 +40,16 @@
         "url": "https://www.php.net/supported-versions.php",
         "note": "At c7f91421d46614405969627ba671f33e14c9792a, composer.json:16 reads `\"php\": \"8.2\"`. PHP 8.2 reaches end of security support on 2026-12-31 (deadline 2026-12-31)."
       }
+    },
+    {
+      "ruleId": "php.package.composer.package-versions-deprecated.abandoned",
+      "path": "drop-ins/wp-memcached/composer.lock",
+      "line": 232,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/composer/package-versions-deprecated",
+        "note": "At c7f91421d46614405969627ba671f33e14c9792a, drop-ins/wp-memcached/composer.lock:232 reads \"\\\"version\\\": \\\"1.11.99.5\\\",\". Ebb 0.2.2: composer/package-versions-deprecated is abandoned."
+      }
     }
   ]
 }

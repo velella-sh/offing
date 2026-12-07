@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.repo-sync.pull-request",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/repo-sync/pull-request",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "repo-sync/pull-request is archived",
+  "summary": "The owner archived the GitHub Action repository repo-sync/pull-request. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: repo-sync/pull-request",
+      "url": "https://github.com/repo-sync/pull-request",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260202010048/https://github.com/repo-sync/pull-request",
+      "archivedAt": "2026-02-02"
+    },
+    {
+      "title": "GitHub archived flag: repo-sync/pull-request",
+      "url": "https://api.github.com/repos/repo-sync/pull-request",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

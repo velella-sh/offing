@@ -38,7 +38,11 @@ for each. [Pinned edit-scope policy](https://github.com/velella-sh/offing/blob/b
 The committed synthetic capture limits each run to four turns and 120 seconds
 and uses the offline replay driver. Its provider cost is zero. The public
 cohort evaluation requires an owner-approved budget for wall time, turns, tokens
-and cost before the scheduled workflow can be enabled.
+and cost before the scheduled workflow can be enabled. The owner records it,
+with the evaluation account and the released Action commit, in
+[`evaluation.json`](https://github.com/velella-sh/offing/blob/main/benchmarks/autopilot-evals/evaluation.json).
+The tool refuses to run while any of them is unset, and refuses a selection
+whose rows times the per-run cost cap exceeds the monthly cost cap.
 [Capture configuration](https://github.com/velella-sh/offing/blob/main/tests/autopilot-loop.test.ts)
 · [Budget and scheduling status](https://github.com/velella-sh/offing/issues/965)
 
@@ -93,6 +97,60 @@ median and checks the SHA-256 digest of every non-green row's failure receipt.
 The [capture commands](https://github.com/velella-sh/offing/tree/main/benchmarks/autopilot-evals#recorded-replay-scoreboard)
 rerun the synthetic cases with local Docker and networking disabled inside the
 test containers.
+
+## Evaluation copies and the target guard
+
+Each row runs in its own evaluation copy, `<account>/<owner>--<name>`, under the
+owner's evaluation account. The Offing Action refuses GitHub forks, so a copy
+is a standalone repository: the pinned upstream commit plus one commit that
+adds the [evaluation workflow](https://github.com/velella-sh/offing/blob/main/benchmarks/autopilot-evals/copy-workflow.yml).
+Autopilot's baseline therefore differs from the pin by that one workflow file.
+Actions stay off while the commit is pushed. Afterwards they allow only
+GitHub's own actions and the Offing Action, and every upstream workflow is
+disabled, so Autopilot's pull request in the copy runs no upstream automation.
+
+Every command the evaluation tools run passes a guard that refuses a push,
+pull request, workflow dispatch or repository change whose target is not one
+of the evaluation copies. A row also stops when the copy's default branch is
+not exactly one commit on top of the pinned commit.
+
+## Run and recheck a row
+
+From a built checkout, preview the plan, which needs no account or network:
+
+```sh
+npm run autopilot-evals -- --repo cli--cli --driver claude
+```
+
+With the account, Action commit and budget approved, create the copy and run
+that row. Both commands need a `gh` login that can administer the evaluation
+account.
+
+```sh
+npm run autopilot-evals:copies -- --repo cli--cli --apply
+npm run autopilot-evals -- --repo cli--cli --driver claude --apply
+```
+
+The run dispatches the copy's workflow with the approved caps and stores its
+Autopilot run record, proof and logs under
+[`benchmarks/autopilot-evals/results/runs/`](https://github.com/velella-sh/offing/tree/main/benchmarks/autopilot-evals).
+It derives `results/results.json` from those raw files and keeps every other
+stored row, so a single-row rerun preserves the format of the full run. A
+non-green row keeps the failed job log and Autopilot stop reason as its last
+failure receipt.
+
+Before publication, an independent recheck recalculates every headline value
+from the stored rows without the TypeScript reporter, re-hashes each failure
+receipt and compares the inline records with the raw files.
+
+```sh
+npm run autopilot-evals:report -- --fixture benchmarks/autopilot-evals/results/results.json > summary.json
+python3 tools/autopilot-evals/verify-headline.py benchmarks/autopilot-evals/results/results.json summary.json
+```
+
+The monthly `autopilot-evals` workflow runs these steps for every row once the
+owner sets the `AUTOPILOT_EVALS_ENABLED` repository variable, and opens a pull
+request with the new results and the recheck.
 
 ## Known biases
 

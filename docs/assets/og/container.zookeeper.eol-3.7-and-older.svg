@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">Apache ZooKeeper image release lines 3.7 and older are end-of-life</title>
-<desc id="desc">End of life. Apache ZooKeeper image release lines 3.7 and older are end-of-life. container · 2024-01-19.</desc>
+<desc id="desc">End of life. Apache ZooKeeper image release lines 3.7 and older are end-of-life. container · 2024-02-02.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -25,7 +25,7 @@
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">Apache ZooKeeper image release</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">lines 3.7 and older are</text>
 <text x="552" y="338" fill="#DCD7BA" font-size="36" font-weight="700">end-of-life</text>
-<text x="552" y="410" fill="#DCD7BA" fill-opacity=".72" font-size="20">container · 2024-01-19</text>
+<text x="552" y="410" fill="#DCD7BA" fill-opacity=".72" font-size="20">container · 2024-02-02</text>
 <text x="552" y="500" fill="#A592CC" font-size="18" font-weight="500">offing</text>
 </g>
 </svg>

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.xdoc-powerpoint.8c7f1e8d39b2.deprecated-12-1-7-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/XDoc.PowerPoint",
+  "affectedVersions": "vers:nuget/12.1.7.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "XDoc.PowerPoint is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of XDoc.PowerPoint as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "XDoc.PowerPoint NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xdoc.powerpoint/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/xdoc.powerpoint.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

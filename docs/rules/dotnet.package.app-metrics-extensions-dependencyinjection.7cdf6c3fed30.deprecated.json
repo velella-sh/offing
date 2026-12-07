@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.app-metrics-extensions-dependencyinjection.7cdf6c3fed30.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/App.Metrics.Extensions.DependencyInjection",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=4.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "App.Metrics.Extensions.DependencyInjection is deprecated on NuGet",
+  "summary": "NuGet marks 8 listed stable version(s) of App.Metrics.Extensions.DependencyInjection as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "App.Metrics.Extensions.DependencyInjection NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/app.metrics.extensions.dependencyinjection/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/app.metrics.extensions.dependencyinjection.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

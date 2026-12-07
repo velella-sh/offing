@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.hotchocolate-language.e93928e055b1.deprecated-9-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/HotChocolate.Language",
+  "affectedVersions": "vers:nuget/>=9.0.0|<=9.0.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "HotChocolate.Language is deprecated on NuGet",
+  "summary": "NuGet marks 5 listed stable version(s) of HotChocolate.Language as deprecated (reasons: CriticalBugs). The publisher's message: \"This version has a known security vulnerability (critical): Utf8GraphQLParser Stack Overflow via Deeply Nested GraphQL Documents (GHSA-qr3m-xw4c-jqw3 / CVE-2026-40324). Upgrade to 15.1.14 or later. Details: https://github.com/ChilliCream/graphql-platform/security/advisories/GHSA-qr3m-xw4c-jqw3\"",
+  "replacement": "HotChocolate.Language",
+  "sources": [
+    {
+      "title": "HotChocolate.Language NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/9.0.0-preview.34/9.1.0-preview.46.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

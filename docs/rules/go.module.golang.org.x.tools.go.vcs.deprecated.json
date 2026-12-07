@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.golang.org.x.tools.go.vcs.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/golang.org/x/tools/go/vcs",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "golang.org/x/tools/go/vcs is deprecated",
+  "summary": "The latest golang.org/x/tools/go/vcs module declares: \"This module contains one deprecated package. See the package deprecation notice for more information.\"",
+  "sources": [
+    {
+      "title": "golang.org/x/tools/go/vcs v0.1.0-deprecated go.mod",
+      "url": "https://proxy.golang.org/golang.org/x/tools/go/vcs/@v/v0.1.0-deprecated.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/golang/tools/d03a819dc0620bc996dc43fa7762619faf44d58e/go/vcs/go.mod",
+      "archivedAt": "2023-06-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

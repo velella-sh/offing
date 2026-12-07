@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.grpc-stubs.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/grpc-stubs",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "grpc-stubs is archived on PyPI",
+  "summary": "PyPI marks grpc-stubs archived. The publisher dated its archive announcement April 28, 2025.",
+  "deadline": "2025-04-28",
+  "sources": [
+    {
+      "title": "grpc-stubs project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/grpc-stubs/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709222721/https://pypi.org/simple/grpc-stubs/",
+      "archivedAt": "2025-07-09"
+    },
+    {
+      "title": "grpc-stubs publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/grpc-stubs/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260711140210/https://pypi.org/pypi/grpc-stubs/json",
+      "archivedAt": "2026-07-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

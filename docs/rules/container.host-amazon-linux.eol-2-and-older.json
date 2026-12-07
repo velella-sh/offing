@@ -7,28 +7,28 @@
   "event": "end-of-life",
   "severity": "high",
   "title": "Amazon Linux 2 and the 2018.03 AMI are past end of support",
-  "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30.",
+  "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.",
   "replacement": "Amazon Linux 2023",
   "deadline": "2026-06-30",
   "sources": [
     {
-      "title": "Amazon Linux 2 release notes",
-      "url": "https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-      "archivedAt": "2026-10-30"
+      "title": "Amazon Linux 2 FAQs",
+      "url": "https://aws.amazon.com/amazon-linux-2/faqs/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128141350/https://aws.amazon.com/amazon-linux-2/faqs/",
+      "archivedAt": "2026-11-28"
     },
     {
-      "title": "Amazon Linux 2023 release cadence",
-      "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-      "archivedAt": "2026-10-30"
+      "title": "Amazon Linux AMI end of life",
+      "url": "https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261124234545/https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+      "archivedAt": "2026-11-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

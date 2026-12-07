@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.runtime.end-of-support-10.0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.runtime.end-of-support-10.0.html"
 image: "/assets/og/dotnet.runtime.end-of-support-10.0.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dotnet.runtime.end-of-support-10.0.json"
 ---
 
@@ -34,13 +34,14 @@ offing check pkg:generic/dotnet
 | Date from the source | 2028-11-14 |
 | Replacement | .NET 10 (LTS), or the newest supported LTS release |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-02-13 (90 days after the last review) |
+| Reviewed | 2026-12-06 by unreviewed |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dotnet.runtime.end-of-support-10.0` |
 
 ## Sources
 
-- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-15)
+- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-12-06)
+- [.NET Core releases index](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json) (accessed 2026-12-06)
 
 ## Migration
 
@@ -86,12 +87,12 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 - [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
 - [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
-- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
-- [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
-- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
 
 
 ## Data
@@ -110,7 +111,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": ".NET 10 reaches end of support on 2028-11-14 — dates, impact, migration",
       "description": ".NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy.",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "dotnet",
@@ -126,6 +127,11 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": ".NET and .NET Core official support policy",
           "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": ".NET Core releases index",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",

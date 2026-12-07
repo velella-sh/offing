@@ -9,22 +9,34 @@
   "title": "Spring Boot 1.x is out of open-source support",
   "summary": "Spring Boot 1.x has reached the end of its open-source support lifecycle. Upgrade to a supported Spring Boot 4.x line; assess the 1.x-to-4.x migration in stages because it crosses multiple major releases. Commercial support availability is separate from community OSS support.",
   "replacement": "Spring Boot 4.1.x",
+  "deadline": "2019-08-01",
   "sources": [
     {
       "title": "Spring Boot 1.x end-of-life announcement",
       "url": "https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/",
-      "accessedAt": "2026-12-04"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240515070750/https://spring.io/blog/2019/08/06/it-is-time-goodbye-spring-boot-1-x/",
+      "archivedAt": "2024-05-15"
     },
     {
       "title": "Spring Boot 4.1 support dates",
       "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
-      "accessedAt": "2026-12-04"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205230433/https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Spring Boot 1.x EOL announcement (2018-07-30)",
+      "url": "https://spring.io/blog/2018/07/30/spring-boot-1-x-eol-aug-1st-2019",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260103044616/https://spring.io/blog/2018/07/30/spring-boot-1-x-eol-aug-1st-2019",
+      "archivedAt": "2026-01-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-25",
-    "reviewedAt": "2026-12-04",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

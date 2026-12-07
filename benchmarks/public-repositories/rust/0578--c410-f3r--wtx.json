@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 40 of .github/workflows/docs.yaml reads `uses: actions/deploy-pages@v4`. Unsupported actions/deploy-pages runtime. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners. Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": ".test-utils/docker-compose.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 20d7f68d96d13cc97c5acea14911f97106e68f2e, .test-utils/docker-compose.yml:8 reads \"image: docker.io/postgres:18\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": ".test-utils/docker-compose.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 20d7f68d96d13cc97c5acea14911f97106e68f2e, .test-utils/docker-compose.yml:8 reads \"image: docker.io/postgres:18\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
     }
   ]
 }

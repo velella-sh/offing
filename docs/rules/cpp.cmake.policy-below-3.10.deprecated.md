@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/cpp.cmake.policy-below-3.10.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/cpp.cmake.policy-below-3.10.deprecated.html"
 image: "/assets/og/cpp.cmake.policy-below-3.10.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/cpp.cmake.policy-below-3.10.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ CMake 3.31 deprecated compatibility with policy versions older than 3.10. A cmak
 | Date from the source | 2024-11-06 |
 | Replacement | cmake_minimum_required(VERSION 3.10) or newer, or VERSION &lt;min&gt;...&lt;max&gt; with &lt;max&gt; at least 3.10 |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-04-17 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `cpp.cmake.policy-below-3.10.deprecated` |
 
 ## Sources
 
-- [CMake 3.31 release notes (compatibility older than 3.10 deprecated)](https://cmake.org/cmake/help/latest/release/3.31.html) (accessed 2026-10-19)
+- [CMake 3.31 release notes (compatibility older than 3.10 deprecated)](https://cmake.org/cmake/help/latest/release/3.31.html) (accessed 2026-12-06)
 - [cmake_minimum_required (Changed in 3.31)](https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html) (accessed 2026-10-19)
 - [CMake 3.31.0 GitHub release](https://github.com/Kitware/CMake/releases/tag/v3.31.0) (accessed 2026-10-19)
 
@@ -71,8 +71,11 @@ The `cpp` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [The Visual Studio 12 2013 generator is removed](cpp.cmake.generator.visual-studio-12-2013.removed.html)
+- [The Visual Studio 14 2015 generator is deprecated in CMake 4.2](cpp.cmake.generator.visual-studio-14-2015.deprecated.html)
+- [The Visual Studio 14 2015 generator is removed in CMake 4.5](cpp.cmake.generator.visual-studio-14-2015.removed.html)
 - [The CMakeFindFrameworks module is deprecated](cpp.cmake.module.cmake-find-frameworks.deprecated.html)
 - [The FindGDAL module is deprecated](cpp.cmake.module.find-gdal.deprecated.html)
+- [The FindwxWidgets wxWidgets_USE_FILE result variable is deprecated in CMake 4.2](cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated.html)
 
 
 ## Data
@@ -91,7 +94,7 @@ This page is generated from [`registry/cpp.json`](https://github.com/velella-sh/
       "headline": "CMake policy versions older than 3.10 are deprecated — dates, impact, migration",
       "description": "CMake 3.31 deprecated compatibility with policy versions older than 3.10. A cmake_minimum_required(VERSION) or cmake_policy(VERSION) call that does not set the policy version to at least 3.10…",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "cpp",

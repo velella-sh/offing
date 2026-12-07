@@ -14,31 +14,42 @@
     {
       "title": "Red Hat Enterprise Linux 7 end of maintenance",
       "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128113333/https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "Red Hat product life cycles",
       "url": "https://access.redhat.com/product-life-cycles",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://access.redhat.com/product-life-cycles",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261116180307/https://access.redhat.com/product-life-cycles",
+      "archivedAt": "2026-11-16"
     },
     {
       "title": "Red Hat Enterprise Linux lifecycle",
       "url": "https://access.redhat.com/support/policy/updates/errata",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261127091543/https://access.redhat.com/support/policy/updates/errata",
+      "archivedAt": "2026-11-27"
     },
     {
       "title": "RHEL 8.10 supported upgrade paths",
       "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261030153452/https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
+      "archivedAt": "2026-10-30"
+    },
+    {
+      "title": "Red Hat Enterprise Linux retired life cycle dates",
+      "url": "https://access.redhat.com/articles/4038291",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260815073354/https://access.redhat.com/articles/4038291",
+      "archivedAt": "2026-08-15"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

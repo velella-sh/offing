@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.openiddict-validation-systemnethttp.a7d90f8023cb.deprecated-6-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenIddict.Validation.SystemNetHttp",
+  "affectedVersions": "vers:nuget/>=6.0.0|<=6.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenIddict.Validation.SystemNetHttp is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of OpenIddict.Validation.SystemNetHttp as deprecated (reasons: Other). The publisher's message: \"This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/.\"",
+  "replacement": "OpenIddict.Validation.SystemNetHttp",
+  "sources": [
+    {
+      "title": "OpenIddict.Validation.SystemNetHttp NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict.validation.systemnethttp/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openiddict.validation.systemnethttp.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

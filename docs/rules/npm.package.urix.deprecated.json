@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.urix.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/urix",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "urix is deprecated",
+  "summary": "Please see https://github.com/lydell/urix#deprecated",
+  "sources": [
+    {
+      "title": "urix on npm",
+      "url": "https://www.npmjs.com/package/urix",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251026143300/https://www.npmjs.com/package/urix",
+      "archivedAt": "2025-10-26"
+    },
+    {
+      "title": "urix registry metadata",
+      "url": "https://registry.npmjs.org/urix",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230404162705/https://registry.npmjs.org/urix",
+      "archivedAt": "2023-04-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

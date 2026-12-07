@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.entityframework.deprecated-4-1-10331",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/EntityFramework",
+  "affectedVersions": "vers:nuget/>=4.1.10331|<=6.4.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "EntityFramework is deprecated on NuGet",
+  "summary": "NuGet marks 17 listed stable version(s) of EntityFramework as deprecated (reasons: Legacy).",
+  "replacement": "EntityFramework",
+  "sources": [
+    {
+      "title": "EntityFramework NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/entityframework/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/entityframework.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

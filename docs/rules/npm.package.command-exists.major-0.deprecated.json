@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.command-exists.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/command-exists",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "command-exists majors 0 are deprecated",
+  "summary": "Potential security vulnerability fixed in v.1.2.4",
+  "sources": [
+    {
+      "title": "command-exists on npm",
+      "url": "https://www.npmjs.com/package/command-exists",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250918093843/https://www.npmjs.com/package/command-exists",
+      "archivedAt": "2025-09-18"
+    },
+    {
+      "title": "command-exists registry metadata",
+      "url": "https://registry.npmjs.org/command-exists",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250908183925/https://registry.npmjs.org/command-exists",
+      "archivedAt": "2025-09-08"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

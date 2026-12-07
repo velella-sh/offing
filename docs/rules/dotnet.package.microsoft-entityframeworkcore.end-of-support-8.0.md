@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html"
 image: "/assets/og/dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.json"
 ---
 
@@ -33,13 +33,13 @@ Microsoft lists 2026-11-10 as the last supported day for the stable EF Core 8.0 
 | Affected versions | `vers:nuget/>=8.0.0\|<8.1.0-0` |
 | Date from the source | 2026-11-10 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-03-02 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0` |
 
 ## Sources
 
-- [EF Core releases and planning](https://learn.microsoft.com/en-us/ef/core/what-is-new/) (accessed 2026-12-02)
+- [EF Core releases and planning](https://learn.microsoft.com/en-us/ef/core/what-is-new/) (accessed 2026-12-06)
 - [Microsoft.EntityFrameworkCore 8.0.23 on the NuGet Gallery](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/8.0.23) (accessed 2026-12-02)
 
 ## Detected by
@@ -50,18 +50,21 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Other versions of this product
 
+- [Microsoft.EntityFrameworkCore is deprecated on NuGet](dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0.html)
+- [Microsoft.EntityFrameworkCore is deprecated on NuGet](dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-2-2-0.html)
+- [Microsoft.EntityFrameworkCore is deprecated on NuGet](dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-5-0-0.html)
 - [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
 
 ### Same ecosystem
 
 - [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
 - [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
-- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
-- [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
-- [.NET Core 1.0 is no longer supported](dotnet.runtime.end-of-support-1.0.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
 
 
 ## Data
@@ -80,7 +83,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "EF Core 8.0 reached end of support — dates, impact, migration",
       "description": "Microsoft lists 2026-11-10 as the last supported day for the stable EF Core 8.0 release line.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "dotnet",

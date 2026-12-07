@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.npmlog.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/npmlog",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "npmlog is deprecated",
+  "summary": "This package is no longer supported.",
+  "sources": [
+    {
+      "title": "npmlog on npm",
+      "url": "https://www.npmjs.com/package/npmlog",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250808015524/https://www.npmjs.com/package/npmlog",
+      "archivedAt": "2025-08-08"
+    },
+    {
+      "title": "npmlog registry metadata",
+      "url": "https://registry.npmjs.org/npmlog",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260630201713/https://registry.npmjs.org/npmlog",
+      "archivedAt": "2026-06-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

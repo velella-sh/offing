@@ -48,6 +48,106 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:3070 at this commit: `\"version\": \"v5.4.2\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.jquery.major-1.deprecated",
+      "path": "package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/jquery",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, package.json:18 reads \"\\\"jquery\\\": \\\"^2.2.3\\\",\". Ebb 0.2.2: jquery majors 1–2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 504,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:504 reads \"\\\"version\\\": \\\"v1.2.7\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.common.abandoned",
+      "path": "composer.lock",
+      "line": 708,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/common",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:708 reads \"\\\"version\\\": \\\"v2.6.1\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-color.abandoned",
+      "path": "composer.lock",
+      "line": 1642,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-color",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:1642 reads \"\\\"version\\\": \\\"0.1\\\",\". Ebb 0.2.2: jakub-onderka/php-console-color is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-highlighter.abandoned",
+      "path": "composer.lock",
+      "line": 1685,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-highlighter",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:1685 reads \"\\\"version\\\": \\\"v0.3.2\\\",\". Ebb 0.2.2: jakub-onderka/php-console-highlighter is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.mtdowling.cron-expression.abandoned",
+      "path": "composer.lock",
+      "line": 2284,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/mtdowling/cron-expression",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:2284 reads \"\\\"version\\\": \\\"v1.1.0\\\",\". Ebb 0.2.2: mtdowling/cron-expression is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.patchwork.utf8.abandoned",
+      "path": "composer.lock",
+      "line": 2646,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/patchwork/utf8",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:2646 reads \"\\\"version\\\": \\\"v1.3.1\\\",\". Ebb 0.2.2: patchwork/utf8 is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 4868,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:4868 reads \"\\\"version\\\": \\\"2.3.8\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.class-loader.abandoned",
+      "path": "composer.lock",
+      "line": 3123,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/class-loader",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:3123 reads \"\\\"version\\\": \\\"v3.1.0\\\",\". Ebb 0.2.2: symfony/class-loader is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 3292,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At 0ef7e6c2e6e482e73e1f11f0e7e5530b6e433c7a, composer.lock:3292 reads \"\\\"version\\\": \\\"v3.0.7\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

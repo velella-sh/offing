@@ -9,19 +9,27 @@
   "title": "Path._makeLong is deprecated",
   "summary": "Node.js deprecates path._makeLong (DEP0080: documentation-only since v9.0.0).",
   "replacement": "path.toNamespacedPath()",
+  "deadline": "2017-10-31",
   "sources": [
     {
       "title": "Node.js deprecations: DEP0080",
       "url": "https://nodejs.org/api/deprecations.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://nodejs.org/api/deprecations.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+      "archivedAt": "2026-11-18"
+    },
+    {
+      "title": "Node.js release index",
+      "url": "https://nodejs.org/download/release/index.json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+      "archivedAt": "2026-10-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

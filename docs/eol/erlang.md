@@ -7,7 +7,7 @@ canonical_url: "https://velella.sh/offing/eol/erlang.html"
 
 # Is Erlang end of life?
 
-**Some Erlang releases are end of life.** Erlang/OTP 26 no longer receives security updates as of 2026-05-13. This page lists 2 reviewed lifecycle rules for `pkg:generic/erlang`, with the status, date, and source for each.
+**Some Erlang releases are end of life.** Erlang/OTP 26 no longer receives security updates as of 2026-05-13. This page lists 4 reviewed lifecycle rules for `pkg:generic/erlang`, with the status, date, and source for each.
 
 Check a version:
 
@@ -20,7 +20,9 @@ offing check pkg:generic/erlang
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
 | [Erlang/OTP 26 no longer receives security updates](../rules/elixir.erlang.eol-26.html) | End of life | 2026-05-13 | `vers:semver/>=26.0.0\|<27.0.0` | [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy), [OTP 29.0 release](https://github.com/erlang/otp/releases/tag/OTP-29.0) |
-| [Erlang/OTP 25 no longer receives security updates](../rules/elixir.erlang.eol-25.html) | End of life | 2025-05-21 | `vers:semver/>=25.0.0\|<26.0.0` | [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy), [OTP 28.0 release](https://github.com/erlang/otp/releases/tag/OTP-28.0) |
+| [Erlang/OTP 25 no longer receives security updates](../rules/elixir.erlang.eol-25.html) | End of life | 2025-05-21 | `vers:semver/>=25.0.0\|<26.0.0` | [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy), [OTP 28.0 release](https://github.com/erlang/otp/releases/tag/OTP-28.0), [Erlang/OTP news](https://www.erlang.org/news) |
+| [Erlang/OTP 23 no longer receives security updates](../rules/elixir.erlang.eol-23.html) | End of life | The source gives no day | `vers:semver/>=23.0.0\|<24.0.0` | [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy), [OTP 23.3.4.20 security patch release](https://github.com/erlang/otp/releases/tag/OTP-23.3.4.20) |
+| [Erlang/OTP 24 no longer receives security updates](../rules/elixir.erlang.eol-24.html) | End of life | The source gives no day | `vers:semver/>=24.0.0\|<25.0.0` | [Erlang/OTP security policy](https://github.com/erlang/otp/security/policy), [Erlang/OTP supported releases handbook](https://www.erlang.org/docs/23/system_principles/misc.html#supported-releases) |
 
 ## Data
 
@@ -38,7 +40,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Erlang end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Erlang releases are end of life. Erlang/OTP 26 no longer receives security updates as of 2026-05-13. This page lists 2 reviewed lifecycle rules for pkg:generic/erlang, with the status, date, and source for each."
+        "text": "Some Erlang releases are end of life. Erlang/OTP 26 no longer receives security updates as of 2026-05-13. This page lists 4 reviewed lifecycle rules for pkg:generic/erlang, with the status, date, and source for each."
       }
     },
     {

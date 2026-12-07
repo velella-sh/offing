@@ -30,6 +30,66 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:2054 at this commit: `\"version\": \"v6.2.0\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.barryvdh.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/barryvdh/laravel-cors",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.json:14 reads \"\\\"barryvdh/laravel-cors\\\": \\\"0.11.*\\\"\". Ebb 0.2.2: barryvdh/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.barryvdh.laravel-cors.abandoned",
+      "path": "composer.lock",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/barryvdh/laravel-cors",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:63 reads \"\\\"version\\\": \\\"v0.11.3\\\",\". Ebb 0.2.2: barryvdh/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 296,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:296 reads \"\\\"version\\\": \\\"v1.6.1\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-color.abandoned",
+      "path": "composer.lock",
+      "line": 696,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-color",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:696 reads \"\\\"version\\\": \\\"v0.2\\\",\". Ebb 0.2.2: jakub-onderka/php-console-color is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-highlighter.abandoned",
+      "path": "composer.lock",
+      "line": 738,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-highlighter",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:738 reads \"\\\"version\\\": \\\"v0.4\\\",\". Ebb 0.2.2: jakub-onderka/php-console-highlighter is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 2309,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:2309 reads \"\\\"version\\\": \\\"v4.2.7\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

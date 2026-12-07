@@ -48,6 +48,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of man/go.mod at this commit: `go 1.19`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.19 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "cmd/dockerd/winresources/Dockerfile",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 9aa9edfa787e08bb2da31694cd8a402876f32232, cmd/dockerd/winresources/Dockerfile:12 reads \"FROM --platform=$BUILDPLATFORM debian:${DEBIAN_VERSION}-slim AS build\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "contrib/nnp-test/Dockerfile",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 9aa9edfa787e08bb2da31694cd8a402876f32232, contrib/nnp-test/Dockerfile:5 reads \"FROM debian:${BASE_DEBIAN_DISTRO}-slim\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "contrib/syscall-test/Dockerfile",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 9aa9edfa787e08bb2da31694cd8a402876f32232, contrib/syscall-test/Dockerfile:5 reads \"FROM debian:${BASE_DEBIAN_DISTRO}-slim\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "Dockerfile",
+      "line": 85,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 9aa9edfa787e08bb2da31694cd8a402876f32232, Dockerfile:85 reads \"FROM debian:${BASE_DEBIAN_DISTRO} AS frozen-images\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

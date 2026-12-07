@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.whatwg-encoding.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/whatwg-encoding",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "whatwg-encoding is deprecated",
+  "summary": "Use @exodus/bytes instead for a more spec-conformant and faster implementation",
+  "replacement": "@exodus/bytes",
+  "sources": [
+    {
+      "title": "whatwg-encoding on npm",
+      "url": "https://www.npmjs.com/package/whatwg-encoding",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250907111842/https://www.npmjs.com/package/whatwg-encoding",
+      "archivedAt": "2025-09-07"
+    },
+    {
+      "title": "whatwg-encoding registry metadata",
+      "url": "https://registry.npmjs.org/whatwg-encoding",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260418161343/https://registry.npmjs.org/whatwg-encoding",
+      "archivedAt": "2026-04-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

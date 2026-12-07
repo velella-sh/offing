@@ -1,0 +1,7 @@
+{
+  "repository": "oslabs-beta/Deno-Redlock",
+  "commit": "59b97b9b875895884351a1604d3ca2d281b00365",
+  "ecosystem": "database",
+  "selection": "blind",
+  "expected": []
+}

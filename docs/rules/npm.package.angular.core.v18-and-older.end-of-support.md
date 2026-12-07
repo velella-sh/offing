@@ -1,18 +1,18 @@
 ---
 title: "@angular/core v18 and older are no longer supported — dates, impact, migration"
-description: "Angular's release schedule states that Angular versions v2 to v19 are no longer supported. Versions before v19 receive no fixes, including security fixes."
+description: "Angular scheduled the end of long-term support for v18 on 2025-11-21. Earlier major releases were already outside support."
 layout: doc
 permalink: "/rules/npm.package.angular.core.v18-and-older.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.angular.core.v18-and-older.end-of-support.html"
 image: "/assets/og/npm.package.angular.core.v18-and-older.end-of-support.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/npm.package.angular.core.v18-and-older.end-of-support.json"
 ---
 
 # @angular/core v18 and older are no longer supported
 
-**End of support.** The source gives no day. Replacement: @angular/core@22. Source: [Angular release and support schedule](https://angular.dev/reference/releases).
+**End of support** as of 2025-11-21. Replacement: @angular/core@22. Source: [Angular release schedule for v18](https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:npm/%40angular/core
 ```
 
-Angular's release schedule states that Angular versions v2 to v19 are no longer supported. Versions before v19 receive no fixes, including security fixes.
+Angular scheduled the end of long-term support for v18 on 2025-11-21. Earlier major releases were already outside support.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,19 +31,19 @@ Angular's release schedule states that Angular versions v2 to v19 are no longer 
 | Ecosystem | `npm` |
 | Component | `pkg:npm/%40angular/core` |
 | Affected versions | `vers:npm/<19.0.0-0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2025-11-21 |
 | Replacement | @angular/core@22 |
 | Replacement requires | Node.js 22.22.3 or newer |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `npm.package.angular.core.v18-and-older.end-of-support` |
 
 ## Sources
 
-- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-11-28)
-- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-11-28)
-- [Angular supported Node.js versions](https://angular.dev/reference/versions) (accessed 2026-11-28)
+- [Angular release schedule for v18](https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md) (accessed 2026-12-05)
+- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-12-05)
+- [Angular supported Node.js versions](https://angular.dev/reference/versions) (accessed 2026-12-05)
 
 ## Migration
 
@@ -79,13 +79,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
+- [@apollo/server majors 4 are deprecated](npm.package.apollo.server.major-4.deprecated.html)
 - [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
-- [babel-preset-es2015 is deprecated](npm.package.babel-preset-es2015.deprecated.html)
-- [boom is deprecated](npm.package.boom.deprecated.html)
-- [cryptiles is deprecated](npm.package.cryptiles.deprecated.html)
-- [crypto-js is deprecated](npm.package.crypto-js.deprecated.html)
-- [domexception is deprecated](npm.package.domexception.deprecated.html)
+- [attr-accept majors 3 are deprecated](npm.package.attr-accept.major-3.deprecated.html)
+- [auth0 majors 6 are deprecated](npm.package.auth0.major-6.deprecated.html)
+- [aws-cdk majors 3 are deprecated](npm.package.aws-cdk.major-3.deprecated.html)
 
 
 ## Data
@@ -102,9 +102,9 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "url": "https://velella.sh/offing/rules/npm.package.angular.core.v18-and-older.end-of-support.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/npm.package.angular.core.v18-and-older.end-of-support.html",
       "headline": "@angular/core v18 and older are no longer supported — dates, impact, migration",
-      "description": "Angular's release schedule states that Angular versions v2 to v19 are no longer supported. Versions before v19 receive no fixes, including security fixes.",
+      "description": "Angular scheduled the end of long-term support for v18 on 2025-11-21. Earlier major releases were already outside support.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "npm",
@@ -118,8 +118,8 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Angular release and support schedule",
-          "url": "https://angular.dev/reference/releases"
+          "name": "Angular release schedule for v18",
+          "url": "https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md"
         },
         {
           "@type": "CreativeWork",
@@ -149,7 +149,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40angular/core?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:npm/\u003c19.0.0-0. Source: Angular release and support schedule (https://angular.dev/reference/releases)."
+            "text": "End of support as of 2025-11-21. Affected versions: vers:npm/\u003c19.0.0-0. Source: Angular release schedule for v18 (https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md)."
           }
         },
         {

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.polly-extensions-http.a900ecc3353f.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Polly.Extensions.Http",
+  "affectedVersions": "vers:nuget/>=1.0.3|<=3.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Polly.Extensions.Http is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (reasons: Legacy). The publisher's message: \"This package is deprecated in favor of the new Microsoft.Extensions.Http.Resilience package. This new package is built on top of Polly, and it takes full advantage of the new Polly v8 features.\"",
+  "replacement": "Microsoft.Extensions.Http.Resilience",
+  "sources": [
+    {
+      "title": "Polly.Extensions.Http on NuGet (deprecation metadata)",
+      "url": "https://www.nuget.org/packages/Polly.Extensions.Http",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260718175151id_/https://www.nuget.org/packages/Polly.Extensions.Http",
+      "archivedAt": "2026-07-18"
+    },
+    {
+      "title": "Polly.Extensions.Http NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205151232id_/https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

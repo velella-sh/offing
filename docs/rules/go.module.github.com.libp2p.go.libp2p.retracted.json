@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.libp2p.go.libp2p.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/libp2p/go-libp2p",
+  "affectedVersions": "vers:golang/v0.26.1|v0.36.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/libp2p/go-libp2p versions retracted by its author",
+  "summary": "v0.26.1: Tag was applied incorrectly due to a bug in the release workflow.. v0.36.0: Accidentally modified the tag..",
+  "sources": [
+    {
+      "title": "github.com/libp2p/go-libp2p v0.52.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/libp2p/go-libp2p/@v/v0.52.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/libp2p/go-libp2p/ca96fd813d33c56dc2168459c10fdfb884640147/go.mod",
+      "archivedAt": "2026-11-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

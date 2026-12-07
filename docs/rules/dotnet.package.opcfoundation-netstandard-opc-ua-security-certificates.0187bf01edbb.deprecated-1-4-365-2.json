@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.opcfoundation-netstandard-opc-ua-security-certificates.0187bf01edbb.deprecated-1-4-365-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Security.Certificates",
+  "affectedVersions": "vers:nuget/>=1.4.365.2|<=1.5.378.176",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OPCFoundation.NetStandard.Opc.Ua.Security.Certificates is deprecated on NuGet",
+  "summary": "NuGet marks 55 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Security.Certificates as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "OPCFoundation.NetStandard.Opc.Ua.Security.Certificates NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opcfoundation.netstandard.opc.ua.security.certificates/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opcfoundation.netstandard.opc.ua.security.certificates.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

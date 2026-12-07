@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.skx.github-action-publish-binaries",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/skx/github-action-publish-binaries",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "skx/github-action-publish-binaries is archived",
+  "summary": "The owner archived the GitHub Action repository skx/github-action-publish-binaries. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: skx/github-action-publish-binaries",
+      "url": "https://github.com/skx/github-action-publish-binaries",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitHub archived flag: skx/github-action-publish-binaries",
+      "url": "https://api.github.com/repos/skx/github-action-publish-binaries",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

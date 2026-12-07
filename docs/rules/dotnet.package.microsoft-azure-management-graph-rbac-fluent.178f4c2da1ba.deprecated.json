@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-management-graph-rbac-fluent.178f4c2da1ba.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.Management.Graph.RBAC.Fluent",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.38.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.Management.Graph.RBAC.Fluent is deprecated on NuGet",
+  "summary": "NuGet marks 52 listed stable version(s) of Microsoft.Azure.Management.Graph.RBAC.Fluent as deprecated (reasons: Legacy). The publisher's message: \"Please note, this package is obsolete as of 9/30/2023 and is no longer maintained or monitored. Microsoft encourages you to upgrade to the replacement package, Microsoft.Graph, to continue receiving updates. Refer to our deprecation policy (https://aka.ms/azsdk/support-policies) for more details.\"",
+  "replacement": "Microsoft.Graph",
+  "deadline": "2023-09-30",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.Management.Graph.RBAC.Fluent NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.management.graph.rbac.fluent/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.management.graph.rbac.fluent.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

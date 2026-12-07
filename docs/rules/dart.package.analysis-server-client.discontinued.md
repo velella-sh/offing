@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dart.package.analysis-server-client.discontinued.html"
 canonical_url: "https://velella.sh/offing/rules/dart.package.analysis-server-client.discontinued.html"
 image: "/assets/og/dart.package.analysis-server-client.discontinued.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dart.package.analysis-server-client.discontinued.json"
 ---
 
@@ -33,14 +33,14 @@ pub.dev marks analysis_server_client as discontinued.
 | Affected versions | `vers:semver/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-30 by arminazimi, drafted by the `dart-1` importer |
-| Review due | 2027-01-28 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `dart-1` importer |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dart.package.analysis-server-client.discontinued` |
 
 ## Sources
 
 - [analysis_server_client on pub.dev](https://pub.dev/packages/analysis_server_client) (accessed 2026-10-21)
-- [analysis_server_client package metadata](https://pub.dev/api/packages/analysis_server_client) (accessed 2026-10-21)
+- [analysis_server_client package metadata](https://pub.dev/api/packages/analysis_server_client) (accessed 2026-12-06)
 - [Hosted Pub Repository Specification Version 2](https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md) (accessed 2026-10-21)
 
 ## Migration
@@ -96,7 +96,7 @@ This page is generated from [`registry/dart.json`](https://github.com/velella-sh
       "headline": "analysis_server_client is discontinued on pub.dev — dates, impact, migration",
       "description": "pub.dev marks analysis_server_client as discontinued.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "dart",

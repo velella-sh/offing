@@ -3,5 +3,26 @@
   "commit": "9de93496597a30e0efd8642ff1a9c9c6c1bc7fcf",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.package.laravel.lumen-framework.abandoned",
+      "path": "composer.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/laravel/lumen-framework",
+        "note": "At 9de93496597a30e0efd8642ff1a9c9c6c1bc7fcf, composer.json:19 reads \"\\\"laravel/lumen-framework\\\": \\\"5.5.*\\\"\". Ebb 0.2.2: laravel/lumen-framework is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.tightenco.collect.abandoned",
+      "path": "composer.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/tightenco/collect",
+        "note": "At 9de93496597a30e0efd8642ff1a9c9c6c1bc7fcf, composer.json:15 reads \"\\\"tightenco/collect\\\": \\\"^5.4\\\"\". Ebb 0.2.2: tightenco/collect is abandoned."
+      }
+    }
+  ]
 }

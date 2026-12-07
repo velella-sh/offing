@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nservicebus-serilog.cced37973dbc.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NServiceBus.Serilog",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=12.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NServiceBus.Serilog is deprecated on NuGet",
+  "summary": "NuGet marks 97 listed stable version(s) of NServiceBus.Serilog as deprecated (reasons: Legacy).",
+  "replacement": "NServiceBus.Community.Serilog",
+  "sources": [
+    {
+      "title": "NServiceBus.Serilog NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nservicebus.serilog/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nservicebus.serilog.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

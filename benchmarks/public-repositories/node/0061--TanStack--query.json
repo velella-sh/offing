@@ -196,6 +196,46 @@
         "url": "https://registry.npmjs.org/eslint",
         "note": "At a636462b853438903567c9907c188a068021c633, examples/react/eslint-plugin-demo/package.json:15 reads `\"eslint\": \"^9.39.0\",`. Published ESLint 9 versions are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "examples/preact/simple/package.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/preact/simple/package.json:19 reads \"\\\"eslint\\\": \\\"^9.36.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "examples/react/eslint-legacy/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/react/eslint-legacy/package.json:27 reads \"\\\"eslint\\\": \\\"^9.36.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "examples/react/eslint-plugin-demo/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/react/eslint-plugin-demo/package.json:15 reads \"\\\"eslint\\\": \\\"^9.39.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.react-navigation.native.major-5.deprecated",
+      "path": "examples/react/react-native/package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@react-navigation/native",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/react/react-native/package.json:16 reads \"\\\"@react-navigation/native\\\": \\\"^6.1.18\\\",\". Ebb 0.2.2: @react-navigation/native majors 5–6 are deprecated."
+      }
     }
   ]
 }

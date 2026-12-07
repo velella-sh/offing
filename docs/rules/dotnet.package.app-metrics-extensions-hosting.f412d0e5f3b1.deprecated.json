@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.app-metrics-extensions-hosting.f412d0e5f3b1.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/App.Metrics.Extensions.Hosting",
+  "affectedVersions": "vers:nuget/>=3.0.0|<=4.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "App.Metrics.Extensions.Hosting is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of App.Metrics.Extensions.Hosting as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "App.Metrics.Extensions.Hosting NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/app.metrics.extensions.hosting/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/app.metrics.extensions.hosting.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

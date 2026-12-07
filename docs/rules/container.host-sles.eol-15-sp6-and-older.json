@@ -14,21 +14,21 @@
     {
       "title": "SUSE product support lifecycle",
       "url": "https://www.suse.com/lifecycle/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.suse.com/lifecycle/",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "SLES 15 SP6 lifecycle and support",
       "url": "https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20251106024403/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
+      "archivedAt": "2025-11-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

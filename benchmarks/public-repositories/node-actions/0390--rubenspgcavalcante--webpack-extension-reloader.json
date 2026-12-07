@@ -60,6 +60,46 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, .github/workflows/tests.yml:11 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "package.json",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, package.json:68 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.5.5\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-logical-assignment-operators.deprecated",
+      "path": "package.json",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-logical-assignment-operators",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, package.json:69 reads \"\\\"@babel/plugin-proposal-logical-assignment-operators\\\": \\\"^7.2.0\\\",\". Ebb 0.2.2: @babel/plugin-proposal-logical-assignment-operators is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-object-rest-spread.deprecated",
+      "path": "package.json",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-object-rest-spread",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, package.json:70 reads \"\\\"@babel/plugin-proposal-object-rest-spread\\\": \\\"^7.6.2\\\",\". Ebb 0.2.2: @babel/plugin-proposal-object-rest-spread is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 4f9aa5e80142709d83c9f20570072d432835cee7, package.json:95 reads \"\\\"sinon\\\": \\\"^7.5.0\\\",\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

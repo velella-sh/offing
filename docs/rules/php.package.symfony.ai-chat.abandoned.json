@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.ai-chat.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/ai-chat",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/ai-chat is abandoned",
+  "summary": "Packagist marks symfony/ai-chat as abandoned and no longer maintained, and the author suggests using symfony/ai-agent instead.",
+  "replacement": "symfony/ai-agent",
+  "sources": [
+    {
+      "title": "symfony/ai-chat on Packagist",
+      "url": "https://packagist.org/packages/symfony/ai-chat",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260715111845/https://packagist.org/packages/symfony/ai-chat",
+      "archivedAt": "2026-07-15"
+    },
+    {
+      "title": "symfony/ai-chat Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/ai-chat.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

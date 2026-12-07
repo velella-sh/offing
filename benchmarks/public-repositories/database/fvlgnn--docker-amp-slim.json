@@ -1,0 +1,7 @@
+{
+  "repository": "fvlgnn/docker-amp-slim",
+  "commit": "ad5640c955cc370d7e3349405389ecfff7dee2f9",
+  "ecosystem": "database",
+  "selection": "blind",
+  "expected": []
+}

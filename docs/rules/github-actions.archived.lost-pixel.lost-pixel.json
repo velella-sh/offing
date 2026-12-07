@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.lost-pixel.lost-pixel",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/lost-pixel/lost-pixel",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "lost-pixel/lost-pixel is archived",
+  "summary": "The owner archived the GitHub Action repository lost-pixel/lost-pixel. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: lost-pixel/lost-pixel",
+      "url": "https://github.com/lost-pixel/lost-pixel",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260420010404/https://github.com/lost-pixel/lost-pixel",
+      "archivedAt": "2026-04-20"
+    },
+    {
+      "title": "GitHub archived flag: lost-pixel/lost-pixel",
+      "url": "https://api.github.com/repos/lost-pixel/lost-pixel",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

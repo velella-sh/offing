@@ -57,6 +57,46 @@
         "kind": "maintainer-review",
         "note": "Read package.json:72 at this commit: `\"node\": \">= 4.0.0\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 1c198d96059b6c51d78259d45ce2bc563df305b7, package.json:37 reads \"\\\"eslint\\\": \\\"^3.19.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.html-webpack-plugin.major-0.deprecated",
+      "path": "package.json",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/html-webpack-plugin",
+        "note": "At 1c198d96059b6c51d78259d45ce2bc563df305b7, package.json:50 reads \"\\\"html-webpack-plugin\\\": \\\"^2.30.1\\\",\". Ebb 0.2.2: html-webpack-plugin majors 0–3 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At 1c198d96059b6c51d78259d45ce2bc563df305b7, package.json:57 reads \"\\\"rimraf\\\": \\\"^2.6.0\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At 1c198d96059b6c51d78259d45ce2bc563df305b7, package.json:20 reads \"\\\"vue\\\": \\\"^2.5.13\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
     }
   ]
 }

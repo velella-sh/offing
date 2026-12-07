@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.sigstore.sigstore.pkg.signature.kms.azure.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/azure",
+  "affectedVersions": "vers:golang/v1.10.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/sigstore/sigstore/pkg/signature/kms/azure versions retracted by its author",
+  "summary": "v1.10.1: License issue.",
+  "sources": [
+    {
+      "title": "github.com/sigstore/sigstore/pkg/signature/kms/azure v1.11.4 go.mod",
+      "url": "https://proxy.golang.org/github.com/sigstore/sigstore/pkg/signature/kms/azure/@v/v1.11.4.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/sigstore/sigstore/7ad6530c37d9ee23993421420cbcca659ecc9d45/pkg/signature/kms/azure/go.mod",
+      "archivedAt": "2026-11-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

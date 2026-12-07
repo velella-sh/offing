@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.eslint-react.eslint-plugin.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40eslint-react/eslint-plugin",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@eslint-react/eslint-plugin majors 0 are deprecated",
+  "summary": "0.x.x is no longer supported",
+  "sources": [
+    {
+      "title": "@eslint-react/eslint-plugin on npm",
+      "url": "https://www.npmjs.com/package/@eslint-react/eslint-plugin",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251106054950/https://www.npmjs.com/package/@eslint-react/eslint-plugin",
+      "archivedAt": "2025-11-06"
+    },
+    {
+      "title": "@eslint-react/eslint-plugin registry metadata",
+      "url": "https://registry.npmjs.org/@eslint-react%2feslint-plugin",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

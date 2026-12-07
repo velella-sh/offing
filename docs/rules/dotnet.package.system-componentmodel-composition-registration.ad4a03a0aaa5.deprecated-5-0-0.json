@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-componentmodel-composition-registration.ad4a03a0aaa5.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.ComponentModel.Composition.Registration",
+  "affectedVersions": "vers:nuget/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.ComponentModel.Composition.Registration is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of System.ComponentModel.Composition.Registration as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "System.ComponentModel.Composition.Registration NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.componentmodel.composition.registration/page/4.6.0-preview.18571.3/9.0.0-preview.4.24266.19.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.componentmodel.composition.registration.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

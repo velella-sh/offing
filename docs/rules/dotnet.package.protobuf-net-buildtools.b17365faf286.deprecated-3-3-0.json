@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.protobuf-net-buildtools.b17365faf286.deprecated-3-3-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/protobuf-net.BuildTools",
+  "affectedVersions": "vers:nuget/>=3.3.0|<=3.3.8",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "protobuf-net.BuildTools is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of protobuf-net.BuildTools as deprecated (reasons: Other). The publisher's message: \"This package is now included in protobuf-net.Core (and transitively: via protobuf-net); it is no longer necessary as a separate install\"",
+  "replacement": "protobuf-net.Core",
+  "sources": [
+    {
+      "title": "protobuf-net.BuildTools NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/protobuf-net.buildtools/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/protobuf-net.buildtools.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

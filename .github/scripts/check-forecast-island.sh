@@ -3,15 +3,11 @@ set -euo pipefail
 
 output=dist/forecast-island
 mkdir -p "$output"
-# Bundle the browser dependency graph. Mizzen's scanner mistakes YAML's
-# document() parser method for the DOM and can misread imports after whitespace minification.
-node_modules/.bin/esbuild src/forecast-tool.ts \
-  --bundle --platform=browser --target=es2022 --format=esm \
-  --minify-identifiers --mangle-props='^document$' --outfile="$output/tool.js"
 printf '%s' 'github/example/project' > "$output/repository.txt"
 
-.github/site-tools/node_modules/.bin/mizzen tool check "$output/tool.js" \
-  --data "${1:-docs/forecast}" \
+# Test the same module and asset layout that the documentation build publishes.
+.github/site-tools/node_modules/.bin/mizzen tool check docs/forecast/tool.ts \
+  --data "${1:-docs}" \
   --input file=tests/fixtures/forecast-web/package-lock-v2.json \
   --input paste=tests/fixtures/forecast-web/requirements.txt.fixture \
   --input paste=tests/fixtures/forecast-web/pyproject.toml.fixture \

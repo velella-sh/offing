@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.fs.exists.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.fs.exists.html"
 image: "/assets/og/nodejs.symbol.fs.exists.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.fs.exists.json"
 ---
 
 # fs.exists is deprecated
 
-**Deprecated.** The source gives no day. Replacement: fs.stat() or fs.access(). Source: [Node.js deprecations: DEP0034 fs.exists](https://nodejs.org/api/deprecations.html).
+**Deprecated** as of 2015-01-14. Replacement: fs.stat() or fs.access(). Source: [Node.js deprecations: DEP0034 fs.exists](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Node.js documents fs.exists(path, callback) as deprecated (DEP0034, documentatio
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=1.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2015-01-14 |
 | Replacement | fs.stat() or fs.access() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.fs.exists` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0034 fs.exists](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0034 fs.exists](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [io.js release index](https://iojs.org/dist/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "fs.exists is deprecated — dates, impact, migration",
       "description": "Node.js documents fs.exists(path, callback) as deprecated (DEP0034, documentation-only since v1.0.0).",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "nodejs",
@@ -121,6 +122,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0034 fs.exists",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "io.js release index",
+          "url": "https://iojs.org/dist/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=1.0.0. Source: Node.js deprecations: DEP0034 fs.exists (https://nodejs.org/api/deprecations.html)."
+            "text": "Deprecated as of 2015-01-14. Affected versions: vers:semver/>=1.0.0. Source: Node.js deprecations: DEP0034 fs.exists (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

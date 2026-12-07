@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.verygoodopensource.very-good-coverage.ac1e69a72dff",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/verygoodopensource/very_good_coverage",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "verygoodopensource/very_good_coverage is archived",
+  "summary": "The owner archived the GitHub Action repository verygoodopensource/very_good_coverage. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: verygoodopensource/very_good_coverage",
+      "url": "https://github.com/verygoodopensource/very_good_coverage",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250923095344/https://github.com/verygoodopensource/very_good_coverage",
+      "archivedAt": "2025-09-23"
+    },
+    {
+      "title": "GitHub archived flag: verygoodopensource/very_good_coverage",
+      "url": "https://api.github.com/repos/verygoodopensource/very_good_coverage",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

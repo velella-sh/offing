@@ -9,26 +9,34 @@
   "title": "node-pre-gyp is deprecated",
   "summary": "npm states that the unscoped node-pre-gyp package is deprecated and only @mapbox/node-pre-gyp will receive updates.",
   "replacement": "@mapbox/node-pre-gyp",
+  "deadline": "2021-02-09",
   "sources": [
     {
       "title": "node-pre-gyp package deprecation notice",
       "url": "https://www.npmjs.com/package/node-pre-gyp",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/node-pre-gyp",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250814081114/https://www.npmjs.com/package/node-pre-gyp",
+      "archivedAt": "2025-08-14"
     },
     {
       "title": "node-pre-gyp version metadata",
       "url": "https://registry.npmjs.org/node-pre-gyp",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/node-pre-gyp",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260630192926/https://registry.npmjs.org/node-pre-gyp",
+      "archivedAt": "2026-06-30"
+    },
+    {
+      "title": "Node-pre-gyp maintainers: scoped release and deprecation notice",
+      "url": "https://github.com/mapbox/node-pre-gyp#node-pre-gyp",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/mapbox/node-pre-gyp/14fe6fdcf51861e4bc8b7333765b27a23ccc9ae5/README.md",
+      "archivedAt": "2026-02-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

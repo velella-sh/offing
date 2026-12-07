@@ -13,12 +13,21 @@
     {
       "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0",
       "title": "npm registry: @types/uuid@11.0.0",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128125127/https://registry.npmjs.org/@types%2Fuuid/11.0.0",
+      "archivedAt": "2026-11-28"
+    },
+    {
+      "title": "DefinitelyTyped package replacement and first bundled declaration version",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
+      "archivedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-28",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   }
 }

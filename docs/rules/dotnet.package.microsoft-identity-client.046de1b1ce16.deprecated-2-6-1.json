@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Client",
+  "affectedVersions": "vers:nuget/>=2.6.1|<=4.61.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Client is deprecated on NuGet",
+  "summary": "NuGet marks 101 listed stable version(s) of Microsoft.Identity.Client as deprecated (reasons: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client. See https://aka.ms/msal/LTS for details.\"",
+  "replacement": "Microsoft.Identity.Client",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Client NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    },
+    {
+      "title": "Microsoft.Identity.Client NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.18.0/4.55.0-testpackage.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    },
+    {
+      "title": "Microsoft.Identity.Client NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.55.0/4.77.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    },
+    {
+      "title": "Microsoft.Identity.Client NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

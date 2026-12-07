@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.adal.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/adal",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "adal is archived on PyPI",
+  "summary": "PyPI marks adal as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "adal project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/adal/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709212202/https://pypi.org/simple/adal/",
+      "archivedAt": "2025-07-09"
+    },
+    {
+      "title": "adal publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/adal/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260618164447/https://pypi.org/pypi/adal/json",
+      "archivedAt": "2026-06-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

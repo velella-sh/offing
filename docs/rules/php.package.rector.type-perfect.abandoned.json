@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.rector.type-perfect.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/rector/type-perfect",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "rector/type-perfect is abandoned",
+  "summary": "Packagist marks rector/type-perfect as abandoned and no longer maintained, and the author suggests using tomasvotruba/type-coverage instead.",
+  "replacement": "tomasvotruba/type-coverage",
+  "sources": [
+    {
+      "title": "rector/type-perfect on Packagist",
+      "url": "https://packagist.org/packages/rector/type-perfect",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260808015514/https://packagist.org/packages/rector/type-perfect",
+      "archivedAt": "2026-08-08"
+    },
+    {
+      "title": "rector/type-perfect Composer metadata",
+      "url": "https://repo.packagist.org/p2/rector/type-perfect.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

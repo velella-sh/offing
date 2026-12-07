@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.dragon-code.support.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/dragon-code/support",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "dragon-code/support is abandoned",
+  "summary": "Packagist marks dragon-code/support as abandoned and no longer maintained, and the author suggests using illuminate/support instead.",
+  "replacement": "illuminate/support",
+  "sources": [
+    {
+      "title": "dragon-code/support on Packagist",
+      "url": "https://packagist.org/packages/dragon-code/support",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235421/https://packagist.org/packages/dragon-code/support",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "dragon-code/support Composer metadata",
+      "url": "https://repo.packagist.org/p2/dragon-code/support.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235443/https://repo.packagist.org/p2/dragon-code/support.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}
