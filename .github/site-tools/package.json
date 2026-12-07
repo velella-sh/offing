@@ -6,7 +6,7 @@
   "dependencies": {
     "@axe-core/playwright": "4.14.0",
     "@velella/lateen": "0.2.8",
-    "@velella/mizzen": "0.2.9",
+    "@velella/mizzen": "0.2.10",
     "playwright": "1.65.1"
   }
 }
