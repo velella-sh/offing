@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.league.flysystem-azure-blob-storage.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/league/flysystem-azure-blob-storage",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "league/flysystem-azure-blob-storage is abandoned",
+  "summary": "Packagist marks league/flysystem-azure-blob-storage as abandoned and no longer maintained, and the author suggests using azure-oss/storage-blob-flysystem instead.",
+  "replacement": "azure-oss/storage-blob-flysystem",
+  "sources": [
+    {
+      "title": "league/flysystem-azure-blob-storage on Packagist",
+      "url": "https://packagist.org/packages/league/flysystem-azure-blob-storage",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004222/https://packagist.org/packages/league/flysystem-azure-blob-storage",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "league/flysystem-azure-blob-storage Composer metadata",
+      "url": "https://repo.packagist.org/p2/league/flysystem-azure-blob-storage.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004323/https://repo.packagist.org/p2/league/flysystem-azure-blob-storage.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

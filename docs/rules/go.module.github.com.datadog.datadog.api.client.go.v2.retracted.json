@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.datadog.datadog.api.client.go.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/datadog/datadog-api-client-go/v2",
+  "affectedVersions": "vers:golang/v2.0.0|v2.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/DataDog/datadog-api-client-go/v2 versions retracted by its author",
+  "summary": "v2.0.1: Version used to retract v2.0.0 and v2.0.1. DO NOT USE.. v2.0.0: Premature major version v2 release. DO NOT USE..",
+  "sources": [
+    {
+      "title": "github.com/DataDog/datadog-api-client-go/v2 v2.67.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!data!dog/datadog-api-client-go/v2/@v/v2.67.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/DataDog/datadog-api-client-go/e213faced2355de30d379b6de280272db2884f1d/go.mod",
+      "archivedAt": "2026-10-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.angular.core.v22.scheduled-end-of-life.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.angular.core.v22.scheduled-end-of-life.html"
 image: "/assets/og/npm.package.angular.core.v22.scheduled-end-of-life.svg"
-review_date: "2026-10-24"
-last_modified_at: "2026-10-24"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/npm.package.angular.core.v22.scheduled-end-of-life.json"
 ---
 
@@ -33,13 +33,13 @@ Angular's release schedule lists v22 with "LTS ends 2028-06", a month-precision 
 | Affected versions | `vers:npm/>=22.0.0-0\|<23.0.0-0` |
 | Date from the source | 2028-06-30 |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-10-24 by arminazimi |
-| Review due | 2027-10-24 (365 days after the last review) |
+| Reviewed | 2026-12-06 by arminazimi |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `npm.package.angular.core.v22.scheduled-end-of-life` |
 
 ## Sources
 
-- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-10-24)
+- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-12-06)
 - [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-10-24)
 
 ## Migration
@@ -76,13 +76,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
+- [@apollo/server majors 4 are deprecated](npm.package.apollo.server.major-4.deprecated.html)
 - [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
-- [babel-preset-es2015 is deprecated](npm.package.babel-preset-es2015.deprecated.html)
-- [boom is deprecated](npm.package.boom.deprecated.html)
-- [cryptiles is deprecated](npm.package.cryptiles.deprecated.html)
-- [crypto-js is deprecated](npm.package.crypto-js.deprecated.html)
-- [domexception is deprecated](npm.package.domexception.deprecated.html)
+- [attr-accept majors 3 are deprecated](npm.package.attr-accept.major-3.deprecated.html)
+- [auth0 majors 6 are deprecated](npm.package.auth0.major-6.deprecated.html)
+- [aws-cdk majors 3 are deprecated](npm.package.aws-cdk.major-3.deprecated.html)
 
 
 ## Data
@@ -101,7 +101,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@angular/core v22 reaches end of life on 2028-06-30 — dates, impact, migration",
       "description": "Angular's release schedule lists v22 with \"LTS ends 2028-06\", a month-precision date. Ebb uses the last day of that month, 2028-06-30, as the deadline.",
       "inLanguage": "en",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "npm",

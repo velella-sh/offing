@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ovh.go.ovh.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ovh/go-ovh",
+  "affectedVersions": "vers:golang/v1.4.0|v1.4.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/ovh/go-ovh versions retracted by its author",
+  "summary": "v1.4.1: Configuration fetch from wrong folder. v1.4.0: Configuration fetch from wrong folder.",
+  "sources": [
+    {
+      "title": "github.com/ovh/go-ovh v1.10.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/ovh/go-ovh/@v/v1.10.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/ovh/go-ovh/848d5657f9ce8b2341949d4a337ad053c706f3f5/go.mod",
+      "archivedAt": "2026-11-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

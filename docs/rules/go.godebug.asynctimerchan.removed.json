@@ -9,16 +9,33 @@
   "title": "The asynctimerchan GODEBUG setting is removed",
   "summary": "Go 1.27 removed asynctimerchan. Timer channels created by package time now always use synchronous behavior.",
   "replacement": "Remove the setting and verify timer code with synchronous timer channels.",
+  "deadline": "2026-08-19",
   "sources": [
     {
       "title": "Go 1.27 release notes: Runtime",
       "url": "https://go.dev/doc/go1.27#runtime",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/golang/website/586fb19aff820051b52ea98d530670782e2452d4/_content/doc/go1.27.md",
+      "archivedAt": "2026-10-02"
+    },
+    {
+      "title": "Go runtime change removes the asynctimerchan GODEBUG setting",
+      "url": "https://github.com/golang/go/blob/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/golang/go/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go",
+      "archivedAt": "2026-05-26"
+    },
+    {
+      "title": "Go 1.27 release announcement",
+      "url": "https://go.dev/blog/go1.27",
+      "archiveUrl": "https://raw.githubusercontent.com/golang/website/b59583279e0acfc4669e82a664ec210b81021c43/_content/blog/go1.27.md",
+      "archivedAt": "2026-08-19",
+      "accessedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

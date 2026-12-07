@@ -14,17 +14,23 @@
     {
       "title": "Deprecation notice: v3 of the artifact actions",
       "url": "https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261128234835/https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "Notice of upcoming releases and breaking changes for GitHub Actions",
       "url": "https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261110004300/https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/",
+      "archivedAt": "2026-11-10"
     },
     {
       "title": "actions/upload-artifact v6.0.0 Node.js 24 action manifest",
       "url": "https://github.com/actions/upload-artifact/blob/v6.0.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml",
+      "archivedAt": "2025-12-12"
     }
   ],
   "provenance": {

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.mongodb.org.mongo.driver.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.mongodb.org/mongo-driver is deprecated",
+  "summary": "The latest go.mongodb.org/mongo-driver module declares: \"Use go.mongodb.org/mongo-driver/v2 instead.\"",
+  "replacement": "go.mongodb.org/mongo-driver/v2",
+  "sources": [
+    {
+      "title": "go.mongodb.org/mongo-driver v1.17.10 go.mod",
+      "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/mongodb/mongo-go-driver/d13e5a543a925a20c924c863acb97c6e5bafbf5e/go.mod",
+      "archivedAt": "2026-09-10"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

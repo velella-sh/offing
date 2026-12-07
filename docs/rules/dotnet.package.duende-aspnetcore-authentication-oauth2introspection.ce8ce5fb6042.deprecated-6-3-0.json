@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.duende-aspnetcore-authentication-oauth2introspection.ce8ce5fb6042.deprecated-6-3-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Duende.AspNetCore.Authentication.OAuth2Introspection",
+  "affectedVersions": "vers:nuget/6.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Duende.AspNetCore.Authentication.OAuth2Introspection is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Duende.AspNetCore.Authentication.OAuth2Introspection as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Duende.AspNetCore.Authentication.OAuth2Introspection NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/duende.aspnetcore.authentication.oauth2introspection/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/duende.aspnetcore.authentication.oauth2introspection.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

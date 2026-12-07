@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.corazawaf.coraza.v3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/corazawaf/coraza/v3",
+  "affectedVersions": "vers:golang/v3.2.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/corazawaf/coraza/v3 versions retracted by its author",
+  "summary": "v3.2.2: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/corazawaf/coraza/v3 v3.8.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/corazawaf/coraza/v3/@v/v3.8.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/corazawaf/coraza/9f8521398d1ff023b958fad0b944cac265763866/go.mod",
+      "archivedAt": "2026-10-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

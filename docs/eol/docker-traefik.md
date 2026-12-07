@@ -1,13 +1,13 @@
 ---
 title: "Is Traefik end of life? — versions, dates, sources"
-description: "Some Traefik releases are end of life. Traefik image release lines 3.6 and older are end-of-life as of 2026-08-16."
+description: "Some Traefik releases are end of life. Traefik image release lines 3.6 and older are end-of-life as of 2026-09-07."
 permalink: "/eol/docker-traefik.html"
 canonical_url: "https://velella.sh/offing/eol/docker-traefik.html"
 ---
 
 # Is Traefik end of life?
 
-**Some Traefik releases are end of life.** Traefik image release lines 3.6 and older are end-of-life as of 2026-08-16. This page lists 1 reviewed lifecycle rule for `pkg:docker/library/traefik`, with the status, date, and source for each.
+**Some Traefik releases are end of life.** Traefik image release lines 3.6 and older are end-of-life as of 2026-09-07. This page lists 1 reviewed lifecycle rule for `pkg:docker/library/traefik`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,7 +19,7 @@ offing check pkg:docker/library/traefik
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Traefik image release lines 3.6 and older are end-of-life](../rules/container.traefik.eol-3.6-and-older.html) | End of life | 2026-08-16 | `vers:semver/<3.7.0` | [Traefik release policy (vendor)](https://doc.traefik.io/traefik/deprecation/releases), [Docker Official Image tags for traefik](https://github.com/docker-library/official-images/blob/master/library/traefik) |
+| [Traefik image release lines 3.6 and older are end-of-life](../rules/container.traefik.eol-3.6-and-older.html) | End of life | 2026-09-07 | `vers:semver/<3.7.0` | [Traefik Proxy release policy and maintenance status](https://doc.traefik.io/traefik/deprecation/releases/), [Docker Official Image tags for traefik](https://github.com/docker-library/official-images/blob/master/library/traefik) |
 
 ## Data
 
@@ -37,7 +37,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Traefik end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some Traefik releases are end of life. Traefik image release lines 3.6 and older are end-of-life as of 2026-08-16. This page lists 1 reviewed lifecycle rule for pkg:docker/library/traefik, with the status, date, and source for each."
+        "text": "Some Traefik releases are end of life. Traefik image release lines 3.6 and older are end-of-life as of 2026-09-07. This page lists 1 reviewed lifecycle rule for pkg:docker/library/traefik, with the status, date, and source for each."
       }
     },
     {

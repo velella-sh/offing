@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.opennms-api-wrapper.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.opennms-api-wrapper.deprecated.html"
 image: "/assets/og/python.package.opennms-api-wrapper.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.opennms-api-wrapper.deprecated.json"
 ---
 
 # opennms-api-wrapper was renamed
 
-**Deprecated.** The source gives no day. Replacement: python-opennms. Source: [opennms-api-wrapper rename notice](https://pypi.org/project/opennms-api-wrapper/).
+**Deprecated** as of 2026-08-19. Replacement: python-opennms. Source: [opennms-api-wrapper rename notice](https://pypi.org/project/opennms-api-wrapper/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer renamed opennms-api-wrapper to python-opennms and states that no 
 | Ecosystem | `python` |
 | Component | `pkg:pypi/opennms-api-wrapper` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-08-19 |
 | Replacement | python-opennms |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.opennms-api-wrapper.deprecated` |
 
 ## Sources
 
-- [opennms-api-wrapper rename notice](https://pypi.org/project/opennms-api-wrapper/) (accessed 2026-10-16)
+- [opennms-api-wrapper rename notice](https://pypi.org/project/opennms-api-wrapper/) (accessed 2026-12-05)
+- [Published 0.6.0 deprecation notice](https://github.com/cnewkirk/python-opennms/blob/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -90,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "opennms-api-wrapper was renamed — dates, impact, migration",
       "description": "The maintainer renamed opennms-api-wrapper to python-opennms and states that no further releases will be published under the old name.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -106,6 +107,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "opennms-api-wrapper rename notice",
           "url": "https://pypi.org/project/opennms-api-wrapper/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Published 0.6.0 deprecation notice",
+          "url": "https://github.com/cnewkirk/python-opennms/blob/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +131,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/opennms-api-wrapper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: opennms-api-wrapper rename notice (https://pypi.org/project/opennms-api-wrapper/)."
+            "text": "Deprecated as of 2026-08-19. Affected versions: vers:pypi/*. Source: opennms-api-wrapper rename notice (https://pypi.org/project/opennms-api-wrapper/)."
           }
         },
         {

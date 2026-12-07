@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.postgres.eol-17",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/postgres",
+  "affectedVersions": "vers:semver/>=17.0.0|<18.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "PostgreSQL image release line 17 reaches end of life on 2029-11-08",
+  "summary": "The PostgreSQL versioning policy lists 2029-11-08 as the final release date for major version 17, which the official postgres image tags follow.",
+  "deadline": "2029-11-08",
+  "sources": [
+    {
+      "title": "PostgreSQL versioning policy",
+      "url": "https://www.postgresql.org/support/versioning/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-11-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

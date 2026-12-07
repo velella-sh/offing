@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.koa.router.major-8.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40koa/router",
+  "affectedVersions": "vers:npm/>=8.0.0|<15.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@koa/router majors 8–14 are deprecated",
+  "summary": "Please upgrade to v15 or higher. All reported bugs in this version are fixed in newer releases, dependencies have been updated, and security has been improved.",
+  "sources": [
+    {
+      "title": "@koa/router on npm",
+      "url": "https://www.npmjs.com/package/@koa/router",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123835/https://www.npmjs.com/package/@koa/router",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@koa/router registry metadata",
+      "url": "https://registry.npmjs.org/@koa%2frouter",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -83,7 +83,7 @@ test("reports v19 as no longer supported", async () => {
   assert.equal(findings.length, 1);
   assert.equal(findings[0]?.ruleId, RULE_V19);
   assert.equal(findings[0]?.severity, "high");
-  assert.equal(findings[0]?.deadline, undefined);
+  assert.equal(findings[0]?.deadline, "2026-05-19");
   assert.match(findings[0]?.summary ?? "", /resolved: 19\.2\.0/);
 });
 
@@ -128,7 +128,13 @@ test("every Angular rule cites the release schedule and has a verifiable migrati
   assert.equal(rules.length, 5);
   for (const rule of rules) {
     assert.ok(
-      rule.sources.some((source) => source.url === "https://angular.dev/reference/releases"),
+      rule.sources.some(
+        ({ url }) =>
+          url === "https://angular.dev/reference/releases" ||
+          /^https:\/\/github\.com\/angular\/angular\/blob\/[0-9a-f]{40}\/adev\/src\/content\/reference\/releases\.md$/.test(
+            url,
+          ),
+      ),
       rule.id,
     );
     assert.ok(

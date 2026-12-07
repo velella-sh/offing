@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.serilog-filters-expressions.4e6a0eac8463.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Serilog.Filters.Expressions",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=2.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Serilog.Filters.Expressions is deprecated on NuGet",
+  "summary": "NuGet marks 5 listed stable version(s) of Serilog.Filters.Expressions as deprecated (reasons: Legacy). The publisher's message: \"This package has been replaced by Serilog.Expressions, which provides an improved implementation of the functionality that was covered here.\"",
+  "replacement": "Serilog.Expressions",
+  "sources": [
+    {
+      "title": "Serilog.Filters.Expressions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.filters.expressions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/serilog.filters.expressions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

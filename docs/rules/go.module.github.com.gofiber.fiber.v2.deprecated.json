@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.gofiber.fiber.v2.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/gofiber/fiber/v2",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/gofiber/fiber/v2 is deprecated",
+  "summary": "The latest github.com/gofiber/fiber/v2 module declares: \"Fiber v2 has been superseded by Fiber v3; use github.com/gofiber/fiber/v3 instead.\"",
+  "replacement": "github.com/gofiber/fiber/v3",
+  "sources": [
+    {
+      "title": "github.com/gofiber/fiber/v2 v2.52.16 go.mod",
+      "url": "https://proxy.golang.org/github.com/gofiber/fiber/v2/@v/v2.52.16.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/gofiber/fiber/9407e6ec419fc1bd26c9297ba9e32ddeaafc27e5/go.mod",
+      "archivedAt": "2026-10-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

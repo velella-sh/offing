@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.yuku-parser.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/yuku-parser",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "yuku-parser is deprecated",
+  "summary": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.",
+  "replacement": "yuku",
+  "sources": [
+    {
+      "title": "yuku-parser on npm",
+      "url": "https://www.npmjs.com/package/yuku-parser",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "yuku-parser registry metadata",
+      "url": "https://registry.npmjs.org/yuku-parser",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

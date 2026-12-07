@@ -103,6 +103,7 @@ test("shell passes detector conformance on every fixture", async () => {
   const rules = await committedRules();
   const seven = rules.find((item) => item.id === "shell.powershell.end-of-life-7.0")!;
   const sevenFour = rules.find((item) => item.id === "shell.powershell.end-of-life-7.4")!;
+  const sevenSix = rules.find((item) => item.id === "shell.powershell.scheduled-eol-7.6")!;
   await runDetectorConformance({
     detector: shellDetector,
     fixtures: [
@@ -120,15 +121,37 @@ test("shell passes detector conformance on every fixture", async () => {
           expected(seven, "modules/Deploy.psm1", 1, `modules/Deploy.psm1 requires PowerShell 7.0. ${seven.summary}`),
         ],
       },
+      {
+        name: "shell scheduled PowerShell deadline",
+        root: await fixtureRepository("zero"),
+        expectedFindings: [
+          expected(
+            sevenSix,
+            ".github/workflows/ci.yml",
+            7,
+            `.github/workflows/ci.yml runs mcr.microsoft.com/powershell:7.6-ubuntu-24.04. ${sevenSix.summary}`,
+          ),
+          expected(
+            sevenSix,
+            "modules/Deploy.psd1",
+            7,
+            `modules/Deploy.psd1 requires PowerShell 7.6. ${sevenSix.summary}`,
+          ),
+          expected(
+            sevenSix,
+            "modules/Deploy.psm1",
+            1,
+            `modules/Deploy.psm1 requires PowerShell 7.6. ${sevenSix.summary}`,
+          ),
+          expected(sevenSix, "scripts/build.ps1", 1, `scripts/build.ps1 requires PowerShell 7.6. ${sevenSix.summary}`),
+        ],
+      },
     ],
     checks: [determinismCheck, evidenceCheck, boundsCheck, locationsCheck],
   });
   await runDetectorConformance({
     detector: shellDetector,
-    fixtures: [
-      { name: "shell negative", root: await fixtureRepository("negative"), expectedFindings: [] },
-      { name: "shell zero", root: await fixtureRepository("zero"), expectedFindings: [] },
-    ],
+    fixtures: [{ name: "shell negative", root: await fixtureRepository("negative"), expectedFindings: [] }],
     checks: [determinismCheck, zeroFindingsCheck],
   });
   await runDetectorConformance({

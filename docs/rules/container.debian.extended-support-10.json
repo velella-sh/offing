@@ -14,17 +14,23 @@
     {
       "title": "Debian Extended LTS",
       "url": "https://wiki.debian.org/LTS/Extended",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261115203958/https://wiki.debian.org/LTS/Extended",
+      "archivedAt": "2026-11-15"
     },
     {
       "title": "Debian 13 lifecycle and release notes",
       "url": "https://www.debian.org/releases/trixie/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261128210722/https://www.debian.org/releases/trixie/",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "Docker Official Image tags for Debian",
       "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {

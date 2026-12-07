@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.otplib.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/otplib",
+  "affectedVersions": "vers:npm/<11.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "otplib majors 0–10 are deprecated",
+  "summary": "This version is no longer supported. Please upgrade to the latest version of otplib",
+  "sources": [
+    {
+      "title": "otplib on npm",
+      "url": "https://www.npmjs.com/package/otplib",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250801170951/https://www.npmjs.com/package/otplib",
+      "archivedAt": "2025-08-01"
+    },
+    {
+      "title": "otplib registry metadata",
+      "url": "https://registry.npmjs.org/otplib",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hoek.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/hoek",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "hoek is deprecated",
+  "summary": "This module has moved and is now available at @hapi/hoek. Please update your dependencies as this version is no longer maintained an may contain bugs and security issues.",
+  "sources": [
+    {
+      "title": "hoek on npm",
+      "url": "https://www.npmjs.com/package/hoek",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250523154057/https://www.npmjs.com/package/hoek",
+      "archivedAt": "2025-05-23"
+    },
+    {
+      "title": "hoek registry metadata",
+      "url": "https://registry.npmjs.org/hoek",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260814060219/https://registry.npmjs.org/hoek",
+      "archivedAt": "2026-08-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

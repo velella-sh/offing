@@ -15,11 +15,11 @@ These 50 pages answer “Is it end of life?” for products people search for. E
 - [Is Java end of life?](java.html) — `pkg:generic/java`, 7 rules
 - [Is Go end of life?](golang.html) — `pkg:generic/golang`, 8 rules
 - [Is .NET end of life?](dotnet.html) — `pkg:generic/dotnet`, 16 rules
-- [Is PostgreSQL end of life?](postgresql.html) — `pkg:generic/postgresql`, 6 rules
-- [Is MySQL end of life?](mysql.html) — `pkg:generic/mysql`, 2 rules
-- [Is Redis end of life?](redis.html) — `pkg:generic/redis`, 3 rules
+- [Is PostgreSQL end of life?](postgresql.html) — `pkg:generic/postgresql`, 11 rules
+- [Is MySQL end of life?](mysql.html) — `pkg:generic/mysql`, 5 rules
+- [Is Redis end of life?](redis.html) — `pkg:generic/redis`, 11 rules
 - [Is Ubuntu end of life?](docker-ubuntu.html) — `pkg:docker/library/ubuntu`, 8 rules
-- [Is Debian end of life?](docker-debian.html) — `pkg:docker/library/debian`, 4 rules
+- [Is Debian end of life?](docker-debian.html) — `pkg:docker/library/debian`, 5 rules
 - [Is Alpine Linux end of life?](docker-alpine.html) — `pkg:docker/library/alpine`, 2 rules
 - [Is Django end of life?](django.html) — `pkg:pypi/django`, 22 rules
 - [Is Rails end of life?](rails.html) — `pkg:gem/rails`, 5 rules
@@ -31,32 +31,32 @@ These 50 pages answer “Is it end of life?” for products people search for. E
 - [Is Elixir end of life?](elixir.html) — `pkg:generic/elixir`, 2 rules
 - [Is Laravel end of life?](composer-laravel-framework.html) — `pkg:composer/laravel/framework`, 5 rules
 - [Is Spring Boot end of life?](maven-org-springframework-boot-spring-boot.html) — `pkg:maven/org.springframework.boot/spring-boot`, 19 rules
-- [Is PowerShell end of life?](powershell.html) — `pkg:generic/powershell`, 7 rules
-- [Is Azure Kubernetes Service end of life?](azure-kubernetes-service.html) — `pkg:generic/azure-kubernetes-service`, 6 rules
-- [Is Google Kubernetes Engine end of life?](google-kubernetes-engine.html) — `pkg:generic/google-kubernetes-engine`, 5 rules
-- [Is Amazon EKS end of life?](amazon-eks.html) — `pkg:generic/amazon-eks`, 11 rules
-- [Is Rust end of life?](rust.html) — `pkg:generic/rust`, 2 rules
+- [Is PowerShell end of life?](powershell.html) — `pkg:generic/powershell`, 8 rules
+- [Is Azure Kubernetes Service end of life?](azure-kubernetes-service.html) — `pkg:generic/azure-aks`, 8 rules
+- [Is Google Kubernetes Engine end of life?](google-kubernetes-engine.html) — `pkg:generic/google-gke`, 17 rules
+- [Is Amazon EKS end of life?](amazon-eks.html) — `pkg:generic/amazon-eks`, 14 rules
+- [Is Rust end of life?](rust.html) — `pkg:generic/rust`, 3 rules
 - [Is Dart end of life?](dart.html) — `pkg:generic/dart`, 14 rules
-- [Is Scala end of life?](scala.html) — `pkg:generic/scala`, 2 rules
-- [Is Erlang end of life?](erlang.html) — `pkg:generic/erlang`, 2 rules
-- [Is Vue end of life?](vue.html) — `pkg:npm/vue`, 1 rule
-- [Is React Native end of life?](react-native.html) — `pkg:npm/react-native`, 1 rule
+- [Is Scala end of life?](scala.html) — `pkg:generic/scala`, 8 rules
+- [Is Erlang end of life?](erlang.html) — `pkg:generic/erlang`, 4 rules
+- [Is Vue end of life?](vue.html) — `pkg:npm/vue`, 2 rules
+- [Is React Native end of life?](react-native.html) — `pkg:npm/react-native`, 2 rules
 - [Is Node Sass end of life?](node-sass.html) — `pkg:npm/node-sass`, 2 rules
 - [Is Node.js Docker image end of life?](docker-node.html) — `pkg:docker/library/node`, 2 rules
 - [Is Python Docker image end of life?](docker-python.html) — `pkg:docker/library/python`, 2 rules
-- [Is PostgreSQL Docker image end of life?](docker-postgres.html) — `pkg:docker/library/postgres`, 2 rules
+- [Is PostgreSQL Docker image end of life?](docker-postgres.html) — `pkg:docker/library/postgres`, 7 rules
 - [Is MySQL Docker image end of life?](docker-mysql.html) — `pkg:docker/library/mysql`, 1 rule
-- [Is Redis Docker image end of life?](docker-redis.html) — `pkg:docker/library/redis`, 2 rules
+- [Is Redis Docker image end of life?](docker-redis.html) — `pkg:docker/library/redis`, 9 rules
 - [Is Go Docker image end of life?](docker-golang.html) — `pkg:docker/library/golang`, 1 rule
 - [Is Ruby Docker image end of life?](docker-ruby.html) — `pkg:docker/library/ruby`, 2 rules
 - [Is Xcode end of life?](xcode.html) — `pkg:generic/xcode`, 2 rules
 - [Is iOS end of life?](ios.html) — `pkg:generic/ios`, 1 rule
-- [Is MariaDB end of life?](docker-mariadb.html) — `pkg:docker/library/mariadb`, 1 rule
+- [Is MariaDB end of life?](docker-mariadb.html) — `pkg:docker/library/mariadb`, 5 rules
 - [Is Traefik end of life?](docker-traefik.html) — `pkg:docker/library/traefik`, 1 rule
 - [Is Drupal end of life?](docker-drupal.html) — `pkg:docker/library/drupal`, 1 rule
 - [Is Caddy end of life?](docker-caddy.html) — `pkg:docker/library/caddy`, 1 rule
 - [Is Google Play Billing end of life?](maven-com-android-billingclient-billing.html) — `pkg:maven/com.android.billingclient/billing`, 5 rules
-- [Is Cloud SQL for PostgreSQL end of life?](google-cloud-sql-postgresql.html) — `pkg:generic/google-cloud-sql-postgresql`, 2 rules
+- [Is Cloud SQL for PostgreSQL end of life?](google-cloud-sql-postgresql.html) — `pkg:generic/google-cloud-sql-postgresql`, 4 rules
 - [Is ClickHouse end of life?](docker-clickhouse.html) — `pkg:docker/library/clickhouse`, 1 rule
 
 Regenerate this index with `npm run build:answer-pages`.

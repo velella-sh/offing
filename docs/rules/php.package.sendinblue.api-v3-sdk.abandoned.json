@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.sendinblue.api-v3-sdk.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/sendinblue/api-v3-sdk",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "sendinblue/api-v3-sdk is abandoned",
+  "summary": "Packagist marks sendinblue/api-v3-sdk as abandoned and no longer maintained, and the author suggests using getbrevo/brevo-php instead.",
+  "replacement": "getbrevo/brevo-php",
+  "sources": [
+    {
+      "title": "sendinblue/api-v3-sdk on Packagist",
+      "url": "https://packagist.org/packages/sendinblue/api-v3-sdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260515142812/https://packagist.org/packages/sendinblue/api-v3-sdk",
+      "archivedAt": "2026-05-15"
+    },
+    {
+      "title": "sendinblue/api-v3-sdk Composer metadata",
+      "url": "https://repo.packagist.org/p2/sendinblue/api-v3-sdk.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

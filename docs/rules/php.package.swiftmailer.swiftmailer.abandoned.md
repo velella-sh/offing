@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.package.swiftmailer.swiftmailer.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.swiftmailer.swiftmailer.abandoned.html"
 image: "/assets/og/php.package.swiftmailer.swiftmailer.abandoned.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/php.package.swiftmailer.swiftmailer.abandoned.json"
 ---
 
@@ -34,13 +34,13 @@ Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, a
 | Date from the source | 2021-11-30 |
 | Replacement | symfony/mailer |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-12-05 by arminazimi |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `php.package.swiftmailer.swiftmailer.abandoned` |
 
 ## Sources
 
-- [swiftmailer/swiftmailer on Packagist](https://packagist.org/packages/swiftmailer/swiftmailer) (accessed 2026-10-19)
+- [swiftmailer/swiftmailer on Packagist](https://packagist.org/packages/swiftmailer/swiftmailer) (accessed 2026-12-05)
 - [The end of Swiftmailer (Symfony Blog)](https://symfony.com/blog/the-end-of-swiftmailer) (accessed 2026-10-19)
 
 ## Migration
@@ -68,14 +68,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [doctrine/cache is abandoned](php.package.doctrine.cache.abandoned.html)
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [Laravel 10 is no longer supported](php.package.laravel.framework-10.end-of-support.html)
-- [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
-- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
-- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
-- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
-- [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data
@@ -94,7 +94,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "swiftmailer/swiftmailer is abandoned — dates, impact, migration",
       "description": "Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, and the author suggests using symfony/mailer instead.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "php",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.enum.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.enum.archived.html"
 image: "/assets/og/python.package.enum.archived.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.enum.archived.json"
 ---
 
@@ -33,15 +33,15 @@ PyPI marks enum as archived: the project does not expect to be updated in the fu
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.enum.archived` |
 
 ## Sources
 
-- [enum on PyPI](https://pypi.org/project/enum/) (accessed 2026-10-20)
-- [enum project status (PyPI Simple API)](https://pypi.org/simple/enum/) (accessed 2026-10-20)
-- [Project status markers (PEP 792)](https://packaging.python.org/specifications/project-status-markers/) (accessed 2026-10-20)
+- [enum on PyPI](https://pypi.org/project/enum/) (accessed 2026-12-06)
+- [enum project status (PyPI Simple API)](https://pypi.org/simple/enum/) (accessed 2026-12-06)
+- [Project status markers (PEP 792)](https://packaging.python.org/specifications/project-status-markers/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "enum is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks enum as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

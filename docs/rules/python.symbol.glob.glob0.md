@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.glob.glob0.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.glob.glob0.html"
 image: "/assets/og/python.symbol.glob.glob0.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.glob.glob0.json"
 ---
 
 # Glob.glob0 and glob.glob1 are deprecated
 
-**Deprecated.** The source gives no day. Replacement: glob.glob() with a path-like root_dir. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
+**Deprecated** as of 2024-10-07. Replacement: glob.glob() with a path-like root_dir. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.13 deprecates glob.glob0 and glob.glob1.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-07 |
 | Replacement | glob.glob() with a path-like root_dir |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.glob.glob0` |
 
 ## Sources
 
-- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-10-21)
+- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-12-06)
+- [CPython 3.13 deprecation entry for glob0 and glob1](https://github.com/python/cpython/blob/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst) (accessed 2026-12-05)
+- [PEP 719 release schedule](https://peps.python.org/pep-0719/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Glob.glob0 and glob.glob1 are deprecated — dates, impact, migration",
       "description": "Python 3.13 deprecates glob.glob0 and glob.glob1.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython 3.13 deprecation entry for glob0 and glob1",
+          "url": "https://github.com/python/cpython/blob/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
+            "text": "Deprecated as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
           }
         },
         {

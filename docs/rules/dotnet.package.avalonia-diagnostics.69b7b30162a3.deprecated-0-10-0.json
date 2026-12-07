@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Avalonia.Diagnostics",
+  "affectedVersions": "vers:nuget/>=0.10.0|<=11.3.20",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Avalonia.Diagnostics is deprecated on NuGet",
+  "summary": "NuGet marks 73 listed stable version(s) of Avalonia.Diagnostics as deprecated (reasons: Legacy). The publisher's message: \"Legacy DevTools are no longer maintained. For Avalonia 11.2 or higher please switch to new AvaloniaUI.DiagnosticsSupport package.\"",
+  "replacement": "AvaloniaUI.DiagnosticsSupport",
+  "sources": [
+    {
+      "title": "Avalonia.Diagnostics NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/avalonia.diagnostics/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/avalonia.diagnostics.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

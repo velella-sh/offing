@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/osv.pypi.pycrypto.html"
 canonical_url: "https://velella.sh/offing/rules/osv.pypi.pycrypto.html"
 image: "/assets/og/osv.pypi.pycrypto.svg"
-review_date: "2026-10-27"
-last_modified_at: "2026-10-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/osv.pypi.pycrypto.json"
 ---
 
@@ -33,13 +33,13 @@ OSV lists GHSA-6528-wvf6-f6qg, GHSA-cq27-v7xp-c356, PYSEC-2018-97 against pycryp
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-27 |
-| Reviewed | 2026-10-27 by arminazimi, drafted by the `osv` importer |
-| Review due | 2027-10-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `osv` importer |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `osv.pypi.pycrypto` |
 
 ## Sources
 
-- [GHSA-6528-wvf6-f6qg](https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg) (accessed 2026-10-27)
+- [GHSA-6528-wvf6-f6qg](https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg) (accessed 2026-12-06)
 - [GHSA-cq27-v7xp-c356](https://osv.dev/vulnerability/GHSA-cq27-v7xp-c356) (accessed 2026-10-27)
 - [PYSEC-2018-97](https://osv.dev/vulnerability/PYSEC-2018-97) (accessed 2026-10-27)
 
@@ -70,7 +70,7 @@ This page is generated from [`registry/osv.json`](https://github.com/velella-sh/
       "headline": "pycrypto has unfixed OSV advisories — dates, impact, migration",
       "description": "OSV lists GHSA-6528-wvf6-f6qg, GHSA-cq27-v7xp-c356, PYSEC-2018-97 against pycrypto with no fixed version in the affected ranges.",
       "inLanguage": "en",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "osv",

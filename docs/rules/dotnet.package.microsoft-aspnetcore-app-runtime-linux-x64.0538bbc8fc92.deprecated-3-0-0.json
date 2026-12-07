@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-app-runtime-linux-x64.0538bbc8fc92.deprecated-3-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-x64",
+  "affectedVersions": "vers:nuget/>=3.0.0|<=3.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.App.Runtime.linux-x64 is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.App.Runtime.linux-x64 as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.App.Runtime.linux-x64 NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.linux-x64/page/3.0.0-preview5-19227-01/5.0.7.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.app.runtime.linux-x64.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

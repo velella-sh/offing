@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.contrib.propagators.ot.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/contrib/propagators/ot is deprecated",
+  "summary": "The latest go.opentelemetry.io/contrib/propagators/ot module declares: \"OpenTracing is deprecated. v1.48.0 is the final planned release of this module. Migrate to native OpenTelemetry APIs and SDKs with W3C Trace Context and W3C Baggage propagation.\"",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/contrib/propagators/ot v1.48.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/contrib/propagators/ot/@v/v1.48.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go-contrib/185cae79f4b9c1b1335550686f802682b53c34e2/propagators/ot/go.mod",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

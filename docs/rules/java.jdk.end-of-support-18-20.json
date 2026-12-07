@@ -7,27 +7,42 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Java 18 to 20 are no longer supported",
-  "summary": "The Oracle Java SE Support Roadmap lists Java 18 to 20 as non-LTS releases whose Premier Support ended between September 2022 and September 2023. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 18, 19, and 20 as EOSL, with end of availability in September 2022, March 2023, and September 2023.",
+  "summary": "The Oracle Java SE Support Roadmap lists Java 18 to 20 as non-LTS releases whose Premier Support ended between September 2022 and September 2023. It says a previous non-LTS release is superseded once a new feature release is made available.",
   "replacement": "Java 25 (LTS) or later",
+  "deadline": "2023-09-19",
   "sources": [
     {
       "title": "Oracle Java SE Support Roadmap",
       "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "archivedAt": "2026-10-17"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "archivedAt": "2026-11-27"
     },
     {
-      "title": "Eclipse Temurin support",
-      "url": "https://adoptium.net/support/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-      "archivedAt": "2026-10-17"
+      "title": "JDK 19 general availability",
+      "url": "https://openjdk.org/projects/jdk/19/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260804122639/https://openjdk.org/projects/jdk/19/",
+      "archivedAt": "2026-08-04"
+    },
+    {
+      "title": "JDK 20 general availability",
+      "url": "https://openjdk.org/projects/jdk/20/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261021085510/https://openjdk.org/projects/jdk/20/",
+      "archivedAt": "2026-10-21"
+    },
+    {
+      "title": "JDK 21 general availability",
+      "url": "https://openjdk.org/projects/jdk/21/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261120223003/https://openjdk.org/projects/jdk/21/",
+      "archivedAt": "2026-11-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

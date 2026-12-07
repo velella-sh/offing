@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.highlight.js.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/highlight.js",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "highlight.js majors 1 are deprecated",
+  "summary": "Version no longer supported. Upgrade to @latest",
+  "sources": [
+    {
+      "title": "highlight.js on npm",
+      "url": "https://www.npmjs.com/package/highlight.js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260915140729/https://www.npmjs.com/package/highlight.js",
+      "archivedAt": "2026-09-15"
+    },
+    {
+      "title": "highlight.js registry metadata",
+      "url": "https://registry.npmjs.org/highlight.js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260516013252/https://registry.npmjs.org/highlight.js",
+      "archivedAt": "2026-05-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

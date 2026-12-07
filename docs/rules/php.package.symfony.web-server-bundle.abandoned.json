@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.web-server-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/web-server-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/web-server-bundle is abandoned",
+  "summary": "Packagist marks symfony/web-server-bundle as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "symfony/web-server-bundle on Packagist",
+      "url": "https://packagist.org/packages/symfony/web-server-bundle",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260629163717/https://packagist.org/packages/symfony/web-server-bundle",
+      "archivedAt": "2026-06-29"
+    },
+    {
+      "title": "symfony/web-server-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/web-server-bundle.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

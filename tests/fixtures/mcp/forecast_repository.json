@@ -18,7 +18,7 @@
         "to": 3,
         "until": "2025-12-01",
         "label": "0-3 months",
-        "total": 3,
+        "total": 11,
         "affecting": 0,
         "events": []
       },
@@ -27,7 +27,7 @@
         "to": 6,
         "until": "2026-03-01",
         "label": "3-6 months",
-        "total": 2,
+        "total": 3,
         "affecting": 0,
         "events": []
       },
@@ -36,7 +36,7 @@
         "to": 12,
         "until": "2026-09-01",
         "label": "6-12 months",
-        "total": 4,
+        "total": 12,
         "affecting": 1,
         "events": [
           {
@@ -59,8 +59,76 @@
     ],
     "groups": [
       {
+        "month": "2025-09",
+        "events": [
+          {
+            "date": "2025-09-15",
+            "ruleId": "python.package.pyinj.archived",
+            "ecosystem": "python",
+            "title": "pyinj is archived on PyPI",
+            "severity": "medium",
+            "source": "https://pypi.org/project/pyinj/",
+            "findings": []
+          }
+        ]
+      },
+      {
         "month": "2025-10",
         "events": [
+          {
+            "date": "2025-10-07",
+            "ruleId": "python.symbol.sysconfig.expand-makefile-vars",
+            "ecosystem": "python",
+            "title": "Sysconfig.expand_makefile_vars is deprecated",
+            "severity": "low",
+            "source": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
+            "findings": []
+          },
+          {
+            "date": "2025-10-15",
+            "ruleId": "nodejs.symbol.assert.calltracker",
+            "ecosystem": "nodejs",
+            "title": "Assert.CallTracker has been removed",
+            "severity": "high",
+            "source": "https://nodejs.org/api/deprecations.html",
+            "findings": []
+          },
+          {
+            "date": "2025-10-15",
+            "ruleId": "nodejs.symbol.crypto.rsa-pss-options",
+            "ecosystem": "nodejs",
+            "title": "The hash and mgf1Hash options of RSA-PSS key generation have been removed",
+            "severity": "high",
+            "source": "https://nodejs.org/api/deprecations.html",
+            "findings": []
+          },
+          {
+            "date": "2025-10-15",
+            "ruleId": "nodejs.symbol.fs.access-constants",
+            "ecosystem": "nodejs",
+            "title": "Fs.F_OK, fs.R_OK, fs.W_OK and fs.X_OK have been removed",
+            "severity": "high",
+            "source": "https://nodejs.org/api/deprecations.html",
+            "findings": []
+          },
+          {
+            "date": "2025-10-15",
+            "ruleId": "nodejs.symbol.fs.rmdir-recursive",
+            "ecosystem": "nodejs",
+            "title": "The recursive option of fs.rmdir has been removed",
+            "severity": "high",
+            "source": "https://nodejs.org/api/deprecations.html",
+            "findings": []
+          },
+          {
+            "date": "2025-10-15",
+            "ruleId": "nodejs.symbol.slowbuffer",
+            "ecosystem": "nodejs",
+            "title": "SlowBuffer has been removed",
+            "severity": "high",
+            "source": "https://nodejs.org/api/deprecations.html",
+            "findings": []
+          },
           {
             "date": "2025-10-26",
             "ruleId": "npm.package.next.14.support-end",
@@ -91,88 +159,44 @@
         ]
       },
       {
-        "month": "2025-12",
+        "month": "2025-11",
         "events": [
           {
-            "date": "2025-12-03",
-            "ruleId": "python.package.django-5.1.eol",
-            "ecosystem": "python",
-            "title": "Django 5.1 is end-of-life",
+            "date": "2025-11-21",
+            "ruleId": "npm.package.angular.core.v18-and-older.end-of-support",
+            "ecosystem": "npm",
+            "title": "@angular/core v18 and older are no longer supported",
             "severity": "high",
-            "source": "https://www.djangoproject.com/download/#supported-versions",
-            "findings": []
-          },
-          {
-            "date": "2025-12-03",
-            "ruleId": "python.package.django.end-of-active-support-5.2",
-            "ecosystem": "python",
-            "title": "Django 5.2 LTS mainstream support ended",
-            "severity": "medium",
-            "source": "https://www.djangoproject.com/download/#supported-versions",
-            "findings": []
-          }
-        ]
-      },
-      {
-        "month": "2026-04",
-        "events": [
-          {
-            "date": "2026-04-07",
-            "ruleId": "python.package.django-4.2.eol",
-            "ecosystem": "python",
-            "title": "Django 4.2 LTS is end-of-life",
-            "severity": "high",
-            "source": "https://www.djangoproject.com/download/#supported-versions",
-            "findings": []
-          },
-          {
-            "date": "2026-04-30",
-            "ruleId": "nodejs.runtime.eol-20",
-            "ecosystem": "nodejs",
-            "title": "Node.js 20 is end-of-life",
-            "severity": "high",
-            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-            "findings": [
-              {
-                "id": "nodejs.runtime.eol-20:.github/workflows/ci.yml:7",
-                "path": ".github/workflows/ci.yml",
-                "line": 7
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "month": "2026-06",
-        "events": [
-          {
-            "date": "2026-06-01",
-            "ruleId": "nodejs.runtime.eol-25",
-            "ecosystem": "nodejs",
-            "title": "Node.js 25 is end-of-life",
-            "severity": "high",
-            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-            "findings": []
-          }
-        ]
-      },
-      {
-        "month": "2026-08",
-        "events": [
-          {
-            "date": "2026-08-04",
-            "ruleId": "python.package.django.end-of-active-support-6.0",
-            "ecosystem": "python",
-            "title": "Django 6.0 mainstream support ended",
-            "severity": "medium",
-            "source": "https://www.djangoproject.com/download/#supported-versions",
+            "source": "https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md",
             "findings": []
           }
         ]
       }
     ],
     "affecting": 1,
-    "total": 9,
-    "noData": []
+    "total": 26,
+    "noData": [],
+    "more": {
+      "truncated": true,
+      "hint": "The complete forecast: offing forecast <path> --months <n> --as-of <date> --json.",
+      "omitted": [
+        {
+          "path": "groups",
+          "shown": 3,
+          "total": 9
+        },
+        {
+          "path": "groups[].events",
+          "shown": 11,
+          "total": 26
+        },
+        {
+          "path": "groups[].events[].findings",
+          "shown": 0,
+          "total": 1
+        }
+      ],
+      "estimatedTokens": 1895
+    }
   }
 }

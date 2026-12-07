@@ -1,12 +1,12 @@
 ---
 title: "Xcode 15 through 25 are not accepted for App Store uploads — dates, impact, migration"
-description: "Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26."
+description: "App Store Connect required Xcode 16 or later from April 24, 2025 and requires Xcode 26 or later with the applicable platform SDK from April 28, 2026."
 layout: doc
 permalink: "/rules/swift.xcode.app-store-15-through-25.html"
 canonical_url: "https://velella.sh/offing/rules/swift.xcode.app-store-15-through-25.html"
 image: "/assets/og/swift.xcode.app-store-15-through-25.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/swift.xcode.app-store-15-through-25.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/xcode
 ```
 
-Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26.
+App Store Connect required Xcode 16 or later from April 24, 2025 and requires Xcode 26 or later with the applicable platform SDK from April 28, 2026.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,14 @@ Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcod
 | Date from the source | 2026-04-28 |
 | Replacement | Xcode 26 or later |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `swift.xcode.app-store-15-through-25` |
 
 ## Sources
 
-- [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-11-28)
+- [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-12-05)
+- [Get ready with the latest beta releases — Xcode 16 App Store submission requirement](https://developer.apple.com/news/?id=9s0rgdy9) (accessed 2026-12-05)
 
 ## Migration
 
@@ -72,6 +73,9 @@ The `swift` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../CO
 ### Same ecosystem
 
 - [iOS and iPadOS app targets below iOS 13 are not accepted for App Store uploads](swift.app-store.ios-below-13.html)
+- [iOS 17 SDK is not accepted for App Store uploads](swift.app-store.ios-sdk-17.html)
+- [iOS 18 through 25 SDKs are not accepted for App Store uploads](swift.app-store.ios-sdk-18-through-25.html)
+- [iOS SDK older than 17 is not accepted for App Store uploads](swift.app-store.ios-sdk-below-17.html)
 
 
 ## Data
@@ -88,9 +92,9 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
       "url": "https://velella.sh/offing/rules/swift.xcode.app-store-15-through-25.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/swift.xcode.app-store-15-through-25.html",
       "headline": "Xcode 15 through 25 are not accepted for App Store uploads — dates, impact, migration",
-      "description": "Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26.",
+      "description": "App Store Connect required Xcode 16 or later from April 24, 2025 and requires Xcode 26 or later with the applicable platform SDK from April 28, 2026.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "swift",
@@ -106,6 +110,11 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
           "@type": "CreativeWork",
           "name": "SDK minimum requirements — App Store upcoming requirements (Xcode 26)",
           "url": "https://developer.apple.com/news/upcoming-requirements/?id=04282026a"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Get ready with the latest beta releases — Xcode 16 App Store submission requirement",
+          "url": "https://developer.apple.com/news/?id=9s0rgdy9"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/swift.json",

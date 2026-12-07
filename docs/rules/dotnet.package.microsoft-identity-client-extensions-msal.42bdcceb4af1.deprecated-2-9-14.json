@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Client.Extensions.Msal",
+  "affectedVersions": "vers:nuget/>=2.9.14|<=4.61.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Client.Extensions.Msal is deprecated on NuGet",
+  "summary": "NuGet marks 60 listed stable version(s) of Microsoft.Identity.Client.Extensions.Msal as deprecated (reasons: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client. See https://aka.ms/msal/LTS for details.\"",
+  "replacement": "Microsoft.Identity.Client",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Client.Extensions.Msal NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/1.0.3-preview/2.25.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.extensions.msal.json"
+    },
+    {
+      "title": "Microsoft.Identity.Client.Extensions.Msal NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/2.25.2/4.74.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.extensions.msal.json"
+    },
+    {
+      "title": "Microsoft.Identity.Client NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

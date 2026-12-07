@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.microcosm.cc.bluemonday.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/microcosm-cc/bluemonday",
+  "affectedVersions": "vers:golang/>=v1.0.0|<=v1.0.25",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/microcosm-cc/bluemonday versions retracted by its author",
+  "summary": "v1.0.0 through v1.0.25: Retract older versions as only latest is to be depended upon.",
+  "sources": [
+    {
+      "title": "github.com/microcosm-cc/bluemonday v1.0.27 go.mod",
+      "url": "https://proxy.golang.org/github.com/microcosm-cc/bluemonday/@v/v1.0.27.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/microcosm-cc/bluemonday/10b8ac69db438c65c6d5469bb3c345aaa81f18d9/go.mod",
+      "archivedAt": "2024-07-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

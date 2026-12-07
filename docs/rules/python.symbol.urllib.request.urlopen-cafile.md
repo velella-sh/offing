@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.urllib.request.urlopen-cafile.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.urllib.request.urlopen-cafile.html"
 image: "/assets/og/python.symbol.urllib.request.urlopen-cafile.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.urllib.request.urlopen-cafile.json"
 ---
 
 # The cafile, capath and cadefault parameters of urllib.request.urlopen have been removed
 
-**Removed.** The source gives no day. Replacement: the context parameter with an ssl.SSLContext. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
+**Removed** as of 2024-10-07. Replacement: the context parameter with an ssl.SSLContext. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.13 removed the cafile, capath and cadefault parameters of urllib.reques
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-07 |
 | Replacement | the context parameter with an ssl.SSLContext |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.urllib.request.urlopen-cafile` |
 
 ## Sources
 
-- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-10-21)
+- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-12-06)
+- [CPython 3.13 removal entry for urlopen TLS parameters](https://github.com/python/cpython/blob/2587b9f64eefde803a5e0b050171ad5f6654f31b/Misc/NEWS.d/next/Library/2023-06-06-16-00-03.gh-issue-105382.A1LgzA.rst) (accessed 2026-12-05)
+- [PEP 719 release schedule](https://peps.python.org/pep-0719/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "The cafile, capath and cadefault parameters of urllib.request.urlopen have been removed — dates, impact, migration",
       "description": "Python 3.13 removed the cafile, capath and cadefault parameters of urllib.request.urlopen, so using it raises an error.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython 3.13 removal entry for urlopen TLS parameters",
+          "url": "https://github.com/python/cpython/blob/2587b9f64eefde803a5e0b050171ad5f6654f31b/Misc/NEWS.d/next/Library/2023-06-06-16-00-03.gh-issue-105382.A1LgzA.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
+            "text": "Removed as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
           }
         },
         {

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.redis.eol-8.8",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/redis",
+  "affectedVersions": "vers:semver/>=8.8.0|<8.9.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Redis image release line 8.8 reaches end of life on 2027-01-29",
+  "summary": "The Redis Open Source version management page lists January 29, 2027 as the EOL date for Redis 8.8. Official redis image tags follow these release lines.",
+  "deadline": "2027-01-29",
+  "sources": [
+    {
+      "title": "Redis Open Source supported versions",
+      "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "archivedAt": "2026-10-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

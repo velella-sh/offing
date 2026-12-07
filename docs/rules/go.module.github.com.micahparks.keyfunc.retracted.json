@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.micahparks.keyfunc.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/micahparks/keyfunc",
+  "affectedVersions": "vers:golang/v1.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/MicahParks/keyfunc versions retracted by its author",
+  "summary": "v1.3.0: Contains a bug in ResponseExtractorStatusOK where the *http.Response body is not closed. https://github.com/MicahParks/keyfunc/issues/51.",
+  "sources": [
+    {
+      "title": "github.com/MicahParks/keyfunc v1.9.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!micah!parks/keyfunc/@v/v1.9.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/MicahParks/keyfunc/f76c64fa36d9b7e4a96547313dcb651d54aa006b/go.mod",
+      "archivedAt": "2022-12-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

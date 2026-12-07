@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.opentracing.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/opentracing",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "opentracing is archived on PyPI",
+  "summary": "PyPI marks opentracing as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "opentracing on PyPI",
+      "url": "https://pypi.org/project/opentracing/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194808id_/https://pypi.org/project/opentracing/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "opentracing project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/opentracing/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195131id_/https://pypi.org/simple/opentracing/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Project status markers (PEP 792)",
+      "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

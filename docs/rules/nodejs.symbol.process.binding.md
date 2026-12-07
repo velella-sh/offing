@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.process.binding.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.process.binding.html"
 image: "/assets/og/nodejs.symbol.process.binding.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.process.binding.json"
 ---
 
 # process.binding is deprecated
 
-**Deprecated.** The source gives no day. Replacement: The public API that replaces the binding in use; the entry names no single replacement. Source: [Node.js deprecations: DEP0111 process.binding](https://nodejs.org/api/deprecations.html).
+**Deprecated** as of 2018-08-15. Replacement: The public API that replaces the binding in use; the entry names no single replacement. Source: [Node.js deprecations: DEP0111 process.binding](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Node.js documents process.binding() as for internal use only and deprecates it (
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=10.9.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2018-08-15 |
 | Replacement | The public API that replaces the binding in use; the entry names no single replacement |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.process.binding` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0111 process.binding](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0111 process.binding](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js release index](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "process.binding is deprecated — dates, impact, migration",
       "description": "Node.js documents process.binding() as for internal use only and deprecates it (DEP0111, documentation-only since v10.9.0); it is unavailable when the permission model is enabled.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "nodejs",
@@ -121,6 +122,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0111 process.binding",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=10.9.0. Source: Node.js deprecations: DEP0111 process.binding (https://nodejs.org/api/deprecations.html)."
+            "text": "Deprecated as of 2018-08-15. Affected versions: vers:semver/>=10.9.0. Source: Node.js deprecations: DEP0111 process.binding (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nlog-config.79e381d142bc.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NLog.Config",
+  "affectedVersions": "vers:nuget/>=2.0.0.2000|<=4.7.15",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NLog.Config is deprecated on NuGet",
+  "summary": "NuGet marks 80 listed stable version(s) of NLog.Config as deprecated (reasons: Other). The publisher's message: \"NLog.Config nuget-package will no longer be released. Reason: NLog.Config-nuget-package stopped working properly when Microsoft refactored the nuget-package-system to support <packagereference>. Microsoft disabled the ability for a nuget-package to inject a default NLog.config into the project directory when one didn’t exist. Instead it became overwrite always, so when deploying an application with dependency on NLog.config-nuget-package, then it would unexpectedly reset the NLog.config. See also NLog 5.0 - List of major changes: https://nlog-project.org/2021/08/25/nlog-5-0-preview1-ready.html\"",
+  "replacement": "Remove the package and add NLog.config to the application manually.",
+  "sources": [
+    {
+      "title": "NLog.Config NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nlog.config/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nlog.config.json"
+    },
+    {
+      "title": "NLog 5.0 migration guidance",
+      "url": "https://nlog-project.org/2021/08/25/nlog-5-0-preview1-ready.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260312005153/https://nlog-project.org/2021/08/25/nlog-5-0-preview1-ready.html",
+      "archivedAt": "2026-03-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.ipaddr.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.ipaddr.deprecated.html"
 image: "/assets/og/python.package.ipaddr.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.ipaddr.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The project states that ipaddr was superseded by the Python standard-library ipa
 | Date from the source | The source gives no day |
 | Replacement | ipaddress |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.ipaddr.deprecated` |
 
 ## Sources
 
-- [ipaddr supersession notice](https://pypi.org/project/ipaddr/) (accessed 2026-10-16)
+- [ipaddr supersession notice](https://pypi.org/project/ipaddr/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "ipaddr is superseded — dates, impact, migration",
       "description": "The project states that ipaddr was superseded by the Python standard-library ipaddress module and its Python 2 backport.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

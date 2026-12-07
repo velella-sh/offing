@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.Reactive.Providers",
+  "affectedVersions": "vers:nuget/6.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.Reactive.Providers is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of System.Reactive.Providers as deprecated (reasons: Legacy). The publisher's message: \"System.Reactive.Providers was once the home of Rx.NET's support for IQueryable<T>. This functionality has been built directly into the main System.Reactive package for many years.\"",
+  "sources": [
+    {
+      "title": "System.Reactive.Providers NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.reactive.providers/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.reactive.providers.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

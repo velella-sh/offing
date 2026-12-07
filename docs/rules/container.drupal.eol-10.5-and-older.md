@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.drupal.eol-10.5-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.drupal.eol-10.5-and-older.html"
 image: "/assets/og/container.drupal.eol-10.5-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.drupal.eol-10.5-and-older.json"
 ---
 
@@ -34,14 +34,15 @@ These Drupal release lines no longer receive security fixes from the vendor: the
 | Date from the source | 2026-07-01 |
 | Replacement | A drupal image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.drupal.eol-10.5-and-older` |
 
 ## Sources
 
-- [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) (accessed 2026-11-28)
+- [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) (accessed 2026-12-05)
 - [Docker Official Image tags for drupal](https://github.com/docker-library/official-images/blob/master/library/drupal) (accessed 2026-11-28)
+- [Drupal core 11.4.0 release record](https://www.drupal.org/project/drupal/releases/11.4.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -94,7 +95,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Drupal image release lines 10.5 and older are end-of-life — dates, impact, migration",
       "description": "These Drupal release lines no longer receive security fixes from the vendor: the core release schedule ends security support for 10.5 when 11.4 is released, in the week of 2026-06-29, and lists 10.6…",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -115,6 +116,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Docker Official Image tags for drupal",
           "url": "https://github.com/docker-library/official-images/blob/master/library/drupal"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Drupal core 11.4.0 release record",
+          "url": "https://www.drupal.org/project/drupal/releases/11.4.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

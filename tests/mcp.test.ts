@@ -176,7 +176,7 @@ test("local MCP server exposes the complete scan-to-verification workflow", asyn
 
     const noData = await client.request("tools/call", {
       name: "check_dependency",
-      arguments: { purl: "pkg:npm/express" },
+      arguments: { purl: "pkg:npm/offing-no-review-fixture" },
     });
     assert.equal((noData.structuredContent as { status: string }).status, "no-data");
 
@@ -555,7 +555,7 @@ test("every tool advertises an outputSchema, and its structured content validate
       ["create_migration_context", { finding_id: findingId, repository_path: root }],
       ["verify_migration", { finding_id: findingId, repository_path: root }],
       ["check_dependency", { purl: "pkg:npm/request@2.88.2" }],
-      ["check_dependency", { purl: "pkg:npm/express" }],
+      ["check_dependency", { purl: "pkg:npm/offing-no-review-fixture" }],
       ["check_upgrade", { path: root, target: "php@8.4" }],
       ["check_snippet", { path: "Dockerfile", content: "FROM node:16\n" }],
       [
@@ -629,7 +629,7 @@ test("check_dependency answers with the replacement first and the status second"
 
     const unknown = await client.request("tools/call", {
       name: "check_dependency",
-      arguments: { purl: "pkg:npm/express" },
+      arguments: { purl: "pkg:npm/offing-no-review-fixture" },
     });
     const noData = unknown.structuredContent as Record<string, unknown>;
     assert.equal(Object.keys(noData)[0], "status", "no replacement is known, so the status leads");

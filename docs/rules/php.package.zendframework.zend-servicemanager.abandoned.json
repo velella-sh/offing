@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-servicemanager.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-servicemanager",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-servicemanager is abandoned",
+  "summary": "Packagist marks zendframework/zend-servicemanager as abandoned and no longer maintained, and the author suggests using laminas/laminas-servicemanager instead.",
+  "replacement": "laminas/laminas-servicemanager",
+  "sources": [
+    {
+      "title": "zendframework/zend-servicemanager on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-servicemanager",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260518010145/https://packagist.org/packages/zendframework/zend-servicemanager",
+      "archivedAt": "2026-05-18"
+    },
+    {
+      "title": "zendframework/zend-servicemanager Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-servicemanager.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

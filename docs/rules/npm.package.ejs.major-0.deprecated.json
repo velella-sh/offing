@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.ejs.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/ejs",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ejs majors 0–1 are deprecated",
+  "summary": "Critical security bugs fixed in 2.5.5",
+  "sources": [
+    {
+      "title": "ejs on npm",
+      "url": "https://www.npmjs.com/package/ejs",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250814011049/https://www.npmjs.com/package/ejs",
+      "archivedAt": "2025-08-14"
+    },
+    {
+      "title": "ejs registry metadata",
+      "url": "https://registry.npmjs.org/ejs",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260815011617/https://registry.npmjs.org/ejs",
+      "archivedAt": "2026-08-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

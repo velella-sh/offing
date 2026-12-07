@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.swiftmailer-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/swiftmailer-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/swiftmailer-bundle is abandoned",
+  "summary": "Packagist marks symfony/swiftmailer-bundle as abandoned and no longer maintained, and the author suggests using symfony/mailer instead.",
+  "replacement": "symfony/mailer",
+  "sources": [
+    {
+      "title": "symfony/swiftmailer-bundle on Packagist",
+      "url": "https://packagist.org/packages/symfony/swiftmailer-bundle",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260613181109/https://packagist.org/packages/symfony/swiftmailer-bundle",
+      "archivedAt": "2026-06-13"
+    },
+    {
+      "title": "symfony/swiftmailer-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/swiftmailer-bundle.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

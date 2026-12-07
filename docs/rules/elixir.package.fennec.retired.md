@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/elixir.package.fennec.retired.html"
 canonical_url: "https://velella.sh/offing/rules/elixir.package.fennec.retired.html"
 image: "/assets/og/elixir.package.fennec.retired.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/elixir.package.fennec.retired.json"
 ---
 
@@ -34,14 +34,14 @@ Hex marks every published fennec release as retired with reason renamed, and the
 | Date from the source | The source gives no day |
 | Replacement | mongooseice |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `elixir.package.fennec.retired` |
 
 ## Sources
 
-- [fennec on Hex](https://hex.pm/packages/fennec) (accessed 2026-11-28)
-- [mongooseice on Hex](https://hex.pm/packages/mongooseice) (accessed 2026-11-28)
+- [fennec on Hex](https://hex.pm/packages/fennec) (accessed 2026-12-06)
+- [mongooseice on Hex](https://hex.pm/packages/mongooseice) (accessed 2026-12-06)
 
 ## Migration
 
@@ -68,6 +68,8 @@ The `elixir` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Same ecosystem
 
+- [Erlang/OTP 23 no longer receives security updates](elixir.erlang.eol-23.html)
+- [Erlang/OTP 24 no longer receives security updates](elixir.erlang.eol-24.html)
 - [Erlang/OTP 25 no longer receives security updates](elixir.erlang.eol-25.html)
 - [Erlang/OTP 26 no longer receives security updates](elixir.erlang.eol-26.html)
 - [Elixir 1.14 no longer receives security updates](elixir.runtime.eol-1.14.html)
@@ -90,7 +92,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "headline": "fennec is retired on Hex — dates, impact, migration",
       "description": "Hex marks every published fennec release as retired with reason renamed, and the retirement message says the package was renamed to mongooseice.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "elixir",

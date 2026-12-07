@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.formidable.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/formidable",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "formidable majors 0–1 are deprecated",
+  "summary": "Please upgrade to latest, formidable@v2 or formidable@v3! Check these notes: https://bit.ly/2ZEqIau",
+  "sources": [
+    {
+      "title": "formidable on npm",
+      "url": "https://www.npmjs.com/package/formidable",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250814011041/https://www.npmjs.com/package/formidable",
+      "archivedAt": "2025-08-14"
+    },
+    {
+      "title": "formidable registry metadata",
+      "url": "https://registry.npmjs.org/formidable",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260630060708/https://registry.npmjs.org/formidable",
+      "archivedAt": "2026-06-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

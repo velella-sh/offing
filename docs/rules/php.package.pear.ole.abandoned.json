@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.pear.ole.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/pear/ole",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "pear/ole is abandoned",
+  "summary": "Packagist marks pear/ole as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "pear/ole on Packagist",
+      "url": "https://packagist.org/packages/pear/ole",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010802/https://packagist.org/packages/pear/ole",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "pear/ole Composer metadata",
+      "url": "https://repo.packagist.org/p2/pear/ole.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010827/https://repo.packagist.org/p2/pear/ole.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

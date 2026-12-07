@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.modernc.org.libc.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/modernc.org/libc",
+  "affectedVersions": "vers:golang/v1.43.0|v1.67.5|v1.74.2|v1.74.3|v1.77.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "modernc.org/libc versions retracted by its author",
+  "summary": "v1.43.0: no rationale in go.mod. v1.67.5: no rationale in go.mod. v1.74.2: freeaddrinfo leaks a locked ___lock entry; deadlocks name resolution, fixed in v1.74.4. v1.74.3: freeaddrinfo leaks a locked ___lock entry; deadlocks name resolution, fixed in v1.74.4. v1.77.0: Xnanf calls itself on linux; nan() and strtod or scanf of \"nan\" crash with a stack overflow.",
+  "sources": [
+    {
+      "title": "modernc.org/libc v1.83.0 go.mod",
+      "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://gitlab.com/cznic/libc/-/raw/2faa45385b87104f2a3a1c380238246eb0ac7915/go.mod",
+      "archivedAt": "2026-12-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

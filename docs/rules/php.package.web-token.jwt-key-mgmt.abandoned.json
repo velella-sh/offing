@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.web-token.jwt-key-mgmt.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/web-token/jwt-key-mgmt",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "web-token/jwt-key-mgmt is abandoned",
+  "summary": "Packagist marks web-token/jwt-key-mgmt as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "replacement": "web-token/jwt-library",
+  "sources": [
+    {
+      "title": "web-token/jwt-key-mgmt on Packagist",
+      "url": "https://packagist.org/packages/web-token/jwt-key-mgmt",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260608181834/https://packagist.org/packages/web-token/jwt-key-mgmt",
+      "archivedAt": "2026-06-08"
+    },
+    {
+      "title": "web-token/jwt-key-mgmt Composer metadata",
+      "url": "https://repo.packagist.org/p2/web-token/jwt-key-mgmt.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

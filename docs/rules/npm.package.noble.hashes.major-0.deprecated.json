@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.noble.hashes.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40noble/hashes",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@noble/hashes majors 0 are deprecated",
+  "summary": "Upgrade to v1.0.0 or higher for audited package",
+  "sources": [
+    {
+      "title": "@noble/hashes on npm",
+      "url": "https://www.npmjs.com/package/@noble/hashes",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123757/https://www.npmjs.com/package/@noble/hashes",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@noble/hashes registry metadata",
+      "url": "https://registry.npmjs.org/@noble%2fhashes",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

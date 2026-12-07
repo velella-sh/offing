@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.storybook.addon-actions.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40storybook/addon-actions",
+  "affectedVersions": "vers:npm/>=3.0.0|<6.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@storybook/addon-actions majors 3–5 are deprecated",
+  "summary": "SECURITY: Upgrade to v6.5 or above",
+  "sources": [
+    {
+      "title": "@storybook/addon-actions on npm",
+      "url": "https://www.npmjs.com/package/@storybook/addon-actions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423164705/https://www.npmjs.com/package/@storybook/addon-actions",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@storybook/addon-actions registry metadata",
+      "url": "https://registry.npmjs.org/@storybook%2faddon-actions",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

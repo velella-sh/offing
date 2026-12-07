@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenTelemetry.Exporter.Jaeger",
+  "affectedVersions": "vers:nuget/>=1.0.1|<=1.5.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenTelemetry.Exporter.Jaeger is deprecated on NuGet",
+  "summary": "NuGet marks 9 listed stable version(s) of OpenTelemetry.Exporter.Jaeger as deprecated (reasons: Legacy). The publisher's message: \"Jaeger backends have added native support for ingesting traces in OTLP format. Please go through their doc for more details: https://www.jaegertracing.io/docs/1.48/apis/#opentelemetry-protocol-stable You could refer to this example on how to send traces to Jaeger using OTLP Exporter: https://github.com/open-telemetry/opentelemetry-dotnet/tree/e330e57b04fa3e51fe5d63b52bfff891fb5b7961/docs/trace/getting-started-jaeger\"",
+  "replacement": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+  "sources": [
+    {
+      "title": "OpenTelemetry.Exporter.Jaeger NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.jaeger/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.jaeger.json"
+    },
+    {
+      "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.trpc.react-query.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40trpc/react-query",
+  "affectedVersions": "vers:npm/11.28.6|11.29.0|11.29.1|11.29.2|11.29.3|11.29.4|11.29.5|11.29.6|11.29.7|11.29.8|11.29.9|11.29.10|11.29.11|11.29.12|11.30.0|11.30.1|11.30.2|11.30.3|11.30.4|11.31.0|11.31.1|11.31.2|11.31.3|11.31.4|11.31.5|11.31.6|11.31.7|11.31.8|11.32.0|11.32.1|11.32.2|11.33.0|11.34.0|11.35.0|11.35.1|11.35.2|11.36.0|11.36.1|11.36.2|11.36.3|11.36.4|11.36.5|11.36.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@trpc/react-query is deprecated",
+  "summary": "@trpc/react-query only gets bug fixes and will be removed in the next major version of tRPC. Use @trpc/tanstack-react-query instead: https://trpc.io/docs/client/tanstack-react-query/migrating",
+  "replacement": "@trpc/tanstack-react-query",
+  "sources": [
+    {
+      "title": "@trpc/react-query on npm",
+      "url": "https://www.npmjs.com/package/@trpc/react-query",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250808184616/https://www.npmjs.com/package/@trpc/react-query",
+      "archivedAt": "2025-08-08"
+    },
+    {
+      "title": "@trpc/react-query registry metadata",
+      "url": "https://registry.npmjs.org/@trpc%2freact-query",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

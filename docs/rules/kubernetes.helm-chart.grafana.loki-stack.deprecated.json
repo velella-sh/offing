@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.grafana.loki-stack.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/grafana/loki-stack",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "grafana/loki-stack Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (2.10.3) deprecated.",
+  "sources": [
+    {
+      "title": "grafana Helm chart index",
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "grafana/loki-stack on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/grafana/loki-stack",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261105061227id_/https://artifacthub.io/packages/helm/grafana/loki-stack",
+      "archivedAt": "2026-11-05"
+    },
+    {
+      "title": "Grafana publisher index at the verified commit",
+      "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+      "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+      "archivedAt": "2026-12-03",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

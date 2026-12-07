@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.jdk.scheduled-end-of-support-27.html"
 canonical_url: "https://velella.sh/offing/rules/java.jdk.scheduled-end-of-support-27.html"
 image: "/assets/og/java.jdk.scheduled-end-of-support-27.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/java.jdk.scheduled-end-of-support-27.json"
 ---
 
 # Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027
 
-**Scheduled end of life** as of 2027-03-31. Replacement: Java 25 (LTS) or later. Source: [Eclipse Temurin support](https://adoptium.net/support/).
+**Scheduled end of life** as of 2027-03-31. Replacement: Java 28 after it reaches Temurin general availability. Check project compatibility before moving to Java 25 LTS.. Source: [Eclipse Temurin support](https://adoptium.net/support/).
 
 Check a version:
 
@@ -32,15 +32,15 @@ The Eclipse Temurin support page lists Java 27 End of Availability as March 2027
 | Component | `pkg:generic/java` |
 | Affected versions | `vers:semver/>=27.0.0\|<28.0.0` |
 | Date from the source | 2027-03-31 |
-| Replacement | Java 25 (LTS) or later |
+| Replacement | Java 28 after it reaches Temurin general availability. Check project compatibility before moving to Java 25 LTS. |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-05-14 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `java.jdk.scheduled-end-of-support-27` |
 
 ## Sources
 
-- [Eclipse Temurin support](https://adoptium.net/support/) (accessed 2026-11-15)
+- [Eclipse Temurin support](https://adoptium.net/support/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -52,7 +52,7 @@ The Eclipse Temurin support page lists Java 27 End of Availability as March 2027
 
 **Steps**
 
-1. **Move the reported declaration to a supported JDK.** Change the reported version to a long-term-support release (see the replacement) in the build file or the version pin file.
+1. **Move the reported declaration to a supported JDK.** Update the build file or version pin to a newer Temurin JDK once generally available. Check compatibility before choosing Java 25 LTS, which is an older feature release.
 2. **Align the other JDK declarations.** Update every other pom.xml, Gradle toolchain, `.java-version`, `.sdkmanrc`, `.tool-versions`, CI JDK setup, and container base image that names the old release, so the repository agrees.
 
 **Verification**
@@ -77,13 +77,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
-- [mysql\:mysql-connector-java has moved to com.mysql\:mysql-connector-j](java.maven.mysql.mysql-connector-java.relocated.html)
-- [org.hibernate\:hibernate-entitymanager has moved to org.hibernate.orm\:hibernate-entitymanager](java.maven.org.hibernate.hibernate-entitymanager.relocated.html)
-- [org.slf4j\:slf4j-log4j12 has moved to org.slf4j\:slf4j-reload4j](java.maven.org.slf4j.slf4j-log4j12.relocated.html)
-- [Spring Boot 3.1 open-source support ended on 2024-06-30](java.maven.spring-boot.end-of-support-3.1.html)
-- [Spring Boot 1.5 commercial support ends on 2020-11-30](java.maven.spring-boot.extended-support-1.5.html)
-- [Spring Boot 2.0 commercial support ends on 2020-06-30](java.maven.spring-boot.extended-support-2.0.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data
@@ -102,7 +102,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 — dates, impact, migration",
       "description": "The Eclipse Temurin support page lists Java 27 End of Availability as March 2027 (month precision; no day-of-month is published).",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "java",
@@ -145,7 +145,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What replaces pkg:generic/java?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Java 25 (LTS) or later"
+            "text": "Java 28 after it reaches Temurin general availability. Check project compatibility before moving to Java 25 LTS."
           }
         },
         {

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NuGet.Versioning",
+  "affectedVersions": "vers:nuget/>=1.0.7|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NuGet.Versioning is deprecated on NuGet",
+  "summary": "NuGet marks 15 listed stable version(s) of NuGet.Versioning as deprecated (reasons: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
+  "sources": [
+    {
+      "title": "NuGet.Versioning NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/0.1.0-alpha/4.8.0-rtm.5362.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.versioning.json"
+    },
+    {
+      "title": "NuGet.Versioning NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.3-rc.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.versioning.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

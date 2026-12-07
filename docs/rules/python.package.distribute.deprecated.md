@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.distribute.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.distribute.deprecated.html"
 image: "/assets/og/python.package.distribute.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.distribute.deprecated.json"
 ---
 
 # distribute is deprecated
 
-**Deprecated.** The source gives no day. Replacement: setuptools. Source: [Distribute deprecation notice](https://pypi.org/project/distribute/).
+**Deprecated** as of 2013-07-05. Replacement: setuptools. Source: [Distribute deprecation notice](https://pypi.org/project/distribute/).
 
 Check a version:
 
@@ -31,16 +31,18 @@ The project describes Distribute as a deprecated Setuptools fork whose code was 
 | Ecosystem | `python` |
 | Component | `pkg:pypi/distribute` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2013-07-05 |
 | Replacement | setuptools |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.distribute.deprecated` |
 
 ## Sources
 
 - [Distribute deprecation notice](https://pypi.org/project/distribute/) (accessed 2026-10-16)
+- [Setuptools merge history](https://setuptools.pypa.io/en/latest/history.html) (accessed 2026-12-05)
+- [PyPI Distribute 0.7.3](https://pypi.org/pypi/distribute/0.7.3/json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -92,7 +94,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "distribute is deprecated — dates, impact, migration",
       "description": "The project describes Distribute as a deprecated Setuptools fork whose code was merged back into Setuptools.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -108,6 +110,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Distribute deprecation notice",
           "url": "https://pypi.org/project/distribute/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Setuptools merge history",
+          "url": "https://setuptools.pypa.io/en/latest/history.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PyPI Distribute 0.7.3",
+          "url": "https://pypi.org/pypi/distribute/0.7.3/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -127,7 +139,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/distribute?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: Distribute deprecation notice (https://pypi.org/project/distribute/)."
+            "text": "Deprecated as of 2013-07-05. Affected versions: vers:pypi/*. Source: Distribute deprecation notice (https://pypi.org/project/distribute/)."
           }
         },
         {

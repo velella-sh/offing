@@ -14,27 +14,37 @@
     {
       "title": "End of life for Actions Node16",
       "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "archivedAt": "2026-02-13"
     },
     {
       "title": "actions/add-to-project v0.0.1 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v0.0.1/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/89cc223d97b334440ee14529f45a244674ca7df1/action.yml",
+      "archivedAt": "2022-03-24"
     },
     {
       "title": "actions/add-to-project v0.5.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v0.5.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/31b3f3ccdc584546fc445612dec3f38ff5edb41c/action.yml",
+      "archivedAt": "2023-04-03"
     },
     {
       "title": "actions/add-to-project v0.6.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/0609a2702eefb44781da00f8e04901d6e5cd2b92/action.yml",
+      "archivedAt": "2024-02-14"
     },
     {
       "title": "actions/add-to-project v2.0.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd/action.yml",
+      "archivedAt": "2026-05-01"
     }
   ],
   "provenance": {

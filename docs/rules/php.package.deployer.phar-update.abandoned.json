@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.deployer.phar-update.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/deployer/phar-update",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "deployer/phar-update is abandoned",
+  "summary": "Packagist marks deployer/phar-update as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "deployer/phar-update on Packagist",
+      "url": "https://packagist.org/packages/deployer/phar-update",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234814/https://packagist.org/packages/deployer/phar-update",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "deployer/phar-update Composer metadata",
+      "url": "https://repo.packagist.org/p2/deployer/phar-update.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234836/https://repo.packagist.org/p2/deployer/phar-update.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

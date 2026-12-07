@@ -69,6 +69,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Other versions of this product
 
+- [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 
 ### Same ecosystem

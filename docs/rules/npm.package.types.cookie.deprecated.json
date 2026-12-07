@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.cookie.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/cookie",
+  "affectedVersions": "vers:npm/1.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/cookie is deprecated",
+  "summary": "This is a stub types definition. cookie provides its own type definitions, so you do not need this installed.",
+  "replacement": "cookie",
+  "sources": [
+    {
+      "title": "@types/cookie on npm",
+      "url": "https://www.npmjs.com/package/@types/cookie",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250622054407/https://www.npmjs.com/package/@types/cookie",
+      "archivedAt": "2025-06-22"
+    },
+    {
+      "title": "@types/cookie registry metadata",
+      "url": "https://registry.npmjs.org/@types%2fcookie",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230403095610/https://registry.npmjs.org/@types%2fcookie",
+      "archivedAt": "2023-04-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/github-actions.workflow-command.set-output.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.workflow-command.set-output.html"
 image: "/assets/og/github-actions.workflow-command.set-output.svg"
-review_date: "2026-11-05"
-last_modified_at: "2026-11-05"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/github-actions.workflow-command.set-output.json"
 ---
 
 # Deprecated GitHub Actions :\:set-output command
 
-**Deprecated.** The source gives no day. Replacement: $GITHUB_OUTPUT. Source: [GitHub Actions: Deprecating save-state and set-output commands](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/).
+**Deprecated** as of 2022-10-11. Replacement: $GITHUB_OUTPUT. Source: [GitHub Actions workflow command deprecation announcement](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ GitHub deprecated the :\:set-output workflow command. Append to the GITHUB_OUTPU
 | Ecosystem | `github-actions` |
 | Component | `pkg:generic/github-actions/set-output` |
 | Affected versions | `vers:semver/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2022-10-11 |
 | Replacement | $GITHUB_OUTPUT |
 | Evidence last seen | 2026-11-05 |
-| Reviewed | 2026-11-05 by arminazimi |
-| Review due | 2027-11-05 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `github-actions.workflow-command.set-output` |
 
 ## Sources
 
-- [GitHub Actions: Deprecating save-state and set-output commands](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/) (accessed 2026-11-05)
+- [GitHub Actions workflow command deprecation announcement](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/) (accessed 2026-12-06)
+- [Workflow commands for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) (accessed 2026-12-06)
 
 ## Migration
 
@@ -69,10 +70,10 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 - [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
 - [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
 - [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
-- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
-- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
-- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
-- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
+- [8398a7/action-slack is archived](github-actions.archived.8398a7.action-slack.html)
+- [actions-rs/cargo is archived](github-actions.archived.actions-rs.cargo.html)
+- [actions-rs/grcov is archived](github-actions.archived.actions-rs.grcov.html)
+- [actions-rs/toolchain is archived](github-actions.archived.actions-rs.toolchain.html)
 
 
 ## Data
@@ -91,7 +92,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "headline": "Deprecated GitHub Actions ::set-output command — dates, impact, migration",
       "description": "GitHub deprecated the ::set-output workflow command. Append to the GITHUB_OUTPUT environment file instead.",
       "inLanguage": "en",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "github-actions",
@@ -105,8 +106,13 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "GitHub Actions: Deprecating save-state and set-output commands",
+          "name": "GitHub Actions workflow command deprecation announcement",
           "url": "https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Workflow commands for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",
@@ -126,7 +132,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "name": "What is the lifecycle status of pkg:generic/github-actions/set-output?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/*. Source: GitHub Actions: Deprecating save-state and set-output commands (https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/)."
+            "text": "Deprecated as of 2022-10-11. Affected versions: vers:semver/*. Source: GitHub Actions workflow command deprecation announcement (https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/)."
           }
         },
         {

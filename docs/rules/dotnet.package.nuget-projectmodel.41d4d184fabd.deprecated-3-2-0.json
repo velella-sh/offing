@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nuget-projectmodel.41d4d184fabd.deprecated-3-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NuGet.ProjectModel",
+  "affectedVersions": "vers:nuget/>=3.2.0|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NuGet.ProjectModel is deprecated on NuGet",
+  "summary": "NuGet marks 14 listed stable version(s) of NuGet.ProjectModel as deprecated (reasons: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
+  "sources": [
+    {
+      "title": "NuGet.ProjectModel NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.projectmodel/page/3.2.0/5.0.0-rtm.5867.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.projectmodel.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

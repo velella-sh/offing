@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.constructs.deprecated-4-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Constructs",
+  "affectedVersions": "vers:nuget/>=4.0.0|<=7.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Constructs is deprecated on NuGet",
+  "summary": "NuGet marks 5 listed stable version(s) of Constructs as deprecated (reasons: Other). The publisher's message: \"Accidentally released. Please use the 3.x version line\"",
+  "replacement": "Constructs",
+  "sources": [
+    {
+      "title": "Constructs NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/constructs/page/3.4.320/10.0.28.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/constructs.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

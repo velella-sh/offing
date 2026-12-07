@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charmbracelet.glamour.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charmbracelet/glamour",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charmbracelet/glamour is deprecated",
+  "summary": "The latest github.com/charmbracelet/glamour module declares: \"use charm.land/glamour/v2 instead.\"",
+  "replacement": "charm.land/glamour/v2",
+  "sources": [
+    {
+      "title": "github.com/charmbracelet/glamour v1.0.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/charmbracelet/glamour/@v/v1.0.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/glamour/0b66fdb18a10afc150017aed7cfa2d817d017d29/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

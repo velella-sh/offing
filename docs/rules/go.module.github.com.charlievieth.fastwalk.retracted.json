@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charlievieth.fastwalk.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charlievieth/fastwalk",
+  "affectedVersions": "vers:golang/v1.0.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charlievieth/fastwalk versions retracted by its author",
+  "summary": "v1.0.7: Build broken on Go 1.20.",
+  "sources": [
+    {
+      "title": "github.com/charlievieth/fastwalk v1.0.14 go.mod",
+      "url": "https://proxy.golang.org/github.com/charlievieth/fastwalk/@v/v1.0.14.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charlievieth/fastwalk/d0efdb677b7d530787d199a02cb29bee285179ff/go.mod",
+      "archivedAt": "2025-09-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

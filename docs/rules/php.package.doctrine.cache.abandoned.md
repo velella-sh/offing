@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/php.package.doctrine.cache.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.doctrine.cache.abandoned.html"
 image: "/assets/og/php.package.doctrine.cache.abandoned.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/php.package.doctrine.cache.abandoned.json"
 ---
 
 # doctrine/cache is abandoned
 
-**Deprecated.** The source gives no day. Source: [doctrine/cache on Packagist](https://packagist.org/packages/doctrine/cache).
+**Deprecated.** The source gives no day. Replacement: Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter.. Source: [doctrine/cache on Packagist](https://packagist.org/packages/doctrine/cache).
 
 Check a version:
 
@@ -32,15 +32,17 @@ Packagist marks doctrine/cache as abandoned and no longer maintained.
 | Component | `pkg:composer/doctrine/cache` |
 | Affected versions | `vers:composer/*` |
 | Date from the source | The source gives no day |
+| Replacement | Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter. |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-01-18 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `php.package.doctrine.cache.abandoned` |
 
 ## Sources
 
-- [doctrine/cache on Packagist](https://packagist.org/packages/doctrine/cache) (accessed 2026-10-20)
-- [doctrine/cache Composer metadata](https://repo.packagist.org/p2/doctrine/cache.json) (accessed 2026-10-20)
+- [doctrine/cache on Packagist](https://packagist.org/packages/doctrine/cache) (accessed 2026-12-05)
+- [doctrine/cache Composer metadata](https://repo.packagist.org/p2/doctrine/cache.json) (accessed 2026-12-05)
+- [Doctrine Cache deprecation notice](https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index) (accessed 2026-12-05)
 
 ## Migration
 
@@ -66,14 +68,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [Laravel 10 is no longer supported](php.package.laravel.framework-10.end-of-support.html)
-- [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
-- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
-- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
-- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
-- [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
-- [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data
@@ -92,7 +94,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "doctrine/cache is abandoned — dates, impact, migration",
       "description": "Packagist marks doctrine/cache as abandoned and no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "php",
@@ -113,6 +115,11 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "doctrine/cache Composer metadata",
           "url": "https://repo.packagist.org/p2/doctrine/cache.json"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Doctrine Cache deprecation notice",
+          "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/php.json",
@@ -133,6 +140,14 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated. The source gives no day. Affected versions: vers:composer/*. Source: doctrine/cache on Packagist (https://packagist.org/packages/doctrine/cache)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:composer/doctrine/cache?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter."
           }
         },
         {

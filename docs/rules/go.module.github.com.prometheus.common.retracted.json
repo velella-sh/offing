@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.prometheus.common.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/prometheus/common",
+  "affectedVersions": "vers:golang/v0.50.0|v1.0.0|v1.1.0|v1.2.0|v1.2.1|v1.3.0|v1.4.0|v1.4.1|v1.5.0|v1.5.1|v1.6.0|v1.7.0|v1.7.1|v1.8.0|v1.9.0|v1.10.0|v1.11.0|v1.11.1|v1.12.0|v1.12.1|v1.12.2|v1.13.0|v1.13.1|v1.14.0|v1.15.0|v1.15.1|v1.16.0|v1.17.0|v1.18.0|v1.19.0|v1.19.1|v1.20.0|v1.20.1|v1.20.2|v1.20.3|v1.20.99",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/prometheus/common versions retracted by its author",
+  "summary": "v1.20.99: This tag is needed to retract accidental tags below, but is retracted directly.. v1.20.3: Tags pushed accidentally, see https://github.com/prometheus/common/issues/831. v1.20.3: no rationale in go.mod. v1.20.2: no rationale in go.mod. v1.20.1: no rationale in go.mod. v1.20.0: no rationale in go.mod. v1.19.1: no rationale in go.mod. v1.19.0: no rationale in go.mod. v1.18.0: no rationale in go.mod. v1.17.0: no rationale in go.mod. v1.16.0: no rationale in go.mod. v1.15.1: no rationale in go.mod. v1.15.0: no rationale in go.mod. v1.14.0: no rationale in go.mod. v1.13.1: no rationale in go.mod. v1.13.0: no rationale in go.mod. v1.12.2: no rationale in go.mod. v1.12.1: no rationale in go.mod. v1.12.0: no rationale in go.mod. v1.11.1: no rationale in go.mod. v1.11.0: no rationale in go.mod. v1.10.0: no rationale in go.mod. v1.9.0: no rationale in go.mod. v1.8.0: no rationale in go.mod. v1.7.1: no rationale in go.mod. v1.7.0: no rationale in go.mod. v1.6.0: no rationale in go.mod. v1.5.1: no rationale in go.mod. v1.5.0: no rationale in go.mod. v1.4.1: no rationale in go.mod. v1.4.0: no rationale in go.mod. v1.3.0: no rationale in go.mod. v1.2.1: no rationale in go.mod. v1.2.0: no rationale in go.mod. v1.1.0: no rationale in go.mod. v1.0.0: no rationale in go.mod. v0.50.0: Critical bug in counter suffixes, please read issue https://github.com/prometheus/common/issues/605.",
+  "sources": [
+    {
+      "title": "github.com/prometheus/common v0.74.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/prometheus/common/@v/v0.74.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/prometheus/common/261004127306ec7d79df97ee04ab87e894502d4b/go.mod",
+      "archivedAt": "2026-11-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

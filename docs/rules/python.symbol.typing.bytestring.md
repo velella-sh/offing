@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.typing.bytestring.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.typing.bytestring.html"
 image: "/assets/og/python.symbol.typing.bytestring.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.typing.bytestring.json"
 ---
 
 # Typing.ByteString is deprecated
 
-**Deprecated.** The source gives no day. Replacement: collections.abc.Buffer, or an explicit union. Source: [Python deprecations: pending removal in 3.17](https://docs.python.org/3/deprecations/pending-removal-in-3.17.html).
+**Deprecated** as of 2020-10-05. Replacement: collections.abc.Buffer, or an explicit union. Source: [Python deprecations: pending removal in 3.17](https://docs.python.org/3/deprecations/pending-removal-in-3.17.html).
 
 Check a version:
 
@@ -31,16 +31,19 @@ Python 3.9 deprecates typing.ByteString, to be removed in Python 3.17.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.9` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-10-05 |
 | Replacement | collections.abc.Buffer, or an explicit union |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.typing.bytestring` |
 
 ## Sources
 
-- [Python deprecations: pending removal in 3.17](https://docs.python.org/3/deprecations/pending-removal-in-3.17.html) (accessed 2026-10-21)
+- [Python deprecations: pending removal in 3.17](https://docs.python.org/3/deprecations/pending-removal-in-3.17.html) (accessed 2026-12-06)
+- [CPython release entry confirms typing.ByteString deprecation and planned removal](https://github.com/python/cpython/blob/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst) (accessed 2026-12-05)
+- [Python 3.9 typing module](https://docs.python.org/3.9/library/typing.html) (accessed 2026-12-05)
+- [PEP 596 release schedule](https://peps.python.org/pep-0596/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +108,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Typing.ByteString is deprecated — dates, impact, migration",
       "description": "Python 3.9 deprecates typing.ByteString, to be removed in Python 3.17.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -121,6 +124,21 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Python deprecations: pending removal in 3.17",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.17.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython release entry confirms typing.ByteString deprecation and planned removal",
+          "url": "https://github.com/python/cpython/blob/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Python 3.9 typing module",
+          "url": "https://docs.python.org/3.9/library/typing.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 596 release schedule",
+          "url": "https://peps.python.org/pep-0596/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +158,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.9. Source: Python deprecations: pending removal in 3.17 (https://docs.python.org/3/deprecations/pending-removal-in-3.17.html)."
+            "text": "Deprecated as of 2020-10-05. Affected versions: vers:pypi/>=3.9. Source: Python deprecations: pending removal in 3.17 (https://docs.python.org/3/deprecations/pending-removal-in-3.17.html)."
           }
         },
         {

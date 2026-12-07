@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.grafana.loki-distributed.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/grafana/loki-distributed",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "grafana/loki-distributed Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (0.80.6) deprecated.",
+  "sources": [
+    {
+      "title": "grafana Helm chart index",
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "grafana/loki-distributed on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/grafana/loki-distributed",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20220430174751id_/https://artifacthub.io/packages/helm/grafana/loki-distributed",
+      "archivedAt": "2022-04-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

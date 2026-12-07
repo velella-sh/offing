@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.dbup.deprecated-4-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/dbup",
+  "affectedVersions": "vers:nuget/>=4.0.0|<=4.6.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "dbup is deprecated on NuGet",
+  "summary": "NuGet marks 9 listed stable version(s) of dbup as deprecated (reasons: Other). The publisher's message: \"This package has been renamed to dbup-sqlserver\"",
+  "replacement": "dbup-sqlserver",
+  "sources": [
+    {
+      "title": "dbup NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/dbup/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/dbup.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

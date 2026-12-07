@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.opentelemetry.instrumentation-fastify.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40opentelemetry/instrumentation-fastify",
+  "affectedVersions": "vers:npm/0.57.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@opentelemetry/instrumentation-fastify is deprecated",
+  "summary": "Deprecated in favor of @fastify/otel, maintained by the Fastify authors.",
+  "sources": [
+    {
+      "title": "@opentelemetry/instrumentation-fastify on npm",
+      "url": "https://www.npmjs.com/package/@opentelemetry/instrumentation-fastify",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123725/https://www.npmjs.com/package/@opentelemetry/instrumentation-fastify",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@opentelemetry/instrumentation-fastify registry metadata",
+      "url": "https://registry.npmjs.org/@opentelemetry%2finstrumentation-fastify",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

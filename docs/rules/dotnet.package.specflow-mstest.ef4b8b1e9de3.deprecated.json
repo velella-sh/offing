@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.specflow-mstest.ef4b8b1e9de3.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SpecFlow.MsTest",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=3.9.74",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SpecFlow.MsTest is deprecated on NuGet",
+  "summary": "NuGet marks 50 listed stable version(s) of SpecFlow.MsTest as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "SpecFlow.MsTest NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/specflow.mstest/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/specflow.mstest.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

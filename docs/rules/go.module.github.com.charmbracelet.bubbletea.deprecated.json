@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charmbracelet.bubbletea.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charmbracelet/bubbletea",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charmbracelet/bubbletea is deprecated",
+  "summary": "The latest github.com/charmbracelet/bubbletea module declares: \"use charm.land/bubbletea/v2 instead.\"",
+  "replacement": "charm.land/bubbletea/v2",
+  "sources": [
+    {
+      "title": "github.com/charmbracelet/bubbletea v1.3.11 go.mod",
+      "url": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/bubbletea/7752d97582d00ed7b7cad7b928428c125f743528/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

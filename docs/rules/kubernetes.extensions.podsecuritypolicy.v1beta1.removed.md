@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.extensions.podsecuritypolicy.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.extensions.podsecuritypolicy.v1beta1.removed.html"
 image: "/assets/og/kubernetes.extensions.podsecuritypolicy.v1beta1.removed.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.extensions.podsecuritypolicy.v1beta1.removed.json"
 ---
 
@@ -34,13 +34,13 @@ The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1
 | Date from the source | 2019-09-18 |
 | Replacement | policy/v1beta1 PodSecurityPolicy, available since v1.10 |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-10-20 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.extensions.podsecuritypolicy.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-12-06)
 - [Kubernetes 1.16: Custom Resources, Overhauled Metrics, and Volume Extensions (release announcement, 2019-09-18)](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/) (accessed 2026-10-20)
 
 ## Migration
@@ -96,7 +96,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "PodSecurityPolicy extensions/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1 API version of PodSecurityPolicy is no longer served as of v1.16, which was released on 2019-09-18.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "kubernetes",

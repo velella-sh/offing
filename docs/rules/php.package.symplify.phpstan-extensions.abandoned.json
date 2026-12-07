@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symplify.phpstan-extensions.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symplify/phpstan-extensions",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symplify/phpstan-extensions is abandoned",
+  "summary": "Packagist marks symplify/phpstan-extensions as abandoned and no longer maintained, and the author suggests using symplify/phpstan-rules instead.",
+  "replacement": "symplify/phpstan-rules",
+  "sources": [
+    {
+      "title": "symplify/phpstan-extensions on Packagist",
+      "url": "https://packagist.org/packages/symplify/phpstan-extensions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260809102215/https://packagist.org/packages/symplify/phpstan-extensions",
+      "archivedAt": "2026-08-09"
+    },
+    {
+      "title": "symplify/phpstan-extensions Composer metadata",
+      "url": "https://repo.packagist.org/p2/symplify/phpstan-extensions.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

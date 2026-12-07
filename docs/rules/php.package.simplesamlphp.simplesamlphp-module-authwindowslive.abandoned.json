@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-authwindowslive.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-authwindowslive",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-authwindowslive is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-authwindowslive as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-authwindowslive on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authwindowslive",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260310055828/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authwindowslive",
+      "archivedAt": "2026-03-10"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-authwindowslive Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-authwindowslive.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

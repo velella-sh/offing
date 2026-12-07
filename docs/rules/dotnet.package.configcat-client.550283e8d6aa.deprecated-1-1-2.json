@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/ConfigCat.Client",
+  "affectedVersions": "vers:nuget/>=1.1.2|<=3.2.28",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ConfigCat.Client is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of ConfigCat.Client as deprecated (reasons: Other). The publisher's message: \"The package versions under v4.0.36 will stop working after October 1st, 2023. Please update them to the latest.\"",
+  "replacement": "ConfigCat.Client",
+  "sources": [
+    {
+      "title": "ConfigCat.Client NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/configcat.client/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/configcat.client.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

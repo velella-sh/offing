@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.robloach.component-installer.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/robloach/component-installer",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "robloach/component-installer is abandoned",
+  "summary": "Packagist marks robloach/component-installer as abandoned and no longer maintained, and the author suggests using oomphinc/composer-installers-extender instead.",
+  "replacement": "oomphinc/composer-installers-extender",
+  "sources": [
+    {
+      "title": "robloach/component-installer on Packagist",
+      "url": "https://packagist.org/packages/robloach/component-installer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260712184322/https://packagist.org/packages/robloach/component-installer",
+      "archivedAt": "2026-07-12"
+    },
+    {
+      "title": "robloach/component-installer Composer metadata",
+      "url": "https://repo.packagist.org/p2/robloach/component-installer.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.prism-plugin-popups-unity.5b4fa846aa0d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Prism.Plugin.Popups.Unity",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=2.1.0.228",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Prism.Plugin.Popups.Unity is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of Prism.Plugin.Popups.Unity as deprecated (reasons: Legacy). The publisher's message: \"The container specific package for the Popups Plugin should not be used. You should use Prism.Plugin.Popups instead.\"",
+  "replacement": "Prism.Plugin.Popups",
+  "sources": [
+    {
+      "title": "Prism.Plugin.Popups.Unity NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/prism.plugin.popups.unity/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/prism.plugin.popups.unity.json"
+    },
+    {
+      "title": "Prism.Plugin.Popups NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/prism.plugin.popups/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/prism.plugin.popups.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

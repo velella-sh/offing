@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.sonata-project.google-authenticator.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/sonata-project/google-authenticator",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "sonata-project/google-authenticator is abandoned",
+  "summary": "Packagist marks sonata-project/google-authenticator as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "sonata-project/google-authenticator on Packagist",
+      "url": "https://packagist.org/packages/sonata-project/google-authenticator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260608110451/https://packagist.org/packages/sonata-project/google-authenticator",
+      "archivedAt": "2026-06-08"
+    },
+    {
+      "title": "sonata-project/google-authenticator Composer metadata",
+      "url": "https://repo.packagist.org/p2/sonata-project/google-authenticator.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

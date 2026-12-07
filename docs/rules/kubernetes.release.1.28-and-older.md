@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/kubernetes.release.1.28-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.release.1.28-and-older.html"
 image: "/assets/og/kubernetes.release.1.28-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.release.1.28-and-older.json"
 ---
 
 # Kubernetes 1.28 and older are end-of-life
 
-**End of life.** The source gives no day. Replacement: Kubernetes 1.34 or later. Source: [Kubernetes release history](https://kubernetes.io/releases/).
+**End of life** as of 2024-10-22. Replacement: Kubernetes 1.34 or later. Source: [Kubernetes release history](https://kubernetes.io/releases/).
 
 Check a version:
 
@@ -31,16 +31,16 @@ Every Kubernetes minor before 1.29 has passed its published end-of-life date; th
 | Ecosystem | `kubernetes` |
 | Component | `pkg:generic/kubernetes` |
 | Affected versions | `vers:semver/<1.29.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-22 |
 | Replacement | Kubernetes 1.34 or later |
 | Evidence last seen | 2026-11-01 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.release.1.28-and-older` |
 
 ## Sources
 
-- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-11-28)
+- [Kubernetes release history](https://kubernetes.io/releases/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Kubernetes 1.28 and older are end-of-life — dates, impact, migration",
       "description": "Every Kubernetes minor before 1.29 has passed its published end-of-life date; the release history page archives these lines, and the kubernetes-2 importer drafts only the five newest ended ones, so…",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "kubernetes",
@@ -141,7 +141,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:semver/\u003c1.29.0. Source: Kubernetes release history (https://kubernetes.io/releases/)."
+            "text": "End of life as of 2024-10-22. Affected versions: vers:semver/\u003c1.29.0. Source: Kubernetes release history (https://kubernetes.io/releases/)."
           }
         },
         {

@@ -87,6 +87,8 @@ test("database passes detector conformance on every fixture", async () => {
   const mysql = rules.find((item) => item.id === "database.mysql.end-of-life-5.7")!;
   const redis = rules.find((item) => item.id === "database.redis.end-of-life-7.0")!;
   const azurePostgres = rules.find((item) => item.id === "database.azure-postgresql.standard-support-ended-11-to-13")!;
+  const postgres17 = rules.find((item) => item.id === "database.postgresql.end-of-life-17")!;
+  const redis74 = rules.find((item) => item.id === "database.redis.end-of-life-7.4")!;
   const googleMysql = rules.find((item) => item.id === "database.google-cloud-sql-mysql.extended-support-5.6-to-5.7")!;
   await runDetectorConformance({
     detector: databaseDetector,
@@ -133,6 +135,23 @@ test("database passes detector conformance on every fixture", async () => {
           ),
         ],
       },
+      {
+        name: "database scheduled lifecycle dates",
+        root: await repository({
+          "compose.yaml": await readFile(resolve(fixtures, "zero/compose.yaml"), "utf8"),
+          "main.tf": await readFile(resolve(fixtures, "zero/main.tf"), "utf8"),
+        }),
+        expectedFindings: [
+          expected(postgres17, "compose.yaml", 3, `compose.yaml runs postgres:17. ${postgres17.summary}`),
+          expected(redis74, "compose.yaml", 11, `compose.yaml runs redis:7.4. ${redis74.summary}`),
+          expected(
+            postgres17,
+            "main.tf",
+            4,
+            `main.tf sets aws_db_instance.orders engine postgres 17.4. ${postgres17.summary}`,
+          ),
+        ],
+      },
     ],
     checks: [determinismCheck, evidenceCheck, boundsCheck, locationsCheck],
   });
@@ -144,14 +163,6 @@ test("database passes detector conformance on every fixture", async () => {
         root: await repository({
           "compose.yaml": await readFile(resolve(fixtures, "negative/compose.yaml"), "utf8"),
           "main.tf": await readFile(resolve(fixtures, "negative/main.tf"), "utf8"),
-        }),
-        expectedFindings: [],
-      },
-      {
-        name: "database zero",
-        root: await repository({
-          "compose.yaml": await readFile(resolve(fixtures, "zero/compose.yaml"), "utf8"),
-          "main.tf": await readFile(resolve(fixtures, "zero/main.tf"), "utf8"),
         }),
         expectedFindings: [],
       },

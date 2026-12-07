@@ -46,7 +46,9 @@ async function reactNativeRule(): Promise<RegistryV2Rule> {
   const registry = validateRegistryV2(
     JSON.parse(await readFile("node_modules/@velella/ebb/registry/npm.json", "utf8")),
   );
-  const rules = registry.rules.filter((rule) => rule.purl === "pkg:npm/react-native");
+  const rules = registry.rules.filter(
+    (rule) => rule.purl === "pkg:npm/react-native" && rule.event === "end-of-support",
+  );
   assert.deepEqual(
     rules.map((rule) => rule.id),
     [RULE_ID],
@@ -64,6 +66,7 @@ function expectedFinding(rule: RegistryV2Rule): DetectorFinding {
     confidence: "inferred-from-lock",
     location: { path: "package.json", line: 6 },
     replacement: rule.replacement!,
+    ...(rule.deadline ? { deadline: rule.deadline } : {}),
     migration: rule.migration!,
     sources: rule.sources,
     usages: [

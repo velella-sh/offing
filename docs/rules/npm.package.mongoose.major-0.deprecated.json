@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.mongoose.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/mongoose",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "mongoose majors 0–1 are deprecated",
+  "summary": "Mongoose 1.x is no longer supported",
+  "sources": [
+    {
+      "title": "mongoose on npm",
+      "url": "https://www.npmjs.com/package/mongoose",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260201064932/https://www.npmjs.com/package/mongoose",
+      "archivedAt": "2026-02-01"
+    },
+    {
+      "title": "mongoose registry metadata",
+      "url": "https://registry.npmjs.org/mongoose",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230402005913/https://registry.npmjs.org/mongoose",
+      "archivedAt": "2023-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

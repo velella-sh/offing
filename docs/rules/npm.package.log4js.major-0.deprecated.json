@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.log4js.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/log4js",
+  "affectedVersions": "vers:npm/<6.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "log4js majors 0–5 are deprecated",
+  "summary": "5.x is no longer supported. Please upgrade to 6.x or higher.",
+  "sources": [
+    {
+      "title": "log4js on npm",
+      "url": "https://www.npmjs.com/package/log4js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250806204041/https://www.npmjs.com/package/log4js",
+      "archivedAt": "2025-08-06"
+    },
+    {
+      "title": "log4js registry metadata",
+      "url": "https://registry.npmjs.org/log4js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260227021701/https://registry.npmjs.org/log4js",
+      "archivedAt": "2026-02-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

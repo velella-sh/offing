@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.gabriel.vasile.mimetype.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/gabriel-vasile/mimetype",
+  "affectedVersions": "vers:golang/v1.4.4|v1.4.14|v1.4.15",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/gabriel-vasile/mimetype versions retracted by its author",
+  "summary": "v1.4.15: v1.4.15 spends quadratic time for specially crafted CDF files. GHSA-jjmc-jx7j-hp68. v1.4.14: v1.4.14 had an int overflow causing slice index panic on 32bit arch. #829. v1.4.4: v1.4.4 had a test file detected as malicious by antivirus software. #575.",
+  "sources": [
+    {
+      "title": "github.com/gabriel-vasile/mimetype v1.4.16 go.mod",
+      "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/gabriel-vasile/mimetype/c2e13b679777049e68b44bd20009ee3b0ab5e6cb/go.mod",
+      "archivedAt": "2026-10-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

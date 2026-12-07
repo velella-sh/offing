@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.node-notifier.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/node-notifier",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "node-notifier majors 0 are deprecated",
+  "summary": "Linux support added and code-bases fixed",
+  "sources": [
+    {
+      "title": "node-notifier on npm",
+      "url": "https://www.npmjs.com/package/node-notifier",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250827074912/https://www.npmjs.com/package/node-notifier",
+      "archivedAt": "2025-08-27"
+    },
+    {
+      "title": "node-notifier registry metadata",
+      "url": "https://registry.npmjs.org/node-notifier",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250307184925/https://registry.npmjs.org/node-notifier",
+      "archivedAt": "2025-03-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-export-namespace-from.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-export-namespace-from",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-export-namespace-from is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead.",
+  "replacement": "@babel/plugin-transform-export-namespace-from",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-export-namespace-from on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250425170729/https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from",
+      "archivedAt": "2025-04-25"
+    },
+    {
+      "title": "@babel/plugin-proposal-export-namespace-from registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230403231658/https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from",
+      "archivedAt": "2023-04-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

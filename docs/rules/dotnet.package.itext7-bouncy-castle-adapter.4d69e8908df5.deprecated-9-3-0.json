@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.itext7-bouncy-castle-adapter.4d69e8908df5.deprecated-9-3-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/itext7.bouncy-castle-adapter",
+  "affectedVersions": "vers:nuget/>=9.3.0|<=9.8.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "itext7.bouncy-castle-adapter is deprecated on NuGet",
+  "summary": "NuGet marks 6 listed stable version(s) of itext7.bouncy-castle-adapter as deprecated (reasons: Other). The publisher's message: \"We have renamed the package itext7.* to itext.*\"",
+  "replacement": "itext.bouncy-castle-adapter",
+  "sources": [
+    {
+      "title": "itext7.bouncy-castle-adapter NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/itext7.bouncy-castle-adapter/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/itext7.bouncy-castle-adapter.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

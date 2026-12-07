@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/swift.app-store.ios-below-13.html"
 canonical_url: "https://velella.sh/offing/rules/swift.app-store.ios-below-13.html"
 image: "/assets/og/swift.app-store.ios-below-13.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/swift.app-store.ios-below-13.json"
 ---
 
@@ -34,13 +34,13 @@ Since September 9, 2026, iOS and iPadOS apps uploaded to App Store Connect must 
 | Date from the source | 2026-09-09 |
 | Replacement | iOS 13 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `swift.app-store.ios-below-13` |
 
 ## Sources
 
-- [iOS and iPadOS minimum system requirements — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=0992026a) (accessed 2026-11-28)
+- [iOS and iPadOS minimum system requirements — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=0992026a) (accessed 2026-12-06)
 
 ## Migration
 
@@ -67,6 +67,9 @@ The `swift` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../CO
 
 ### Same ecosystem
 
+- [iOS 17 SDK is not accepted for App Store uploads](swift.app-store.ios-sdk-17.html)
+- [iOS 18 through 25 SDKs are not accepted for App Store uploads](swift.app-store.ios-sdk-18-through-25.html)
+- [iOS SDK older than 17 is not accepted for App Store uploads](swift.app-store.ios-sdk-below-17.html)
 - [Xcode 15 through 25 are not accepted for App Store uploads](swift.xcode.app-store-15-through-25.html)
 - [Xcode older than 15 is not accepted for App Store uploads](swift.xcode.app-store-below-15.html)
 
@@ -87,7 +90,7 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
       "headline": "iOS and iPadOS app targets below iOS 13 are not accepted for App Store uploads — dates, impact, migration",
       "description": "Since September 9, 2026, iOS and iPadOS apps uploaded to App Store Connect must target iOS 13 or later.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "swift",

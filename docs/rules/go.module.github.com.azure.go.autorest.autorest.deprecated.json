@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.go.autorest.autorest.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/go-autorest/autorest",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/go-autorest/autorest is deprecated",
+  "summary": "The latest github.com/Azure/go-autorest/autorest module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azcore instead.\"",
+  "replacement": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+  "sources": [
+    {
+      "title": "github.com/Azure/go-autorest/autorest v0.11.30 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/@v/v0.11.30.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/33e12ab7683c1c236a863ccfbfdd78c626f7fe28/autorest/go.mod",
+      "archivedAt": "2025-01-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

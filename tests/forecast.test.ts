@@ -174,8 +174,8 @@ test("offing forecast reports Node.js 22 reaching end of life, for a fixed date"
   assert.ok(json.affecting >= 1);
   assert.equal(await run("--json"), await run("--json"));
 
-  const sixMonths = JSON.parse(await run("--months", "6", "--json")) as { groups: Array<{ month: string }> };
-  assert.ok(!sixMonths.groups.some((group) => group.month === "2027-04"));
+  const sixMonths = JSON.parse(await run("--months", "6", "--json")) as Pick<RepositoryForecast, "groups">;
+  assert.ok(!sixMonths.groups.flatMap(({ events }) => events).some(({ ruleId }) => ruleId === "nodejs.runtime.eol-22"));
   assert.match(await run(), /^Weather: clear\n[\s\S]*3-6 months[\s\S]*2027-04-30[^\n]*\n {4}package\.json:1/m);
 });
 
@@ -206,7 +206,7 @@ test("acc-predicted-eol preserves released Ebb estimates and groups them without
     writeFile(join(root, "go.mod"), "module example.com/forecast\n\ngo 1.26.0\n"),
     writeFile(join(root, "go.work"), "go 1.26.0\n"),
     writeFile(join(root, ".ruby-version"), "3.4.0\n"),
-    writeFile(join(root, "rust-toolchain.toml"), '[toolchain]\nchannel = "1.100.0"\n'),
+    writeFile(join(root, "rust-toolchain.toml"), '[toolchain]\nchannel = "1.100.1"\n'),
   ]);
 
   const args = ["forecast", root, "--as-of", "2026-12-01", "--data-version", "bundled"];

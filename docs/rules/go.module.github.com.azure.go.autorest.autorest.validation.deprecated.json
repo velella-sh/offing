@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.go.autorest.autorest.validation.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/go-autorest/autorest/validation",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/go-autorest/autorest/validation is deprecated",
+  "summary": "The latest github.com/Azure/go-autorest/autorest/validation module declares: \"this module has been deprecated and is no longer supported.\"",
+  "sources": [
+    {
+      "title": "github.com/Azure/go-autorest/autorest/validation v0.3.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/validation/@v/v0.3.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/33e12ab7683c1c236a863ccfbfdd78c626f7fe28/autorest/validation/go.mod",
+      "archivedAt": "2025-01-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

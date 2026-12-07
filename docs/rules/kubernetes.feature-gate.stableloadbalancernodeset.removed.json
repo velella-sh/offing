@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.feature-gate.stableloadbalancernodeset.removed",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/kubernetes/feature-gate/StableLoadBalancerNodeSet",
+  "affectedVersions": "vers:semver/>=1.32.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "StableLoadBalancerNodeSet feature gate was removed",
+  "summary": "Kubernetes 1.32 no longer recognizes the StableLoadBalancerNodeSet feature gate. Passing it to a component's feature-gates option fails startup. The graduated feature is always enabled.",
+  "deadline": "2024-12-11",
+  "sources": [
+    {
+      "title": "Removed Kubernetes feature gates",
+      "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261023091207id_/https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "archivedAt": "2026-10-23"
+    },
+    {
+      "title": "StableLoadBalancerNodeSet pinned website front matter",
+      "url": "https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/StableLoadBalancerNodeSet.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/kubernetes/website/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/StableLoadBalancerNodeSet.md",
+      "archivedAt": "2026-12-04"
+    },
+    {
+      "title": "Kubernetes 1.32 release announcement",
+      "url": "https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260917111651id_/https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/",
+      "archivedAt": "2026-09-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

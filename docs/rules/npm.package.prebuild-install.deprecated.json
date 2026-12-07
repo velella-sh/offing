@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.prebuild-install.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/prebuild-install",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "prebuild-install is deprecated",
+  "summary": "No longer maintained. Please contact the author of the relevant native addon; alternatives are available.",
+  "sources": [
+    {
+      "title": "prebuild-install on npm",
+      "url": "https://www.npmjs.com/package/prebuild-install",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260522034810/https://www.npmjs.com/package/prebuild-install",
+      "archivedAt": "2026-05-22"
+    },
+    {
+      "title": "prebuild-install registry metadata",
+      "url": "https://registry.npmjs.org/prebuild-install",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260301151809/https://registry.npmjs.org/prebuild-install",
+      "archivedAt": "2026-03-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

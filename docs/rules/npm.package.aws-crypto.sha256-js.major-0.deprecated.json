@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.aws-crypto.sha256-js.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40aws-crypto/sha256-js",
+  "affectedVersions": "vers:npm/!=0.1.0-preview.1|!=0.1.0-preview.2|!=0.1.0-preview.3|!=0.1.0-preview.4|<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@aws-crypto/sha256-js majors 0 are deprecated",
+  "summary": "Depended on 0.1.0 versions of sdk package versions that were never published",
+  "sources": [
+    {
+      "title": "@aws-crypto/sha256-js on npm",
+      "url": "https://www.npmjs.com/package/@aws-crypto/sha256-js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423124258/https://www.npmjs.com/package/@aws-crypto/sha256-js",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@aws-crypto/sha256-js registry metadata",
+      "url": "https://registry.npmjs.org/@aws-crypto%2fsha256-js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317110112/https://registry.npmjs.org/@aws-crypto%2fsha256-js",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

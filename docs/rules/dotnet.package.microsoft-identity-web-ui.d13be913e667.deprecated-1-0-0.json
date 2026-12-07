@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-web-ui.d13be913e667.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Web.UI",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=2.21.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Web.UI is deprecated on NuGet",
+  "summary": "NuGet marks 91 listed stable version(s) of Microsoft.Identity.Web.UI as deprecated (reasons: Legacy). The publisher's message: \"Move to Microsoft.Identity.Web.* latest. See https://aka.ms/IdWeb/LTS for details.\"",
+  "replacement": "Microsoft.Identity.Web.UI",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Web.UI NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/0.1.0-preview/1.25.6.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
+    },
+    {
+      "title": "Microsoft.Identity.Web.UI NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/1.25.7/3.6.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-extensions-azure.24d0a5329142.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Extensions.Azure",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.13.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Extensions.Azure is deprecated on NuGet",
+  "summary": "NuGet marks 23 listed stable version(s) of Microsoft.Extensions.Azure as deprecated (reasons: Other). The publisher's message: \"This version takes a dependency on a deprecated version of Azure.Identity.\"",
+  "sources": [
+    {
+      "title": "Microsoft.Extensions.Azure NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.azure/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.azure.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

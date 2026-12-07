@@ -1,18 +1,18 @@
 ---
 title: "App Service Python stacks older than 3.10 are past end of life — dates, impact, migration"
-description: "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…"
+description: "Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01."
 layout: doc
 permalink: "/rules/serverless.azure-app-service.python-below-3-10.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.python-below-3-10.html"
 image: "/assets/og/serverless.azure-app-service.python-below-3-10.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/serverless.azure-app-service.python-below-3-10.json"
 ---
 
 # App Service Python stacks older than 3.10 are past end of life
 
-**End of life** as of 2025-10-31. Replacement: App Service Python 3.11 or later. Source: [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy).
+**End of life** as of 2025-10-01. Replacement: App Service Python 3.11 or later. Source: [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/azure-app-service/python
 ```
 
-Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. Python 3.9 and every earlier release reached end of life upstream on or before 2025-10-31, so a PYTHON|3.9 or older app runs an unpatched runtime.
+Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01. It says apps can still run after their runtime reaches the end of support, when security patches and related support end.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,17 +31,18 @@ Azure App Service follows the community support timeline for each language stack
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/azure-app-service/python` |
 | Affected versions | `vers:semver/<3.10.0` |
-| Date from the source | 2025-10-31 |
+| Date from the source | 2025-10-01 |
 | Replacement | App Service Python 3.11 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.python-below-3-10` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
-- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-11-28)
+- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-12-05)
+- [Microsoft lifecycle retirement dates for 2024](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024) (accessed 2026-12-05)
+- [Azure end-of-life service inventory](https://raw.githubusercontent.com/Azure/EOL/main/service_list.json) (accessed 2026-12-05)
 - [Azure App Service Python runtime example](https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service) (accessed 2026-11-28)
 
 ## Migration
@@ -98,9 +99,9 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "url": "https://velella.sh/offing/rules/serverless.azure-app-service.python-below-3-10.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/serverless.azure-app-service.python-below-3-10.html",
       "headline": "App Service Python stacks older than 3.10 are past end of life — dates, impact, migration",
-      "description": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…",
+      "description": "Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -119,8 +120,13 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
         },
         {
           "@type": "CreativeWork",
-          "name": "Status of Python versions",
-          "url": "https://devguide.python.org/versions/"
+          "name": "Microsoft lifecycle retirement dates for 2024",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure end-of-life service inventory",
+          "url": "https://raw.githubusercontent.com/Azure/EOL/main/service_list.json"
         },
         {
           "@type": "CreativeWork",
@@ -145,7 +151,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/azure-app-service/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2025-10-31. Affected versions: vers:semver/\u003c3.10.0. Source: Language Runtime Support Policy - Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/language-support-policy)."
+            "text": "End of life as of 2025-10-01. Affected versions: vers:semver/\u003c3.10.0. Source: Language Runtime Support Policy - Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/language-support-policy)."
           }
         },
         {

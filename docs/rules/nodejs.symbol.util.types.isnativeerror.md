@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.util.types.isnativeerror.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.util.types.isnativeerror.html"
 image: "/assets/og/nodejs.symbol.util.types.isnativeerror.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.util.types.isnativeerror.json"
 ---
 
 # Util.types.isNativeError is deprecated
 
-**Deprecated.** The source gives no day. Replacement: Error.isError(). Source: [Node.js deprecations: DEP0197](https://nodejs.org/api/deprecations.html).
+**Deprecated** as of 2025-06-09. Replacement: Error.isError(). Source: [Node.js deprecations: DEP0197](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Node.js deprecates util.types.isNativeError (DEP0197: documentation-only since v
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=24.2.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2025-06-09 |
 | Replacement | Error.isError() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.util.types.isnativeerror` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0197](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0197](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js release index](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Util.types.isNativeError is deprecated — dates, impact, migration",
       "description": "Node.js deprecates util.types.isNativeError (DEP0197: documentation-only since v24.2.0).",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "nodejs",
@@ -121,6 +122,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0197",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=24.2.0. Source: Node.js deprecations: DEP0197 (https://nodejs.org/api/deprecations.html)."
+            "text": "Deprecated as of 2025-06-09. Affected versions: vers:semver/>=24.2.0. Source: Node.js deprecations: DEP0197 (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

@@ -9,19 +9,34 @@
   "title": "distribute is deprecated",
   "summary": "The project describes Distribute as a deprecated Setuptools fork whose code was merged back into Setuptools.",
   "replacement": "setuptools",
+  "deadline": "2013-07-05",
   "sources": [
     {
       "title": "Distribute deprecation notice",
       "url": "https://pypi.org/project/distribute/",
       "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/distribute/",
-      "archivedAt": "2026-10-16"
+      "archiveUrl": "https://web.archive.org/web/20261108081620/https://pypi.org/project/distribute/",
+      "archivedAt": "2026-11-08"
+    },
+    {
+      "title": "Setuptools merge history",
+      "url": "https://setuptools.pypa.io/en/latest/history.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261105164024/https://setuptools.pypa.io/en/latest/history.html",
+      "archivedAt": "2026-11-05"
+    },
+    {
+      "title": "PyPI Distribute 0.7.3",
+      "url": "https://pypi.org/pypi/distribute/0.7.3/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241017113030/https://pypi.org/pypi/distribute/0.7.3/json",
+      "archivedAt": "2024-10-17"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

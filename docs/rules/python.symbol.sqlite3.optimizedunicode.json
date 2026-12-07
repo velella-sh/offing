@@ -9,19 +9,34 @@
   "title": "Sqlite3.OptimizedUnicode has been removed",
   "summary": "Python 3.12 removed sqlite3.OptimizedUnicode, so using it raises an error.",
   "replacement": "str, which is also the default",
+  "deadline": "2023-10-02",
   "sources": [
     {
       "title": "What's New in Python 3.12",
       "url": "https://docs.python.org/3/whatsnew/3.12.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.12.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+      "archivedAt": "2023-10-02"
+    },
+    {
+      "title": "CPython removal of deprecated sqlite3 features",
+      "url": "https://github.com/python/cpython/blob/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+      "archivedAt": "2022-05-16"
+    },
+    {
+      "title": "PEP 693 release schedule",
+      "url": "https://peps.python.org/pep-0693/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

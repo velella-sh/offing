@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.clickhouse.eol-26.2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.clickhouse.eol-26.2-and-older.html"
 image: "/assets/og/container.clickhouse.eol-26.2-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.clickhouse.eol-26.2-and-older.json"
 ---
 
@@ -34,13 +34,13 @@ These ClickHouse release lines are listed as not supported with security updates
 | Date from the source | The source gives no day |
 | Replacement | A clickhouse image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.clickhouse.eol-26.2-and-older` |
 
 ## Sources
 
-- [ClickHouse security policy: supported versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) (accessed 2026-11-28)
+- [ClickHouse security policy: supported versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) (accessed 2026-12-06)
 - [Docker Official Image tags for clickhouse](https://github.com/docker-library/official-images/blob/master/library/clickhouse) (accessed 2026-11-28)
 
 ## Migration
@@ -75,7 +75,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
 - [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
-- [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
+- [Debian 13 image long-term support ends on 2030-06-30](container.debian.eol-13.html)
 
 
 ## Data
@@ -94,7 +94,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "ClickHouse image release lines 26.2 and older are end-of-life — dates, impact, migration",
       "description": "These ClickHouse release lines are listed as not supported with security updates in the vendor's security policy; 26.3 is the oldest line it still supports.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "container",

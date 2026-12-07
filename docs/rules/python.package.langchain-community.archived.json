@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.langchain-community.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/langchain-community",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "langchain-community is archived on PyPI",
+  "summary": "PyPI marks langchain-community as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "langchain-community project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/langchain-community/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709220342/https://pypi.org/simple/langchain-community/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

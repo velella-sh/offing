@@ -82,7 +82,7 @@ test("scoring the committed seed outputs yields exact, deterministic counts", as
   expectFinding("plain/k8s-cronjob-nightly", 1, ["kubernetes.batch.cronjob.v1beta1.removed"]);
   expectFinding("plain/manifest-package-json-cli", 1, ["npm.package.request.deprecated"]);
   expectFinding("plain/terraform-lambda-api", 1, ["serverless.aws-lambda.nodejs14.x"]);
-  expectFinding("plain/terraform-eks-cluster", 1, ["terraform.eks.end-of-life-1.30-and-older"]);
+  expectFinding("plain/terraform-eks-cluster", 1, ["kubernetes.amazon-eks.1-30-and-older"]);
   expectFinding("plain/python-dates-utcnow", 0, []);
   expectFinding("plain/node-crypto-cipher", 0, []);
 

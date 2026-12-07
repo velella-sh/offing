@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.yaml.in.yaml.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.yaml.in/yaml/v2",
+  "affectedVersions": "vers:golang/>=v2.0.0|<=v2.4.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.yaml.in/yaml/v2 versions retracted by its author",
+  "summary": "v2.0.0 through v2.4.0: these tags come from gopkg.in/yaml.v2 they cannot be installed from go.yaml.in/yaml/v2 as it doesn't match so they are invalid and are retracted. v2.4.1 is the first one with go.yaml.in/yaml/v2 module..",
+  "sources": [
+    {
+      "title": "go.yaml.in/yaml/v2 v2.4.5 go.mod",
+      "url": "https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/yaml/go-yaml/a3edb83100f24a0091d92d57ce83b02988f5709b/go.mod",
+      "archivedAt": "2026-11-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

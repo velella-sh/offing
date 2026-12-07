@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.playwright.test.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40playwright/test",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@playwright/test majors 0 are deprecated",
+  "summary": "Please update to the latest version of Playwright to test up-to-date browsers.",
+  "sources": [
+    {
+      "title": "@playwright/test on npm",
+      "url": "https://www.npmjs.com/package/@playwright/test",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123702/https://www.npmjs.com/package/@playwright/test",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@playwright/test registry metadata",
+      "url": "https://registry.npmjs.org/@playwright%2ftest",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

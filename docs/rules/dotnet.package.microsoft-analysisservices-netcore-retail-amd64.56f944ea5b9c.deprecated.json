@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-analysisservices-netcore-retail-amd64.56f944ea5b9c.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AnalysisServices.NetCore.retail.amd64",
+  "affectedVersions": "vers:nuget/>=19.16.3.4|<=19.84.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AnalysisServices.NetCore.retail.amd64 is deprecated on NuGet",
+  "summary": "NuGet marks 46 listed stable version(s) of Microsoft.AnalysisServices.NetCore.retail.amd64 as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Microsoft.AnalysisServices.NetCore.retail.amd64 NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.analysisservices.netcore.retail.amd64/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.analysisservices.netcore.retail.amd64.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.asyncio.get-event-loop.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.asyncio.get-event-loop.html"
 image: "/assets/og/python.symbol.asyncio.get-event-loop.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.asyncio.get-event-loop.json"
 ---
 
 # asyncio.get_event_loop warns when it has to create a loop
 
-**Deprecated.** The source gives no day. Replacement: asyncio.run() at entry points, or asyncio.get_running_loop() inside coroutines. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
+**Deprecated** as of 2023-10-02. Replacement: asyncio.run() at entry points, or asyncio.get_running_loop() inside coroutines. Source: [What's New in Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ In Python 3.12 the default event loop policy's get_event_loop() emits a Deprecat
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | asyncio.run() at entry points, or asyncio.get_running_loop() inside coroutines |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.asyncio.get-event-loop` |
 
 ## Sources
 
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-10-21)
+- [What's New in Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html) (accessed 2026-12-06)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
+- [asyncio event loop documentation](https://docs.python.org/3/library/asyncio-eventloop.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "asyncio.get_event_loop warns when it has to create a loop — dates, impact, migration",
       "description": "In Python 3.12 the default event loop policy's get_event_loop() emits a DeprecationWarning when there is no current event loop and it decides to create one.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -120,7 +122,17 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html"
+          "url": "https://docs.python.org/3.12/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "asyncio event loop documentation",
+          "url": "https://docs.python.org/3/library/asyncio-eventloop.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
+            "text": "Deprecated as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3.12/whatsnew/3.12.html)."
           }
         },
         {

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.sethvargo.go.retry.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/sethvargo/go-retry",
+  "affectedVersions": "vers:golang/v0.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/sethvargo/go-retry versions retracted by its author",
+  "summary": "v0.2.0: Something weird happened with the v0.2.0 tag where the commit in the module registry doesn't match the commit on GitHub..",
+  "sources": [
+    {
+      "title": "github.com/sethvargo/go-retry v0.7.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/sethvargo/go-retry/@v/v0.7.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/sethvargo/go-retry/b471b87518d7cd8741b767f737b1d1b12d4817c5/go.mod",
+      "archivedAt": "2026-11-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

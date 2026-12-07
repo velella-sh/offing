@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.setasign.fpdi-tcpdf.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/setasign/fpdi-tcpdf",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "setasign/fpdi-tcpdf is abandoned",
+  "summary": "Packagist marks setasign/fpdi-tcpdf as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "setasign/fpdi-tcpdf on Packagist",
+      "url": "https://packagist.org/packages/setasign/fpdi-tcpdf",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260809173246/https://packagist.org/packages/setasign/fpdi-tcpdf",
+      "archivedAt": "2026-08-09"
+    },
+    {
+      "title": "setasign/fpdi-tcpdf Composer metadata",
+      "url": "https://repo.packagist.org/p2/setasign/fpdi-tcpdf.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

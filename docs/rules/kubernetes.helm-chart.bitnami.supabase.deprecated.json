@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.bitnami.supabase.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/bitnami/supabase",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bitnami/supabase Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (5.3.6) deprecated.",
+  "sources": [
+    {
+      "title": "bitnami Helm chart index",
+      "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "bitnami/supabase on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/bitnami/supabase",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

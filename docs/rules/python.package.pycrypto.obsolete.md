@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.pycrypto.obsolete.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.pycrypto.obsolete.html"
 image: "/assets/og/python.package.pycrypto.obsolete.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.pycrypto.obsolete.json"
 ---
 
@@ -34,13 +34,14 @@ The archived project warns that PyCrypto 2.x is unmaintained, obsolete, and cont
 | Date from the source | 2022-01-27 |
 | Replacement | pycryptodome or cryptography |
 | Evidence last seen | 2026-10-14 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.pycrypto.obsolete` |
 
 ## Sources
 
-- [Archived PyCrypto repository warning](https://github.com/pycrypto/pycrypto) (accessed 2026-10-16)
+- [Archived PyCrypto repository warning](https://github.com/pycrypto/pycrypto) (accessed 2026-12-06)
+- [PyCrypto project site](https://www.pycrypto.org/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -95,7 +96,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "PyCrypto is obsolete and vulnerable — dates, impact, migration",
       "description": "The archived project warns that PyCrypto 2.x is unmaintained, obsolete, and contains security vulnerabilities.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",
@@ -111,6 +112,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Archived PyCrypto repository warning",
           "url": "https://github.com/pycrypto/pycrypto"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PyCrypto project site",
+          "url": "https://www.pycrypto.org/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",

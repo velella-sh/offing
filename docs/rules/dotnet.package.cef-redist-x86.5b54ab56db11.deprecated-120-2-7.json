@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.cef-redist-x86.5b54ab56db11.deprecated-120-2-7",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/cef.redist.x86",
+  "affectedVersions": "vers:nuget/120.2.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "cef.redist.x86 is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of cef.redist.x86 as deprecated (reasons: Legacy). The publisher's message: \"This package is no longer being maintained, it has been replaced by chromiumembeddedframework.runtime.win-x86\"",
+  "replacement": "chromiumembeddedframework.runtime.win-x86",
+  "sources": [
+    {
+      "title": "cef.redist.x86 NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/cef.redist.x86/page/94.0.3/120.2.7.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/cef.redist.x86.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

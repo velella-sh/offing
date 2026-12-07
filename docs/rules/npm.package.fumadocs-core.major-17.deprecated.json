@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.fumadocs-core.major-17.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/fumadocs-core",
+  "affectedVersions": "vers:npm/>=17.0.0|<18.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "fumadocs-core majors 17 are deprecated",
+  "summary": "The package is accidentally published due to a bug in Changesets CLI, do not use it.",
+  "sources": [
+    {
+      "title": "fumadocs-core on npm",
+      "url": "https://www.npmjs.com/package/fumadocs-core",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250702002626/https://www.npmjs.com/package/fumadocs-core",
+      "archivedAt": "2025-07-02"
+    },
+    {
+      "title": "fumadocs-core registry metadata",
+      "url": "https://registry.npmjs.org/fumadocs-core",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

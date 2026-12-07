@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.helm.eol-2.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.helm.eol-2.html"
 image: "/assets/og/infrastructure.helm.eol-2.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.helm.eol-2.json"
 ---
 
@@ -34,13 +34,14 @@ The Helm project ended security fixes for Helm 2 on 2020-11-13.
 | Date from the source | 2020-11-13 |
 | Replacement | Follow the Helm upgrade documentation to move to a maintained release. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.helm.eol-2` |
 
 ## Sources
 
-- [Helm 2 and the Charts Project Are Now Unsupported](https://helm.sh/blog/helm-2-becomes-unsupported/) (accessed 2026-11-28)
+- [Helm 2 and the Charts Project Are Now Unsupported](https://helm.sh/blog/helm-2-becomes-unsupported/) (accessed 2026-12-06)
+- [Helm project meeting notes for 2020](https://helm.sh/community/meeting-notes/2020/) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -82,7 +83,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Helm 2 security support ended — dates, impact, migration",
       "description": "The Helm project ended security fixes for Helm 2 on 2020-11-13.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "infrastructure",
@@ -98,6 +99,11 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "Helm 2 and the Charts Project Are Now Unsupported",
           "url": "https://helm.sh/blog/helm-2-becomes-unsupported/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Helm project meeting notes for 2020",
+          "url": "https://helm.sh/community/meeting-notes/2020/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/infrastructure.json",

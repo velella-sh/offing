@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.datadog-trace-opentracing.941f6718294c.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Datadog.Trace.OpenTracing",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.31.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Datadog.Trace.OpenTracing is deprecated on NuGet",
+  "summary": "NuGet marks 55 listed stable version(s) of Datadog.Trace.OpenTracing as deprecated (reasons: Legacy). The publisher's message: \"This major version of the package is no longer receiving updates. Upgrade to major version 2 to continue receiving bug fixes and updates.\"",
+  "replacement": "Datadog.Trace.OpenTracing",
+  "sources": [
+    {
+      "title": "Datadog.Trace.OpenTracing NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace.opentracing/page/0.2.3-alpha/1.22.2-prerelease.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/datadog.trace.opentracing.json"
+    },
+    {
+      "title": "Datadog.Trace.OpenTracing NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace.opentracing/page/1.23.0/2.29.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/datadog.trace.opentracing.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-appengine-runtime.nodejs12.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-appengine-runtime.nodejs12.html"
 image: "/assets/og/serverless.google-appengine-runtime.nodejs12.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/serverless.google-appengine-runtime.nodejs12.json"
 ---
 
@@ -34,13 +34,14 @@ The App Engine standard environment runtime support schedule lists Node.js 12 (r
 | Date from the source | 2024-01-30 |
 | Replacement | nodejs22 or nodejs24 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `serverless.google-appengine-runtime.nodejs12` |
 
 ## Sources
 
-- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-11-28)
+- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-12-05)
+- [App Engine Node.js release notes: Node.js runtimes reach end of support](https://docs.cloud.google.com/appengine/docs/standard/nodejs/release-notes) (accessed 2026-12-05)
 
 ## Migration
 
@@ -93,7 +94,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Engine Node.js 12 runtime is past end of support — dates, impact, migration",
       "description": "The App Engine standard environment runtime support schedule lists Node.js 12 (runtime ID nodejs12) with end of support on 2024-01-30 and deprecation on 2025-01-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "serverless",
@@ -109,6 +110,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": "App Engine standard environment runtime support schedule",
           "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "App Engine Node.js release notes: Node.js runtimes reach end of support",
+          "url": "https://docs.cloud.google.com/appengine/docs/standard/nodejs/release-notes"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

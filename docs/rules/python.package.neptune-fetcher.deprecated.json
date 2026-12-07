@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.neptune-fetcher.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/neptune-fetcher",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "neptune-fetcher is deprecated on PyPI",
+  "summary": "PyPI lists neptune-fetcher 0.23.0 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "neptune-fetcher latest release metadata",
+      "url": "https://pypi.org/pypi/neptune-fetcher/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241017051121/https://pypi.org/pypi/neptune-fetcher/json",
+      "archivedAt": "2024-10-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

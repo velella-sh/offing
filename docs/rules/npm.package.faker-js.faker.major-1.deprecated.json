@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.faker-js.faker.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40faker-js/faker",
+  "affectedVersions": "vers:npm/>=1.0.0|<6.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@faker-js/faker majors 1–5 are deprecated",
+  "summary": "Please update to a newer version.",
+  "sources": [
+    {
+      "title": "@faker-js/faker on npm",
+      "url": "https://www.npmjs.com/package/@faker-js/faker",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123814/https://www.npmjs.com/package/@faker-js/faker",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@faker-js/faker registry metadata",
+      "url": "https://registry.npmjs.org/@faker-js%2ffaker",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

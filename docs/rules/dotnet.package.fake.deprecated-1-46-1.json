@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.fake.deprecated-1-46-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/FAKE",
+  "affectedVersions": "vers:nuget/>=1.46.1|<=5.8.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "FAKE is deprecated on NuGet",
+  "summary": "NuGet marks 818 listed stable version(s) of FAKE as deprecated (reasons: Legacy). The publisher's message: \"Please use local or global tools and follow the migration guide https://fake.build/fake-migrate-to-fake-5.html\"",
+  "replacement": "fake-cli",
+  "sources": [
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.0.0-alpha-10/1.66.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.66.2/1.74.50.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.51/1.74.146.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.147/1.74.239.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.241/2.0.83-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.1.750-alpha/2.3.41-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.3.43-alpha/2.5.31-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.5.32-alpha/2.7.0.24-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.7.0.25-alpha/2.9.24-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.9.26-alpha/2.11.22-alpha.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.11.25-alpha/3.0.0-alpha5.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.0.0-alpha6/3.7.4.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.7.5/3.18.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.18.2/3.34.7.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.35.0/4.9.3.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.9.5/4.23.5.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.23.6/4.44.3.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.44.4/4.64.12.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    },
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.64.13/5.16.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

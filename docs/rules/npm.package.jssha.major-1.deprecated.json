@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.jssha.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/jssha",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "jssha majors 1–2 are deprecated",
+  "summary": "jsSHA versions < 3.0.0 will no longer receive feature updates",
+  "sources": [
+    {
+      "title": "jssha on npm",
+      "url": "https://www.npmjs.com/package/jssha",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250128075447/https://www.npmjs.com/package/jssha",
+      "archivedAt": "2025-01-28"
+    },
+    {
+      "title": "jssha registry metadata",
+      "url": "https://registry.npmjs.org/jssha",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317113606/https://registry.npmjs.org/jssha",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

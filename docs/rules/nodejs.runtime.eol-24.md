@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/nodejs.runtime.eol-24.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.eol-24.html"
 image: "/assets/og/nodejs.runtime.eol-24.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/nodejs.runtime.eol-24.json"
 ---
 
@@ -34,13 +34,14 @@ Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, 
 | Date from the source | 2028-04-30 |
 | Replacement | Node.js 24 LTS or later |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-11-15 (365 days after the last review) |
+| Reviewed | 2026-12-05 by unreviewed |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-24` |
 
 ## Sources
 
-- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-11-15)
+- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-12-05)
+- [Node.js 24.11.0 LTS announcement and support schedule](https://nodejs.org/en/blog/release/v24.11.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -107,7 +108,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Node.js 24 reaches end-of-life on 2028-04-30 — dates, impact, migration",
       "description": "Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, according to the Node.js Release Working Group schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-05",
       "keywords": [
         "scheduled-end-of-life",
         "nodejs",
@@ -123,6 +124,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js Release Working Group schedule",
           "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js 24.11.0 LTS announcement and support schedule",
+          "url": "https://nodejs.org/en/blog/release/v24.11.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",

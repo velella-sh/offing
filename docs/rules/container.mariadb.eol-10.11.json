@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.mariadb.eol-10.11",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/mariadb",
+  "affectedVersions": "vers:semver/>=10.11.0|<10.12.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "MariaDB 10.11 image release line reaches end of life on 2028-02-16",
+  "summary": "The MariaDB Foundation maintenance policy lists 2028-02-16 as the community end of life for MariaDB 10.11.",
+  "deadline": "2028-02-16",
+  "sources": [
+    {
+      "title": "MariaDB Foundation maintenance policy",
+      "url": "https://mariadb.org/about/#maintenance-policy",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+      "archivedAt": "2026-11-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

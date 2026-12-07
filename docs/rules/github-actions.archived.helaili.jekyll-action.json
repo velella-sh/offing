@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.helaili.jekyll-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/helaili/jekyll-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "helaili/jekyll-action is archived",
+  "summary": "The owner archived the GitHub Action repository helaili/jekyll-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: helaili/jekyll-action",
+      "url": "https://github.com/helaili/jekyll-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260309173039/https://github.com/helaili/jekyll-action",
+      "archivedAt": "2026-03-09"
+    },
+    {
+      "title": "GitHub archived flag: helaili/jekyll-action",
+      "url": "https://api.github.com/repos/helaili/jekyll-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

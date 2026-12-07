@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-0-1-2-7",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Ckzg.Bindings",
+  "affectedVersions": "vers:nuget/>=0.1.2.7|<=2.0.1.1244",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Ckzg.Bindings is deprecated on NuGet",
+  "summary": "NuGet marks 213 listed stable version(s) of Ckzg.Bindings as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Ckzg.Bindings NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/0.1.0.1/0.1.2.385.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ckzg.bindings.json"
+    },
+    {
+      "title": "Ckzg.Bindings NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/0.1.2.386/0.4.0.704.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ckzg.bindings.json"
+    },
+    {
+      "title": "Ckzg.Bindings NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/0.4.0.709/1.0.3.1112.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ckzg.bindings.json"
+    },
+    {
+      "title": "Ckzg.Bindings NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/1.0.3.1117/2.1.1.1392.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ckzg.bindings.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

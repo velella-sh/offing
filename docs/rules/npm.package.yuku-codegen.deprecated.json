@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.yuku-codegen.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/yuku-codegen",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "yuku-codegen is deprecated",
+  "summary": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.",
+  "replacement": "yuku",
+  "sources": [
+    {
+      "title": "yuku-codegen on npm",
+      "url": "https://www.npmjs.com/package/yuku-codegen",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260519113752/https://www.npmjs.com/package/yuku-codegen",
+      "archivedAt": "2026-05-19"
+    },
+    {
+      "title": "yuku-codegen registry metadata",
+      "url": "https://registry.npmjs.org/yuku-codegen",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

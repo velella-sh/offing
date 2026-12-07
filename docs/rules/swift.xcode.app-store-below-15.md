@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/swift.xcode.app-store-below-15.html"
 canonical_url: "https://velella.sh/offing/rules/swift.xcode.app-store-below-15.html"
 image: "/assets/og/swift.xcode.app-store-below-15.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/swift.xcode.app-store-below-15.json"
 ---
 
@@ -34,14 +34,14 @@ Apps uploaded to App Store Connect must be built with Xcode 15 for iOS 17, iPadO
 | Date from the source | 2024-04-29 |
 | Replacement | Xcode 26 or later |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `swift.xcode.app-store-below-15` |
 
 ## Sources
 
-- [Xcode 15 — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=04292024a) (accessed 2026-11-28)
-- [App Store Connect SDK minimum as of April 2026](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-11-28)
+- [Xcode 15 — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=04292024a) (accessed 2026-12-06)
+- [App Store Connect SDK minimum as of April 2026](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) (accessed 2026-12-06)
 
 ## Migration
 
@@ -74,6 +74,9 @@ The `swift` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../CO
 ### Same ecosystem
 
 - [iOS and iPadOS app targets below iOS 13 are not accepted for App Store uploads](swift.app-store.ios-below-13.html)
+- [iOS 17 SDK is not accepted for App Store uploads](swift.app-store.ios-sdk-17.html)
+- [iOS 18 through 25 SDKs are not accepted for App Store uploads](swift.app-store.ios-sdk-18-through-25.html)
+- [iOS SDK older than 17 is not accepted for App Store uploads](swift.app-store.ios-sdk-below-17.html)
 
 
 ## Data
@@ -92,7 +95,7 @@ This page is generated from [`registry/swift.json`](https://github.com/velella-s
       "headline": "Xcode older than 15 is not accepted for App Store uploads — dates, impact, migration",
       "description": "Apps uploaded to App Store Connect must be built with Xcode 15 for iOS 17, iPadOS 17, tvOS 17, or watchOS 10 starting April 29, 2024.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "swift",

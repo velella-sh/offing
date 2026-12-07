@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.twmb.franz.go.pkg.kmsg.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg",
+  "affectedVersions": "vers:golang/v1.10.0|v1.11.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/twmb/franz-go/pkg/kmsg versions retracted by its author",
+  "summary": "v1.11.0: This version erroneously always encoded tagged uuid fields, which failed on any Kafka version that did not support the field. v1.10.0: This version failed to compile; I must have accidentally git-broke my fixed commit before pushing & merging.",
+  "sources": [
+    {
+      "title": "github.com/twmb/franz-go/pkg/kmsg v1.15.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/twmb/franz-go/pkg/kmsg/@v/v1.15.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/twmb/franz-go/8112c51a2cb35bd6bad8125ea90e2fff51c9759b/pkg/kmsg/go.mod",
+      "archivedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

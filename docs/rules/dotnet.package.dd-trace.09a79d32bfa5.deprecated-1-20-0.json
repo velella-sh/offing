@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/dd-trace",
+  "affectedVersions": "vers:nuget/>=1.20.0|<=1.31.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "dd-trace is deprecated on NuGet",
+  "summary": "NuGet marks 24 listed stable version(s) of dd-trace as deprecated (reasons: Legacy). The publisher's message: \"This major version of the package is no longer receiving updates. Upgrade to major version 2 to continue receiving bug fixes and updates.\"",
+  "replacement": "dd-trace",
+  "sources": [
+    {
+      "title": "dd-trace NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/dd-trace/page/1.20.0/2.26.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/dd-trace.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

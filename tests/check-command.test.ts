@@ -21,11 +21,15 @@ test("a deprecated dependency exits 1 and explains the problem with evidence", a
 });
 
 test("a dependency with no problem, no rule, or only version-specific rules exits 0", async () => {
-  for (const purl of ["pkg:github/actions/checkout@v5", "pkg:npm/express@4.0.0", "pkg:github/actions/checkout"]) {
+  for (const purl of [
+    "pkg:github/actions/checkout@v5",
+    "pkg:npm/offing-no-review-fixture@1.0.0",
+    "pkg:github/actions/checkout",
+  ]) {
     const result = await check(purl);
     assert.equal(result.code, 0, purl);
   }
-  assert.match((await check("pkg:npm/express")).stdout, /does not mean it is safe/);
+  assert.match((await check("pkg:npm/offing-no-review-fixture")).stdout, /does not mean it is safe/);
 });
 
 test("--json prints the published schema and the same exit code", async () => {

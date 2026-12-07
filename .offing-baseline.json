@@ -324,7 +324,7 @@
       "path": "examples/gallery/java/maven/pom.xml"
     },
     {
-      "fingerprint": "192a5187669c63fb087555f11f7e65f3257853462f07225d815ffab0872ec975",
+      "fingerprint": "3b7b976e63ba33f4c5b76d0b5d48b1da7f2069cccc64caeb8c78665e00c3a81b",
       "ruleId": "java.jdk.end-of-support-12-16",
       "path": "examples/gallery/java/pins/.java-version"
     },
@@ -349,7 +349,7 @@
       "path": "examples/gallery/java/maven/pom.xml"
     },
     {
-      "fingerprint": "937db2ab41e9dce864c4496bea3a56fb119853564737fef18cdd01e8d72188be",
+      "fingerprint": "d9ba3328f0a1ca17cec787fdcaa96f93f124272cc5d65707f076aaff35d7afe4",
       "ruleId": "java.jdk.end-of-support-18-20",
       "path": "examples/gallery/java/pins/.sdkmanrc"
     },
@@ -369,7 +369,7 @@
       "path": "examples/gallery/java/maven/pom.xml"
     },
     {
-      "fingerprint": "116be54c1f980dd9734701739d9f0ebadc27d4a5091c213904adfc69445aca5d",
+      "fingerprint": "541f23ed9d7934dbc62dd63d65971137a561cbda637537136210f09d69dbfc89",
       "ruleId": "java.jdk.end-of-support-22-24",
       "path": "examples/gallery/java/pins/.tool-versions"
     },
@@ -379,7 +379,7 @@
       "path": "examples/gallery/java/gradle-catalog/gradle/libs.versions.toml"
     },
     {
-      "fingerprint": "25c17399f118a505146e754bcd06b243a553605fea4ffd43dee47446fd5ae151",
+      "fingerprint": "8514723b444c65fef032c9e74ee018a4cd8adadec8b80e9bbf254a29c37f0730",
       "ruleId": "java.maven.spring-boot.legacy-2x.end-of-support",
       "path": "examples/gallery/java/gradle-catalog/gradle/libs.versions.toml"
     },
@@ -713,7 +713,7 @@
       "path": "examples/gallery/serverless/template.yml"
     },
     {
-      "fingerprint": "d7ab89221b3192bd845429e36f9ba2ef7e5be8ea29930a1ffcf84dcb2a6ee88f",
+      "fingerprint": "a68f0a870718d9791b6aca2fdfcef3798c327b0fb9460796fc310cf722b22b71",
       "ruleId": "serverless.azure-app-service.dotnet-below-6-0",
       "path": "examples/gallery/serverless/main.tf"
     },
@@ -743,7 +743,7 @@
       "path": "examples/gallery/shell/modules/Deploy.psm1"
     },
     {
-      "fingerprint": "878d697fbb6be0669542b9dc7b895a1e6d8dee18cd08ca47cb20c445bf60588c",
+      "fingerprint": "ee8c486bd8dd5fa61c8d48025e70594c47ddfe61bd85021beb918a1830da0d19",
       "ruleId": "swift.xcode.app-store-15-through-25",
       "path": "examples/gallery/swift/.xcode-version"
     },

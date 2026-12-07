@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.yuku-ast.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/yuku-ast",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "yuku-ast is deprecated",
+  "summary": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.",
+  "replacement": "yuku",
+  "sources": [
+    {
+      "title": "yuku-ast on npm",
+      "url": "https://www.npmjs.com/package/yuku-ast",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "yuku-ast registry metadata",
+      "url": "https://registry.npmjs.org/yuku-ast",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260729153806/https://registry.npmjs.org/yuku-ast",
+      "archivedAt": "2026-07-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

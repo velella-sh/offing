@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.parse-json.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/parse-json",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "parse-json majors 1 are deprecated",
+  "summary": "renamed into 'json-parse-async', use it better!",
+  "sources": [
+    {
+      "title": "parse-json on npm",
+      "url": "https://www.npmjs.com/package/parse-json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250901145452/https://www.npmjs.com/package/parse-json",
+      "archivedAt": "2025-09-01"
+    },
+    {
+      "title": "parse-json registry metadata",
+      "url": "https://registry.npmjs.org/parse-json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260815010046/https://registry.npmjs.org/parse-json",
+      "archivedAt": "2026-08-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

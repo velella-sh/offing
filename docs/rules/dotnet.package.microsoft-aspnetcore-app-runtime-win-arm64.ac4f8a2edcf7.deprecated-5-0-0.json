@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-app-runtime-win-arm64.ac4f8a2edcf7.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.win-arm64",
+  "affectedVersions": "vers:nuget/>=5.0.0|<=5.0.17",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.App.Runtime.win-arm64 is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.App.Runtime.win-arm64 as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.App.Runtime.win-arm64 NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.win-arm64/page/3.1.5/6.0.0-rc.2.21480.10.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.app.runtime.win-arm64.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

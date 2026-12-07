@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/github-actions.workflow-command.add-path.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.workflow-command.add-path.html"
 image: "/assets/og/github-actions.workflow-command.add-path.svg"
-review_date: "2026-11-05"
-last_modified_at: "2026-11-05"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/github-actions.workflow-command.add-path.json"
 ---
 
@@ -34,13 +34,14 @@ GitHub removed the :\:add-path workflow command. Append to the GITHUB_PATH envir
 | Date from the source | 2020-11-16 |
 | Replacement | $GITHUB_PATH |
 | Evidence last seen | 2026-11-05 |
-| Reviewed | 2026-11-05 by arminazimi |
-| Review due | 2027-11-05 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `github-actions.workflow-command.add-path` |
 
 ## Sources
 
 - [GitHub Actions: Removing set-env and add-path commands on November 16](https://github.blog/changelog/2020-11-09-github-actions-removing-set-env-and-add-path-commands-on-november-16/) (accessed 2026-11-05)
+- [GitHub Docs: workflow commands, environment files](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) (accessed 2026-12-06)
 
 ## Migration
 
@@ -69,10 +70,10 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 - [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
 - [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
 - [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
-- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
-- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
-- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
-- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
+- [8398a7/action-slack is archived](github-actions.archived.8398a7.action-slack.html)
+- [actions-rs/cargo is archived](github-actions.archived.actions-rs.cargo.html)
+- [actions-rs/grcov is archived](github-actions.archived.actions-rs.grcov.html)
+- [actions-rs/toolchain is archived](github-actions.archived.actions-rs.toolchain.html)
 
 
 ## Data
@@ -91,7 +92,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "headline": "Removed GitHub Actions ::add-path command — dates, impact, migration",
       "description": "GitHub removed the ::add-path workflow command. Append to the GITHUB_PATH environment file instead.",
       "inLanguage": "en",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "github-actions",
@@ -107,6 +108,11 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "GitHub Actions: Removing set-env and add-path commands on November 16",
           "url": "https://github.blog/changelog/2020-11-09-github-actions-removing-set-env-and-add-path-commands-on-november-16/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "GitHub Docs: workflow commands, environment files",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",

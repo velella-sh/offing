@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-management-locks-fluent.3787e46451a9.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.Management.Locks.Fluent",
+  "affectedVersions": "vers:nuget/>=1.4.0|<=1.38.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.Management.Locks.Fluent is deprecated on NuGet",
+  "summary": "NuGet marks 45 listed stable version(s) of Microsoft.Azure.Management.Locks.Fluent as deprecated (reasons: Legacy). The publisher's message: \"Please note, this package is obsolete as of 9/30/2023 and is no longer maintained or monitored. Refer to our deprecation policy (https://aka.ms/azsdk/support-policies) for more details.\"",
+  "deadline": "2023-09-30",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.Management.Locks.Fluent NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.management.locks.fluent/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.management.locks.fluent.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

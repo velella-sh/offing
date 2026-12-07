@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.true.punycode.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/true/punycode",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "true/punycode is abandoned",
+  "summary": "Packagist marks true/punycode as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "true/punycode on Packagist",
+      "url": "https://packagist.org/packages/true/punycode",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260718205715/https://packagist.org/packages/true/punycode",
+      "archivedAt": "2026-07-18"
+    },
+    {
+      "title": "true/punycode Composer metadata",
+      "url": "https://repo.packagist.org/p2/true/punycode.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

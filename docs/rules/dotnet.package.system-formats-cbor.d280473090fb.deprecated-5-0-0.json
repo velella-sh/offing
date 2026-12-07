@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-formats-cbor.d280473090fb.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.Formats.Cbor",
+  "affectedVersions": "vers:nuget/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.Formats.Cbor is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of System.Formats.Cbor as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "System.Formats.Cbor NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.formats.cbor/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.formats.cbor.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

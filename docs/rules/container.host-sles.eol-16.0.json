@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-sles.eol-16.0",
+  "ecosystem": "container",
+  "purl": "pkg:generic/sles",
+  "affectedVersions": "vers:semver/>=16.0.0|<16.1.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "SLES 16.0 reaches end of life on 2027-11-30",
+  "summary": "The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 16.0 ending on November 30, 2027. Long-term support ends on November 30, 2030.",
+  "deadline": "2027-11-30",
+  "sources": [
+    {
+      "title": "SUSE Linux Enterprise Server product lifecycle",
+      "url": "https://www.suse.com/lifecycle/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
+      "archivedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

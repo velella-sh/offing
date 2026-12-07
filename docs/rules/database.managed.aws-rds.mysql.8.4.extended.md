@@ -1,0 +1,143 @@
+---
+title: "Amazon RDS for MySQL 8.4 reaches the end of extended support — dates, impact, migration"
+description: "Amazon RDS for MySQL lists 2032-07-31 as the extended support boundary for 8.4."
+layout: doc
+permalink: "/rules/database.managed.aws-rds.mysql.8.4.extended.html"
+canonical_url: "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html"
+image: "/assets/og/database.managed.aws-rds.mysql.8.4.extended.svg"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
+json_twin: "/rules/database.managed.aws-rds.mysql.8.4.extended.json"
+---
+
+# Amazon RDS for MySQL 8.4 reaches the end of extended support
+
+**End of extended support** as of 2032-07-31. Source: [Amazon RDS for MySQL calendar, 8.4: extended support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html).
+
+Check a version:
+
+```bash
+offing check pkg:generic/aws-rds/mysql
+```
+
+Amazon RDS for MySQL lists 2032-07-31 as the extended support boundary for 8.4.
+
+[Look up another package or runtime](../lookup/)
+
+| | |
+| --- | --- |
+| Status | End of extended support |
+| Severity | low |
+| Ecosystem | `database` |
+| Component | `pkg:generic/aws-rds/mysql` |
+| Affected versions | `vers:intdot/>=8.4\|<8.5` |
+| Date from the source | 2032-07-31 |
+| Evidence last seen | 2026-12-05 |
+| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-aws-database` importer |
+| Review due | 2027-03-06 (90 days after the last review) |
+| Rule ID | `database.managed.aws-rds.mysql.8.4.extended` |
+
+## Sources
+
+- [Amazon RDS for MySQL calendar, 8.4: extended support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) (accessed 2026-12-06)
+
+## Detected by
+
+The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
+
+## Related
+
+### Other versions of this product
+
+- [Amazon RDS for MySQL 5.7 reaches the end of extended support](database.managed.aws-rds.mysql.5.7.extended.html)
+- [Amazon RDS for MySQL 8.0.46 reaches the end of standard support](database.managed.aws-rds.mysql.8.0.46.standard.html)
+- [Amazon RDS for MySQL 8.0 reaches the end of extended support](database.managed.aws-rds.mysql.8.0.extended.html)
+- [Amazon RDS for MySQL 8.4.10 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.10.standard.html)
+- [Amazon RDS for MySQL 8.4.11 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.11.standard.html)
+- [Amazon RDS for MySQL 8.4.13 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.13.standard.html)
+- [Amazon RDS for MySQL 8.4.5 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.5.standard.html)
+- [Amazon RDS for MySQL 8.4.6 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.6.standard.html)
+- [Amazon RDS for MySQL 8.4.7 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.7.standard.html)
+- [Amazon RDS for MySQL 8.4.8 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.8.standard.html)
+- [Amazon RDS for MySQL 8.4.9 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.9.standard.html)
+- [Amazon RDS for MySQL 8.4 reaches the end of standard support](database.managed.aws-rds.mysql.8.4.standard.html)
+
+### Same ecosystem
+
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
+- [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
+- [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
+- [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
+- [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
+- [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
+- [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
+
+
+## Data
+
+This page is generated from [`registry/database.json`](https://github.com/velella-sh/offing/blob/main/registry/database.json), rule `database.managed.aws-rds.mysql.8.4.extended`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html",
+      "url": "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html",
+      "mainEntityOfPage": "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html",
+      "headline": "Amazon RDS for MySQL 8.4 reaches the end of extended support — dates, impact, migration",
+      "description": "Amazon RDS for MySQL lists 2032-07-31 as the extended support boundary for 8.4.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-06",
+      "keywords": [
+        "end-of-extended-support",
+        "database",
+        "low"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Amazon RDS for MySQL 8.4 reaches the end of extended support",
+        "identifier": "pkg:generic/aws-rds/mysql"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Amazon RDS for MySQL calendar, 8.4: extended support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+        }
+      ],
+      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/database.json",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offing",
+        "url": "https://velella.sh/offing"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html#faq",
+      "url": "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.extended.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the lifecycle status of pkg:generic/aws-rds/mysql?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "End of extended support as of 2032-07-31. Affected versions: vers:intdot/>=8.4|\u003c8.5. Source: Amazon RDS for MySQL calendar, 8.4: extended support (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check pkg:generic/aws-rds/mysql?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run offing check pkg:generic/aws-rds/mysql."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

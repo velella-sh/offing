@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.runtime.eol-3.15.html"
 canonical_url: "https://velella.sh/offing/rules/python.runtime.eol-3.15.html"
 image: "/assets/og/python.runtime.eol-3.15.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.runtime.eol-3.15.json"
 ---
 
@@ -34,13 +34,13 @@ The Python release cycle schedules Python 3.15 end of life as 2031-10 (month pre
 | Date from the source | 2031-10-31 |
 | Replacement | A supported Python release |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-11-15 (365 days after the last review) |
+| Reviewed | 2026-12-06 by unreviewed |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.runtime.eol-3.15` |
 
 ## Sources
 
-- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-11-15)
+- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-12-06)
 - [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) (accessed 2026-11-15)
 - [PEP 790 — Python 3.15 release schedule](https://peps.python.org/pep-0790/) (accessed 2026-11-15)
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Python 3.15 reaches end-of-life in October 2031 — dates, impact, migration",
       "description": "The Python release cycle schedules Python 3.15 end of life as 2031-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "python",

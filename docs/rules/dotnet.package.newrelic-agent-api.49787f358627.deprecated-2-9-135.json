@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NewRelic.Agent.Api",
+  "affectedVersions": "vers:nuget/>=2.9.135|<=6.25.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NewRelic.Agent.Api is deprecated on NuGet",
+  "summary": "NuGet marks 88 listed stable version(s) of NewRelic.Agent.Api as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "NewRelic.Agent.Api NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/2.9.122/6.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/newrelic.agent.api.json"
+    },
+    {
+      "title": "NewRelic.Agent.Api NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/6.1.48/8.30.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/newrelic.agent.api.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

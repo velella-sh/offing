@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-appengine-runtime.ruby27.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-appengine-runtime.ruby27.html"
 image: "/assets/og/serverless.google-appengine-runtime.ruby27.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.google-appengine-runtime.ruby27.json"
 ---
 
@@ -34,13 +34,13 @@ The App Engine standard environment runtime support schedule lists Ruby 2.7 (run
 | Date from the source | 2024-01-30 |
 | Replacement | ruby33 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.google-appengine-runtime.ruby27` |
 
 ## Sources
 
-- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-11-28)
+- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Engine Ruby 2.7 runtime is past end of support — dates, impact, migration",
       "description": "The App Engine standard environment runtime support schedule lists Ruby 2.7 (runtime ID ruby27) with end of support on 2024-01-30 and deprecation on 2025-01-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "serverless",

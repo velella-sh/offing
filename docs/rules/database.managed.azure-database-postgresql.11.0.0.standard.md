@@ -1,0 +1,155 @@
+---
+title: "Azure Database for PostgreSQL flexible server 11 reaches the end of standard support — dates, impact, migration"
+description: "Azure Database for PostgreSQL flexible server lists 2026-07-31 as the standard support boundary for 11."
+layout: doc
+permalink: "/rules/database.managed.azure-database-postgresql.11.0.0.standard.html"
+canonical_url: "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html"
+image: "/assets/og/database.managed.azure-database-postgresql.11.0.0.standard.svg"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
+json_twin: "/rules/database.managed.azure-database-postgresql.11.0.0.standard.json"
+---
+
+# Azure Database for PostgreSQL flexible server 11 reaches the end of standard support
+
+**End of support** as of 2026-07-31. Replacement: Plan an upgrade to Azure Database for PostgreSQL flexible server 16.. Source: [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy).
+
+Check a version:
+
+```bash
+offing check pkg:generic/azure-database-postgresql
+```
+
+Azure Database for PostgreSQL flexible server lists 2026-07-31 as the standard support boundary for 11.
+
+[Look up another package or runtime](../lookup/)
+
+| | |
+| --- | --- |
+| Status | End of support |
+| Severity | high |
+| Ecosystem | `database` |
+| Component | `pkg:generic/azure-database-postgresql` |
+| Affected versions | `vers:semver/>=11.0.0\|<12.0.0` |
+| Date from the source | 2026-07-31 |
+| Replacement | Plan an upgrade to Azure Database for PostgreSQL flexible server 16. |
+| Evidence last seen | 2026-12-05 |
+| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-azure-database` importer |
+| Review due | 2027-03-06 (90 days after the last review) |
+| Rule ID | `database.managed.azure-database-postgresql.11.0.0.standard` |
+
+## Sources
+
+- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-12-06)
+- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) (accessed 2026-12-05)
+
+## Detected by
+
+The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
+
+## Related
+
+### Other versions of this product
+
+- [Azure Database for PostgreSQL flexible server 11 reaches the end of extended support](database.managed.azure-database-postgresql.11.0.0.extended.html)
+- [Azure Database for PostgreSQL flexible server 12 reaches the end of extended support](database.managed.azure-database-postgresql.12.0.0.extended.html)
+- [Azure Database for PostgreSQL flexible server 12 reaches the end of standard support](database.managed.azure-database-postgresql.12.0.0.standard.html)
+- [Azure Database for PostgreSQL flexible server 13 reaches the end of extended support](database.managed.azure-database-postgresql.13.0.0.extended.html)
+- [Azure Database for PostgreSQL flexible server 13 reaches the end of standard support](database.managed.azure-database-postgresql.13.0.0.standard.html)
+- [Azure Database for PostgreSQL flexible server 15 reaches the end of standard support](database.managed.azure-database-postgresql.15.0.0.standard.html)
+- [Azure Database for PostgreSQL flexible server 16 reaches the end of standard support](database.managed.azure-database-postgresql.16.0.0.standard.html)
+- [Azure Database for PostgreSQL flexible server 17 reaches the end of standard support](database.managed.azure-database-postgresql.17.0.0.standard.html)
+- [Azure Database for PostgreSQL flexible server 18 reaches the end of standard support](database.managed.azure-database-postgresql.18.0.0.standard.html)
+
+### Same ecosystem
+
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
+- [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
+- [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
+- [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
+- [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
+- [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
+- [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
+
+
+## Data
+
+This page is generated from [`registry/database.json`](https://github.com/velella-sh/offing/blob/main/registry/database.json), rule `database.managed.azure-database-postgresql.11.0.0.standard`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html",
+      "url": "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html",
+      "mainEntityOfPage": "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html",
+      "headline": "Azure Database for PostgreSQL flexible server 11 reaches the end of standard support — dates, impact, migration",
+      "description": "Azure Database for PostgreSQL flexible server lists 2026-07-31 as the standard support boundary for 11.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-06",
+      "keywords": [
+        "end-of-support",
+        "database",
+        "high"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Azure Database for PostgreSQL flexible server 11 reaches the end of standard support",
+        "identifier": "pkg:generic/azure-database-postgresql"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support"
+        }
+      ],
+      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/database.json",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offing",
+        "url": "https://velella.sh/offing"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html#faq",
+      "url": "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the lifecycle status of pkg:generic/azure-database-postgresql?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "End of support as of 2026-07-31. Affected versions: vers:semver/>=11.0.0|\u003c12.0.0. Source: Azure Database for PostgreSQL flexible server calendar, 11: standard support (https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:generic/azure-database-postgresql?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plan an upgrade to Azure Database for PostgreSQL flexible server 16."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check pkg:generic/azure-database-postgresql?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run offing check pkg:generic/azure-database-postgresql."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.tar.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/tar",
+  "affectedVersions": "vers:npm/<7.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "tar majors 0–6 are deprecated",
+  "summary": "Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+  "sources": [
+    {
+      "title": "tar on npm",
+      "url": "https://www.npmjs.com/package/tar",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250815173644/https://www.npmjs.com/package/tar",
+      "archivedAt": "2025-08-15"
+    },
+    {
+      "title": "tar registry metadata",
+      "url": "https://registry.npmjs.org/tar",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260819164922/https://registry.npmjs.org/tar",
+      "archivedAt": "2026-08-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

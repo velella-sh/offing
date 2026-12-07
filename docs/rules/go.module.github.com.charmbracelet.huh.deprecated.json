@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charmbracelet.huh.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charmbracelet/huh",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charmbracelet/huh is deprecated",
+  "summary": "The latest github.com/charmbracelet/huh module declares: \"use charm.land/huh/v2 instead.\"",
+  "replacement": "charm.land/huh/v2",
+  "sources": [
+    {
+      "title": "github.com/charmbracelet/huh v1.0.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/charmbracelet/huh/@v/v1.0.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/huh/a9eb744c08ec98b4b254217073d5ae93bfbc726b/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

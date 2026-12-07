@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.github.ai-moderator",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/github/ai-moderator",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "github/ai-moderator is archived",
+  "summary": "The owner archived the GitHub Action repository github/ai-moderator. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: github/ai-moderator",
+      "url": "https://github.com/github/ai-moderator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260602060317/https://github.com/github/ai-moderator",
+      "archivedAt": "2026-06-02"
+    },
+    {
+      "title": "GitHub archived flag: github/ai-moderator",
+      "url": "https://api.github.com/repos/github/ai-moderator",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

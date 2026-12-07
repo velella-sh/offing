@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.openid-client.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/openid-client",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "openid-client majors 0–1 are deprecated",
+  "summary": "this version is no longer supported",
+  "sources": [
+    {
+      "title": "openid-client on npm",
+      "url": "https://www.npmjs.com/package/openid-client",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250915011856/https://www.npmjs.com/package/openid-client",
+      "archivedAt": "2025-09-15"
+    },
+    {
+      "title": "openid-client registry metadata",
+      "url": "https://registry.npmjs.org/openid-client",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

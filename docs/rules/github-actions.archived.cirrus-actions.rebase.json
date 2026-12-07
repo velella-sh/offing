@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.cirrus-actions.rebase",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/cirrus-actions/rebase",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "cirrus-actions/rebase is archived",
+  "summary": "The owner archived the GitHub Action repository cirrus-actions/rebase. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: cirrus-actions/rebase",
+      "url": "https://github.com/cirrus-actions/rebase",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260228004704/https://github.com/cirrus-actions/rebase",
+      "archivedAt": "2026-02-28"
+    },
+    {
+      "title": "GitHub archived flag: cirrus-actions/rebase",
+      "url": "https://api.github.com/repos/cirrus-actions/rebase",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

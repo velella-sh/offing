@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.eslint-scope.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/eslint-scope",
+  "affectedVersions": "vers:npm/9.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/eslint-scope is deprecated",
+  "summary": "This is a stub types definition. eslint-scope provides its own type definitions, so you do not need this installed.",
+  "replacement": "eslint-scope",
+  "sources": [
+    {
+      "title": "@types/eslint-scope on npm",
+      "url": "https://www.npmjs.com/package/@types/eslint-scope",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260424042609/https://www.npmjs.com/package/@types/eslint-scope",
+      "archivedAt": "2026-04-24"
+    },
+    {
+      "title": "@types/eslint-scope registry metadata",
+      "url": "https://registry.npmjs.org/@types%2feslint-scope",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260107053917/https://registry.npmjs.org/@types%2feslint-scope",
+      "archivedAt": "2026-01-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

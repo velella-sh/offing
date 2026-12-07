@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-reactive-windows-threading.867f70fd673b.deprecated-6-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.Reactive.Windows.Threading",
+  "affectedVersions": "vers:nuget/6.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.Reactive.Windows.Threading is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of System.Reactive.Windows.Threading as deprecated (reasons: Legacy). The publisher's message: \"This package once provided a single place from which you could get [Core]Dispatcher support for whichever Windows UI framework you happened to be building for, and it is now a slightly confusing relic of how the Windows (and Windows Phone) UI framework landscape looked in the early to mid 2010s. Developers should now pick a package that provides the UI framework support they require, e.g. System.Reactive.WindowsRuntime for the Windows runtime CoreDispatcher, or System.Reactive.Wpf for WPF's Dispatcher support.\"",
+  "replacement": "System.Reactive.WindowsRuntime",
+  "sources": [
+    {
+      "title": "System.Reactive.Windows.Threading NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.reactive.windows.threading/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.reactive.windows.threading.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

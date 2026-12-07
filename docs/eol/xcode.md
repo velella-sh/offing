@@ -19,7 +19,7 @@ offing check pkg:generic/xcode
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [Xcode 15 through 25 are not accepted for App Store uploads](../rules/swift.xcode.app-store-15-through-25.html) | End of support | 2026-04-28 | `vers:semver/>=15.0.0\|<26.0.0` | [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) |
+| [Xcode 15 through 25 are not accepted for App Store uploads](../rules/swift.xcode.app-store-15-through-25.html) | End of support | 2026-04-28 | `vers:semver/>=15.0.0\|<26.0.0` | [SDK minimum requirements — App Store upcoming requirements (Xcode 26)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a), [Get ready with the latest beta releases — Xcode 16 App Store submission requirement](https://developer.apple.com/news/?id=9s0rgdy9) |
 | [Xcode older than 15 is not accepted for App Store uploads](../rules/swift.xcode.app-store-below-15.html) | End of support | 2024-04-29 | `vers:semver/<15.0.0` | [Xcode 15 — App Store upcoming requirements](https://developer.apple.com/news/upcoming-requirements/?id=04292024a), [App Store Connect SDK minimum as of April 2026](https://developer.apple.com/news/upcoming-requirements/?id=04282026a) |
 
 ## Data

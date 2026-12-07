@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.superlinked-server.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.superlinked-server.deprecated.html"
 image: "/assets/og/python.package.superlinked-server.deprecated.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.superlinked-server.deprecated.json"
 ---
 
@@ -35,14 +35,14 @@ The maintainer identifies superlinked-server as a legacy package deprecated for 
 | Replacement | SIE Server and sie-sdk |
 | Replacement requires | Python 3.12 or newer |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.superlinked-server.deprecated` |
 
 ## Sources
 
-- [superlinked-server deprecation notice](https://pypi.org/project/superlinked-server/) (accessed 2026-11-28)
-- [SIE SDK package metadata](https://pypi.org/project/sie-sdk/) (accessed 2026-11-28)
+- [superlinked-server deprecation notice](https://pypi.org/project/superlinked-server/) (accessed 2026-12-05)
+- [SIE SDK package metadata](https://pypi.org/project/sie-sdk/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "superlinked-server is deprecated — dates, impact, migration",
       "description": "The maintainer identifies superlinked-server as a legacy package deprecated for new projects and directs users to SIE Server and sie-sdk.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.klaviyo.php-sdk.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/klaviyo/php-sdk",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "klaviyo/php-sdk is abandoned",
+  "summary": "Packagist marks klaviyo/php-sdk as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "klaviyo/php-sdk on Packagist",
+      "url": "https://packagist.org/packages/klaviyo/php-sdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002552/https://packagist.org/packages/klaviyo/php-sdk",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "klaviyo/php-sdk Composer metadata",
+      "url": "https://repo.packagist.org/p2/klaviyo/php-sdk.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002615/https://repo.packagist.org/p2/klaviyo/php-sdk.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-object-rest-spread.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-object-rest-spread",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-object-rest-spread is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead.",
+  "replacement": "@babel/plugin-transform-object-rest-spread",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-object-rest-spread on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-object-rest-spread",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250823214541/https://www.npmjs.com/package/@babel/plugin-proposal-object-rest-spread",
+      "archivedAt": "2025-08-23"
+    },
+    {
+      "title": "@babel/plugin-proposal-object-rest-spread registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-object-rest-spread",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230402090944/https://registry.npmjs.org/@babel%2fplugin-proposal-object-rest-spread",
+      "archivedAt": "2023-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

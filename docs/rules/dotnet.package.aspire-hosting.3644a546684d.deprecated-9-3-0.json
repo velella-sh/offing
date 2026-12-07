@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.aspire-hosting.3644a546684d.deprecated-9-3-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Aspire.Hosting",
+  "affectedVersions": "vers:nuget/>=9.3.0|<=13.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Aspire.Hosting is deprecated on NuGet",
+  "summary": "NuGet marks 11 listed stable version(s) of Aspire.Hosting as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained. Please upgrade to the latest version. See our support policy for details: https://aka.ms/dotnet/aspire/support\"",
+  "replacement": "Aspire.Hosting",
+  "sources": [
+    {
+      "title": "Aspire.Hosting NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/aspire.hosting/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/aspire.hosting.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

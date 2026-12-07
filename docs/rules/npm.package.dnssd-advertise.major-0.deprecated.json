@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.dnssd-advertise.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/dnssd-advertise",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "dnssd-advertise majors 0 are deprecated",
+  "summary": "Initial Publish",
+  "sources": [
+    {
+      "title": "dnssd-advertise on npm",
+      "url": "https://www.npmjs.com/package/dnssd-advertise",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "dnssd-advertise registry metadata",
+      "url": "https://registry.npmjs.org/dnssd-advertise",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

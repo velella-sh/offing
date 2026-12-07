@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.theseer.fdomdocument.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/theseer/fdomdocument",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "theseer/fdomdocument is abandoned",
+  "summary": "Packagist marks theseer/fdomdocument as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "theseer/fdomdocument on Packagist",
+      "url": "https://packagist.org/packages/theseer/fdomdocument",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260519191601/https://packagist.org/packages/theseer/fdomdocument",
+      "archivedAt": "2026-05-19"
+    },
+    {
+      "title": "theseer/fdomdocument Composer metadata",
+      "url": "https://repo.packagist.org/p2/theseer/fdomdocument.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

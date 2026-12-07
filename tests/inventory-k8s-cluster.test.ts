@@ -129,7 +129,11 @@ test("osImage maps to the distribution rules where they exist and reports no-dat
   const ubuntu = byPointer.get("/items/0/status/nodeInfo/osImage")!;
   assert.equal(ubuntu.item.purl, "pkg:generic/ubuntu");
   assert.equal(ubuntu.item.version, "22.04.5");
-  assert.equal(ubuntu.check.status, "not-affected");
+  assert.equal(ubuntu.check.status, "affected");
+  assert.deepEqual(
+    ubuntu.check.findings.map(({ ruleId }) => ruleId),
+    ["container.host-ubuntu.eol-22.04"],
+  );
 
   const cos = byPointer.get("/items/1/status/nodeInfo/osImage")!;
   assert.equal(cos.item.purl, "pkg:generic/cos");

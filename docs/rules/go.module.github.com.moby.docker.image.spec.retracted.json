@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.moby.docker.image.spec.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/moby/docker-image-spec",
+  "affectedVersions": "vers:golang/v1.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/moby/docker-image-spec versions retracted by its author",
+  "summary": "v1.3.0: Package github.com/moby/docker-image-spec/specs-go has the wrong package name..",
+  "sources": [
+    {
+      "title": "github.com/moby/docker-image-spec v1.3.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/moby/docker-image-spec/@v/v1.3.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/moby/docker-image-spec/f1d00ebd2d6d6805170d5543dbca4b850f35f9af/go.mod",
+      "archivedAt": "2024-02-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.sapphire.snowflake.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40sapphire/snowflake",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@sapphire/snowflake majors 1 are deprecated",
+  "summary": "This version has been automatically deprecated by @favware/npm-deprecate. Please use a newer version.",
+  "sources": [
+    {
+      "title": "@sapphire/snowflake on npm",
+      "url": "https://www.npmjs.com/package/@sapphire/snowflake",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250614055829/https://www.npmjs.com/package/@sapphire/snowflake",
+      "archivedAt": "2025-06-14"
+    },
+    {
+      "title": "@sapphire/snowflake registry metadata",
+      "url": "https://registry.npmjs.org/@sapphire%2fsnowflake",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

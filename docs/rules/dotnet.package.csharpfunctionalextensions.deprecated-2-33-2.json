@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.csharpfunctionalextensions.deprecated-2-33-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/CSharpFunctionalExtensions",
+  "affectedVersions": "vers:nuget/2.33.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "CSharpFunctionalExtensions is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of CSharpFunctionalExtensions as deprecated (reasons: Other). The publisher's message: \"This version contains backward compatibility issues. Please use v2.33.1 instead.\"",
+  "replacement": "CSharpFunctionalExtensions",
+  "sources": [
+    {
+      "title": "CSharpFunctionalExtensions NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/csharpfunctionalextensions/page/2.12.2/2.37.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/csharpfunctionalextensions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

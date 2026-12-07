@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.vektah.gqlparser.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/vektah/gqlparser/v2",
+  "affectedVersions": "vers:golang/v2.5.13|v2.5.14",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/vektah/gqlparser/v2 versions retracted by its author",
+  "summary": "v2.5.14: no rationale in go.mod. v2.5.13: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/vektah/gqlparser/v2 v2.5.64 go.mod",
+      "url": "https://proxy.golang.org/github.com/vektah/gqlparser/v2/@v/v2.5.64.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/vektah/gqlparser/9cb3bccd423fe07961a79a98bd92e2a6636df692/go.mod",
+      "archivedAt": "2026-10-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -9,18 +9,26 @@
   "title": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j",
   "summary": "The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: \"MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.\"",
   "replacement": "com.mysql:mysql-connector-j",
+  "deadline": "2022-10-11",
   "sources": [
     {
       "title": "mysql:mysql-connector-java 8.0.33 POM on Maven Central",
       "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
       "accessedAt": "2026-12-04",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
-      "archivedAt": "2026-10-17"
+      "archiveUrl": "https://web.archive.org/web/20260413210344/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+      "archivedAt": "2026-04-13"
+    },
+    {
+      "title": "Connector/J 8.0.31 relocation",
+      "url": "https://dev.mysql.com/doc/relnotes/connector-j/en/news-8-0-31.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260421132348/https://dev.mysql.com/doc/relnotes/connector-j/en/news-8-0-31.html",
+      "archivedAt": "2026-04-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-12-04",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

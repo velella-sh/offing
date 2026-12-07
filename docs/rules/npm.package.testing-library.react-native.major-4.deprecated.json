@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.testing-library.react-native.major-4.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40testing-library/react-native",
+  "affectedVersions": "vers:npm/>=4.0.0|<13.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@testing-library/react-native majors 4–12 are deprecated",
+  "summary": "React Native Testing Library v12 is no longer maintained. Please upgrade to v13 or v14.",
+  "sources": [
+    {
+      "title": "@testing-library/react-native on npm",
+      "url": "https://www.npmjs.com/package/@testing-library/react-native",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250521000319/https://www.npmjs.com/package/@testing-library/react-native",
+      "archivedAt": "2025-05-21"
+    },
+    {
+      "title": "@testing-library/react-native registry metadata",
+      "url": "https://registry.npmjs.org/@testing-library%2freact-native",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

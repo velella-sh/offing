@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.nette.finder.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/nette/finder",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "nette/finder is abandoned",
+  "summary": "Packagist marks nette/finder as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "nette/finder on Packagist",
+      "url": "https://packagist.org/packages/nette/finder",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206005503/https://packagist.org/packages/nette/finder",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "nette/finder Composer metadata",
+      "url": "https://repo.packagist.org/p2/nette/finder.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206005509/https://repo.packagist.org/p2/nette/finder.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-3.2.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-3.2.html"
 image: "/assets/og/ruby.runtime.eol-3.2.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/ruby.runtime.eol-3.2.json"
 ---
 
@@ -34,13 +34,13 @@ The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance end
 | Date from the source | 2026-04-01 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-18 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-3.2` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -107,7 +107,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 3.2 is end-of-life — dates, impact, migration",
       "description": "The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "ruby",

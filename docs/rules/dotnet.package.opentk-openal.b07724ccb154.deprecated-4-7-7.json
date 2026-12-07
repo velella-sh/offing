@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.opentk-openal.b07724ccb154.deprecated-4-7-7",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenTK.OpenAL",
+  "affectedVersions": "vers:nuget/4.7.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenTK.OpenAL is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of OpenTK.OpenAL as deprecated (reasons: Other). The publisher's message: \"OpenTK.OpenAL has migrated to OpenTK.Audio.OpenAL in OpenTK 4.8+ to match the contained namespace.\"",
+  "replacement": "OpenTK.Audio.OpenAL",
+  "sources": [
+    {
+      "title": "OpenTK.OpenAL NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentk.openal/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentk.openal.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

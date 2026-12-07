@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.technote-space.workflow-conclusion-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/technote-space/workflow-conclusion-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "technote-space/workflow-conclusion-action is archived",
+  "summary": "The owner archived the GitHub Action repository technote-space/workflow-conclusion-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: technote-space/workflow-conclusion-action",
+      "url": "https://github.com/technote-space/workflow-conclusion-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250610115820/https://github.com/technote-space/workflow-conclusion-action",
+      "archivedAt": "2025-06-10"
+    },
+    {
+      "title": "GitHub archived flag: technote-space/workflow-conclusion-action",
+      "url": "https://api.github.com/repos/technote-space/workflow-conclusion-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

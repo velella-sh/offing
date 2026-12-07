@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nats-client-services.445c08654a27.deprecated-2-7-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NATS.Client.Services",
+  "affectedVersions": "vers:nuget/2.7.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NATS.Client.Services is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of NATS.Client.Services as deprecated (reasons: Other). The publisher's message: \"This package might create issues with transient dependencies because serialization interfaces are moved to different assemblies. Please use 2.7.1 or later versions where this was fixed with type forwarding.\"",
+  "replacement": "NATS.Client.Services",
+  "sources": [
+    {
+      "title": "NATS.Client.Services NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nats.client.services/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nats.client.services.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

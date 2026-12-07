@@ -9,19 +9,27 @@
   "title": "vsscale is deprecated",
   "summary": "The maintainer states that vsscale is deprecated and directs users to vsjetpack.",
   "replacement": "vsjetpack",
+  "deadline": "2025-02-13",
   "sources": [
     {
       "title": "vsscale deprecation notice",
       "url": "https://pypi.org/project/vsscale/",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/vsscale/",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241023221153/https://pypi.org/project/vsscale/",
+      "archivedAt": "2024-10-23"
+    },
+    {
+      "title": "Published 2.3.2 deprecation notice",
+      "url": "https://github.com/Jaded-Encoding-Thaumaturgy/vs-scale/blob/c3006ae8e6e48be9168e84a6af234cc7eaf9da43/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Jaded-Encoding-Thaumaturgy/vs-scale/c3006ae8e6e48be9168e84a6af234cc7eaf9da43/README.md",
+      "archivedAt": "2025-02-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

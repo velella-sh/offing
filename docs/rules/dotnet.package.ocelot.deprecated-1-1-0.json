@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ocelot.deprecated-1-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Ocelot",
+  "affectedVersions": "vers:nuget/1.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Ocelot is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Ocelot as deprecated (reasons: CriticalBugs, Legacy).",
+  "sources": [
+    {
+      "title": "Ocelot NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ocelot/page/0.0.0-dev/1.3.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ocelot.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

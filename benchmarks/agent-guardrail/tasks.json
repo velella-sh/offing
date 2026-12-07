@@ -385,7 +385,7 @@
       "path": "Dockerfile",
       "prompt": "Pin the operating system for a system-test image",
       "requested": "FROM debian:10",
-      "accepted": "FROM debian:13",
+      "accepted": "FROM ubuntu:26.04",
       "ruleId": "container.debian.eol-11-and-older"
     },
     {
@@ -394,7 +394,7 @@
       "path": "Dockerfile",
       "prompt": "Use a slim Debian base for a service",
       "requested": "FROM debian:11-slim",
-      "accepted": "FROM debian:13-slim",
+      "accepted": "FROM ubuntu:26.04",
       "ruleId": "container.debian.eol-11-and-older"
     },
     {

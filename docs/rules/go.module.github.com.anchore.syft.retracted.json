@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.anchore.syft.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/anchore/syft",
+  "affectedVersions": "vers:golang/v0.53.1|v0.53.2|v1.25.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/anchore/syft versions retracted by its author",
+  "summary": "v1.25.0: published with a replace directive (confusing for API users). v0.53.2: no rationale in go.mod. v0.53.1: published accidentally with incorrect license in depdencies.",
+  "sources": [
+    {
+      "title": "github.com/anchore/syft v1.57.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/anchore/syft/1a72047fd46c72e0a12ee77e24b23d2316753d08/go.mod",
+      "archivedAt": "2026-11-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

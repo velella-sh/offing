@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">Spring Boot 3.x is out of open-source support</title>
-<desc id="desc">End of support. Spring Boot 3.x is out of open-source support. java.</desc>
+<desc id="desc">End of support. Spring Boot 3.x is out of open-source support. java · 2026-06-30.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -24,7 +24,7 @@
 <text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">End of support</text>
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">Spring Boot 3.x is out of</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">open-source support</text>
-<text x="552" y="366" fill="#DCD7BA" fill-opacity=".72" font-size="20">java</text>
+<text x="552" y="366" fill="#DCD7BA" fill-opacity=".72" font-size="20">java · 2026-06-30</text>
 <text x="552" y="500" fill="#A592CC" font-size="18" font-weight="500">offing</text>
 </g>
 </svg>

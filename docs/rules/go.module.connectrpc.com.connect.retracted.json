@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.connectrpc.com.connect.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/connectrpc.com/connect",
+  "affectedVersions": "vers:golang/v1.9.0|v1.10.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "connectrpc.com/connect versions retracted by its author",
+  "summary": "v1.10.0: module cache poisoned, use v1.10.1. v1.9.0: module cache poisoned, use v1.9.1.",
+  "sources": [
+    {
+      "title": "connectrpc.com/connect v1.21.1 go.mod",
+      "url": "https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/connectrpc/connect-go/c4ad2c43b27f9614d1ec130bad99ac8cc35f6130/go.mod",
+      "archivedAt": "2026-10-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

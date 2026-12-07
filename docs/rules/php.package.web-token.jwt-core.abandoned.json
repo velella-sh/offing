@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.web-token.jwt-core.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/web-token/jwt-core",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "web-token/jwt-core is abandoned",
+  "summary": "Packagist marks web-token/jwt-core as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "replacement": "web-token/jwt-library",
+  "sources": [
+    {
+      "title": "web-token/jwt-core on Packagist",
+      "url": "https://packagist.org/packages/web-token/jwt-core",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260719091924/https://packagist.org/packages/web-token/jwt-core",
+      "archivedAt": "2026-07-19"
+    },
+    {
+      "title": "web-token/jwt-core Composer metadata",
+      "url": "https://repo.packagist.org/p2/web-token/jwt-core.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -52,7 +52,7 @@ test("fixture SBOM produces lifecycle findings with evidence and exact component
   assert.ok(request.severity);
   assert.equal(results[1]!.purl, "pkg:pypi/django-nose");
   assert.equal(results[1]!.status, "affected");
-  assert.equal(results[2]!.status, "no-data");
+  assert.equal(results[2]!.status, "not-affected");
   assert.deepEqual(results[2]!.findings, []);
   assert.equal(results[3]!.version, "v5");
   assert.equal(results[3]!.status, "not-affected");
@@ -152,7 +152,7 @@ test("SPDX fixture produces lifecycle findings with evidence and exact reference
   assert.ok(request.severity);
   assert.equal(results[1]!.purl, "pkg:pypi/django-nose");
   assert.equal(results[1]!.status, "affected");
-  assert.equal(results[2]!.status, "no-data");
+  assert.equal(results[2]!.status, "not-affected");
   assert.deepEqual(results[2]!.findings, []);
   assert.equal(results[3]!.version, "v5");
   assert.equal(results[3]!.status, "not-affected");

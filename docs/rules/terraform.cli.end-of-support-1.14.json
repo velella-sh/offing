@@ -15,27 +15,29 @@
       "title": "endoflife.date: Terraform",
       "url": "https://endoflife.date/terraform",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://endoflife.date/terraform",
-      "archivedAt": "2026-10-21"
+      "archiveUrl": "https://web.archive.org/web/20261029131115/https://endoflife.date/terraform",
+      "archivedAt": "2026-10-29"
     },
     {
       "title": "hashicorp/terraform release v1.16.0",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v1.16.0",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://github.com/hashicorp/terraform/releases/tag/v1.16.0",
-      "archivedAt": "2026-10-21"
+      "archiveUrl": "https://web.archive.org/web/20261107103415/https://github.com/hashicorp/terraform/releases/tag/v1.16.0",
+      "archivedAt": "2026-11-07"
     },
     {
       "title": "HashiCorp Terraform support policy",
       "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://support.hashicorp.com/hc/en-us/articles/360021185113",
-      "archivedAt": "2026-10-21"
+      "archiveUrl": "https://web.archive.org/web/20221203121248/https://support.hashicorp.com/hc/en-us/articles/360021185113",
+      "archivedAt": "2022-12-03"
     },
     {
       "title": "HashiCorp Terraform current stable downloads",
       "url": "https://developer.hashicorp.com/terraform/install",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261130094716/https://developer.hashicorp.com/terraform/install",
+      "archivedAt": "2026-11-30"
     }
   ],
   "provenance": {

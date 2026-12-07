@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.bufbuild.protocompile.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/bufbuild/protocompile",
+  "affectedVersions": "vers:golang/v0.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/bufbuild/protocompile versions retracted by its author",
+  "summary": "v0.5.0: Contains deadlock error.",
+  "sources": [
+    {
+      "title": "github.com/bufbuild/protocompile v0.14.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/bufbuild/protocompile/4082cf0effa602efd1a38af1d586cfa8b56a7ae2/go.mod",
+      "archivedAt": "2024-08-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

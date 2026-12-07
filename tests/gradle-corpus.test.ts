@@ -348,7 +348,10 @@ const CORPUS_EXPECTATIONS: CorpusExpectation[] = [
   },
   {
     name: "10-android-billing-and-agp-catalog",
-    findings: [["android.play-billing.version-6", "build.gradle.kts", 8]],
+    findings: [
+      ["android.play-billing.version-6", "build.gradle.kts", 8],
+      ["android.target-sdk.new-apps.default-below-36", "build.gradle.kts", 4],
+    ],
     unclassified: [
       ["pkg:generic/android/agp", "8.7.0", "gradle/libs.versions.toml", 2],
       ["pkg:generic/android/agp", "8.7.0", "gradle/libs.versions.toml", 4],

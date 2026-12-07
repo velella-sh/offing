@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated",
+  "ecosystem": "cpp",
+  "purl": "pkg:generic/cmake-module/find-wxwidgets/wxWidgets_USE_FILE",
+  "affectedVersions": "vers:semver/>=4.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "The FindwxWidgets wxWidgets_USE_FILE result variable is deprecated in CMake 4.2",
+  "summary": "CMake 4.2.0 deprecated the wxWidgets_USE_FILE result variable of the FindwxWidgets module on 2025-11-19. The FindwxWidgets module itself remains available.",
+  "replacement": "Imported wxWidgets targets or target_link_libraries()",
+  "deadline": "2025-11-19",
+  "sources": [
+    {
+      "title": "CMake 4.2 release notes",
+      "url": "https://cmake.org/cmake/help/v4.2/release/4.2.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260714161155/https://cmake.org/cmake/help/v4.2/release/4.2.html",
+      "archivedAt": "2026-07-14"
+    },
+    {
+      "title": "CMake 4.2.0 release",
+      "url": "https://github.com/Kitware/CMake/releases/tag/v4.2.0",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep find_package(wxWidgets) and remove include(${wxWidgets_USE_FILE}) usage."
+    ],
+    "steps": [
+      {
+        "id": "replace-wxwidgets-use-file",
+        "title": "Remove wxWidgets_USE_FILE inclusion",
+        "instructions": "Link against wxWidgets targets or use wxWidgets_INCLUDE_DIRS and wxWidgets_DEFINITIONS directly instead of include(${wxWidgets_USE_FILE}).",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "cmake -S . -B build -Wdev",
+        "purpose": "Configure with developer warnings and confirm no FindwxWidgets deprecation warning is emitted."
+      }
+    ]
+  }
+}

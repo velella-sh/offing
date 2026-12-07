@@ -14,27 +14,37 @@
     {
       "title": "Node 20 is no longer available in GitHub Actions",
       "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "archivedAt": "2026-10-18"
     },
     {
       "title": "actions/add-to-project v0.6.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v0.6.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/0609a2702eefb44781da00f8e04901d6e5cd2b92/action.yml",
+      "archivedAt": "2024-02-14"
     },
     {
       "title": "actions/add-to-project v1.0.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v1.0.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/2e5cc851ca7162e9eb510e6da6a5c64022e606a7/action.yml",
+      "archivedAt": "2024-03-26"
     },
     {
       "title": "actions/add-to-project v1.0.2 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v1.0.2/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/244f685bbc3b7adfa8466e08b698b5577571133e/action.yml",
+      "archivedAt": "2024-06-24"
     },
     {
       "title": "actions/add-to-project v2.0.0 action manifest",
       "url": "https://github.com/actions/add-to-project/blob/v2.0.0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/add-to-project/5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd/action.yml",
+      "archivedAt": "2026-05-01"
     }
   ],
   "provenance": {

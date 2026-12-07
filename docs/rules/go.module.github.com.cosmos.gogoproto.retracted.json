@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.cosmos.gogoproto.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/cosmos/gogoproto",
+  "affectedVersions": "vers:golang/v1.4.8",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/cosmos/gogoproto versions retracted by its author",
+  "summary": "v1.4.8: API changed in an incompatible way.",
+  "sources": [
+    {
+      "title": "github.com/cosmos/gogoproto v1.7.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/cosmos/gogoproto/@v/v1.7.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/cosmos/gogoproto/cf5213e4dcbf1fea203185c0af00840e566790d9/go.mod",
+      "archivedAt": "2025-10-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

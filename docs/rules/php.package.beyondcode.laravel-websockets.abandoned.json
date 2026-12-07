@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.beyondcode.laravel-websockets.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/beyondcode/laravel-websockets",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "beyondcode/laravel-websockets is abandoned",
+  "summary": "Packagist marks beyondcode/laravel-websockets as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "beyondcode/laravel-websockets on Packagist",
+      "url": "https://packagist.org/packages/beyondcode/laravel-websockets",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233920/https://packagist.org/packages/beyondcode/laravel-websockets",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "beyondcode/laravel-websockets Composer metadata",
+      "url": "https://repo.packagist.org/p2/beyondcode/laravel-websockets.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234023/https://repo.packagist.org/p2/beyondcode/laravel-websockets.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

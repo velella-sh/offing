@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.openshift.api.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/openshift/api",
+  "affectedVersions": "vers:golang/v0.0.1|v3.9.0%2Bincompatible",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/openshift/api versions retracted by its author",
+  "summary": "v3.9.0+incompatible: v3.9.0 is the only tag in openshift/api and it was created before go.mod was introduced. We retract it so that go command don't select it automatically when resolving versions like @latest.. v0.0.1: To make go aware of the retraction, we need to tag a new version that can be retracted by itself..",
+  "sources": [
+    {
+      "title": "github.com/openshift/api v0.0.0-20261204184226-25a1772553f7 go.mod",
+      "url": "https://proxy.golang.org/github.com/openshift/api/@v/v0.0.0-20261204184226-25a1772553f7.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/openshift/api/25a1772553f7122cea5fc55dbb177bf5148d8155/go.mod",
+      "archivedAt": "2026-12-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

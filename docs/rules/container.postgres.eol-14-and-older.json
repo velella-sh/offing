@@ -15,13 +15,15 @@
       "title": "PostgreSQL release policy (vendor)",
       "url": "https://www.postgresql.org/support/versioning/",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261024000000/https://www.postgresql.org/support/versioning/",
-      "archivedAt": "2026-10-24"
+      "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-11-29"
     },
     {
       "title": "Docker Official Image tags for PostgreSQL",
       "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
+      "archivedAt": "2026-11-28"
     }
   ],
   "provenance": {

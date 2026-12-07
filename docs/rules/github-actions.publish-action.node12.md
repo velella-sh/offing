@@ -63,10 +63,10 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 - [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
 - [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
 - [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
-- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
-- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
-- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
-- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
+- [8398a7/action-slack is archived](github-actions.archived.8398a7.action-slack.html)
+- [actions-rs/cargo is archived](github-actions.archived.actions-rs.cargo.html)
+- [actions-rs/grcov is archived](github-actions.archived.actions-rs.grcov.html)
+- [actions-rs/toolchain is archived](github-actions.archived.actions-rs.toolchain.html)
 
 
 ## Data

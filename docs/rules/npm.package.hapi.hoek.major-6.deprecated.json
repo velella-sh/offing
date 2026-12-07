@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hapi.hoek.major-6.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40hapi/hoek",
+  "affectedVersions": "vers:npm/>=6.0.0|<9.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@hapi/hoek majors 6–8 are deprecated",
+  "summary": "This version has been deprecated and is no longer supported or maintained",
+  "sources": [
+    {
+      "title": "@hapi/hoek on npm",
+      "url": "https://www.npmjs.com/package/@hapi/hoek",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123804/https://www.npmjs.com/package/@hapi/hoek",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@hapi/hoek registry metadata",
+      "url": "https://registry.npmjs.org/@hapi%2fhoek",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230402185133/https://registry.npmjs.org/@hapi%2fhoek",
+      "archivedAt": "2023-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

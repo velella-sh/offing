@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.fruitcake.laravel-cors.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/fruitcake/laravel-cors",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "fruitcake/laravel-cors is abandoned",
+  "summary": "Packagist marks fruitcake/laravel-cors as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "fruitcake/laravel-cors on Packagist",
+      "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000406/https://packagist.org/packages/fruitcake/laravel-cors",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "fruitcake/laravel-cors Composer metadata",
+      "url": "https://repo.packagist.org/p2/fruitcake/laravel-cors.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000509/https://repo.packagist.org/p2/fruitcake/laravel-cors.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

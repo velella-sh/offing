@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sqlitepclraw-lib-e-sqlcipher.662f113bfd0f.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SQLitePCLRaw.lib.e_sqlcipher",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=2.1.11",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SQLitePCLRaw.lib.e_sqlcipher is deprecated on NuGet",
+  "summary": "NuGet marks 20 listed stable version(s) of SQLitePCLRaw.lib.e_sqlcipher as deprecated (reasons: Legacy). The publisher's message: \"https://github.com/ericsink/SQLitePCL.raw/wiki/SQLite-encryption-options-for-use-with-SQLitePCLRaw\"",
+  "replacement": "pkg:github/sqlcipher/sqlcipher",
+  "sources": [
+    {
+      "title": "SQLitePCLRaw.lib.e_sqlcipher NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sqlitepclraw.lib.e_sqlcipher/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sqlitepclraw.lib.e_sqlcipher.json"
+    },
+    {
+      "title": "SQLitePCLRaw maintainer migration guidance for encrypted databases",
+      "url": "https://github.com/ericsink/SQLitePCL.raw/wiki/SQLite-encryption-options-for-use-with-SQLitePCLRaw",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

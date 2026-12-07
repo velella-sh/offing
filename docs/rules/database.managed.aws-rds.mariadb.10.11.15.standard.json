@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-rds.mariadb.10.11.15.standard",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-rds/mariadb",
+  "affectedVersions": "vers:intdot/10.11.15",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Amazon RDS for MariaDB 10.11.15 reaches the end of standard support",
+  "summary": "Amazon RDS for MariaDB lists 2026-10-31 as the standard support boundary for 10.11.15.",
+  "deadline": "2026-10-31",
+  "sources": [
+    {
+      "title": "Amazon RDS for MariaDB calendar, 10.11.15: standard support",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

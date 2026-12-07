@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.system-text-json.98f20d83bd44.deprecated-6-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/System.Text.Json",
+  "affectedVersions": "vers:nuget/>=6.0.0|<=6.0.11",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "System.Text.Json is deprecated on NuGet",
+  "summary": "NuGet marks 12 listed stable version(s) of System.Text.Json as deprecated (reasons: Legacy). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from dotnet/core/issues/10347\"",
+  "sources": [
+    {
+      "title": "System.Text.Json NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/5.0.0-rc.2.20475.5/9.0.0-preview.7.24405.7.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.text.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

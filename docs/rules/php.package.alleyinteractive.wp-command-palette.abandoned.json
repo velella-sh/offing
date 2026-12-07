@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.alleyinteractive.wp-command-palette.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/alleyinteractive/wp-command-palette",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "alleyinteractive/wp-command-palette is abandoned",
+  "summary": "Packagist marks alleyinteractive/wp-command-palette as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "alleyinteractive/wp-command-palette on Packagist",
+      "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233057/https://packagist.org/packages/alleyinteractive/wp-command-palette",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "alleyinteractive/wp-command-palette Composer metadata",
+      "url": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205232623/https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

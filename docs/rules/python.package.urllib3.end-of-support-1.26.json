@@ -8,16 +8,19 @@
   "severity": "high",
   "title": "urllib3 1.26 is no longer maintained",
   "summary": "The maintainers state that the urllib3 1.26.x release series is no longer maintained and will receive no new features or fixes.",
+  "replacement": "urllib3 2.x",
   "sources": [
     {
       "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
       "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/urllib3/urllib3/90afd7d87cb348c16094cc24493971324be928a0/docs/v2-migration-guide.rst",
+      "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
+    "reviewedAt": "2026-12-06",
     "reviewer": "codex-agent"
   }
 }

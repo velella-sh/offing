@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/java.maven.spring-boot.extended-support-2.7.html"
 canonical_url: "https://velella.sh/offing/rules/java.maven.spring-boot.extended-support-2.7.html"
 image: "/assets/og/java.maven.spring-boot.extended-support-2.7.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/java.maven.spring-boot.extended-support-2.7.json"
 ---
 
@@ -34,13 +34,14 @@ Commercial enterprise support for Spring Boot 2.7 ends on 2029-06-30.
 | Date from the source | 2029-06-30 |
 | Replacement | Spring Boot 4.1.x |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-05-26 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `java.maven.spring-boot.extended-support-2.7` |
 
 ## Sources
 
 - [Spring Boot support policy](https://spring.io/projects/spring-boot#support) (accessed 2026-11-27)
+- [Spring Boot 4.1 support dates](https://api.spring.io/projects/spring-boot/generations/4.1.x) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -66,13 +67,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
-- [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
-- [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
-- [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
-- [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data
@@ -91,7 +92,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Spring Boot 2.7 commercial support ends on 2029-06-30 — dates, impact, migration",
       "description": "Commercial enterprise support for Spring Boot 2.7 ends on 2029-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "java",
@@ -107,6 +108,11 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Spring Boot support policy",
           "url": "https://spring.io/projects/spring-boot#support"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Spring Boot 4.1 support dates",
+          "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/java.json",

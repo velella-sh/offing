@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.jakejarvis.s3-sync-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/jakejarvis/s3-sync-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "jakejarvis/s3-sync-action is archived",
+  "summary": "The owner archived the GitHub Action repository jakejarvis/s3-sync-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: jakejarvis/s3-sync-action",
+      "url": "https://github.com/jakejarvis/s3-sync-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261113105746/https://github.com/jakejarvis/s3-sync-action",
+      "archivedAt": "2026-11-13"
+    },
+    {
+      "title": "GitHub archived flag: jakejarvis/s3-sync-action",
+      "url": "https://api.github.com/repos/jakejarvis/s3-sync-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

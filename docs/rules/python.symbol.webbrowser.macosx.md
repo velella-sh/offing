@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.webbrowser.macosx.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.webbrowser.macosx.html"
 image: "/assets/og/python.symbol.webbrowser.macosx.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.webbrowser.macosx.json"
 ---
 
 # Webbrowser.MacOSX has been removed
 
-**Removed.** The source gives no day. Replacement: webbrowser.MacOSXOSAScript. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
+**Removed** as of 2024-10-07. Replacement: webbrowser.MacOSXOSAScript. Source: [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.13 removed webbrowser.MacOSX, so using it raises an error.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-07 |
 | Replacement | webbrowser.MacOSXOSAScript |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.webbrowser.macosx` |
 
 ## Sources
 
-- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-10-21)
+- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-12-06)
+- [CPython 3.13 removal entry for webbrowser.MacOSX](https://github.com/python/cpython/blob/5ab4bc05c459f25c9d1dcb9b20f10bbd7e6eae5e/Misc/NEWS.d/next/Library/2023-05-23-21-25-54.gh-issue-104804.78fiE6.rst) (accessed 2026-12-05)
+- [PEP 719 release schedule](https://peps.python.org/pep-0719/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Webbrowser.MacOSX has been removed — dates, impact, migration",
       "description": "Python 3.13 removed webbrowser.MacOSX, so using it raises an error.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython 3.13 removal entry for webbrowser.MacOSX",
+          "url": "https://github.com/python/cpython/blob/5ab4bc05c459f25c9d1dcb9b20f10bbd7e6eae5e/Misc/NEWS.d/next/Library/2023-05-23-21-25-54.gh-issue-104804.78fiE6.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
+            "text": "Removed as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
           }
         },
         {

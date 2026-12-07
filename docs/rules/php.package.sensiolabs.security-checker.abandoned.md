@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.package.sensiolabs.security-checker.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.sensiolabs.security-checker.abandoned.html"
 image: "/assets/og/php.package.sensiolabs.security-checker.abandoned.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/php.package.sensiolabs.security-checker.abandoned.json"
 ---
 
@@ -34,14 +34,16 @@ Packagist marks sensiolabs/security-checker as abandoned and no longer maintaine
 | Date from the source | The source gives no day |
 | Replacement | https://github.com/fabpot/local-php-security-checker |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-01-18 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `php.package.sensiolabs.security-checker.abandoned` |
 
 ## Sources
 
-- [sensiolabs/security-checker on Packagist](https://packagist.org/packages/sensiolabs/security-checker) (accessed 2026-10-20)
+- [sensiolabs/security-checker on Packagist](https://packagist.org/packages/sensiolabs/security-checker) (accessed 2026-12-05)
 - [sensiolabs/security-checker Composer metadata](https://repo.packagist.org/p2/sensiolabs/security-checker.json) (accessed 2026-10-20)
+- [SensioLabs retirement and Symfony CLI instructions](https://github.com/sensiolabs/security-checker/blob/master/README.md) (accessed 2026-12-05)
+- [SensioLabs Security Checker publisher's retirement notice](https://github.com/sensiolabs/security-checker/blob/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -67,14 +69,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [doctrine/cache is abandoned](php.package.doctrine.cache.abandoned.html)
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [Laravel 10 is no longer supported](php.package.laravel.framework-10.end-of-support.html)
-- [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
-- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
-- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
-- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
-- [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data
@@ -93,7 +95,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "sensiolabs/security-checker is abandoned — dates, impact, migration",
       "description": "Packagist marks sensiolabs/security-checker as abandoned and no longer maintained, and the author points to https://github.com/fabpot/local-php-security-checker.",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "php",
@@ -114,6 +116,16 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "sensiolabs/security-checker Composer metadata",
           "url": "https://repo.packagist.org/p2/sensiolabs/security-checker.json"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "SensioLabs retirement and Symfony CLI instructions",
+          "url": "https://github.com/sensiolabs/security-checker/blob/master/README.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "SensioLabs Security Checker publisher's retirement notice",
+          "url": "https://github.com/sensiolabs/security-checker/blob/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/php.json",

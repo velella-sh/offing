@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.moontoast.math.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/moontoast/math",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "moontoast/math is abandoned",
+  "summary": "Packagist marks moontoast/math as abandoned and no longer maintained, and the author suggests using brick/math instead.",
+  "replacement": "brick/math",
+  "sources": [
+    {
+      "title": "moontoast/math on Packagist",
+      "url": "https://packagist.org/packages/moontoast/math",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206005224/https://packagist.org/packages/moontoast/math",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "moontoast/math Composer metadata",
+      "url": "https://repo.packagist.org/p2/moontoast/math.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206005255/https://repo.packagist.org/p2/moontoast/math.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

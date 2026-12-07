@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/go.module.github.com.streadway.amqp.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.streadway.amqp.deprecated.html"
 image: "/assets/og/go.module.github.com.streadway.amqp.deprecated.svg"
-review_date: "2026-10-20"
-last_modified_at: "2026-10-20"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/go.module.github.com.streadway.amqp.deprecated.json"
 ---
 
 # github.com/streadway/amqp is deprecated
 
-**Deprecated.** The source gives no day. Replacement: github.com/rabbitmq/amqp091-go. Source: [github.com/streadway/amqp v1.1.0 go.mod](https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod).
+**Deprecated** as of 2023-06-19. Replacement: github.com/rabbitmq/amqp091-go. Source: [github.com/streadway/amqp v1.1.0 go.mod](https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod).
 
 Check a version:
 
@@ -31,17 +31,18 @@ The latest github.com/streadway/amqp module declares: "Consider using the github
 | Ecosystem | `go` |
 | Component | `pkg:golang/github.com/streadway/amqp` |
 | Affected versions | `vers:golang/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-06-19 |
 | Replacement | github.com/rabbitmq/amqp091-go |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-10-20 by arminazimi |
-| Review due | 2027-04-18 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `go.module.github.com.streadway.amqp.deprecated` |
 
 ## Sources
 
-- [github.com/streadway/amqp v1.1.0 go.mod](https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod) (accessed 2026-10-20)
+- [github.com/streadway/amqp v1.1.0 go.mod](https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod) (accessed 2026-12-06)
 - [Go module deprecation reference](https://go.dev/ref/mod#go-mod-file-module-deprecation) (accessed 2026-10-20)
+- [github.com/streadway/amqp v1.1.0 release info](https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.info) (accessed 2026-12-06)
 
 ## Migration
 
@@ -70,12 +71,12 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 
 - [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
 - [The asynctimerchan GODEBUG setting is removed](go.godebug.asynctimerchan.removed.html)
+- [charm.land/bubbletea/v2 versions retracted by its author](go.module.charm.land.bubbletea.v2.retracted.html)
+- [charm.land/lipgloss/v2 versions retracted by its author](go.module.charm.land.lipgloss.v2.retracted.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
-- [github.com/cncf/udpa/go is deprecated](go.module.github.com.cncf.udpa.go.deprecated.html)
-- [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
-- [github.com/golang/protobuf is deprecated](go.module.github.com.golang.protobuf.deprecated.html)
-- [go.opentelemetry.io/otel/exporters/zipkin is deprecated](go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated.html)
-- [Go 1.20 and older are no longer supported](go.runtime.end-of-support-1.20-and-older.html)
+- [cloud.google.com/go/spanner versions retracted by its author](go.module.cloud.google.com.go.spanner.retracted.html)
+- [cloud.google.com/go/storage versions retracted by its author](go.module.cloud.google.com.go.storage.retracted.html)
+- [connectrpc.com/connect versions retracted by its author](go.module.connectrpc.com.connect.retracted.html)
 
 
 ## Data
@@ -94,7 +95,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/streadway/amqp is deprecated — dates, impact, migration",
       "description": "The latest github.com/streadway/amqp module declares: \"Consider using the github.com/rabbitmq/amqp091-go package instead.\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "go",
@@ -115,6 +116,11 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "@type": "CreativeWork",
           "name": "Go module deprecation reference",
           "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com/streadway/amqp v1.1.0 release info",
+          "url": "https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.info"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/go.json",
@@ -134,7 +140,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "name": "What is the lifecycle status of pkg:golang/github.com/streadway/amqp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:golang/*. Source: github.com/streadway/amqp v1.1.0 go.mod (https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod)."
+            "text": "Deprecated as of 2023-06-19. Affected versions: vers:golang/*. Source: github.com/streadway/amqp v1.1.0 go.mod (https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod)."
           }
         },
         {

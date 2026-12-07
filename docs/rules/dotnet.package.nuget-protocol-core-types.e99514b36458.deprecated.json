@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.nuget-protocol-core-types.e99514b36458.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NuGet.Protocol.Core.Types",
+  "affectedVersions": "vers:nuget/>=3.2.0|<=4.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NuGet.Protocol.Core.Types is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of NuGet.Protocol.Core.Types as deprecated (reasons: Legacy).",
+  "replacement": "NuGet.Protocol",
+  "sources": [
+    {
+      "title": "NuGet.Protocol.Core.Types NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol.core.types/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.core.types.json"
+    },
+    {
+      "title": "NuGet.Protocol NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/6.11.2/8.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -13,17 +13,21 @@
     {
       "title": "ASP.NET official support policy",
       "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261111005241/https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet",
+      "archivedAt": "2026-11-11"
     },
     {
       "title": "Microsoft.AspNet.Mvc 4.0.20710 on the NuGet Gallery",
       "url": "https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-02",
+      "archiveUrl": "https://web.archive.org/web/20260221052701/https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710",
+      "archivedAt": "2026-02-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

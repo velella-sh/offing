@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.klauspost.compress.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/klauspost/compress",
+  "affectedVersions": "vers:golang/v1.14.1|v1.14.2|v1.14.3|v1.18.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/klauspost/compress versions retracted by its author",
+  "summary": "v1.18.1: https://github.com/klauspost/compress/issues/1114. v1.14.3: https://github.com/klauspost/compress/pull/503. v1.14.2: no rationale in go.mod. v1.14.1: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/klauspost/compress v1.20.5 go.mod",
+      "url": "https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/klauspost/compress/25ef2419b213082aab10f81dc5a41d4f152c2532/go.mod",
+      "archivedAt": "2026-11-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

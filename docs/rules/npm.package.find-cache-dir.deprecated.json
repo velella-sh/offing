@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.find-cache-dir.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/find-cache-dir",
+  "affectedVersions": "vers:npm/6.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "find-cache-dir is deprecated",
+  "summary": "Renamed to `find-cache-directory`.",
+  "replacement": "find-cache-directory",
+  "sources": [
+    {
+      "title": "find-cache-dir on npm",
+      "url": "https://www.npmjs.com/package/find-cache-dir",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250904073934/https://www.npmjs.com/package/find-cache-dir",
+      "archivedAt": "2025-09-04"
+    },
+    {
+      "title": "find-cache-dir registry metadata",
+      "url": "https://registry.npmjs.org/find-cache-dir",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250531063410/https://registry.npmjs.org/find-cache-dir",
+      "archivedAt": "2025-05-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

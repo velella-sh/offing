@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.click-plugins.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/click-plugins",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "click-plugins is deprecated on PyPI",
+  "summary": "PyPI lists click-plugins 1.1.1.2 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "click-plugins on PyPI",
+      "url": "https://pypi.org/project/click-plugins/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260720125845id_/https://pypi.org/project/click-plugins/",
+      "archivedAt": "2026-07-20"
+    },
+    {
+      "title": "click-plugins latest release metadata",
+      "url": "https://pypi.org/pypi/click-plugins/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260624185745id_/https://pypi.org/pypi/click-plugins/json",
+      "archivedAt": "2026-06-24"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

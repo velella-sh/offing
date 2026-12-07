@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hapi.boom.major-7.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40hapi/boom",
+  "affectedVersions": "vers:npm/>=7.0.0|<9.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@hapi/boom majors 7–8 are deprecated",
+  "summary": "This version has been deprecated and is no longer supported or maintained",
+  "sources": [
+    {
+      "title": "@hapi/boom on npm",
+      "url": "https://www.npmjs.com/package/@hapi/boom",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250126163532/https://www.npmjs.com/package/@hapi/boom",
+      "archivedAt": "2025-01-26"
+    },
+    {
+      "title": "@hapi/boom registry metadata",
+      "url": "https://registry.npmjs.org/@hapi%2fboom",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

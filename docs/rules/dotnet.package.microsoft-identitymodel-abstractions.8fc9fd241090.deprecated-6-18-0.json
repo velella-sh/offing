@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identitymodel-abstractions.8fc9fd241090.deprecated-6-18-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.IdentityModel.Abstractions",
+  "affectedVersions": "vers:nuget/>=6.18.0|<=7.7.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.IdentityModel.Abstractions is deprecated on NuGet",
+  "summary": "NuGet marks 46 listed stable version(s) of Microsoft.IdentityModel.Abstractions as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
+  "replacement": "Microsoft.IdentityModel.Abstractions",
+  "sources": [
+    {
+      "title": "Microsoft.IdentityModel.Abstractions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.abstractions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identitymodel.abstractions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.regex.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/regex",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "regex majors 0 are deprecated",
+  "summary": "Prior library no longer supported",
+  "sources": [
+    {
+      "title": "regex on npm",
+      "url": "https://www.npmjs.com/package/regex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250905230318/https://www.npmjs.com/package/regex",
+      "archivedAt": "2025-09-05"
+    },
+    {
+      "title": "regex registry metadata",
+      "url": "https://registry.npmjs.org/regex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260225092539/https://registry.npmjs.org/regex",
+      "archivedAt": "2026-02-25"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

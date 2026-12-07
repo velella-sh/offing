@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-applicationinsights.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-applicationinsights",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "azure-applicationinsights is archived on PyPI",
+  "summary": "PyPI marks azure-applicationinsights as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "azure-applicationinsights project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/azure-applicationinsights/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195815id_/https://pypi.org/simple/azure-applicationinsights/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "azure-applicationinsights publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/azure-applicationinsights/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260623001243/https://pypi.org/pypi/azure-applicationinsights/json",
+      "archivedAt": "2026-06-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

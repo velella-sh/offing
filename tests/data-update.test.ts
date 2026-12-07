@@ -349,10 +349,10 @@ test("an older bundle is refused as a rollback unless the user allows it", async
 
   const older = await bundleAt("2999-01-01T00:00:00Z", stamped("january"));
   fixture.publish({ version: older.manifest.version, bundle: older });
-  await assert.rejects(
-    updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting }),
-    /older than the active data 2999\.06\.01/,
-  );
+  await assert.rejects(updateData({ cacheDirectory: cache, releasesUrl: fixture.url, ...accepting }), {
+    name: DataUpdateError.name,
+    message: /older than active data created at 2999-06-01T00:00:00Z/,
+  });
   const allowed = await updateData({
     cacheDirectory: cache,
     releasesUrl: fixture.url,

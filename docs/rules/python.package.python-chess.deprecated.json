@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.python-chess.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/python-chess",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "python-chess is deprecated on PyPI",
+  "summary": "PyPI lists python-chess 1.999 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "python-chess latest release metadata",
+      "url": "https://pypi.org/pypi/python-chess/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260716030222/https://pypi.org/pypi/python-chess/json",
+      "archivedAt": "2026-07-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

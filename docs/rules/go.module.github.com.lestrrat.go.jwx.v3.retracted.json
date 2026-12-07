@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.lestrrat.go.jwx.v3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/lestrrat-go/jwx/v3",
+  "affectedVersions": "vers:golang/v3.0.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/lestrrat-go/jwx/v3 versions retracted by its author",
+  "summary": "v3.0.4: Accidentally introduced data races..",
+  "sources": [
+    {
+      "title": "github.com/lestrrat-go/jwx/v3 v3.5.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/54238ede422ac52ee3f32b4a90bb13cf0f6d3dcc/go.mod",
+      "archivedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

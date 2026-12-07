@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.tetratelabs.wazero.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/tetratelabs/wazero",
+  "affectedVersions": "vers:golang/v1.0.0-beta.1|v1.0.0-beta.2|v1.0.0-beta.3|v1.0.0-beta1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/tetratelabs/wazero versions retracted by its author",
+  "summary": "v1.0.0-beta1: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.3: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.2: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.1: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1..",
+  "sources": [
+    {
+      "title": "github.com/tetratelabs/wazero v1.12.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/tetratelabs/wazero/2ab480b55fa408d6b35df97fe32a60d08bd6e201/go.mod",
+      "archivedAt": "2026-05-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

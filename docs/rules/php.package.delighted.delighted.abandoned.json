@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.delighted.delighted.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/delighted/delighted",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "delighted/delighted is abandoned",
+  "summary": "Packagist marks delighted/delighted as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "delighted/delighted on Packagist",
+      "url": "https://packagist.org/packages/delighted/delighted",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234723/https://packagist.org/packages/delighted/delighted",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "delighted/delighted Composer metadata",
+      "url": "https://repo.packagist.org/p2/delighted/delighted.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234802/https://repo.packagist.org/p2/delighted/delighted.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

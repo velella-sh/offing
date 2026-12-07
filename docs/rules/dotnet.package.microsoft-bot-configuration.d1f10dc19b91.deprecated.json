@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-bot-configuration.d1f10dc19b91.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Bot.Configuration",
+  "affectedVersions": "vers:nuget/4.23.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Bot.Configuration is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.Bot.Configuration as deprecated (reasons: Legacy). The publisher's message: \"The Microsoft Bot Framework SDK has been deprecated and replaced by the Microsoft 365 Agents SDK. Migration guidance can be found here: https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/bf-migration-guidance\"",
+  "replacement": "Microsoft.Agents.Builder",
+  "sources": [
+    {
+      "title": "Microsoft.Bot.Configuration NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.bot.configuration/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.bot.configuration.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

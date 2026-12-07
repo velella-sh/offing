@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.acorn.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/acorn",
+  "affectedVersions": "vers:npm/6.0.0|6.0.1|6.0.2|6.0.3|6.0.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/acorn is deprecated",
+  "summary": "This is a stub types definition. acorn provides its own type definitions, so you do not need this installed.",
+  "replacement": "acorn",
+  "sources": [
+    {
+      "title": "@types/acorn on npm",
+      "url": "https://www.npmjs.com/package/@types/acorn",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250903145556/https://www.npmjs.com/package/@types/acorn",
+      "archivedAt": "2025-09-03"
+    },
+    {
+      "title": "@types/acorn registry metadata",
+      "url": "https://registry.npmjs.org/@types%2facorn",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

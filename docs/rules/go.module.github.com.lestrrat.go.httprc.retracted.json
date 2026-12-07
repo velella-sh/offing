@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.lestrrat.go.httprc.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/lestrrat-go/httprc",
+  "affectedVersions": "vers:golang/v1.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/lestrrat-go/httprc versions retracted by its author",
+  "summary": "v1.0.3: Accidentally changed a published API.",
+  "sources": [
+    {
+      "title": "github.com/lestrrat-go/httprc v1.0.6 go.mod",
+      "url": "https://proxy.golang.org/github.com/lestrrat-go/httprc/@v/v1.0.6.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/httprc/3476e4fbb81df37675bd809161e0656771d2735d/go.mod",
+      "archivedAt": "2024-07-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

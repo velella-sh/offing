@@ -92,14 +92,14 @@ The `terraform` detector. See [Detectors](../DETECTORS.md) and [Compatibility](.
 
 ### Same ecosystem
 
-- [AKS 1.28 and earlier are no longer supported](terraform.aks.end-of-life-1.28-and-older.html)
-- [AKS 1.29 is past long-term support](terraform.aks.end-of-life-1.29.html)
-- [AKS 1.30 is past long-term support](terraform.aks.end-of-life-1.30.html)
-- [AKS 1.31 is past its 12-month support window](terraform.aks.end-of-support-1.31.html)
-- [AKS 1.32 is past its 12-month support window](terraform.aks.end-of-support-1.32.html)
-- [AKS 1.33 is past its 12-month support window](terraform.aks.end-of-support-1.33.html)
 - [Terraform CLI 1.6 is no longer a supported release line](terraform.cli.end-of-support-1.6.html)
 - [Terraform CLI 1.8 is no longer a supported release line](terraform.cli.end-of-support-1.8.html)
+- [Terraform CLI 1.9 is no longer a supported release line](terraform.cli.end-of-support-1.9.html)
+- [The list() and map() functions were removed in Terraform 0.15](terraform.function.list-map.html)
+- [aws_api_gateway_deployment.invoke_url was removed in Terraform aws 6.0.0](terraform.provider.aws.attribute.aws-api-gateway-deployment.invoke-url.removed.html)
+- [aws_s3_bucket_object was deprecated in Terraform aws 4.0.0](terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated.html)
+- [aws_s3_bucket_object was deprecated in Terraform aws 4.0.0](terraform.provider.aws.resource.aws-s3-bucket-object.deprecated.html)
+- [azurerm_graph_account was removed in Terraform azurerm 4.0.0](terraform.provider.azurerm.resource.azurerm-graph-account.removed.html)
 
 
 ## Data

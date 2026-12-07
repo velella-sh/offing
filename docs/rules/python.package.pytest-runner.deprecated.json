@@ -9,18 +9,26 @@
   "title": "pytest-runner is deprecated",
   "summary": "The maintainer warns that pytest-runner depends on deprecated Setuptools features and can bypass pip security mechanisms.",
   "replacement": "tox, nox, or direct pytest invocation",
+  "deadline": "2019-10-26",
   "sources": [
     {
       "title": "pytest-runner deprecation notice",
       "url": "https://pypi.org/project/pytest-runner/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pytest-runner/",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260711212105/https://pypi.org/project/pytest-runner/",
+      "archivedAt": "2026-07-11"
+    },
+    {
+      "title": "pytest-runner changelog: 5.2 project deprecation",
+      "url": "https://github.com/pytest-dev/pytest-runner/blob/main/CHANGES.rst",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/pytest-dev/pytest-runner/d760dfb4093a9492b2e9ff9476c29c71dbe14ae2/CHANGES.rst",
+      "archivedAt": "2019-10-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

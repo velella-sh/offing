@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.greew.oauth2-azure-provider.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/greew/oauth2-azure-provider",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "greew/oauth2-azure-provider is abandoned",
+  "summary": "Packagist marks greew/oauth2-azure-provider as abandoned and no longer maintained, and the author suggests using ipwsystems/oauth2-entraid-provider instead.",
+  "replacement": "ipwsystems/oauth2-entraid-provider",
+  "sources": [
+    {
+      "title": "greew/oauth2-azure-provider on Packagist",
+      "url": "https://packagist.org/packages/greew/oauth2-azure-provider",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000712/https://packagist.org/packages/greew/oauth2-azure-provider",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "greew/oauth2-azure-provider Composer metadata",
+      "url": "https://repo.packagist.org/p2/greew/oauth2-azure-provider.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000735/https://repo.packagist.org/p2/greew/oauth2-azure-provider.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

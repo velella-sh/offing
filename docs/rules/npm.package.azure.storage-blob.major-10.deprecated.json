@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.azure.storage-blob.major-10.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40azure/storage-blob",
+  "affectedVersions": "vers:npm/>=10.0.0|<11.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@azure/storage-blob majors 10 are deprecated",
+  "summary": "This version has been deprecated, please upgrade to the version tagged as latest",
+  "sources": [
+    {
+      "title": "@azure/storage-blob on npm",
+      "url": "https://www.npmjs.com/package/@azure/storage-blob",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260424061642/https://www.npmjs.com/package/@azure/storage-blob",
+      "archivedAt": "2026-04-24"
+    },
+    {
+      "title": "@azure/storage-blob registry metadata",
+      "url": "https://registry.npmjs.org/@azure%2fstorage-blob",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317074022/https://registry.npmjs.org/@azure%2fstorage-blob",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

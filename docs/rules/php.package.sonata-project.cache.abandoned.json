@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.sonata-project.cache.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/sonata-project/cache",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "sonata-project/cache is abandoned",
+  "summary": "Packagist marks sonata-project/cache as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "sonata-project/cache on Packagist",
+      "url": "https://packagist.org/packages/sonata-project/cache",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260117131532/https://packagist.org/packages/sonata-project/cache",
+      "archivedAt": "2026-01-17"
+    },
+    {
+      "title": "sonata-project/cache Composer metadata",
+      "url": "https://repo.packagist.org/p2/sonata-project/cache.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

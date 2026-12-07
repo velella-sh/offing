@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.aiohttp-valera-validator.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.aiohttp-valera-validator.eol.html"
 image: "/assets/og/python.package.aiohttp-valera-validator.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.aiohttp-valera-validator.eol.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer states that aiohttp-valera-validator is no longer maintained and 
 | Date from the source | The source gives no day |
 | Replacement | aiohttp-d42-validator |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.aiohttp-valera-validator.eol` |
 
 ## Sources
 
-- [aiohttp-valera-validator rename notice](https://pypi.org/project/aiohttp-valera-validator/) (accessed 2026-10-16)
+- [aiohttp-valera-validator rename notice](https://pypi.org/project/aiohttp-valera-validator/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "aiohttp-valera-validator was renamed and is no longer maintained — dates, impact, migration",
       "description": "The maintainer states that aiohttp-valera-validator is no longer maintained and was renamed to aiohttp-d42-validator.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

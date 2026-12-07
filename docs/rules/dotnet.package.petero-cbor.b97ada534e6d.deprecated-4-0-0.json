@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.petero-cbor.b97ada534e6d.deprecated-4-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/PeterO.Cbor",
+  "affectedVersions": "vers:nuget/>=4.0.0|<=4.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "PeterO.Cbor is deprecated on NuGet",
+  "summary": "NuGet marks 12 listed stable version(s) of PeterO.Cbor as deprecated (reasons: Other). The publisher's message: \"A security issue was discovered in this version. Please update this package to use the latest version.\"",
+  "replacement": "PeterO.Cbor",
+  "sources": [
+    {
+      "title": "PeterO.Cbor NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/petero.cbor/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/petero.cbor.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

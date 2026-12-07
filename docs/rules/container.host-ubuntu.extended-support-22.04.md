@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-ubuntu.extended-support-22.04.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-ubuntu.extended-support-22.04.html"
 image: "/assets/og/container.host-ubuntu.extended-support-22.04.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.host-ubuntu.extended-support-22.04.json"
 ---
 
@@ -34,13 +34,13 @@ Ubuntu 22.04 LTS receives Extended Security Maintenance through May 2032 and Leg
 | Date from the source | 2037-05-31 |
 | Replacement | An Ubuntu release in standard support, such as 24.04 LTS |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-11-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.host-ubuntu.extended-support-22.04` |
 
 ## Sources
 
-- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-27)
+- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -50,7 +50,11 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ### Other versions of this product
 
+- [Ubuntu 22.04 LTS standard support ends in 2027-05](container.host-ubuntu.eol-22.04.html)
 - [Ubuntu releases before 22.04 LTS are past standard support](container.host-ubuntu.eol-22.04-and-older.html)
+- [Ubuntu 24.04 LTS standard support ends in 2029-05](container.host-ubuntu.eol-24.04.html)
+- [Ubuntu 26.04 LTS standard support ends in 2031-05](container.host-ubuntu.eol-26.04.html)
+- [Ubuntu 26.10 standard support ends in 2027-07](container.host-ubuntu.eol-26.10.html)
 - [Ubuntu 20.04 LTS extended support ends on 2035-05-31](container.host-ubuntu.extended-support-20.04.html)
 
 ### Same ecosystem
@@ -81,7 +85,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ubuntu 22.04 LTS extended support ends on 2037-05-31 — dates, impact, migration",
       "description": "Ubuntu 22.04 LTS receives Extended Security Maintenance through May 2032 and Legacy add-on coverage through May 2037 via Ubuntu Pro.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "container",

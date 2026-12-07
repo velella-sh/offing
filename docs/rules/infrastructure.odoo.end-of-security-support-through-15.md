@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.odoo.end-of-security-support-through-15.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.odoo.end-of-security-support-through-15.html"
 image: "/assets/og/infrastructure.odoo.end-of-security-support-through-15.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.odoo.end-of-security-support-through-15.json"
 ---
 
@@ -33,13 +33,14 @@ The public Odoo source repository lists 15.0 and older as unsupported under its 
 | Affected versions | `vers:semver/<16.0.0-0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.odoo.end-of-security-support-through-15` |
 
 ## Sources
 
-- [Odoo source repository security policy](https://github.com/odoo/odoo/security/policy) (accessed 2026-11-28)
+- [Odoo source repository security policy](https://github.com/odoo/odoo/security/policy) (accessed 2026-12-06)
+- [Odoo standard vs. extended support](https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -75,7 +76,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Odoo Community 15.0 and older are outside upstream security support — dates, impact, migration",
       "description": "The public Odoo source repository lists 15.0 and older as unsupported under its security policy. The policy gives no support-end dates.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "infrastructure",
@@ -91,6 +92,11 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "Odoo source repository security policy",
           "url": "https://github.com/odoo/odoo/security/policy"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/infrastructure.json",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.package.laravel.framework-10.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.laravel.framework-10.end-of-support.html"
 image: "/assets/og/php.package.laravel.framework-10.end-of-support.svg"
-review_date: "2026-10-23"
-last_modified_at: "2026-10-23"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/php.package.laravel.framework-10.end-of-support.json"
 ---
 
@@ -34,8 +34,8 @@ Laravel's support policy states that security fixes for Laravel 10 ended on 2025
 | Date from the source | 2025-02-04 |
 | Replacement | Laravel 13 |
 | Evidence last seen | 2026-10-23 |
-| Reviewed | 2026-10-23 by arminazimi |
-| Review due | 2027-01-21 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `php.package.laravel.framework-10.end-of-support` |
 
 ## Sources
@@ -80,14 +80,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [doctrine/cache is abandoned](php.package.doctrine.cache.abandoned.html)
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
-- [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
-- [zendframework/zend-stdlib is abandoned](php.package.zendframework.zend-stdlib.abandoned.html)
-- [PHP 8.2 active support ended on 2024-12-31](php.runtime.end-of-active-support-8.2.html)
-- [PHP 8.3 active support ended on 2025-12-31](php.runtime.end-of-active-support-8.3.html)
-- [PHP 8.4 active support ends on 2026-12-31](php.runtime.end-of-active-support-8.4.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data
@@ -106,7 +106,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "Laravel 10 is no longer supported — dates, impact, migration",
       "description": "Laravel's support policy states that security fixes for Laravel 10 ended on 2025-02-04; the release no longer receives security or bug fixes from the Laravel project.",
       "inLanguage": "en",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "php",

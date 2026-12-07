@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.mvvmlightlibs.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/MvvmLightLibs",
+  "affectedVersions": "vers:nuget/>=4.1.27.1|<=5.4.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "MvvmLightLibs is deprecated on NuGet",
+  "summary": "NuGet marks 12 listed stable version(s) of MvvmLightLibs as deprecated (reasons: Legacy). The publisher's message: \"Hi all users! MVVM Light is not maintained anymore. I recommend looking at the CommunityTookit MVVM package. Thank you for all your support during all these years!! - Laurent\"",
+  "replacement": "CommunityToolkit.Mvvm",
+  "sources": [
+    {
+      "title": "MvvmLightLibs NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/mvvmlightlibs/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/mvvmlightlibs.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

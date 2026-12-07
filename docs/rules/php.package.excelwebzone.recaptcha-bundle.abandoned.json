@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.excelwebzone.recaptcha-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/excelwebzone/recaptcha-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "excelwebzone/recaptcha-bundle is abandoned",
+  "summary": "Packagist marks excelwebzone/recaptcha-bundle as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "excelwebzone/recaptcha-bundle on Packagist",
+      "url": "https://packagist.org/packages/excelwebzone/recaptcha-bundle",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235723/https://packagist.org/packages/excelwebzone/recaptcha-bundle",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "excelwebzone/recaptcha-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/excelwebzone/recaptcha-bundle.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205235746/https://repo.packagist.org/p2/excelwebzone/recaptcha-bundle.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

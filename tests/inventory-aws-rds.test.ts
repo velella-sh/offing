@@ -123,14 +123,17 @@ test("a scheduled rule is low severity and carries the announced date", async ()
   );
 });
 
-test("Aurora MySQL reports only its Aurora item, and an uncovered version is not called safe", async () => {
+test("Aurora MySQL reports the Aurora lifecycle rule for its covered version", async () => {
   const report = await runInventory([clusters]);
   const auroraMysql = resultsFor(report, "prod-sessions-aurora-mysql3");
   assert.equal(auroraMysql.length, 1);
   assert.equal(auroraMysql[0]!.item.purl, "pkg:generic/aws-aurora/mysql");
   assert.equal(auroraMysql[0]!.item.version, "8.0.mysql_aurora.3.10.0");
-  assert.equal(auroraMysql[0]!.check.status, "not-affected");
-  assert.match(auroraMysql[0]!.check.message, /none applies to this version/);
+  assert.equal(auroraMysql[0]!.check.status, "affected");
+  assert.deepEqual(
+    auroraMysql[0]!.check.findings.map(({ ruleId }) => ruleId),
+    ["database.managed.aws-aurora.mysql.8.0.standard"],
+  );
 });
 
 test("ElastiCache maps Redis and skips Memcached", async () => {

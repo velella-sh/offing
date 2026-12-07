@@ -7,7 +7,7 @@ canonical_url: "https://velella.sh/offing/eol/google-cloud-sql-postgresql.html"
 
 # Is Cloud SQL for PostgreSQL end of life?
 
-**Cloud SQL for PostgreSQL has releases that are out of support.** Cloud SQL for PostgreSQL 13 is in extended support as of 2026-02-01. This page lists 2 reviewed lifecycle rules for `pkg:generic/google-cloud-sql-postgresql`, with the status, date, and source for each.
+**Cloud SQL for PostgreSQL has releases that are out of support.** Cloud SQL for PostgreSQL 13 is in extended support as of 2026-02-01. This page lists 4 reviewed lifecycle rules for `pkg:generic/google-cloud-sql-postgresql`, with the status, date, and source for each.
 
 Check a version:
 
@@ -21,6 +21,8 @@ offing check pkg:generic/google-cloud-sql-postgresql
 | --- | --- | --- | --- | --- |
 | [Cloud SQL for PostgreSQL 13 is in extended support](../rules/database.google-cloud-sql-postgresql.extended-support-13.html) | End of support | 2026-02-01 | `vers:semver/>=13.0.0\|<14.0.0` | [Cloud SQL for PostgreSQL database versions and version policies](https://cloud.google.com/sql/docs/postgres/db-versions), [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
 | [Cloud SQL for PostgreSQL 9.6 through 12 are in extended support](../rules/database.google-cloud-sql-postgresql.extended-support-9.6-to-12.html) | End of support | 2025-02-01 | `vers:semver/>=9.6.0\|<13.0.0` | [Cloud SQL for PostgreSQL database versions and version policies](https://cloud.google.com/sql/docs/postgres/db-versions), [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
+| [Cloud SQL PostgreSQL 14 enters Extended Support](../rules/database.cloud-sql-postgresql-14-extended-start.html) | End of active support | 2027-02-01 | `vers:semver/>=14.0.0\|<15.0.0` | [Cloud SQL database version policies](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
+| [Cloud SQL PostgreSQL 14 deprecation](../rules/database.cloud-sql-postgresql-14-deprecation.html) | Deprecated | 2030-02-01 | `vers:semver/>=14.0.0\|<15.0.0` | [Cloud SQL database version policies](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
 
 ## Data
 
@@ -38,7 +40,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is Cloud SQL for PostgreSQL end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cloud SQL for PostgreSQL has releases that are out of support. Cloud SQL for PostgreSQL 13 is in extended support as of 2026-02-01. This page lists 2 reviewed lifecycle rules for pkg:generic/google-cloud-sql-postgresql, with the status, date, and source for each."
+        "text": "Cloud SQL for PostgreSQL has releases that are out of support. Cloud SQL for PostgreSQL 13 is in extended support as of 2026-02-01. This page lists 4 reviewed lifecycle rules for pkg:generic/google-cloud-sql-postgresql, with the status, date, and source for each."
       }
     },
     {

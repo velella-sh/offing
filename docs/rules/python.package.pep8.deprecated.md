@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.pep8.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.pep8.deprecated.html"
 image: "/assets/og/python.package.pep8.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.pep8.deprecated.json"
 ---
 
 # pep8 was renamed to pycodestyle
 
-**Deprecated.** The source gives no day. Replacement: pycodestyle. Source: [pycodestyle rename notice](https://pypi.org/project/pycodestyle/).
+**Deprecated** as of 2017-10-24. Replacement: pycodestyle. Source: [pycodestyle rename notice](https://pypi.org/project/pycodestyle/).
 
 Check a version:
 
@@ -31,16 +31,18 @@ The maintainers renamed the pep8 project to pycodestyle to reduce confusion.
 | Ecosystem | `python` |
 | Component | `pkg:pypi/pep8` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2017-10-24 |
 | Replacement | pycodestyle |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.pep8.deprecated` |
 
 ## Sources
 
 - [pycodestyle rename notice](https://pypi.org/project/pycodestyle/) (accessed 2026-10-16)
+- [PyCQA: the final pep8 release and rename warning](https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1) (accessed 2026-12-05)
+- [PyPI release metadata: pep8 1.7.1](https://pypi.org/pypi/pep8/1.7.1/json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -91,7 +93,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "pep8 was renamed to pycodestyle — dates, impact, migration",
       "description": "The maintainers renamed the pep8 project to pycodestyle to reduce confusion.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -107,6 +109,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "pycodestyle rename notice",
           "url": "https://pypi.org/project/pycodestyle/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PyCQA: the final pep8 release and rename warning",
+          "url": "https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PyPI release metadata: pep8 1.7.1",
+          "url": "https://pypi.org/pypi/pep8/1.7.1/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -126,7 +138,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/pep8?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: pycodestyle rename notice (https://pypi.org/project/pycodestyle/)."
+            "text": "Deprecated as of 2017-10-24. Affected versions: vers:pypi/*. Source: pycodestyle rename notice (https://pypi.org/project/pycodestyle/)."
           }
         },
         {

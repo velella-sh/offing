@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.fluent-ffmpeg.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/fluent-ffmpeg",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "fluent-ffmpeg is deprecated",
+  "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
+  "sources": [
+    {
+      "title": "fluent-ffmpeg on npm",
+      "url": "https://www.npmjs.com/package/fluent-ffmpeg",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260415190953/https://www.npmjs.com/package/fluent-ffmpeg",
+      "archivedAt": "2026-04-15"
+    },
+    {
+      "title": "fluent-ffmpeg registry metadata",
+      "url": "https://registry.npmjs.org/fluent-ffmpeg",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

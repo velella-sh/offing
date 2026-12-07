@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.ruby3.3.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.ruby3.3.html"
 image: "/assets/og/serverless.aws-lambda.ruby3.3.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.aws-lambda.ruby3.3.json"
 ---
 
@@ -34,13 +34,13 @@ The AWS Lambda runtimes table lists ruby3.3 as supported with a projected deprec
 | Date from the source | 2027-03-31 |
 | Replacement | ruby4.0 or ruby3.4 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.ruby3.3` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Ruby 3.3 runtime reaches end of life on 2027-03-31 — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists ruby3.3 as supported with a projected deprecation date of 2027-03-31. After that date AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "serverless",

@@ -13,27 +13,42 @@
     {
       "title": "Node 20 is no longer available in GitHub Actions",
       "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "archivedAt": "2026-10-18"
     },
     {
       "title": "actions/publish-immutable-action v0 action manifest",
       "url": "https://github.com/actions/publish-immutable-action/blob/v0/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml",
+      "archivedAt": "2024-10-22"
     },
     {
       "title": "actions/publish-immutable-action v0.0.1 action manifest",
       "url": "https://github.com/actions/publish-immutable-action/blob/v0.0.1/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-immutable-action/ff725e43e879424753f2cd196efdb134e21ac491/action.yml",
+      "archivedAt": "2024-09-03"
     },
     {
       "title": "actions/publish-immutable-action v0.0.4 action manifest",
       "url": "https://github.com/actions/publish-immutable-action/blob/v0.0.4/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml",
+      "archivedAt": "2024-10-22"
+    },
+    {
+      "title": "actions/publish-immutable-action v0.0.4 action.yml (runs.using: node20)",
+      "url": "https://raw.githubusercontent.com/actions/publish-immutable-action/v0.0.4/action.yml",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml",
+      "archivedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

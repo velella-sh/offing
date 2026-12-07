@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.minio.end-of-active-support.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.minio.end-of-active-support.html"
 image: "/assets/og/infrastructure.minio.end-of-active-support.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.minio.end-of-active-support.json"
 ---
 
@@ -33,13 +33,13 @@ MinIO announced maintenance-only development for the Community Edition on 2025-1
 | Affected versions | `vers:semver/*` |
 | Date from the source | 2025-12-03 |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.minio.end-of-active-support` |
 
 ## Sources
 
-- [MinIO Community Edition maintenance announcement](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2) (accessed 2026-11-28)
+- [MinIO Community Edition maintenance announcement](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "MinIO Community Edition entered maintenance mode — dates, impact, migration",
       "description": "MinIO announced maintenance-only development for the Community Edition on 2025-12-03. The announcement allows review of critical security fixes case by case.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-active-support",
         "infrastructure",

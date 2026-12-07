@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.string-natural-compare.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/string-natural-compare",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "string-natural-compare majors 0–1 are deprecated",
+  "summary": "v1 has been deprecated. Please follow this guide to migrate to v2 or higher: https://github.com/nwoltman/string-natural-compare/tree/v2.0.0#migration-guide",
+  "sources": [
+    {
+      "title": "string-natural-compare on npm",
+      "url": "https://www.npmjs.com/package/string-natural-compare",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123805/https://www.npmjs.com/package/string-natural-compare",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "string-natural-compare registry metadata",
+      "url": "https://registry.npmjs.org/string-natural-compare",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250913235652/https://registry.npmjs.org/string-natural-compare",
+      "archivedAt": "2025-09-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

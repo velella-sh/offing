@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.cedrickring.golang-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/cedrickring/golang-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "cedrickring/golang-action is archived",
+  "summary": "The owner archived the GitHub Action repository cedrickring/golang-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: cedrickring/golang-action",
+      "url": "https://github.com/cedrickring/golang-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251018151400/https://github.com/cedrickring/golang-action",
+      "archivedAt": "2025-10-18"
+    },
+    {
+      "title": "GitHub archived flag: cedrickring/golang-action",
+      "url": "https://api.github.com/repos/cedrickring/golang-action",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Owner README naming the successor",
+      "url": "https://github.com/cedrickring/golang-action#readme",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

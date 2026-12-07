@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.chr-avro-json.9660a6f48557.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Chr.Avro.Json",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Chr.Avro.Json is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Chr.Avro.Json as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Chr.Avro.Json NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/chr.avro.json/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/chr.avro.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

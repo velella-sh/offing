@@ -14,7 +14,7 @@
       }
     },
     {
-      "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+      "ruleId": "kubernetes.amazon-eks.1-30-and-older",
       "path": "more_examples/main.tf",
       "line": 50,
       "groundTruthSource": {
