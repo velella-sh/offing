@@ -753,8 +753,8 @@
       "path": "examples/gallery/terraform/.terraform-version"
     },
     {
-      "fingerprint": "c60116c2f5d4c260e3d11ba2b73fe7fe2604b7951bd095f22537862de59386d2",
-      "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+      "fingerprint": "97c02dd66de45fb06bfa3c41492580934992cd37a6b7a65ee48b5ddb6a3abb28",
+      "ruleId": "kubernetes.amazon-eks.1-30-and-older",
       "path": "benchmarks/agent-staleness/outputs/seed/plain/terraform-eks-cluster/main.tf",
       "owner": "benchmarks",
       "reason": "Intentional agent-staleness seed fixture for offline scoring tests.",
