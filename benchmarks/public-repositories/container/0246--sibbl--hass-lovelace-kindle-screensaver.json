@@ -84,6 +84,16 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile:1 at this commit: `FROM node:16-alpine3.17`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.puppeteer.major-0.deprecated",
+      "path": "package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/puppeteer",
+        "note": "At e31f86a3aa078bbd9601fddf79aa90627b9a74a7, package.json:17 reads \"\\\"puppeteer\\\": \\\"^11.0.0\\\"\". Ebb 0.2.2: puppeteer majors 0–23 are deprecated."
+      }
     }
   ]
 }

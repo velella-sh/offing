@@ -39,6 +39,36 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:466 at this commit: `\"version\": \"v6.2.3\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.codeception.phpunit-wrapper.abandoned",
+      "path": "composer.lock",
+      "line": 1631,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/codeception/phpunit-wrapper",
+        "note": "At 10a26416904304206a109d60baa143cb293a47d7, composer.lock:1631 reads \"\\\"version\\\": \\\"8.1.1\\\",\". Ebb 0.2.2: codeception/phpunit-wrapper is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.yiisoft.yii2-swiftmailer.abandoned",
+      "path": "composer.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+        "note": "At 10a26416904304206a109d60baa143cb293a47d7, composer.json:25 reads \"\\\"yiisoft/yii2-swiftmailer\\\": \\\"~2.0.0 || ~2.1.0\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.yiisoft.yii2-swiftmailer.abandoned",
+      "path": "composer.lock",
+      "line": 1135,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+        "note": "At 10a26416904304206a109d60baa143cb293a47d7, composer.lock:1135 reads \"\\\"version\\\": \\\"2.1.2\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
+      }
     }
   ]
 }

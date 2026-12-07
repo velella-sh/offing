@@ -23,6 +23,16 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At db0aecda0058f222bfc26ad626d831c365ecfcea, package.json:25 reads `\"uuid\": \"^9.0.1\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At db0aecda0058f222bfc26ad626d831c365ecfcea, package.json:30 reads \"\\\"eslint\\\": \\\"^8.57.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

@@ -184,6 +184,46 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-test.yml:10 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/build-test.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-test.yml:22 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/build-test.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-test.yml:27 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/build-release.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-release.yml:33 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/build-release.yml",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At e0ad482d12a289ea5801398786ebc80fd5df1e28, .github/workflows/build-release.yml:88 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

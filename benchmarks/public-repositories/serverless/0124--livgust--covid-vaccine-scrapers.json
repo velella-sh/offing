@@ -165,6 +165,46 @@
         "kind": "maintainer-review",
         "note": "Inspected livgust/covid-vaccine-scrapers@3433936c5a6400aa6406cec61b977e0b6768aadd, .github/workflows/prod_deploy.yaml:44 directly on 2026-11-06: `echo \"::set-output name=environment::$ENVIRONMENT\"` emits the deprecated set-output command from a run step. GitHub independently documents this stdout command and its replacement at https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/. This expectation was checked against the pinned source and vendor notice, not inferred from scanner output."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.deprecated",
+      "path": "package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/aws-sdk",
+        "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:27 reads \"\\\"aws-sdk\\\": \\\"^2.840.0\\\",\". Ebb 0.2.2: aws-sdk is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.axios-retry.deprecated",
+      "path": "package.json",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/axios-retry",
+        "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:7 reads \"\\\"axios-retry\\\": \\\"^3.1.9\\\",\". Ebb 0.2.2: axios-retry is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:22 reads \"\\\"rimraf\\\": \\\"^3.0.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:37 reads \"\\\"sinon\\\": \\\"^10.0.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

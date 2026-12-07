@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Read package.json:23 at this commit: `\"babel-preset-es2015\": \"^6.9.0\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 7b9506ca2eea27201cad754333e3b867dab2644a, package.json:25 reads \"\\\"eslint\\\": \\\"^3.5.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.graphql.major-0.deprecated",
+      "path": "package.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/graphql",
+        "note": "At 7b9506ca2eea27201cad754333e3b867dab2644a, package.json:12 reads \"\\\"graphql\\\": \\\"^0.8.2\\\",\". Ebb 0.2.2: graphql majors 0 are deprecated."
+      }
     }
   ]
 }

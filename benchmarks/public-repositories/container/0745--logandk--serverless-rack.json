@@ -75,6 +75,26 @@
         "kind": "maintainer-review",
         "note": "Read package.json:50 at this commit: `\"istanbul\": \"^0.4.4\",` declares the istanbul dependency named by the rule."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 24ce0fc20d736bdd370c8e6b4f1c824338ec7a24, package.json:49 reads \"\\\"eslint\\\": \\\"^8.24.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 24ce0fc20d736bdd370c8e6b4f1c824338ec7a24, package.json:52 reads \"\\\"sinon\\\": \\\"^14.0.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

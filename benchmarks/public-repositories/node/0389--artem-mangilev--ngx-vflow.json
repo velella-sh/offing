@@ -112,6 +112,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 323e8ef437e405c5d0bd342c7fb84b4af46b4911, .github/workflows/e2e.yml:27 reads `- uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 323e8ef437e405c5d0bd342c7fb84b4af46b4911, package.json:66 reads \"\\\"eslint\\\": \\\"8.57.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

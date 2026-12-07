@@ -1,0 +1,7 @@
+{
+  "repository": "tbreuss/local-dev",
+  "commit": "8df259c4c754329655be85b6e01572d5dacff1d9",
+  "ecosystem": "database",
+  "selection": "blind",
+  "expected": []
+}

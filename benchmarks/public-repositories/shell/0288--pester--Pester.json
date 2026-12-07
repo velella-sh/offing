@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read src/csharp/PesterTests/PesterTests.csproj:5 at this commit: `<TargetFramework>net8.0</TargetFramework>`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-testing-extensions-trxreport.38ad793cf771.deprecated-1-0-0",
+      "path": "src/csharp/PesterTests/packages.lock.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.testing.extensions.trxreport/index.json",
+        "note": "At 98e56d65da1642a7158992b50ded240c42a3ac18, src/csharp/PesterTests/packages.lock.json:19 reads \"\\\"resolved\\\": \\\"2.2.3\\\",\". Ebb 0.2.2: Microsoft.Testing.Extensions.TrxReport is deprecated on NuGet."
+      }
     }
   ]
 }

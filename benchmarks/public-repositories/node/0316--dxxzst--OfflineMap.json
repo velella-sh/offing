@@ -3,5 +3,16 @@
   "commit": "0d387de9297e5b3052c1f094f59b28c7a6a3c578",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.formidable.major-0.deprecated",
+      "path": "package.json",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/formidable",
+        "note": "At 0d387de9297e5b3052c1f094f59b28c7a6a3c578, package.json:10 reads \"\\\"formidable\\\": \\\"^1.1.1\\\",\". Ebb 0.2.2: formidable majors 0–1 are deprecated."
+      }
+    }
+  ]
 }

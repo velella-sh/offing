@@ -3,5 +3,16 @@
   "commit": "d07113e3adfe128d2e4810bae22c5ca5bcbc48eb",
   "ecosystem": "dart",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "tests/android/app/build.gradle",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At d07113e3adfe128d2e4810bae22c5ca5bcbc48eb, tests/android/app/build.gradle:40 reads \"targetSdk = 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
+    }
+  ]
 }

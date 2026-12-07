@@ -122,6 +122,46 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, .github/workflows/build.yml:28 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-versioning.63bb897eb576.deprecated",
+      "path": "src/Generator.RestAdapter/Generator.RestAdapter.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, src/Generator.RestAdapter/Generator.RestAdapter.csproj:10 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.Versioning\\\" Version=\\\"5.0.0\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Versioning is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-diagnostics-healthchecks-entityframeworkcore.43108d8e2a37.deprecated-5-0-0",
+      "path": "src/Generator/Generator.csproj",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.diagnostics.healthchecks.entityframeworkcore/page/2.2.0-preview3-35497/5.0.2.json",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, src/Generator/Generator.csproj:15 reads \"<PackageReference Include=\\\"Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore\\\" Version=\\\"5.0.4\\\" />\". Ebb 0.2.2: Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-diagnostics-healthchecks.6848dfe89333.deprecated-5-0-0",
+      "path": "src/Generator/Generator.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.diagnostics.healthchecks/page/5.0.0-rc.2.20475.17/7.0.0-preview.1.22109.13.json",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, src/Generator/Generator.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.Extensions.Diagnostics.HealthChecks\\\" Version=\\\"5.0.4\\\" />\". Ebb 0.2.2: Microsoft.Extensions.Diagnostics.HealthChecks is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/Generator/Generator.csproj",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At d630e34913d22cabd31ae2448993e84e4bbeb871, src/Generator/Generator.csproj:18 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
     }
   ]
 }

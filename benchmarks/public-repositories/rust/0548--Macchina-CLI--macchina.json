@@ -66,6 +66,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 18 of Cargo.toml at this commit: `atty= \"0.2.14\"`. The RustSec advisory database lists atty as unmaintained (https://rustsec.org/advisories/RUSTSEC-2024-0375.html)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/macchina-release-tag.yml",
+      "line": 147,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At c049088c20ed90d0993c9fae0c6e09f22dbea0dd, .github/workflows/macchina-release-tag.yml:147 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/macchina-release-tag.yml",
+      "line": 141,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At c049088c20ed90d0993c9fae0c6e09f22dbea0dd, .github/workflows/macchina-release-tag.yml:141 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

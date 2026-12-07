@@ -3,5 +3,16 @@
   "commit": "939279a9f75f0c752aad39ad0ef12080ee832e81",
   "ecosystem": "ci-images",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated",
+      "path": "SurfaceDevCenterManager/SurfaceDevCenterManager.csproj",
+      "line": 104,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
+        "note": "At 939279a9f75f0c752aad39ad0ef12080ee832e81, SurfaceDevCenterManager/SurfaceDevCenterManager.csproj:104 reads \"<Version>5.3.0</Version>\". Ebb 0.2.2: Microsoft.IdentityModel.Clients.ActiveDirectory is deprecated on NuGet."
+      }
+    }
+  ]
 }

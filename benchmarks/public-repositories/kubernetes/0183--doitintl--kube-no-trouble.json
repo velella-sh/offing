@@ -196,6 +196,26 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:66 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/main.yaml",
+      "line": 164,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:164 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/main.yaml",
+      "line": 228,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:228 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

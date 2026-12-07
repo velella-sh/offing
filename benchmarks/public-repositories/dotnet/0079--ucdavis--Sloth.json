@@ -57,6 +57,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 4 of Sloth.Web/Sloth.Web.csproj declares `netcoreapp3.1`, a release line whose support ended on 2022-12-13 according to Microsoft's releases index. The maintainers moved the project to net6 in https://github.com/ucdavis/Sloth/commit/ab42e927bfe7a49e47ed3893561e1fee4f7350e5 ('update projects to net6 and update nuget packages'). Vendor-checked by AI agent (Claude Code) under maintainer direction on 2026-11-03 against the primary vendor page https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json: .NET Core 3.1 carries eol_date 2022-12-13. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated",
+      "path": "Sloth.Core/Sloth.Core.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
+        "note": "At 442c022d0d87b872209b3b810154987598c54a32, Sloth.Core/Sloth.Core.csproj:22 reads \"<PackageReference Include=\\\"Microsoft.IdentityModel.Clients.ActiveDirectory\\\" Version=\\\"5.2.7\\\" />\". Ebb 0.2.2: Microsoft.IdentityModel.Clients.ActiveDirectory is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-literate.993904d7f302.deprecated",
+      "path": "Sloth.Api/Sloth.Api.csproj",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.literate/index.json",
+        "note": "At 442c022d0d87b872209b3b810154987598c54a32, Sloth.Api/Sloth.Api.csproj:27 reads \"<PackageReference Include=\\\"Serilog.Sinks.Literate\\\" Version=\\\"3.0.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.Literate is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit-runner-console.ad86d25fdd2d.deprecated",
+      "path": "Sloth.Test/Sloth.Test.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit.runner.console/index.json",
+        "note": "At 442c022d0d87b872209b3b810154987598c54a32, Sloth.Test/Sloth.Test.csproj:10 reads \"<PackageReference Include=\\\"xunit.runner.console\\\" Version=\\\"2.4.1\\\">\". Ebb 0.2.2: xunit.runner.console is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "Sloth.Test/Sloth.Test.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 442c022d0d87b872209b3b810154987598c54a32, Sloth.Test/Sloth.Test.csproj:9 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

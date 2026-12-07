@@ -32,6 +32,36 @@
         "url": "https://www.php.net/supported-versions.php",
         "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, composer.json:181 reads `\"php\": \"8.3\"`. PHP 8.3 reaches end of security support on 2027-12-31 (deadline 2027-12-31)."
       }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, package.json:18 reads \"\\\"vue\\\": \\\"^2.1.10\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.microsoft.azure-storage-blob.abandoned",
+      "path": "composer.lock",
+      "line": 5523,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/microsoft/azure-storage-blob",
+        "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, composer.lock:5523 reads \"\\\"version\\\": \\\"1.5.4\\\",\". Ebb 0.2.2: microsoft/azure-storage-blob is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.microsoft.azure-storage-common.abandoned",
+      "path": "composer.lock",
+      "line": 5572,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/microsoft/azure-storage-common",
+        "note": "At 2965df25098ee1b580e2756807fa65c66dc8eb28, composer.lock:5572 reads \"\\\"version\\\": \\\"1.5.2\\\",\". Ebb 0.2.2: microsoft/azure-storage-common is abandoned."
+      }
     }
   ]
 }

@@ -141,6 +141,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At dd90eb67422b4c2d91a4dd79ec3e970d6f051b2a, .github/workflows/pytest.yml:21 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 118,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At dd90eb67422b4c2d91a4dd79ec3e970d6f051b2a, pyproject.toml:118 reads \"mkdocs-material     = \\\"^9.7.3\\\"\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

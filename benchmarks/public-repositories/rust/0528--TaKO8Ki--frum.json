@@ -176,6 +176,36 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At ffc76de236aae595f389de1c89c87ce996cd52c3, .github/workflows/release.yml:41 reads `uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release.yml",
+      "line": 100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At ffc76de236aae595f389de1c89c87ce996cd52c3, .github/workflows/release.yml:100 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/release.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At ffc76de236aae595f389de1c89c87ce996cd52c3, .github/workflows/release.yml:27 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 173,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At ffc76de236aae595f389de1c89c87ce996cd52c3, .github/workflows/release.yml:173 reads \"uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

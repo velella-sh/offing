@@ -88,6 +88,56 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At d395d99142325298e36cf0515bb6e469062c9c04, .github/workflows/tests.yml:94 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At d395d99142325298e36cf0515bb6e469062c9c04, package.json:33 reads \"\\\"eslint\\\": \\\"^7.32.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue-i18n.major-0.deprecated",
+      "path": "package.json",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue-i18n",
+        "note": "At d395d99142325298e36cf0515bb6e469062c9c04, package.json:22 reads \"\\\"vue-i18n\\\": \\\"^8.25.0\\\",\". Ebb 0.2.2: vue-i18n majors 0–10 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At d395d99142325298e36cf0515bb6e469062c9c04, package.json:21 reads \"\\\"vue\\\": \\\"^2.6.14\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At d395d99142325298e36cf0515bb6e469062c9c04, composer.json:10 reads \"\\\"fruitcake/laravel-cors\\\": \\\"^2.0\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.lock",
+      "line": 560,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At d395d99142325298e36cf0515bb6e469062c9c04, composer.lock:560 reads \"\\\"version\\\": \\\"v2.0.4\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
     }
   ]
 }

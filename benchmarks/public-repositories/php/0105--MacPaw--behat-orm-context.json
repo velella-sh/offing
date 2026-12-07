@@ -84,6 +84,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 210 of composer.lock reads `\"version\": \"2.2.0\"` for the package `doctrine/cache` named on line 209. Packagist marks doctrine/cache as abandoned."
       }
+    },
+    {
+      "ruleId": "php.package.behat.transliterator.abandoned",
+      "path": "composer.lock",
+      "line": 160,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/behat/transliterator",
+        "note": "At 3c4108601b840ed114d6e2c8a8f107a1778b70e5, composer.lock:160 reads \"\\\"version\\\": \\\"v1.5.0\\\",\". Ebb 0.2.2: behat/transliterator is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.common.abandoned",
+      "path": "composer.lock",
+      "line": 374,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/common",
+        "note": "At 3c4108601b840ed114d6e2c8a8f107a1778b70e5, composer.lock:374 reads \"\\\"version\\\": \\\"3.5.0\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
+      }
     }
   ]
 }

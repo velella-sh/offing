@@ -59,6 +59,36 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At f5e6565a60be06af28ea06c0202cbc85c26e81f6, .github/workflows/ci.yml:93 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "android/app/build.gradle",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At f5e6565a60be06af28ea06c0202cbc85c26e81f6, android/app/build.gradle:39 reads \"targetSdkVersion 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/ci.yml",
+      "line": 122,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At f5e6565a60be06af28ea06c0202cbc85c26e81f6, .github/workflows/ci.yml:122 reads \"uses: actions/create-release@v1.1.4\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/ci.yml",
+      "line": 130,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At f5e6565a60be06af28ea06c0202cbc85c26e81f6, .github/workflows/ci.yml:130 reads \"uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

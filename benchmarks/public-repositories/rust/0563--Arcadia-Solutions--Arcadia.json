@@ -314,6 +314,56 @@
         "url": "https://www.debian.org/releases/bookworm/",
         "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, tracker/arcadia_tracker/Dockerfile:60 reads `FROM debian:bookworm-slim AS runtime`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "backup/cron.Dockerfile",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, backup/cron.Dockerfile:5 reads \"FROM postgres:18-alpine\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "compose.yml",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, compose.yml:178 reads \"image: postgres:18.6\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, compose.yml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": "compose.yml",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, compose.yml:178 reads \"image: postgres:18.6\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": "compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, compose.yml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
     }
   ]
 }

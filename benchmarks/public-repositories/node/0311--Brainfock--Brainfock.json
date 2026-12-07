@@ -58,6 +58,26 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 0474cae83902539012afc22ab148f6b1ef4bbf82, package.json:152 reads `\"uuid\": \"^3.0.0\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 0474cae83902539012afc22ab148f6b1ef4bbf82, package.json:62 reads \"\\\"eslint\\\": \\\"^3.2.2\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 145,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 0474cae83902539012afc22ab148f6b1ef4bbf82, package.json:145 reads \"\\\"sinon\\\": \\\"^1.17.2\\\",\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

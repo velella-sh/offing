@@ -39,6 +39,56 @@
         "kind": "maintainer-review",
         "note": "Read test/UnitTests/UnitTests.csproj:4 at this commit: `<TargetFramework>netcoreapp2.2</TargetFramework>` targets .NET 2.2, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/FluentMediator.Microsoft.Extensions.DependencyInjection/FluentMediator.Microsoft.Extensions.DependencyInjection.csproj",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 6f1c0a53d332020e304b61692380636e5136eedf, src/FluentMediator.Microsoft.Extensions.DependencyInjection/FluentMediator.Microsoft.Extensions.DependencyInjection.csproj:37 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"1.1.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-2-2-0",
+      "path": "samples/AspNetCore/test/UnitTests/UnitTests.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 6f1c0a53d332020e304b61692380636e5136eedf, samples/AspNetCore/test/UnitTests/UnitTests.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"3.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-2-2-0",
+      "path": "samples/SimpleConsoleApp/PingPong/PingPong.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 6f1c0a53d332020e304b61692380636e5136eedf, samples/SimpleConsoleApp/PingPong/PingPong.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"3.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "samples/AspNetCore/test/UnitTests/UnitTests.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 6f1c0a53d332020e304b61692380636e5136eedf, samples/AspNetCore/test/UnitTests/UnitTests.csproj:14 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/UnitTests/UnitTests.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 6f1c0a53d332020e304b61692380636e5136eedf, test/UnitTests/UnitTests.csproj:14 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

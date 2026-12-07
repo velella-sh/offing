@@ -39,6 +39,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 5 of tutorials/go.mod is `toolchain go1.24.10`, a Go release line that no longer receives fixes."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.charmbracelet.x.exp.charmtone.deprecated",
+      "path": "examples/go.mod",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/charmbracelet/x/exp/charmtone/@v/v0.1.1.mod",
+        "note": "At 73b6d91ac1c3854dd4af046ab5f9e51d3b3b4290, examples/go.mod:15 reads \"github.com/charmbracelet/x/exp/charmtone v0.0.0-20250602192518-9e722df69bbb\". Ebb 0.2.2: github.com/charmbracelet/x/exp/charmtone is deprecated."
+      }
     }
   ]
 }

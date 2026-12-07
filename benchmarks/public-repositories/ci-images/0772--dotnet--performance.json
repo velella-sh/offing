@@ -165,6 +165,406 @@
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
         "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/tools/CertHelperTests/CertRotatorTests.csproj:4 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-11-4",
+      "path": "src/tools/CertHelper/CertHelper.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/tools/CertHelper/CertHelper.csproj:14 reads \"<PackageReference Include=\\\"Azure.Identity\\\" Version=\\\"1.11.4\\\" />\". Ebb 0.2.2: Azure.Identity is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib042/ClassLib042.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib042/ClassLib042.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib075/ClassLib075.csproj",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib075/ClassLib075.csproj:15 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib078/ClassLib078.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib078/ClassLib078.csproj:9 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib079/ClassLib079.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib079/ClassLib079.csproj:9 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib080/ClassLib080.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib080/ClassLib080.csproj:9 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib098/ClassLib098.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib098/ClassLib098.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib099/ClassLib099.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib099/ClassLib099.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib104/ClassLib104.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib104/ClassLib104.csproj:13 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.1\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib009/ClassLib009.csproj",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib009/ClassLib009.csproj:8 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib017/ClassLib017.csproj",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib017/ClassLib017.csproj:7 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib020/ClassLib020.csproj",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib020/ClassLib020.csproj:8 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib022/ClassLib022.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib022/ClassLib022.csproj:9 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib030/ClassLib030.csproj",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib030/ClassLib030.csproj:8 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib031/ClassLib031.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib031/ClassLib031.csproj:10 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib038/ClassLib038.csproj",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib038/ClassLib038.csproj:15 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib047/ClassLib047.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib047/ClassLib047.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib048/ClassLib048.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib048/ClassLib048.csproj:13 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib054/ClassLib054.csproj",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib054/ClassLib054.csproj:8 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib058/ClassLib058.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib058/ClassLib058.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib066/ClassLib066.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib066/ClassLib066.csproj:11 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib073/ClassLib073.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib073/ClassLib073.csproj:12 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib074/ClassLib074.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib074/ClassLib074.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib075/ClassLib075.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib075/ClassLib075.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib077/ClassLib077.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib077/ClassLib077.csproj:12 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib081/ClassLib081.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib081/ClassLib081.csproj:13 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib091/ClassLib091.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib091/ClassLib091.csproj:13 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib096/ClassLib096.csproj",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib096/ClassLib096.csproj:15 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib097/ClassLib097.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib097/ClassLib097.csproj:16 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib108/ClassLib108.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib108/ClassLib108.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib109/ClassLib109.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib109/ClassLib109.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib111/ClassLib111.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib111/ClassLib111.csproj:12 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib114/ClassLib114.csproj",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib114/ClassLib114.csproj:24 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib115/ClassLib115.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib115/ClassLib115.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib116/ClassLib116.csproj",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib116/ClassLib116.csproj:27 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib126/ClassLib126.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib126/ClassLib126.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib128/ClassLib128.csproj",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.dependencyinjection/page/1.0.0-rc1-final/3.1.26.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib128/ClassLib128.csproj:20 reads \"<PackageReference Include=\\\"Microsoft.Extensions.DependencyInjection\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.DependencyInjection is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-logging.7f417e2c22ac.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib056/ClassLib056.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.logging/page/1.0.0-rc1-final/3.1.23.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib056/ClassLib056.csproj:16 reads \"<PackageReference Include=\\\"Microsoft.Extensions.Logging\\\" Version=\\\"2.0.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.Logging is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.openiddict.deprecated-1-0-0",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib118/ClassLib118.csproj",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict/index.json",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib118/ClassLib118.csproj:19 reads \"<PackageReference Include=\\\"OpenIddict\\\" Version=\\\"2.0.0-rc1-final\\\" />\". Ebb 0.2.2: OpenIddict is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "src/scenarios/weblarge3.0/src/ClassLib128/ClassLib128.csproj",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1a4cd2d5c01e84d5499ddd402e188e19dd4fa54b, src/scenarios/weblarge3.0/src/ClassLib128/ClassLib128.csproj:23 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.3.0-beta2-build3683\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

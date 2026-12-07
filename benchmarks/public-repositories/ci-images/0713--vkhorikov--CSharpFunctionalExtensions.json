@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile:1 at this commit: `FROM mcr.microsoft.com/dotnet/sdk:8.0 as build` targets .NET 8.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "CSharpFunctionalExtensions.Tests/CSharpFunctionalExtensions.Tests.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At e0fc908ecf0b006b0b5fdfea1d028137c9e5c5ae, CSharpFunctionalExtensions.Tests/CSharpFunctionalExtensions.Tests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

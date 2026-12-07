@@ -41,6 +41,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 9e14ad16dc52456d18f1c898d5c293a66d330d5e, .github/workflows/build.yaml:37 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "prebuilt/template/plugin-template/build.gradle.kts",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 9e14ad16dc52456d18f1c898d5c293a66d330d5e, prebuilt/template/plugin-template/build.gradle.kts:18 reads \"targetSdk = 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
     }
   ]
 }

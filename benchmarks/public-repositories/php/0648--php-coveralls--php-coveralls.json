@@ -69,6 +69,46 @@
         "url": "https://www.php.net/supported-versions.php",
         "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.json:17 reads `\"php\": \"8.4\"`. PHP 8.4 reaches end of security support on 2028-12-31 (deadline 2028-12-31)."
       }
+    },
+    {
+      "ruleId": "php.package.sebastian.finder-facade.abandoned",
+      "path": "dev-tools/composer.json",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sebastian/finder-facade",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.json:11 reads \"\\\"sebastian/finder-facade\\\": \\\"^1.1\\\",\". Ebb 0.2.2: sebastian/finder-facade is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.sebastian.finder-facade.abandoned",
+      "path": "dev-tools/composer.lock",
+      "line": 1401,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/sebastian/finder-facade",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.lock:1401 reads \"\\\"version\\\": \\\"1.1.0\\\",\". Ebb 0.2.2: sebastian/finder-facade is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.theseer.fdomdocument.abandoned",
+      "path": "dev-tools/composer.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/theseer/fdomdocument",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.json:12 reads \"\\\"theseer/fdomdocument\\\": \\\"^1.6.7\\\"\". Ebb 0.2.2: theseer/fdomdocument is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.theseer.fdomdocument.abandoned",
+      "path": "dev-tools/composer.lock",
+      "line": 3102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/theseer/fdomdocument",
+        "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.lock:3102 reads \"\\\"version\\\": \\\"1.6.7\\\",\". Ebb 0.2.2: theseer/fdomdocument is abandoned."
+      }
     }
   ]
 }

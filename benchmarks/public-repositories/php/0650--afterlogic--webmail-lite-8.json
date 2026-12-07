@@ -30,6 +30,26 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:2006 at this commit: `\"version\": \"2.2.0\",` for package doctrine/cache; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.oomphinc.composer-installers-extender.abandoned",
+      "path": "composer.json",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/oomphinc/composer-installers-extender",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.json:42 reads \"\\\"oomphinc/composer-installers-extender\\\": \\\"^2.0\\\",\". Ebb 0.2.2: oomphinc/composer-installers-extender is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.oomphinc.composer-installers-extender.abandoned",
+      "path": "composer.lock",
+      "line": 4787,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/oomphinc/composer-installers-extender",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:4787 reads \"\\\"version\\\": \\\"2.0.1\\\",\". Ebb 0.2.2: oomphinc/composer-installers-extender is abandoned."
+      }
     }
   ]
 }

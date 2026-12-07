@@ -62,13 +62,14 @@ export async function buildForecastIsland(directory = "docs/forecast"): Promise<
       await unlink(join(directory, asset.name));
     }
   }
-  await build({
+  const { outputFiles } = await build({
     stdin: { contents: entry, resolveDir: process.cwd(), loader: "ts" },
     outfile: join(directory, "tool.ts"),
     bundle: true,
     format: "esm",
     platform: "browser",
     target: "es2022",
+    write: false,
     minifyIdentifiers: true,
     mangleProps: /^document$/,
     plugins: [
@@ -84,6 +85,11 @@ export async function buildForecastIsland(directory = "docs/forecast"): Promise<
       },
     ],
   });
+  const [module] = outputFiles;
+  if (!module) throw new Error("esbuild did not emit the forecast tool module.");
+  // Mizzen 0.2.9 scans imports with a regexp that can start inside a quoted "import" kind.
+  const code = module.text.replaceAll(/(\.kind\s*===\s*)"import"/g, '$1"\\u0069mport"');
+  await writeFile(module.path, code);
 }
 
 await buildForecastIsland(process.argv[2] ?? "docs/forecast");

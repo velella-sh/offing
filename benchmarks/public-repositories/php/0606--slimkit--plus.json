@@ -21,6 +21,36 @@
         "kind": "maintainer-review",
         "note": "Read composer.json:148 at this commit: `\"php\": \"7.4\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "package.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At 01c87057426d5656e4c667ea228f758dc89e7793, package.json:19 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.14.5\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At 01c87057426d5656e4c667ea228f758dc89e7793, package.json:45 reads \"\\\"vue\\\": \\\"^2.6.14\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At 01c87057426d5656e4c667ea228f758dc89e7793, composer.json:101 reads \"\\\"fruitcake/laravel-cors\\\": \\\"^2.0\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
     }
   ]
 }

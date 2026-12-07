@@ -228,6 +228,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of go.mod reads `go 1.13`. The Go release policy supports a major release until two newer major releases exist. Go 1.20 support ended when Go 1.22 was released, and every older release lost support before that. (Go release history and support policy, https://go.dev/doc/devel/release)."
       }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+      "path": ".github/docker-compose.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 8bfdbd00794a62b171cc5ed3ca54f5ec809fe328, .github/docker-compose.yml:95 reads \"image: postgres:9.6\". Ebb 0.2.2: PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life (deadline 2021-11-11)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+      "path": ".github/docker-compose.yml",
+      "line": 99,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 8bfdbd00794a62b171cc5ed3ca54f5ec809fe328, .github/docker-compose.yml:99 reads \"image: postgres:9.5\". Ebb 0.2.2: PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life (deadline 2021-11-11)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+      "path": "docker-compose.yml",
+      "line": 112,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 8bfdbd00794a62b171cc5ed3ca54f5ec809fe328, docker-compose.yml:112 reads \"image: postgres:9.6\". Ebb 0.2.2: PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life (deadline 2021-11-11)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+      "path": "docker-compose.yml",
+      "line": 116,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 8bfdbd00794a62b171cc5ed3ca54f5ec809fe328, docker-compose.yml:116 reads \"image: postgres:9.5\". Ebb 0.2.2: PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life (deadline 2021-11-11)."
+      }
     }
   ]
 }

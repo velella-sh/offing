@@ -61,6 +61,26 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 819734d42ad5bd0305b04f36aee7ec7cea01b7f1, .github/workflows/lint.yml:61 reads `node-version: '24.x'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-versioning-apiexplorer.a6a77fe36109.deprecated",
+      "path": "Directory.Packages.props",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning.apiexplorer/index.json",
+        "note": "At 819734d42ad5bd0305b04f36aee7ec7cea01b7f1, Directory.Packages.props:12 reads \"<PackageVersion Include=\\\"Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer\\\" Version=\\\"5.1.0\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-versioning.63bb897eb576.deprecated",
+      "path": "Directory.Packages.props",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "note": "At 819734d42ad5bd0305b04f36aee7ec7cea01b7f1, Directory.Packages.props:11 reads \"<PackageVersion Include=\\\"Microsoft.AspNetCore.Mvc.Versioning\\\" Version=\\\"5.1.0\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Versioning is deprecated on NuGet."
+      }
     }
   ]
 }

@@ -31,6 +31,16 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At d35e820a2d09995c69bbb452d4edc42b09a13946, package.json:46 reads `\"uuid\": \"^3.3.2\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At d35e820a2d09995c69bbb452d4edc42b09a13946, package.json:82 reads \"\\\"sinon\\\": \\\"^7.3.2\\\",\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

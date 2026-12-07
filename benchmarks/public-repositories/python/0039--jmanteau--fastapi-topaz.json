@@ -149,6 +149,56 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, .github/workflows/docs.yml:54 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "integration-tests/docker-compose.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, integration-tests/docker-compose.yml:26 reads \"image: postgres:16-alpine\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "integration-tests/docker-compose.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, integration-tests/docker-compose.yml:6 reads \"image: postgres:16-alpine\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "integration-tests/docker-compose.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, integration-tests/docker-compose.yml:26 reads \"image: postgres:16-alpine\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "integration-tests/docker-compose.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, integration-tests/docker-compose.yml:6 reads \"image: postgres:16-alpine\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At a78c9caa3db515ac018991d99754b12c83e8e69b, pyproject.toml:43 reads \"\\\"mkdocs-material>=9.5.0\\\",\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

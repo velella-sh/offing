@@ -211,6 +211,22 @@ test("version-specific npm rules match declared ranges when no lockfile is avail
   }
 });
 
+test("matches a declared range against a rule with many exact exclusions", async () => {
+  for (const [range, affected] of [
+    ["0.12.0", true],
+    ["0.1.0-beta2 || >=1", false],
+    ["0.1.0-beta2 || 0.12.0", true],
+  ] as const) {
+    const root = await repository({ "package.json": JSON.stringify({ dependencies: { antd: range } }) });
+    const findings = await new NpmDetector().scan({ root });
+    assert.equal(
+      findings.some(({ ruleId }) => ruleId === "npm.package.antd.major-0.deprecated"),
+      affected,
+      range,
+    );
+  }
+});
+
 test("a supported resolved release takes precedence over a broad manifest range", async () => {
   const root = await repository({
     "package.json": JSON.stringify({ dependencies: { "@types/glob": "*" } }),

@@ -574,6 +574,66 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:322 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "docker-compose.dev.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, docker-compose.dev.yml:5 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "docker-compose.dev.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, docker-compose.dev.yml:5 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "apps/console/package.json",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/console/package.json:56 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "apps/docs/package.json",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/docs/package.json:31 reads \"\\\"eslint\\\": \\\"^9\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "apps/web/package.json",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, apps/web/package.json:52 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/eslint-config/package.json",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, packages/eslint-config/package.json:21 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

@@ -102,6 +102,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 4 of docker-compose.yml reads `image: mongo:5.0`, which pins MongoDB Server 5.0. The rule data (Ebb 0.1.1) lists MongoDB Server 5.0 as retired: it reached end of life on 2024-10-31 (https://www.mongodb.com/legal/support-policy). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.fluent-ffmpeg.deprecated",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/fluent-ffmpeg",
+        "note": "At 40b346b137c9efd2bf340553b08ec1cc57f9aa7b, package.json:25 reads \"\\\"fluent-ffmpeg\\\": \\\"^2.1.2\\\",\". Ebb 0.2.2: fluent-ffmpeg is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.multer.major-0.deprecated",
+      "path": "package.json",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/multer",
+        "note": "At 40b346b137c9efd2bf340553b08ec1cc57f9aa7b, package.json:33 reads \"\\\"multer\\\": \\\"^1.4.5-lts.1\\\",\". Ebb 0.2.2: multer majors 0–1 are deprecated."
+      }
     }
   ]
 }

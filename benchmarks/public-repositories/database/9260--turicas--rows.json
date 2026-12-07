@@ -3,5 +3,26 @@
   "commit": "ac41be21306fe1d937dbc3c3577a356987c64f63",
   "ecosystem": "database",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.postgres.eol-17",
+      "path": "compose.yml",
+      "line": 139,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At ac41be21306fe1d937dbc3c3577a356987c64f63, compose.yml:139 reads \"image: \\\"postgres:17.7-trixie\\\"\". Ebb 0.2.2: PostgreSQL image release line 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-17",
+      "path": "compose.yml",
+      "line": 139,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At ac41be21306fe1d937dbc3c3577a356987c64f63, compose.yml:139 reads \"image: \\\"postgres:17.7-trixie\\\"\". Ebb 0.2.2: PostgreSQL 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    }
+  ]
 }

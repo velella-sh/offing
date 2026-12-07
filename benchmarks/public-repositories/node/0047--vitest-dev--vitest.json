@@ -33,6 +33,26 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 7a825db43e2beca0b219d2eadaec334cb81af0c7, .github/workflows/publish.yml:78 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "npm.package.opentelemetry.sdk-trace-web.deprecated",
+      "path": "examples/opentelemetry/package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@opentelemetry/sdk-trace-web",
+        "note": "At 7a825db43e2beca0b219d2eadaec334cb81af0c7, examples/opentelemetry/package.json:16 reads \"\\\"@opentelemetry/sdk-trace-web\\\": \\\"^2.12.0\\\",\". Ebb 0.2.2: @opentelemetry/sdk-trace-web is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.opentelemetry.sdk-trace-web.deprecated",
+      "path": "test/e2e/package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@opentelemetry/sdk-trace-web",
+        "note": "At 7a825db43e2beca0b219d2eadaec334cb81af0c7, test/e2e/package.json:16 reads \"\\\"@opentelemetry/sdk-trace-web\\\": \\\"^2.12.0\\\",\". Ebb 0.2.2: @opentelemetry/sdk-trace-web is deprecated."
+      }
     }
   ]
 }

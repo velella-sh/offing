@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 7 of scripts/Update-LicenseHeader.ps1 reads `#Requires -Version 7.5`, which pins PowerShell 7.5. The rule data (Ebb 0.1.1) lists PowerShell 7.5 as retired: support ended on 2026-11-10 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At d6c956049e31b64f194ecbd4a8164e3f6e75b4a3, pyproject.toml:28 reads \"\\\"mkdocs-material>=9.6.19\\\",\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

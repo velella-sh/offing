@@ -2,16 +2,16 @@
   "schemaVersion": "offing.corpus-snapshot.v1",
   "detectors": {
     "android": {
-      "findings": 172,
-      "repositories": 67
+      "findings": 195,
+      "repositories": 80
     },
     "ci-images": {
       "findings": 64,
       "repositories": 30
     },
     "container": {
-      "findings": 1511,
-      "repositories": 228
+      "findings": 1555,
+      "repositories": 245
     },
     "cpp": {
       "findings": 276,
@@ -22,28 +22,28 @@
       "repositories": 32
     },
     "database": {
-      "findings": 67,
-      "repositories": 42
+      "findings": 98,
+      "repositories": 61
     },
     "deno": {
       "findings": 75,
       "repositories": 71
     },
     "dotnet": {
-      "findings": 980,
-      "repositories": 78
+      "findings": 1134,
+      "repositories": 79
     },
     "elixir": {
-      "findings": 86,
-      "repositories": 36
+      "findings": 90,
+      "repositories": 37
     },
     "github-actions": {
-      "findings": 4618,
-      "repositories": 645
+      "findings": 4886,
+      "repositories": 651
     },
     "go": {
-      "findings": 169,
-      "repositories": 75
+      "findings": 195,
+      "repositories": 77
     },
     "java": {
       "findings": 79,
@@ -58,16 +58,16 @@
       "repositories": 283
     },
     "npm": {
-      "findings": 223,
-      "repositories": 118
+      "findings": 495,
+      "repositories": 187
     },
     "php": {
-      "findings": 86,
-      "repositories": 42
+      "findings": 201,
+      "repositories": 50
     },
     "python": {
-      "findings": 1066,
-      "repositories": 230
+      "findings": 1090,
+      "repositories": 234
     },
     "ruby": {
       "findings": 309,
@@ -78,8 +78,8 @@
       "repositories": 103
     },
     "scala": {
-      "findings": 77,
-      "repositories": 51
+      "findings": 78,
+      "repositories": 52
     },
     "serverless": {
       "findings": 195,

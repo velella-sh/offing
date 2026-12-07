@@ -23,6 +23,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 54a7b15f39c3ff71daed8c77b10ad8c23552f155, runtime.txt:1 reads `python-3.11.0`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.google-generativeai.deprecated",
+      "path": "requirements.txt",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/google-generativeai/",
+        "note": "At 54a7b15f39c3ff71daed8c77b10ad8c23552f155, requirements.txt:12 reads \"google-generativeai>=0.8.5\". Ebb 0.2.2: google-generativeai is deprecated on PyPI."
+      }
     }
   ]
 }

@@ -150,6 +150,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, .github/workflows/build.yml:62 reads `python-version: [\"3.10\", \"3.11\", \"3.12\"]`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.oauth2client.deprecated",
+      "path": "pyproject.toml",
+      "line": 104,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/oauth2client/json",
+        "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, pyproject.toml:104 reads \"\\\"oauth2client==4.1.3\\\",\". Ebb 0.2.2: oauth2client is deprecated on PyPI."
+      }
+    },
+    {
+      "ruleId": "python.package.rsa.archived",
+      "path": "pyproject.toml",
+      "line": 128,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/rsa/",
+        "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, pyproject.toml:128 reads \"\\\"rsa==4.9\\\",\". Ebb 0.2.2: rsa is archived on PyPI."
+      }
     }
   ]
 }

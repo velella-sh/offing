@@ -31,6 +31,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 664780b99bb69922bb3d55edaf1b6ae2b1e59763, .github/workflows/run-tests.yml:22 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "php.package.localheinz.diff.abandoned",
+      "path": "composer.lock",
+      "line": 5116,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/localheinz/diff",
+        "note": "At 664780b99bb69922bb3d55edaf1b6ae2b1e59763, composer.lock:5116 reads \"\\\"version\\\": \\\"1.1.1\\\",\". Ebb 0.2.2: localheinz/diff is abandoned."
+      }
     }
   ]
 }

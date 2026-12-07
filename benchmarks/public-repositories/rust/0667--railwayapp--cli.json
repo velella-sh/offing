@@ -269,6 +269,56 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/release.yml:230 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/ci.yml",
+      "line": 125,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/ci.yml:125 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/ci.yml:23 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/ci.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/ci.yml:44 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/release.yml",
+      "line": 109,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, .github/workflows/release.yml:109 reads \"uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "npm.package.tar.major-0.deprecated",
+      "path": "package.json",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/tar",
+        "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, package.json:28 reads \"\\\"tar\\\": \\\"^6.1.11\\\"\". Ebb 0.2.2: tar majors 0–6 are deprecated."
+      }
     }
   ]
 }

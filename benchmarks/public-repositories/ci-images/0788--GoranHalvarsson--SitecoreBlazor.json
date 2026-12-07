@@ -39,6 +39,136 @@
         "kind": "maintainer-review",
         "note": "Read azure-pipelines.yml:7 at this commit: `vmImage: 'windows-2019'` selects the windows-2019 hosted image."
       }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Feature/Identity/Feature.Identity.csproj",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Feature/Identity/Feature.Identity.csproj:39 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Feature/navigation/Feature.Navigation.csproj",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Feature/navigation/Feature.Navigation.csproj:23 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Feature/PageContent/Feature.PageContent.csproj",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Feature/PageContent/Feature.PageContent.csproj:20 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Feature/Teasers/Feature.Teasers.csproj",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Feature/Teasers/Feature.Teasers.csproj:21 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Foundation/BlazorCssVendors/Foundation.BlazorCssVendors.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Foundation/BlazorCssVendors/Foundation.BlazorCssVendors.csproj:12 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Foundation/BlazorExtensions.Tests/Foundation.BlazorExtensions.Tests.csproj",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Foundation/BlazorExtensions.Tests/Foundation.BlazorExtensions.Tests.csproj:24 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Foundation/BlazorExtensions/Foundation.BlazorExtensions.csproj",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Foundation/BlazorExtensions/Foundation.BlazorExtensions.csproj:27 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "Project/BlazorSite/Project.BlazorSite.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Project/BlazorSite/Project.BlazorSite.csproj:22 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "SitecoreBlazorHosted.Client/SitecoreBlazorHosted.Client.csproj",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, SitecoreBlazorHosted.Client/SitecoreBlazorHosted.Client.csproj:25 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "SitecoreBlazorHosted.Electron/SitecoreBlazorHosted.Electron.csproj",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, SitecoreBlazorHosted.Electron/SitecoreBlazorHosted.Electron.csproj:29 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.0\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "SitecoreBlazorHosted.Server/SitecoreBlazorHosted.Server.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, SitecoreBlazorHosted.Server/SitecoreBlazorHosted.Server.csproj:16 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.1\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
+      "path": "SitecoreBlazorHosted.Shared/SitecoreBlazorHosted.Shared.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/1.0.0/5.0.0-rc.1.20451.14.json",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, SitecoreBlazorHosted.Shared/SitecoreBlazorHosted.Shared.csproj:13 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"4.7.0\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "Foundation/BlazorExtensions.Tests/Foundation.BlazorExtensions.Tests.csproj",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At a67417616a0f412e6022a60873160fbe760e6984, Foundation/BlazorExtensions.Tests/Foundation.BlazorExtensions.Tests.csproj:25 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

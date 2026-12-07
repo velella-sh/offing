@@ -84,6 +84,26 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/backend.yml line 11."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 2a79ece91316e573f69baa983e852e08d0ef4b5f, package.json:55 reads \"\\\"eslint\\\": \\\"^8.18.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.react-navigation.native.major-5.deprecated",
+      "path": "package.json",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@react-navigation/native",
+        "note": "At 2a79ece91316e573f69baa983e852e08d0ef4b5f, package.json:22 reads \"\\\"@react-navigation/native\\\": \\\"^6.0.10\\\",\". Ebb 0.2.2: @react-navigation/native majors 5–6 are deprecated."
+      }
     }
   ]
 }
