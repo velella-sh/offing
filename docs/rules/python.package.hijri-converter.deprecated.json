@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.hijri-converter.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/hijri-converter",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "hijri-converter is deprecated on PyPI",
+  "summary": "[DEPRECATED] Use 'hijridate' package instead",
+  "sources": [
+    {
+      "title": "hijri-converter on PyPI",
+      "url": "https://pypi.org/project/hijri-converter/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260616160336id_/https://pypi.org/project/hijri-converter/",
+      "archivedAt": "2026-06-16"
+    },
+    {
+      "title": "hijri-converter latest release metadata",
+      "url": "https://pypi.org/pypi/hijri-converter/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260629045753id_/https://pypi.org/pypi/hijri-converter/json",
+      "archivedAt": "2026-06-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

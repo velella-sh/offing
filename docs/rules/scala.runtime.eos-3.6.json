@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "scala.runtime.eos-3.6",
+  "ecosystem": "scala",
+  "purl": "pkg:generic/scala",
+  "affectedVersions": "vers:semver/>=3.6.0|<3.7.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Scala 3.6 no longer receives patches",
+  "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. Scala 3.7.0 was released on 2025-05-07.",
+  "replacement": "Scala 3.3 LTS or Scala 3.9 LTS",
+  "deadline": "2025-05-07",
+  "sources": [
+    {
+      "title": "Scala development guarantees",
+      "url": "https://www.scala-lang.org/development/",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+      "archivedAt": "2026-08-10"
+    },
+    {
+      "title": "Scala 3.7.0 release",
+      "url": "https://www.scala-lang.org/download/3.7.0.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261015012202/https://www.scala-lang.org/download/3.7.0.html",
+      "archivedAt": "2026-10-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+      "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+    ],
+    "steps": [
+      {
+        "id": "update-scala-declaration",
+        "title": "Raise the Scala version",
+        "instructions": "Change the reported declaration from Scala 3.6 to a supported release (see the replacement).",
+        "targets": "declaration"
+      },
+      {
+        "id": "align-scala-surfaces",
+        "title": "Align other Scala version surfaces",
+        "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+        "targets": "all"
+      }
+    ],
+    "verification": [
+      {
+        "command": "scala -version",
+        "purpose": "Confirm the active Scala runtime is the intended release."
+      },
+      {
+        "command": "sbt -Dsbt.supershell=false compile",
+        "purpose": "Compile the project on the new Scala."
+      },
+      {
+        "command": "sbt -Dsbt.supershell=false test",
+        "purpose": "Run the sbt test suite on the new Scala."
+      }
+    ]
+  }
+}

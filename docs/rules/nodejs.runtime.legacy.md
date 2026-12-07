@@ -1,18 +1,18 @@
 ---
 title: "Legacy Node.js runtime is end-of-life — dates, impact, migration"
-description: "This Node.js release line is end-of-life and no longer receives security or bug fixes."
+description: "The supported release lines before Node.js 18 have all reached end of life. The last to do so was Node.js 16 on September 11, 2023."
 layout: doc
 permalink: "/rules/nodejs.runtime.legacy.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.legacy.html"
 image: "/assets/og/nodejs.runtime.legacy.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/nodejs.runtime.legacy.json"
 ---
 
 # Legacy Node.js runtime is end-of-life
 
-**End of life.** The source gives no day. Replacement: Node.js 22 LTS or later. Source: [Node.js end-of-life releases](https://nodejs.org/en/about/eol).
+**End of life** as of 2023-09-11. Replacement: Node.js 22 LTS or later. Source: [Node.js end-of-life releases](https://nodejs.org/en/about/eol).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/nodejs
 ```
 
-This Node.js release line is end-of-life and no longer receives security or bug fixes.
+The supported release lines before Node.js 18 have all reached end of life. The last to do so was Node.js 16 on September 11, 2023.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,19 @@ This Node.js release line is end-of-life and no longer receives security or bug 
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/<18.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-09-11 |
 | Replacement | Node.js 22 LTS or later |
 | Evidence last seen | 2026-10-13 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.legacy` |
 
 ## Sources
 
-- [Node.js end-of-life releases](https://nodejs.org/en/about/eol) (accessed 2026-10-16)
+- [Node.js end-of-life releases](https://nodejs.org/en/about/eol) (accessed 2026-12-05)
+- [Node.js project confirms end of life of Node.js 18 and all older versions](https://nodejs.org/en/blog/announcements/node-18-eol-support) (accessed 2026-12-05)
+- [Node.js release working group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) (accessed 2026-12-05)
+- [Node.js 16 end-of-life announcement](https://nodejs.org/en/blog/announcements/nodejs16-eol) (accessed 2026-12-05)
 
 ## Migration
 
@@ -106,9 +109,9 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/nodejs.runtime.legacy.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/nodejs.runtime.legacy.html",
       "headline": "Legacy Node.js runtime is end-of-life — dates, impact, migration",
-      "description": "This Node.js release line is end-of-life and no longer receives security or bug fixes.",
+      "description": "The supported release lines before Node.js 18 have all reached end of life. The last to do so was Node.js 16 on September 11, 2023.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "nodejs",
@@ -124,6 +127,21 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js end-of-life releases",
           "url": "https://nodejs.org/en/about/eol"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js project confirms end of life of Node.js 18 and all older versions",
+          "url": "https://nodejs.org/en/blog/announcements/node-18-eol-support"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release working group schedule",
+          "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js 16 end-of-life announcement",
+          "url": "https://nodejs.org/en/blog/announcements/nodejs16-eol"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -143,7 +161,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:semver/\u003c18.0.0. Source: Node.js end-of-life releases (https://nodejs.org/en/about/eol)."
+            "text": "End of life as of 2023-09-11. Affected versions: vers:semver/\u003c18.0.0. Source: Node.js end-of-life releases (https://nodejs.org/en/about/eol)."
           }
         },
         {

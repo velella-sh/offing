@@ -103,6 +103,16 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 74c05274af53d10e63de8928bf9c881e3c90f492, .github/workflows/publish.yml:105 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "src/templates/service/Dockerfile.tmpl",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 74c05274af53d10e63de8928bf9c881e3c90f492, src/templates/service/Dockerfile.tmpl:39 reads \"FROM debian:trixie-slim\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

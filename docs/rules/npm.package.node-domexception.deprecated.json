@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.node-domexception.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/node-domexception",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "node-domexception is deprecated",
+  "summary": "Use your platform's native DOMException instead",
+  "replacement": "Use your platform's native DOMException instead",
+  "sources": [
+    {
+      "title": "node-domexception on npm",
+      "url": "https://www.npmjs.com/package/node-domexception",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250912132049/https://www.npmjs.com/package/node-domexception",
+      "archivedAt": "2025-09-12"
+    },
+    {
+      "title": "node-domexception registry metadata",
+      "url": "https://registry.npmjs.org/node-domexception",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260516074335/https://registry.npmjs.org/node-domexception",
+      "archivedAt": "2026-05-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.windowsazure-storage.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.windowsazure-storage.deprecated.html"
 image: "/assets/og/dotnet.package.windowsazure-storage.deprecated.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/dotnet.package.windowsazure-storage.deprecated.json"
 ---
 
@@ -34,15 +34,16 @@ Microsoft marked every version of WindowsAzure.Storage as deprecated (reason: Le
 | Date from the source | 2023-03-31 |
 | Replacement | Azure.Storage.Blobs, Azure.Storage.Queues, Azure.Storage.Files.Shares, or Azure.Data.Tables, with Azure.Storage.Common |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2027-01-15 (90 days after the last review) |
+| Reviewed | 2026-12-05 by arminazimi |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `dotnet.package.windowsazure-storage.deprecated` |
 
 ## Sources
 
-- [WindowsAzure.Storage on NuGet (deprecation metadata)](https://www.nuget.org/packages/WindowsAzure.Storage) (accessed 2026-10-17)
+- [WindowsAzure.Storage on NuGet (deprecation metadata)](https://www.nuget.org/packages/WindowsAzure.Storage) (accessed 2026-12-05)
 - [NuGet package deprecation](https://learn.microsoft.com/nuget/nuget-org/deprecate-packages) (accessed 2026-10-17)
 - [Azure SDK support policies](https://azure.github.io/azure-sdk/policies_support.html) (accessed 2026-10-17)
+- [Azure Table Storage SDK migration guide](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/tables/Azure.Data.Tables/MigrationGuide.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -68,12 +69,12 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 - [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
 - [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
-- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
-- [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
-- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
 
 
 ## Data
@@ -92,7 +93,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "WindowsAzure.Storage is deprecated on NuGet — dates, impact, migration",
       "description": "Microsoft marked every version of WindowsAzure.Storage as deprecated (reason: Legacy) because the package has been obsolete since 2023-03-31 and is no longer maintained or monitored.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -118,6 +119,11 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Azure SDK support policies",
           "url": "https://azure.github.io/azure-sdk/policies_support.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure Table Storage SDK migration guide",
+          "url": "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/tables/Azure.Data.Tables/MigrationGuide.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",

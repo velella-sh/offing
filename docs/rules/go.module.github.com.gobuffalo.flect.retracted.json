@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.gobuffalo.flect.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/gobuffalo/flect",
+  "affectedVersions": "vers:golang/>=v1.0.0|<=v1.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/gobuffalo/flect versions retracted by its author",
+  "summary": "v1.0.0 through v1.0.1: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/gobuffalo/flect v1.0.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/gobuffalo/flect/@v/v1.0.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/gobuffalo/flect/cbe6b825af4220a1f410479237d9cae6e301a8cb/go.mod",
+      "archivedAt": "2024-09-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

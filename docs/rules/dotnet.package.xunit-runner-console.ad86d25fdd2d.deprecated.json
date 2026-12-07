@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.xunit-runner-console.ad86d25fdd2d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/xunit.runner.console",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=2.9.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "xunit.runner.console is deprecated on NuGet",
+  "summary": "NuGet marks 27 listed stable version(s) of xunit.runner.console as deprecated (reasons: Legacy). The publisher's message: \"This package will only be updated for security issues. All future feature work has moved onto v3. Guide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\"",
+  "replacement": "xunit.v3.runner.console",
+  "sources": [
+    {
+      "title": "xunit.runner.console NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit.runner.console/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/xunit.runner.console.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

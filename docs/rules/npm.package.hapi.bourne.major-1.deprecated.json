@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hapi.bourne.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40hapi/bourne",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@hapi/bourne majors 1 are deprecated",
+  "summary": "This version has been deprecated and is no longer supported or maintained",
+  "sources": [
+    {
+      "title": "@hapi/bourne on npm",
+      "url": "https://www.npmjs.com/package/@hapi/bourne",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260425012059/https://www.npmjs.com/package/@hapi/bourne",
+      "archivedAt": "2026-04-25"
+    },
+    {
+      "title": "@hapi/bourne registry metadata",
+      "url": "https://registry.npmjs.org/@hapi%2fbourne",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230401221315/https://registry.npmjs.org/@hapi%2fbourne",
+      "archivedAt": "2023-04-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

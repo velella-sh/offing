@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.app-metrics-formatters-json.3476e3360112.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/App.Metrics.Formatters.Json",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=4.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "App.Metrics.Formatters.Json is deprecated on NuGet",
+  "summary": "NuGet marks 12 listed stable version(s) of App.Metrics.Formatters.Json as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "App.Metrics.Formatters.Json NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/app.metrics.formatters.json/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/app.metrics.formatters.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

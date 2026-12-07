@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.scmp.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/scmp",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "scmp is deprecated",
+  "summary": "Just use Node.js's crypto.timingSafeEqual()",
+  "sources": [
+    {
+      "title": "scmp on npm",
+      "url": "https://www.npmjs.com/package/scmp",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20241109143946/https://www.npmjs.com/package/scmp",
+      "archivedAt": "2024-11-09"
+    },
+    {
+      "title": "scmp registry metadata",
+      "url": "https://registry.npmjs.org/scmp",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260705004209/https://registry.npmjs.org/scmp",
+      "archivedAt": "2026-07-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

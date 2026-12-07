@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-signalr.e500124564ff.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.SignalR",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.33.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.SignalR is deprecated on NuGet",
+  "summary": "NuGet marks 83 listed stable version(s) of Microsoft.Azure.SignalR as deprecated (reasons: Other). The publisher's message: \"The Microsoft.Azure.SignalR SDK v1.33.1 upgrades several dependencies to address known security vulnerabilities in earlier versions. Older SDK versions rely on these outdated components and may expose users to potential security risks. To ensure a secure default experience, all previous versions are marked as deprecated.\"",
+  "replacement": "Microsoft.Azure.SignalR",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.SignalR NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.signalr/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.signalr.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

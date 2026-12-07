@@ -13,17 +13,21 @@
     {
       "title": "Download Apache Log4j 1.2 and end-of-life notice",
       "url": "https://logging.apache.org/log4j/1.x/download.html",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261202151449/https://logging.apache.org/log4j/1.x/download.html",
+      "archivedAt": "2026-12-02"
     },
     {
       "title": "log4j:log4j version metadata on Maven Central",
       "url": "https://repo.maven.apache.org/maven2/log4j/log4j/maven-metadata.xml",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-02",
+      "archiveUrl": "https://web.archive.org/web/20261202151448/https://repo.maven.apache.org/maven2/log4j/log4j/maven-metadata.xml",
+      "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

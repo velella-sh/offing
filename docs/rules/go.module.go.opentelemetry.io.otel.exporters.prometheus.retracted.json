@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.otel.exporters.prometheus.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus",
+  "affectedVersions": "vers:golang/v0.59.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/otel/exporters/prometheus versions retracted by its author",
+  "summary": "v0.59.0: v0.59.0 produces incorrect metric names when bracketed units are used. https://github.com/open-telemetry/opentelemetry-go/issues/7039.",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/otel/exporters/prometheus v0.70.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/prometheus/@v/v0.70.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/5c813623d675a4e05a21b0c3497b595681dc2de1/exporters/prometheus/go.mod",
+      "archivedAt": "2026-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

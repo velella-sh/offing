@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.grafana-community.tempo.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+  "affectedVersions": "vers:semver/1.24.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "grafana-community/tempo Helm chart has deprecated versions",
+  "summary": "The publisher marks the listed older chart versions deprecated.",
+  "sources": [
+    {
+      "title": "grafana-community Helm chart index",
+      "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/grafana-community/helm-charts/b61af561d4c6947213809a6ba31017a5effbd1d4/index.yaml",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "grafana-community/tempo on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/grafana-community/tempo",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

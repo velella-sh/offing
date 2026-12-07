@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.behat.mink-goutte-driver.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/behat/mink-goutte-driver",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "behat/mink-goutte-driver is abandoned",
+  "summary": "Packagist marks behat/mink-goutte-driver as abandoned and no longer maintained, and the author suggests using behat/mink-browserkit-driver instead.",
+  "replacement": "behat/mink-browserkit-driver",
+  "sources": [
+    {
+      "title": "behat/mink-goutte-driver on Packagist",
+      "url": "https://packagist.org/packages/behat/mink-goutte-driver",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233643/https://packagist.org/packages/behat/mink-goutte-driver",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "behat/mink-goutte-driver Composer metadata",
+      "url": "https://repo.packagist.org/p2/behat/mink-goutte-driver.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233706/https://repo.packagist.org/p2/behat/mink-goutte-driver.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

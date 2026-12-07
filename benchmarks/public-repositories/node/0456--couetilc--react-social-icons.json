@@ -57,6 +57,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .node-version reads `22.13.0`. Node.js 22 reaches end-of-life on 2027-04-30. Node.js 22 is scheduled to stop receiving security and bug fixes on 2027-04-30, according to the Node.js Release Working Group schedule. Source: https://github.com/nodejs/Release/blob/main/schedule.json. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 137,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 3a02ba70dc892a94bac805e90b10984da5db8bd3, package.json:137 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

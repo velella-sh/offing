@@ -76,7 +76,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
 - [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
-- [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
+- [Debian 13 image long-term support ends on 2030-06-30](container.debian.eol-13.html)
 
 
 ## Data

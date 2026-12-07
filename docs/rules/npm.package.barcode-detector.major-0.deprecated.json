@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.barcode-detector.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/barcode-detector",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "barcode-detector majors 0–1 are deprecated",
+  "summary": "The ownership of barcode-detector has been transferred to a new user. Please update to version 2.0.0 or higher for continued support and maintenance. View the new API and source code at https://github.com/Sec-ant/barcode-detector ",
+  "sources": [
+    {
+      "title": "barcode-detector on npm",
+      "url": "https://www.npmjs.com/package/barcode-detector",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250908121756/https://www.npmjs.com/package/barcode-detector",
+      "archivedAt": "2025-09-08"
+    },
+    {
+      "title": "barcode-detector registry metadata",
+      "url": "https://registry.npmjs.org/barcode-detector",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

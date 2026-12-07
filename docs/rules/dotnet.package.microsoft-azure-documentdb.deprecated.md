@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-azure-documentdb.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-documentdb.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-azure-documentdb.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dotnet.package.microsoft-azure-documentdb.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks all 36 listed versions of Microsoft.Azure.DocumentDB as deprecated (
 | Date from the source | 2023-03-31 |
 | Replacement | Microsoft.Azure.Cosmos |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `dotnet-2` importer |
-| Review due | 2027-01-17 (90 days after the last review) |
+| Reviewed | 2026-12-06 by arminazimi, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-azure-documentdb.deprecated` |
 
 ## Sources
 
-- [Microsoft.Azure.DocumentDB on NuGet (deprecation metadata)](https://www.nuget.org/packages/Microsoft.Azure.DocumentDB) (accessed 2026-10-19)
-- [NuGet package deprecation](https://learn.microsoft.com/nuget/nuget-org/deprecate-packages) (accessed 2026-10-19)
+- [Microsoft.Azure.DocumentDB on NuGet (deprecation metadata)](https://www.nuget.org/packages/Microsoft.Azure.DocumentDB) (accessed 2026-12-06)
+- [NuGet package deprecation](https://learn.microsoft.com/nuget/nuget-org/deprecate-packages) (accessed 2026-12-06)
 
 ## Migration
 
@@ -68,12 +68,12 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 - [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
 - [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
-- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
-- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
-- [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
 
 
 ## Data
@@ -92,7 +92,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Azure.DocumentDB is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks all 36 listed versions of Microsoft.Azure.DocumentDB as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "dotnet",

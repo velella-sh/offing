@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.os.tmpdir.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.os.tmpdir.html"
 image: "/assets/og/nodejs.symbol.os.tmpdir.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.os.tmpdir.json"
 ---
 
 # Os.tmpDir has been removed
 
-**Removed.** The source gives no day. Replacement: os.tmpdir(). Source: [Node.js deprecations: DEP0022](https://nodejs.org/api/deprecations.html).
+**Removed** as of 2020-04-21. Replacement: os.tmpdir(). Source: [Node.js deprecations: DEP0022](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Node.js removed os.tmpDir (DEP0022: runtime deprecation since v7.0.0, end-of-lif
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=14.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-04-21 |
 | Replacement | os.tmpdir() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.os.tmpdir` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0022](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0022](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js release index](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Os.tmpDir has been removed — dates, impact, migration",
       "description": "Node.js removed os.tmpDir (DEP0022: runtime deprecation since v7.0.0, end-of-life since v14.0.0).",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "nodejs",
@@ -121,6 +122,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0022",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:semver/>=14.0.0. Source: Node.js deprecations: DEP0022 (https://nodejs.org/api/deprecations.html)."
+            "text": "Removed as of 2020-04-21. Affected versions: vers:semver/>=14.0.0. Source: Node.js deprecations: DEP0022 (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

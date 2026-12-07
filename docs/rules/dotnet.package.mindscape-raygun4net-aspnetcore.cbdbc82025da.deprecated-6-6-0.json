@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.mindscape-raygun4net-aspnetcore.cbdbc82025da.deprecated-6-6-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Mindscape.Raygun4Net.AspNetCore",
+  "affectedVersions": "vers:nuget/6.6.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Mindscape.Raygun4Net.AspNetCore is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Mindscape.Raygun4Net.AspNetCore as deprecated (reasons: Other). The publisher's message: \"This was released under a \"signed\" configuration which was unintended.\"",
+  "sources": [
+    {
+      "title": "Mindscape.Raygun4Net.AspNetCore NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/mindscape.raygun4net.aspnetcore/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/mindscape.raygun4net.aspnetcore.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

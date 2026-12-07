@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.bson.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/bson",
+  "affectedVersions": "vers:npm/>=2.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bson majors 2–3 are deprecated",
+  "summary": "Fixed a critical issue with BSON serialization documented in CVE-2019-2391, see https://bit.ly/2KcpXdo for more details",
+  "sources": [
+    {
+      "title": "bson on npm",
+      "url": "https://www.npmjs.com/package/bson",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260201153548/https://www.npmjs.com/package/bson",
+      "archivedAt": "2026-02-01"
+    },
+    {
+      "title": "bson registry metadata",
+      "url": "https://registry.npmjs.org/bson",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260202123324/https://registry.npmjs.org/bson",
+      "archivedAt": "2026-02-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.jquery.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/jquery",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "jquery majors 1–2 are deprecated",
+  "summary": "This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.",
+  "sources": [
+    {
+      "title": "jquery on npm",
+      "url": "https://www.npmjs.com/package/jquery",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251206072233/https://www.npmjs.com/package/jquery",
+      "archivedAt": "2025-12-06"
+    },
+    {
+      "title": "jquery registry metadata",
+      "url": "https://registry.npmjs.org/jquery",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251009225914/https://registry.npmjs.org/jquery",
+      "archivedAt": "2025-10-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

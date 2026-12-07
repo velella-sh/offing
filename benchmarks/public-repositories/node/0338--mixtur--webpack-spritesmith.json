@@ -3,5 +3,16 @@
   "commit": "be950b3ce0d7f76ae6cc7b02a23dcf8578315926",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At be950b3ce0d7f76ae6cc7b02a23dcf8578315926, package.json:43 reads \"\\\"rimraf\\\": \\\"^2.6.3\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
+    }
+  ]
 }

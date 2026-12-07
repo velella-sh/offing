@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.fortawesome.react-fontawesome.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40fortawesome/react-fontawesome",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@fortawesome/react-fontawesome majors 0 are deprecated",
+  "summary": "v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.",
+  "sources": [
+    {
+      "title": "@fortawesome/react-fontawesome on npm",
+      "url": "https://www.npmjs.com/package/@fortawesome/react-fontawesome",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123735/https://www.npmjs.com/package/@fortawesome/react-fontawesome",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@fortawesome/react-fontawesome registry metadata",
+      "url": "https://registry.npmjs.org/@fortawesome%2freact-fontawesome",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260107054738/https://registry.npmjs.org/@fortawesome%2freact-fontawesome",
+      "archivedAt": "2026-01-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -39,6 +39,16 @@
         "kind": "migration-commit",
         "url": "https://github.com/concept7/filament-deepl-translations/commit/ce7686cb98c304df1f52fb71974ffba51ef0d3b3"
       }
+    },
+    {
+      "ruleId": "php.package.deeplcom.deepl-php.abandoned",
+      "path": "composer.json",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/deeplcom/deepl-php",
+        "note": "At 0633cdc97ffd6c74e6f3fd32d1c1e6c0364739eb, composer.json:20 reads \"\\\"deeplcom/deepl-php\\\": \\\"^1.12\\\",\". Ebb 0.2.2: deeplcom/deepl-php is abandoned."
+      }
     }
   ]
 }

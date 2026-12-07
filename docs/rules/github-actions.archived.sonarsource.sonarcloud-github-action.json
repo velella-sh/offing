@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.sonarsource.sonarcloud-github-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/sonarsource/sonarcloud-github-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "sonarsource/sonarcloud-github-action is archived",
+  "summary": "The owner archived the GitHub Action repository sonarsource/sonarcloud-github-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: sonarsource/sonarcloud-github-action",
+      "url": "https://github.com/sonarsource/sonarcloud-github-action",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitHub archived flag: sonarsource/sonarcloud-github-action",
+      "url": "https://api.github.com/repos/sonarsource/sonarcloud-github-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

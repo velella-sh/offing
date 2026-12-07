@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.npoi.deprecated-2-5-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/NPOI",
+  "affectedVersions": "vers:nuget/>=2.5.1|<=2.5.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "NPOI is deprecated on NuGet",
+  "summary": "NuGet marks 5 listed stable version(s) of NPOI as deprecated (reasons: CriticalBugs, Legacy).",
+  "replacement": "NPOI",
+  "sources": [
+    {
+      "title": "NPOI NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/npoi/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/npoi.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

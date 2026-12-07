@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.react-native-webview.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/react-native-webview",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "react-native-webview majors 1 are deprecated",
+  "summary": "Package owner is now react-native-community as part of the slimmening cf. https://github.com/react-native-community/react-native-webview",
+  "sources": [
+    {
+      "title": "react-native-webview on npm",
+      "url": "https://www.npmjs.com/package/react-native-webview",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250910124740/https://www.npmjs.com/package/react-native-webview",
+      "archivedAt": "2025-09-10"
+    },
+    {
+      "title": "react-native-webview registry metadata",
+      "url": "https://registry.npmjs.org/react-native-webview",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

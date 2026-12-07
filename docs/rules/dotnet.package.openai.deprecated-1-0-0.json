@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.openai.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenAI",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenAI is deprecated on NuGet",
+  "summary": "NuGet marks 3 listed stable version(s) of OpenAI as deprecated (reasons: CriticalBugs, Legacy). The publisher's message: \"OpenAI SDK package versions prior to v1.3 will not work with the current OpenAI API due to breaking changes with the OpenAI API. Please update to at least v1.3 of the SDK to restore functionality.\"",
+  "replacement": "OpenAI",
+  "sources": [
+    {
+      "title": "OpenAI NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/openai/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openai.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.aspnetcore-healthchecks-azurestorage.78255754e0f4.deprecated-7-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/AspNetCore.HealthChecks.AzureStorage",
+  "affectedVersions": "vers:nuget/7.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "AspNetCore.HealthChecks.AzureStorage is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of AspNetCore.HealthChecks.AzureStorage as deprecated (reasons: Legacy). The publisher's message: \"This package is deprecated and split on specialized package. See AspNetCore.HealthChecks.Azure.Storage.Blobs, AspNetCore.HealthChecks.Azure.Storage.Queues or AspNetCore.HealthChecks.Azure.Storage.Files.Shares\"",
+  "sources": [
+    {
+      "title": "AspNetCore.HealthChecks.AzureStorage NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/aspnetcore.healthchecks.azurestorage/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/aspnetcore.healthchecks.azurestorage.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

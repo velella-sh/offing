@@ -1,0 +1,119 @@
+name: autopilot-evals
+
+# Monthly Autopilot evaluation of the pinned public cohort. Every row runs in its own evaluation
+# copy under the owner's account; the tool refuses any other push or pull request target.
+# Off until the owner sets the AUTOPILOT_EVALS_ENABLED variable after approving the account and
+# budget in benchmarks/autopilot-evals/evaluation.json, which caps the worst-case monthly cost.
+
+on:
+  schedule:
+    - cron: "30 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: One row ID from the dry-run plan, or empty for every row
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: autopilot-evals
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: vars.AUTOPILOT_EVALS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      rows: ${{ steps.plan.outputs.rows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - id: plan
+        env:
+          REPO: ${{ inputs.repo }}
+        run: |
+          set -euo pipefail
+          args=(--require-budget)
+          if [[ -n "${REPO:-}" ]]; then args+=(--repo "$REPO"); fi
+          rows=$(npm run --silent autopilot-evals -- "${args[@]}" | jq -c '[.rows[].id]')
+          echo "rows=$rows" >> "$GITHUB_OUTPUT"
+
+  evaluate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        row: ${{ fromJSON(needs.plan.outputs.rows) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Run one row in its evaluation copy
+        env:
+          GH_TOKEN: ${{ secrets.AUTOPILOT_EVALS_TOKEN }}
+          ROW: ${{ matrix.row }}
+        run: npm run autopilot-evals -- --apply --repo "$ROW"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: autopilot-evals-${{ matrix.row }}
+          path: |
+            benchmarks/autopilot-evals/results/runs/${{ matrix.row }}/
+            benchmarks/autopilot-evals/results/${{ matrix.row }}.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: autopilot-evals-*
+          path: ${{ runner.temp }}/autopilot-evals
+      - name: Store the new evidence and recheck every headline number
+        run: |
+          set -euo pipefail
+          results=benchmarks/autopilot-evals/results
+          for artifact in "$RUNNER_TEMP"/autopilot-evals/autopilot-evals-*; do
+            row=${artifact##*/autopilot-evals-}
+            rm -rf "$results/runs/$row" "$results/$row.txt"
+            mkdir -p "$results/runs"
+            cp -R "$artifact/runs/$row" "$results/runs/$row"
+            if [[ -f "$artifact/$row.txt" ]]; then cp "$artifact/$row.txt" "$results/$row.txt"; fi
+          done
+          npm run --silent autopilot-evals -- --rebuild
+          node dist/benchmarks/autopilot-evals/report.js --fixture "$results/results.json" > "$results/summary.json"
+          python3 tools/autopilot-evals/verify-headline.py "$results/results.json" "$results/summary.json" > "$results/review.json"
+      - name: Open a reviewable results refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/publish-autopilot-evals.sh

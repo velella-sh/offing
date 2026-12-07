@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/sonatype/nexus-repository-manager",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "sonatype/nexus-repository-manager Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (64.2.0) deprecated.",
+  "sources": [
+    {
+      "title": "sonatype Helm chart index",
+      "url": "https://sonatype.github.io/helm3-charts/index.yaml",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "sonatype/nexus-repository-manager on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/sonatype/nexus-repository-manager",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260811210756id_/https://artifacthub.io/packages/helm/sonatype/nexus-repository-manager",
+      "archivedAt": "2026-08-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

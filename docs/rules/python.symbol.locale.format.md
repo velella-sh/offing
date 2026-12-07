@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.locale.format.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.locale.format.html"
 image: "/assets/og/python.symbol.locale.format.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.locale.format.json"
 ---
 
 # Locale.format has been removed
 
-**Removed.** The source gives no day. Replacement: locale.format_string(). Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
+**Removed** as of 2023-10-02. Replacement: locale.format_string(). Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.12 removed locale.format, so using it raises an error.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | locale.format_string() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.locale.format` |
 
 ## Sources
 
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-10-21)
+- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-12-06)
+- [CPython removal of locale.format](https://github.com/python/cpython/blob/cc0d5e568e1cd02ed71ade46e77789b3b2674871/Misc/NEWS.d/next/Library/2022-06-24-18-20-42.gh-issue-94226.8ZL4Fm.rst) (accessed 2026-12-05)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Locale.format has been removed — dates, impact, migration",
       "description": "Python 3.12 removed locale.format, so using it raises an error.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython removal of locale.format",
+          "url": "https://github.com/python/cpython/blob/cc0d5e568e1cd02ed71ade46e77789b3b2674871/Misc/NEWS.d/next/Library/2022-06-24-18-20-42.gh-issue-94226.8ZL4Fm.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
+            "text": "Removed as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
           }
         },
         {

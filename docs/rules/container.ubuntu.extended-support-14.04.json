@@ -14,12 +14,16 @@
     {
       "title": "Ubuntu release cycle",
       "url": "https://ubuntu.com/about/release-cycle",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "Docker Official Image tags for Ubuntu",
       "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+      "archivedAt": "2026-11-29"
     }
   ],
   "provenance": {

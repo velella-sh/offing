@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.launchdarkly-jsonstream.04c45a44f13c.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/LaunchDarkly.JsonStream",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.1.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "LaunchDarkly.JsonStream is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of LaunchDarkly.JsonStream as deprecated (reasons: Legacy, Other). The publisher's message: \"The package is no longer used by LaunchDarkly and is no longer maintained.\"",
+  "sources": [
+    {
+      "title": "LaunchDarkly.JsonStream NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/launchdarkly.jsonstream/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/launchdarkly.jsonstream.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

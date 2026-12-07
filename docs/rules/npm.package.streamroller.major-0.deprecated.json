@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.streamroller.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/streamroller",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "streamroller majors 0–2 are deprecated",
+  "summary": "2.x is no longer supported. Please upgrade to 3.x or higher.",
+  "sources": [
+    {
+      "title": "streamroller on npm",
+      "url": "https://www.npmjs.com/package/streamroller",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423201302/https://www.npmjs.com/package/streamroller",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "streamroller registry metadata",
+      "url": "https://registry.npmjs.org/streamroller",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260227014355/https://registry.npmjs.org/streamroller",
+      "archivedAt": "2026-02-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

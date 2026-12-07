@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.postgresql.end-of-life-10.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-10.html"
 image: "/assets/og/database.postgresql.end-of-life-10.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/database.postgresql.end-of-life-10.json"
 ---
 
@@ -34,13 +34,13 @@ The PostgreSQL Global Development Group lists 10 as unsupported: its final relea
 | Date from the source | 2022-11-10 |
 | Replacement | PostgreSQL 15 or later |
 | Evidence last seen | 2026-10-29 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-10` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -76,17 +76,22 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 - [PostgreSQL 13 is no longer a supported major version](database.postgresql.end-of-life-13.html)
 - [PostgreSQL 14 is end-of-life](database.postgresql.end-of-life-14.html)
 - [PostgreSQL 15 reaches end of life on 2027-11-11](database.postgresql.end-of-life-15.html)
+- [PostgreSQL 16 reaches end of life on 2028-11-09](database.postgresql.end-of-life-16.html)
+- [PostgreSQL 17 reaches end of life on 2029-11-08](database.postgresql.end-of-life-17.html)
+- [PostgreSQL 18 reaches end of life on 2030-11-14](database.postgresql.end-of-life-18.html)
+- [PostgreSQL 19 reaches end of life on 2031-11-19](database.postgresql.end-of-life-19.html)
+- [PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life](database.postgresql.end-of-life-9.6-and-older.html)
 
 ### Same ecosystem
 
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
 - [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
 - [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
 - [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
 - [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
 - [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
 - [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
-- [ElastiCache for Redis OSS 4 is past end of standard support](database.aws-elasticache-redis.end-of-support-4.html)
-- [ElastiCache for Redis OSS 5 is past end of standard support](database.aws-elasticache-redis.end-of-support-5.html)
 
 
 ## Data
@@ -105,7 +110,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "PostgreSQL 10 is no longer a supported major version — dates, impact, migration",
       "description": "The PostgreSQL Global Development Group lists 10 as unsupported: its final release was on 2022-11-10, so it receives no further bug or security fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "database",

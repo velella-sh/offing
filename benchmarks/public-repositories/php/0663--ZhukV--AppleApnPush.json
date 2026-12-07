@@ -39,6 +39,36 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/test.yaml:68 at this commit: `uses: actions/checkout@v4`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.web-token.jwt-key-mgmt.abandoned",
+      "path": "composer.json",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/web-token/jwt-key-mgmt",
+        "note": "At 51e0e3e3b9c10511e0f45206c65899a880d69f60, composer.json:23 reads \"\\\"web-token/jwt-key-mgmt\\\": \\\"~2.0\\\",\". Ebb 0.2.2: web-token/jwt-key-mgmt is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.web-token.jwt-signature-algorithm-ecdsa.abandoned",
+      "path": "composer.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa",
+        "note": "At 51e0e3e3b9c10511e0f45206c65899a880d69f60, composer.json:25 reads \"\\\"web-token/jwt-signature-algorithm-ecdsa\\\": \\\"~2.0\\\",\". Ebb 0.2.2: web-token/jwt-signature-algorithm-ecdsa is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.web-token.jwt-signature.abandoned",
+      "path": "composer.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/web-token/jwt-signature",
+        "note": "At 51e0e3e3b9c10511e0f45206c65899a880d69f60, composer.json:24 reads \"\\\"web-token/jwt-signature\\\": \\\"~2.0\\\",\". Ebb 0.2.2: web-token/jwt-signature is abandoned."
+      }
     }
   ]
 }

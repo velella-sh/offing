@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.aws-sdk.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/aws-sdk",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "aws-sdk is deprecated",
+  "summary": "The AWS SDK for JavaScript (v2) has reached end-of-support, and no longer receives updates. Please migrate your code to use AWS SDK for JavaScript (v3). More info https://a.co/cUPnyil",
+  "sources": [
+    {
+      "title": "aws-sdk on npm",
+      "url": "https://www.npmjs.com/package/aws-sdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260428085252/https://www.npmjs.com/package/aws-sdk",
+      "archivedAt": "2026-04-28"
+    },
+    {
+      "title": "aws-sdk registry metadata",
+      "url": "https://registry.npmjs.org/aws-sdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260219180109/https://registry.npmjs.org/aws-sdk",
+      "archivedAt": "2026-02-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

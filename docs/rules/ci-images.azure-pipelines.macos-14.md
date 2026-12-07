@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ci-images.azure-pipelines.macos-14.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-14.html"
 image: "/assets/og/ci-images.azure-pipelines.macos-14.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/ci-images.azure-pipelines.macos-14.json"
 ---
 
@@ -34,13 +34,13 @@ The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its sched
 | Date from the source | 2026-11-23 |
 | Replacement | macos-latest or macos-15 |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.macos-14` |
 
 ## Sources
 
-- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule) (accessed 2026-11-28)
+- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule) (accessed 2026-12-06)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "headline": "Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23 — dates, impact, migration",
       "description": "The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its scheduled removal moved to 2026-11-23 (from 2026-11-02), per Microsoft's hosted image deprecation schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "ci-images",

@@ -153,6 +153,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, .github/workflows/production_deploy.yml:68 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.bleach.deprecated",
+      "path": "requirements.txt",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/bleach/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, requirements.txt:7 reads \"bleach==3.3.0\". Ebb 0.2.2: bleach is deprecated on PyPI."
+      }
+    },
+    {
+      "ruleId": "python.package.rsa.archived",
+      "path": "requirements.txt",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/rsa/",
+        "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, requirements.txt:93 reads \"rsa==4.0\". Ebb 0.2.2: rsa is archived on PyPI."
+      }
     }
   ]
 }

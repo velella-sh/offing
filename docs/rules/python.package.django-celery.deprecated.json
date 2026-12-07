@@ -14,18 +14,27 @@
       "title": "django-celery retirement notice",
       "url": "https://pypi.org/project/django-celery/",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/django-celery/",
-      "archivedAt": "2026-10-16"
+      "archiveUrl": "https://web.archive.org/web/20260714041200/https://pypi.org/project/django-celery/",
+      "archivedAt": "2026-07-14"
     },
     {
       "title": "Celery Django integration",
       "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261110122448/https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html",
+      "archivedAt": "2026-11-10"
+    },
+    {
+      "title": "Celery 4.0.0 deprecated projects",
+      "url": "https://docs.celeryq.dev/en/v4.0.0/contributing.html#deprecated",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/celery/celery/751c509fe4ccf538fddd12bef541e10e219ebd28/docs/contributing.rst",
+      "archivedAt": "2016-11-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

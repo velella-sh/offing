@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/nodejs.runtime.eol-25.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.eol-25.html"
 image: "/assets/og/nodejs.runtime.eol-25.svg"
-review_date: "2026-11-26"
-last_modified_at: "2026-11-26"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/nodejs.runtime.eol-25.json"
 ---
 
@@ -34,13 +34,13 @@ Node.js 25 no longer receives security or bug fixes.
 | Date from the source | 2026-06-01 |
 | Replacement | Node.js 22 LTS or later |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-11-26 by arminazimi, drafted by the `nodejs-schedule` importer |
-| Review due | 2027-11-26 (365 days after the last review) |
+| Reviewed | 2026-12-05 by arminazimi, drafted by the `nodejs-schedule` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-25` |
 
 ## Sources
 
-- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) (accessed 2026-11-26)
+- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -107,7 +107,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Node.js 25 is end-of-life — dates, impact, migration",
       "description": "Node.js 25 no longer receives security or bug fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "nodejs",

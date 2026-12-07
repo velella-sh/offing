@@ -9,19 +9,25 @@
   "title": "Deprecated GitHub Actions ::save-state command",
   "summary": "GitHub deprecated the ::save-state workflow command. Append to the GITHUB_STATE environment file instead.",
   "replacement": "$GITHUB_STATE",
+  "deadline": "2022-10-11",
   "sources": [
     {
-      "title": "GitHub Actions: Deprecating save-state and set-output commands",
+      "title": "GitHub Actions workflow command deprecation announcement",
       "url": "https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/",
-      "accessedAt": "2026-11-05",
-      "archiveUrl": "https://web.archive.org/web/20261105000000/https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/",
-      "archivedAt": "2026-11-05"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261122205456/https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/",
+      "archivedAt": "2026-11-22"
+    },
+    {
+      "title": "Workflow commands for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands",
+      "accessedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-05",
-    "reviewedAt": "2026-11-05",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

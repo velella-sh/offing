@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.grafana.lgtm-distributed.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/grafana/lgtm-distributed",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "grafana/lgtm-distributed Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (3.0.1) deprecated.",
+  "sources": [
+    {
+      "title": "grafana Helm chart index",
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "grafana/lgtm-distributed on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/grafana/lgtm-distributed",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260302172451id_/https://artifacthub.io/packages/helm/grafana/lgtm-distributed",
+      "archivedAt": "2026-03-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/cpp.cmake.module.cmake-find-frameworks.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/cpp.cmake.module.cmake-find-frameworks.deprecated.html"
 image: "/assets/og/cpp.cmake.module.cmake-find-frameworks.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-12-07"
+last_modified_at: "2026-12-07"
 json_twin: "/rules/cpp.cmake.module.cmake-find-frameworks.deprecated.json"
 ---
 
@@ -34,14 +34,15 @@ CMake 3.31 deprecated the CMakeFindFrameworks module via policy CMP0173. Project
 | Date from the source | 2024-11-06 |
 | Replacement | find_library() |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi |
-| Review due | 2027-04-17 (180 days after the last review) |
+| Reviewed | 2026-12-07 by antigravity-agent |
+| Review due | 2027-06-05 (180 days after the last review) |
 | Rule ID | `cpp.cmake.module.cmake-find-frameworks.deprecated` |
 
 ## Sources
 
-- [CMake 3.31 release notes (CMakeFindFrameworks deprecated)](https://cmake.org/cmake/help/latest/release/3.31.html) (accessed 2026-10-19)
-- [CMakeFindFrameworks module documentation](https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html) (accessed 2026-10-19)
+- [CMake 3.31 release notes (CMakeFindFrameworks deprecated)](https://cmake.org/cmake/help/latest/release/3.31.html) (accessed 2026-12-06)
+- [CMakeFindFrameworks module documentation](https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html) (accessed 2026-12-06)
+- [CMake 3.31.0 release](https://github.com/Kitware/CMake/releases/tag/v3.31.0) (accessed 2026-12-07)
 
 ## Migration
 
@@ -66,7 +67,10 @@ The `cpp` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [The Visual Studio 12 2013 generator is removed](cpp.cmake.generator.visual-studio-12-2013.removed.html)
+- [The Visual Studio 14 2015 generator is deprecated in CMake 4.2](cpp.cmake.generator.visual-studio-14-2015.deprecated.html)
+- [The Visual Studio 14 2015 generator is removed in CMake 4.5](cpp.cmake.generator.visual-studio-14-2015.removed.html)
 - [The FindGDAL module is deprecated](cpp.cmake.module.find-gdal.deprecated.html)
+- [The FindwxWidgets wxWidgets_USE_FILE result variable is deprecated in CMake 4.2](cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated.html)
 - [CMake policy versions older than 3.10 are deprecated](cpp.cmake.policy-below-3.10.deprecated.html)
 - [CMake policy versions older than 3.5 are removed](cpp.cmake.policy-below-3.5.removed.html)
 
@@ -87,7 +91,7 @@ This page is generated from [`registry/cpp.json`](https://github.com/velella-sh/
       "headline": "The CMakeFindFrameworks module is deprecated — dates, impact, migration",
       "description": "CMake 3.31 deprecated the CMakeFindFrameworks module via policy CMP0173. Projects should use find_library() instead. CMake 3.31.0 was published on 2024-11-06.",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-07",
       "keywords": [
         "deprecated",
         "cpp",
@@ -108,6 +112,11 @@ This page is generated from [`registry/cpp.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "CMakeFindFrameworks module documentation",
           "url": "https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CMake 3.31.0 release",
+          "url": "https://github.com/Kitware/CMake/releases/tag/v3.31.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/cpp.json",

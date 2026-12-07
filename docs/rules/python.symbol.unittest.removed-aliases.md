@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.unittest.removed-aliases.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.unittest.removed-aliases.html"
 image: "/assets/og/python.symbol.unittest.removed-aliases.svg"
-review_date: "2026-11-02"
-last_modified_at: "2026-11-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.unittest.removed-aliases.json"
 ---
 
 # The deprecated unittest aliases have been removed
 
-**Removed.** The source gives no day. Replacement: The current TestCase methods: assertEqual(), assertNotEqual(), assertTrue(), assertFalse(), assertAlmostEqual(), assertNotAlmostEqual(), assertRegex(), assertNotRegex(), and assertRaises(); assertDictContainsSubset() has none. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
+**Removed** as of 2023-10-02. Replacement: The current TestCase methods: assertEqual(), assertNotEqual(), assertTrue(), assertFalse(), assertAlmostEqual(), assertNotAlmostEqual(), assertRegex(), assertNotRegex(), and assertRaises(); assertDictContainsSubset() has none. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Python 3.12 removed the long-deprecated unittest.TestCase aliases, such as asser
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | The current TestCase methods: assertEqual(), assertNotEqual(), assertTrue(), assertFalse(), assertAlmostEqual(), assertNotAlmostEqual(), assertRegex(), assertNotRegex(), and assertRaises(); assertDictContainsSubset() has none |
 | Evidence last seen | 2026-11-02 |
-| Reviewed | 2026-11-02 by arminazimi |
-| Review due | 2027-11-02 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.unittest.removed-aliases` |
 
 ## Sources
 
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-11-02)
+- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-12-06)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -106,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "The deprecated unittest aliases have been removed — dates, impact, migration",
       "description": "Python 3.12 removed the long-deprecated unittest.TestCase aliases, such as assertEquals() and failUnless(), and assertDictContainsSubset(), so using them raises AttributeError.",
       "inLanguage": "en",
-      "dateModified": "2026-11-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -122,6 +123,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -141,7 +147,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
+            "text": "Removed as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
           }
         },
         {

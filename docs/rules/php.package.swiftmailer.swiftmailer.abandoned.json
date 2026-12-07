@@ -14,21 +14,21 @@
     {
       "title": "swiftmailer/swiftmailer on Packagist",
       "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
-      "accessedAt": "2026-10-19",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://packagist.org/packages/swiftmailer/swiftmailer",
-      "archivedAt": "2026-10-19"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260831163256/https://packagist.org/packages/swiftmailer/swiftmailer",
+      "archivedAt": "2026-08-31"
     },
     {
       "title": "The end of Swiftmailer (Symfony Blog)",
       "url": "https://symfony.com/blog/the-end-of-swiftmailer",
       "accessedAt": "2026-10-19",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://symfony.com/blog/the-end-of-swiftmailer",
-      "archivedAt": "2026-10-19"
+      "archiveUrl": "https://web.archive.org/web/20260719061626/https://symfony.com/blog/the-end-of-swiftmailer",
+      "archivedAt": "2026-07-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-10-19",
+    "reviewedAt": "2026-12-05",
     "reviewer": "arminazimi"
   },
   "migration": {

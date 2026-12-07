@@ -7,21 +7,49 @@
   "event": "end-of-life",
   "severity": "high",
   "title": "Ubuntu releases before 22.04 LTS are past standard support",
-  "summary": "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier. Extended Security Maintenance is a separate paid subscription.",
+  "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
   "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
-  "deadline": "2025-05-31",
+  "deadline": "2025-05-29",
   "sources": [
     {
       "title": "Ubuntu release cycle",
       "url": "https://ubuntu.com/about/release-cycle",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://ubuntu.com/about/release-cycle",
-      "archivedAt": "2026-10-30"
+      "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+      "archivedAt": "2026-11-28"
+    },
+    {
+      "title": "Ubuntu Release Team release archive",
+      "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+      "archivedAt": "2026-11-29"
+    },
+    {
+      "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+      "archivedAt": "2024-08-03"
+    },
+    {
+      "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+      "archivedAt": "2026-06-21"
+    },
+    {
+      "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+      "archivedAt": "2026-08-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

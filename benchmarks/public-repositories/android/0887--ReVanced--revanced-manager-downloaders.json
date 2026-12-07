@@ -67,6 +67,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 41b9ab3aa39135e2f76ef76f1cd50cb3f4dd4e97, .github/workflows/build_pull_request.yml:34 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.repo-sync.pull-request",
+      "path": ".github/workflows/open_pull_request.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/repo-sync/pull-request",
+        "note": "At 41b9ab3aa39135e2f76ef76f1cd50cb3f4dd4e97, .github/workflows/open_pull_request.yml:21 reads \"uses: repo-sync/pull-request@v2\". Ebb 0.2.2: repo-sync/pull-request is archived."
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.botframework-connector.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/botframework-connector",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "botframework-connector is archived on PyPI",
+  "summary": "PyPI marks botframework-connector as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "botframework-connector project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/botframework-connector/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709220959/https://pypi.org/simple/botframework-connector/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.ApplicationInsights.EventCounterCollector",
+  "affectedVersions": "vers:nuget/>=2.11.0|<=2.22.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.ApplicationInsights.EventCounterCollector is deprecated on NuGet",
+  "summary": "NuGet marks 17 listed stable version(s) of Microsoft.ApplicationInsights.EventCounterCollector as deprecated (reasons: Other). The publisher's message: \"This version is deprecated. Please use the most recent version.\"",
+  "replacement": "Microsoft.ApplicationInsights.EventCounterCollector",
+  "sources": [
+    {
+      "title": "Microsoft.ApplicationInsights.EventCounterCollector NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.eventcountercollector/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.applicationinsights.eventcountercollector.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

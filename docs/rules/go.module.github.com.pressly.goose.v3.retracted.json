@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.pressly.goose.v3.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/pressly/goose/v3",
+  "affectedVersions": "vers:golang/v3.12.0|v3.12.1|v3.12.2|v3.21.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/pressly/goose/v3 versions retracted by its author",
+  "summary": "v3.21.0: Invalid replace directives. v3.12.2: Invalid module reference. v3.12.1: Invalid module reference. v3.12.0: Invalid module reference.",
+  "sources": [
+    {
+      "title": "github.com/pressly/goose/v3 v3.30.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/pressly/goose/v3/@v/v3.30.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/pressly/goose/e1ba75a648286c2b1224f3b3d1e0b15280e4c45d/go.mod",
+      "archivedAt": "2026-11-25"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

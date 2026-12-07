@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-numeric-separator.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-numeric-separator",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-numeric-separator is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.",
+  "replacement": "@babel/plugin-transform-numeric-separator",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-numeric-separator on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-numeric-separator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250321013458/https://www.npmjs.com/package/@babel/plugin-proposal-numeric-separator",
+      "archivedAt": "2025-03-21"
+    },
+    {
+      "title": "@babel/plugin-proposal-numeric-separator registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-numeric-separator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230402181907/https://registry.npmjs.org/@babel%2fplugin-proposal-numeric-separator",
+      "archivedAt": "2023-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

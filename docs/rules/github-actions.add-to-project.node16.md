@@ -60,12 +60,12 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 
 - [Unsupported softprops/action-gh-release runtime](github-actions.action-gh-release.node20.html)
 - [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
-- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
-- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
-- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
-- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
-- [Retired actions/cache service](github-actions.cache.service-v1-v2.html)
-- [Unsupported actions/checkout runtime](github-actions.checkout.node20.html)
+- [8398a7/action-slack is archived](github-actions.archived.8398a7.action-slack.html)
+- [actions-rs/cargo is archived](github-actions.archived.actions-rs.cargo.html)
+- [actions-rs/grcov is archived](github-actions.archived.actions-rs.grcov.html)
+- [actions-rs/toolchain is archived](github-actions.archived.actions-rs.toolchain.html)
+- [actions/create-release is archived](github-actions.archived.actions.create-release.html)
+- [actions/upload-release-asset is archived](github-actions.archived.actions.upload-release-asset.html)
 
 
 ## Data

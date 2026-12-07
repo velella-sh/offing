@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.msgpack.msgpack.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40msgpack/msgpack",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@msgpack/msgpack majors 0 are deprecated",
+  "summary": "pre-1.0.0",
+  "sources": [
+    {
+      "title": "@msgpack/msgpack on npm",
+      "url": "https://www.npmjs.com/package/@msgpack/msgpack",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250916205143/https://www.npmjs.com/package/@msgpack/msgpack",
+      "archivedAt": "2025-09-16"
+    },
+    {
+      "title": "@msgpack/msgpack registry metadata",
+      "url": "https://registry.npmjs.org/@msgpack%2fmsgpack",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250402071754/https://registry.npmjs.org/@msgpack%2fmsgpack",
+      "archivedAt": "2025-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

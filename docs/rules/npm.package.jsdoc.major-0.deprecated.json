@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.jsdoc.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/jsdoc",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "jsdoc majors 0 are deprecated",
+  "summary": "It never worked",
+  "sources": [
+    {
+      "title": "jsdoc on npm",
+      "url": "https://www.npmjs.com/package/jsdoc",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251215040143/https://www.npmjs.com/package/jsdoc",
+      "archivedAt": "2025-12-15"
+    },
+    {
+      "title": "jsdoc registry metadata",
+      "url": "https://registry.npmjs.org/jsdoc",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250120164046/https://registry.npmjs.org/jsdoc",
+      "archivedAt": "2025-01-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

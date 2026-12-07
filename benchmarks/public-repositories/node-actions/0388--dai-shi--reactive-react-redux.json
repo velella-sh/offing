@@ -95,6 +95,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 868a2b267751a518f6e496172e1b3126bdeb63b3, .github/workflows/ci.yml:23 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 868a2b267751a518f6e496172e1b3126bdeb63b3, package.json:64 reads \"\\\"eslint\\\": \\\"^7.16.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

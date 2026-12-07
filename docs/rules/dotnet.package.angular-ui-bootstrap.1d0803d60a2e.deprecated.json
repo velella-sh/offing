@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.angular-ui-bootstrap.1d0803d60a2e.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Angular.UI.Bootstrap",
+  "affectedVersions": "vers:nuget/>=0.1.0|<=2.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Angular.UI.Bootstrap is deprecated on NuGet",
+  "summary": "NuGet marks 56 listed stable version(s) of Angular.UI.Bootstrap as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Angular.UI.Bootstrap NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/angular.ui.bootstrap/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/angular.ui.bootstrap.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -193,6 +193,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 74daaf0f42430483d9c47afcb31b9a596d22aa21, .github/workflows/dependency-review.yml:18 reads `uses: actions/dependency-review-action@v4`. Unsupported actions/dependency-review-action runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 74daaf0f42430483d9c47afcb31b9a596d22aa21, package.json:68 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

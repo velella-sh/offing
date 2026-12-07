@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-statistics.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-statistics",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-statistics is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-statistics as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-statistics on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-statistics",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260812114628/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-statistics",
+      "archivedAt": "2026-08-12"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-statistics Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-statistics.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/XDoc.Converter",
+  "affectedVersions": "vers:nuget/12.1.7.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "XDoc.Converter is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of XDoc.Converter as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "XDoc.Converter NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xdoc.converter/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/xdoc.converter.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.langchain.langgraph-sdk.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40langchain/langgraph-sdk",
+  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@langchain/langgraph-sdk majors 2 are deprecated",
+  "summary": "This version is not intended for use. Please use 1.x versions of @langchain/langgraph-sdk instead",
+  "sources": [
+    {
+      "title": "@langchain/langgraph-sdk on npm",
+      "url": "https://www.npmjs.com/package/@langchain/langgraph-sdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250422132657/https://www.npmjs.com/package/@langchain/langgraph-sdk",
+      "archivedAt": "2025-04-22"
+    },
+    {
+      "title": "@langchain/langgraph-sdk registry metadata",
+      "url": "https://registry.npmjs.org/@langchain%2flanggraph-sdk",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

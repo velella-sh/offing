@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.workbox-google-analytics.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/workbox-google-analytics",
+  "affectedVersions": "vers:npm/<7.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "workbox-google-analytics majors 0–6 are deprecated",
+  "summary": "It is not compatible with newer versions of GA starting with v4, as long as you are using GAv3 it should be ok, but the package is not longer being maintained",
+  "sources": [
+    {
+      "title": "workbox-google-analytics on npm",
+      "url": "https://www.npmjs.com/package/workbox-google-analytics",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "workbox-google-analytics registry metadata",
+      "url": "https://registry.npmjs.org/workbox-google-analytics",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

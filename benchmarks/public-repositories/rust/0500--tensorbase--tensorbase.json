@@ -48,6 +48,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 1 of project/Dockerfile at this commit: `FROM ubuntu:20.04 as builder`. The vendor lifecycle record Ubuntu release cycle (https://ubuntu.com/about/release-cycle) lists this image release line as end-of-life."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/base_checks.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, .github/workflows/base_checks.yml:19 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/base_integ_sanity_checks.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, .github/workflows/base_integ_sanity_checks.yml:33 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/base_release.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, .github/workflows/base_release.yml:18 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

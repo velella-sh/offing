@@ -69,6 +69,13 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [Redis image release lines 6.0 and older are end-of-life](container.redis.eol-6.0-and-older.html)
+- [Redis image release line 7.2 reaches end of life on 2029-12-01](container.redis.eol-7.2.html)
+- [Redis image release line 7.4 reaches end of life on 2029-12-01](container.redis.eol-7.4.html)
+- [Redis image release line 8.0 is end-of-life](container.redis.eol-8.0.html)
+- [Redis image release line 8.2 reaches end of life on 2030-09-01](container.redis.eol-8.2.html)
+- [Redis image release line 8.4 is end-of-life](container.redis.eol-8.4.html)
+- [Redis image release line 8.6 is end-of-life](container.redis.eol-8.6.html)
+- [Redis image release line 8.8 reaches end of life on 2027-01-29](container.redis.eol-8.8.html)
 
 ### Same ecosystem
 

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.apisec-code-bolt.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.apisec-code-bolt.deprecated.html"
 image: "/assets/og/python.package.apisec-code-bolt.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.apisec-code-bolt.deprecated.json"
 ---
 
 # apisec-code-bolt was renamed
 
-**Deprecated.** The source gives no day. Replacement: apisec-surface. Source: [apisec-surface rename notice](https://pypi.org/project/apisec-surface/).
+**Deprecated** as of 2026-10-07. Replacement: apisec-surface. Source: [apisec-surface rename notice](https://pypi.org/project/apisec-surface/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer states that apisec-code-bolt was renamed to apisec-surface and re
 | Ecosystem | `python` |
 | Component | `pkg:pypi/apisec-code-bolt` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-10-07 |
 | Replacement | apisec-surface |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.apisec-code-bolt.deprecated` |
 
 ## Sources
 
-- [apisec-surface rename notice](https://pypi.org/project/apisec-surface/) (accessed 2026-10-16)
+- [apisec-surface rename notice](https://pypi.org/project/apisec-surface/) (accessed 2026-12-06)
+- [apisec-surface release history (PyPI JSON API; 0.1.13 uploaded 2026-10-07)](https://pypi.org/pypi/apisec-surface/json) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "apisec-code-bolt was renamed — dates, impact, migration",
       "description": "The maintainer states that apisec-code-bolt was renamed to apisec-surface and receives no further releases under the old name.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -106,6 +107,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "apisec-surface rename notice",
           "url": "https://pypi.org/project/apisec-surface/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "apisec-surface release history (PyPI JSON API; 0.1.13 uploaded 2026-10-07)",
+          "url": "https://pypi.org/pypi/apisec-surface/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +131,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/apisec-code-bolt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: apisec-surface rename notice (https://pypi.org/project/apisec-surface/)."
+            "text": "Deprecated as of 2026-10-07. Affected versions: vers:pypi/*. Source: apisec-surface rename notice (https://pypi.org/project/apisec-surface/)."
           }
         },
         {

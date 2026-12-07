@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.storyblok.php-client.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/storyblok/php-client",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "storyblok/php-client is abandoned",
+  "summary": "Packagist marks storyblok/php-client as abandoned and no longer maintained, and the author suggests using storyblok/php-content-api-client instead.",
+  "replacement": "storyblok/php-content-api-client",
+  "sources": [
+    {
+      "title": "storyblok/php-client on Packagist",
+      "url": "https://packagist.org/packages/storyblok/php-client",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260713224723/https://packagist.org/packages/storyblok/php-client",
+      "archivedAt": "2026-07-13"
+    },
+    {
+      "title": "storyblok/php-client Composer metadata",
+      "url": "https://repo.packagist.org/p2/storyblok/php-client.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

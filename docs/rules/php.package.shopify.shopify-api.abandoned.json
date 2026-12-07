@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.shopify.shopify-api.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/shopify/shopify-api",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "shopify/shopify-api is abandoned",
+  "summary": "Packagist marks shopify/shopify-api as abandoned and no longer maintained, and the author suggests using shopify/shopify-app-php instead.",
+  "replacement": "shopify/shopify-app-php",
+  "sources": [
+    {
+      "title": "shopify/shopify-api on Packagist",
+      "url": "https://packagist.org/packages/shopify/shopify-api",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260617130146/https://packagist.org/packages/shopify/shopify-api",
+      "archivedAt": "2026-06-17"
+    },
+    {
+      "title": "shopify/shopify-api Composer metadata",
+      "url": "https://repo.packagist.org/p2/shopify/shopify-api.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

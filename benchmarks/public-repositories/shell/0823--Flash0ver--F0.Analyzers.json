@@ -174,6 +174,26 @@
         "kind": "maintainer-review",
         "note": "Read scripts/Test-Unit.ps1:1 at this commit: `#Requires -Version 6.0`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "source/example/F0.Analyzers.Example.Tests/F0.Analyzers.Example.Tests.csproj",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 58a791daf8109a8852747a7f2ad528095362971d, source/example/F0.Analyzers.Example.Tests/F0.Analyzers.Example.Tests.csproj:19 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.5.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "source/test/F0.Analyzers.Tests/F0.Analyzers.Tests.csproj",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 58a791daf8109a8852747a7f2ad528095362971d, source/test/F0.Analyzers.Tests/F0.Analyzers.Tests.csproj:25 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.5.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

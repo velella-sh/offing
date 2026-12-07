@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.pdftoimage.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/PDFtoImage",
+  "affectedVersions": "vers:nuget/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "PDFtoImage is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of PDFtoImage as deprecated (reasons: Other). The publisher's message: \"Projects using .NET Framework/Mono and packages.config could receive a DllNotFoundException. This issue will be fixed in a newer version and is tracked here: https://github.com/sungaila/PDFtoImage/issues/108\"",
+  "replacement": "PDFtoImage",
+  "sources": [
+    {
+      "title": "PDFtoImage NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/pdftoimage/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pdftoimage.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

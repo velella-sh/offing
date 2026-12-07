@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.fsnotify.fsnotify.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/fsnotify/fsnotify",
+  "affectedVersions": "vers:golang/v1.5.0|v1.5.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/fsnotify/fsnotify versions retracted by its author",
+  "summary": "v1.5.3: Published an incorrect branch accidentally https://github.com/fsnotify/fsnotify/issues/445. v1.5.0: Contains symlink regression https://github.com/fsnotify/fsnotify/pull/394.",
+  "sources": [
+    {
+      "title": "github.com/fsnotify/fsnotify v1.10.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/fsnotify/fsnotify/76b01a6e8f502187fecedea8b025e79e5a86085c/go.mod",
+      "archivedAt": "2026-05-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

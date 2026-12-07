@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/github-actions.delete-package-versions.node16.html"
 canonical_url: "https://velella.sh/offing/rules/github-actions.delete-package-versions.node16.html"
 image: "/assets/og/github-actions.delete-package-versions.node16.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/github-actions.delete-package-versions.node16.json"
 ---
 
@@ -34,14 +34,15 @@ v3 and v4 set runs.using to node16. GitHub removed Node.js 16 from Actions runne
 | Date from the source | 2024-11-12 |
 | Replacement | No supported major of actions/delete-package-versions is published |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-11-15 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `github-actions.delete-package-versions.node16` |
 
 ## Sources
 
 - [End of life for Actions Node16](https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/) (accessed 2026-11-15)
 - [actions/delete-package-versions v4 action.yml](https://github.com/actions/delete-package-versions/blob/v4/action.yml) (accessed 2026-11-15)
+- [actions/delete-package-versions v5.0.0 action.yml (runs.using: node20)](https://raw.githubusercontent.com/actions/delete-package-versions/v5.0.0/action.yml) (accessed 2026-12-06)
 
 ## Migration
 
@@ -74,10 +75,10 @@ The `github-actions` detector. See [Detectors](../DETECTORS.md) and [Compatibili
 - [Unsupported actions/add-to-project Node.js 16 runtime](github-actions.add-to-project.node16.html)
 - [Unsupported actions/add-to-project Node.js 20 runtime](github-actions.add-to-project.node20.html)
 - [Unsupported actions/ai-inference runtime](github-actions.ai-inference.node20.html)
-- [Unsupported actions/attest runtime](github-actions.attest.node20.html)
-- [Unsupported docker/bake-action runtime](github-actions.bake-action.node20.html)
-- [Unsupported docker/build-push-action runtime](github-actions.build-push-action.node20.html)
-- [Unsupported actions/cache runtime](github-actions.cache.node20.html)
+- [8398a7/action-slack is archived](github-actions.archived.8398a7.action-slack.html)
+- [actions-rs/cargo is archived](github-actions.archived.actions-rs.cargo.html)
+- [actions-rs/grcov is archived](github-actions.archived.actions-rs.grcov.html)
+- [actions-rs/toolchain is archived](github-actions.archived.actions-rs.toolchain.html)
 
 
 ## Data
@@ -96,7 +97,7 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
       "headline": "Unsupported actions/delete-package-versions runtime (>=3.0.0|\u003c5.0.0) — dates, impact, migration",
       "description": "v3 and v4 set runs.using to node16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "github-actions",
@@ -117,6 +118,11 @@ This page is generated from [`registry/github-actions.json`](https://github.com/
           "@type": "CreativeWork",
           "name": "actions/delete-package-versions v4 action.yml",
           "url": "https://github.com/actions/delete-package-versions/blob/v4/action.yml"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "actions/delete-package-versions v5.0.0 action.yml (runs.using: node20)",
+          "url": "https://raw.githubusercontent.com/actions/delete-package-versions/v5.0.0/action.yml"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/github-actions.json",

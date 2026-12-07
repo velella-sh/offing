@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-server.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-server",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-server is abandoned",
+  "summary": "Packagist marks zendframework/zend-server as abandoned and no longer maintained, and the author suggests using laminas/laminas-server instead.",
+  "replacement": "laminas/laminas-server",
+  "sources": [
+    {
+      "title": "zendframework/zend-server on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-server",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260710234634/https://packagist.org/packages/zendframework/zend-server",
+      "archivedAt": "2026-07-10"
+    },
+    {
+      "title": "zendframework/zend-server Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-server.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

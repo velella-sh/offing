@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.knockoutjs.deprecated-3-5-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/knockoutjs",
+  "affectedVersions": "vers:nuget/3.5.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "knockoutjs is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of knockoutjs as deprecated (reasons: Other). The publisher's message: \"Version 3.5.2 contains breaking changes that are fixed in 3.5.3\"",
+  "replacement": "knockoutjs",
+  "sources": [
+    {
+      "title": "knockoutjs NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/knockoutjs/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/knockoutjs.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

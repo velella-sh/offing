@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.mem.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/mem",
+  "affectedVersions": "vers:npm/10.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "mem is deprecated",
+  "summary": "Renamed to memoize: https://www.npmjs.com/package/memoize",
+  "replacement": "memoize",
+  "sources": [
+    {
+      "title": "mem on npm",
+      "url": "https://www.npmjs.com/package/mem",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250818111414/https://www.npmjs.com/package/mem",
+      "archivedAt": "2025-08-18"
+    },
+    {
+      "title": "mem registry metadata",
+      "url": "https://registry.npmjs.org/mem",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260630084106/https://registry.npmjs.org/mem",
+      "archivedAt": "2026-06-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.cloud.google.com.go.spanner.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/cloud.google.com/go/spanner",
+  "affectedVersions": "vers:golang/v1.76.0|v1.84.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "cloud.google.com/go/spanner versions retracted by its author",
+  "summary": "v1.76.0: due to https://github.com/googleapis/google-cloud-go/issues/11630. v1.84.0: due to https://github.com/googleapis/google-cloud-go/issues/12659.",
+  "sources": [
+    {
+      "title": "cloud.google.com/go/spanner v1.96.2 go.mod",
+      "url": "https://proxy.golang.org/cloud.google.com/go/spanner/@v/v1.96.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-cloud-go/1ea2ca99379ad906454f45baa7e5cbbfccc9e962/spanner/go.mod",
+      "archivedAt": "2026-11-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

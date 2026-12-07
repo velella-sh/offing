@@ -28,6 +28,7 @@ against the current release and the channel's rules before sharing them.
 | [newsletters.md](https://velella.sh/offing/launch/newsletters/) | Newsletters | A 150-word note and five editorial suggestion routes |
 | [social.md](https://velella.sh/offing/launch/social/) | X, Bluesky, Mastodon, LinkedIn | A four-post thread, two standalone drafts, and clip captions |
 | [screenshots.md](https://velella.sh/offing/launch/screenshots/) | Any channel | The existing screenshots, what each shows, and where to use it |
+| [FAQ answers](https://velella.sh/offing/launch/faq-answers/) | Any channel | Five questions with links to release and benchmark evidence |
 
 ## Before you post
 

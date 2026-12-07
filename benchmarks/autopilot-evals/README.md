@@ -76,8 +76,24 @@ median includes its sample count, and unavailable medians are `null`. Non-green
 rows link to the last failure file alongside the fixture and include its verified
 SHA-256. Each input and failure file has a 1 MiB limit.
 
-Live migration runs and their recorded outcomes are tracked in
-[issue #948](https://github.com/velella-sh/offing/issues/948).
+## Public cohort runs
+
+[evaluation.json](evaluation.json) holds the owner's decisions: the evaluation
+account, the released Offing Action commit, the driver and the budget. All
+start unset, and the tools refuse to create copies or run rows until the owner
+approves them. The [evaluation method](../../docs/AUTOPILOT_EVALS_METHOD.md#evaluation-copies-and-the-target-guard)
+describes the copies, the target guard and the commands.
+
+```sh
+npm run autopilot-evals                                  # dry-run plan for every row
+npm run autopilot-evals -- --repo cli--cli --driver claude --apply
+npm run autopilot-evals:copies -- --repo cli--cli --apply
+npm run autopilot-evals -- --rebuild                     # results.json from stored raw evidence
+```
+
+Each attempted row stores `autopilot-run.v1.json`, `offing-proof.json`, its
+logs and the run metadata under `results/runs/<id>/`. A non-green row keeps its
+last failure receipt at `results/<id>.txt`. No public cohort row has run yet.
 
 ## Recorded replay scoreboard
 

@@ -48,6 +48,36 @@
         "kind": "maintainer-review",
         "note": "Read package.json:69 at this commit: `\"babel-eslint\": \"^10.1.0\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 835f0a6c978525747055419930ee97ec90505d57, package.json:73 reads \"\\\"eslint\\\": \\\"^7.9.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.glob.major-1.deprecated",
+      "path": "package.json",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/glob",
+        "note": "At 835f0a6c978525747055419930ee97ec90505d57, package.json:51 reads \"\\\"glob\\\": \\\"^7.1.1\\\",\". Ebb 0.2.2: glob majors 1–11 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At 835f0a6c978525747055419930ee97ec90505d57, package.json:83 reads \"\\\"rimraf\\\": \\\"^3.0.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
     }
   ]
 }

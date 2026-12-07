@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.policy.podsecuritypolicy.v1beta1.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.policy.podsecuritypolicy.v1beta1.removed.html"
 image: "/assets/og/kubernetes.policy.podsecuritypolicy.v1beta1.removed.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.policy.podsecuritypolicy.v1beta1.removed.json"
 ---
 
@@ -34,13 +34,13 @@ The Kubernetes Deprecated API Migration Guide states that the policy/v1beta1 API
 | Date from the source | 2022-08-23 |
 | Replacement | Pod Security Admission or a 3rd party admission webhook |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2027-10-17 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.policy.podsecuritypolicy.v1beta1.removed` |
 
 ## Sources
 
-- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-10-17)
+- [Kubernetes Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) (accessed 2026-12-06)
 - [Kubernetes v1.25: Combiner (release announcement, 2022-08-23)](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/) (accessed 2026-10-17)
 
 ## Migration
@@ -95,7 +95,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "PodSecurityPolicy policy/v1beta1 is no longer served — dates, impact, migration",
       "description": "The Kubernetes Deprecated API Migration Guide states that the policy/v1beta1 API version of PodSecurityPolicy is no longer served as of v1.25, which was released on 2022-08-23.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "kubernetes",

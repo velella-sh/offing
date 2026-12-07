@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.azure.msal-node.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40azure/msal-node",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@azure/msal-node majors 1 are deprecated",
+  "summary": "A newer major version of this library is available. Please upgrade to the latest available version.",
+  "sources": [
+    {
+      "title": "@azure/msal-node on npm",
+      "url": "https://www.npmjs.com/package/@azure/msal-node",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260424032644/https://www.npmjs.com/package/@azure/msal-node",
+      "archivedAt": "2026-04-24"
+    },
+    {
+      "title": "@azure/msal-node registry metadata",
+      "url": "https://registry.npmjs.org/@azure%2fmsal-node",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317073046/https://registry.npmjs.org/@azure%2fmsal-node",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

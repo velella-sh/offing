@@ -50,7 +50,7 @@ export interface UnreviewedRepositoryEntry {
 
 export interface CountableRepository {
   repository: string;
-  expected: ReadonlyArray<{ ruleId: string }>;
+  expected: ReadonlyArray<{ ruleId: string; path?: string }>;
 }
 
 export interface CorpusCounts {
@@ -176,7 +176,7 @@ export function countCorpus(entries: readonly CountableRepository[]): CorpusCoun
     repositories.add(entry.repository);
     for (const finding of entry.expected) {
       findings += 1;
-      const detector = detectorOf(finding.ruleId);
+      const detector = detectorOf(finding.ruleId, finding.path);
       const count = detectors.get(detector) ?? { findings: 0, repositories: new Set<string>() };
       count.findings += 1;
       count.repositories.add(entry.repository);

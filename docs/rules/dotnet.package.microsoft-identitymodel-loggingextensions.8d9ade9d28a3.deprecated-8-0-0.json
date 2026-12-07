@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identitymodel-loggingextensions.8d9ade9d28a3.deprecated-8-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.IdentityModel.LoggingExtensions",
+  "affectedVersions": "vers:nuget/8.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.IdentityModel.LoggingExtensions is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.IdentityModel.LoggingExtensions as deprecated (reasons: Legacy). The publisher's message: \"Move to latest https://aka.ms/IdentityModel/LTS\"",
+  "replacement": "Microsoft.IdentityModel.LoggingExtensions",
+  "sources": [
+    {
+      "title": "Microsoft.IdentityModel.LoggingExtensions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.loggingextensions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identitymodel.loggingextensions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

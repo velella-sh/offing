@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.contributor-assistant.github-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/contributor-assistant/github-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "contributor-assistant/github-action is archived",
+  "summary": "The owner archived the GitHub Action repository contributor-assistant/github-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: contributor-assistant/github-action",
+      "url": "https://github.com/contributor-assistant/github-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260827184207/https://github.com/contributor-assistant/github-action",
+      "archivedAt": "2026-08-27"
+    },
+    {
+      "title": "GitHub archived flag: contributor-assistant/github-action",
+      "url": "https://api.github.com/repos/contributor-assistant/github-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

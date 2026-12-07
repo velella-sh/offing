@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.gomodule.redigo.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/gomodule/redigo",
+  "affectedVersions": "vers:golang/v0.0.0-do-not-use|v1.8.10|v2.0.0%2Bincompatible",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/gomodule/redigo versions retracted by its author",
+  "summary": "v2.0.0+incompatible: Old development version not maintained or published.. v1.8.10: Incorrect version tag for feature.. v0.0.0-do-not-use: Never used only present due to lack of retract..",
+  "sources": [
+    {
+      "title": "github.com/gomodule/redigo v1.9.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/gomodule/redigo/@v/v1.9.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/gomodule/redigo/7364aaec75e6d67a4699b99deef88995ad11d6a2/go.mod",
+      "archivedAt": "2025-10-08"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

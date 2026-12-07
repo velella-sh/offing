@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/deno.runtime.lts-2-9.scheduled-end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/deno.runtime.lts-2-9.scheduled-end-of-support.html"
 image: "/assets/og/deno.runtime.lts-2-9.scheduled-end-of-support.svg"
-review_date: "2026-11-15"
-last_modified_at: "2026-11-15"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/deno.runtime.lts-2-9.scheduled-end-of-support.json"
 ---
 
@@ -34,13 +34,13 @@ The Deno LTS table schedules maintenance for the 2.9 LTS line, starting at 2.9.3
 | Date from the source | 2027-01-31 |
 | Replacement | The next Deno LTS line or current stable |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-15 by unreviewed |
-| Review due | 2027-02-13 (90 days after the last review) |
+| Reviewed | 2026-12-06 by unreviewed |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `deno.runtime.lts-2-9.scheduled-end-of-support` |
 
 ## Sources
 
-- [Deno stability and releases (LTS)](https://docs.deno.com/runtime/fundamentals/stability_and_releases/) (accessed 2026-11-15)
+- [Deno stability and releases (LTS)](https://docs.deno.com/runtime/fundamentals/stability_and_releases/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -92,7 +92,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "headline": "Deno LTS 2.9 maintenance ends on 2027-01-31 — dates, impact, migration",
       "description": "The Deno LTS table schedules maintenance for the 2.9 LTS line, starting at 2.9.3, through 2027-01-31. After that date the LTS channel moves on and 2.9 no longer receives LTS backports.",
       "inLanguage": "en",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "deno",

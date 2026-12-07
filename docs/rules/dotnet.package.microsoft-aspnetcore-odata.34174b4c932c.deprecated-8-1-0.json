@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.OData",
+  "affectedVersions": "vers:nuget/>=8.1.0|<=8.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.OData is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.OData as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change in ODataOptions class. If that's not your concern, you can continue to use it. Otherwise, please use version 8.1.2 or later. https://github.com/OData/AspNetCoreOData/issues/875\"",
+  "replacement": "Microsoft.AspNetCore.OData",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.OData NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.odata/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.odata.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

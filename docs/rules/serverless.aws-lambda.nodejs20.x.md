@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.nodejs20.x.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs20.x.html"
 image: "/assets/og/serverless.aws-lambda.nodejs20.x.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/serverless.aws-lambda.nodejs20.x.json"
 ---
 
@@ -34,13 +34,14 @@ The AWS Lambda runtimes table lists nodejs20.x under Deprecated runtimes with de
 | Date from the source | 2026-04-30 |
 | Replacement | nodejs24.x or nodejs22.x |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.nodejs20.x` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-05)
+- [AWS Compute: Lambda runtime migration and deprecation dates](https://aws.amazon.com/blogs/compute/upgrading-lambda-function-runtimes-at-scale-with-aws-transform-custom/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -92,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Node.js 20 runtime is end-of-life — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists nodejs20.x under Deprecated runtimes with deprecation date 2026-04-30. AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -108,6 +109,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "AWS Compute: Lambda runtime migration and deprecation dates",
+          "url": "https://aws.amazon.com/blogs/compute/upgrading-lambda-function-runtimes-at-scale-with-aws-transform-custom/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

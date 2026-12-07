@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.miniflare.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/miniflare",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "miniflare majors 1–2 are deprecated",
+  "summary": "Miniflare v2 is no longer supported. Please upgrade to Miniflare v4",
+  "sources": [
+    {
+      "title": "miniflare on npm",
+      "url": "https://www.npmjs.com/package/miniflare",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250917163405/https://www.npmjs.com/package/miniflare",
+      "archivedAt": "2025-09-17"
+    },
+    {
+      "title": "miniflare registry metadata",
+      "url": "https://registry.npmjs.org/miniflare",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260207151847/https://registry.npmjs.org/miniflare",
+      "archivedAt": "2026-02-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

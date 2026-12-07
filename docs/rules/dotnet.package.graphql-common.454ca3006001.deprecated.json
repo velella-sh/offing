@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.graphql-common.454ca3006001.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/GraphQL.Common",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "GraphQL.Common is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of GraphQL.Common as deprecated (reasons: Legacy).",
+  "replacement": "GraphQL.Primitives",
+  "sources": [
+    {
+      "title": "GraphQL.Common NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/graphql.common/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/graphql.common.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

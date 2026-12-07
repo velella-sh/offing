@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.rsa.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/rsa",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "rsa is archived on PyPI",
+  "summary": "PyPI marks rsa as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "rsa on PyPI",
+      "url": "https://pypi.org/project/rsa/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261108212921id_/https://pypi.org/project/rsa/",
+      "archivedAt": "2026-11-08"
+    },
+    {
+      "title": "rsa project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/rsa/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194424id_/https://pypi.org/simple/rsa/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Project status markers (PEP 792)",
+      "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

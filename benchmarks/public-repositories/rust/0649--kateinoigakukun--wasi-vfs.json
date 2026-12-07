@@ -154,6 +154,36 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 0f4db4b64882db50ef8c04018e7e98bf59a63f92, .github/workflows/release.yml:80 reads `- uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/release.yml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At 0f4db4b64882db50ef8c04018e7e98bf59a63f92, .github/workflows/release.yml:70 reads \"uses: actions/create-release@v1.0.0\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 0f4db4b64882db50ef8c04018e7e98bf59a63f92, .github/workflows/release.yml:105 reads \"- uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 127,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 0f4db4b64882db50ef8c04018e7e98bf59a63f92, .github/workflows/release.yml:127 reads \"- uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

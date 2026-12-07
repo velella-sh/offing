@@ -282,6 +282,46 @@
         "kind": "maintainer-review",
         "note": "Read src/Tests/Nop.Tests/Nop.Tests.csproj:4 at the pinned commit: `<TargetFramework>net8.0</TargetFramework>`. This declaration selects .NET 8 (https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0",
+      "path": "src/Libraries/Nop.Core/Nop.Core.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+        "note": "At e83c2e3d70687c74cf9e0d6eb983a1432b44460e, src/Libraries/Nop.Core/Nop.Core.csproj:22 reads \"<PackageReference Include=\\\"Azure.Identity\\\" Version=\\\"1.11.2\\\" />\". Ebb 0.2.2: Azure.Identity is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.fluentvalidation-aspnetcore.1c2ea97705a9.deprecated",
+      "path": "src/Presentation/Nop.Web.Framework/Nop.Web.Framework.csproj",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/6.4.0-beta1/8.4.0.json",
+        "note": "At e83c2e3d70687c74cf9e0d6eb983a1432b44460e, src/Presentation/Nop.Web.Framework/Nop.Web.Framework.csproj:18 reads \"<PackageReference Include=\\\"FluentValidation.AspNetCore\\\" Version=\\\"11.3.0\\\" />\". Ebb 0.2.2: FluentValidation.AspNetCore is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-razor-runtimecompilation.c936d194ee90.deprecated",
+      "path": "src/Libraries/Nop.Core/Nop.Core.csproj",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/3.0.0-preview3-19153-02/5.0.6.json",
+        "note": "At e83c2e3d70687c74cf9e0d6eb983a1432b44460e, src/Libraries/Nop.Core/Nop.Core.csproj:25 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation\\\" Version=\\\"8.0.4\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1",
+      "path": "src/Libraries/Nop.Services/Nop.Services.csproj",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json",
+        "note": "At e83c2e3d70687c74cf9e0d6eb983a1432b44460e, src/Libraries/Nop.Services/Nop.Services.csproj:24 reads \"<PackageReference Include=\\\"Microsoft.Identity.Client\\\" Version=\\\"4.60.3\\\" />\". Ebb 0.2.2: Microsoft.Identity.Client is deprecated on NuGet."
+      }
     }
   ]
 }

@@ -8,26 +8,41 @@
   "severity": "medium",
   "title": "github.com/discord/lilliput is deprecated",
   "summary": "The latest github.com/discord/lilliput module declares: \"discord/lilliput is unmaintained as of October 2026. There will be no further releases, including for security fixes. See https://github.com/discord/lilliput/issues/303\"",
+  "deadline": "2026-10-14",
   "sources": [
     {
       "title": "github.com/discord/lilliput v1.5.1 go.mod",
       "url": "https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/discord/lilliput/1bf17f9a434ca017ab2e91160bc300ba95faa20d/go.mod",
+      "archivedAt": "2026-10-14"
     },
     {
       "title": "Go module deprecation reference",
       "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
+      "archivedAt": "2026-10-21"
+    },
+    {
+      "title": "Discord announcement: module deprecation and final release",
+      "url": "https://github.com/discord/lilliput/issues/303",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261024105731/https://github.com/discord/lilliput/issues/303",
+      "archivedAt": "2026-10-24"
+    },
+    {
+      "title": "Discord lilliput v1.5.1 release",
+      "url": "https://github.com/discord/lilliput/releases/tag/v1.5.1",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/discord/lilliput/1bf17f9a434ca017ab2e91160bc300ba95faa20d/go.mod",
+      "archivedAt": "2026-10-14"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

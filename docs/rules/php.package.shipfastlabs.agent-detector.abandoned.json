@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.shipfastlabs.agent-detector.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/shipfastlabs/agent-detector",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "shipfastlabs/agent-detector is abandoned",
+  "summary": "Packagist marks shipfastlabs/agent-detector as abandoned and no longer maintained, and the author suggests using laravel/agent-detector instead.",
+  "replacement": "laravel/agent-detector",
+  "sources": [
+    {
+      "title": "shipfastlabs/agent-detector on Packagist",
+      "url": "https://packagist.org/packages/shipfastlabs/agent-detector",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260208193816/https://packagist.org/packages/shipfastlabs/agent-detector",
+      "archivedAt": "2026-02-08"
+    },
+    {
+      "title": "shipfastlabs/agent-detector Composer metadata",
+      "url": "https://repo.packagist.org/p2/shipfastlabs/agent-detector.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.react-native.0.77-to-0.84.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.react-native.0.77-to-0.84.end-of-support.html"
 image: "/assets/og/npm.package.react-native.0.77-to-0.84.end-of-support.svg"
-review_date: "2026-10-23"
-last_modified_at: "2026-10-23"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/npm.package.react-native.0.77-to-0.84.end-of-support.json"
 ---
 
 # React Native 0.77 through 0.84 are unsupported
 
-**End of support.** The source gives no day. Replacement: React Native 0.87 (Active). Source: [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md).
+**End of support** as of 2026-08-11. Replacement: React Native 0.87 (Active). Source: [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md).
 
 Check a version:
 
@@ -31,19 +31,20 @@ The React Native release schedule lists the 0.77.x through 0.84.x minor series a
 | Ecosystem | `npm` |
 | Component | `pkg:npm/react-native` |
 | Affected versions | `vers:npm/>=0.77.0-0\|<0.85.0-0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-08-11 |
 | Replacement | React Native 0.87 (Active) |
 | Evidence last seen | 2026-10-23 |
-| Reviewed | 2026-10-23 by arminazimi |
-| Review due | 2027-10-23 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `npm.package.react-native.0.77-to-0.84.end-of-support` |
 
 ## Sources
 
-- [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md) (accessed 2026-10-23)
-- [React Native releases overview](https://reactnative.dev/releases/overview) (accessed 2026-10-23)
-- [React Native upgrading guide](https://reactnative.dev/docs/upgrading) (accessed 2026-10-23)
-- [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) (accessed 2026-10-23)
+- [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md) (accessed 2026-12-05)
+- [React Native releases overview](https://reactnative.dev/releases/overview) (accessed 2026-12-05)
+- [React Native upgrading guide](https://reactnative.dev/docs/upgrading) (accessed 2026-12-05)
+- [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) (accessed 2026-12-05)
+- [React Native 0.87 release announces end of support for 0.84](https://reactnative.dev/blog/2026/08/11/react-native-0.87) (accessed 2026-12-05)
 
 ## Migration
 
@@ -72,6 +73,10 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ## Related
 
+### Other versions of this product
+
+- [react-native majors 1000 are deprecated](npm.package.react-native.major-1000.deprecated.html)
+
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
@@ -80,8 +85,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -100,7 +105,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "React Native 0.77 through 0.84 are unsupported — dates, impact, migration",
       "description": "The React Native release schedule lists the 0.77.x through 0.84.x minor series as Unsupported.",
       "inLanguage": "en",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "npm",
@@ -131,6 +136,11 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "@type": "CreativeWork",
           "name": "React Native Upgrade Helper",
           "url": "https://react-native-community.github.io/upgrade-helper/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "React Native 0.87 release announces end of support for 0.84",
+          "url": "https://reactnative.dev/blog/2026/08/11/react-native-0.87"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",
@@ -150,7 +160,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/react-native?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:npm/>=0.77.0-0|\u003c0.85.0-0. Source: React Native Releases Working Group support policy (https://github.com/reactwg/react-native-releases/blob/main/docs/support.md)."
+            "text": "End of support as of 2026-08-11. Affected versions: vers:npm/>=0.77.0-0|\u003c0.85.0-0. Source: React Native Releases Working Group support policy (https://github.com/reactwg/react-native-releases/blob/main/docs/support.md)."
           }
         },
         {

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.package.laravel.framework-12.end-of-active-support.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.laravel.framework-12.end-of-active-support.html"
 image: "/assets/og/php.package.laravel.framework-12.end-of-active-support.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/php.package.laravel.framework-12.end-of-active-support.json"
 ---
 
@@ -33,13 +33,13 @@ Laravel 12 bug fixes ended on 2026-08-13. Security fixes continue through 2027-0
 | Affected versions | `vers:composer/>=12.0.0\|<13.0.0-0` |
 | Date from the source | 2026-08-13 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-03-02 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `php.package.laravel.framework-12.end-of-active-support` |
 
 ## Sources
 
-- [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) (accessed 2026-12-02)
+- [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -56,14 +56,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [doctrine/cache is abandoned](php.package.doctrine.cache.abandoned.html)
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
-- [swiftmailer/swiftmailer is abandoned](php.package.swiftmailer.swiftmailer.abandoned.html)
-- [zendframework/zend-stdlib is abandoned](php.package.zendframework.zend-stdlib.abandoned.html)
-- [PHP 8.2 active support ended on 2024-12-31](php.runtime.end-of-active-support-8.2.html)
-- [PHP 8.3 active support ended on 2025-12-31](php.runtime.end-of-active-support-8.3.html)
-- [PHP 8.4 active support ends on 2026-12-31](php.runtime.end-of-active-support-8.4.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data
@@ -82,7 +82,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "Laravel 12 bug-fix support ended — dates, impact, migration",
       "description": "Laravel 12 bug fixes ended on 2026-08-13. Security fixes continue through 2027-02-24.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-active-support",
         "php",

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.clientdependency.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/ClientDependency",
+  "affectedVersions": "vers:nuget/>=1.9.9|<=1.9.10",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ClientDependency is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of ClientDependency as deprecated (reasons: Legacy). The publisher's message: \"This project is no longer maintained. The code will remain on GitHub and PRs can be submitted and accepted but there will be no active contributions from the maintainers of this project. It is highly recommended to move off of .NET Framework and onto .NET Core and if runtime bundling/minification is required, than Smidge is a maintained library that can do that.\"",
+  "replacement": "Smidge",
+  "sources": [
+    {
+      "title": "ClientDependency NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/clientdependency/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/clientdependency.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.yubico.u2flib-server.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/yubico/u2flib-server",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "yubico/u2flib-server is abandoned",
+  "summary": "Packagist marks yubico/u2flib-server as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "yubico/u2flib-server on Packagist",
+      "url": "https://packagist.org/packages/yubico/u2flib-server",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260124060532/https://packagist.org/packages/yubico/u2flib-server",
+      "archivedAt": "2026-01-24"
+    },
+    {
+      "title": "yubico/u2flib-server Composer metadata",
+      "url": "https://repo.packagist.org/p2/yubico/u2flib-server.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

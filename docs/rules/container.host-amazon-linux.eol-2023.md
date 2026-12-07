@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-amazon-linux.eol-2023.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-amazon-linux.eol-2023.html"
 image: "/assets/og/container.host-amazon-linux.eol-2023.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.host-amazon-linux.eol-2023.json"
 ---
 
@@ -33,13 +33,14 @@ AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30.
 | Affected versions | `vers:semver/>=2023.0.0\|<2024.0.0` |
 | Date from the source | 2029-06-30 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-12-02 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.host-amazon-linux.eol-2023` |
 
 ## Sources
 
-- [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) (accessed 2026-12-02)
+- [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) (accessed 2026-12-06)
+- [Amazon Linux 2023 FAQs](https://aws.amazon.com/linux/amazon-linux-2023/faqs/) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -80,7 +81,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Amazon Linux 2023 maintenance ends — dates, impact, migration",
       "description": "AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -96,6 +97,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Amazon Linux 2023 release cadence",
           "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Amazon Linux 2023 FAQs",
+          "url": "https://aws.amazon.com/linux/amazon-linux-2023/faqs/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

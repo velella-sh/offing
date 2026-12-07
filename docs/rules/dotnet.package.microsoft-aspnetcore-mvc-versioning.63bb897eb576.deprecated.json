@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-mvc-versioning.63bb897eb576.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Versioning",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=5.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.Mvc.Versioning is deprecated on NuGet",
+  "summary": "NuGet marks 25 listed stable version(s) of Microsoft.AspNetCore.Mvc.Versioning as deprecated (reasons: Other). The publisher's message: \"A newer package is available as of August 2022. While this package will continue to receive critical bug fixes, we strongly encourage you to upgrade. See the migration guide at https://github.com/dotnet/aspnet-api-versioning/wiki/Migration for more details.\"",
+  "replacement": "Asp.Versioning.Mvc",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.Mvc.Versioning NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.versioning.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

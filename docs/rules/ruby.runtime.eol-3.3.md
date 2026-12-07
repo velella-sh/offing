@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-3.3.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-3.3.html"
 image: "/assets/og/ruby.runtime.eol-3.3.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/ruby.runtime.eol-3.3.json"
 ---
 
@@ -34,13 +34,14 @@ The Ruby maintenance branches page lists Ruby 3.3 EOL as 2027-03-31 (expected). 
 | Date from the source | 2027-03-31 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-3.3` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-05)
+- [Ruby 3.3.14 release confirms the scheduled end of support](https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-3-14-released/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -107,7 +108,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 3.3 reaches end-of-life on 2027-03-31 — dates, impact, migration",
       "description": "The Ruby maintenance branches page lists Ruby 3.3 EOL as 2027-03-31 (expected). The branch is in security maintenance until then and will stop receiving fixes afterward.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "scheduled-end-of-life",
         "ruby",
@@ -123,6 +124,11 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Ruby maintenance branches",
           "url": "https://www.ruby-lang.org/en/downloads/branches/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ruby 3.3.14 release confirms the scheduled end of support",
+          "url": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-3-14-released/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ruby.json",

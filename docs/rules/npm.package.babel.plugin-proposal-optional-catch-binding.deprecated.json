@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-optional-catch-binding.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-optional-catch-binding",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-optional-catch-binding is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead.",
+  "replacement": "@babel/plugin-transform-optional-catch-binding",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-optional-catch-binding on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-optional-catch-binding",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250207235525/https://www.npmjs.com/package/@babel/plugin-proposal-optional-catch-binding",
+      "archivedAt": "2025-02-07"
+    },
+    {
+      "title": "@babel/plugin-proposal-optional-catch-binding registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-optional-catch-binding",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230331215744/https://registry.npmjs.org/@babel%2fplugin-proposal-optional-catch-binding",
+      "archivedAt": "2023-03-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

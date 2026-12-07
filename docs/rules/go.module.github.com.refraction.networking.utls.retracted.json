@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.refraction.networking.utls.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/refraction-networking/utls",
+  "affectedVersions": "vers:golang/v1.4.0|v1.4.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/refraction-networking/utls versions retracted by its author",
+  "summary": "v1.4.1: #218. v1.4.0: #218 panic on saveSessionTicket.",
+  "sources": [
+    {
+      "title": "github.com/refraction-networking/utls v1.8.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/refraction-networking/utls/8fe0b08e9a0e7e2d08b268f451f2c79962e6acd0/go.mod",
+      "archivedAt": "2026-01-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

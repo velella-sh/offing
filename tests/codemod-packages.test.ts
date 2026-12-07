@@ -84,11 +84,15 @@ test("acc-replacements: package manifests consume the active Ebb successor range
   }
 });
 
-test("acc-replacements: missing versions, unsafe successors and unresolved locks leave manifests unchanged", async (t) => {
+test("acc-replacements: unrepresentable versions, unsafe successors and unresolved locks leave manifests unchanged", async (t) => {
   const released = await repository({ "package.json": '{"dependencies":{"boom":"^3.2.2","natives":"^1.0.0"}}\n' });
   const unsupported = await fix(released);
   assert.deepEqual(unsupported.patches, []);
-  assert.ok(unsupported.refusals.some(({ reason }) => /does not name a successor version range/.test(reason)));
+  assert.ok(
+    unsupported.refusals.some(({ reason }) =>
+      /successor version range cannot be represented in the existing npm version style/.test(reason),
+    ),
+  );
   assert.ok(unsupported.refusals.some(({ reason }) => /needs a manual migration/.test(reason)));
 
   await withSyntheticRanges(t);

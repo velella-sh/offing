@@ -11,24 +11,24 @@
   "replacement": "@jridgewell/sourcemap-codec",
   "sources": [
     {
-      "title": "sourcemap-codec package deprecation notice",
+      "title": "sourcemap-codec registry deprecation notice",
       "url": "https://www.npmjs.com/package/sourcemap-codec",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/sourcemap-codec",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250713200341/https://www.npmjs.com/package/sourcemap-codec",
+      "archivedAt": "2025-07-13"
     },
     {
       "title": "sourcemap-codec registry metadata",
       "url": "https://registry.npmjs.org/sourcemap-codec/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/sourcemap-codec/latest",
       "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

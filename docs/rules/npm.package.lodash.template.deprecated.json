@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.lodash.template.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/lodash.template",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "lodash.template is deprecated",
+  "summary": "This package is deprecated. Use https://socket.dev/npm/package/eta instead.",
+  "sources": [
+    {
+      "title": "lodash.template on npm",
+      "url": "https://www.npmjs.com/package/lodash.template",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250822212935/https://www.npmjs.com/package/lodash.template",
+      "archivedAt": "2025-08-22"
+    },
+    {
+      "title": "lodash.template registry metadata",
+      "url": "https://registry.npmjs.org/lodash.template",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260923040959/https://registry.npmjs.org/lodash.template",
+      "archivedAt": "2026-09-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

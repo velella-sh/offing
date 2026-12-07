@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-sles.eol-15-sp6-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-sles.eol-15-sp6-and-older.html"
 image: "/assets/og/container.host-sles.eol-15-sp6-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.host-sles.eol-15-sp6-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ General support ended for SLES 15 SP6 on 2025-12-31, SP5 on 2024-12-31, and SP4 
 | Date from the source | 2025-12-31 |
 | Replacement | SLES 15 SP7 or SLES 16 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.host-sles.eol-15-sp6-and-older` |
 
 ## Sources
 
-- [SUSE product support lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-11-28)
-- [SLES 15 SP6 lifecycle and support](https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html) (accessed 2026-11-28)
+- [SUSE product support lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-12-05)
+- [SLES 15 SP6 lifecycle and support](https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -64,6 +64,12 @@ General support ended for SLES 15 SP6 on 2025-12-31, SP5 on 2024-12-31, and SP4 
 The [`container`](../detectors/container.md) detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
 
 ## Related
+
+### Other versions of this product
+
+- [SLES 15.7 reaches end of life on 2031-07-31](container.host-sles.eol-15.7.html)
+- [SLES 16.0 reaches end of life on 2027-11-30](container.host-sles.eol-16.0.html)
+- [SLES 16.1 reaches end of life on 2028-11-30](container.host-sles.eol-16.1.html)
 
 ### Same ecosystem
 
@@ -93,7 +99,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "SUSE Linux Enterprise Server 15 SP6 and older are past general support — dates, impact, migration",
       "description": "General support ended for SLES 15 SP6 on 2025-12-31, SP5 on 2024-12-31, and SP4 on 2023-12-31, and for SP3 and older earlier.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",

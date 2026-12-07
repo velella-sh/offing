@@ -31,6 +31,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 884aec1242d34e1f42ab0420618c1152dd1221f9, .python-version:1 reads `3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.bleach.deprecated",
+      "path": "pyproject.toml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/bleach/",
+        "note": "At 884aec1242d34e1f42ab0420618c1152dd1221f9, pyproject.toml:12 reads \"\\\"bleach>=6.3.0\\\",\". Ebb 0.2.2: bleach is deprecated on PyPI."
+      }
     }
   ]
 }

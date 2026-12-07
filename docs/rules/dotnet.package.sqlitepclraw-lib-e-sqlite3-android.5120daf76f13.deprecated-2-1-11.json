@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sqlitepclraw-lib-e-sqlite3-android.5120daf76f13.deprecated-2-1-11",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3.android",
+  "affectedVersions": "vers:nuget/2.1.11",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SQLitePCLRaw.lib.e_sqlite3.android is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of SQLitePCLRaw.lib.e_sqlite3.android as deprecated (reasons: CriticalBugs, Legacy).",
+  "replacement": "SourceGear.sqlite3",
+  "sources": [
+    {
+      "title": "SQLitePCLRaw.lib.e_sqlite3.android NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sqlitepclraw.lib.e_sqlite3.android/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sqlitepclraw.lib.e_sqlite3.android.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

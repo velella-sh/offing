@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.ef6-6.0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/EntityFramework",
+  "affectedVersions": "vers:nuget/>=6.0.0|<6.1.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Entity Framework 6.0 is unsupported",
+  "summary": "Microsoft lists the Entity Framework 6.0 NuGet line as unsupported and gives no effective cutoff day.",
+  "sources": [
+    {
+      "title": "Microsoft Entity Framework support policy",
+      "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+      "archivedAt": "2025-01-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

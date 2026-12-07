@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/rust.crate.failure.unmaintained.html"
 canonical_url: "https://velella.sh/offing/rules/rust.crate.failure.unmaintained.html"
 image: "/assets/og/rust.crate.failure.unmaintained.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/rust.crate.failure.unmaintained.json"
 ---
 
@@ -34,13 +34,14 @@ The failure crate is officially end-of-life: its former maintainer marked it dep
 | Date from the source | The source gives no day |
 | Replacement | anyhow, eyre, fehler, or snafu |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2026-12-01 (45 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-01-20 (45 days after the last review) |
 | Rule ID | `rust.crate.failure.unmaintained` |
 
 ## Sources
 
-- [RustSec advisory RUSTSEC-2020-0036](https://rustsec.org/advisories/RUSTSEC-2020-0036.html) (accessed 2026-10-17)
+- [RustSec advisory RUSTSEC-2020-0036](https://rustsec.org/advisories/RUSTSEC-2020-0036.html) (accessed 2026-12-06)
+- [failure maintainer deprecation notice](https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -67,6 +68,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [tempdir is no longer maintained](rust.crate.tempdir.unmaintained.html)
+- [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 - [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
 
@@ -87,7 +89,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "headline": "failure is no longer maintained — dates, impact, migration",
       "description": "The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "rust",
@@ -103,6 +105,11 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "RustSec advisory RUSTSEC-2020-0036",
           "url": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/rust.json",

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.solana.web3.js.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40solana/web3.js",
+  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@solana/web3.js majors 2 are deprecated",
+  "summary": "@solana/web3.js version 2.0 is now @solana/kit! Remove @solana/web3.js@2 from your dependencies and replace it with @solana/kit. As needed, upgrade all of your @solana-program/* dependencies to the latest versions that use Kit.",
+  "sources": [
+    {
+      "title": "@solana/web3.js on npm",
+      "url": "https://www.npmjs.com/package/@solana/web3.js",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423203228/https://www.npmjs.com/package/@solana/web3.js",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@solana/web3.js registry metadata",
+      "url": "https://registry.npmjs.org/@solana%2fweb3.js",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

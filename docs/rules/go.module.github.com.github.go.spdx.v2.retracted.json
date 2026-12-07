@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.github.go.spdx.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/github/go-spdx/v2",
+  "affectedVersions": "vers:golang/v2.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/github/go-spdx/v2 versions retracted by its author",
+  "summary": "v2.3.0: Compatibility issues with go 1.22.",
+  "sources": [
+    {
+      "title": "github.com/github/go-spdx/v2 v2.8.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/github/go-spdx/v2/@v/v2.8.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/github/go-spdx/bc34fa16c9c98e209acde19e40cd461c108f33fd/go.mod",
+      "archivedAt": "2026-10-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

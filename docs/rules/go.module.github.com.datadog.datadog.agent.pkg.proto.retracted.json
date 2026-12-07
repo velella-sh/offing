@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.datadog.datadog.agent.pkg.proto.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/datadog/datadog-agent/pkg/proto",
+  "affectedVersions": "vers:golang/v0.46.0-devel",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/DataDog/datadog-agent/pkg/proto versions retracted by its author",
+  "summary": "v0.46.0-devel: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/DataDog/datadog-agent/pkg/proto v0.86.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!data!dog/datadog-agent/pkg/proto/@v/v0.86.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/DataDog/datadog-agent/175b2cacaa43b91350033a586838bbf7a213d77a/pkg/proto/go.mod",
+      "archivedAt": "2026-11-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

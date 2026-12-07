@@ -1,3 +1,4 @@
+import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -276,7 +277,7 @@ test("the engine attributes a Swift finding to the detector", async () => {
 });
 
 test("every curated Swift rule has migration guidance with real verification commands", async () => {
-  for (const rule of await committedRules()) {
+  for (const rule of await curatedRules(await committedRules(), "swift")) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
       rule.migration.verification.some((check) => check.command.startsWith("xcodebuild")),

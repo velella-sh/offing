@@ -31,6 +31,36 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At af0fdc2f835fab414e7c0e892ca039821a41f08d, pyproject.toml:11 reads `python = \">=3.11,<3.12\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At af0fdc2f835fab414e7c0e892ca039821a41f08d, package.json:24 reads \"\\\"eslint\\\": \\\"^6.7.2\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue-i18n.major-0.deprecated",
+      "path": "package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue-i18n",
+        "note": "At af0fdc2f835fab414e7c0e892ca039821a41f08d, package.json:17 reads \"\\\"vue-i18n\\\": \\\"^8.26.7\\\"\". Ebb 0.2.2: vue-i18n majors 0–10 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue.major-2.deprecated",
+      "path": "package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue",
+        "note": "At af0fdc2f835fab414e7c0e892ca039821a41f08d, package.json:16 reads \"\\\"vue\\\": \\\"^2.6.11\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
+      }
     }
   ]
 }

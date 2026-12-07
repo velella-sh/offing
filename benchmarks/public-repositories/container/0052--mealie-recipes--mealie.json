@@ -221,6 +221,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 50a341ed3febc98a5a20b61fad5e74a290394f16, .github/workflows/frontend-lint.yml:35 reads `uses: actions/cache@v2.1.4`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 47,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 50a341ed3febc98a5a20b61fad5e74a290394f16, pyproject.toml:47 reads \"mkdocs-material = \\\"^7.0.2\\\"\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

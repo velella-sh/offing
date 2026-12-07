@@ -12,6 +12,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of serverless.yml reads `runtime: nodejs14.x` under `provider:`. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04 (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.deprecated",
+      "path": "package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/aws-sdk",
+        "note": "At 8873c4f4ad9ed95e58186ff11798d07a023210dc, package.json:16 reads \"\\\"aws-sdk\\\": \\\"^2.358.0\\\",\". Ebb 0.2.2: aws-sdk is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 8873c4f4ad9ed95e58186ff11798d07a023210dc, package.json:19 reads \"\\\"eslint\\\": \\\"^4.6.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.tar.major-0.deprecated",
+      "path": "package.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/tar",
+        "note": "At 8873c4f4ad9ed95e58186ff11798d07a023210dc, package.json:12 reads \"\\\"tar\\\": \\\"^4.0.1\\\",\". Ebb 0.2.2: tar majors 0–6 are deprecated."
+      }
     }
   ]
 }

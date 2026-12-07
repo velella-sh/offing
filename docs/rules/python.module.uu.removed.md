@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.module.uu.removed.html"
 canonical_url: "https://velella.sh/offing/rules/python.module.uu.removed.html"
 image: "/assets/og/python.module.uu.removed.svg"
-review_date: "2026-10-30"
-last_modified_at: "2026-10-30"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.module.uu.removed.json"
 ---
 
 # The uu module was removed in Python 3.13
 
-**Removed.** The source gives no day. Replacement: base64. Source: [PEP 594 — Removing dead batteries from the standard library](https://peps.python.org/pep-0594/).
+**Removed** as of 2024-10-07. Replacement: base64. Source: [PEP 594 — Removing dead batteries from the standard library](https://peps.python.org/pep-0594/).
 
 Check a version:
 
@@ -31,17 +31,18 @@ Python 3.13 removed the uu module (PEP 594), so importing it raises ModuleNotFou
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-07 |
 | Replacement | base64 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-10-30 by arminazimi |
-| Review due | 2027-10-30 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.module.uu.removed` |
 
 ## Sources
 
-- [PEP 594 — Removing dead batteries from the standard library](https://peps.python.org/pep-0594/) (accessed 2026-10-30)
-- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-10-30)
+- [PEP 594 — Removing dead batteries from the standard library](https://peps.python.org/pep-0594/) (accessed 2026-12-05)
+- [What's New in Python 3.13](https://docs.python.org/3/whatsnew/3.13.html) (accessed 2026-12-05)
+- [PEP 719 release schedule](https://peps.python.org/pep-0719/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -106,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "The uu module was removed in Python 3.13 — dates, impact, migration",
       "description": "Python 3.13 removed the uu module (PEP 594), so importing it raises ModuleNotFoundError.",
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-05",
       "keywords": [
         "removed",
         "python",
@@ -127,6 +128,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -146,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.13. Source: PEP 594 — Removing dead batteries from the standard library (https://peps.python.org/pep-0594/)."
+            "text": "Removed as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: PEP 594 — Removing dead batteries from the standard library (https://peps.python.org/pep-0594/)."
           }
         },
         {

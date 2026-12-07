@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.finbuckle-multitenant.5291fbaa2e68.deprecated-6-6-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Finbuckle.MultiTenant",
+  "affectedVersions": "vers:nuget/>=6.6.1|<=9.4.16",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Finbuckle.MultiTenant is deprecated on NuGet",
+  "summary": "NuGet marks 64 listed stable version(s) of Finbuckle.MultiTenant as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Finbuckle.MultiTenant NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/finbuckle.multitenant/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/finbuckle.multitenant.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

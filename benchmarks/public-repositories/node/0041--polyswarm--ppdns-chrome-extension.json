@@ -75,6 +75,26 @@
         "kind": "maintainer-review",
         "note": "Read package.json:48 at this commit: `\"node-sass\": \"^6.0.1\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-class-properties.deprecated",
+      "path": "package.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-properties",
+        "note": "At bd6b101b3897b1133db84370deeff32803b1f7ff, package.json:24 reads \"\\\"@babel/plugin-proposal-class-properties\\\": \\\"^7.16.7\\\",\". Ebb 0.2.2: @babel/plugin-proposal-class-properties is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At bd6b101b3897b1133db84370deeff32803b1f7ff, package.json:36 reads \"\\\"eslint\\\": \\\"^8.8.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

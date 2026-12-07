@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.collector.exporter.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/collector/exporter",
+  "affectedVersions": "vers:golang/v0.76.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/collector/exporter versions retracted by its author",
+  "summary": "v0.76.0: Depends on retracted pdata v1.0.0-rc10 module.",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/collector/exporter v1.72.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/collector/exporter/@v/v1.72.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/4b5ae43f8998fedf783b52917ff0ffb7cad1ed48/exporter/go.mod",
+      "archivedAt": "2026-11-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

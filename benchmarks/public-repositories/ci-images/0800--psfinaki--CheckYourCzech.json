@@ -129,6 +129,26 @@
         "kind": "maintainer-review",
         "note": "Read tests/WikiParsing.Tests/WikiParsing.Tests.fsproj:4 at this commit: `<TargetFramework>net5.0</TargetFramework>` targets .NET 5.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "npm.package.html-webpack-plugin.major-0.deprecated",
+      "path": "package.json",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/html-webpack-plugin",
+        "note": "At bbe4669a7f2f36aab2923b813e3ec3e2f42be5d0, package.json:34 reads \"\\\"html-webpack-plugin\\\": \\\"^3.2.0\\\",\". Ebb 0.2.2: html-webpack-plugin majors 0–3 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.tar.major-0.deprecated",
+      "path": "package.json",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/tar",
+        "note": "At bbe4669a7f2f36aab2923b813e3ec3e2f42be5d0, package.json:44 reads \"\\\"tar\\\": \\\"^6.1.9\\\",\". Ebb 0.2.2: tar majors 0–6 are deprecated."
+      }
     }
   ]
 }

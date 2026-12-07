@@ -138,7 +138,11 @@ test("the Google Cloud rules give each document type a verdict against the bundl
   assert.equal(find("app-engine-versions.json", "/1/runtime").status, "no-data");
   assert.equal(find("gke-clusters.json", "/0/currentMasterVersion").severity, "high");
   assert.equal(find("gke-clusters.json", "/1/currentMasterVersion").severity, "medium");
-  assert.equal(find("gke-clusters.json", "/2/currentMasterVersion").status, "not-affected");
+  assert.equal(find("gke-clusters.json", "/2/currentMasterVersion").status, "affected");
+  assert.deepEqual(
+    find("gke-clusters.json", "/2/currentMasterVersion").findings.map(({ ruleId }) => ruleId),
+    ["kubernetes.managed.google-gke.1.35.0.standard"],
+  );
   assert.equal(find("cloud-run-services.json", "/0/spec/template/spec/containers/0/image").status, "affected");
 });
 

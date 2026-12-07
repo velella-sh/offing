@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.nuxt.kit.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40nuxt/kit",
+  "affectedVersions": "vers:npm/!=0.7.0-edge|!=0.8.0-edge|!=0.8.1-edge|<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@nuxt/kit majors 0 are deprecated",
+  "summary": "Using an outdated and unsupported version of Nuxt kit! Please use latest @nuxt/kit-edge or revert this migration.",
+  "replacement": "latest",
+  "sources": [
+    {
+      "title": "@nuxt/kit on npm",
+      "url": "https://www.npmjs.com/package/@nuxt/kit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123717/https://www.npmjs.com/package/@nuxt/kit",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@nuxt/kit registry metadata",
+      "url": "https://registry.npmjs.org/@nuxt%2fkit",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

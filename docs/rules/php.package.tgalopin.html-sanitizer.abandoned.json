@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.tgalopin.html-sanitizer.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/tgalopin/html-sanitizer",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "tgalopin/html-sanitizer is abandoned",
+  "summary": "Packagist marks tgalopin/html-sanitizer as abandoned and no longer maintained, and the author suggests using symfony/html-sanitizer instead.",
+  "replacement": "symfony/html-sanitizer",
+  "sources": [
+    {
+      "title": "tgalopin/html-sanitizer on Packagist",
+      "url": "https://packagist.org/packages/tgalopin/html-sanitizer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260813220744/https://packagist.org/packages/tgalopin/html-sanitizer",
+      "archivedAt": "2026-08-13"
+    },
+    {
+      "title": "tgalopin/html-sanitizer Composer metadata",
+      "url": "https://repo.packagist.org/p2/tgalopin/html-sanitizer.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

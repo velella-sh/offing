@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.runtime.end-of-support-1.21.html"
 canonical_url: "https://velella.sh/offing/rules/go.runtime.end-of-support-1.21.html"
 image: "/assets/og/go.runtime.end-of-support-1.21.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/go.runtime.end-of-support-1.21.json"
 ---
 
@@ -34,13 +34,13 @@ The Go release policy supports a major release until two newer major releases ex
 | Date from the source | 2024-08-13 |
 | Replacement | Go 1.26 or later |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-05-27 (180 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `go.runtime.end-of-support-1.21` |
 
 ## Sources
 
-- [Go release history and support policy](https://go.dev/doc/devel/release) (accessed 2026-11-28)
+- [Go release history and support policy](https://go.dev/doc/devel/release) (accessed 2026-12-06)
 
 ## Migration
 
@@ -78,12 +78,12 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 
 - [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
 - [The asynctimerchan GODEBUG setting is removed](go.godebug.asynctimerchan.removed.html)
+- [charm.land/bubbletea/v2 versions retracted by its author](go.module.charm.land.bubbletea.v2.retracted.html)
+- [charm.land/lipgloss/v2 versions retracted by its author](go.module.charm.land.lipgloss.v2.retracted.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
-- [github.com/cncf/udpa/go is deprecated](go.module.github.com.cncf.udpa.go.deprecated.html)
-- [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
-- [github.com/golang/protobuf is deprecated](go.module.github.com.golang.protobuf.deprecated.html)
-- [github.com/streadway/amqp is deprecated](go.module.github.com.streadway.amqp.deprecated.html)
-- [go.opentelemetry.io/otel/exporters/zipkin is deprecated](go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated.html)
+- [cloud.google.com/go/spanner versions retracted by its author](go.module.cloud.google.com.go.spanner.retracted.html)
+- [cloud.google.com/go/storage versions retracted by its author](go.module.cloud.google.com.go.storage.retracted.html)
+- [connectrpc.com/connect versions retracted by its author](go.module.connectrpc.com.connect.retracted.html)
 
 
 ## Data
@@ -102,7 +102,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "Go 1.21 is no longer supported — dates, impact, migration",
       "description": "The Go release policy supports a major release until two newer major releases exist. Go 1.21 support ended when Go 1.23 was released.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "go",

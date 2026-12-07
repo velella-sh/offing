@@ -130,6 +130,26 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "At 840bfbef8efac0b49dba839dc80a3369caa02a3f, .ruby-version:1 reads `3.3.6`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.tibdex.github-app-token",
+      "path": ".github/workflows/cd_regular-beta-release.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/tibdex/github-app-token",
+        "note": "At 840bfbef8efac0b49dba839dc80a3369caa02a3f, .github/workflows/cd_regular-beta-release.yml:19 reads \"uses: tibdex/github-app-token@3beb63f4bd073e61482598c45c71c1019b59b73a # v2\". Ebb 0.2.2: tibdex/github-app-token is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.tibdex.github-app-token",
+      "path": ".github/workflows/ci_dependabot.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/tibdex/github-app-token",
+        "note": "At 840bfbef8efac0b49dba839dc80a3369caa02a3f, .github/workflows/ci_dependabot.yml:24 reads \"uses: tibdex/github-app-token@3beb63f4bd073e61482598c45c71c1019b59b73a # v2\". Ebb 0.2.2: tibdex/github-app-token is archived."
+      }
     }
   ]
 }

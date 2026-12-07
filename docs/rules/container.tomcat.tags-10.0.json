@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.tomcat.tags-10.0",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/tomcat",
+  "affectedVersions": "vers:semver/10.0.27-jdk11|10.0.27-jdk11-corretto|10.0.27-jdk11-corretto-al2|10.0.27-jdk11-temurin|10.0.27-jdk11-temurin-focal|10.0.27-jdk11-temurin-jammy|10.0.27-jdk17|10.0.27-jdk17-corretto|10.0.27-jdk17-corretto-al2|10.0.27-jdk17-temurin|10.0.27-jdk17-temurin-focal|10.0.27-jdk17-temurin-jammy|10.0.27-jdk8|10.0.27-jdk8-corretto|10.0.27-jdk8-corretto-al2|10.0.27-jdk8-temurin|10.0.27-jdk8-temurin-focal|10.0.27-jdk8-temurin-jammy|10.0.27-jre11|10.0.27-jre11-temurin|10.0.27-jre11-temurin-focal|10.0.27-jre11-temurin-jammy|10.0.27-jre17|10.0.27-jre17-temurin|10.0.27-jre17-temurin-focal|10.0.27-jre17-temurin-jammy|10.0.27-jre8|10.0.27-jre8-temurin|10.0.27-jre8-temurin-focal|10.0.27-jre8-temurin-jammy|10.0.27",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "tomcat official image release line 10.0 has ended",
+  "summary": "The vendor marks the product release used by these tags as end-of-life on 2022-10-31. Docker Official Images declares the affected tags at the recorded commit.",
+  "deadline": "2022-10-31",
+  "sources": [
+    {
+      "title": "Apache Tomcat 10.0.x end of life",
+      "url": "https://tomcat.apache.org/tomcat-10.0-eol.html",
+      "archiveUrl": "https://web.archive.org/web/20250513162845/https://tomcat.apache.org/tomcat-10.0-eol.html",
+      "archivedAt": "2025-05-13",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Docker Official Images library/tomcat",
+      "url": "https://github.com/docker-library/official-images/blob/788b05e25a7cc6e592ccf4307507c50846e967d1/library/tomcat",
+      "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/788b05e25a7cc6e592ccf4307507c50846e967d1/library/tomcat",
+      "archivedAt": "2022-10-11",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

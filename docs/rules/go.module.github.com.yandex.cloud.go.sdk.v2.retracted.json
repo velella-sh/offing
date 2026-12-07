@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.yandex.cloud.go.sdk.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/yandex-cloud/go-sdk/v2",
+  "affectedVersions": "vers:golang/>=v2.171.0|<=v2.173.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/yandex-cloud/go-sdk/v2 versions retracted by its author",
+  "summary": "v2.171.0 through v2.173.0: Published from the v1 branch with an incompatible module path..",
+  "sources": [
+    {
+      "title": "github.com/yandex-cloud/go-sdk/v2 v2.194.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/yandex-cloud/go-sdk/v2/@v/v2.194.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/yandex-cloud/go-sdk/38a85aa082cf5d71b424d6be51a2cfb13d651581/go.mod",
+      "archivedAt": "2026-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

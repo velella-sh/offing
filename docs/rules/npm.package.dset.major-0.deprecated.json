@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.dset.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/dset",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "dset majors 0–1 are deprecated",
+  "summary": "Please use dset@2.1.0 or later for an important security patch",
+  "sources": [
+    {
+      "title": "dset on npm",
+      "url": "https://www.npmjs.com/package/dset",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250812105557/https://www.npmjs.com/package/dset",
+      "archivedAt": "2025-08-12"
+    },
+    {
+      "title": "dset registry metadata",
+      "url": "https://registry.npmjs.org/dset",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260204152851/https://registry.npmjs.org/dset",
+      "archivedAt": "2026-02-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

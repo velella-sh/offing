@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-http.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-http",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-http is abandoned",
+  "summary": "Packagist marks zendframework/zend-http as abandoned and no longer maintained, and the author suggests using laminas/laminas-http instead.",
+  "replacement": "laminas/laminas-http",
+  "sources": [
+    {
+      "title": "zendframework/zend-http on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-http",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260812025223/https://packagist.org/packages/zendframework/zend-http",
+      "archivedAt": "2026-08-12"
+    },
+    {
+      "title": "zendframework/zend-http Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-http.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

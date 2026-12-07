@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.pascal-case.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/pascal-case",
+  "affectedVersions": "vers:npm/4.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "pascal-case is deprecated",
+  "summary": "Use `change-case`",
+  "sources": [
+    {
+      "title": "pascal-case on npm",
+      "url": "https://www.npmjs.com/package/pascal-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250814215009/https://www.npmjs.com/package/pascal-case",
+      "archivedAt": "2025-08-14"
+    },
+    {
+      "title": "pascal-case registry metadata",
+      "url": "https://registry.npmjs.org/pascal-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260716173724/https://registry.npmjs.org/pascal-case",
+      "archivedAt": "2026-07-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

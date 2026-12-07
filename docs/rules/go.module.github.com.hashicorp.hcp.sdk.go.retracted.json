@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.hashicorp.hcp.sdk.go.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/hashicorp/hcp-sdk-go",
+  "affectedVersions": "vers:golang/v0.26.0|v0.76.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/hashicorp/hcp-sdk-go versions retracted by its author",
+  "summary": "v0.26.0: Pushed accidentally. v0.76.0: Backward-incompatible cloud-network client/models.",
+  "sources": [
+    {
+      "title": "github.com/hashicorp/hcp-sdk-go v0.176.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/hashicorp/hcp-sdk-go/@v/v0.176.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/hcp-sdk-go/93da7ac5df09e674a34d158016eac041c5ace126/go.mod",
+      "archivedAt": "2026-10-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

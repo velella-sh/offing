@@ -22,15 +22,15 @@ export interface CorpusSnapshot {
 }
 
 interface CorpusFile {
-  repositories: Array<{ repository: string; expected: Array<{ ruleId: string }> }>;
+  repositories: Array<{ repository: string; expected: Array<{ ruleId: string; path?: string }> }>;
 }
 
-/** Counts the corpus's expected findings per detector (named by the first segment of the rule id). */
+/** Counts the corpus's expected findings per detector. */
 export function snapshotFrom(corpus: CorpusFile): CorpusSnapshot {
   const counts = new Map<string, { findings: number; repositories: Set<string> }>();
   for (const entry of corpus.repositories) {
     for (const finding of entry.expected) {
-      const detector = detectorOf(finding.ruleId);
+      const detector = detectorOf(finding.ruleId, finding.path);
       const count = counts.get(detector) ?? { findings: 0, repositories: new Set<string>() };
       count.findings += 1;
       count.repositories.add(entry.repository);

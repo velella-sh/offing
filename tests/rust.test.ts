@@ -134,7 +134,7 @@ test("edition, rust-version, and a moving or non-release channel are never findi
 
 test("the newest supported release and newer are not reported, and a two-part release is read as x.y.0", async () => {
   const root = await repository({
-    "a/rust-toolchain": "1.100.0\n",
+    "a/rust-toolchain": "1.100.1\n",
     "b/rust-toolchain": "1.101\n",
     "c/rust-toolchain": "1.98\n",
   });

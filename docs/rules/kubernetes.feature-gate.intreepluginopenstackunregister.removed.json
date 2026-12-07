@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.feature-gate.intreepluginopenstackunregister.removed",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginOpenStackUnregister",
+  "affectedVersions": "vers:semver/>=1.31.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "InTreePluginOpenStackUnregister feature gate was removed",
+  "summary": "Kubernetes 1.31 no longer recognizes the InTreePluginOpenStackUnregister feature gate. Passing it to a component's feature-gates option fails startup.",
+  "deadline": "2024-08-13",
+  "sources": [
+    {
+      "title": "Removed Kubernetes feature gates",
+      "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261023091207id_/https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "archivedAt": "2026-10-23"
+    },
+    {
+      "title": "InTreePluginOpenStackUnregister pinned website front matter",
+      "url": "https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/InTreePluginOpenStackUnregister.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/kubernetes/website/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/InTreePluginOpenStackUnregister.md",
+      "archivedAt": "2026-12-04"
+    },
+    {
+      "title": "Kubernetes 1.31 release announcement",
+      "url": "https://kubernetes.io/blog/2024/08/13/kubernetes-v1-31-release/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261126180624id_/https://kubernetes.io/blog/2024/08/13/kubernetes-v1-31-release/",
+      "archivedAt": "2026-11-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.batchnotebook.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.batchnotebook.deprecated.html"
 image: "/assets/og/python.package.batchnotebook.deprecated.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.batchnotebook.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer says not to use BatchNotebook, marks it deprecated, and recommend
 | Date from the source | The source gives no day |
 | Replacement | runipy |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.batchnotebook.deprecated` |
 
 ## Sources
 
-- [BatchNotebook deprecation notice](https://pypi.org/project/BatchNotebook/) (accessed 2026-11-28)
+- [BatchNotebook deprecation notice](https://pypi.org/project/BatchNotebook/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "BatchNotebook is deprecated — dates, impact, migration",
       "description": "The maintainer says not to use BatchNotebook, marks it deprecated, and recommends runipy.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

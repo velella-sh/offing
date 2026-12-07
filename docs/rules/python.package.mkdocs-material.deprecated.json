@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.mkdocs-material.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/mkdocs-material",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "mkdocs-material is deprecated on PyPI",
+  "summary": "PyPI lists mkdocs-material 9.8.2 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "mkdocs-material latest release metadata",
+      "url": "https://pypi.org/pypi/mkdocs-material/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260701024802/https://pypi.org/pypi/mkdocs-material/json",
+      "archivedAt": "2026-07-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

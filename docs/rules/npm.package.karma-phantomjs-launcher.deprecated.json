@@ -11,24 +11,24 @@
   "replacement": "A maintained Karma browser launcher such as karma-chrome-launcher",
   "sources": [
     {
-      "title": "karma-phantomjs-launcher package deprecation notice",
+      "title": "karma-phantomjs-launcher registry deprecation notice",
       "url": "https://www.npmjs.com/package/karma-phantomjs-launcher",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/karma-phantomjs-launcher",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251207040304/https://www.npmjs.com/package/karma-phantomjs-launcher",
+      "archivedAt": "2025-12-07"
     },
     {
       "title": "karma-phantomjs-launcher registry metadata",
       "url": "https://registry.npmjs.org/karma-phantomjs-launcher/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/karma-phantomjs-launcher/latest",
       "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

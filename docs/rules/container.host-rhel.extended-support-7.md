@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-rhel.extended-support-7.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-rhel.extended-support-7.html"
 image: "/assets/og/container.host-rhel.extended-support-7.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.host-rhel.extended-support-7.json"
 ---
 
@@ -34,13 +34,13 @@ RHEL 7 Extended Life Cycle Support (ELS) add-on provides security maintenance th
 | Date from the source | 2029-05-31 |
 | Replacement | RHEL 8, 9, or 10 |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.host-rhel.extended-support-7` |
 
 ## Sources
 
-- [Red Hat product life cycles](https://access.redhat.com/support/policy/updates/errata) (accessed 2026-11-28)
+- [Red Hat product life cycles](https://access.redhat.com/support/policy/updates/errata) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -51,6 +51,12 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 ### Other versions of this product
 
 - [Red Hat Enterprise Linux 7 and older are past maintenance support](container.host-rhel.eol-7-and-older.html)
+- [RHEL 8.3 is no longer supported](container.host-rhel.eol-8.3.html)
+- [RHEL 8.5 is no longer supported](container.host-rhel.eol-8.5.html)
+- [RHEL 8.7 is no longer supported](container.host-rhel.eol-8.7.html)
+- [RHEL 8.9 is no longer supported](container.host-rhel.eol-8.9.html)
+- [RHEL 9.1 is no longer supported](container.host-rhel.eol-9.1.html)
+- [RHEL 9.3 is no longer supported](container.host-rhel.eol-9.3.html)
 
 ### Same ecosystem
 
@@ -80,7 +86,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Red Hat Enterprise Linux 7 Extended Life Cycle Support ends on 2029-05-31 — dates, impact, migration",
       "description": "RHEL 7 Extended Life Cycle Support (ELS) add-on provides security maintenance through 2029-05-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-extended-support",
         "container",

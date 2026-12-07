@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.8398a7.action-slack",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/8398a7/action-slack",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "8398a7/action-slack is archived",
+  "summary": "The owner archived the GitHub Action repository 8398a7/action-slack. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: 8398a7/action-slack",
+      "url": "https://github.com/8398a7/action-slack",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260707133939/https://github.com/8398a7/action-slack",
+      "archivedAt": "2026-07-07"
+    },
+    {
+      "title": "GitHub archived flag: 8398a7/action-slack",
+      "url": "https://api.github.com/repos/8398a7/action-slack",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

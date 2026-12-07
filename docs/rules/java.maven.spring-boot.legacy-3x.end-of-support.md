@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.maven.spring-boot.legacy-3x.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/java.maven.spring-boot.legacy-3x.end-of-support.html"
 image: "/assets/og/java.maven.spring-boot.legacy-3x.end-of-support.svg"
-review_date: "2026-12-04"
-last_modified_at: "2026-12-04"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/java.maven.spring-boot.legacy-3x.end-of-support.json"
 ---
 
 # Spring Boot 3.x is out of open-source support
 
-**End of support.** The source gives no day. Replacement: Spring Boot 4.1.x. Source: [Spring Boot 3.3.13 — end of open-source support](https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/).
+**End of support** as of 2026-06-30. Replacement: Spring Boot 4.1.x. Source: [Spring Boot 3.3.13 — end of open-source support](https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/).
 
 Check a version:
 
@@ -31,19 +31,20 @@ Spring Boot 3.x has reached the end of its open-source support lifecycle. The 3.
 | Ecosystem | `java` |
 | Component | `pkg:maven/org.springframework.boot/spring-boot` |
 | Affected versions | `vers:maven/>=3.0.0\|<4.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-06-30 |
 | Replacement | Spring Boot 4.1.x |
 | Evidence last seen | 2026-10-25 |
-| Reviewed | 2026-12-04 by codex-agent |
-| Review due | 2027-06-02 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `java.maven.spring-boot.legacy-3x.end-of-support` |
 
 ## Sources
 
 - [Spring Boot 3.3.13 — end of open-source support](https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/) (accessed 2026-12-04)
 - [Spring Boot 3.4.13 — end of open-source support](https://spring.io/blog/2025/12/18/spring-boot-3-4-13-available-now/) (accessed 2026-12-04)
-- [Spring Boot 3.5.16 — last OSS release of the 3.5.x generation](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/) (accessed 2026-12-04)
-- [Spring Boot 4.1 support dates](https://api.spring.io/projects/spring-boot/generations/4.1.x) (accessed 2026-12-04)
+- [Spring Boot 3.5.16 — last OSS release of the 3.5.x generation](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/) (accessed 2026-12-06)
+- [Spring Boot 4.1 support dates](https://api.spring.io/projects/spring-boot/generations/4.1.x) (accessed 2026-12-06)
+- [Spring Boot 3.5 support dates](https://api.spring.io/projects/spring-boot/generations/3.5.x) (accessed 2026-12-06)
 
 ## Migration
 
@@ -86,13 +87,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
-- [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
-- [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
-- [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
-- [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data
@@ -111,7 +112,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Spring Boot 3.x is out of open-source support — dates, impact, migration",
       "description": "Spring Boot 3.x has reached the end of its open-source support lifecycle. The 3.3.x and 3.4.x lines were explicitly marked as the end of OSS support, and 3.5.16 was announced as the last OSS release…",
       "inLanguage": "en",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "java",
@@ -142,6 +143,11 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Spring Boot 4.1 support dates",
           "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Spring Boot 3.5 support dates",
+          "url": "https://api.spring.io/projects/spring-boot/generations/3.5.x"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/java.json",
@@ -161,7 +167,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:maven/org.springframework.boot/spring-boot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:maven/>=3.0.0|\u003c4.0.0. Source: Spring Boot 3.3.13 — end of open-source support (https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/)."
+            "text": "End of support as of 2026-06-30. Affected versions: vers:maven/>=3.0.0|\u003c4.0.0. Source: Spring Boot 3.3.13 — end of open-source support (https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/)."
           }
         },
         {

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.oomphinc.composer-installers-extender.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/oomphinc/composer-installers-extender",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "oomphinc/composer-installers-extender is abandoned",
+  "summary": "Packagist marks oomphinc/composer-installers-extender as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "oomphinc/composer-installers-extender on Packagist",
+      "url": "https://packagist.org/packages/oomphinc/composer-installers-extender",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010017/https://packagist.org/packages/oomphinc/composer-installers-extender",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "oomphinc/composer-installers-extender Composer metadata",
+      "url": "https://repo.packagist.org/p2/oomphinc/composer-installers-extender.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010039/https://repo.packagist.org/p2/oomphinc/composer-installers-extender.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.minio-community-binary.end-of-support.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.minio-community-binary.end-of-support.html"
 image: "/assets/og/infrastructure.minio-community-binary.end-of-support.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.minio-community-binary.end-of-support.json"
 ---
 
@@ -33,13 +33,13 @@ MinIO says historical precompiled Community Edition releases remain available fo
 | Affected versions | `vers:semver/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.minio-community-binary.end-of-support` |
 
 ## Sources
 
-- [MinIO Community Edition: Legacy binary releases](https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases) (accessed 2026-11-28)
+- [MinIO Community Edition: Legacy binary releases](https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases) (accessed 2026-12-06)
 - [MinIO Community Edition binary release example](https://github.com/minio/minio/releases/tag/RELEASE.2025-09-07T16-13-09Z) (accessed 2026-11-28)
 
 ## Detected by
@@ -76,7 +76,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "MinIO Community Edition legacy binaries no longer receive updates — dates, impact, migration",
       "description": "MinIO says historical precompiled Community Edition releases remain available for reference and no longer receive updates. Its statement gives no binary support cutoff date.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "infrastructure",

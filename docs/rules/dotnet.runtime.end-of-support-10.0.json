@@ -14,12 +14,19 @@
     {
       "title": ".NET and .NET Core official support policy",
       "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+      "archivedAt": "2021-11-25"
+    },
+    {
+      "title": ".NET Core releases index",
+      "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+      "accessedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
+    "reviewedAt": "2026-12-06",
     "reviewer": "unreviewed"
   },
   "migration": {

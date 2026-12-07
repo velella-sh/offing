@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.maven.org.slf4j.slf4j-log4j12.relocated.html"
 canonical_url: "https://velella.sh/offing/rules/java.maven.org.slf4j.slf4j-log4j12.relocated.html"
 image: "/assets/og/java.maven.org.slf4j.slf4j-log4j12.relocated.svg"
-review_date: "2026-12-04"
-last_modified_at: "2026-12-04"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/java.maven.org.slf4j.slf4j-log4j12.relocated.json"
 ---
 
 # org.slf4j\:slf4j-log4j12 has moved to org.slf4j\:slf4j-reload4j
 
-**Deprecated.** The source gives no day. Replacement: org.slf4j\:slf4j-reload4j. Source: [org.slf4j\:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central](https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom).
+**Deprecated** as of 2024-01-02. Replacement: org.slf4j\:slf4j-reload4j. Source: [org.slf4j\:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central](https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom).
 
 Check a version:
 
@@ -31,16 +31,16 @@ The POM of org.slf4j\:slf4j-log4j12 2.1.0-alpha1 declares a relocation to org.sl
 | Ecosystem | `java` |
 | Component | `pkg:maven/org.slf4j/slf4j-log4j12` |
 | Affected versions | `vers:maven/>=2.0.13` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-01-02 |
 | Replacement | org.slf4j\:slf4j-reload4j |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-12-04 by codex-agent, drafted by the `java-2` importer |
-| Review due | 2027-06-02 (180 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent, drafted by the `java-2` importer |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `java.maven.org.slf4j.slf4j-log4j12.relocated` |
 
 ## Sources
 
-- [org.slf4j\:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central](https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom) (accessed 2026-12-04)
+- [org.slf4j\:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central](https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom) (accessed 2026-12-06)
 
 ## Migration
 
@@ -68,13 +68,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
-- [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
-- [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
-- [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
-- [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data
@@ -93,7 +93,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "org.slf4j:slf4j-log4j12 has moved to org.slf4j:slf4j-reload4j — dates, impact, migration",
       "description": "The POM of org.slf4j:slf4j-log4j12 2.1.0-alpha1 declares a relocation to org.slf4j:slf4j-reload4j.",
       "inLanguage": "en",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "java",
@@ -128,7 +128,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:maven/org.slf4j/slf4j-log4j12?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:maven/>=2.0.13. Source: org.slf4j:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central (https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom)."
+            "text": "Deprecated as of 2024-01-02. Affected versions: vers:maven/>=2.0.13. Source: org.slf4j:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central (https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom)."
           }
         },
         {

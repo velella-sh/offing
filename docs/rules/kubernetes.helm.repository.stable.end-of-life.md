@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.helm.repository.stable.end-of-life.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.helm.repository.stable.end-of-life.html"
 image: "/assets/og/kubernetes.helm.repository.stable.end-of-life.svg"
-review_date: "2026-10-26"
-last_modified_at: "2026-10-26"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.helm.repository.stable.end-of-life.json"
 ---
 
@@ -34,13 +34,13 @@ The Helm project retired the stable chart repository: on 2020-11-13 CI was disab
 | Date from the source | 2020-11-13 |
 | Replacement | The chart's new maintained repository (see Helm's stable-repo-charts-new-locations list), or adopt the chart yourself |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-10-26 by arminazimi |
-| Review due | 2027-10-26 (365 days after the last review) |
+| Reviewed | 2026-12-06 by arminazimi |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.helm.repository.stable.end-of-life` |
 
 ## Sources
 
-- [Helm Chart Repository Deprecation Update (2020-10-30)](https://helm.sh/blog/charts-repo-deprecation/) (accessed 2026-10-26)
+- [Helm Chart Repository Deprecation Update (2020-10-30)](https://helm.sh/blog/charts-repo-deprecation/) (accessed 2026-12-06)
 - [Helm community: stable repository charts — new locations](https://github.com/helm/community/blob/main/stable-repo-charts-new-locations.md) (accessed 2026-10-26)
 
 ## Migration
@@ -94,7 +94,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Helm stable chart repository is end of life — dates, impact, migration",
       "description": "The Helm project retired the stable chart repository: on 2020-11-13 CI was disabled and no further pull requests were accepted, and downloads were redirected to a read-only archive that receives no…",
       "inLanguage": "en",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "kubernetes",

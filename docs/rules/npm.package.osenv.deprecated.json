@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.osenv.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/osenv",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "osenv is deprecated",
+  "summary": "This package is no longer supported.",
+  "sources": [
+    {
+      "title": "osenv on npm",
+      "url": "https://www.npmjs.com/package/osenv",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250524204015/https://www.npmjs.com/package/osenv",
+      "archivedAt": "2025-05-24"
+    },
+    {
+      "title": "osenv registry metadata",
+      "url": "https://registry.npmjs.org/osenv",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260629130710/https://registry.npmjs.org/osenv",
+      "archivedAt": "2026-06-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

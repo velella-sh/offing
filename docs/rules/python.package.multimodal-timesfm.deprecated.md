@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.multimodal-timesfm.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.multimodal-timesfm.deprecated.html"
 image: "/assets/og/python.package.multimodal-timesfm.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.multimodal-timesfm.deprecated.json"
 ---
 
 # multimodal-timesfm is no longer maintained
 
-**Deprecated.** The source gives no day. Replacement: tsfmx. Source: [multimodal-timesfm rename notice](https://pypi.org/project/multimodal-timesfm/).
+**Deprecated** as of 2026-03-18. Replacement: tsfmx. Source: [multimodal-timesfm rename notice](https://pypi.org/project/multimodal-timesfm/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer states that multimodal-timesfm was renamed and is no longer maint
 | Ecosystem | `python` |
 | Component | `pkg:pypi/multimodal-timesfm` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-03-18 |
 | Replacement | tsfmx |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.multimodal-timesfm.deprecated` |
 
 ## Sources
 
-- [multimodal-timesfm rename notice](https://pypi.org/project/multimodal-timesfm/) (accessed 2026-10-16)
+- [multimodal-timesfm rename notice](https://pypi.org/project/multimodal-timesfm/) (accessed 2026-12-05)
+- [Published 0.6.1 deprecation notice](https://github.com/himura467/tsfmx/blob/950a8fed1a27864d233e0412d491de7f997eba9c/README.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -91,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "multimodal-timesfm is no longer maintained — dates, impact, migration",
       "description": "The maintainer states that multimodal-timesfm was renamed and is no longer maintained under that name.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -107,6 +108,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "multimodal-timesfm rename notice",
           "url": "https://pypi.org/project/multimodal-timesfm/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Published 0.6.1 deprecation notice",
+          "url": "https://github.com/himura467/tsfmx/blob/950a8fed1a27864d233e0412d491de7f997eba9c/README.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -126,7 +132,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/multimodal-timesfm?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: multimodal-timesfm rename notice (https://pypi.org/project/multimodal-timesfm/)."
+            "text": "Deprecated as of 2026-03-18. Affected versions: vers:pypi/*. Source: multimodal-timesfm rename notice (https://pypi.org/project/multimodal-timesfm/)."
           }
         },
         {

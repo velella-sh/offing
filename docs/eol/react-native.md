@@ -1,13 +1,13 @@
 ---
 title: "Is React Native end of life? — versions, dates, sources"
-description: "React Native has releases that are out of support. React Native 0.77 through 0.84 are unsupported. The source gives no day."
+description: "React Native has releases that are out of support. React Native 0.77 through 0.84 are unsupported as of 2026-08-11."
 permalink: "/eol/react-native.html"
 canonical_url: "https://velella.sh/offing/eol/react-native.html"
 ---
 
 # Is React Native end of life?
 
-**React Native has releases that are out of support.** React Native 0.77 through 0.84 are unsupported. The source gives no day. This page lists 1 reviewed lifecycle rule for `pkg:npm/react-native`, with the status, date, and source for each.
+**React Native has releases that are out of support.** React Native 0.77 through 0.84 are unsupported as of 2026-08-11. This page lists 2 reviewed lifecycle rules for `pkg:npm/react-native`, with the status, date, and source for each.
 
 Check a version:
 
@@ -19,7 +19,8 @@ offing check pkg:npm/react-native
 
 | Rule | Status | Date | Affected versions | Sources |
 | --- | --- | --- | --- | --- |
-| [React Native 0.77 through 0.84 are unsupported](../rules/npm.package.react-native.0.77-to-0.84.end-of-support.html) | End of support | The source gives no day | `vers:npm/>=0.77.0-0\|<0.85.0-0` | [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md), [React Native releases overview](https://reactnative.dev/releases/overview), [React Native upgrading guide](https://reactnative.dev/docs/upgrading), [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) |
+| [React Native 0.77 through 0.84 are unsupported](../rules/npm.package.react-native.0.77-to-0.84.end-of-support.html) | End of support | 2026-08-11 | `vers:npm/>=0.77.0-0\|<0.85.0-0` | [React Native Releases Working Group support policy](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md), [React Native releases overview](https://reactnative.dev/releases/overview), [React Native upgrading guide](https://reactnative.dev/docs/upgrading), [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/), [React Native 0.87 release announces end of support for 0.84](https://reactnative.dev/blog/2026/08/11/react-native-0.87) |
+| [react-native majors 1000 are deprecated](../rules/npm.package.react-native.major-1000.deprecated.html) | Deprecated | The source gives no day | `vers:npm/>=1000.0.0\|<1001.0.0-0` | [react-native on npm](https://www.npmjs.com/package/react-native), [react-native registry metadata](https://registry.npmjs.org/react-native) |
 
 ## Data
 
@@ -37,7 +38,7 @@ This page is generated from the lifecycle registry (`registry/`), not written by
       "name": "Is React Native end of life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "React Native has releases that are out of support. React Native 0.77 through 0.84 are unsupported. The source gives no day. This page lists 1 reviewed lifecycle rule for pkg:npm/react-native, with the status, date, and source for each."
+        "text": "React Native has releases that are out of support. React Native 0.77 through 0.84 are unsupported as of 2026-08-11. This page lists 2 reviewed lifecycle rules for pkg:npm/react-native, with the status, date, and source for each."
       }
     },
     {

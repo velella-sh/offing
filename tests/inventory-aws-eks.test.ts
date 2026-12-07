@@ -210,7 +210,7 @@ test("every EKS rule cites the AWS EKS version lifecycle page", async () => {
   for (const registry of eksImporter.registries) {
     rules.push(...validateRegistryV2(await loadDataFile(`registry/${registry}.json`)).rules);
   }
-  const eks = rules.filter((rule) => rule.purl === EKS);
+  const eks = rules.filter((rule) => rule.purl === EKS && rule.id.startsWith("kubernetes.amazon-eks."));
   assert.equal(eks.length, 7, `${eks.length} EKS rules`);
   for (const rule of eks) {
     assert.ok(

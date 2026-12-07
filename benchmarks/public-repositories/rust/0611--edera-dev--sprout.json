@@ -13,6 +13,46 @@
         "url": "https://www.rust-lang.org/policies/security",
         "note": "At 45e8dcf597a17181d323250ff96b3f42e96d990b, rust-toolchain.toml:2 reads `channel = \"1.99.1\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "hack/dev/boot/Dockerfile",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 45e8dcf597a17181d323250ff96b3f42e96d990b, hack/dev/boot/Dockerfile:1 reads \"FROM --platform=$BUILDPLATFORM debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c AS build\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "hack/dev/kernel/Dockerfile",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 45e8dcf597a17181d323250ff96b3f42e96d990b, hack/dev/kernel/Dockerfile:4 reads \"FROM --platform=$BUILDPLATFORM debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c AS buildenv\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "hack/dev/utils/Dockerfile.copy-direct",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 45e8dcf597a17181d323250ff96b3f42e96d990b, hack/dev/utils/Dockerfile.copy-direct:1 reads \"FROM --platform=$BUILDPLATFORM debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "hack/dev/utils/Dockerfile.copy-polyfill",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 45e8dcf597a17181d323250ff96b3f42e96d990b, hack/dev/utils/Dockerfile.copy-polyfill:3 reads \"FROM --platform=$BUILDPLATFORM debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c AS final\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

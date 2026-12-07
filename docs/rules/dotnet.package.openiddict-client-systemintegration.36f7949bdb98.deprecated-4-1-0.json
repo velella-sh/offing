@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.openiddict-client-systemintegration.36f7949bdb98.deprecated-4-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenIddict.Client.SystemIntegration",
+  "affectedVersions": "vers:nuget/>=4.1.0|<=5.7.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenIddict.Client.SystemIntegration is deprecated on NuGet",
+  "summary": "NuGet marks 21 listed stable version(s) of OpenIddict.Client.SystemIntegration as deprecated (reasons: Other). The publisher's message: \"This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/.\"",
+  "replacement": "OpenIddict.Client.SystemIntegration",
+  "sources": [
+    {
+      "title": "OpenIddict.Client.SystemIntegration NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict.client.systemintegration/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openiddict.client.systemintegration.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

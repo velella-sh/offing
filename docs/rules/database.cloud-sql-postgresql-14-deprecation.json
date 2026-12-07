@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.cloud-sql-postgresql-14-deprecation",
+  "ecosystem": "database",
+  "purl": "pkg:generic/google-cloud-sql-postgresql",
+  "affectedVersions": "vers:semver/>=14.0.0|<15.0.0",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "Cloud SQL PostgreSQL 14 deprecation",
+  "summary": "Google lists February 1, 2030 in the deprecation column for Cloud SQL PostgreSQL 14.",
+  "deadline": "2030-02-01",
+  "sources": [
+    {
+      "title": "Cloud SQL database version policies",
+      "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+      "archivedAt": "2025-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

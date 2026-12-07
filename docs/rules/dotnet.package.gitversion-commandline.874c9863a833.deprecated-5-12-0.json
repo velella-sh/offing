@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.gitversion-commandline.874c9863a833.deprecated-5-12-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/GitVersion.CommandLine",
+  "affectedVersions": "vers:nuget/5.12.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "GitVersion.CommandLine is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of GitVersion.CommandLine as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "GitVersion.CommandLine NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/gitversion.commandline/page/5.10.0/6.0.0-alpha.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/gitversion.commandline.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

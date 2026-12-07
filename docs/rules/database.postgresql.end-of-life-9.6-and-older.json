@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.postgresql.end-of-life-9.6-and-older",
+  "ecosystem": "database",
+  "purl": "pkg:generic/postgresql",
+  "affectedVersions": "vers:semver/>=6.3.0|<10.0.0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life",
+  "summary": "The PostgreSQL versioning policy lists a final release (EOL) date for each major version from 6.3 through 9.6; the latest of these is 2021-11-11 for 9.6. Each line's own date is in x-release-line-deadlines.",
+  "replacement": "A supported PostgreSQL major version",
+  "deadline": "2021-11-11",
+  "sources": [
+    {
+      "title": "PostgreSQL versioning policy",
+      "url": "https://www.postgresql.org/support/versioning/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-11-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

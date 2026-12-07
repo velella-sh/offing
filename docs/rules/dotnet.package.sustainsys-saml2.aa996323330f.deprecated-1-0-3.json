@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sustainsys-saml2.aa996323330f.deprecated-1-0-3",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Sustainsys.Saml2",
+  "affectedVersions": "vers:nuget/>=1.0.3|<=1.0.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Sustainsys.Saml2 is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Sustainsys.Saml2 as deprecated (reasons: Other). The publisher's message: \"The 1.x versions will reach end of life in March 2027 and no longer receive security updates after that. We recommend to upgrade to 2.x versions, which are supported. The 1.x packages are marked deprecated to give warnings about the upcoming end of life.\"",
+  "replacement": "Sustainsys.Saml2",
+  "sources": [
+    {
+      "title": "Sustainsys.Saml2 NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sustainsys.saml2/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sustainsys.saml2.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

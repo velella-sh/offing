@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.sentry.cli.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40sentry/cli",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@sentry/cli majors 1–2 are deprecated",
+  "summary": "Use the sentry package instead.",
+  "sources": [
+    {
+      "title": "@sentry/cli on npm",
+      "url": "https://www.npmjs.com/package/@sentry/cli",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423194511/https://www.npmjs.com/package/@sentry/cli",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@sentry/cli registry metadata",
+      "url": "https://registry.npmjs.org/@sentry%2fcli",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

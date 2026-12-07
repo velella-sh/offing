@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.actions.upload-release-asset",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/upload-release-asset",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "actions/upload-release-asset is archived",
+  "summary": "The owner archived the GitHub Action repository actions/upload-release-asset. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: actions/upload-release-asset",
+      "url": "https://github.com/actions/upload-release-asset",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+      "archivedAt": "2026-04-20"
+    },
+    {
+      "title": "GitHub archived flag: actions/upload-release-asset",
+      "url": "https://api.github.com/repos/actions/upload-release-asset",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Owner README naming the successor",
+      "url": "https://github.com/actions/upload-release-asset#readme",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+      "archivedAt": "2026-04-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ziggycreatures-fusioncache-serialization-systemtextjson.36e9163a307d.deprecated-0-25-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/ZiggyCreatures.FusionCache.Serialization.SystemTextJson",
+  "affectedVersions": "vers:nuget/0.25.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ZiggyCreatures.FusionCache.Serialization.SystemTextJson is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Serialization.SystemTextJson as deprecated (reasons: Other). The publisher's message: \"Superseded by v0.26.0, please update.\"",
+  "replacement": "ZiggyCreatures.FusionCache.Serialization.SystemTextJson",
+  "sources": [
+    {
+      "title": "ZiggyCreatures.FusionCache.Serialization.SystemTextJson NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ziggycreatures.fusioncache.serialization.systemtextjson/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ziggycreatures.fusioncache.serialization.systemtextjson.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -13,22 +13,22 @@
     {
       "title": "natives package deprecation notice",
       "url": "https://www.npmjs.com/package/natives",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/natives",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20241005000716/https://www.npmjs.com/package/natives",
+      "archivedAt": "2024-10-05"
     },
     {
       "title": "natives registry metadata",
       "url": "https://registry.npmjs.org/natives/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/natives/latest",
       "archivedAt": "2026-10-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

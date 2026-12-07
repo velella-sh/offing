@@ -3,5 +3,26 @@
   "commit": "9f3a44cdcf36664b206936de28d2e598af1f7c13",
   "ecosystem": "rust",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release-by-label-linux.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 9f3a44cdcf36664b206936de28d2e598af1f7c13, .github/workflows/release-by-label-linux.yml:80 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release-by-label.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 9f3a44cdcf36664b206936de28d2e598af1f7c13, .github/workflows/release-by-label.yml:81 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    }
+  ]
 }

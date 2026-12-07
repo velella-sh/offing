@@ -73,6 +73,8 @@ The `elixir` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Same ecosystem
 
+- [Erlang/OTP 23 no longer receives security updates](elixir.erlang.eol-23.html)
+- [Erlang/OTP 24 no longer receives security updates](elixir.erlang.eol-24.html)
 - [Erlang/OTP 25 no longer receives security updates](elixir.erlang.eol-25.html)
 - [Erlang/OTP 26 no longer receives security updates](elixir.erlang.eol-26.html)
 - [fennec is retired on Hex](elixir.package.fennec.retired.html)

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.pytest-runner.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.pytest-runner.deprecated.html"
 image: "/assets/og/python.package.pytest-runner.deprecated.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.pytest-runner.deprecated.json"
 ---
 
 # pytest-runner is deprecated
 
-**Deprecated.** The source gives no day. Replacement: tox, nox, or direct pytest invocation. Source: [pytest-runner deprecation notice](https://pypi.org/project/pytest-runner/).
+**Deprecated** as of 2019-10-26. Replacement: tox, nox, or direct pytest invocation. Source: [pytest-runner deprecation notice](https://pypi.org/project/pytest-runner/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer warns that pytest-runner depends on deprecated Setuptools feature
 | Ecosystem | `python` |
 | Component | `pkg:pypi/pytest-runner` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2019-10-26 |
 | Replacement | tox, nox, or direct pytest invocation |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.pytest-runner.deprecated` |
 
 ## Sources
 
-- [pytest-runner deprecation notice](https://pypi.org/project/pytest-runner/) (accessed 2026-11-28)
+- [pytest-runner deprecation notice](https://pypi.org/project/pytest-runner/) (accessed 2026-12-05)
+- [pytest-runner changelog: 5.2 project deprecation](https://github.com/pytest-dev/pytest-runner/blob/main/CHANGES.rst) (accessed 2026-12-05)
 
 ## Migration
 
@@ -91,7 +92,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "pytest-runner is deprecated — dates, impact, migration",
       "description": "The maintainer warns that pytest-runner depends on deprecated Setuptools features and can bypass pip security mechanisms.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
         "python",
@@ -107,6 +108,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "pytest-runner deprecation notice",
           "url": "https://pypi.org/project/pytest-runner/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "pytest-runner changelog: 5.2 project deprecation",
+          "url": "https://github.com/pytest-dev/pytest-runner/blob/main/CHANGES.rst"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -126,7 +132,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/pytest-runner?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: pytest-runner deprecation notice (https://pypi.org/project/pytest-runner/)."
+            "text": "Deprecated as of 2019-10-26. Affected versions: vers:pypi/*. Source: pytest-runner deprecation notice (https://pypi.org/project/pytest-runner/)."
           }
         },
         {

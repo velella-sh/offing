@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.poetry-version-plugin.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.poetry-version-plugin.deprecated.html"
 image: "/assets/og/python.package.poetry-version-plugin.deprecated.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.poetry-version-plugin.deprecated.json"
 ---
 
 # poetry-version-plugin is deprecated
 
-**Deprecated.** The source gives no day. Replacement: uv, PDM, Hatch, or poetry-dynamic-versioning. Source: [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/).
+**Deprecated** as of 2024-09-08. Replacement: uv, PDM, Hatch, or poetry-dynamic-versioning. Source: [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer states that poetry-version-plugin is deprecated and recommends mi
 | Ecosystem | `python` |
 | Component | `pkg:pypi/poetry-version-plugin` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-09-08 |
 | Replacement | uv, PDM, Hatch, or poetry-dynamic-versioning |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.poetry-version-plugin.deprecated` |
 
 ## Sources
 
-- [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/) (accessed 2026-11-28)
+- [poetry-version-plugin deprecation notice](https://pypi.org/project/poetry-version-plugin/) (accessed 2026-12-06)
+- [Published 0.2.1 deprecation notice](https://pypi.org/project/poetry-version-plugin/0.2.1/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "poetry-version-plugin is deprecated — dates, impact, migration",
       "description": "The maintainer states that poetry-version-plugin is deprecated and recommends migrating to other project and versioning tools.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -106,6 +107,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "poetry-version-plugin deprecation notice",
           "url": "https://pypi.org/project/poetry-version-plugin/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Published 0.2.1 deprecation notice",
+          "url": "https://pypi.org/project/poetry-version-plugin/0.2.1/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +131,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/poetry-version-plugin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: poetry-version-plugin deprecation notice (https://pypi.org/project/poetry-version-plugin/)."
+            "text": "Deprecated as of 2024-09-08. Affected versions: vers:pypi/*. Source: poetry-version-plugin deprecation notice (https://pypi.org/project/poetry-version-plugin/)."
           }
         },
         {

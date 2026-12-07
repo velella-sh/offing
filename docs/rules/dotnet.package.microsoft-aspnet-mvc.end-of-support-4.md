@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html"
 image: "/assets/og/dotnet.package.microsoft-aspnet-mvc.end-of-support-4.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dotnet.package.microsoft-aspnet-mvc.end-of-support-4.json"
 ---
 
@@ -33,13 +33,13 @@ The official ASP.NET support policy lists 2019-07-01 as the end of support for A
 | Affected versions | `vers:nuget/>=4.0.0\|<5.0.0-0` |
 | Date from the source | 2019-07-01 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-03-02 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnet-mvc.end-of-support-4` |
 
 ## Sources
 
-- [ASP.NET official support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) (accessed 2026-12-02)
+- [ASP.NET official support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) (accessed 2026-12-06)
 - [Microsoft.AspNet.Mvc 4.0.20710 on the NuGet Gallery](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) (accessed 2026-12-02)
 
 ## Detected by
@@ -52,12 +52,12 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 - [BinaryFormatter serialization methods are obsolete](dotnet.api.binaryformatter.deprecated.html)
 - [The in-box BinaryFormatter implementation is removed](dotnet.api.binaryformatter.removed.html)
-- [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
-- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
-- [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
 
 
 ## Data
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft ASP.NET MVC 4 reached end of support — dates, impact, migration",
       "description": "The official ASP.NET support policy lists 2019-07-01 as the end of support for ASP.NET MVC 4. The NuGet Gallery publishes the MVC 4 runtime assemblies under Microsoft.AspNet.Mvc.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "dotnet",

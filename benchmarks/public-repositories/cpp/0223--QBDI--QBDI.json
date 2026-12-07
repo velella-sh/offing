@@ -819,6 +819,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, .github/workflows/python_windows.yml:12 reads `python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "docker/ci_linux/Dockerfile",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 3318580550215a0c7a64e9c2476e02eb5fc55f14, docker/ci_linux/Dockerfile:3 reads \"FROM $DOCKER_IMG\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

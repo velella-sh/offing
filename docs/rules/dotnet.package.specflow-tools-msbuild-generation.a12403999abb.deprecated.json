@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.specflow-tools-msbuild-generation.a12403999abb.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SpecFlow.Tools.MsBuild.Generation",
+  "affectedVersions": "vers:nuget/>=2.3.0|<=3.9.74",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SpecFlow.Tools.MsBuild.Generation is deprecated on NuGet",
+  "summary": "NuGet marks 45 listed stable version(s) of SpecFlow.Tools.MsBuild.Generation as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "SpecFlow.Tools.MsBuild.Generation NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/specflow.tools.msbuild.generation/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/specflow.tools.msbuild.generation.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

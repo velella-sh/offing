@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.linux-cip.slts-eol-5.10.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.linux-cip.slts-eol-5.10.html"
 image: "/assets/og/infrastructure.linux-cip.slts-eol-5.10.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.linux-cip.slts-eol-5.10.json"
 ---
 
@@ -33,14 +33,14 @@ The Civil Infrastructure Platform projects end of its 5.10 SLTS line in January 
 | Affected versions | `vers:semver/>=5.10.0-0\|<5.11.0-0` |
 | Date from the source | 2031-01-31 |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.linux-cip.slts-eol-5.10` |
 
 ## Sources
 
 - [Civil Infrastructure Platform: Kernel maintainership](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership) (accessed 2026-11-28)
-- [Civil Infrastructure Platform: CIP kernel schedule](https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml) (accessed 2026-11-28)
+- [Civil Infrastructure Platform: CIP kernel schedule](https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -83,7 +83,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "CIP Linux 5.10 SLTS projected end of life — dates, impact, migration",
       "description": "The Civil Infrastructure Platform projects end of its 5.10 SLTS line in January 2031. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "infrastructure",

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.pytest-forked.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/pytest-forked",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "pytest-forked is deprecated on PyPI",
+  "summary": "PyPI lists pytest-forked 1.7.5 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "pytest-forked latest release metadata",
+      "url": "https://pypi.org/pypi/pytest-forked/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260625232514/https://pypi.org/pypi/pytest-forked/json",
+      "archivedAt": "2026-06-25"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

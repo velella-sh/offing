@@ -292,6 +292,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 2e218d10984e9919f0296931d92ea851c6a6faf5, .github/workflows/sdist.yml:31 reads `python-version: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.brotlipy.archived",
+      "path": "requirements-dev.txt",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/simple/brotlipy/",
+        "note": "At 2e218d10984e9919f0296931d92ea851c6a6faf5, requirements-dev.txt:16 reads \"brotlipy\". Ebb 0.2.2: brotlipy is archived on PyPI."
+      }
     }
   ]
 }

@@ -184,6 +184,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 2462cf6afbf7bb18f425fbc0634bcabd8babfc14, .github/workflows/rust.yml:181 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "friendshipper/server/Dockerfile",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 2462cf6afbf7bb18f425fbc0634bcabd8babfc14, friendshipper/server/Dockerfile:11 reads \"FROM debian:trixie AS runner\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

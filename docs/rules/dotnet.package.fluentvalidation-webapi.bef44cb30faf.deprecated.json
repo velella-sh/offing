@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.fluentvalidation-webapi.bef44cb30faf.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/FluentValidation.WebAPI",
+  "affectedVersions": "vers:nuget/>=5.1.0|<=8.6.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "FluentValidation.WebAPI is deprecated on NuGet",
+  "summary": "NuGet marks 45 listed stable version(s) of FluentValidation.WebAPI as deprecated (reasons: Legacy). The publisher's message: \"FluentValidation no longer supports WebApi 2.\"",
+  "sources": [
+    {
+      "title": "FluentValidation.WebAPI NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.webapi/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fluentvalidation.webapi.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

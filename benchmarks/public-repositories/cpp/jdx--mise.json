@@ -23,6 +23,26 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At f70c2d93e5baf4480af0286fa44a1e30ac3322a6, .github/workflows/npm-publish.yml:82 reads `node-version: \"26.x\"`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "docs/.vitepress/showreel-capture/Dockerfile",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At f70c2d93e5baf4480af0286fa44a1e30ac3322a6, docs/.vitepress/showreel-capture/Dockerfile:20 reads \"FROM debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a AS machine1\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": "packaging/debian/Dockerfile",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At f70c2d93e5baf4480af0286fa44a1e30ac3322a6, packaging/debian/Dockerfile:10 reads \"FROM debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a\". Ebb 0.2.2: Debian 13 image long-term support ends on 2030-06-30 (deadline 2030-06-30)."
+      }
     }
   ]
 }

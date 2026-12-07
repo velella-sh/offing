@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.azure-database-postgresql.13.0.0.extended",
+  "ecosystem": "database",
+  "purl": "pkg:generic/azure-database-postgresql",
+  "affectedVersions": "vers:semver/>=13.0.0|<14.0.0",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Azure Database for PostgreSQL flexible server 13 reaches the end of extended support",
+  "summary": "Azure Database for PostgreSQL flexible server lists 2028-11-12 as the extended support boundary for 13.",
+  "deadline": "2028-11-12",
+  "sources": [
+    {
+      "title": "Azure Database for PostgreSQL flexible server calendar, 13: extended support",
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+      "archivedAt": "2026-07-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

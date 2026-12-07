@@ -888,6 +888,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, .github/workflows/ai-review.yml:279 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "requirements-docs.txt",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, requirements-docs.txt:4 reads \"mkdocs-material==9.5.43\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-testing-extensions-vstestbridge.c156f76a206f.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Testing.Extensions.VSTestBridge",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=2.5.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Testing.Extensions.VSTestBridge is deprecated on NuGet",
+  "summary": "NuGet marks 48 listed stable version(s) of Microsoft.Testing.Extensions.VSTestBridge as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Microsoft.Testing.Extensions.VSTestBridge NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.testing.extensions.vstestbridge/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.testing.extensions.vstestbridge.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

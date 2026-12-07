@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.please-upgrade-node.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/please-upgrade-node",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "please-upgrade-node majors 1–2 are deprecated",
+  "summary": "critical bug with Node 10+ fixed in v3.0.2, please upgrade",
+  "sources": [
+    {
+      "title": "please-upgrade-node on npm",
+      "url": "https://www.npmjs.com/package/please-upgrade-node",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250704015732/https://www.npmjs.com/package/please-upgrade-node",
+      "archivedAt": "2025-07-04"
+    },
+    {
+      "title": "please-upgrade-node registry metadata",
+      "url": "https://registry.npmjs.org/please-upgrade-node",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230401061826/https://registry.npmjs.org/please-upgrade-node",
+      "archivedAt": "2023-04-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

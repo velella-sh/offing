@@ -57,6 +57,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:51 at this commit: `\"node-sass\": \"4.14.1\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.html-webpack-plugin.major-0.deprecated",
+      "path": "package.json",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/html-webpack-plugin",
+        "note": "At ae49a2afd6ee03d82ee688b6d1c5ad8b5d1936fb, package.json:44 reads \"\\\"html-webpack-plugin\\\": \\\"2.29.0\\\",\". Ebb 0.2.2: html-webpack-plugin majors 0–3 are deprecated."
+      }
     }
   ]
 }

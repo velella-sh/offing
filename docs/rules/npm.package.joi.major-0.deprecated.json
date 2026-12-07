@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.joi.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/joi",
+  "affectedVersions": "vers:npm/<15.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "joi majors 0–14 are deprecated",
+  "summary": "This module has moved and is now available at @hapi/joi. Please update your dependencies as this version is no longer maintained an may contain bugs and security issues.",
+  "sources": [
+    {
+      "title": "joi on npm",
+      "url": "https://www.npmjs.com/package/joi",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250821174122/https://www.npmjs.com/package/joi",
+      "archivedAt": "2025-08-21"
+    },
+    {
+      "title": "joi registry metadata",
+      "url": "https://registry.npmjs.org/joi",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250827020857/https://registry.npmjs.org/joi",
+      "archivedAt": "2025-08-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

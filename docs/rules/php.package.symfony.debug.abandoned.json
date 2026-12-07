@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.debug.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/debug",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/debug is abandoned",
+  "summary": "Packagist marks symfony/debug as abandoned and no longer maintained, and the author suggests using symfony/error-handler instead.",
+  "replacement": "symfony/error-handler",
+  "sources": [
+    {
+      "title": "symfony/debug on Packagist",
+      "url": "https://packagist.org/packages/symfony/debug",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260518004452/https://packagist.org/packages/symfony/debug",
+      "archivedAt": "2026-05-18"
+    },
+    {
+      "title": "symfony/debug Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/debug.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261018060640/https://repo.packagist.org/p2/symfony/debug.json",
+      "archivedAt": "2026-10-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

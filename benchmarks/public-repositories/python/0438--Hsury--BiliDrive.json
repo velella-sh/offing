@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read setup.py:50 at this commit: python_requires=\">=3.6\"; the floor still admits release lines 3.7-3.9, all past end of life (https://devguide.python.org/versions/)."
       }
+    },
+    {
+      "ruleId": "python.package.rsa.archived",
+      "path": "requirements.txt",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/rsa/",
+        "note": "At a00799051d801b639910752b2347042e0e24d60e, requirements.txt:2 reads \"rsa\". Ebb 0.2.2: rsa is archived on PyPI."
+      }
     }
   ]
 }

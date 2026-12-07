@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-unicode-property-regex.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-unicode-property-regex",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-unicode-property-regex is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-unicode-property-regex instead.",
+  "replacement": "@babel/plugin-transform-unicode-property-regex",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-unicode-property-regex on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-unicode-property-regex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20220926161339/https://www.npmjs.com/package/@babel/plugin-proposal-unicode-property-regex",
+      "archivedAt": "2022-09-26"
+    },
+    {
+      "title": "@babel/plugin-proposal-unicode-property-regex registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-unicode-property-regex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230514191254/https://registry.npmjs.org/@babel%2fplugin-proposal-unicode-property-regex",
+      "archivedAt": "2023-05-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

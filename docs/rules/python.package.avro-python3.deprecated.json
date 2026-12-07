@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.avro-python3.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/avro-python3",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "avro-python3 is deprecated on PyPI",
+  "summary": "PyPI lists avro-python3 1.10.2 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "avro-python3 on PyPI",
+      "url": "https://pypi.org/project/avro-python3/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260710133211id_/https://pypi.org/project/avro-python3/",
+      "archivedAt": "2026-07-10"
+    },
+    {
+      "title": "avro-python3 latest release metadata",
+      "url": "https://pypi.org/pypi/avro-python3/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260704185646id_/https://pypi.org/pypi/avro-python3/json",
+      "archivedAt": "2026-07-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

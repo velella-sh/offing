@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-json-strings.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-json-strings",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-json-strings is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-json-strings instead.",
+  "replacement": "@babel/plugin-transform-json-strings",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-json-strings on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-json-strings",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250420055359/https://www.npmjs.com/package/@babel/plugin-proposal-json-strings",
+      "archivedAt": "2025-04-20"
+    },
+    {
+      "title": "@babel/plugin-proposal-json-strings registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-json-strings",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230331230906/https://registry.npmjs.org/@babel%2fplugin-proposal-json-strings",
+      "archivedAt": "2023-03-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

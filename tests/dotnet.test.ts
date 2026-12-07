@@ -193,6 +193,7 @@ test("dynamic and .NET Framework targets are listed as unclassified with their l
     [
       ["Dynamic.csproj", 5, "$(Tfm)"],
       ["Dynamic.csproj", 11, "$(StorageVersion)"],
+      ["Dynamic.csproj", 12, "5.*"],
       ["Targets.csproj", 4, "net48"],
     ],
   );

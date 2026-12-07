@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-5-2-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.IdentityModel.Xml",
+  "affectedVersions": "vers:nuget/>=5.2.1|<=5.6.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.IdentityModel.Xml is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of Microsoft.IdentityModel.Xml as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
+  "replacement": "Microsoft.IdentityModel.Xml",
+  "sources": [
+    {
+      "title": "Microsoft.IdentityModel.Xml NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.xml/page/5.2.0-preview1-408290725/6.33.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identitymodel.xml.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

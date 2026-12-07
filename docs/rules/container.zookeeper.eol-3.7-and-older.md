@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/container.zookeeper.eol-3.7-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.zookeeper.eol-3.7-and-older.html"
 image: "/assets/og/container.zookeeper.eol-3.7-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.zookeeper.eol-3.7-and-older.json"
 ---
 
 # Apache ZooKeeper image release lines 3.7 and older are end-of-life
 
-**End of life** as of 2024-01-19. Replacement: A zookeeper image on a supported release line. Source: [Apache ZooKeeper release policy (vendor)](https://zookeeper.apache.org/releases/).
+**End of life** as of 2024-02-02. Replacement: A zookeeper image on a supported release line. Source: [Apache ZooKeeper end-of-life announcements](https://zookeeper.apache.org/news/).
 
 Check a version:
 
@@ -31,16 +31,16 @@ These Apache ZooKeeper release lines no longer receive fixes from the vendor.
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/zookeeper` |
 | Affected versions | `vers:semver/<3.8.0` |
-| Date from the source | 2024-01-19 |
+| Date from the source | 2024-02-02 |
 | Replacement | A zookeeper image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.zookeeper.eol-3.7-and-older` |
 
 ## Sources
 
-- [Apache ZooKeeper release policy (vendor)](https://zookeeper.apache.org/releases/) (accessed 2026-11-28)
+- [Apache ZooKeeper end-of-life announcements](https://zookeeper.apache.org/news/) (accessed 2026-12-05)
 - [Docker Official Image tags for zookeeper](https://github.com/docker-library/official-images/blob/master/library/zookeeper) (accessed 2026-11-28)
 
 ## Migration
@@ -94,7 +94,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Apache ZooKeeper image release lines 3.7 and older are end-of-life — dates, impact, migration",
       "description": "These Apache ZooKeeper release lines no longer receive fixes from the vendor.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -108,8 +108,8 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Apache ZooKeeper release policy (vendor)",
-          "url": "https://zookeeper.apache.org/releases/"
+          "name": "Apache ZooKeeper end-of-life announcements",
+          "url": "https://zookeeper.apache.org/news/"
         },
         {
           "@type": "CreativeWork",
@@ -134,7 +134,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/zookeeper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2024-01-19. Affected versions: vers:semver/\u003c3.8.0. Source: Apache ZooKeeper release policy (vendor) (https://zookeeper.apache.org/releases/)."
+            "text": "End of life as of 2024-02-02. Affected versions: vers:semver/\u003c3.8.0. Source: Apache ZooKeeper end-of-life announcements (https://zookeeper.apache.org/news/)."
           }
         },
         {

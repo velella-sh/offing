@@ -3,5 +3,16 @@
   "commit": "4049ee43af2613c62252f42b13addd737adf6420",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.jquery.major-1.deprecated",
+      "path": "package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/jquery",
+        "note": "At 4049ee43af2613c62252f42b13addd737adf6420, package.json:18 reads \"\\\"jquery\\\": \\\"x.*\\\"\". Ebb 0.2.2: jquery majors 1–2 are deprecated."
+      }
+    }
+  ]
 }

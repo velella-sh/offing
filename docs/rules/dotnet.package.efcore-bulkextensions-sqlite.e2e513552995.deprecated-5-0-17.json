@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.efcore-bulkextensions-sqlite.e2e513552995.deprecated-5-0-17",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/EFCore.BulkExtensions.Sqlite",
+  "affectedVersions": "vers:nuget/5.0.17",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "EFCore.BulkExtensions.Sqlite is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of EFCore.BulkExtensions.Sqlite as deprecated (reasons: Legacy). The publisher's message: \"This was a first version of \"@jerome.liger quick fix\". Ownership of this package has now been given back to Boris Djurdjevic (@borisdj) that is the official owner/maintainer of EFCore.BulkExtensions.\"",
+  "sources": [
+    {
+      "title": "EFCore.BulkExtensions.Sqlite NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/efcore.bulkextensions.sqlite/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/efcore.bulkextensions.sqlite.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

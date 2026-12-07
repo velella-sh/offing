@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.mysql-data-entityframeworkcore.67b4ddb91942.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/MySql.Data.EntityFrameworkCore",
+  "affectedVersions": "vers:nuget/>=6.10.7|<=8.0.22",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "MySql.Data.EntityFrameworkCore is deprecated on NuGet",
+  "summary": "NuGet marks 14 listed stable version(s) of MySql.Data.EntityFrameworkCore as deprecated (reasons: Other). The publisher's message: \"This package have been renamed to the suggested alternative, MySql.EntityFrameworkCore.\"",
+  "replacement": "MySql.EntityFrameworkCore",
+  "sources": [
+    {
+      "title": "MySql.Data.EntityFrameworkCore NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/mysql.data.entityframeworkcore/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/mysql.data.entityframeworkcore.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ibm.sarama.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ibm/sarama",
+  "affectedVersions": "vers:golang/>=v1.24.1|<=v1.25.0|>=v1.26.0|<=v1.26.1|>=v1.31.0|<=v1.31.1|v1.32.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/IBM/sarama versions retracted by its author",
+  "summary": "v1.32.0: producer hangs on retry https://github.com/IBM/sarama/issues/2150. v1.31.0 through v1.31.1: producer deadlock https://github.com/IBM/sarama/issues/2129. v1.26.0 through v1.26.1: consumer fetch session allocation https://github.com/IBM/sarama/pull/1644. v1.24.1 through v1.25.0: consumer group metadata reqs https://github.com/IBM/sarama/issues/1544.",
+  "sources": [
+    {
+      "title": "github.com/IBM/sarama v1.62.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/IBM/sarama/3c1a067f90bbe4a33f891bb129f00aeb3ce099ca/go.mod",
+      "archivedAt": "2026-11-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

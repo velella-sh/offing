@@ -158,6 +158,106 @@
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
         "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider/DotnetSpider.csproj:6 reads `<TargetFramework>net10.0</TargetFramework>`. .NET 10 reaches end of support on 2028-11-14 (deadline 2028-11-14)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-newtonsoftjson.f75ab2e00b47.deprecated-5-0-0",
+      "path": "src/DotnetSpider.Portal/DotnetSpider.Portal.csproj",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.newtonsoftjson/page/3.0.0-preview-19075-0444/5.0.5.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:24 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.NewtonsoftJson\\\" Version=\\\"5.0.6\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.NewtonsoftJson is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-razor-runtimecompilation.c936d194ee90.deprecated",
+      "path": "src/DotnetSpider.Portal/DotnetSpider.Portal.csproj",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.razor.runtimecompilation/page/3.0.0-preview3-19153-02/5.0.6.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:23 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation\\\" Version=\\\"5.0.6\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.pomelo-entityframeworkcore-mysql.4a0ceea85b7a.deprecated-1-0-0",
+      "path": "src/DotnetSpider.Portal/DotnetSpider.Portal.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/pomelo.entityframeworkcore.mysql/page/1.0.0-prerelease-20160722/1.1.1-prerelease-10021.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:14 reads \"<PackageReference Include=\\\"Pomelo.EntityFrameworkCore.MySql\\\" Version=\\\"5.0.0\\\" />\". Ebb 0.2.2: Pomelo.EntityFrameworkCore.MySql is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/DotnetSpider.Agent/DotnetSpider.Agent.csproj",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Agent/DotnetSpider.Agent.csproj:25 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/DotnetSpider.AgentCenter/DotnetSpider.AgentCenter.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.AgentCenter/DotnetSpider.AgentCenter.csproj:14 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/DotnetSpider.Portal/DotnetSpider.Portal.csproj",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:19 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/DotnetSpider.Sample/DotnetSpider.Sample.csproj",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Sample/DotnetSpider.Sample.csproj:19 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.serilog-sinks-rollingfile.2bcbcbc3184f.deprecated",
+      "path": "src/DotnetSpider.Spiders/DotnetSpider.Spiders.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.rollingfile/index.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Spiders/DotnetSpider.Spiders.csproj:17 reads \"<PackageReference Include=\\\"Serilog.Sinks.RollingFile\\\" Version=\\\"3.3.0\\\" />\". Ebb 0.2.2: Serilog.Sinks.RollingFile is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.system-text-json.98f20d83bd44.deprecated-5-0-0",
+      "path": "src/DotnetSpider.Portal/DotnetSpider.Portal.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/page/5.0.0-rc.2.20475.5/9.0.0-preview.7.24405.7.json",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Portal/DotnetSpider.Portal.csproj:22 reads \"<PackageReference Include=\\\"System.Text.Json\\\" Version=\\\"5.0.2\\\" />\". Ebb 0.2.2: System.Text.Json is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "src/DotnetSpider.Tests/DotnetSpider.Tests.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 414facf28e0823c49ddb273348c91cdec4c0975b, src/DotnetSpider.Tests/DotnetSpider.Tests.csproj:10 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

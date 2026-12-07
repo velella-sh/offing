@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/go.godebug.asynctimerchan.removed.html"
 canonical_url: "https://velella.sh/offing/rules/go.godebug.asynctimerchan.removed.html"
 image: "/assets/og/go.godebug.asynctimerchan.removed.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/go.godebug.asynctimerchan.removed.json"
 ---
 
 # The asynctimerchan GODEBUG setting is removed
 
-**Removed.** The source gives no day. Replacement: Remove the setting and verify timer code with synchronous timer channels.. Source: [Go 1.27 release notes: Runtime](https://go.dev/doc/go1.27#runtime).
+**Removed** as of 2026-08-19. Replacement: Remove the setting and verify timer code with synchronous timer channels.. Source: [Go 1.27 release notes: Runtime](https://go.dev/doc/go1.27#runtime).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Go 1.27 removed asynctimerchan. Timer channels created by package time now alway
 | Ecosystem | `go` |
 | Component | `pkg:generic/golang` |
 | Affected versions | `vers:golang/>=1.27.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-08-19 |
 | Replacement | Remove the setting and verify timer code with synchronous timer channels. |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-05-31 (180 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-06-04 (180 days after the last review) |
 | Rule ID | `go.godebug.asynctimerchan.removed` |
 
 ## Sources
 
-- [Go 1.27 release notes: Runtime](https://go.dev/doc/go1.27#runtime) (accessed 2026-12-02)
+- [Go 1.27 release notes: Runtime](https://go.dev/doc/go1.27#runtime) (accessed 2026-12-06)
+- [Go runtime change removes the asynctimerchan GODEBUG setting](https://github.com/golang/go/blob/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go) (accessed 2026-12-05)
+- [Go 1.27 release announcement](https://go.dev/blog/go1.27) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -51,13 +53,13 @@ The [`go`](../detectors/go.md) detector. See [Detectors](../DETECTORS.md) and [C
 ### Same ecosystem
 
 - [The io/ioutil package is deprecated](go.api.io-ioutil.deprecated.html)
+- [charm.land/bubbletea/v2 versions retracted by its author](go.module.charm.land.bubbletea.v2.retracted.html)
+- [charm.land/lipgloss/v2 versions retracted by its author](go.module.charm.land.lipgloss.v2.retracted.html)
 - [cloud.google.com/go/pubsub is deprecated](go.module.cloud.google.com.go.pubsub.deprecated.html)
-- [github.com/cncf/udpa/go is deprecated](go.module.github.com.cncf.udpa.go.deprecated.html)
-- [github.com/discord/lilliput is deprecated](go.module.github.com.discord.lilliput.deprecated.html)
-- [github.com/golang/protobuf is deprecated](go.module.github.com.golang.protobuf.deprecated.html)
-- [github.com/streadway/amqp is deprecated](go.module.github.com.streadway.amqp.deprecated.html)
-- [go.opentelemetry.io/otel/exporters/zipkin is deprecated](go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated.html)
-- [Go 1.20 and older are no longer supported](go.runtime.end-of-support-1.20-and-older.html)
+- [cloud.google.com/go/spanner versions retracted by its author](go.module.cloud.google.com.go.spanner.retracted.html)
+- [cloud.google.com/go/storage versions retracted by its author](go.module.cloud.google.com.go.storage.retracted.html)
+- [connectrpc.com/connect versions retracted by its author](go.module.connectrpc.com.connect.retracted.html)
+- [connectrpc.com/grpchealth versions retracted by its author](go.module.connectrpc.com.grpchealth.retracted.html)
 
 
 ## Data
@@ -76,7 +78,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "The asynctimerchan GODEBUG setting is removed — dates, impact, migration",
       "description": "Go 1.27 removed asynctimerchan. Timer channels created by package time now always use synchronous behavior.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "go",
@@ -92,6 +94,16 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "@type": "CreativeWork",
           "name": "Go 1.27 release notes: Runtime",
           "url": "https://go.dev/doc/go1.27#runtime"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Go runtime change removes the asynctimerchan GODEBUG setting",
+          "url": "https://github.com/golang/go/blob/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Go 1.27 release announcement",
+          "url": "https://go.dev/blog/go1.27"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/go.json",
@@ -111,7 +123,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
           "name": "What is the lifecycle status of pkg:generic/golang?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:golang/>=1.27.0. Source: Go 1.27 release notes: Runtime (https://go.dev/doc/go1.27#runtime)."
+            "text": "Removed as of 2026-08-19. Affected versions: vers:golang/>=1.27.0. Source: Go 1.27 release notes: Runtime (https://go.dev/doc/go1.27#runtime)."
           }
         },
         {

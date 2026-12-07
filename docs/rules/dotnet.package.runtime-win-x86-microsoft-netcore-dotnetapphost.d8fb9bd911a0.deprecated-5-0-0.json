@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.runtime-win-x86-microsoft-netcore-dotnetapphost.d8fb9bd911a0.deprecated-5-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/runtime.win-x86.Microsoft.NETCore.DotNetAppHost",
+  "affectedVersions": "vers:nuget/>=5.0.0|<=5.0.17",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "runtime.win-x86.Microsoft.NETCore.DotNetAppHost is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of runtime.win-x86.Microsoft.NETCore.DotNetAppHost as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "runtime.win-x86.Microsoft.NETCore.DotNetAppHost NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnetapphost/page/3.0.0-rc1-19456-20/5.0.12.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnetapphost.json"
+    },
+    {
+      "title": "runtime.win-x86.Microsoft.NETCore.DotNetAppHost NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnetapphost/page/5.0.13/7.0.3.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnetapphost.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

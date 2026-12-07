@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.feature-gate.csimigrationazurefile.removed",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureFile",
+  "affectedVersions": "vers:semver/>=1.30.0",
+  "event": "removed",
+  "severity": "high",
+  "title": "CSIMigrationAzureFile feature gate was removed",
+  "summary": "Kubernetes 1.30 no longer recognizes the CSIMigrationAzureFile feature gate. Passing it to a component's feature-gates option fails startup. The graduated feature is always enabled.",
+  "deadline": "2024-04-17",
+  "sources": [
+    {
+      "title": "Removed Kubernetes feature gates",
+      "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261023091207id_/https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+      "archivedAt": "2026-10-23"
+    },
+    {
+      "title": "CSIMigrationAzureFile pinned website front matter",
+      "url": "https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureFile.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/kubernetes/website/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureFile.md",
+      "archivedAt": "2026-12-04"
+    },
+    {
+      "title": "Kubernetes 1.30 release announcement",
+      "url": "https://kubernetes.io/blog/2024/04/17/kubernetes-v1-30-release/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261009190917id_/https://kubernetes.io/blog/2024/04/17/kubernetes-v1-30-release/",
+      "archivedAt": "2026-10-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.gem.json.yanked-2.17.1.1.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.gem.json.yanked-2.17.1.1.html"
 image: "/assets/og/ruby.gem.json.yanked-2.17.1.1.svg"
-review_date: "2026-10-18"
-last_modified_at: "2026-10-18"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/ruby.gem.json.yanked-2.17.1.1.json"
 ---
 
@@ -34,13 +34,13 @@ RubyGems lists json 2.17.1.1 as yanked: the version is not available for downloa
 | Date from the source | The source gives no day |
 | Replacement | A published json release that is not yanked |
 | Evidence last seen | 2026-10-18 |
-| Reviewed | 2026-10-18 by arminazimi |
-| Review due | 2027-01-16 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `ruby.gem.json.yanked-2.17.1.1` |
 
 ## Sources
 
-- [RubyGems: json 2.17.1.1 is yanked](https://rubygems.org/gems/json/versions/2.17.1.1) (accessed 2026-10-18)
+- [RubyGems: json 2.17.1.1 is yanked](https://rubygems.org/gems/json/versions/2.17.1.1) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "json 2.17.1.1 is yanked — dates, impact, migration",
       "description": "RubyGems lists json 2.17.1.1 as yanked: the version is not available for download or for other gems that depended on it. The version page also flags two known security vulnerabilities.",
       "inLanguage": "en",
-      "dateModified": "2026-10-18",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "ruby",

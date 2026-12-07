@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.gem.rails-8.1.end-of-active-support.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.gem.rails-8.1.end-of-active-support.html"
 image: "/assets/og/ruby.gem.rails-8.1.end-of-active-support.svg"
-review_date: "2026-12-03"
-last_modified_at: "2026-12-03"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/ruby.gem.rails-8.1.end-of-active-support.json"
 ---
 
@@ -33,13 +33,14 @@ Rails 8.1 bug-fix support ended on 2026-10-10.
 | Affected versions | `vers:gem/>=8.1.0\|<8.2.0` |
 | Date from the source | 2026-10-10 |
 | Evidence last seen | 2026-12-03 |
-| Reviewed | 2026-12-03 by codex-agent |
-| Review due | 2027-03-03 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `ruby.gem.rails-8.1.end-of-active-support` |
 
 ## Sources
 
-- [New Rails Releases and End of Support Announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) (accessed 2026-12-03)
+- [New Rails Releases and End of Support Announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) (accessed 2026-12-06)
+- [Rails maintenance policy](https://rubyonrails.org/maintenance) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -82,7 +83,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Rails 8.1 bug-fix support ended — dates, impact, migration",
       "description": "Rails 8.1 bug-fix support ended on 2026-10-10.",
       "inLanguage": "en",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-active-support",
         "ruby",
@@ -98,6 +99,11 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "New Rails Releases and End of Support Announcement",
           "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Rails maintenance policy",
+          "url": "https://rubyonrails.org/maintenance"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ruby.json",

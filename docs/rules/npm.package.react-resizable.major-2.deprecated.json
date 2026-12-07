@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.react-resizable.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/react-resizable",
+  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "react-resizable majors 2 are deprecated",
+  "summary": "2.0.0 contained a breaking change that was found to be unnecessary. Development continues in the 1.x branch with >= 1.11.0.",
+  "sources": [
+    {
+      "title": "react-resizable on npm",
+      "url": "https://www.npmjs.com/package/react-resizable",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250908165517/https://www.npmjs.com/package/react-resizable",
+      "archivedAt": "2025-09-08"
+    },
+    {
+      "title": "react-resizable registry metadata",
+      "url": "https://registry.npmjs.org/react-resizable",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

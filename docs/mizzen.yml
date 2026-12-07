@@ -96,6 +96,8 @@ collections:
   rules:
     source: _data/rules.json
     id: id
+    limits:
+      bytes: 3145728
 repository:
   url: https://github.com/velella-sh/offing
   branch: main
@@ -159,6 +161,21 @@ outputs:
 # Every hand-written page used to be served as <name>.html. These keep those addresses working; the set is frozen
 # at the last published site (tests/fixtures/site-urls.baseline.json), so a new page never needs a line here.
 redirects:
+  /rules/terraform.aks.end-of-life-1.28-and-older.html: /rules/kubernetes.azure-aks.1-28-and-older.html
+  /rules/terraform.aks.end-of-life-1.29.html: /rules/kubernetes.azure-aks.1-29.html
+  /rules/terraform.aks.end-of-life-1.30.html: /rules/kubernetes.azure-aks.1-30.html
+  /rules/terraform.aks.end-of-support-1.31.html: /rules/kubernetes.azure-aks.1-31.html
+  /rules/terraform.aks.end-of-support-1.32.html: /rules/kubernetes.azure-aks.1-32.html
+  /rules/terraform.aks.end-of-support-1.33.html: /rules/kubernetes.azure-aks.1-33.html
+  /rules/terraform.eks.end-of-life-1.30-and-older.html: /rules/kubernetes.amazon-eks.1-30-and-older.html
+  /rules/terraform.eks.end-of-support-1.31.html: /rules/kubernetes.amazon-eks.1-31.html
+  /rules/terraform.eks.end-of-support-1.32.html: /rules/kubernetes.amazon-eks.1-32.html
+  /rules/terraform.eks.end-of-support-1.33.html: /rules/kubernetes.amazon-eks.1-33.html
+  /rules/terraform.gke.end-of-life-1.29-and-older.html: /rules/kubernetes.google-gke.1.29-and-older.html
+  /rules/terraform.gke.end-of-life-1.30.html: /rules/kubernetes.google-gke.1.30.html
+  /rules/terraform.gke.end-of-life-1.31.html: /rules/kubernetes.google-gke.1.31.html
+  /rules/terraform.gke.end-of-support-1.32.html: /rules/kubernetes.google-gke.1.32.html
+  /rules/terraform.gke.end-of-support-1.33.html: /rules/kubernetes.google-gke.1.33.html
   /ADOPTION.html: /ADOPTION/
   /AGENTS_SETUP.html: /AGENTS_SETUP/
   /AGENT_SKILLS.html: /AGENT_SKILLS/

@@ -171,6 +171,36 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At cfc5e1fcb1452853e95c0ad902b429372a68e2f2, .github/workflows/master_netcoreblockly.yml:40 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-versioning.63bb897eb576.deprecated",
+      "path": "src/NetCore2Blockly/NetCore2Blockly/NetCore2Blockly.csproj",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "note": "At cfc5e1fcb1452853e95c0ad902b429372a68e2f2, src/NetCore2Blockly/NetCore2Blockly/NetCore2Blockly.csproj:38 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.Versioning\\\" Version=\\\"5.1.0\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.Versioning is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.mysql-data-entityframeworkcore.67b4ddb91942.deprecated",
+      "path": "src/NetCore2Blockly/TestBlocklyHtml/TestBlocklyHtml.csproj",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/mysql.data.entityframeworkcore/index.json",
+        "note": "At cfc5e1fcb1452853e95c0ad902b429372a68e2f2, src/NetCore2Blockly/TestBlocklyHtml/TestBlocklyHtml.csproj:31 reads \"<PackageReference Include=\\\"MySql.Data.EntityFrameworkCore\\\" Version=\\\"8.0.22\\\" />\". Ebb 0.2.2: MySql.Data.EntityFrameworkCore is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "src/NetCore2Blockly/NetCore2BlocklyUnitTests/NetCore2BlocklyUnitTests.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At cfc5e1fcb1452853e95c0ad902b429372a68e2f2, src/NetCore2Blockly/NetCore2BlocklyUnitTests/NetCore2BlocklyUnitTests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.8.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

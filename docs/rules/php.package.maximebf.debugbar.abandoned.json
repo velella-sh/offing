@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.maximebf.debugbar.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/maximebf/debugbar",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "maximebf/debugbar is abandoned",
+  "summary": "Packagist marks maximebf/debugbar as abandoned and no longer maintained, and the author suggests using php-debugbar/php-debugbar instead.",
+  "replacement": "php-debugbar/php-debugbar",
+  "sources": [
+    {
+      "title": "maximebf/debugbar on Packagist",
+      "url": "https://packagist.org/packages/maximebf/debugbar",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004907/https://packagist.org/packages/maximebf/debugbar",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "maximebf/debugbar Composer metadata",
+      "url": "https://repo.packagist.org/p2/maximebf/debugbar.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004930/https://repo.packagist.org/p2/maximebf/debugbar.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

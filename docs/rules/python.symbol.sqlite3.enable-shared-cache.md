@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.sqlite3.enable-shared-cache.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.sqlite3.enable-shared-cache.html"
 image: "/assets/og/python.symbol.sqlite3.enable-shared-cache.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.sqlite3.enable-shared-cache.json"
 ---
 
 # Sqlite3.enable_shared_cache has been removed
 
-**Removed.** The source gives no day. Replacement: opening the database in URI mode with the cache=shared query parameter. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
+**Removed** as of 2023-10-02. Replacement: opening the database in URI mode with the cache=shared query parameter. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.12 removed sqlite3.enable_shared_cache, so using it raises an error.
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | opening the database in URI mode with the cache=shared query parameter |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.sqlite3.enable-shared-cache` |
 
 ## Sources
 
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-10-21)
+- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-12-06)
+- [CPython removal of deprecated sqlite3 features](https://github.com/python/cpython/blob/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst) (accessed 2026-12-05)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Sqlite3.enable_shared_cache has been removed — dates, impact, migration",
       "description": "Python 3.12 removed sqlite3.enable_shared_cache, so using it raises an error.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython removal of deprecated sqlite3 features",
+          "url": "https://github.com/python/cpython/blob/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
+            "text": "Removed as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
           }
         },
         {

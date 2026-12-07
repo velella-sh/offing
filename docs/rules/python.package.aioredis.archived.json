@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.aioredis.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/aioredis",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "aioredis is archived on PyPI",
+  "summary": "PyPI marks aioredis as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "aioredis project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/aioredis/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709221822/https://pypi.org/simple/aioredis/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

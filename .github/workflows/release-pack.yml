@@ -51,6 +51,8 @@ jobs:
           npm run prepack
           npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/offing-candidate" > "$RUNNER_TEMP/offing-candidate-pack.json"
           node dist/tools/package-size-budget.js "$RUNNER_TEMP/offing-candidate-pack.json"
+      - name: Verify the packed candidate in a fresh consumer
+        run: bash .github/scripts/check-release-candidate-consumer.sh "$RUNNER_TEMP"/offing-candidate/*.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: first-minute-candidate

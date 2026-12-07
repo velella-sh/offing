@@ -14,17 +14,23 @@
     {
       "title": "Removal of Node12 from the Actions runner",
       "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "archivedAt": "2025-07-26"
     },
     {
       "title": "actions/publish-action v0.1.0 action manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.1.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/63abd0d521e21329399edb30e8f577a7ab85443c/action.yml",
+      "archivedAt": "2021-05-26"
     },
     {
       "title": "actions/publish-action v0.2.0 action manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/8bee35f27a4e7e9947706c00bee2badc69dd6585/action.yml",
+      "archivedAt": "2022-02-24"
     },
     {
       "title": "actions/publish-action v0.4.0 release",
@@ -34,7 +40,9 @@
     {
       "title": "actions/publish-action v0.4.0 runtime manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/23f4c6f12633a2da8f44938b71fde9afec138fb4/action.yml",
+      "archivedAt": "2025-09-03"
     }
   ],
   "provenance": {

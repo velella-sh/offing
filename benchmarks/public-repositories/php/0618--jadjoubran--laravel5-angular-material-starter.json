@@ -39,6 +39,76 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:1208 at this commit: `\"version\": \"v5.4.4\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.barryvdh.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/barryvdh/laravel-cors",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.json:13 reads \"\\\"barryvdh/laravel-cors\\\": \\\"^0.8.2\\\"\". Ebb 0.2.2: barryvdh/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.barryvdh.laravel-cors.abandoned",
+      "path": "composer.lock",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/barryvdh/laravel-cors",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:12 reads \"\\\"version\\\": \\\"v0.8.2\\\",\". Ebb 0.2.2: barryvdh/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-color.abandoned",
+      "path": "composer.lock",
+      "line": 280,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-color",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:280 reads \"\\\"version\\\": \\\"0.1\\\",\". Ebb 0.2.2: jakub-onderka/php-console-color is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.jakub-onderka.php-console-highlighter.abandoned",
+      "path": "composer.lock",
+      "line": 323,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/jakub-onderka/php-console-highlighter",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:323 reads \"\\\"version\\\": \\\"v0.3.2\\\",\". Ebb 0.2.2: jakub-onderka/php-console-highlighter is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.mtdowling.cron-expression.abandoned",
+      "path": "composer.lock",
+      "line": 754,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/mtdowling/cron-expression",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:754 reads \"\\\"version\\\": \\\"v1.1.0\\\",\". Ebb 0.2.2: mtdowling/cron-expression is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 2948,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:2948 reads \"\\\"version\\\": \\\"3.4.2\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 1322,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At a4944cc003d9f406644e50f9ee71e150ff9ec8b8, composer.lock:1322 reads \"\\\"version\\\": \\\"v3.1.7\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

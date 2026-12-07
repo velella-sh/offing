@@ -213,6 +213,26 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/dockertests.yml:24 reads `- uses: actions/upload-artifact@v1`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/app-release.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/app-release.yml:20 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/app-release.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/app-release.yml:30 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

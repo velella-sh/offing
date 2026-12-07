@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.opcfoundation-netstandard-opc-ua-client.4b7164e73a39.deprecated-1-4-363-107",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Client",
+  "affectedVersions": "vers:nuget/>=1.4.363.107|<=1.5.378.176",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OPCFoundation.NetStandard.Opc.Ua.Client is deprecated on NuGet",
+  "summary": "NuGet marks 57 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Client as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "OPCFoundation.NetStandard.Opc.Ua.Client NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opcfoundation.netstandard.opc.ua.client/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opcfoundation.netstandard.opc.ua.client.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

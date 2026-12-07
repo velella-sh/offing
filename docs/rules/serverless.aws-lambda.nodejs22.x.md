@@ -1,18 +1,18 @@
 ---
-title: "AWS Lambda Node.js 22 runtime reaches end of life on 2027-04-30 — dates, impact, migration"
-description: "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-04-30. After that date AWS no longer applies security or other updates to that managed runtime."
+title: "AWS Lambda Node.js 22 runtime reaches end of life on 2027-05-30 — dates, impact, migration"
+description: "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-05-30. After that date AWS no longer applies security or other updates to that managed runtime."
 layout: doc
 permalink: "/rules/serverless.aws-lambda.nodejs22.x.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs22.x.html"
 image: "/assets/og/serverless.aws-lambda.nodejs22.x.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.aws-lambda.nodejs22.x.json"
 ---
 
-# AWS Lambda Node.js 22 runtime reaches end of life on 2027-04-30
+# AWS Lambda Node.js 22 runtime reaches end of life on 2027-05-30
 
-**Scheduled end of life** as of 2027-04-30. Replacement: nodejs24.x. Source: [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+**Scheduled end of life** as of 2027-05-30. Replacement: nodejs24.x. Source: [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/aws-lambda-runtime/nodejs22.x
 ```
 
-The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-04-30. After that date AWS no longer applies security or other updates to that managed runtime.
+The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-05-30. After that date AWS no longer applies security or other updates to that managed runtime.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,17 @@ The AWS Lambda runtimes table lists nodejs22.x as supported with a projected dep
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/aws-lambda-runtime/nodejs22.x` |
 | Affected versions | `vers:semver/*` |
-| Date from the source | 2027-04-30 |
+| Date from the source | 2027-05-30 |
 | Replacement | nodejs24.x |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.nodejs22.x` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
+- [Building Lambda Event Functions with Node.js](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,10 +91,10 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "@id": "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs22.x.html",
       "url": "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs22.x.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs22.x.html",
-      "headline": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-04-30 — dates, impact, migration",
-      "description": "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-04-30. After that date AWS no longer applies security or other updates to that managed runtime.",
+      "headline": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-05-30 — dates, impact, migration",
+      "description": "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-05-30. After that date AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "serverless",
@@ -101,7 +102,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       ],
       "about": {
         "@type": "Thing",
-        "name": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-04-30",
+        "name": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-05-30",
         "identifier": "pkg:generic/aws-lambda-runtime/nodejs22.x"
       },
       "citation": [
@@ -109,6 +110,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Building Lambda Event Functions with Node.js",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",
@@ -128,7 +134,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/aws-lambda-runtime/nodejs22.x?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2027-04-30. Affected versions: vers:semver/*. Source: AWS Lambda runtimes (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)."
+            "text": "Scheduled end of life as of 2027-05-30. Affected versions: vers:semver/*. Source: AWS Lambda runtimes (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)."
           }
         },
         {

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.convex.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/convex",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "convex majors 0 are deprecated",
+  "summary": "This version of convex is no longer supported. Install the latest version with `npm i convex@latest`",
+  "sources": [
+    {
+      "title": "convex on npm",
+      "url": "https://www.npmjs.com/package/convex",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230228162413/https://www.npmjs.com/package/convex",
+      "archivedAt": "2023-02-28"
+    },
+    {
+      "title": "convex registry metadata",
+      "url": "https://registry.npmjs.org/convex",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

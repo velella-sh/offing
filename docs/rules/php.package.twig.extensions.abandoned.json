@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.twig.extensions.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/twig/extensions",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "twig/extensions is abandoned",
+  "summary": "Packagist marks twig/extensions as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "twig/extensions on Packagist",
+      "url": "https://packagist.org/packages/twig/extensions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260629220818/https://packagist.org/packages/twig/extensions",
+      "archivedAt": "2026-06-29"
+    },
+    {
+      "title": "twig/extensions Composer metadata",
+      "url": "https://repo.packagist.org/p2/twig/extensions.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

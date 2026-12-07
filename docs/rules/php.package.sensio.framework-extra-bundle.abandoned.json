@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.sensio.framework-extra-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/sensio/framework-extra-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "sensio/framework-extra-bundle is abandoned",
+  "summary": "Packagist marks sensio/framework-extra-bundle as abandoned and no longer maintained, and the author points to Symfony.",
+  "replacement": "Use Symfony instead",
+  "sources": [
+    {
+      "title": "sensio/framework-extra-bundle on Packagist",
+      "url": "https://packagist.org/packages/sensio/framework-extra-bundle",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260813124800/https://packagist.org/packages/sensio/framework-extra-bundle",
+      "archivedAt": "2026-08-13"
+    },
+    {
+      "title": "sensio/framework-extra-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/sensio/framework-extra-bundle.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

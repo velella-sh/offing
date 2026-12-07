@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.bcrypt.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/bcrypt",
+  "affectedVersions": "vers:npm/!=1.1.0-napi|!=3.0.4-napi|<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bcrypt majors 0–4 are deprecated",
+  "summary": "versions < v5.0.0 do not handle NUL in passwords properly",
+  "sources": [
+    {
+      "title": "bcrypt on npm",
+      "url": "https://www.npmjs.com/package/bcrypt",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260706191402/https://www.npmjs.com/package/bcrypt",
+      "archivedAt": "2026-07-06"
+    },
+    {
+      "title": "bcrypt registry metadata",
+      "url": "https://registry.npmjs.org/bcrypt",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251209214207/https://registry.npmjs.org/bcrypt",
+      "archivedAt": "2025-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -58,6 +58,16 @@
         "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
         "note": "At f6c8c20f213a6f3e210ee935427e010d9d642cad, Gemfile.lock:270 reads `rails (8.1.1)`. Rails 8.1 security support ends (deadline 2027-10-10)."
       }
+    },
+    {
+      "ruleId": "npm.package.html-webpack-plugin.major-0.deprecated",
+      "path": "package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/html-webpack-plugin",
+        "note": "At f6c8c20f213a6f3e210ee935427e010d9d642cad, package.json:26 reads \"\\\"html-webpack-plugin\\\": \\\"2.24.0\\\",\". Ebb 0.2.2: html-webpack-plugin majors 0–3 are deprecated."
+      }
     }
   ]
 }

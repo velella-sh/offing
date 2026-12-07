@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.util.isstring.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.util.isstring.html"
 image: "/assets/og/nodejs.symbol.util.isstring.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.util.isstring.json"
 ---
 
 # util.isString has been removed
 
-**Removed.** The source gives no day. Replacement: typeof arg === 'string'. Source: [Node.js deprecations: DEP0045 to DEP0058 util.is* functions](https://nodejs.org/api/deprecations.html).
+**Removed** as of 2024-10-16. Replacement: typeof arg === 'string'. Source: [Node.js deprecations: DEP0045 to DEP0058 util.is* functions](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Node.js removed util.isString() (DEP0045 to DEP0058 group, end-of-life since v23
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=23.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2024-10-16 |
 | Replacement | typeof arg === 'string' |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.util.isstring` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0045 to DEP0058 util.is* functions](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0045 to DEP0058 util.is* functions](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js release index](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "util.isString has been removed — dates, impact, migration",
       "description": "Node.js removed util.isString() (DEP0045 to DEP0058 group, end-of-life since v23.0.0), so calls throw a TypeError.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "nodejs",
@@ -121,6 +122,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0045 to DEP0058 util.is* functions",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:semver/>=23.0.0. Source: Node.js deprecations: DEP0045 to DEP0058 util.is* functions (https://nodejs.org/api/deprecations.html)."
+            "text": "Removed as of 2024-10-16. Affected versions: vers:semver/>=23.0.0. Source: Node.js deprecations: DEP0045 to DEP0058 util.is* functions (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

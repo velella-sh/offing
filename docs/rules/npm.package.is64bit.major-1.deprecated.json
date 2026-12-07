@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.is64bit.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/is64bit",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "is64bit majors 1 are deprecated",
+  "summary": "Moved to @xan105/is",
+  "replacement": "@xan105/is",
+  "sources": [
+    {
+      "title": "is64bit on npm",
+      "url": "https://www.npmjs.com/package/is64bit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123722/https://www.npmjs.com/package/is64bit",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "is64bit registry metadata",
+      "url": "https://registry.npmjs.org/is64bit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260222170335/https://registry.npmjs.org/is64bit",
+      "archivedAt": "2026-02-22"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.postgresql.end-of-life-18",
+  "ecosystem": "database",
+  "purl": "pkg:generic/postgresql",
+  "affectedVersions": "vers:semver/>=18.0.0|<19.0.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "PostgreSQL 18 reaches end of life on 2030-11-14",
+  "summary": "The PostgreSQL Global Development Group lists 2030-11-14 as the final release date for major version 18. Community bug and security fixes end after that release.",
+  "deadline": "2030-11-14",
+  "sources": [
+    {
+      "title": "PostgreSQL versioning policy",
+      "url": "https://www.postgresql.org/support/versioning/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+      "archivedAt": "2026-11-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

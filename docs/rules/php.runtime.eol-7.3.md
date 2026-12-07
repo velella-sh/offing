@@ -84,14 +84,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [doctrine/cache is abandoned](php.package.doctrine.cache.abandoned.html)
-- [fzaninotto/faker is abandoned](php.package.fzaninotto.faker.abandoned.html)
-- [Laravel 10 is no longer supported](php.package.laravel.framework-10.end-of-support.html)
-- [Laravel 11 is no longer supported](php.package.laravel.framework-11.end-of-support.html)
-- [Laravel 12 bug-fix support ended](php.package.laravel.framework-12.end-of-active-support.html)
-- [Laravel 12 security support ends](php.package.laravel.framework-12.end-of-support.html)
-- [Laravel 13 security support ends](php.package.laravel.framework-13.end-of-support.html)
-- [sensiolabs/security-checker is abandoned](php.package.sensiolabs.security-checker.abandoned.html)
+- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
+- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
+- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
+- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
+- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
+- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
+- [authy/php is abandoned](php.package.authy.php.abandoned.html)
+- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
 
 
 ## Data

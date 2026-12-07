@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.hoa.zformat.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/hoa/zformat",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "hoa/zformat is abandoned",
+  "summary": "Packagist marks hoa/zformat as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "hoa/zformat on Packagist",
+      "url": "https://packagist.org/packages/hoa/zformat",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260710172718/https://packagist.org/packages/hoa/zformat",
+      "archivedAt": "2026-07-10"
+    },
+    {
+      "title": "hoa/zformat Composer metadata",
+      "url": "https://repo.packagist.org/p2/hoa/zformat.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

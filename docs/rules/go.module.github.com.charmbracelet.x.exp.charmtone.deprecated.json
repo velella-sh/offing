@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charmbracelet.x.exp.charmtone.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charmbracelet/x/exp/charmtone",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charmbracelet/x/exp/charmtone is deprecated",
+  "summary": "The latest github.com/charmbracelet/x/exp/charmtone module declares: \"moved to charm.land/tone\"",
+  "replacement": "charm.land/tone",
+  "sources": [
+    {
+      "title": "github.com/charmbracelet/x/exp/charmtone v0.1.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/charmbracelet/x/exp/charmtone/@v/v0.1.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/x/ac49f62f807ed21b14d64c87dbbfc1389e556cfd/exp/charmtone/go.mod",
+      "archivedAt": "2026-10-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

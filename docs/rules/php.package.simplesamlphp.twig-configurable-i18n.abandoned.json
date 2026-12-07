@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.twig-configurable-i18n.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/twig-configurable-i18n",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/twig-configurable-i18n is abandoned",
+  "summary": "Packagist marks simplesamlphp/twig-configurable-i18n as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/twig-configurable-i18n on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/twig-configurable-i18n",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260810114554/https://packagist.org/packages/simplesamlphp/twig-configurable-i18n",
+      "archivedAt": "2026-08-10"
+    },
+    {
+      "title": "simplesamlphp/twig-configurable-i18n Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/twig-configurable-i18n.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

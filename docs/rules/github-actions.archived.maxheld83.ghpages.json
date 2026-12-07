@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.maxheld83.ghpages",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/maxheld83/ghpages",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "maxheld83/ghpages is archived",
+  "summary": "The owner archived the GitHub Action repository maxheld83/ghpages. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: maxheld83/ghpages",
+      "url": "https://github.com/maxheld83/ghpages",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251214150339/https://github.com/maxheld83/ghpages",
+      "archivedAt": "2025-12-14"
+    },
+    {
+      "title": "GitHub archived flag: maxheld83/ghpages",
+      "url": "https://api.github.com/repos/maxheld83/ghpages",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

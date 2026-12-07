@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ximage-raster.09f481c17ea7.deprecated-12-1-7-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/XImage.Raster",
+  "affectedVersions": "vers:nuget/12.1.7.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "XImage.Raster is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of XImage.Raster as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "XImage.Raster NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ximage.raster/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ximage.raster.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

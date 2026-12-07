@@ -165,6 +165,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 13 of Chapter6_1_Multiview/Chapter6/app/build.gradle reads `targetSdk 29`. Google Play requires targetSdk 35+ for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.gradle.wrapper-validation-action",
+      "path": ".github/workflows/gradle-wrapper-validation.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/gradle/wrapper-validation-action",
+        "note": "At 184b836e7c6db5b58c56297bd5daecf7ec3c1c48, .github/workflows/gradle-wrapper-validation.yml:14 reads \"- uses: gradle/wrapper-validation-action@v2\". Ebb 0.2.2: gradle/wrapper-validation-action is archived."
+      }
     }
   ]
 }

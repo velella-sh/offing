@@ -14,12 +14,12 @@
     {
       "title": "Deno stability and releases (LTS)",
       "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
+    "reviewedAt": "2026-12-06",
     "reviewer": "unreviewed"
   },
   "migration": {

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.simpleinjector-integration-webapi.4d2322d36a96.deprecated-5-4-6",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SimpleInjector.Integration.WebApi",
+  "affectedVersions": "vers:nuget/5.4.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SimpleInjector.Integration.WebApi is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.WebApi as deprecated (reasons: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\"",
+  "replacement": "SimpleInjector.Integration.WebApi",
+  "sources": [
+    {
+      "title": "SimpleInjector.Integration.WebApi NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/simpleinjector.integration.webapi/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/simpleinjector.integration.webapi.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

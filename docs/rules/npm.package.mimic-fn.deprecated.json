@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.mimic-fn.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/mimic-fn",
+  "affectedVersions": "vers:npm/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "mimic-fn is deprecated",
+  "summary": "Renamed to mimic-function",
+  "replacement": "mimic-function",
+  "sources": [
+    {
+      "title": "mimic-fn on npm",
+      "url": "https://www.npmjs.com/package/mimic-fn",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250825234015/https://www.npmjs.com/package/mimic-fn",
+      "archivedAt": "2025-08-25"
+    },
+    {
+      "title": "mimic-fn registry metadata",
+      "url": "https://registry.npmjs.org/mimic-fn",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260630091423/https://registry.npmjs.org/mimic-fn",
+      "archivedAt": "2026-06-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

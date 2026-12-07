@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2025-3-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Octopus.Server.MessageContracts.Base.HttpRoutes",
+  "affectedVersions": "vers:nuget/>=2025.3.4|<=2025.3.1057",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Octopus.Server.MessageContracts.Base.HttpRoutes is deprecated on NuGet",
+  "summary": "NuGet marks 87 listed stable version(s) of Octopus.Server.MessageContracts.Base.HttpRoutes as deprecated (reasons: Legacy). The publisher's message: \"This package has been folded into Octopus.Server.MessageContracts\"",
+  "replacement": "Octopus.Server.MessageContracts",
+  "sources": [
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2025.2.12851/2025.3.263.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2025.3.273/2025.3.1054.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2025.3.1057/2025.3.1057.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

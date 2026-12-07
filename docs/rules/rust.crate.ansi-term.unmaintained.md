@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/rust.crate.ansi-term.unmaintained.html"
 canonical_url: "https://velella.sh/offing/rules/rust.crate.ansi-term.unmaintained.html"
 image: "/assets/og/rust.crate.ansi-term.unmaintained.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/rust.crate.ansi-term.unmaintained.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer has advised that ansi_term is deprecated and will not receive any
 | Date from the source | The source gives no day |
 | Replacement | A maintained terminal-styling crate (the advisory lists unvetted alternatives such as anstyle, nu-ansi-term, owo-colors, and console) |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2026-12-01 (45 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-01-20 (45 days after the last review) |
 | Rule ID | `rust.crate.ansi-term.unmaintained` |
 
 ## Sources
 
-- [RustSec advisory RUSTSEC-2021-0139](https://rustsec.org/advisories/RUSTSEC-2021-0139.html) (accessed 2026-10-17)
+- [RustSec advisory RUSTSEC-2021-0139](https://rustsec.org/advisories/RUSTSEC-2021-0139.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -67,6 +67,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
 - [tempdir is no longer maintained](rust.crate.tempdir.unmaintained.html)
+- [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 - [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
 
@@ -87,7 +88,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "headline": "ansi_term is no longer maintained — dates, impact, migration",
       "description": "The maintainer has advised that ansi_term is deprecated and will not receive any maintenance.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "rust",

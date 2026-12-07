@@ -3,5 +3,26 @@
   "commit": "4da01915a1939c2e4e2aa281e0bd592fe62db5a4",
   "ecosystem": "database",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "compose.yaml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4da01915a1939c2e4e2aa281e0bd592fe62db5a4, compose.yaml:45 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "compose.yaml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4da01915a1939c2e4e2aa281e0bd592fe62db5a4, compose.yaml:45 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    }
+  ]
 }

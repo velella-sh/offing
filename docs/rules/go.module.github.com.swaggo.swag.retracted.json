@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.swaggo.swag.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/swaggo/swag",
+  "affectedVersions": "vers:golang/v1.9.0|v1.16.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/swaggo/swag versions retracted by its author",
+  "summary": "v1.16.0: published accidentally. v1.9.0: published accidentally.",
+  "sources": [
+    {
+      "title": "github.com/swaggo/swag v1.16.6 go.mod",
+      "url": "https://proxy.golang.org/github.com/swaggo/swag/@v/v1.16.6.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/swaggo/swag/f676981e12b892b4a2c5f50cd3dbc96d469ca358/go.mod",
+      "archivedAt": "2025-07-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

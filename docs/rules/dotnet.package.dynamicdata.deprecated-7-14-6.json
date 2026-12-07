@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.dynamicdata.deprecated-7-14-6",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/DynamicData",
+  "affectedVersions": "vers:nuget/7.14.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "DynamicData is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of DynamicData as deprecated (reasons: Other). The publisher's message: \"Delisted as it introduces non-nulls for cache items, and should have been released as a major version change.\"",
+  "sources": [
+    {
+      "title": "DynamicData NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/dynamicdata/page/6.16.6/9.4.31.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/dynamicdata.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

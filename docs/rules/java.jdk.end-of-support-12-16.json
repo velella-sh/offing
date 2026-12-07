@@ -7,27 +7,56 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Java 12 to 16 are no longer supported",
-  "summary": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 16 as EOSL, with end of availability in September 2021.",
+  "summary": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available.",
   "replacement": "Java 25 (LTS) or later",
+  "deadline": "2021-09-14",
   "sources": [
     {
       "title": "Oracle Java SE Support Roadmap",
       "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "archivedAt": "2026-10-17"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "archivedAt": "2026-11-27"
     },
     {
-      "title": "Eclipse Temurin support",
-      "url": "https://adoptium.net/support/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-      "archivedAt": "2026-10-17"
+      "title": "JDK 13 general availability",
+      "url": "https://openjdk.org/projects/jdk/13/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260216190234/https://openjdk.org/projects/jdk/13/",
+      "archivedAt": "2026-02-16"
+    },
+    {
+      "title": "JDK 14 general availability",
+      "url": "https://openjdk.org/projects/jdk/14/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260216190235/https://openjdk.org/projects/jdk/14/",
+      "archivedAt": "2026-02-16"
+    },
+    {
+      "title": "JDK 15 general availability",
+      "url": "https://openjdk.org/projects/jdk/15/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260701051831/https://openjdk.org/projects/jdk/15/",
+      "archivedAt": "2026-07-01"
+    },
+    {
+      "title": "JDK 16 general availability",
+      "url": "https://openjdk.org/projects/jdk/16/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260712045821/https://openjdk.org/projects/jdk/16/",
+      "archivedAt": "2026-07-12"
+    },
+    {
+      "title": "JDK 17 general availability",
+      "url": "https://openjdk.org/projects/jdk/17/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261018050050/https://openjdk.org/projects/jdk/17/",
+      "archivedAt": "2026-10-18"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

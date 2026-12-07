@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 117 of ExampleOldArch/Gemfile.lock reads `ruby 2.6.10p210`. Ruby 2.6 is end-of-life. The Ruby maintenance branches page marks Ruby 2.6 as eol: normal maintenance ended on 2021-04-01 and the branch reached end-of-life on 2022-04-12. Source: https://www.ruby-lang.org/en/downloads/branches/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At bae423b0319422bc357f1f11f8188c1b8130b28c, package.json:64 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

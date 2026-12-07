@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-centos.eol-8-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-centos.eol-8-and-older.html"
 image: "/assets/og/container.host-centos.eol-8-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.host-centos.eol-8-and-older.json"
 ---
 
@@ -34,14 +34,16 @@ CentOS Linux 8 reached end of life on 2021-12-31 and CentOS Linux 7 on 2024-06-3
 | Date from the source | 2024-06-30 |
 | Replacement | CentOS Stream 9 or 10, or a distribution with a published lifecycle |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.host-centos.eol-8-and-older` |
 
 ## Sources
 
-- [CentOS Linux](https://www.centos.org/centos-linux/) (accessed 2026-11-28)
-- [CentOS Stream releases](https://www.centos.org/centos-stream/) (accessed 2026-11-28)
+- [CentOS Linux](https://www.centos.org/centos-linux/) (accessed 2026-12-05)
+- [CentOS Linux and CentOS Stream lifecycle comparison](https://www.centos.org/cl-vs-cs/) (accessed 2026-12-05)
+- [CentOS Stream releases](https://www.centos.org/centos-stream/) (accessed 2026-12-05)
+- [CentOS lifecycle FAQ](https://wiki.centos.org/FAQ(2f)General.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -93,7 +95,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "CentOS Linux 8 and older are end-of-life — dates, impact, migration",
       "description": "CentOS Linux 8 reached end of life on 2021-12-31 and CentOS Linux 7 on 2024-06-30, so neither receives fixes. CentOS Stream 9 and 10 follow a different lifecycle and are not covered by this rule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -112,8 +114,18 @@ This page is generated from [`registry/container.json`](https://github.com/velel
         },
         {
           "@type": "CreativeWork",
+          "name": "CentOS Linux and CentOS Stream lifecycle comparison",
+          "url": "https://www.centos.org/cl-vs-cs/"
+        },
+        {
+          "@type": "CreativeWork",
           "name": "CentOS Stream releases",
           "url": "https://www.centos.org/centos-stream/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CentOS lifecycle FAQ",
+          "url": "https://wiki.centos.org/FAQ(2f)General.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

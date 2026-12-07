@@ -14,19 +14,35 @@
     {
       "title": "CentOS Linux",
       "url": "https://www.centos.org/centos-linux/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.centos.org/centos-linux/",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261105093908/https://www.centos.org/centos-linux/",
+      "archivedAt": "2026-11-05"
+    },
+    {
+      "title": "CentOS Linux and CentOS Stream lifecycle comparison",
+      "url": "https://www.centos.org/cl-vs-cs/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260830050655/https://www.centos.org/cl-vs-cs/",
+      "archivedAt": "2026-08-30"
     },
     {
       "title": "CentOS Stream releases",
       "url": "https://www.centos.org/centos-stream/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261110075100/https://www.centos.org/centos-stream/",
+      "archivedAt": "2026-11-10"
+    },
+    {
+      "title": "CentOS lifecycle FAQ",
+      "url": "https://wiki.centos.org/FAQ(2f)General.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261120065144/https://wiki.centos.org/FAQ(2f)General.html",
+      "archivedAt": "2026-11-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

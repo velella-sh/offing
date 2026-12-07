@@ -3,5 +3,16 @@
   "commit": "ad54cbd909c4a9cd1a651840777c41f2d503c8ff",
   "ecosystem": "scala",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "scala.runtime.eol-3.3",
+      "path": "build.sbt",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.scala-lang.org/development/",
+        "note": "At ad54cbd909c4a9cd1a651840777c41f2d503c8ff, build.sbt:10 reads \"scalaVersion := \\\"3.3.0\\\",\". Ebb 0.2.2: Scala 3.3 LTS reaches end-of-life in September 2027 (deadline 2027-09-30)."
+      }
+    }
+  ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.xam-plugin-connectivity.edf8bac9ce03.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Xam.Plugin.Connectivity",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=3.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Xam.Plugin.Connectivity is deprecated on NuGet",
+  "summary": "NuGet marks 23 listed stable version(s) of Xam.Plugin.Connectivity as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Xam.Plugin.Connectivity NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xam.plugin.connectivity/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/xam.plugin.connectivity.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.commonservicelocator.deprecated-2-0-6",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/CommonServiceLocator",
+  "affectedVersions": "vers:nuget/2.0.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "CommonServiceLocator is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of CommonServiceLocator as deprecated (reasons: Legacy). The publisher's message: \"Due to a complete lack of interest from the community to support this project, it has been archived and will no longer be maintained. There will be no more releases of this library. If you have an opinion and would like to express it, please do so [here](https://github.com/unitycontainer/unity/discussions/368)\"",
+  "sources": [
+    {
+      "title": "CommonServiceLocator NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/commonservicelocator/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/commonservicelocator.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

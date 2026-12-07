@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.msrestazure.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/msrestazure",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "msrestazure is deprecated on PyPI",
+  "summary": "PyPI lists msrestazure 0.6.4.post1 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "msrestazure latest release metadata",
+      "url": "https://pypi.org/pypi/msrestazure/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260701070713/https://pypi.org/pypi/msrestazure/json",
+      "archivedAt": "2026-07-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

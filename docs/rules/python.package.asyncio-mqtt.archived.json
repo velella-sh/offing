@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.asyncio-mqtt.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/asyncio-mqtt",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "asyncio-mqtt is archived on PyPI",
+  "summary": "PyPI marks asyncio-mqtt as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "asyncio-mqtt project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/asyncio-mqtt/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195743id_/https://pypi.org/simple/asyncio-mqtt/",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

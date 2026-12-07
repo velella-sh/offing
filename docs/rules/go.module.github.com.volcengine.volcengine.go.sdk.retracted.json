@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.volcengine.volcengine.go.sdk.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/volcengine/volcengine-go-sdk",
+  "affectedVersions": "vers:golang/>=v1.1.51|<=v1.1.55",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/volcengine/volcengine-go-sdk versions retracted by its author",
+  "summary": "v1.1.51 through v1.1.55: Responses API decoding rejects unknown response fields and can fail on otherwise valid responses..",
+  "sources": [
+    {
+      "title": "github.com/volcengine/volcengine-go-sdk v1.2.72 go.mod",
+      "url": "https://proxy.golang.org/github.com/volcengine/volcengine-go-sdk/@v/v1.2.72.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/volcengine/volcengine-go-sdk/92935a855158471e6c0ea05aa1bd77880088401c/go.mod",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

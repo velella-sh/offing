@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laminas.laminas-math.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laminas/laminas-math",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laminas/laminas-math is abandoned",
+  "summary": "Packagist marks laminas/laminas-math as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "laminas/laminas-math on Packagist",
+      "url": "https://packagist.org/packages/laminas/laminas-math",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260810171659/https://packagist.org/packages/laminas/laminas-math",
+      "archivedAt": "2026-08-10"
+    },
+    {
+      "title": "laminas/laminas-math Composer metadata",
+      "url": "https://repo.packagist.org/p2/laminas/laminas-math.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206003202/https://repo.packagist.org/p2/laminas/laminas-math.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -7,23 +7,35 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Spring Boot 2.x is out of open-source support",
-  "summary": "Spring Boot 2.x no longer receives regular open-source releases. Spring Boot 2.7 had an extended commercial support period, which is distinct from community OSS support. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
+  "summary": "Spring Boot 2.7.x reached the scheduled end of community OSS support on 2023-06-30. Spring issued 2.7.18 as a final open-source release in November, and commercial coverage is separate. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
   "replacement": "Spring Boot 4.1.x",
+  "deadline": "2023-06-30",
   "sources": [
     {
       "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
       "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
-      "accessedAt": "2026-12-04"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260808075128/https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
+      "archivedAt": "2026-08-08"
     },
     {
       "title": "Spring Boot 4.1 support dates",
       "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
-      "accessedAt": "2026-12-04"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205230433/https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Spring enterprise and open-source support policy",
+      "url": "https://enterprise.spring.io/lts-releases/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260926185853/https://enterprise.spring.io/lts-releases/",
+      "archivedAt": "2026-09-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-25",
-    "reviewedAt": "2026-12-04",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

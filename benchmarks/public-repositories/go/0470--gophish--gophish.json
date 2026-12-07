@@ -106,6 +106,16 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 95618469799295e2c0fec980805a2dfbb818816b, .github/workflows/release.yml:99 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.mattn.go.sqlite3.retracted",
+      "path": "go.mod",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
+        "note": "At 95618469799295e2c0fec980805a2dfbb818816b, go.mod:25 reads \"github.com/mattn/go-sqlite3 v2.0.3+incompatible\". Ebb 0.2.2: github.com/mattn/go-sqlite3 versions retracted by its author."
+      }
     }
   ]
 }

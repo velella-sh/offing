@@ -9,33 +9,34 @@
   "title": "Interpolation-only strings are deprecated",
   "summary": "Terraform v0.12.14 deprecated a string whose whole value is one interpolation, such as \"${var.name}\": the same value is written as the bare expression var.name. Terraform still accepts the quoted form but recommends the bare expression for readability, and terraform fmt repairs simple examples. A string that mixes text with an interpolation, such as \"prefix-${var.name}\", is not the deprecated form and still needs its quotes.",
   "replacement": "The same expression without the surrounding quotes, such as var.name",
+  "deadline": "2019-11-13",
   "sources": [
     {
       "title": "hashicorp/terraform release v0.12.14",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-      "accessedAt": "2026-10-31",
-      "archiveUrl": "https://web.archive.org/web/20261031000000/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-      "archivedAt": "2026-10-31"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261121075622/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
+      "archivedAt": "2026-11-21"
     },
     {
       "title": "Terraform 0.15 upgrade guide: legacy configuration language features",
       "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-      "accessedAt": "2026-10-31",
-      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-      "archivedAt": "2026-10-31"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261112104906/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
+      "archivedAt": "2026-11-12"
     },
     {
       "title": "Terraform 0.12 upgrade guide: first-class expressions",
       "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
-      "accessedAt": "2026-10-31",
-      "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
-      "archivedAt": "2026-10-31"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261021080113/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
+      "archivedAt": "2026-10-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-31",
-    "reviewedAt": "2026-10-31",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

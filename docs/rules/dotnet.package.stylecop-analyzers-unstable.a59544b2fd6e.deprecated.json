@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/StyleCop.Analyzers.Unstable",
+  "affectedVersions": "vers:nuget/>=1.1.0.47|<=1.2.0.556",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "StyleCop.Analyzers.Unstable is deprecated on NuGet",
+  "summary": "NuGet marks 22 listed stable version(s) of StyleCop.Analyzers.Unstable as deprecated (reasons: Legacy). The publisher's message: \"StyleCop.Analyzers is producing stable versions again now, so the .Unstable package variant is no longer needed and will not be updated.\"",
+  "replacement": "StyleCop.Analyzers",
+  "sources": [
+    {
+      "title": "StyleCop.Analyzers.Unstable NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/stylecop.analyzers.unstable/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/stylecop.analyzers.unstable.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

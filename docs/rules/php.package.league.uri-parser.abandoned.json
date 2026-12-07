@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.league.uri-parser.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/league/uri-parser",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "league/uri-parser is abandoned",
+  "summary": "Packagist marks league/uri-parser as abandoned and no longer maintained, and the author suggests using league/uri-interfaces instead.",
+  "replacement": "league/uri-interfaces",
+  "sources": [
+    {
+      "title": "league/uri-parser on Packagist",
+      "url": "https://packagist.org/packages/league/uri-parser",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004423/https://packagist.org/packages/league/uri-parser",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "league/uri-parser Composer metadata",
+      "url": "https://repo.packagist.org/p2/league/uri-parser.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004449/https://repo.packagist.org/p2/league/uri-parser.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

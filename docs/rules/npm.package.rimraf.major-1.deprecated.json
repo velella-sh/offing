@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.rimraf.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/rimraf",
+  "affectedVersions": "vers:npm/>=1.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "rimraf majors 1–3 are deprecated",
+  "summary": "Rimraf versions prior to v4 are no longer supported",
+  "sources": [
+    {
+      "title": "rimraf on npm",
+      "url": "https://www.npmjs.com/package/rimraf",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250917155148/https://www.npmjs.com/package/rimraf",
+      "archivedAt": "2025-09-17"
+    },
+    {
+      "title": "rimraf registry metadata",
+      "url": "https://registry.npmjs.org/rimraf",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261130011621/https://registry.npmjs.org/rimraf",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

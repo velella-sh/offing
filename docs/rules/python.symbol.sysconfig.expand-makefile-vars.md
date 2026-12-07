@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.sysconfig.expand-makefile-vars.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.sysconfig.expand-makefile-vars.html"
 image: "/assets/og/python.symbol.sysconfig.expand-makefile-vars.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.sysconfig.expand-makefile-vars.json"
 ---
 
 # Sysconfig.expand_makefile_vars is deprecated
 
-**Deprecated.** The source gives no day. Replacement: the vars argument of sysconfig.get_paths(). Source: [Python deprecations: pending removal in 3.16](https://docs.python.org/3/deprecations/pending-removal-in-3.16.html).
+**Deprecated** as of 2025-10-07. Replacement: the vars argument of sysconfig.get_paths(). Source: [Python deprecations: pending removal in 3.16](https://docs.python.org/3/deprecations/pending-removal-in-3.16.html).
 
 Check a version:
 
@@ -31,16 +31,18 @@ Python 3.14 deprecates sysconfig.expand_makefile_vars, to be removed in Python 3
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.14` |
-| Date from the source | The source gives no day |
+| Date from the source | 2025-10-07 |
 | Replacement | the vars argument of sysconfig.get_paths() |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.sysconfig.expand-makefile-vars` |
 
 ## Sources
 
-- [Python deprecations: pending removal in 3.16](https://docs.python.org/3/deprecations/pending-removal-in-3.16.html) (accessed 2026-10-21)
+- [Python deprecations: pending removal in 3.16](https://docs.python.org/3/deprecations/pending-removal-in-3.16.html) (accessed 2026-12-06)
+- [CPython 3.16 removal entry records the sysconfig deprecation in 3.14](https://github.com/python/cpython/blob/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst) (accessed 2026-12-05)
+- [PEP 745 release schedule](https://peps.python.org/pep-0745/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +107,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Sysconfig.expand_makefile_vars is deprecated — dates, impact, migration",
       "description": "Python 3.14 deprecates sysconfig.expand_makefile_vars, to be removed in Python 3.16.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -121,6 +123,16 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython 3.16 removal entry records the sysconfig deprecation in 3.14",
+          "url": "https://github.com/python/cpython/blob/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +152,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.14. Source: Python deprecations: pending removal in 3.16 (https://docs.python.org/3/deprecations/pending-removal-in-3.16.html)."
+            "text": "Deprecated as of 2025-10-07. Affected versions: vers:pypi/>=3.14. Source: Python deprecations: pending removal in 3.16 (https://docs.python.org/3/deprecations/pending-removal-in-3.16.html)."
           }
         },
         {

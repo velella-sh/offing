@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.tibdex.autosquash",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/tibdex/autosquash",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "tibdex/autosquash is archived",
+  "summary": "The owner archived the GitHub Action repository tibdex/autosquash. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: tibdex/autosquash",
+      "url": "https://github.com/tibdex/autosquash",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260331005555/https://github.com/tibdex/autosquash",
+      "archivedAt": "2026-03-31"
+    },
+    {
+      "title": "GitHub archived flag: tibdex/autosquash",
+      "url": "https://api.github.com/repos/tibdex/autosquash",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Owner README naming the successor",
+      "url": "https://github.com/tibdex/autosquash#readme",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

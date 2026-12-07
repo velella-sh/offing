@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.json5.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/json5",
+  "affectedVersions": "vers:npm/2.2.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/json5 is deprecated",
+  "summary": "This is a stub types definition. json5 provides its own type definitions, so you do not need this installed.",
+  "replacement": "json5",
+  "sources": [
+    {
+      "title": "@types/json5 on npm",
+      "url": "https://www.npmjs.com/package/@types/json5",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250610123241/https://www.npmjs.com/package/@types/json5",
+      "archivedAt": "2025-06-10"
+    },
+    {
+      "title": "@types/json5 registry metadata",
+      "url": "https://registry.npmjs.org/@types%2fjson5",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

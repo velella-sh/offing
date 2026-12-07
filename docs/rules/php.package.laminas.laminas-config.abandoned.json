@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laminas.laminas-config.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laminas/laminas-config",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laminas/laminas-config is abandoned",
+  "summary": "Packagist marks laminas/laminas-config as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "laminas/laminas-config on Packagist",
+      "url": "https://packagist.org/packages/laminas/laminas-config",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002708/https://packagist.org/packages/laminas/laminas-config",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "laminas/laminas-config Composer metadata",
+      "url": "https://repo.packagist.org/p2/laminas/laminas-config.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002731/https://repo.packagist.org/p2/laminas/laminas-config.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

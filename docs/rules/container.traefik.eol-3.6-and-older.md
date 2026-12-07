@@ -1,18 +1,18 @@
 ---
 title: "Traefik image release lines 3.6 and older are end-of-life — dates, impact, migration"
-description: "These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16."
+description: "Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase."
 layout: doc
 permalink: "/rules/container.traefik.eol-3.6-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.traefik.eol-3.6-and-older.html"
 image: "/assets/og/container.traefik.eol-3.6-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.traefik.eol-3.6-and-older.json"
 ---
 
 # Traefik image release lines 3.6 and older are end-of-life
 
-**End of life** as of 2026-08-16. Replacement: A traefik image on a supported release line. Source: [Traefik release policy (vendor)](https://doc.traefik.io/traefik/deprecation/releases).
+**End of life** as of 2026-09-07. Replacement: A traefik image on a supported release line. Source: [Traefik Proxy release policy and maintenance status](https://doc.traefik.io/traefik/deprecation/releases/).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:docker/library/traefik
 ```
 
-These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16.
+Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,16 @@ These Traefik release lines no longer receive security fixes from the vendor: th
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/traefik` |
 | Affected versions | `vers:semver/<3.7.0` |
-| Date from the source | 2026-08-16 |
+| Date from the source | 2026-09-07 |
 | Replacement | A traefik image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.traefik.eol-3.6-and-older` |
 
 ## Sources
 
-- [Traefik release policy (vendor)](https://doc.traefik.io/traefik/deprecation/releases) (accessed 2026-11-28)
+- [Traefik Proxy release policy and maintenance status](https://doc.traefik.io/traefik/deprecation/releases/) (accessed 2026-12-05)
 - [Docker Official Image tags for traefik](https://github.com/docker-library/official-images/blob/master/library/traefik) (accessed 2026-11-28)
 
 ## Migration
@@ -92,9 +92,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.traefik.eol-3.6-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.traefik.eol-3.6-and-older.html",
       "headline": "Traefik image release lines 3.6 and older are end-of-life — dates, impact, migration",
-      "description": "These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16.",
+      "description": "Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -108,8 +108,8 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Traefik release policy (vendor)",
-          "url": "https://doc.traefik.io/traefik/deprecation/releases"
+          "name": "Traefik Proxy release policy and maintenance status",
+          "url": "https://doc.traefik.io/traefik/deprecation/releases/"
         },
         {
           "@type": "CreativeWork",
@@ -134,7 +134,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/traefik?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2026-08-16. Affected versions: vers:semver/\u003c3.7.0. Source: Traefik release policy (vendor) (https://doc.traefik.io/traefik/deprecation/releases)."
+            "text": "End of life as of 2026-09-07. Affected versions: vers:semver/\u003c3.7.0. Source: Traefik Proxy release policy and maintenance status (https://doc.traefik.io/traefik/deprecation/releases/)."
           }
         },
         {

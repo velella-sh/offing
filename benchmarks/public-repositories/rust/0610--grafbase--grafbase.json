@@ -512,6 +512,26 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At b8223903090f38b50d74c6678656d90d4e8dadb7, .github/workflows/rust-prs.yml:193 reads `- uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "examples/postgres-extension/compose.yaml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b8223903090f38b50d74c6678656d90d4e8dadb7, examples/postgres-extension/compose.yaml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": "examples/postgres-extension/compose.yaml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b8223903090f38b50d74c6678656d90d4e8dadb7, examples/postgres-extension/compose.yaml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.opentracing.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenTracing",
+  "affectedVersions": "vers:nuget/>=0.8.0|<=0.12.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenTracing is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of OpenTracing as deprecated (reasons: Legacy).",
+  "replacement": "OpenTelemetry",
+  "sources": [
+    {
+      "title": "OpenTracing NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentracing/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentracing.json"
+    },
+    {
+      "title": "OpenTelemetry NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

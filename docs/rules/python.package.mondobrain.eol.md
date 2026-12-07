@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.mondobrain.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.mondobrain.eol.html"
 image: "/assets/og/python.package.mondobrain.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.mondobrain.eol.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer yanked mondobrain releases because the project is no longer maint
 | Date from the source | The source gives no day |
 | Replacement | datawhys |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.mondobrain.eol` |
 
 ## Sources
 
-- [mondobrain maintenance and replacement notice](https://pypi.org/project/mondobrain/) (accessed 2026-10-16)
+- [mondobrain maintenance and replacement notice](https://pypi.org/project/mondobrain/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "mondobrain is no longer maintained — dates, impact, migration",
       "description": "The maintainer yanked mondobrain releases because the project is no longer maintained and recommends datawhys.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

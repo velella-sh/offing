@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.html-to-text.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/html-to-text",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "html-to-text majors 0 are deprecated",
+  "summary": "no longer supported version, please update",
+  "sources": [
+    {
+      "title": "html-to-text on npm",
+      "url": "https://www.npmjs.com/package/html-to-text",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260328010623/https://www.npmjs.com/package/html-to-text",
+      "archivedAt": "2026-03-28"
+    },
+    {
+      "title": "html-to-text registry metadata",
+      "url": "https://registry.npmjs.org/html-to-text",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317110448/https://registry.npmjs.org/html-to-text",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

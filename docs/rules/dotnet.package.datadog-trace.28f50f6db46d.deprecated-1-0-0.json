@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Datadog.Trace",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.31.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Datadog.Trace is deprecated on NuGet",
+  "summary": "NuGet marks 54 listed stable version(s) of Datadog.Trace as deprecated (reasons: Legacy). The publisher's message: \"This major version of the package is no longer receiving updates. Upgrade to major version 2 to continue receiving bug fixes and updates.\"",
+  "replacement": "Datadog.Trace",
+  "sources": [
+    {
+      "title": "Datadog.Trace NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/0.1.0/1.19.4.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/datadog.trace.json"
+    },
+    {
+      "title": "Datadog.Trace NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/1.19.5/2.21.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/datadog.trace.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

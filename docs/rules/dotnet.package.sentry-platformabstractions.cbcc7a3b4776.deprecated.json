@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sentry-platformabstractions.cbcc7a3b4776.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Sentry.PlatformAbstractions",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Sentry.PlatformAbstractions is deprecated on NuGet",
+  "summary": "NuGet marks 3 listed stable version(s) of Sentry.PlatformAbstractions as deprecated (reasons: Legacy). The publisher's message: \"This package is now redundant. The types in this package are part of the Sentry package since version 3.0.0.\"",
+  "replacement": "Sentry",
+  "sources": [
+    {
+      "title": "Sentry.PlatformAbstractions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry.platformabstractions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.platformabstractions.json"
+    },
+    {
+      "title": "Sentry NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

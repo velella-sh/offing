@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.hoa.protocol.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/hoa/protocol",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "hoa/protocol is abandoned",
+  "summary": "Packagist marks hoa/protocol as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "hoa/protocol on Packagist",
+      "url": "https://packagist.org/packages/hoa/protocol",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206001607/https://packagist.org/packages/hoa/protocol",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "hoa/protocol Composer metadata",
+      "url": "https://repo.packagist.org/p2/hoa/protocol.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206001629/https://repo.packagist.org/p2/hoa/protocol.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

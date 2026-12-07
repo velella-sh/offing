@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.redis.go.redis.extra.rediscmd.v9.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/redis/go-redis/extra/rediscmd/v9",
+  "affectedVersions": "vers:golang/v9.5.3|v9.7.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/redis/go-redis/extra/rediscmd/v9 versions retracted by its author",
+  "summary": "v9.7.2: This version was accidentally released. Please use version 9.7.3 instead.. v9.5.3: This version was accidentally released. Please use version 9.6.0 instead..",
+  "sources": [
+    {
+      "title": "github.com/redis/go-redis/extra/rediscmd/v9 v9.24.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/redis/go-redis/extra/rediscmd/v9/@v/v9.24.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/redis/go-redis/c05142b97cd6a9b06b634149820e8e14837f619d/extra/rediscmd/go.mod",
+      "archivedAt": "2026-11-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

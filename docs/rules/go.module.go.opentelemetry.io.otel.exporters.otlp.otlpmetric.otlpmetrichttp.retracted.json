@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetrichttp.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+  "affectedVersions": "vers:golang/v0.32.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp versions retracted by its author",
+  "summary": "v0.32.2: Contains unresolvable dependencies..",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/@v/v1.48.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/5c813623d675a4e05a21b0c3497b595681dc2de1/exporters/otlp/otlpmetric/otlpmetrichttp/go.mod",
+      "archivedAt": "2026-12-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.api.nashorn.removed.html"
 canonical_url: "https://velella.sh/offing/rules/java.api.nashorn.removed.html"
 image: "/assets/og/java.api.nashorn.removed.svg"
-review_date: "2026-12-04"
-last_modified_at: "2026-12-04"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/java.api.nashorn.removed.json"
 ---
 
 # Bundled Nashorn scripting is removed
 
-**Removed.** The source gives no day. Replacement: Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.. Source: [JEP 372: Remove the Nashorn JavaScript Engine](https://openjdk.org/jeps/372).
+**Removed** as of 2020-09-15. Replacement: Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.. Source: [JEP 372: Remove the Nashorn JavaScript Engine](https://openjdk.org/jeps/372).
 
 Check a version:
 
@@ -31,18 +31,19 @@ JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.
 | Ecosystem | `java` |
 | Component | `pkg:generic/java` |
 | Affected versions | `vers:semver/>=15.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-09-15 |
 | Replacement | Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn. |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-04 by codex-agent |
-| Review due | 2027-06-02 (180 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-06-03 (180 days after the last review) |
 | Rule ID | `java.api.nashorn.removed` |
 
 ## Sources
 
-- [JEP 372: Remove the Nashorn JavaScript Engine](https://openjdk.org/jeps/372) (accessed 2026-12-04)
-- [OpenJDK Nashorn project README](https://github.com/openjdk/nashorn#readme) (accessed 2026-12-04)
-- [OpenJDK Nashorn changelog](https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md) (accessed 2026-12-04)
+- [JEP 372: Remove the Nashorn JavaScript Engine](https://openjdk.org/jeps/372) (accessed 2026-12-05)
+- [OpenJDK Nashorn project README](https://github.com/openjdk/nashorn#readme) (accessed 2026-12-05)
+- [OpenJDK Nashorn changelog](https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md) (accessed 2026-12-05)
+- [OpenJDK 15 general availability schedule](https://openjdk.org/projects/jdk/15/) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -52,14 +53,14 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 
 ### Same ecosystem
 
-- [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
-- [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
-- [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
-- [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
-- [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
-- [mysql\:mysql-connector-java has moved to com.mysql\:mysql-connector-j](java.maven.mysql.mysql-connector-java.relocated.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
+- [Maven 3.0.5 is removed from ASF download servers](java.cle.maven.28278.18dc95cae120f2e3.html)
 
 
 ## Data
@@ -78,7 +79,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Bundled Nashorn scripting is removed — dates, impact, migration",
       "description": "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
       "inLanguage": "en",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "keywords": [
         "removed",
         "java",
@@ -104,6 +105,11 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "OpenJDK Nashorn changelog",
           "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "OpenJDK 15 general availability schedule",
+          "url": "https://openjdk.org/projects/jdk/15/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/java.json",
@@ -123,7 +129,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:generic/java?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:semver/>=15.0.0. Source: JEP 372: Remove the Nashorn JavaScript Engine (https://openjdk.org/jeps/372)."
+            "text": "Removed as of 2020-09-15. Affected versions: vers:semver/>=15.0.0. Source: JEP 372: Remove the Nashorn JavaScript Engine (https://openjdk.org/jeps/372)."
           }
         },
         {

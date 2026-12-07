@@ -127,7 +127,7 @@ test("matches the ESLint rule with a PURL and no npm hint", async () => {
   const findings = await new NpmDetector().scan({ root });
   assert.deepEqual(
     findings.map(({ ruleId }) => ruleId),
-    ["npm.package.eslint-9.deprecated"],
+    ["npm.package.eslint-9.deprecated", "npm.package.eslint.major-0.deprecated"],
   );
 });
 

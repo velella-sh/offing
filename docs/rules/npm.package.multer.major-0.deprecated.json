@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.multer.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/multer",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "multer majors 0–1 are deprecated",
+  "summary": "Multer 1.x is affected by CVE-2022-24434. This is fixed in v1.4.4-lts.1 which drops support for versions of Node.js before 6. Please upgrade to at least Node.js 6 and version 1.4.4-lts.1 of Multer. If you need support for older versions of Node.js, we are open to accepting patches that would fix the CVE on the main 1.x release line, whilst maintaining compatibility with Node.js 0.10.",
+  "sources": [
+    {
+      "title": "multer on npm",
+      "url": "https://www.npmjs.com/package/multer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251112192214/https://www.npmjs.com/package/multer",
+      "archivedAt": "2025-11-12"
+    },
+    {
+      "title": "multer registry metadata",
+      "url": "https://registry.npmjs.org/multer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260705231712/https://registry.npmjs.org/multer",
+      "archivedAt": "2026-07-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

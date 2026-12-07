@@ -9,19 +9,27 @@
   "title": "vsdeband is deprecated",
   "summary": "The maintainer marks vsdeband as deprecated and directs users to the vsjetpack package.",
   "replacement": "vsjetpack",
+  "deadline": "2025-02-13",
   "sources": [
     {
       "title": "vsdeband deprecation notice",
       "url": "https://pypi.org/project/vsdeband/",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/vsdeband/",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241023221205/https://pypi.org/project/vsdeband/",
+      "archivedAt": "2024-10-23"
+    },
+    {
+      "title": "Published 1.3.2 deprecation notice",
+      "url": "https://github.com/Jaded-Encoding-Thaumaturgy/vs-deband/blob/f30601e38c9543080fc938ac613ff2de1c82d866/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Jaded-Encoding-Thaumaturgy/vs-deband/f30601e38c9543080fc938ac613ff2de1c82d866/README.md",
+      "archivedAt": "2025-02-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

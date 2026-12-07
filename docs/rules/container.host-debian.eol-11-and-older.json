@@ -14,26 +14,28 @@
     {
       "title": "Debian releases",
       "url": "https://www.debian.org/releases/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.debian.org/releases/",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+      "archivedAt": "2026-12-02"
     },
     {
       "title": "Debian Long Term Support",
       "url": "https://wiki.debian.org/LTS",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://wiki.debian.org/LTS",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "Debian 13 lifecycle and release notes",
       "url": "https://www.debian.org/releases/trixie/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128210722/https://www.debian.org/releases/trixie/",
+      "archivedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

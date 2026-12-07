@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/rust.crate.tempdir.unmaintained.html"
 canonical_url: "https://velella.sh/offing/rules/rust.crate.tempdir.unmaintained.html"
 image: "/assets/og/rust.crate.tempdir.unmaintained.svg"
-review_date: "2026-10-17"
-last_modified_at: "2026-10-17"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/rust.crate.tempdir.unmaintained.json"
 ---
 
@@ -34,13 +34,14 @@ The tempdir crate has been deprecated and its functionality merged into tempfile
 | Date from the source | The source gives no day |
 | Replacement | tempfile |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-10-17 by arminazimi |
-| Review due | 2026-12-01 (45 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-01-20 (45 days after the last review) |
 | Rule ID | `rust.crate.tempdir.unmaintained` |
 
 ## Sources
 
-- [RustSec advisory RUSTSEC-2018-0017](https://rustsec.org/advisories/RUSTSEC-2018-0017.html) (accessed 2026-10-17)
+- [RustSec advisory RUSTSEC-2018-0017](https://rustsec.org/advisories/RUSTSEC-2018-0017.html) (accessed 2026-12-06)
+- [tempdir maintainer deprecation and migration notice](https://github.com/rust-lang-deprecated/tempdir/blob/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md) (accessed 2026-12-05)
 
 ## Migration
 
@@ -67,6 +68,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
+- [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
 - [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 - [Rust 1.99 is no longer supported](rust.toolchain.end-of-support-1.99-and-older.html)
 
@@ -87,7 +89,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "headline": "tempdir is no longer maintained — dates, impact, migration",
       "description": "The tempdir crate has been deprecated and its functionality merged into tempfile.",
       "inLanguage": "en",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "rust",
@@ -103,6 +105,11 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "RustSec advisory RUSTSEC-2018-0017",
           "url": "https://rustsec.org/advisories/RUSTSEC-2018-0017.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "tempdir maintainer deprecation and migration notice",
+          "url": "https://github.com/rust-lang-deprecated/tempdir/blob/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/rust.json",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.ghops.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.ghops.eol.html"
 image: "/assets/og/python.package.ghops.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.ghops.eol.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainer states that ghops is deprecated and no longer maintained, and dir
 | Date from the source | The source gives no day |
 | Replacement | repoindex |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.ghops.eol` |
 
 ## Sources
 
-- [ghops deprecation notice](https://pypi.org/project/ghops/) (accessed 2026-10-16)
+- [ghops deprecation notice](https://pypi.org/project/ghops/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "ghops is deprecated and no longer maintained — dates, impact, migration",
       "description": "The maintainer states that ghops is deprecated and no longer maintained, and directs users to repoindex.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

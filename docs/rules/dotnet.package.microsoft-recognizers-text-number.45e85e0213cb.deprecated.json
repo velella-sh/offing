@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-recognizers-text-number.45e85e0213cb.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Recognizers.Text.Number",
+  "affectedVersions": "vers:nuget/>=1.0.0.14|<=1.8.13",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Recognizers.Text.Number is deprecated on NuGet",
+  "summary": "NuGet marks 69 listed stable version(s) of Microsoft.Recognizers.Text.Number as deprecated (reasons: Legacy). The publisher's message: \"The Microsoft Bot Framework SDK has been deprecated and replaced by the Microsoft 365 Agents SDK. Migration guidance can be found here: https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/bf-migration-guidance\"",
+  "replacement": "The publisher links a Bot Framework SDK migration guide and gives no package-specific recognizer replacement.",
+  "sources": [
+    {
+      "title": "Microsoft.Recognizers.Text.Number NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.recognizers.text.number/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.recognizers.text.number.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

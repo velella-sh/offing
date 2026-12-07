@@ -15,13 +15,15 @@
       "title": "Redis release policy (vendor)",
       "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
       "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
       "archivedAt": "2026-10-30"
     },
     {
       "title": "Docker Official Image tags for redis",
       "url": "https://github.com/docker-library/official-images/blob/master/library/redis",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20261024093844/https://github.com/docker-library/official-images/blob/master/library/redis",
+      "archivedAt": "2026-10-24"
     }
   ],
   "provenance": {

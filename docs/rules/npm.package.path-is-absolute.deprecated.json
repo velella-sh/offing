@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.path-is-absolute.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/path-is-absolute",
+  "affectedVersions": "vers:npm/2.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "path-is-absolute is deprecated",
+  "summary": "This package is no longer relevant as Node.js 0.12 is unmaintained.",
+  "sources": [
+    {
+      "title": "path-is-absolute on npm",
+      "url": "https://www.npmjs.com/package/path-is-absolute",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250328114815/https://www.npmjs.com/package/path-is-absolute",
+      "archivedAt": "2025-03-28"
+    },
+    {
+      "title": "path-is-absolute registry metadata",
+      "url": "https://registry.npmjs.org/path-is-absolute",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260823204149/https://registry.npmjs.org/path-is-absolute",
+      "archivedAt": "2026-08-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.snake-case.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/snake-case",
+  "affectedVersions": "vers:npm/4.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "snake-case is deprecated",
+  "summary": "Use `change-case`",
+  "sources": [
+    {
+      "title": "snake-case on npm",
+      "url": "https://www.npmjs.com/package/snake-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250813145025/https://www.npmjs.com/package/snake-case",
+      "archivedAt": "2025-08-13"
+    },
+    {
+      "title": "snake-case registry metadata",
+      "url": "https://registry.npmjs.org/snake-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260704042347/https://registry.npmjs.org/snake-case",
+      "archivedAt": "2026-07-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

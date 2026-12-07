@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.jws.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/jws",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "jws majors 0–2 are deprecated",
+  "summary": "Security update: Versions below 3.0.0 are deprecated.",
+  "sources": [
+    {
+      "title": "jws on npm",
+      "url": "https://www.npmjs.com/package/jws",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250830074248/https://www.npmjs.com/package/jws",
+      "archivedAt": "2025-08-30"
+    },
+    {
+      "title": "jws registry metadata",
+      "url": "https://registry.npmjs.org/jws",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260717005819/https://registry.npmjs.org/jws",
+      "archivedAt": "2026-07-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

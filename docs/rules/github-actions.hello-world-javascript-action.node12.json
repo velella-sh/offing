@@ -14,18 +14,29 @@
     {
       "title": "Removal of Node12 from the Actions runner",
       "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "archivedAt": "2025-07-26"
     },
     {
       "title": "actions/hello-world-javascript-action v1 action.yml",
       "url": "https://github.com/actions/hello-world-javascript-action/blob/v1/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/hello-world-javascript-action/ae53f59fd519c0006ceb494ecbfed5f05d4151cf/action.yml",
+      "archivedAt": "2019-09-06"
+    },
+    {
+      "title": "actions/hello-world-javascript-action v1.1 action.yml (runs.using: node12)",
+      "url": "https://raw.githubusercontent.com/actions/hello-world-javascript-action/v1.1/action.yml",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/hello-world-javascript-action/ad41a6c27317e688719c813b0d6a25685a9bce54/action.yml",
+      "archivedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.openiddict-server-aspnetcore.c4aeaeb3e2bb.deprecated-3-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/OpenIddict.Server.AspNetCore",
+  "affectedVersions": "vers:nuget/>=3.0.0|<=5.7.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "OpenIddict.Server.AspNetCore is deprecated on NuGet",
+  "summary": "NuGet marks 30 listed stable version(s) of OpenIddict.Server.AspNetCore as deprecated (reasons: Other). The publisher's message: \"This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/.\"",
+  "replacement": "OpenIddict.Server.AspNetCore",
+  "sources": [
+    {
+      "title": "OpenIddict.Server.AspNetCore NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict.server.aspnetcore/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openiddict.server.aspnetcore.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

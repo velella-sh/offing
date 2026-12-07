@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-cognitiveservices-vision-computervision.075a51671070.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.CognitiveServices.Vision.ComputerVision",
+  "affectedVersions": "vers:nuget/>=1.1.0|<=7.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.CognitiveServices.Vision.ComputerVision is deprecated on NuGet",
+  "summary": "NuGet marks 11 listed stable version(s) of Microsoft.Azure.CognitiveServices.Vision.ComputerVision as deprecated (reasons: Other). The publisher's message: \"Please note, this package is obsolete and will no longer be maintained after 09/25/2028. Microsoft encourages you to upgrade to the replacement package, Azure.AI.Vision.ImageAnalysis, to continue receiving updates. Refer to our deprecation policy (https://aka.ms/azsdk/support-policies) for more details.\"",
+  "replacement": "Azure.AI.Vision.ImageAnalysis",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.CognitiveServices.Vision.ComputerVision NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.cognitiveservices.vision.computervision/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.cognitiveservices.vision.computervision.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

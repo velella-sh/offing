@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-net-sdk-functions.0240e4012d7d.deprecated-1-0-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.NET.Sdk.Functions",
+  "affectedVersions": "vers:nuget/>=1.0.1|<=1.0.29",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.NET.Sdk.Functions is deprecated on NuGet",
+  "summary": "NuGet marks 23 listed stable version(s) of Microsoft.NET.Sdk.Functions as deprecated (reasons: Legacy, Other). The publisher's message: \"Performance and reliability issues.\"",
+  "sources": [
+    {
+      "title": "Microsoft.NET.Sdk.Functions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.net.sdk.functions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.net.sdk.functions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

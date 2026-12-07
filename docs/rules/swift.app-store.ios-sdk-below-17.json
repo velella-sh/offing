@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "swift.app-store.ios-sdk-below-17",
+  "ecosystem": "swift",
+  "purl": "pkg:generic/ios-sdk",
+  "affectedVersions": "vers:semver/<17.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "iOS SDK older than 17 is not accepted for App Store uploads",
+  "summary": "Starting April 29, 2024, apps uploaded to App Store Connect had to be built with Xcode 15 for the iOS 17 SDK or later.",
+  "replacement": "iOS 26 SDK or later",
+  "deadline": "2024-04-29",
+  "sources": [
+    {
+      "title": "App Store Connect upload requirement as of April 29, 2024",
+      "url": "https://developer.apple.com/news/?id=fxu2qp7b",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260917080503/https://developer.apple.com/news/?id=fxu2qp7b",
+      "archivedAt": "2026-09-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep CI Xcode selections and local SDKs on a toolchain that includes the required iOS SDK for App Store uploads."
+    ],
+    "steps": [
+      {
+        "id": "raise-ios-sdk",
+        "title": "Build with a supported iOS SDK",
+        "instructions": "Update the Xcode and iOS SDK used for archive builds to iOS 26 SDK or later.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "xcrun --sdk iphoneos --show-sdk-version",
+        "purpose": "Confirm the active iOS SDK meets the App Store Connect minimum."
+      }
+    ]
+  }
+}

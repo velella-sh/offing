@@ -25,7 +25,7 @@ const failure = z.strictObject({
 });
 
 const summarySchema = z.strictObject({
-  source: z.literal("synthetic-fixture"),
+  source: z.enum(["synthetic-fixture", "public-cohort"]),
   total: count.positive(),
   counts: z.record(z.enum(outcomes), count),
   rates: z.record(z.enum(outcomes), z.number().min(0).max(1)),

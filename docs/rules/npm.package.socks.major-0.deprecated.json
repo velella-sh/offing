@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.socks.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/socks",
+  "affectedVersions": "vers:npm/<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "socks majors 0–1 are deprecated",
+  "summary": "If using 2.x branch, please upgrade to at least 2.1.6 to avoid a serious bug with socket data flow and an import issue introduced in 2.1.0",
+  "sources": [
+    {
+      "title": "socks on npm",
+      "url": "https://www.npmjs.com/package/socks",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250830074233/https://www.npmjs.com/package/socks",
+      "archivedAt": "2025-08-30"
+    },
+    {
+      "title": "socks registry metadata",
+      "url": "https://registry.npmjs.org/socks",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260612054445/https://registry.npmjs.org/socks",
+      "archivedAt": "2026-06-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.charmbracelet.log.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/charmbracelet/log",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/charmbracelet/log is deprecated",
+  "summary": "The latest github.com/charmbracelet/log module declares: \"use charm.land/log/v2 instead.\"",
+  "replacement": "charm.land/log/v2",
+  "sources": [
+    {
+      "title": "github.com/charmbracelet/log v1.0.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/charmbracelet/log/@v/v1.0.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/log/2ad0a35d0a0ec6370926f98b48d2f852e95f183a/go.mod",
+      "archivedAt": "2026-11-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

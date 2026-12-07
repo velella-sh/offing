@@ -51,6 +51,18 @@ test("scores each detector by the family of its rule ids", () => {
   assert.deepEqual(scores.python, { truePositives: 0, falsePositives: 0, falseNegatives: 1, precision: 1 });
 });
 
+test("counts a shared EKS rule reported in Terraform as Terraform evidence", () => {
+  const ruleId = "kubernetes.amazon-eks.1-30-and-older";
+  const hcl = { ruleId, path: "deploy/main.tf", line: 5 };
+  const exportFinding = { ruleId, path: "cluster.json", line: 4 };
+  const missing = { ruleId, path: "deploy/secondary.tf", line: 10 };
+  assert.equal(detectorOf(ruleId, exportFinding.path), "kubernetes");
+  const scores = scoreDetectors([{ findings: [hcl, exportFinding], unexpected: [], missing: [findingKey(missing)] }]);
+  assert.equal(scores.terraform?.truePositives, 1);
+  assert.equal(scores.terraform?.falseNegatives, 1);
+  assert.equal(scores.kubernetes?.truePositives, 1);
+});
+
 test("a stable detector below its floor is a violation; an experimental one or a missing one is not", () => {
   const thresholds: Thresholds = {
     schemaVersion: "offing.corpus-thresholds.v1",

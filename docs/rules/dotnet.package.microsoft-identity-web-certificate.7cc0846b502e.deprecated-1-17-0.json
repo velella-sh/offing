@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-web-certificate.7cc0846b502e.deprecated-1-17-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Web.Certificate",
+  "affectedVersions": "vers:nuget/>=1.17.0|<=2.21.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Web.Certificate is deprecated on NuGet",
+  "summary": "NuGet marks 63 listed stable version(s) of Microsoft.Identity.Web.Certificate as deprecated (reasons: Legacy). The publisher's message: \"Move to Microsoft.Identity.Web.* latest. See https://aka.ms/IdWeb/LTS for details.\"",
+  "replacement": "Microsoft.Identity.Web.Certificate",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Web.Certificate NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.certificate/page/1.17.0/2.17.4.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.certificate.json"
+    },
+    {
+      "title": "Microsoft.Identity.Web.Certificate NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.certificate/page/2.17.5/4.12.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.certificate.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

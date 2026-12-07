@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.left-pad.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.left-pad.deprecated.html"
 image: "/assets/og/npm.package.left-pad.deprecated.svg"
-review_date: "2026-10-14"
-last_modified_at: "2026-10-14"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/npm.package.left-pad.deprecated.json"
 ---
 
 # left-pad is deprecated
 
-**Deprecated.** The source gives no day. Replacement: String.prototype.padStart(). Source: [left-pad package deprecation notice](https://www.npmjs.com/package/left-pad).
+**Deprecated.** The source gives no day. Replacement: String.prototype.padStart(). Source: [left-pad registry deprecation notice](https://registry.npmjs.org/left-pad).
 
 Check a version:
 
@@ -34,13 +34,13 @@ The package author recommends the built-in String.prototype.padStart method.
 | Date from the source | The source gives no day |
 | Replacement | String.prototype.padStart() |
 | Evidence last seen | 2026-10-13 |
-| Reviewed | 2026-10-14 by arminazimi |
-| Review due | 2027-10-14 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `npm.package.left-pad.deprecated` |
 
 ## Sources
 
-- [left-pad package deprecation notice](https://www.npmjs.com/package/left-pad) (accessed 2026-10-13)
+- [left-pad registry deprecation notice](https://registry.npmjs.org/left-pad) (accessed 2026-12-06)
 
 ## Migration
 
@@ -72,8 +72,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -92,7 +92,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "left-pad is deprecated — dates, impact, migration",
       "description": "The package author recommends the built-in String.prototype.padStart method.",
       "inLanguage": "en",
-      "dateModified": "2026-10-14",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "npm",
@@ -106,8 +106,8 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "left-pad package deprecation notice",
-          "url": "https://www.npmjs.com/package/left-pad"
+          "name": "left-pad registry deprecation notice",
+          "url": "https://registry.npmjs.org/left-pad"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/npm.json",
@@ -127,7 +127,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/left-pad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/*. Source: left-pad package deprecation notice (https://www.npmjs.com/package/left-pad)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/*. Source: left-pad registry deprecation notice (https://registry.npmjs.org/left-pad)."
           }
         },
         {

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated",
+  "ecosystem": "terraform",
+  "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
+  "affectedVersions": "vers:semver/>=4.0.0|<=6.75.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "aws_s3_bucket_object was deprecated in Terraform aws 4.0.0",
+  "summary": "HashiCorp's Terraform aws documentation records this deprecation starting at provider version 4.0.0. The range ends at the newest corroborating provider schema.",
+  "deadline": "2022-02-10",
+  "sources": [
+    {
+      "title": "AWS S3 object documentation",
+      "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/d/s3_bucket_object.html.markdown",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/d/s3_bucket_object.html.markdown",
+      "archivedAt": "2022-02-10",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "AWS v4 upgrade guide",
+      "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md#data-source-aws_s3_bucket_object",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md",
+      "archivedAt": "2022-02-10",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

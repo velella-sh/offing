@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.nats.io.jwt.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/nats-io/jwt/v2",
+  "affectedVersions": "vers:golang/v2.7.0|v2.7.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/nats-io/jwt/v2 versions retracted by its author",
+  "summary": "v2.7.1: contains retractions only. v2.7.0: includes case insensitive changes to tags that break jetstream placement.",
+  "sources": [
+    {
+      "title": "github.com/nats-io/jwt/v2 v2.8.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/nats-io/jwt/v2/@v/v2.8.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/nats-io/jwt/629763d5789ab14aea85761700cdde2735bee35e/v2/go.mod",
+      "archivedAt": "2026-11-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

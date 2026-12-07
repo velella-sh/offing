@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-sanitycheck.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-sanitycheck",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-sanitycheck is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-sanitycheck as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-sanitycheck on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-sanitycheck",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260517030644/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-sanitycheck",
+      "archivedAt": "2026-05-17"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-sanitycheck Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-sanitycheck.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

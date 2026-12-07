@@ -14,6 +14,7 @@ const routes = {
     "artifact and release gate walkthrough": "launch/prove-what-you-ship/",
   },
   "launch/": {
+    "FAQ answers": "launch/faq-answers/",
     "forecast and plan across repositories": "launch/every-repository-at-once/",
     "preview and review a lifecycle fix pull request": "launch/fix-it-in-one-pull-request/",
     "agents that write today's code": "launch/agents-that-write-todays-code/",
@@ -42,6 +43,7 @@ const routes = {
 const pages = [
   "launch/README.md",
   "launch/FAQ.md",
+  "launch/faq-answers.md",
   "launch/offing-and-ebb.md",
   "launch/screenshots.md",
   "launch/let-autopilot-do-the-upgrade.md",

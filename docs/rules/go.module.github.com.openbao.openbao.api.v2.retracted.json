@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.openbao.openbao.api.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/openbao/openbao/api/v2",
+  "affectedVersions": "vers:golang/v2.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/openbao/openbao/api/v2 versions retracted by its author",
+  "summary": "v2.0.0: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/openbao/openbao/api/v2 v2.7.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/openbao/openbao/api/v2/@v/v2.7.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/openbao/openbao/36ba71c26ede7ba3e89b90a8064a8cd28d37de39/api/go.mod",
+      "archivedAt": "2026-10-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

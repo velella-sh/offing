@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.deepmap.oapi.codegen.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/deepmap/oapi-codegen",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/deepmap/oapi-codegen is deprecated",
+  "summary": "The latest github.com/deepmap/oapi-codegen module declares: \"use github.com/deepmap/oapi-codegen/v2 as major version v1 is no longer maintained. The upgrade path is smooth (see https://github.com/deepmap/oapi-codegen/releases/tag/v2.0.0 for more details) and only introduces a reduced set of dependencies, as well as future releases introdu…\"",
+  "replacement": "github.com/oapi-codegen/oapi-codegen/v2",
+  "sources": [
+    {
+      "title": "github.com/deepmap/oapi-codegen v1.16.3 go.mod",
+      "url": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/deepmap/oapi-codegen/a3ecfddb938876274de77c8a13dc61193017e2ec/go.mod",
+      "archivedAt": "2024-06-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

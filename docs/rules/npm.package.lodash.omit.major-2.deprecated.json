@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.lodash.omit.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/lodash.omit",
+  "affectedVersions": "vers:npm/>=2.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "lodash.omit majors 2–3 are deprecated",
+  "summary": "This package is deprecated. Use destructuring assignment syntax instead.",
+  "sources": [
+    {
+      "title": "lodash.omit on npm",
+      "url": "https://www.npmjs.com/package/lodash.omit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250822074416/https://www.npmjs.com/package/lodash.omit",
+      "archivedAt": "2025-08-22"
+    },
+    {
+      "title": "lodash.omit registry metadata",
+      "url": "https://registry.npmjs.org/lodash.omit",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317145856/https://registry.npmjs.org/lodash.omit",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

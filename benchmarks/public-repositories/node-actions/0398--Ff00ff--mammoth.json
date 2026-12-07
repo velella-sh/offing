@@ -93,6 +93,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/master.yml:17 at this commit: `node-version: 16`; the setup-node version (read directly or from the matrix key it names) is a Node.js release line past end of life."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 8122afe43425c135a1dd8f0cd22606fb0e0a994d, package.json:12 reads \"\\\"eslint\\\": \\\"^7.32.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }
