@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.ilshidur.action-slack",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/ilshidur/action-slack",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "ilshidur/action-slack is archived",
+  "summary": "The owner archived the GitHub Action repository ilshidur/action-slack. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: ilshidur/action-slack",
+      "url": "https://github.com/ilshidur/action-slack",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitHub archived flag: ilshidur/action-slack",
+      "url": "https://api.github.com/repos/ilshidur/action-slack",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/osv.npm.request.html"
 canonical_url: "https://velella.sh/offing/rules/osv.npm.request.html"
 image: "/assets/og/osv.npm.request.svg"
-review_date: "2026-10-27"
-last_modified_at: "2026-10-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/osv.npm.request.json"
 ---
 
@@ -33,13 +33,13 @@ OSV lists GHSA-p8p7-x288-28g6 against request with no fixed version in the affec
 | Affected versions | `vers:npm/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-27 |
-| Reviewed | 2026-10-27 by arminazimi, drafted by the `osv` importer |
-| Review due | 2027-10-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `osv` importer |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `osv.npm.request` |
 
 ## Sources
 
-- [GHSA-p8p7-x288-28g6](https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6) (accessed 2026-10-27)
+- [GHSA-p8p7-x288-28g6](https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -68,7 +68,7 @@ This page is generated from [`registry/osv.json`](https://github.com/velella-sh/
       "headline": "request has unfixed OSV advisories — dates, impact, migration",
       "description": "OSV lists GHSA-p8p7-x288-28g6 against request with no fixed version in the affected ranges.",
       "inLanguage": "en",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "osv",

@@ -93,6 +93,196 @@
         "kind": "maintainer-review",
         "note": "Read Cargo.toml:49 at this commit: `tempdir = \"^0.3\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:101 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:117 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:16 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:30 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:44 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 58,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:58 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:72 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:86 reads \"- uses: actions-rs/cargo@v1\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:11 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:111 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:25 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:39 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:53 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:67 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:81 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/push-actions.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/push-actions.yml:95 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/release.yml:76 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/release.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/release.yml:31 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 132,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/release.yml:132 reads \"uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
     }
   ]
 }

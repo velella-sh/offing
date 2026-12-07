@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.urllib3.end-of-support-1.26.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.urllib3.end-of-support-1.26.html"
 image: "/assets/og/python.package.urllib3.end-of-support-1.26.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.urllib3.end-of-support-1.26.json"
 ---
 
 # urllib3 1.26 is no longer maintained
 
-**End of support.** The source gives no day. Source: [urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x).
+**End of support.** The source gives no day. Replacement: urllib3 2.x. Source: [urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x).
 
 Check a version:
 
@@ -32,14 +32,16 @@ The maintainers state that the urllib3 1.26.x release series is no longer mainta
 | Component | `pkg:pypi/urllib3` |
 | Affected versions | `vers:pypi/>=1.26\|<1.27.dev0` |
 | Date from the source | The source gives no day |
+| Replacement | urllib3 2.x |
+| Replacement requires | Python 3.10 or newer |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-12-02 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.urllib3.end-of-support-1.26` |
 
 ## Sources
 
-- [urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) (accessed 2026-12-02)
+- [urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -75,7 +77,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "urllib3 1.26 is no longer maintained — dates, impact, migration",
       "description": "The maintainers state that the urllib3 1.26.x release series is no longer maintained and will receive no new features or fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-support",
         "python",
@@ -111,6 +113,14 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of support. The source gives no day. Affected versions: vers:pypi/>=1.26|\u003c1.27.dev0. Source: urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x (https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:pypi/urllib3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "urllib3 2.x"
           }
         },
         {

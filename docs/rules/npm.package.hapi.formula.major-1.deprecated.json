@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.hapi.formula.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40hapi/formula",
+  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@hapi/formula majors 1–2 are deprecated",
+  "summary": "Moved to 'npm install @sideway/formula'",
+  "sources": [
+    {
+      "title": "@hapi/formula on npm",
+      "url": "https://www.npmjs.com/package/@hapi/formula",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250428065215/https://www.npmjs.com/package/@hapi/formula",
+      "archivedAt": "2025-04-28"
+    },
+    {
+      "title": "@hapi/formula registry metadata",
+      "url": "https://registry.npmjs.org/@hapi%2fformula",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

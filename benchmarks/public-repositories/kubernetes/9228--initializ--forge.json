@@ -220,6 +220,46 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 7b29e9de7ce51c43cc7beebfd6415ebf29fc7c83, .github/workflows/ci.yaml:48 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.charmbracelet.bubbles.deprecated",
+      "path": "forge-cli/go.mod",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/charmbracelet/bubbles/@v/v1.0.1.mod",
+        "note": "At 7b29e9de7ce51c43cc7beebfd6415ebf29fc7c83, forge-cli/go.mod:6 reads \"github.com/charmbracelet/bubbles v1.0.0\". Ebb 0.2.2: github.com/charmbracelet/bubbles is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.charmbracelet.bubbletea.deprecated",
+      "path": "forge-cli/go.mod",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+        "note": "At 7b29e9de7ce51c43cc7beebfd6415ebf29fc7c83, forge-cli/go.mod:7 reads \"github.com/charmbracelet/bubbletea v1.3.10\". Ebb 0.2.2: github.com/charmbracelet/bubbletea is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.charmbracelet.glamour.deprecated",
+      "path": "forge-cli/go.mod",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/charmbracelet/glamour/@v/v1.0.1.mod",
+        "note": "At 7b29e9de7ce51c43cc7beebfd6415ebf29fc7c83, forge-cli/go.mod:8 reads \"github.com/charmbracelet/glamour v1.0.0\". Ebb 0.2.2: github.com/charmbracelet/glamour is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.charmbracelet.lipgloss.deprecated",
+      "path": "forge-cli/go.mod",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
+        "note": "At 7b29e9de7ce51c43cc7beebfd6415ebf29fc7c83, forge-cli/go.mod:9 reads \"github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834\". Ebb 0.2.2: github.com/charmbracelet/lipgloss is deprecated."
+      }
     }
   ]
 }

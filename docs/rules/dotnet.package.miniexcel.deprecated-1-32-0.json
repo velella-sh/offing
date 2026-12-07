@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.miniexcel.deprecated-1-32-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/MiniExcel",
+  "affectedVersions": "vers:nuget/>=1.32.0|<=1.41.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "MiniExcel is deprecated on NuGet",
+  "summary": "NuGet marks 18 listed stable version(s) of MiniExcel as deprecated (reasons: CriticalBugs, Legacy).",
+  "sources": [
+    {
+      "title": "MiniExcel NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/miniexcel/page/0.20.0/1.44.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/miniexcel.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

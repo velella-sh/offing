@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.managed.google-gke.1.31.0.standard",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/google-gke",
+  "affectedVersions": "vers:semver/>=1.31.0|<1.32.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Google Kubernetes Engine 1.31 reaches the end of standard support",
+  "summary": "Google Kubernetes Engine lists 2026-01-16 as the standard support boundary for 1.31.",
+  "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+  "deadline": "2026-01-16",
+  "sources": [
+    {
+      "title": "Google Kubernetes Engine calendar, 1.31: standard support",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-aspnetcore-signalr-protocols-messagepack.050ba1bd6394.deprecated-1-1-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.AspNetCore.SignalR.Protocols.MessagePack",
+  "affectedVersions": "vers:nuget/>=1.1.0|<=1.1.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.AspNetCore.SignalR.Protocols.MessagePack is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.SignalR.Protocols.MessagePack as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.AspNetCore.SignalR.Protocols.MessagePack NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.protocols.messagepack/page/1.0.0-rc1-final/3.1.30.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.signalr.protocols.messagepack.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

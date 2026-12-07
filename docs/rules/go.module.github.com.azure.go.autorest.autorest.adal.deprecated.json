@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azure.go.autorest.autorest.adal.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/Azure/go-autorest/autorest/adal is deprecated",
+  "summary": "The latest github.com/Azure/go-autorest/autorest/adal module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azidentity instead.\"",
+  "replacement": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+  "sources": [
+    {
+      "title": "github.com/Azure/go-autorest/autorest/adal v0.9.24 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/adal/@v/v0.9.24.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/f7ea664c9cff3a5257b6dbc4402acadfd8be79f1/autorest/adal/go.mod",
+      "archivedAt": "2024-05-30"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

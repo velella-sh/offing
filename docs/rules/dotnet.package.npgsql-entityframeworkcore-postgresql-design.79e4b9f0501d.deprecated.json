@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.npgsql-entityframeworkcore-postgresql-design.79e4b9f0501d.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Npgsql.EntityFrameworkCore.PostgreSQL.Design",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.1.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Npgsql.EntityFrameworkCore.PostgreSQL.Design is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of Npgsql.EntityFrameworkCore.PostgreSQL.Design as deprecated (reasons: Legacy). The publisher's message: \"This package is no longer needed in newer versions of the provider - simply remove any references to it.\"",
+  "sources": [
+    {
+      "title": "Npgsql.EntityFrameworkCore.PostgreSQL.Design NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/npgsql.entityframeworkcore.postgresql.design/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/npgsql.entityframeworkcore.postgresql.design.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

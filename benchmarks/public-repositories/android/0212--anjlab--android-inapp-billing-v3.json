@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 47 of library/build.gradle reads `api 'com.android.billingclient:billing:9.1.0'`. Google Play Billing Library majors follow the two-year deprecation cycle on https://developer.android.com/google/play/billing/deprecation-faq."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "library/build.gradle",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 9ebae1976f4a047664a47b27263a63a659c09bc5, library/build.gradle:17 reads \"targetSdkVersion 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "sample/build.gradle",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 9ebae1976f4a047664a47b27263a63a659c09bc5, sample/build.gradle:37 reads \"targetSdkVersion 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
     }
   ]
 }

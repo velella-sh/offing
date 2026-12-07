@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ibm.vpc.go.sdk.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ibm/vpc-go-sdk",
+  "affectedVersions": "vers:golang/v1.0.0|v1.0.1|v1.0.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/IBM/vpc-go-sdk versions retracted by its author",
+  "summary": "v1.0.2: no rationale in go.mod. v1.0.1: no rationale in go.mod. v1.0.0: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/IBM/vpc-go-sdk v0.93.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/!i!b!m/vpc-go-sdk/@v/v0.93.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/IBM/vpc-go-sdk/97ec516ede749d3946d46cf6bb715595d33fba3e/go.mod",
+      "archivedAt": "2026-10-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

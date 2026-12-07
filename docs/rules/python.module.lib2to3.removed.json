@@ -8,27 +8,42 @@
   "severity": "high",
   "title": "The lib2to3 module was removed in Python 3.13",
   "summary": "Python 3.13 removed lib2to3, so importing it raises ModuleNotFoundError; use a maintained parser such as libcst or tree-sitter.",
-  "replacement": "libcst or tree-sitter",
+  "replacement": "LibCST or parso",
+  "deadline": "2024-10-07",
   "sources": [
     {
       "title": "What's New in Python 3.13",
       "url": "https://docs.python.org/3/whatsnew/3.13.html",
-      "accessedAt": "2026-10-30",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.python.org/3/whatsnew/3.13.html",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+      "archivedAt": "2024-10-07"
     },
     {
       "title": "What's New in Python 3.9",
       "url": "https://docs.python.org/3/whatsnew/3.9.html",
-      "accessedAt": "2026-10-30",
-      "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.python.org/3/whatsnew/3.9.html",
-      "archivedAt": "2026-10-30"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205234121/https://docs.python.org/3/whatsnew/3.9.html",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Python 3.12 2to3 and lib2to3 documentation",
+      "url": "https://docs.python.org/3.12/library/2to3.html",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/library/2to3.rst",
+      "archivedAt": "2023-10-02"
+    },
+    {
+      "title": "PEP 719 release schedule",
+      "url": "https://peps.python.org/pep-0719/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-10-30",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

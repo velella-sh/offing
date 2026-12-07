@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.unsafecoerce.chatgpt-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/unsafecoerce/chatgpt-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "unsafecoerce/chatgpt-action is archived",
+  "summary": "The owner archived the GitHub Action repository unsafecoerce/chatgpt-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: unsafecoerce/chatgpt-action",
+      "url": "https://github.com/unsafecoerce/chatgpt-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250910193123/https://github.com/unsafecoerce/chatgpt-action",
+      "archivedAt": "2025-09-10"
+    },
+    {
+      "title": "GitHub archived flag: unsafecoerce/chatgpt-action",
+      "url": "https://api.github.com/repos/unsafecoerce/chatgpt-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

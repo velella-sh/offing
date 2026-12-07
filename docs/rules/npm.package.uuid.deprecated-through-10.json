@@ -13,17 +13,35 @@
     {
       "url": "https://registry.npmjs.org/uuid/10.0.0",
       "title": "npm registry: uuid@10.0.0",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128003416/https://registry.npmjs.org/uuid/10.0.0",
+      "archivedAt": "2026-11-28"
     },
     {
       "title": "npm registry: uuid package metadata and per-version deprecation flags",
       "url": "https://registry.npmjs.org/uuid",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128125054/https://registry.npmjs.org/uuid",
+      "archivedAt": "2026-11-28"
+    },
+    {
+      "title": "uuid package support for ESM and CommonJS",
+      "url": "https://github.com/uuidjs/uuid/blob/v14.0.3/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/uuidjs/uuid/993ff7b64a289ef7f921ccafc8bb98ef9461d214/README.md",
+      "archivedAt": "2026-10-10"
+    },
+    {
+      "title": "uuid 11 usage with CommonJS",
+      "url": "https://github.com/uuidjs/uuid/blob/v11.1.0/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/uuidjs/uuid/3d1eba06be81fb3a02e16d06ef6fe959c9bb5c5c/README.md",
+      "archivedAt": "2025-02-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-28",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   }
 }

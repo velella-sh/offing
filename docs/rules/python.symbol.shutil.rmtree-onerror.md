@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.shutil.rmtree-onerror.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.shutil.rmtree-onerror.html"
 image: "/assets/og/python.symbol.shutil.rmtree-onerror.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.shutil.rmtree-onerror.json"
 ---
 
 # The onerror argument of shutil.rmtree is deprecated
 
-**Deprecated.** The source gives no day. Replacement: onexc. Source: [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html).
+**Deprecated** as of 2023-10-02. Replacement: onexc. Source: [What's New in Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html).
 
 Check a version:
 
@@ -31,16 +31,17 @@ Python 3.12 deprecates the onerror argument of shutil.rmtree(); onexc is the sam
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.12` |
-| Date from the source | The source gives no day |
+| Date from the source | 2023-10-02 |
 | Replacement | onexc |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.shutil.rmtree-onerror` |
 
 ## Sources
 
-- [What's New in Python 3.12](https://docs.python.org/3/whatsnew/3.12.html) (accessed 2026-10-21)
+- [What's New in Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html) (accessed 2026-12-06)
+- [PEP 693 release schedule](https://peps.python.org/pep-0693/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +106,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "The onerror argument of shutil.rmtree is deprecated — dates, impact, migration",
       "description": "Python 3.12 deprecates the onerror argument of shutil.rmtree(); onexc is the same handler but receives the exception instance.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -120,7 +121,12 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html"
+          "url": "https://docs.python.org/3.12/whatsnew/3.12.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +146,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
+            "text": "Deprecated as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3.12/whatsnew/3.12.html)."
           }
         },
         {

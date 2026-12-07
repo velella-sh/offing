@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.u.root.u.root.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/u-root/u-root",
+  "affectedVersions": "vers:golang/>=v1.0.0|<=v1.0.1|v2.0.0%2Bincompatible|v3.0.0%2Bincompatible|v4.0.0%2Bincompatible|v5.0.0%2Bincompatible|v6.0.0%2Bincompatible|v7.0.0%2Bincompatible",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/u-root/u-root versions retracted by its author",
+  "summary": "v7.0.0+incompatible: Published v7 too early (before migrating to go modules). v6.0.0+incompatible: Published v6 too early (before migrating to go modules). v5.0.0+incompatible: Published v5 too early (before migrating to go modules). v4.0.0+incompatible: Published v4 too early (before migrating to go modules). v3.0.0+incompatible: Published v3 too early (before migrating to go modules). v2.0.0+incompatible: Published v2 too early (before migrating to go modules). v1.0.0 through v1.0.1: Published v1 too early (before migrating to go modules).",
+  "sources": [
+    {
+      "title": "github.com/u-root/u-root v0.16.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/u-root/u-root/@v/v0.16.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/u-root/u-root/a9c0bf61c74128eceaed057ee98f4068b603c5f9/go.mod",
+      "archivedAt": "2026-02-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

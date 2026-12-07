@@ -15,13 +15,15 @@
       "title": "MySQL end-of-life notice",
       "url": "https://www.mysql.com/support/eol-notice.html",
       "accessedAt": "2026-12-03",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://www.mysql.com/support/eol-notice.html",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+      "archivedAt": "2026-11-16"
     },
     {
       "title": "Docker Official Image tags for mysql",
       "url": "https://github.com/docker-library/official-images/blob/master/library/mysql",
-      "accessedAt": "2026-12-03"
+      "accessedAt": "2026-12-03",
+      "archiveUrl": "https://web.archive.org/web/20261202040013/https://github.com/docker-library/official-images/blob/master/library/mysql",
+      "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {

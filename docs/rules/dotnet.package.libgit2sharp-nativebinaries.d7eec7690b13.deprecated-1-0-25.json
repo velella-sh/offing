@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/LibGit2Sharp.NativeBinaries",
+  "affectedVersions": "vers:nuget/>=1.0.25|<=1.0.260",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "LibGit2Sharp.NativeBinaries is deprecated on NuGet",
+  "summary": "NuGet marks 37 listed stable version(s) of LibGit2Sharp.NativeBinaries as deprecated (reasons: CriticalBugs). The publisher's message: \"https://github.com/libgit2/libgit2/security/advisories/GHSA-j2v7-4f6v-gpg8\"",
+  "sources": [
+    {
+      "title": "LibGit2Sharp.NativeBinaries NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/libgit2sharp.nativebinaries/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/libgit2sharp.nativebinaries.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

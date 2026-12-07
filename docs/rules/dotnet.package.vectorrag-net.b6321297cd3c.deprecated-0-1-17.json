@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/VectorRAG.Net",
+  "affectedVersions": "vers:nuget/>=0.1.17|<=0.1.18",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "VectorRAG.Net is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of VectorRAG.Net as deprecated (reasons: CriticalBugs, Legacy).",
+  "sources": [
+    {
+      "title": "VectorRAG.Net NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/vectorrag.net/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/vectorrag.net.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

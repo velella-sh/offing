@@ -369,6 +369,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, .github/workflows/test.yml:51 reads `python-version: 3.14`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 2205dd8470cdc04a421a2151f5825db81bf70821, pyproject.toml:53 reads \"mkdocs-material = \\\"^9.4.4\\\"\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

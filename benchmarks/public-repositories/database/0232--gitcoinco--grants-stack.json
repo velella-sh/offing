@@ -256,6 +256,56 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/round-manager/package.json:97 reads `\"uuid\": \"^9.0.1\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/builder/package.json",
+      "line": 146,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/builder/package.json:146 reads \"\\\"eslint\\\": \\\">=8.1.0 <9.0.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/data-layer/package.json",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/data-layer/package.json:37 reads \"\\\"eslint\\\": \\\"^8.49.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/eslint-config-gitcoin/package.json",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/eslint-config-gitcoin/package.json:10 reads \"\\\"eslint\\\": \\\"^8.49.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/grant-explorer/package.json",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/grant-explorer/package.json:73 reads \"\\\"eslint\\\": \\\">=8.1.0 <9.0.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.glob.major-1.deprecated",
+      "path": "packages/verify-env/package.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/glob",
+        "note": "At 572d3fb116354692af661339dea122cbfdd66648, packages/verify-env/package.json:24 reads \"\\\"glob\\\": \\\"^10.3.4\\\"\". Ebb 0.2.2: glob majors 1–11 are deprecated."
+      }
     }
   ]
 }

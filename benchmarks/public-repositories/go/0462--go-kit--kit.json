@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.17`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.17 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "go.mod",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At 78fbbceece7bbcf073bee814a7772f4397ea756c, go.mod:8 reads \"github.com/aws/aws-sdk-go v1.40.45\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
     }
   ]
 }

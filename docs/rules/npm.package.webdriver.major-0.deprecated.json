@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.webdriver.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/webdriver",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "webdriver majors 0 are deprecated",
+  "summary": "outdated version, please use @next",
+  "sources": [
+    {
+      "title": "webdriver on npm",
+      "url": "https://www.npmjs.com/package/webdriver",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250429164442/https://www.npmjs.com/package/webdriver",
+      "archivedAt": "2025-04-29"
+    },
+    {
+      "title": "webdriver registry metadata",
+      "url": "https://registry.npmjs.org/webdriver",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

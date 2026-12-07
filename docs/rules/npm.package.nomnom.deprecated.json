@@ -8,26 +8,34 @@
   "severity": "medium",
   "title": "nomnom is deprecated",
   "summary": "npm states that nomnom is no longer supported.",
+  "replacement": "commander",
   "sources": [
     {
-      "title": "nomnom package deprecation notice",
+      "title": "nomnom registry deprecation notice",
       "url": "https://www.npmjs.com/package/nomnom",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/nomnom",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250803154515/https://www.npmjs.com/package/nomnom",
+      "archivedAt": "2025-08-03"
     },
     {
       "title": "nomnom registry metadata",
       "url": "https://registry.npmjs.org/nomnom/latest",
-      "accessedAt": "2026-10-16",
+      "accessedAt": "2026-12-05",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/nomnom/latest",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "Nomnom README deprecation notice and recommendation",
+      "url": "https://github.com/harthur/nomnom/blob/master/README.md",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/harthur/nomnom/6110ac36f9d94b7b7a0799e70ace729872fb26eb/README.md",
+      "archivedAt": "2015-09-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.simpleinjector-integration-web-mvc.3184f5342c1b.deprecated-5-4-6",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SimpleInjector.Integration.Web.Mvc",
+  "affectedVersions": "vers:nuget/5.4.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SimpleInjector.Integration.Web.Mvc is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.Web.Mvc as deprecated (reasons: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\"",
+  "replacement": "SimpleInjector.Integration.Web.Mvc",
+  "sources": [
+    {
+      "title": "SimpleInjector.Integration.Web.Mvc NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/simpleinjector.integration.web.mvc/page/4.8.0-beta1/5.5.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/simpleinjector.integration.web.mvc.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

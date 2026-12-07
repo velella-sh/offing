@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.linux.lts-eol-6.1.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.linux.lts-eol-6.1.html"
 image: "/assets/og/infrastructure.linux.lts-eol-6.1.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.linux.lts-eol-6.1.json"
 ---
 
@@ -33,13 +33,13 @@ Kernel.org projects end of life for its upstream Linux 6.1 LTS line in December 
 | Affected versions | `vers:semver/>=6.1.0\|<6.2.0-0` |
 | Date from the source | 2027-12-31 |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.linux.lts-eol-6.1` |
 
 ## Sources
 
-- [The Linux Kernel Archives: Active kernel releases](https://www.kernel.org/releases.html) (accessed 2026-11-28)
+- [The Linux Kernel Archives: Active kernel releases](https://www.kernel.org/releases.html) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -83,7 +83,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Upstream Linux 6.1 LTS projected end of life — dates, impact, migration",
       "description": "Kernel.org projects end of life for its upstream Linux 6.1 LTS line in December 2027. The project may extend this schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "infrastructure",

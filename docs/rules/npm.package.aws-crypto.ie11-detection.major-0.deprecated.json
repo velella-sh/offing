@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.aws-crypto.ie11-detection.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40aws-crypto/ie11-detection",
+  "affectedVersions": "vers:npm/!=0.1.0-preview.1|!=0.1.0-preview.2|!=0.1.0-preview.3|!=0.1.0-preview.4|<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@aws-crypto/ie11-detection majors 0 are deprecated",
+  "summary": "Depended on 0.1.0 versions of sdk package versions that were never published",
+  "sources": [
+    {
+      "title": "@aws-crypto/ie11-detection on npm",
+      "url": "https://www.npmjs.com/package/@aws-crypto/ie11-detection",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250805092149/https://www.npmjs.com/package/@aws-crypto/ie11-detection",
+      "archivedAt": "2025-08-05"
+    },
+    {
+      "title": "@aws-crypto/ie11-detection registry metadata",
+      "url": "https://registry.npmjs.org/@aws-crypto%2fie11-detection",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317073710/https://registry.npmjs.org/@aws-crypto%2fie11-detection",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

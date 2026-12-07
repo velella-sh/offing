@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-oauth.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-oauth",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-oauth is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-oauth as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-oauth on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-oauth",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260520195325/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-oauth",
+      "archivedAt": "2026-05-20"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-oauth Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-oauth.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

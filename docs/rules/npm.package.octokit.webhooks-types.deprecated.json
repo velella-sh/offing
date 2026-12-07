@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.octokit.webhooks-types.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40octokit/webhooks-types",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@octokit/webhooks-types is deprecated",
+  "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
+  "sources": [
+    {
+      "title": "@octokit/webhooks-types on npm",
+      "url": "https://www.npmjs.com/package/@octokit/webhooks-types",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250813012720/https://www.npmjs.com/package/@octokit/webhooks-types",
+      "archivedAt": "2025-08-13"
+    },
+    {
+      "title": "@octokit/webhooks-types registry metadata",
+      "url": "https://registry.npmjs.org/@octokit%2fwebhooks-types",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

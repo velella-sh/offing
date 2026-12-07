@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.hotchocolate-language.e93928e055b1.deprecated-12-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/HotChocolate.Language",
+  "affectedVersions": "vers:nuget/>=12.0.0|<=12.22.7",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "HotChocolate.Language is deprecated on NuGet",
+  "summary": "NuGet marks 48 listed stable version(s) of HotChocolate.Language as deprecated (reasons: CriticalBugs). The publisher's message: \"This version has a known security vulnerability (critical): Utf8GraphQLParser Stack Overflow via Deeply Nested GraphQL Documents (GHSA-qr3m-xw4c-jqw3 / CVE-2026-40324). Upgrade to 15.1.14 or later. Details: https://github.com/ChilliCream/graphql-platform/security/advisories/GHSA-qr3m-xw4c-jqw3\"",
+  "replacement": "HotChocolate.Language",
+  "sources": [
+    {
+      "title": "HotChocolate.Language NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/12.0.0-preview.25/12.2.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
+    },
+    {
+      "title": "HotChocolate.Language NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/12.3.0-preview.1/12.7.0-preview.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
+    },
+    {
+      "title": "HotChocolate.Language NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/12.7.0-preview.3/12.13.0-preview.2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
+    },
+    {
+      "title": "HotChocolate.Language NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/12.13.0-preview.3/13.0.0-preview.42.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

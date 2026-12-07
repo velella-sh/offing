@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-10-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/HotChocolate.AspNetCore",
+  "affectedVersions": "vers:nuget/>=10.0.0|<=10.5.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "HotChocolate.AspNetCore is deprecated on NuGet",
+  "summary": "NuGet marks 22 listed stable version(s) of HotChocolate.AspNetCore as deprecated (reasons: CriticalBugs). The publisher's message: \"This version has a known security vulnerability (high): Unbounded GraphQL WebSocket Message Buffering Causes Memory Exhaustion (GHSA-vvgm-mr25-hvr2). Upgrade to 13.9.19 or later. Details: https://github.com/ChilliCream/graphql-platform/security/advisories/GHSA-vvgm-mr25-hvr2\"",
+  "replacement": "HotChocolate.AspNetCore",
+  "sources": [
+    {
+      "title": "HotChocolate.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/9.0.0-rc.3/10.0.1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
+    },
+    {
+      "title": "HotChocolate.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/10.1.0-preview.1/10.4.0-preview.19.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
+    },
+    {
+      "title": "HotChocolate.AspNetCore NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/10.4.0-preview.20/11.0.0-preview.9.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

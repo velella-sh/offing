@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.azuread.microsoft.authentication.library.for.go.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azuread/microsoft-authentication-library-for-go",
+  "affectedVersions": "vers:golang/v1.10.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/AzureAD/microsoft-authentication-library-for-go versions retracted by its author",
+  "summary": "v1.10.0: v1.10.0 was re-tagged after publication; use v1.10.1..",
+  "sources": [
+    {
+      "title": "github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure!a!d/microsoft-authentication-library-for-go/@v/v1.10.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-go/637b540f84c3557318bdb473c353c86e5b2220fd/go.mod",
+      "archivedAt": "2026-09-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

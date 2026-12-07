@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-servicemanagement-legacy.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-servicemanagement-legacy",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "azure-servicemanagement-legacy is deprecated on PyPI",
+  "summary": "PyPI lists azure-servicemanagement-legacy 0.20.8 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "azure-servicemanagement-legacy latest release metadata",
+      "url": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241023171013/https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+      "archivedAt": "2024-10-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -3,5 +3,46 @@
   "commit": "4739171bc7d5dea93f863c361eec2ce30b5daa5e",
   "ecosystem": "go",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/release.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/create-release",
+        "note": "At 4739171bc7d5dea93f863c361eec2ce30b5daa5e, .github/workflows/release.yml:43 reads \"uses: actions/create-release@v1\". Ebb 0.2.2: actions/create-release is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 4739171bc7d5dea93f863c361eec2ce30b5daa5e, .github/workflows/release.yml:57 reads \"uses: actions/upload-release-asset@v1.0.2\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 67,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 4739171bc7d5dea93f863c361eec2ce30b5daa5e, .github/workflows/release.yml:67 reads \"uses: actions/upload-release-asset@v1.0.2\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions/upload-release-asset",
+        "note": "At 4739171bc7d5dea93f863c361eec2ce30b5daa5e, .github/workflows/release.yml:77 reads \"uses: actions/upload-release-asset@v1.0.2\". Ebb 0.2.2: actions/upload-release-asset is archived."
+      }
+    }
+  ]
 }

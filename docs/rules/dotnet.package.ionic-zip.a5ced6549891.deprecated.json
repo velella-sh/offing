@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ionic-zip.a5ced6549891.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Ionic.Zip",
+  "affectedVersions": "vers:nuget/1.9.1.8",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Ionic.Zip is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Ionic.Zip as deprecated (reasons: Legacy). The publisher's message: \"This package has been made available at https://github.com/haf/DotNetZip.Semverd under the package name DotNetZip. There are no Namespace/DLL changes, it's simply the name of the Nuget package which has changed. Please refer to those projects in future, as this project was always intended as a placeholder for this official version.\"",
+  "replacement": "DotNetZip",
+  "sources": [
+    {
+      "title": "Ionic.Zip NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ionic.zip/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ionic.zip.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

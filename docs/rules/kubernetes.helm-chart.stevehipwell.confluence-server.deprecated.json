@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+  "affectedVersions": "vers:semver/5.5.18",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "stevehipwell/confluence-server Helm chart has deprecated versions",
+  "summary": "The publisher marks the listed older chart versions deprecated.",
+  "sources": [
+    {
+      "title": "stevehipwell Helm chart index",
+      "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+      "archivedAt": "2026-12-02"
+    },
+    {
+      "title": "stevehipwell/confluence-server on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195659id_/https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.azure-aks.1-30.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.azure-aks.1-30.html"
 image: "/assets/og/kubernetes.azure-aks.1-30.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/kubernetes.azure-aks.1-30.json"
 ---
 
@@ -34,13 +34,13 @@ AKS 1.30 reached the end of its 12-month support window on 2025-08-22 and the en
 | Date from the source | 2026-07-31 |
 | Replacement | Azure Kubernetes Service 1.35 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `kubernetes.azure-aks.1-30` |
 
 ## Sources
 
-- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-11-28)
+- [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) (accessed 2026-12-06)
 
 ## Migration
 
@@ -105,7 +105,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "AKS 1.30 cluster is past long-term support — dates, impact, migration",
       "description": "AKS 1.30 reached the end of its 12-month support window on 2025-08-22 and the end of long-term support on 2026-07-31. AKS no longer provides patches for this version.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "kubernetes",

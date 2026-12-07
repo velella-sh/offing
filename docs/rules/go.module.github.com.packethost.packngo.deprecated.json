@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.packethost.packngo.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/packethost/packngo",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/packethost/packngo is deprecated",
+  "summary": "The latest github.com/packethost/packngo module declares: \"use github.com/equinix/equinix-sdk-go instead.\"",
+  "replacement": "github.com/equinix/equinix-sdk-go",
+  "sources": [
+    {
+      "title": "github.com/packethost/packngo v0.31.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/packethost/packngo/@v/v0.31.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/packethost/packngo/f8b3f36ba929a29d4f1d29480e0f47c7f85790e4/go.mod",
+      "archivedAt": "2023-12-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

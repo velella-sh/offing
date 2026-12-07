@@ -120,6 +120,36 @@
         "kind": "maintainer-review",
         "note": "Read tests/Tests.AzureAppConfiguration/Tests.AzureAppConfiguration.csproj:4 at this commit: `<TargetFrameworks>net48;net8.0;net9.0</TargetFrameworks>` targets .NET 9.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/Tests.AzureAppConfiguration.AspNetCore/Tests.AzureAppConfiguration.AspNetCore.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1fd01ba6fbc23e833cf117e1396e6aa701cd64b3, tests/Tests.AzureAppConfiguration.AspNetCore/Tests.AzureAppConfiguration.AspNetCore.csproj:16 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.7.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/Tests.AzureAppConfiguration.Functions.Worker/Tests.AzureAppConfiguration.Functions.Worker.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1fd01ba6fbc23e833cf117e1396e6aa701cd64b3, tests/Tests.AzureAppConfiguration.Functions.Worker/Tests.AzureAppConfiguration.Functions.Worker.csproj:16 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.7.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/Tests.AzureAppConfiguration/Tests.AzureAppConfiguration.csproj",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1fd01ba6fbc23e833cf117e1396e6aa701cd64b3, tests/Tests.AzureAppConfiguration/Tests.AzureAppConfiguration.csproj:24 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.7.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

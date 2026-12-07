@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.nunjucks.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/nunjucks",
+  "affectedVersions": "vers:npm/!=0.1.0-a1|!=0.1.0-a2|!=0.1.0-a3|!=0.1.0-a4|!=0.1.0-a5|!=0.1.0-a6|!=0.1.0-b1|!=0.1.4-a|!=0.1.8-a|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "nunjucks majors 0–1 are deprecated",
+  "summary": "potential XSS vulnerability in autoescape mode, and with escape filter was fixed in v2.4.3",
+  "sources": [
+    {
+      "title": "nunjucks on npm",
+      "url": "https://www.npmjs.com/package/nunjucks",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250714005302/https://www.npmjs.com/package/nunjucks",
+      "archivedAt": "2025-07-14"
+    },
+    {
+      "title": "nunjucks registry metadata",
+      "url": "https://registry.npmjs.org/nunjucks",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317073557/https://registry.npmjs.org/nunjucks",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

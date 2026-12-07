@@ -238,6 +238,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 819baed5d20420ca8d2935945300f1536d3f8783, .github/workflows/docs.yml:34 reads `python-version: '3.11'`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "pyproject.toml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 819baed5d20420ca8d2935945300f1536d3f8783, pyproject.toml:73 reads \"\\\"mkdocs-material>=9.7.1\\\",\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

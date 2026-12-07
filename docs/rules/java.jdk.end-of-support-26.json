@@ -7,27 +7,28 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Java 26 is no longer supported",
-  "summary": "The Oracle Java SE Support Roadmap lists Java 26 as a non-LTS release whose Premier Support ended in September 2026. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 26 as EOSL, with end of availability in September 2026.",
+  "summary": "The Oracle Java SE Support Roadmap lists Java 26 as a non-LTS release whose Premier Support ended in September 2026. It says a previous non-LTS release is superseded once a new feature release is made available.",
   "replacement": "Java 25 (LTS) or later",
+  "deadline": "2026-09-15",
   "sources": [
     {
       "title": "Oracle Java SE Support Roadmap",
       "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "archivedAt": "2026-10-17"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "archivedAt": "2026-11-27"
     },
     {
-      "title": "Eclipse Temurin support",
-      "url": "https://adoptium.net/support/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-      "archivedAt": "2026-10-17"
+      "title": "JDK 27 general availability",
+      "url": "https://openjdk.org/projects/jdk/27/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261203224529/https://openjdk.org/projects/jdk/27/",
+      "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

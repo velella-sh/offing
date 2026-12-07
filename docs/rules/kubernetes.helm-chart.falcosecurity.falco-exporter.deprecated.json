@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "falcosecurity/falco-exporter Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (0.12.2) deprecated.",
+  "sources": [
+    {
+      "title": "falcosecurity Helm chart index",
+      "url": "https://falcosecurity.github.io/charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/falcosecurity/charts/7060264df243ed17e3929e5505fc7037df6e81d4/index.yaml",
+      "archivedAt": "2026-12-01"
+    },
+    {
+      "title": "falcosecurity/falco-exporter on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20240621055953id_/https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+      "archivedAt": "2024-06-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -3,5 +3,16 @@
   "commit": "1395e2166d5b3f40283e4947a85dda7a19f9265c",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.bootstrap.major-3.deprecated",
+      "path": "package.json",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/bootstrap",
+        "note": "At 1395e2166d5b3f40283e4947a85dda7a19f9265c, package.json:39 reads \"\\\"bootstrap\\\": \\\"^3.4.1\\\",\". Ebb 0.2.2: bootstrap majors 3–4 are deprecated."
+      }
+    }
+  ]
 }

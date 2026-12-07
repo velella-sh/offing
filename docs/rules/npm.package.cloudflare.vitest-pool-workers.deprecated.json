@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.cloudflare.vitest-pool-workers.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40cloudflare/vitest-pool-workers",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@cloudflare/vitest-pool-workers is deprecated",
+  "summary": "@cloudflare/vitest-pool-workers has been renamed to @cloudflare/vitest-plugin. This package will not receive future updates.",
+  "replacement": "@cloudflare/vitest-plugin",
+  "sources": [
+    {
+      "title": "@cloudflare/vitest-pool-workers on npm",
+      "url": "https://www.npmjs.com/package/@cloudflare/vitest-pool-workers",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250805071644/https://www.npmjs.com/package/@cloudflare/vitest-pool-workers",
+      "archivedAt": "2025-08-05"
+    },
+    {
+      "title": "@cloudflare/vitest-pool-workers registry metadata",
+      "url": "https://registry.npmjs.org/@cloudflare%2fvitest-pool-workers",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

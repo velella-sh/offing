@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-4-61-2",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Identity.Client",
+  "affectedVersions": "vers:nuget/>=4.61.2|<=4.72.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Identity.Client is deprecated on NuGet",
+  "summary": "NuGet marks 21 listed stable version(s) of Microsoft.Identity.Client as deprecated (reasons: Other). The publisher's message: \"These packages have an API comment with an URL with a typo, which does not belong to Microsoft and which can lead to typo-squatting. The packages are flagged by antiviruses.\"",
+  "sources": [
+    {
+      "title": "Microsoft.Identity.Client NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.55.0/4.77.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

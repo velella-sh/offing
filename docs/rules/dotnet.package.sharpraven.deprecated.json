@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sharpraven.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SharpRaven",
+  "affectedVersions": "vers:nuget/>=1.0.0.37|<=2.4.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SharpRaven is deprecated on NuGet",
+  "summary": "NuGet marks 24 listed stable version(s) of SharpRaven as deprecated (reasons: Legacy). The publisher's message: \"Sentry has unified all SDKs. Please use the package Sentry.. Documentation at: https://docs.sentry.io/error-reporting/quickstart/?platform=csharp\"",
+  "replacement": "Sentry",
+  "sources": [
+    {
+      "title": "SharpRaven NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sharpraven/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sharpraven.json"
+    },
+    {
+      "title": "Sentry NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

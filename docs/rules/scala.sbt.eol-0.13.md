@@ -70,7 +70,13 @@ The `scala` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../CO
 ### Same ecosystem
 
 - [Scala 2.11 reached end of life](scala.runtime.eol-2.11.html)
+- [Scala 3.3 LTS reaches end-of-life in September 2027](scala.runtime.eol-3.3.html)
 - [Scala 3.0–3.2 no longer receive patches](scala.runtime.eos-3.0-3.2.html)
+- [Scala 3.4 no longer receives patches](scala.runtime.eos-3.4.html)
+- [Scala 3.5 no longer receives patches](scala.runtime.eos-3.5.html)
+- [Scala 3.6 no longer receives patches](scala.runtime.eos-3.6.html)
+- [Scala 3.7 no longer receives patches](scala.runtime.eos-3.7.html)
+- [Scala 3.8 no longer receives patches](scala.runtime.eos-3.8.html)
 
 
 ## Data

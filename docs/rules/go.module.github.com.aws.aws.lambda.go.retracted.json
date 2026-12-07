@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.aws.aws.lambda.go.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/aws/aws-lambda-go",
+  "affectedVersions": "vers:golang/v1.39.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/aws/aws-lambda-go versions retracted by its author",
+  "summary": "v1.39.0: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/aws/aws-lambda-go v1.55.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/aws/aws-lambda-go/@v/v1.55.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/aws/aws-lambda-go/94b293d025d43f70a10a4ec57c19967a8b80b007/go.mod",
+      "archivedAt": "2026-09-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

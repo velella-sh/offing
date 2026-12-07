@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.supertest.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/supertest",
+  "affectedVersions": "vers:npm/<7.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "supertest majors 0–6 are deprecated",
+  "summary": "Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net",
+  "sources": [
+    {
+      "title": "supertest on npm",
+      "url": "https://www.npmjs.com/package/supertest",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250915122622/https://www.npmjs.com/package/supertest",
+      "archivedAt": "2025-09-15"
+    },
+    {
+      "title": "supertest registry metadata",
+      "url": "https://registry.npmjs.org/supertest",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260705062217/https://registry.npmjs.org/supertest",
+      "archivedAt": "2026-07-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

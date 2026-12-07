@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.azure-app-service.dotnet-below-6-0.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-below-6-0.html"
 image: "/assets/og/serverless.azure-app-service.dotnet-below-6-0.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/serverless.azure-app-service.dotnet-below-6-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/azure-app-service/dotnet
 ```
 
-Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. .NET Core 3.1, the newest release in this range, left support on 2022-12-13, so a DOTNETCORE|3.1 or older app runs an unpatched runtime.
+Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. .NET Core 3.1 was the last release in this group to leave support, on 2022-12-13, so a DOTNETCORE|3.1 or older app runs an unpatched runtime.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,15 +34,17 @@ Azure App Service follows the community support timeline for each language stack
 | Date from the source | 2022-12-13 |
 | Replacement | App Service .NET 8 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.dotnet-below-6-0` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
-- [.NET and ASP.NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-28)
+- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-12-05)
+- [.NET and ASP.NET Core Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) (accessed 2026-12-05)
 - [Deploy .NET 10 to App Service](https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore) (accessed 2026-11-28)
+- [App Service general availability of .NET Core 3.1](https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html) (accessed 2026-12-05)
+- [App Service migration from .NET Core 3.1 to .NET 5](https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -102,7 +104,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Service .NET stacks older than 6.0 are past end of support — dates, impact, migration",
       "description": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -122,12 +124,22 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
         {
           "@type": "CreativeWork",
           "name": ".NET and ASP.NET Core Support Policy",
-          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
         },
         {
           "@type": "CreativeWork",
           "name": "Deploy .NET 10 to App Service",
           "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "App Service general availability of .NET Core 3.1",
+          "url": "https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "App Service migration from .NET Core 3.1 to .NET 5",
+          "url": "https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

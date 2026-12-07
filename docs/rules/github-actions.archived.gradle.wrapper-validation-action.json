@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.gradle.wrapper-validation-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/gradle/wrapper-validation-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "gradle/wrapper-validation-action is archived",
+  "summary": "The owner archived the GitHub Action repository gradle/wrapper-validation-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: gradle/wrapper-validation-action",
+      "url": "https://github.com/gradle/wrapper-validation-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260420000757/https://github.com/gradle/wrapper-validation-action",
+      "archivedAt": "2026-04-20"
+    },
+    {
+      "title": "GitHub archived flag: gradle/wrapper-validation-action",
+      "url": "https://api.github.com/repos/gradle/wrapper-validation-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

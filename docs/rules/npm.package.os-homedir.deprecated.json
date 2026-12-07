@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.os-homedir.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/os-homedir",
+  "affectedVersions": "vers:npm/2.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "os-homedir is deprecated",
+  "summary": "This is not needed anymore. Use `require('os').homedir()` instead.",
+  "sources": [
+    {
+      "title": "os-homedir on npm",
+      "url": "https://www.npmjs.com/package/os-homedir",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250217133419/https://www.npmjs.com/package/os-homedir",
+      "archivedAt": "2025-02-17"
+    },
+    {
+      "title": "os-homedir registry metadata",
+      "url": "https://registry.npmjs.org/os-homedir",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251011151656/https://registry.npmjs.org/os-homedir",
+      "archivedAt": "2025-10-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

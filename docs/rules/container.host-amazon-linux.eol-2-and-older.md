@@ -1,18 +1,18 @@
 ---
 title: "Amazon Linux 2 and the 2018.03 AMI are past end of support — dates, impact, migration"
-description: "Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30."
+description: "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31."
 layout: doc
 permalink: "/rules/container.host-amazon-linux.eol-2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-amazon-linux.eol-2-and-older.html"
 image: "/assets/og/container.host-amazon-linux.eol-2-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.host-amazon-linux.eol-2-and-older.json"
 ---
 
 # Amazon Linux 2 and the 2018.03 AMI are past end of support
 
-**End of life** as of 2026-06-30. Replacement: Amazon Linux 2023. Source: [Amazon Linux 2 release notes](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html).
+**End of life** as of 2026-06-30. Replacement: Amazon Linux 2023. Source: [Amazon Linux 2 FAQs](https://aws.amazon.com/amazon-linux-2/faqs/).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/amzn
 ```
 
-Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30.
+Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Lin
 | Date from the source | 2026-06-30 |
 | Replacement | Amazon Linux 2023 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.host-amazon-linux.eol-2-and-older` |
 
 ## Sources
 
-- [Amazon Linux 2 release notes](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html) (accessed 2026-11-28)
-- [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) (accessed 2026-11-28)
+- [Amazon Linux 2 FAQs](https://aws.amazon.com/amazon-linux-2/faqs/) (accessed 2026-12-05)
+- [Amazon Linux AMI end of life](https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -96,9 +96,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.host-amazon-linux.eol-2-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.host-amazon-linux.eol-2-and-older.html",
       "headline": "Amazon Linux 2 and the 2018.03 AMI are past end of support — dates, impact, migration",
-      "description": "Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30.",
+      "description": "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -112,13 +112,13 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Amazon Linux 2 release notes",
-          "url": "https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html"
+          "name": "Amazon Linux 2 FAQs",
+          "url": "https://aws.amazon.com/amazon-linux-2/faqs/"
         },
         {
           "@type": "CreativeWork",
-          "name": "Amazon Linux 2023 release cadence",
-          "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html"
+          "name": "Amazon Linux AMI end of life",
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",
@@ -138,7 +138,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:generic/amzn?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2026-06-30. Affected versions: vers:semver/\u003c2023.0.0. Source: Amazon Linux 2 release notes (https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html)."
+            "text": "End of life as of 2026-06-30. Affected versions: vers:semver/\u003c2023.0.0. Source: Amazon Linux 2 FAQs (https://aws.amazon.com/amazon-linux-2/faqs/)."
           }
         },
         {

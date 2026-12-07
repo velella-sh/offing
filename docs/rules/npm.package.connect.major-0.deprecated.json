@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.connect.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/connect",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "connect majors 0–2 are deprecated",
+  "summary": "connect 2.x series is deprecated",
+  "sources": [
+    {
+      "title": "connect on npm",
+      "url": "https://www.npmjs.com/package/connect",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251130033306/https://www.npmjs.com/package/connect",
+      "archivedAt": "2025-11-30"
+    },
+    {
+      "title": "connect registry metadata",
+      "url": "https://registry.npmjs.org/connect",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260627200550/https://registry.npmjs.org/connect",
+      "archivedAt": "2026-06-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

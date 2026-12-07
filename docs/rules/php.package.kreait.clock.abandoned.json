@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.kreait.clock.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/kreait/clock",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "kreait/clock is abandoned",
+  "summary": "Packagist marks kreait/clock as abandoned and no longer maintained, and the author suggests using beste/clock instead.",
+  "replacement": "beste/clock",
+  "sources": [
+    {
+      "title": "kreait/clock on Packagist",
+      "url": "https://packagist.org/packages/kreait/clock",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002630/https://packagist.org/packages/kreait/clock",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "kreait/clock Composer metadata",
+      "url": "https://repo.packagist.org/p2/kreait/clock.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206002653/https://repo.packagist.org/p2/kreait/clock.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

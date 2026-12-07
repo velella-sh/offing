@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read System.Unicode/System.Unicode.csproj:4 at this commit: `<TargetFrameworks>net5.0;netstandard2.1;netstandard2.0;netstandard1.1;net45</TargetFrameworks>` targets .NET 5.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "System.Unicode.Tests/System.Unicode.Tests.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At c2ab5227094d8f934b34fe6d3186c7f1e2be5e74, System.Unicode.Tests/System.Unicode.Tests.csproj:14 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

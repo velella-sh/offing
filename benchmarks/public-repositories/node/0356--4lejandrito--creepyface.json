@@ -94,6 +94,46 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At fe488b5a3acfcf79ba1d1f3347b0fd73e073ea1d, packages/creepyface-site/package.json:66 reads `\"uuid\": \"^8.3.2\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/creepyface-site/package.json",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At fe488b5a3acfcf79ba1d1f3347b0fd73e073ea1d, packages/creepyface-site/package.json:95 reads \"\\\"eslint\\\": \\\"^8.25.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "packages/creepyface/package.json",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At fe488b5a3acfcf79ba1d1f3347b0fd73e073ea1d, packages/creepyface/package.json:34 reads \"\\\"eslint\\\": \\\"^8.23.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.fortawesome.react-fontawesome.major-0.deprecated",
+      "path": "packages/creepyface-site/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@fortawesome/react-fontawesome",
+        "note": "At fe488b5a3acfcf79ba1d1f3347b0fd73e073ea1d, packages/creepyface-site/package.json:15 reads \"\\\"@fortawesome/react-fontawesome\\\": \\\"0.2.0\\\",\". Ebb 0.2.2: @fortawesome/react-fontawesome majors 0 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "packages/creepyface/package.json",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At fe488b5a3acfcf79ba1d1f3347b0fd73e073ea1d, packages/creepyface/package.json:38 reads \"\\\"rimraf\\\": \\\"^3.0.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
     }
   ]
 }

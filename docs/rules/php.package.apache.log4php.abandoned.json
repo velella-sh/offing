@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.apache.log4php.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/apache/log4php",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "apache/log4php is abandoned",
+  "summary": "Packagist marks apache/log4php as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "apache/log4php on Packagist",
+      "url": "https://packagist.org/packages/apache/log4php",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205233136/https://packagist.org/packages/apache/log4php",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "apache/log4php Composer metadata",
+      "url": "https://repo.packagist.org/p2/apache/log4php.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205232718/https://repo.packagist.org/p2/apache/log4php.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -93,6 +93,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed the pinned workflow at https://github.com/dwisiswant0/ppfuzz/blob/80982ec3984dd2ae4ab16a701e39aaee8027f9be/.github/workflows/release-publish.yaml#L54: `run: echo ::set-output name=tag::${GITHUB_REF#refs/*/}` emits the `set-output` workflow command from a run step. GitHub's retirement/deprecation notice is https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/"
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/build.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 80982ec3984dd2ae4ab16a701e39aaee8027f9be, .github/workflows/build.yaml:27 reads \"uses: actions-rs/cargo@v1.0.3\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/pr.yaml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/cargo",
+        "note": "At 80982ec3984dd2ae4ab16a701e39aaee8027f9be, .github/workflows/pr.yaml:36 reads \"uses: actions-rs/cargo@v1.0.3\". Ebb 0.2.2: actions-rs/cargo is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/pr.yaml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 80982ec3984dd2ae4ab16a701e39aaee8027f9be, .github/workflows/pr.yaml:23 reads \"uses: actions-rs/toolchain@v1.0.7\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

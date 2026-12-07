@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.twmb.franz.go.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/twmb/franz-go",
+  "affectedVersions": "vers:golang/v1.11.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/twmb/franz-go versions retracted by its author",
+  "summary": "v1.11.4: This version is actually a breaking change and requires a major version change..",
+  "sources": [
+    {
+      "title": "github.com/twmb/franz-go v1.22.4 go.mod",
+      "url": "https://proxy.golang.org/github.com/twmb/franz-go/@v/v1.22.4.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/twmb/franz-go/6cce2748b5a8f385506a35248dc5225bf9d0d3e3/go.mod",
+      "archivedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

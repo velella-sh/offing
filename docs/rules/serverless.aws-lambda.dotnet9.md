@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.dotnet9.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.dotnet9.html"
 image: "/assets/og/serverless.aws-lambda.dotnet9.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.aws-lambda.dotnet9.json"
 ---
 
@@ -34,13 +34,14 @@ The AWS Lambda runtimes table lists dotnet9 as supported with a projected deprec
 | Date from the source | 2026-11-10 |
 | Replacement | dotnet10 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.dotnet9` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-11-28)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
+- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +94,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10 — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists dotnet9 as supported with a projected deprecation date of 2026-11-10. After that date AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "serverless",
@@ -109,6 +110,11 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "@type": "CreativeWork",
           "name": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/serverless.json",

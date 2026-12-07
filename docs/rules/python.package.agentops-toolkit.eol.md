@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.agentops-toolkit.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.agentops-toolkit.eol.html"
 image: "/assets/og/python.package.agentops-toolkit.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/python.package.agentops-toolkit.eol.json"
 ---
 
 # agentops-toolkit was renamed and is no longer maintained
 
-**End of life.** The source gives no day. Replacement: agentops-accelerator. Source: [agentops-toolkit rename notice](https://pypi.org/project/agentops-toolkit/).
+**End of life** as of 2026-05-29. Replacement: agentops-accelerator. Source: [agentops-toolkit rename notice](https://pypi.org/project/agentops-toolkit/).
 
 Check a version:
 
@@ -31,16 +31,17 @@ The maintainer states that agentops-toolkit is no longer maintained and now ship
 | Ecosystem | `python` |
 | Component | `pkg:pypi/agentops-toolkit` |
 | Affected versions | `vers:pypi/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2026-05-29 |
 | Replacement | agentops-accelerator |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `python.package.agentops-toolkit.eol` |
 
 ## Sources
 
 - [agentops-toolkit rename notice](https://pypi.org/project/agentops-toolkit/) (accessed 2026-10-16)
+- [Azure AgentOps v0.3.0 rename](https://github.com/Azure/agentops/releases/tag/v0.3.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -90,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "agentops-toolkit was renamed and is no longer maintained — dates, impact, migration",
       "description": "The maintainer states that agentops-toolkit is no longer maintained and now ships as agentops-accelerator.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "python",
@@ -106,6 +107,11 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "agentops-toolkit rename notice",
           "url": "https://pypi.org/project/agentops-toolkit/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Azure AgentOps v0.3.0 rename",
+          "url": "https://github.com/Azure/agentops/releases/tag/v0.3.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +131,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/agentops-toolkit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: agentops-toolkit rename notice (https://pypi.org/project/agentops-toolkit/)."
+            "text": "End of life as of 2026-05-29. Affected versions: vers:pypi/*. Source: agentops-toolkit rename notice (https://pypi.org/project/agentops-toolkit/)."
           }
         },
         {

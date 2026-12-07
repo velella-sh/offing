@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.cake.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Cake",
+  "affectedVersions": "vers:nuget/>=0.0.2|<=1.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Cake is deprecated on NuGet",
+  "summary": "NuGet marks 120 listed stable version(s) of Cake as deprecated (reasons: Legacy). The publisher's message: \"We recommend using the Cake dotnet tool moving forward - https://cakebuild.net/blog/2021/11/cake-v2.0.0-rc0001-released#supported-runners-and-required.net-version\"",
+  "replacement": "Cake.Tool",
+  "sources": [
+    {
+      "title": "Cake NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/cake/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/cake.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

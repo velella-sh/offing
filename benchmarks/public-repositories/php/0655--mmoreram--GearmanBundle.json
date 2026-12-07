@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/test.yaml:26 at this commit: `uses: actions/checkout@v2`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.json",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At c4e800089116919174c6a1ebc0e175f292915a1d, composer.json:28 reads \"\\\"doctrine/annotations\\\": \\\"^1.5 || ^2.0\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.discordjs.collection.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40discordjs/collection",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@discordjs/collection majors 0 are deprecated",
+  "summary": "no longer supported",
+  "sources": [
+    {
+      "title": "@discordjs/collection on npm",
+      "url": "https://www.npmjs.com/package/@discordjs/collection",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123736/https://www.npmjs.com/package/@discordjs/collection",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@discordjs/collection registry metadata",
+      "url": "https://registry.npmjs.org/@discordjs%2fcollection",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250707153446/https://registry.npmjs.org/@discordjs%2fcollection",
+      "archivedAt": "2025-07-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

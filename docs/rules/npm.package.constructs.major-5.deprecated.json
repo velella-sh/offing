@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.constructs.major-5.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/constructs",
+  "affectedVersions": "vers:npm/>=5.0.0|<8.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "constructs majors 5–7 are deprecated",
+  "summary": "accidentally bumped as a major version",
+  "sources": [
+    {
+      "title": "constructs on npm",
+      "url": "https://www.npmjs.com/package/constructs",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250911165659/https://www.npmjs.com/package/constructs",
+      "archivedAt": "2025-09-11"
+    },
+    {
+      "title": "constructs registry metadata",
+      "url": "https://registry.npmjs.org/constructs",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

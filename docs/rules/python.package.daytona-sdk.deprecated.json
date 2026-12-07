@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.daytona-sdk.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/daytona-sdk",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "daytona-sdk is deprecated on PyPI",
+  "summary": "Deprecated: please migrate to the 'daytona' package. This alias is being phased out.",
+  "sources": [
+    {
+      "title": "daytona-sdk latest release metadata",
+      "url": "https://pypi.org/pypi/daytona-sdk/json",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

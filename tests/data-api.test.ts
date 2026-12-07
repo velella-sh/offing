@@ -163,6 +163,19 @@ test("product ids are readable slugs derived from the decoded PURL", () => {
   );
 });
 
+test("the scoped Koa router keeps its own product URL and preserves the unscoped router URL", () => {
+  const documents = buildDocuments([
+    registry("npm", [
+      rule("npm.koa-router", { purl: "pkg:npm/koa-router" }),
+      rule("npm.koa.router", { purl: "pkg:npm/%40koa/router" }),
+    ]),
+  ]);
+  const unscoped = documentAt(documents, `${PRODUCTS_DIRECTORY}/npm-koa-router.json`).document as ApiProduct;
+  const scoped = documentAt(documents, `${PRODUCTS_DIRECTORY}/npm-scoped-koa-router.json`).document as ApiProduct;
+  assert.equal(unscoped.purl, "pkg:npm/koa-router");
+  assert.equal(scoped.purl, "pkg:npm/%40koa/router");
+});
+
 test("the recent file keeps the newest rules by review date, capped at the limit", () => {
   const rules = Array.from({ length: RECENT_LIMIT + 5 }, (_, index) => {
     const date = new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10);

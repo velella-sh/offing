@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.react-aria-components.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/react-aria-components",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "react-aria-components majors 0 are deprecated",
+  "summary": "This version is deprecated",
+  "sources": [
+    {
+      "title": "react-aria-components on npm",
+      "url": "https://www.npmjs.com/package/react-aria-components",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250627011132/https://www.npmjs.com/package/react-aria-components",
+      "archivedAt": "2025-06-27"
+    },
+    {
+      "title": "react-aria-components registry metadata",
+      "url": "https://registry.npmjs.org/react-aria-components",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230402202840/https://registry.npmjs.org/react-aria-components",
+      "archivedAt": "2023-04-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

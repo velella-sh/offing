@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.read-package-json.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/read-package-json",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "read-package-json is deprecated",
+  "summary": "This package is no longer supported. Please use @npmcli/package-json instead.",
+  "replacement": "@npmcli/package-json",
+  "sources": [
+    {
+      "title": "read-package-json on npm",
+      "url": "https://www.npmjs.com/package/read-package-json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250912025524/https://www.npmjs.com/package/read-package-json",
+      "archivedAt": "2025-09-12"
+    },
+    {
+      "title": "read-package-json registry metadata",
+      "url": "https://registry.npmjs.org/read-package-json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260704203324/https://registry.npmjs.org/read-package-json",
+      "archivedAt": "2026-07-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

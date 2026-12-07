@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.andybalholm.brotli.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/andybalholm/brotli",
+  "affectedVersions": "vers:golang/v1.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/andybalholm/brotli versions retracted by its author",
+  "summary": "v1.0.1: occasional panics and data corruption.",
+  "sources": [
+    {
+      "title": "github.com/andybalholm/brotli v1.3.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/andybalholm/brotli/2318d8ea58d8bb5b9c46ca727cc3cbd5c59e1ff2/go.mod",
+      "archivedAt": "2026-11-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

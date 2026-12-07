@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.runtime.eol-3.16.html"
 canonical_url: "https://velella.sh/offing/rules/python.runtime.eol-3.16.html"
 image: "/assets/og/python.runtime.eol-3.16.svg"
-review_date: "2026-11-27"
-last_modified_at: "2026-11-27"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.runtime.eol-3.16.json"
 ---
 
@@ -34,13 +34,13 @@ The Python release cycle schedules Python 3.16 end of life as 2032-10 (month pre
 | Date from the source | 2032-10-31 |
 | Replacement | A supported Python release |
 | Evidence last seen | 2026-11-27 |
-| Reviewed | 2026-11-27 by arminazimi |
-| Review due | 2027-11-27 (365 days after the last review) |
+| Reviewed | 2026-12-06 by arminazimi |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.runtime.eol-3.16` |
 
 ## Sources
 
-- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-11-27)
+- [Status of Python versions](https://devguide.python.org/versions/) (accessed 2026-12-06)
 - [Python release cycle (machine-readable)](https://peps.python.org/api/release-cycle.json) (accessed 2026-11-27)
 - [PEP 826 — Python 3.16 release schedule](https://peps.python.org/pep-0826/) (accessed 2026-11-27)
 
@@ -106,7 +106,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "Python 3.16 reaches end-of-life in October 2032 — dates, impact, migration",
       "description": "The Python release cycle schedules Python 3.16 end of life as 2032-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "python",

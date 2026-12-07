@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.botbuilder-schema.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/botbuilder-schema",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "botbuilder-schema is archived on PyPI",
+  "summary": "PyPI marks botbuilder-schema as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "botbuilder-schema project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/botbuilder-schema/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709214206/https://pypi.org/simple/botbuilder-schema/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

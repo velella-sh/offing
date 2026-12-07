@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.knadh.koanf.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/knadh/koanf/v2",
+  "affectedVersions": "vers:golang/v2.0.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/knadh/koanf/v2 versions retracted by its author",
+  "summary": "v2.0.2: Tagged as minor version, but contains breaking changes..",
+  "sources": [
+    {
+      "title": "github.com/knadh/koanf/v2 v2.4.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/knadh/koanf/v2/@v/v2.4.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/knadh/koanf/05e9d6b1830700d173444422c50cdd83ec8b66ef/go.mod",
+      "archivedAt": "2026-10-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

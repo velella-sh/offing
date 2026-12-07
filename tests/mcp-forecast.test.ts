@@ -9,6 +9,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 
 import type { RepositoryForecast } from "../src/forecast.js";
+import type { MorePointer } from "../src/mcp/limit.js";
 import { createOffingMcpServer } from "../src/mcp.js";
 import { runCli } from "./cli-runner.js";
 
@@ -142,7 +143,32 @@ test("forecast_repository is deterministic for a fixed as_of and keeps every eve
     const second = await client.request("tools/call", { name: "forecast_repository", arguments: args });
     assert.deepEqual(second.structuredContent, first.structuredContent, "the same fixed window renders the same bytes");
 
-    const forecast = first.structuredContent as unknown as RepositoryForecast;
+    const mcp = first.structuredContent as unknown as RepositoryForecast & { more?: MorePointer };
+    const forecast = await cliForecast(root, args.months, args.as_of);
+    assert.equal(mcp.total, forecast.total);
+    assert.equal(mcp.affecting, forecast.affecting);
+    const shown = mcp.groups.flatMap(({ events }) => events);
+    if (mcp.more) {
+      assert.equal(mcp.more.truncated, true);
+      assert.deepEqual(
+        mcp.more.omitted.find(({ path }) => path === "groups[].events"),
+        {
+          path: "groups[].events",
+          shown: shown.length,
+          total: forecast.total,
+        },
+      );
+    } else {
+      assert.deepEqual(mcp, forecast);
+    }
+    for (const event of shown) {
+      assert.ok(
+        forecast.groups.some(({ events }) =>
+          events.some(({ date, ruleId }) => date === event.date && ruleId === event.ruleId),
+        ),
+        event.ruleId,
+      );
+    }
     const scan = await client.request("tools/call", { name: "scan_repository", arguments: { repository_path: root } });
     const findings = (scan.structuredContent as { findings: Array<{ id: string; location: { path: string } }> })
       .findings;

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.mstest-analyzers.4d7ca029197e.deprecated-3-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/MSTest.Analyzers",
+  "affectedVersions": "vers:nuget/>=3.2.0|<=4.5.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "MSTest.Analyzers is deprecated on NuGet",
+  "summary": "NuGet marks 51 listed stable version(s) of MSTest.Analyzers as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "MSTest.Analyzers NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/mstest.analyzers/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/mstest.analyzers.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

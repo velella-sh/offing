@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Azure.Common",
+  "affectedVersions": "vers:nuget/>=2.0.0|<=2.2.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Azure.Common is deprecated on NuGet",
+  "summary": "NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package. Please note, a newer package is available https://www.nuget.org/packages/Azure.Core/, you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/core-readme?view=azure-dotnet.\"",
+  "replacement": "Azure.Core",
+  "sources": [
+    {
+      "title": "Microsoft.Azure.Common NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.common/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.common.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

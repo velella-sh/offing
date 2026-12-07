@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.types-uuid.deprecated-uuidjs-typings.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.types-uuid.deprecated-uuidjs-typings.html"
 image: "/assets/og/npm.package.types-uuid.deprecated-uuidjs-typings.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/npm.package.types-uuid.deprecated-uuidjs-typings.json"
 ---
 
@@ -34,14 +34,14 @@ npm marks these uuid.js declaration releases deprecated. The notice reserves @ty
 | Date from the source | The source gives no day |
 | Replacement | Use @types/uuidjs for the uuid.js package. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `npm.package.types-uuid.deprecated-uuidjs-typings` |
 
 ## Sources
 
-- [npm registry: @types/uuid@3.3.27](https://registry.npmjs.org/@types%2Fuuid/3.3.27) (accessed 2026-11-28)
-- [npm registry: @types/uuid@3.3.28](https://registry.npmjs.org/@types%2Fuuid/3.3.28) (accessed 2026-11-28)
+- [npm registry: @types/uuid@3.3.27](https://registry.npmjs.org/@types%2Fuuid/3.3.27) (accessed 2026-12-06)
+- [npm registry: @types/uuid@3.3.28](https://registry.npmjs.org/@types%2Fuuid/3.3.28) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -61,8 +61,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -81,7 +81,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@types/uuid 3.3.27 and 3.3.28 are deprecated — dates, impact, migration",
       "description": "npm marks these uuid.js declaration releases deprecated. The notice reserves @types/uuid for the uuid package and directs uuid.js users to @types/uuidjs.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "npm",

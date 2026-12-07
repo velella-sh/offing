@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ryancurrah.gomodguard.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ryancurrah/gomodguard",
+  "affectedVersions": "vers:golang/v1.2.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/ryancurrah/gomodguard versions retracted by its author",
+  "summary": "v1.2.1: Originally tagged for commit hash that was subsequently removed, and replaced by another commit hash.",
+  "sources": [
+    {
+      "title": "github.com/ryancurrah/gomodguard v1.4.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/ryancurrah/gomodguard/@v/v1.4.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/ryancurrah/gomodguard/eb83cbc4b7d00988e8256e32523832a392d6962f/go.mod",
+      "archivedAt": "2025-03-04"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.recharts.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/recharts",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "recharts majors 0–2 are deprecated",
+  "summary": "1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide",
+  "sources": [
+    {
+      "title": "recharts on npm",
+      "url": "https://www.npmjs.com/package/recharts",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251117065213/https://www.npmjs.com/package/recharts",
+      "archivedAt": "2025-11-17"
+    },
+    {
+      "title": "recharts registry metadata",
+      "url": "https://registry.npmjs.org/recharts",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

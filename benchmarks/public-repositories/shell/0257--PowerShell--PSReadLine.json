@@ -75,6 +75,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of build.ps1 reads `#Requires -Version 7.4`, which pins PowerShell 7.4. The rule data (Ebb 0.1.1) lists PowerShell 7.4 as retired: support ended on 2026-11-10 (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/PSReadLine.Tests.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At a2d143f78904f8a954f8d4b055e55ceca6939bfc, test/PSReadLine.Tests.csproj:22 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

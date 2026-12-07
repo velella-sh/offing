@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.oauth2client.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/oauth2client",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "oauth2client is deprecated on PyPI",
+  "summary": "PyPI lists oauth2client 4.1.3 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "oauth2client latest release metadata",
+      "url": "https://pypi.org/pypi/oauth2client/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20241018070044/https://pypi.org/pypi/oauth2client/json",
+      "archivedAt": "2024-10-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

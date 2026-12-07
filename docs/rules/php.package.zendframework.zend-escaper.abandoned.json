@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-escaper.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-escaper",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-escaper is abandoned",
+  "summary": "Packagist marks zendframework/zend-escaper as abandoned and no longer maintained, and the author suggests using laminas/laminas-escaper instead.",
+  "replacement": "laminas/laminas-escaper",
+  "sources": [
+    {
+      "title": "zendframework/zend-escaper on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-escaper",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260718051705/https://packagist.org/packages/zendframework/zend-escaper",
+      "archivedAt": "2026-07-18"
+    },
+    {
+      "title": "zendframework/zend-escaper Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-escaper.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

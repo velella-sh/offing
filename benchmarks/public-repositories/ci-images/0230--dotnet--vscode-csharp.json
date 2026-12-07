@@ -224,6 +224,36 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 1833384d44a9b850bde1d13570a7a96d70df5d1a, .github/workflows/copilot-setup-steps.yml:31 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/lsptoolshost/integrationTests/testAssets/slnWithCsproj/test/test.csproj",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1833384d44a9b850bde1d13570a7a96d70df5d1a, test/lsptoolshost/integrationTests/testAssets/slnWithCsproj/test/test.csproj:15 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/omnisharp/omnisharpIntegrationTests/testAssets/slnFilterWithCsproj/test/test.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1833384d44a9b850bde1d13570a7a96d70df5d1a, test/omnisharp/omnisharpIntegrationTests/testAssets/slnFilterWithCsproj/test/test.csproj:11 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.2.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/omnisharp/omnisharpIntegrationTests/testAssets/slnWithCsproj/test/test.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 1833384d44a9b850bde1d13570a7a96d70df5d1a, test/omnisharp/omnisharpIntegrationTests/testAssets/slnWithCsproj/test/test.csproj:13 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

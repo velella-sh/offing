@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.modernc.org.sqlite.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/modernc.org/sqlite",
+  "affectedVersions": "vers:golang/>=v1.16.0|<=v1.17.2|v1.19.0|v1.20.1|v1.29.4|v1.33.0|v1.34.3|v1.42.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "modernc.org/sqlite versions retracted by its author",
+  "summary": "v1.16.0 through v1.17.2: https://gitlab.com/cznic/sqlite/-/issues/100. v1.19.0: module source tree too large (max size is 524288000 bytes). v1.20.1: https://gitlab.com/cznic/sqlite/-/issues/123. v1.29.4: tagged accidentally w/o builders checking the commit. v1.33.0: intended to resolve #177 but breaks clients. v1.34.3: intended to resolve #199 but breaks clients, see #200, fix in 1fcc86e9. v1.42.0: Accidentaly broken, reverting to v1.41.0 state.",
+  "sources": [
+    {
+      "title": "modernc.org/sqlite v1.64.0 go.mod",
+      "url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://gitlab.com/cznic/sqlite/-/raw/6a88625bbbb68b6e93f486ee2a6b04e00126e683/go.mod",
+      "archivedAt": "2026-12-01"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

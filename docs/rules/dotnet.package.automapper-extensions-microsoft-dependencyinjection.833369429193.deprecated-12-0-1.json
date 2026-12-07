@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.automapper-extensions-microsoft-dependencyinjection.833369429193.deprecated-12-0-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/AutoMapper.Extensions.Microsoft.DependencyInjection",
+  "affectedVersions": "vers:nuget/12.0.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "AutoMapper.Extensions.Microsoft.DependencyInjection is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of AutoMapper.Extensions.Microsoft.DependencyInjection as deprecated (reasons: Legacy). The publisher's message: \"The functionality of this package is now included directly in AutoMapper.\"",
+  "replacement": "AutoMapper",
+  "sources": [
+    {
+      "title": "AutoMapper.Extensions.Microsoft.DependencyInjection on NuGet (deprecation metadata)",
+      "url": "https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194647id_/https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "AutoMapper.Extensions.Microsoft.DependencyInjection NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/automapper.extensions.microsoft.dependencyinjection/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205150706id_/https://api.nuget.org/v3/registration5-gz-semver2/automapper.extensions.microsoft.dependencyinjection/index.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

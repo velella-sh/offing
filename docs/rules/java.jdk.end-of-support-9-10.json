@@ -9,18 +9,33 @@
   "title": "Java 9 and 10 are no longer supported",
   "summary": "The Oracle Java SE Support Roadmap lists Java 9 and 10 as non-LTS releases whose Premier Support ended between March 2018 and September 2018. It says a previous non-LTS release is superseded once a new feature release is made available.",
   "replacement": "Java 25 (LTS) or later",
+  "deadline": "2018-09-25",
   "sources": [
     {
       "title": "Oracle Java SE Support Roadmap",
       "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-      "archivedAt": "2026-10-17"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "archivedAt": "2026-11-27"
+    },
+    {
+      "title": "JDK 10 general availability",
+      "url": "https://openjdk.org/projects/jdk/10/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260307022827/https://openjdk.org/projects/jdk/10/",
+      "archivedAt": "2026-03-07"
+    },
+    {
+      "title": "JDK 11 general availability",
+      "url": "https://openjdk.org/projects/jdk/11/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260712103604/https://openjdk.org/projects/jdk/11/",
+      "archivedAt": "2026-07-12"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel.cloud-cli.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel/cloud-cli",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laravel/cloud-cli is abandoned",
+  "summary": "Packagist marks laravel/cloud-cli as abandoned and no longer maintained, and the author points to https://www.npmjs.com/package/@laravel/cloud-cli.",
+  "replacement": "https://www.npmjs.com/package/@laravel/cloud-cli",
+  "sources": [
+    {
+      "title": "laravel/cloud-cli on Packagist",
+      "url": "https://packagist.org/packages/laravel/cloud-cli",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "laravel/cloud-cli Composer metadata",
+      "url": "https://repo.packagist.org/p2/laravel/cloud-cli.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

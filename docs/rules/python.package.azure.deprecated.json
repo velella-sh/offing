@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure",
+  "affectedVersions": "vers:pypi/>=5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "azure is deprecated on PyPI",
+  "summary": "The publisher deprecates the azure metapackage starting with version 5.0.0 and directs users to the individual service packages.",
+  "sources": [
+    {
+      "title": "azure latest release metadata",
+      "url": "https://pypi.org/pypi/azure/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195905/https://pypi.org/pypi/azure/json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

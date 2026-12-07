@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Mail.dll",
+  "affectedVersions": "vers:nuget/>=3.0.23002.841|<=3.0.23283.1813",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Mail.dll is deprecated on NuGet",
+  "summary": "NuGet marks 4 listed stable version(s) of Mail.dll as deprecated (reasons: Other). The publisher's message: \"Please update to the latest version\"",
+  "replacement": "Mail.dll",
+  "sources": [
+    {
+      "title": "Mail.dll NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/mail.dll/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/mail.dll.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

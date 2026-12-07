@@ -39,6 +39,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of Tonestro.Maui.Amplitude.iOS/Tonestro.Maui.Amplitude.iOS.csproj reads `    <TargetFramework>net8.0-ios</TargetFramework>`. Microsoft's .NET releases index lists this release line as past or scheduled for end of support (https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit-runner-utility.816d491ae11a.deprecated",
+      "path": "Tonestro.Maui.Amplitude.iOS.UsageChecker/Tonestro.Maui.Amplitude.iOS.UsageChecker.csproj",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit.runner.utility/index.json",
+        "note": "At 8a5e7e1f560a9b66e95263708501987e5af581eb, Tonestro.Maui.Amplitude.iOS.UsageChecker/Tonestro.Maui.Amplitude.iOS.UsageChecker.csproj:7 reads \"<PackageReference Include=\\\"xunit.runner.utility\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit.runner.utility is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "Tonestro.Maui.Amplitude.iOS.UsageChecker/Tonestro.Maui.Amplitude.iOS.UsageChecker.csproj",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 8a5e7e1f560a9b66e95263708501987e5af581eb, Tonestro.Maui.Amplitude.iOS.UsageChecker/Tonestro.Maui.Amplitude.iOS.UsageChecker.csproj:6 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

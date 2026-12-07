@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.opentracing.opentracing.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/opentracing/opentracing",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "opentracing/opentracing is abandoned",
+  "summary": "Packagist marks opentracing/opentracing as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "opentracing/opentracing on Packagist",
+      "url": "https://packagist.org/packages/opentracing/opentracing",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260613091937/https://packagist.org/packages/opentracing/opentracing",
+      "archivedAt": "2026-06-13"
+    },
+    {
+      "title": "opentracing/opentracing Composer metadata",
+      "url": "https://repo.packagist.org/p2/opentracing/opentracing.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

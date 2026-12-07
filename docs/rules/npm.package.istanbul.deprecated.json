@@ -13,22 +13,22 @@
     {
       "title": "istanbul package deprecation notice",
       "url": "https://www.npmjs.com/package/istanbul",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/istanbul",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251207040141/https://www.npmjs.com/package/istanbul",
+      "archivedAt": "2025-12-07"
     },
     {
       "title": "istanbul version metadata",
       "url": "https://registry.npmjs.org/istanbul",
-      "accessedAt": "2026-10-16",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/istanbul",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260702053306/https://registry.npmjs.org/istanbul",
+      "archivedAt": "2026-07-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

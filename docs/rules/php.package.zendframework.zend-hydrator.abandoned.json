@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.zendframework.zend-hydrator.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/zendframework/zend-hydrator",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "zendframework/zend-hydrator is abandoned",
+  "summary": "Packagist marks zendframework/zend-hydrator as abandoned and no longer maintained, and the author suggests using laminas/laminas-hydrator instead.",
+  "replacement": "laminas/laminas-hydrator",
+  "sources": [
+    {
+      "title": "zendframework/zend-hydrator on Packagist",
+      "url": "https://packagist.org/packages/zendframework/zend-hydrator",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260813094023/https://packagist.org/packages/zendframework/zend-hydrator",
+      "archivedAt": "2026-08-13"
+    },
+    {
+      "title": "zendframework/zend-hydrator Composer metadata",
+      "url": "https://repo.packagist.org/p2/zendframework/zend-hydrator.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

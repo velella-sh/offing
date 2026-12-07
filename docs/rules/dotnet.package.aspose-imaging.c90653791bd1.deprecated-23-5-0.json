@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Aspose.Imaging",
+  "affectedVersions": "vers:nuget/23.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Aspose.Imaging is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Aspose.Imaging as deprecated (reasons: Other). The publisher's message: \"Please use Aspose.Imaging 23.5.1 instead of 23.5.0 as it has correct package dependencies.\"",
+  "replacement": "Aspose.Imaging",
+  "sources": [
+    {
+      "title": "Aspose.Imaging NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/aspose.imaging/page/20.6.0/24.7.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/aspose.imaging.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

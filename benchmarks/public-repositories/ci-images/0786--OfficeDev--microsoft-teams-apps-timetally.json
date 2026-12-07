@@ -39,6 +39,86 @@
         "kind": "maintainer-review",
         "note": "Read Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:4 at this commit: `<TargetFramework>netcoreapp3.1</TargetFramework>` targets .NET 3.1, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:13 reads \"<PackageReference Include=\\\"Azure.Identity\\\" Version=\\\"1.3.0\\\" />\". Ebb 0.2.2: Azure.Identity is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-3-0-0",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.azuread.ui/page/2.1.0-preview2-final/3.1.31.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:18 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Authentication.AzureAD.UI\\\" Version=\\\"3.1.6\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Authentication.AzureAD.UI is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet.Common/Microsoft.Teams.Apps.Timesheet.Common.csproj",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.codeanalysis.fxcopanalyzers/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet.Common/Microsoft.Teams.Apps.Timesheet.Common.csproj:14 reads \"<PackageReference Include=\\\"Microsoft.CodeAnalysis.FxCopAnalyzers\\\" Version=\\\"3.0.0\\\">\". Ebb 0.2.2: Microsoft.CodeAnalysis.FxCopAnalyzers is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet.ReminderFunction/Microsoft.Teams.Apps.Timesheet.ReminderFunction.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.codeanalysis.fxcopanalyzers/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet.ReminderFunction/Microsoft.Teams.Apps.Timesheet.ReminderFunction.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.CodeAnalysis.FxCopAnalyzers\\\" Version=\\\"2.9.8\\\">\". Ebb 0.2.2: Microsoft.CodeAnalysis.FxCopAnalyzers is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.codeanalysis.fxcopanalyzers/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:22 reads \"<PackageReference Include=\\\"Microsoft.CodeAnalysis.FxCopAnalyzers\\\" Version=\\\"3.0.0\\\">\". Ebb 0.2.2: Microsoft.CodeAnalysis.FxCopAnalyzers is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-extensions-logging-applicationinsights.7c640163b55a.deprecated-2-9-1",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.logging.applicationinsights/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:36 reads \"<PackageReference Include=\\\"Microsoft.Extensions.Logging.ApplicationInsights\\\" Version=\\\"2.14.0\\\" />\". Ebb 0.2.2: Microsoft.Extensions.Logging.ApplicationInsights is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj:38 reads \"<PackageReference Include=\\\"Microsoft.Identity.Client\\\" Version=\\\"4.24.0\\\" />\". Ebb 0.2.2: Microsoft.Identity.Client is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-net-sdk-functions.0240e4012d7d.deprecated-3-0-4",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet.ReminderFunction/Microsoft.Teams.Apps.Timesheet.ReminderFunction.csproj",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.net.sdk.functions/index.json",
+        "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet.ReminderFunction/Microsoft.Teams.Apps.Timesheet.ReminderFunction.csproj:27 reads \"<PackageReference Include=\\\"Microsoft.NET.Sdk.Functions\\\" Version=\\\"3.0.11\\\" />\". Ebb 0.2.2: Microsoft.NET.Sdk.Functions is deprecated on NuGet."
+      }
     }
   ]
 }

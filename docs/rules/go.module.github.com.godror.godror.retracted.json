@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.godror.godror.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/godror/godror",
+  "affectedVersions": "vers:golang/v0.51.1|v0.51.2|v0.51.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/godror/godror versions retracted by its author",
+  "summary": "v0.51.1: no rationale in go.mod. v0.51.2: no rationale in go.mod. v0.51.3: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/godror/godror v0.54.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/godror/godror/@v/v0.54.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/godror/godror/0eb0368f67fe843e147e89a2db950b581e3e88c3/go.mod",
+      "archivedAt": "2026-11-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

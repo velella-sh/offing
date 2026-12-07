@@ -85,6 +85,16 @@
         "url": "https://registry.npmjs.org/eslint",
         "note": "At 500099fcd90f3e63a3a00e283fbcc4c9355f58ba, package.json:37 reads `\"eslint\": \"^9.39.2\",`. Published ESLint 9 versions are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 500099fcd90f3e63a3a00e283fbcc4c9355f58ba, package.json:37 reads \"\\\"eslint\\\": \\\"^9.39.2\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.vue-i18n.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/vue-i18n",
+  "affectedVersions": "vers:npm/<11.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "vue-i18n majors 0–10 are deprecated",
+  "summary": "v9 and v10 no longer supported. please migrate to v11. about maintenance status, see https://vue-i18n.intlify.dev/guide/maintenance.html",
+  "sources": [
+    {
+      "title": "vue-i18n on npm",
+      "url": "https://www.npmjs.com/package/vue-i18n",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250716112114/https://www.npmjs.com/package/vue-i18n",
+      "archivedAt": "2025-07-16"
+    },
+    {
+      "title": "vue-i18n registry metadata",
+      "url": "https://registry.npmjs.org/vue-i18n",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317115208/https://registry.npmjs.org/vue-i18n",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

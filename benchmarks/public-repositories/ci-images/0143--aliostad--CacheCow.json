@@ -223,6 +223,56 @@
         "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
         "note": "Reviewed at this commit: line 3 of test/CacheCow.Tests/CacheCow.Tests.csproj sets `<TargetFrameworks>net7.0;netcoreapp3.1;net462</TargetFrameworks>`. Microsoft's .NET support policy gives that release line an end-of-support date (https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc-webapicompatshim.c2e0e3363c2a.deprecated-1-0-0",
+      "path": "samples/CacheCow.Samples.MvcCore/CacheCow.Samples.MvcCore.csproj",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.webapicompatshim/index.json",
+        "note": "At eb59252c704b99e6f69358b1da15bd71ad383c4b, samples/CacheCow.Samples.MvcCore/CacheCow.Samples.MvcCore.csproj:18 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc.WebApiCompatShim\\\" Version=\\\"2.0.3\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc.WebApiCompatShim is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+      "path": "samples/CacheCow.Samples.MvcCore/CacheCow.Samples.MvcCore.csproj",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+        "note": "At eb59252c704b99e6f69358b1da15bd71ad383c4b, samples/CacheCow.Samples.MvcCore/CacheCow.Samples.MvcCore.csproj:17 reads \"<PackageReference Include=\\\"Microsoft.AspNetCore.Mvc\\\" Version=\\\"2.0.3\\\" />\". Ebb 0.2.2: Microsoft.AspNetCore.Mvc is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/CacheCow.Client.FileCacheStore.Tests/CacheCow.Client.FileCacheStore.Tests.csproj",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At eb59252c704b99e6f69358b1da15bd71ad383c4b, test/CacheCow.Client.FileCacheStore.Tests/CacheCow.Client.FileCacheStore.Tests.csproj:8 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/CacheCow.Client.NatsKeyValueCacheStore.Tests/CacheCow.Client.NatsKeyValueCacheStore.Tests.csproj",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At eb59252c704b99e6f69358b1da15bd71ad383c4b, test/CacheCow.Client.NatsKeyValueCacheStore.Tests/CacheCow.Client.NatsKeyValueCacheStore.Tests.csproj:16 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "test/CacheCow.Server.WebApi.Tests/CacheCow.Server.WebApi.Tests.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At eb59252c704b99e6f69358b1da15bd71ad383c4b, test/CacheCow.Server.WebApi.Tests/CacheCow.Server.WebApi.Tests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.3.1\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

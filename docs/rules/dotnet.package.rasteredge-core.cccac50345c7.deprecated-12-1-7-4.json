@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.rasteredge-core.cccac50345c7.deprecated-12-1-7-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/RasterEdge.Core",
+  "affectedVersions": "vers:nuget/12.1.7.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "RasterEdge.Core is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of RasterEdge.Core as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "RasterEdge.Core NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/rasteredge.core/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/rasteredge.core.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

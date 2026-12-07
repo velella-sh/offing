@@ -9,19 +9,20 @@
   "title": "Kubernetes 1.28 and older are end-of-life",
   "summary": "Every Kubernetes minor before 1.29 has passed its published end-of-life date; the release history page archives these lines, and the kubernetes-2 importer drafts only the five newest ended ones, so this reviewed rule covers the rest. Managed providers retire minors on their own calendars; the EKS, GKE, and AKS rules cover those schedules.",
   "replacement": "Kubernetes 1.34 or later",
+  "deadline": "2024-10-22",
   "sources": [
     {
       "title": "Kubernetes release history",
       "url": "https://kubernetes.io/releases/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261101000000/https://kubernetes.io/releases/",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261101195103/https://kubernetes.io/releases/",
       "archivedAt": "2026-11-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-01",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

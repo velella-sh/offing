@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.braintree.sanitize-url.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40braintree/sanitize-url",
+  "affectedVersions": "vers:npm/>=1.0.0|<6.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@braintree/sanitize-url majors 1–5 are deprecated",
+  "summary": "Potential XSS vulnerability patched in v6.0.0.",
+  "sources": [
+    {
+      "title": "@braintree/sanitize-url on npm",
+      "url": "https://www.npmjs.com/package/@braintree/sanitize-url",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260424073412/https://www.npmjs.com/package/@braintree/sanitize-url",
+      "archivedAt": "2026-04-24"
+    },
+    {
+      "title": "@braintree/sanitize-url registry metadata",
+      "url": "https://registry.npmjs.org/@braintree%2fsanitize-url",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

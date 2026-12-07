@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.symbol.ast.constant-nodes.html"
 canonical_url: "https://velella.sh/offing/rules/python.symbol.ast.constant-nodes.html"
 image: "/assets/og/python.symbol.ast.constant-nodes.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.symbol.ast.constant-nodes.json"
 ---
 
 # ast.Num, Str, Bytes, NameConstant and Ellipsis are deprecated
 
-**Deprecated.** The source gives no day. Replacement: ast.Constant. Source: [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html).
+**Deprecated** as of 2019-10-14. Replacement: ast.Constant. Source: [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html).
 
 Check a version:
 
@@ -31,16 +31,19 @@ Python deprecates the ast.Num, ast.Str, ast.Bytes, ast.NameConstant and ast.Elli
 | Ecosystem | `python` |
 | Component | `pkg:generic/python` |
 | Affected versions | `vers:pypi/>=3.8` |
-| Date from the source | The source gives no day |
+| Date from the source | 2019-10-14 |
 | Replacement | ast.Constant |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.symbol.ast.constant-nodes` |
 
 ## Sources
 
-- [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html) (accessed 2026-10-21)
+- [Python deprecations: pending removal in 3.14](https://docs.python.org/3/deprecations/pending-removal-in-3.14.html) (accessed 2026-12-06)
+- [CPython AST reference: old constant node classes deprecated since 3.8](https://github.com/python/cpython/blob/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/ast.rst) (accessed 2026-12-05)
+- [What's New in Python 3.8](https://docs.python.org/3/whatsnew/3.8.html) (accessed 2026-12-05)
+- [PEP 569 release schedule](https://peps.python.org/pep-0569/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -105,7 +108,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "ast.Num, Str, Bytes, NameConstant and Ellipsis are deprecated — dates, impact, migration",
       "description": "Python deprecates the ast.Num, ast.Str, ast.Bytes, ast.NameConstant and ast.Ellipsis node classes since 3.8; they emit a DeprecationWarning and are listed for removal in 3.14.",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",
@@ -121,6 +124,21 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "CPython AST reference: old constant node classes deprecated since 3.8",
+          "url": "https://github.com/python/cpython/blob/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/ast.rst"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "What's New in Python 3.8",
+          "url": "https://docs.python.org/3/whatsnew/3.8.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "PEP 569 release schedule",
+          "url": "https://peps.python.org/pep-0569/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -140,7 +158,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/>=3.8. Source: Python deprecations: pending removal in 3.14 (https://docs.python.org/3/deprecations/pending-removal-in-3.14.html)."
+            "text": "Deprecated as of 2019-10-14. Affected versions: vers:pypi/>=3.8. Source: Python deprecations: pending removal in 3.14 (https://docs.python.org/3/deprecations/pending-removal-in-3.14.html)."
           }
         },
         {

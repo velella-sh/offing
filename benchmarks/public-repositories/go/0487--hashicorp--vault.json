@@ -336,6 +336,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 14 of sdk/go.mod at this commit: `github.com/golang/protobuf v1.5.4`. The module page at https://pkg.go.dev/github.com/golang/protobuf marks github.com/golang/protobuf deprecated in favour of google.golang.org/protobuf, which is why the require line is retired."
       }
+    },
+    {
+      "ruleId": "go.module.go.mongodb.org.mongo.driver.deprecated",
+      "path": "go.mod",
+      "line": 233,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+        "note": "At 75b8e801d231a09f69547c0ad24011799c08a349, go.mod:233 reads \"go.mongodb.org/mongo-driver v1.17.9\". Ebb 0.2.2: go.mongodb.org/mongo-driver is deprecated."
+      }
     }
   ]
 }

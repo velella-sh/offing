@@ -78,14 +78,14 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 
 ### Same ecosystem
 
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
 - [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
 - [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
 - [ElastiCache for Redis OSS 4 is past end of standard support](database.aws-elasticache-redis.end-of-support-4.html)
 - [ElastiCache for Redis OSS 5 is past end of standard support](database.aws-elasticache-redis.end-of-support-5.html)
 - [ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31](database.aws-elasticache-redis.scheduled-end-of-support-6.html)
 - [RDS for MySQL 5.7 is past end of standard support](database.aws-rds-mysql.end-of-support-5.7.html)
-- [RDS for MySQL 8.0 is past end of standard support](database.aws-rds-mysql.end-of-support-8.0.html)
-- [RDS for PostgreSQL 15 Extended Support ends on 2031-02-28](database.aws-rds-postgres.end-of-extended-support-15.html)
 
 
 ## Data

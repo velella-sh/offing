@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.apify-shared.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/apify-shared",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "apify-shared is deprecated on PyPI",
+  "summary": "DEPRECATED - Tools and constants shared across Apify projects.",
+  "sources": [
+    {
+      "title": "apify-shared latest release metadata",
+      "url": "https://pypi.org/pypi/apify-shared/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260702202543/https://pypi.org/pypi/apify-shared/json",
+      "archivedAt": "2026-07-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

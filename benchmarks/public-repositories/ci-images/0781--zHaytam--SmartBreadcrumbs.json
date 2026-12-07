@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read tests/SmartBreadcrumbs.UnitTests/SmartBreadcrumbs.UnitTests.csproj:4 at this commit: `<TargetFramework>netcoreapp3.0</TargetFramework>` targets .NET 3.0, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/SmartBreadcrumbs.UnitTests/SmartBreadcrumbs.UnitTests.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At ba32d8293481b765cfe206a23e09fb86bd8abc82, tests/SmartBreadcrumbs.UnitTests/SmartBreadcrumbs.UnitTests.csproj:11 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

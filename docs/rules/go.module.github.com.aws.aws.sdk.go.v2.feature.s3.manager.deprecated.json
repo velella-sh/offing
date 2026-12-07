@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager is deprecated",
+  "summary": "The latest github.com/aws/aws-sdk-go-v2/feature/s3/manager module declares: \"superceded by feature/s3/transfermanager. See https://github.com/aws/aws-sdk-go-v2/discussions/3306\"",
+  "replacement": "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager",
+  "sources": [
+    {
+      "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 go.mod",
+      "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/663a9e4ba49f0b9592a70e29dd9550318adce35b/feature/s3/manager/go.mod",
+      "archivedAt": "2026-12-02"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

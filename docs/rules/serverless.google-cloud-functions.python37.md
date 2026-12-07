@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-cloud-functions.python37.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.python37.html"
 image: "/assets/og/serverless.google-cloud-functions.python37.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/serverless.google-cloud-functions.python37.json"
 ---
 
@@ -34,13 +34,13 @@ The Cloud Run functions runtime support schedule lists Python 3.7 (runtime ID py
 | Date from the source | 2025-01-30 |
 | Replacement | python313 or python314 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.python37` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-11-28)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-06)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "Google Cloud Functions Python 3.7 runtime is end-of-life — dates, impact, migration",
       "description": "The Cloud Run functions runtime support schedule lists Python 3.7 (runtime ID python37) as deprecated on 2024-01-30 and decommissioned on 2025-01-30.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "serverless",

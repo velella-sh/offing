@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "cpp.cmake.generator.visual-studio-14-2015.deprecated",
+  "ecosystem": "cpp",
+  "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+  "affectedVersions": "vers:semver/>=4.2.0|<4.5.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "The Visual Studio 14 2015 generator is deprecated in CMake 4.2",
+  "summary": "CMake 4.2.0 deprecated the Visual Studio 14 2015 generator on 2025-11-19 ahead of its removal in CMake 4.5.0.",
+  "replacement": "Visual Studio 17 2022 or NMake Makefiles",
+  "deadline": "2025-11-19",
+  "sources": [
+    {
+      "title": "CMake 4.2 release notes",
+      "url": "https://cmake.org/cmake/help/v4.2/release/4.2.html",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260714161155/https://cmake.org/cmake/help/v4.2/release/4.2.html",
+      "archivedAt": "2026-07-14"
+    },
+    {
+      "title": "CMake 4.2.0 release",
+      "url": "https://github.com/Kitware/CMake/releases/tag/v4.2.0",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Update CMake presets, CI matrix generator names, and documented configure commands together."
+    ],
+    "steps": [
+      {
+        "id": "replace-vs-2015-generator",
+        "title": "Replace the Visual Studio 14 2015 generator",
+        "instructions": "Change the generator name from Visual Studio 14 2015 to a supported Visual Studio generator.",
+        "targets": "declaration"
+      }
+    ],
+    "verification": [
+      {
+        "command": "cmake -G \"Visual Studio 17 2022\" -S . -B build",
+        "purpose": "Configure with a supported Visual Studio generator."
+      }
+    ]
+  }
+}

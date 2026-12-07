@@ -9,19 +9,27 @@
   "title": "locale.getdefaultlocale is deprecated",
   "summary": "Python 3.11 deprecates locale.getdefaultlocale(), to be removed in Python 3.15.",
   "replacement": "locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale()",
+  "deadline": "2022-10-24",
   "sources": [
     {
       "title": "What's New in Python 3.11",
       "url": "https://docs.python.org/3/whatsnew/3.11.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.11.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/deaf509e8fc6e0363bd6f26d52ad42f976ec42f2/Doc/whatsnew/3.11.rst",
+      "archivedAt": "2022-10-24"
+    },
+    {
+      "title": "PEP 664 release schedule",
+      "url": "https://peps.python.org/pep-0664/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0664.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.pomelo-entityframeworkcore-mysql.4a0ceea85b7a.deprecated-1-0-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Pomelo.EntityFrameworkCore.MySql",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=5.0.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Pomelo.EntityFrameworkCore.MySql is deprecated on NuGet",
+  "summary": "NuGet marks 31 listed stable version(s) of Pomelo.EntityFrameworkCore.MySql as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Pomelo.EntityFrameworkCore.MySql NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/pomelo.entityframeworkcore.mysql/page/1.0.0-prerelease-20160722/1.1.1-prerelease-10021.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pomelo.entityframeworkcore.mysql.json"
+    },
+    {
+      "title": "Pomelo.EntityFrameworkCore.MySql NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/pomelo.entityframeworkcore.mysql/page/1.1.1-prerelease-10022/3.1.0-rc1.final.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pomelo.entityframeworkcore.mysql.json"
+    },
+    {
+      "title": "Pomelo.EntityFrameworkCore.MySql NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/pomelo.entityframeworkcore.mysql/page/3.1.0/9.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pomelo.entityframeworkcore.mysql.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

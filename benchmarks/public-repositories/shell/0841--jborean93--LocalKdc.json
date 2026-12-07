@@ -30,6 +30,16 @@
         "kind": "maintainer-review",
         "note": "Read build.ps1:4 at this commit: `#Requires -Version 7.2`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "tests/LocalKdc.Tests/LocalKdc.Tests.csproj",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 3fa0cacd9c64808189aefbf99843ad222db9992e, tests/LocalKdc.Tests/LocalKdc.Tests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
     }
   ]
 }

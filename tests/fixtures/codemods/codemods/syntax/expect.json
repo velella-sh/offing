@@ -4,7 +4,7 @@
       "ruleId": "npm.package.boom.deprecated",
       "path": "package.json",
       "line": 1,
-      "reason": "The Ebb rule does not name a successor version range."
+      "reason": "The successor version range cannot be represented in the existing npm version style."
     },
     {
       "ruleId": "npm.package.cryptiles.deprecated",
@@ -16,7 +16,7 @@
       "ruleId": "npm.package.koa-router.deprecated",
       "path": "package.json",
       "line": 1,
-      "reason": "The Ebb rule does not name a successor version range."
+      "reason": "The successor version range cannot be represented in the existing npm version style."
     },
     {
       "ruleId": "npm.package.sntp.deprecated",

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-rhel.eol-8.7",
+  "ecosystem": "container",
+  "purl": "pkg:generic/rhel",
+  "affectedVersions": "vers:semver/>=8.7.0|<8.8.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "RHEL 8.7 is no longer supported",
+  "summary": "Red Hat's retired life-cycle dates list RHEL 8.7 as retired on May 31, 2023, under the non-EUS minor release listing.",
+  "deadline": "2023-05-31",
+  "sources": [
+    {
+      "title": "Red Hat retired release and Extended Update Support dates",
+      "url": "https://access.redhat.com/kb/4038291",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

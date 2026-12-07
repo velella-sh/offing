@@ -93,6 +93,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of janus/templates/pdb.yaml reads `apiVersion: policy/v1beta1` on a `kind: poddisruptionbudget` manifest, an API version the Kubernetes deprecated API migration guide lists as removed."
       }
+    },
+    {
+      "ruleId": "go.module.github.com.go.chi.chi.deprecated",
+      "path": "go.mod",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/go-chi/chi/@v/v1.5.5.mod",
+        "note": "At ce8de8183c6751e5c07d39b4c582e71e95e0d637, go.mod:21 reads \"github.com/go-chi/chi v3.3.2+incompatible\". Ebb 0.2.2: github.com/go-chi/chi is deprecated."
+      }
+    },
+    {
+      "ruleId": "go.module.go.mongodb.org.mongo.driver.deprecated",
+      "path": "go.mod",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+        "note": "At ce8de8183c6751e5c07d39b4c582e71e95e0d637, go.mod:48 reads \"go.mongodb.org/mongo-driver v1.4.1\". Ebb 0.2.2: go.mongodb.org/mongo-driver is deprecated."
+      }
     }
   ]
 }

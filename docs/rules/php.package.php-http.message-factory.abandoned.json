@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.php-http.message-factory.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/php-http/message-factory",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "php-http/message-factory is abandoned",
+  "summary": "Packagist marks php-http/message-factory as abandoned and no longer maintained, and the author suggests using psr/http-factory instead.",
+  "replacement": "psr/http-factory",
+  "sources": [
+    {
+      "title": "php-http/message-factory on Packagist",
+      "url": "https://packagist.org/packages/php-http/message-factory",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011134/https://packagist.org/packages/php-http/message-factory",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "php-http/message-factory Composer metadata",
+      "url": "https://repo.packagist.org/p2/php-http/message-factory.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206011131/https://repo.packagist.org/p2/php-http/message-factory.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

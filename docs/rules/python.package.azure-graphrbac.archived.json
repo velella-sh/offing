@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-graphrbac.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-graphrbac",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "azure-graphrbac is archived on PyPI",
+  "summary": "PyPI marks azure-graphrbac as archived: the project does not expect to be updated in the future.",
+  "deadline": "2024-10-31",
+  "sources": [
+    {
+      "title": "azure-graphrbac on PyPI",
+      "url": "https://pypi.org/project/azure-graphrbac/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195002id_/https://pypi.org/project/azure-graphrbac/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "azure-graphrbac project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/azure-graphrbac/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205195823id_/https://pypi.org/simple/azure-graphrbac/",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "Project status markers (PEP 792)",
+      "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

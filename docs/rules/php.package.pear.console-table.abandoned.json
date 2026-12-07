@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.pear.console-table.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/pear/console_table",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "pear/console_table is abandoned",
+  "summary": "Packagist marks pear/console_table as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "pear/console_table on Packagist",
+      "url": "https://packagist.org/packages/pear/console_table",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010534/https://packagist.org/packages/pear/console_table",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "pear/console_table Composer metadata",
+      "url": "https://repo.packagist.org/p2/pear/console_table.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206010557/https://repo.packagist.org/p2/pear/console_table.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

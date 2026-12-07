@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.segmentio.kafka.go.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/segmentio/kafka-go",
+  "affectedVersions": "vers:golang/>=v0.4.36|<=v0.4.37",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/segmentio/kafka-go versions retracted by its author",
+  "summary": "v0.4.36 through v0.4.37: no rationale in go.mod.",
+  "sources": [
+    {
+      "title": "github.com/segmentio/kafka-go v0.4.51 go.mod",
+      "url": "https://proxy.golang.org/github.com/segmentio/kafka-go/@v/v0.4.51.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/segmentio/kafka-go/2e0b3968aa51b16beb4e221876499a6ff816cd91/go.mod",
+      "archivedAt": "2026-04-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

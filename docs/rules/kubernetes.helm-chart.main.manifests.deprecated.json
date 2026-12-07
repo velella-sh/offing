@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.main.manifests.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/main/manifests",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "main/manifests Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (1.0.1) deprecated.",
+  "sources": [
+    {
+      "title": "main Helm chart index",
+      "url": "https://bedag.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/bedag/helm-charts/c7d1ad5cafb33ddbd181a5ebae0d7fccc0a9ddea/index.yaml",
+      "archivedAt": "2026-11-24"
+    },
+    {
+      "title": "main/manifests on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/main/manifests",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

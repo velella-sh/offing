@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.hoa.visitor.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/hoa/visitor",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "hoa/visitor is abandoned",
+  "summary": "Packagist marks hoa/visitor as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "hoa/visitor on Packagist",
+      "url": "https://packagist.org/packages/hoa/visitor",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206001917/https://packagist.org/packages/hoa/visitor",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "hoa/visitor Composer metadata",
+      "url": "https://repo.packagist.org/p2/hoa/visitor.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206001939/https://repo.packagist.org/p2/hoa/visitor.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

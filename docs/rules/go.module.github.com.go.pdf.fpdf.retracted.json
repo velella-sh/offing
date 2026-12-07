@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.go.pdf.fpdf.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/go-pdf/fpdf",
+  "affectedVersions": "vers:golang/v1.4.2|v1.4.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/go-pdf/fpdf versions retracted by its author",
+  "summary": "v1.4.3: v1.4.3 was tagged to retract v1.4.2. v1.4.2: v1.4.2 was imported from phpdave11/gofpdf by mistake..",
+  "sources": [
+    {
+      "title": "github.com/go-pdf/fpdf v0.9.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/go-pdf/fpdf/@v/v0.9.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/go-pdf/fpdf/504c6dd8cc916cd7f2097877efd52cae5f1d8b18/go.mod",
+      "archivedAt": "2023-09-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

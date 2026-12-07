@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.dawn-guard.f2666905d7cd.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Dawn.Guard",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.12.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Dawn.Guard is deprecated on NuGet",
+  "summary": "NuGet marks 14 listed stable version(s) of Dawn.Guard as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "Dawn.Guard NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/dawn.guard/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/dawn.guard.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

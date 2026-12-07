@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.twilio-aspnet-core.dd61b394e723.deprecated-5-8-3",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Twilio.AspNet.Core",
+  "affectedVersions": "vers:nuget/>=5.8.3|<=7.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Twilio.AspNet.Core is deprecated on NuGet",
+  "summary": "NuGet marks 11 listed stable version(s) of Twilio.AspNet.Core as deprecated (reasons: CriticalBugs, Other). The publisher's message: \"Previous versions contain bugs and vulnerabilities. See CHANGELOG.md for more details.\"",
+  "replacement": "Twilio.AspNet.Core",
+  "sources": [
+    {
+      "title": "Twilio.AspNet.Core NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/twilio.aspnet.core/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/twilio.aspnet.core.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

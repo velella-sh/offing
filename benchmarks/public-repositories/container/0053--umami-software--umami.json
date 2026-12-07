@@ -175,6 +175,26 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 43499eb4fd0b1d617f6f052174f1da6f21653892, package.json:109 reads `\"uuid\": \"^8.3.2\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 122,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 43499eb4fd0b1d617f6f052174f1da6f21653892, package.json:122 reads \"\\\"eslint\\\": \\\"^8.33.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.tar.major-0.deprecated",
+      "path": "package.json",
+      "line": 145,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/tar",
+        "note": "At 43499eb4fd0b1d617f6f052174f1da6f21653892, package.json:145 reads \"\\\"tar\\\": \\\"^6.1.2\\\",\". Ebb 0.2.2: tar majors 0–6 are deprecated."
+      }
     }
   ]
 }

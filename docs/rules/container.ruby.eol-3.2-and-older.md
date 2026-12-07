@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.ruby.eol-3.2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.ruby.eol-3.2-and-older.html"
 image: "/assets/og/container.ruby.eol-3.2-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.ruby.eol-3.2-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ These Ruby branches no longer receive security or bug fixes.
 | Date from the source | 2026-04-01 |
 | Replacement | A ruby image on a supported branch |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.ruby.eol-3.2-and-older` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
-- [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) (accessed 2026-11-28)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-05)
+- [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) (accessed 2026-12-05)
 
 ## Migration
 
@@ -98,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ruby image release lines 3.2 and older are end-of-life — dates, impact, migration",
       "description": "These Ruby branches no longer receive security or bug fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",

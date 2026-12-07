@@ -2325,6 +2325,86 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, .github/workflows/release-python-sdk.yml:29 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": "server/docker-compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, server/docker-compose.yml:3 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL image release line 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-16",
+      "path": "server/docker-compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, server/docker-compose.yml:3 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "sdk/csharp/tests/Agentspan.GoogleADK.Tests/Agentspan.GoogleADK.Tests.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.GoogleADK.Tests/Agentspan.GoogleADK.Tests.csproj:10 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "sdk/csharp/tests/Agentspan.OpenAI.Tests/Agentspan.OpenAI.Tests.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.OpenAI.Tests/Agentspan.OpenAI.Tests.csproj:10 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "sdk/csharp/tests/Agentspan.SemanticKernel.Tests/Agentspan.SemanticKernel.Tests.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Agentspan.SemanticKernel.Tests/Agentspan.SemanticKernel.Tests.csproj:11 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "sdk/csharp/tests/AgentspanE2eTests/AgentspanE2eTests.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/AgentspanE2eTests/AgentspanE2eTests.csproj:10 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.xunit.deprecated",
+      "path": "sdk/csharp/tests/Conductor.AI.Tests/Conductor.AI.Tests.csproj",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.nuget.org/packages/xunit",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, sdk/csharp/tests/Conductor.AI.Tests/Conductor.AI.Tests.csproj:10 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.9.3\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
+      }
+    },
+    {
+      "ruleId": "python.package.mkdocs-material.deprecated",
+      "path": "requirements-docs.txt",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/mkdocs-material/json",
+        "note": "At 9efab45f45b820d3811e02bc3590e5669d74d097, requirements-docs.txt:2 reads \"mkdocs-material==9.6.14\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
+      }
     }
   ]
 }

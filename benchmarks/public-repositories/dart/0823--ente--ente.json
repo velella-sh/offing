@@ -193,6 +193,36 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, .github/workflows/web-lint.yml:22 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-15",
+      "path": "server/compose.yaml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, server/compose.yaml:32 reads \"image: postgres:15\". Ebb 0.2.2: PostgreSQL image release line 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-15",
+      "path": "server/config/compose.yaml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, server/config/compose.yaml:24 reads \"image: postgres:15-trixie\". Ebb 0.2.2: PostgreSQL image release line 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
+    },
+    {
+      "ruleId": "go.module.github.com.aws.aws.sdk.go.deprecated",
+      "path": "server/go.mod",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+        "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, server/go.mod:12 reads \"github.com/aws/aws-sdk-go v1.34.13\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
+      }
     }
   ]
 }

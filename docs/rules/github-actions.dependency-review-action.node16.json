@@ -14,17 +14,23 @@
     {
       "title": "End of life for Actions Node16",
       "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "archivedAt": "2026-02-13"
     },
     {
       "title": "actions/dependency-review-action v3 action.yml",
       "url": "https://github.com/actions/dependency-review-action/blob/v3/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/dependency-review-action/cc4f6536e38d1126c5e3b0683d469a14f23bfea4/action.yml",
+      "archivedAt": "2024-01-04"
     },
     {
       "title": "actions/dependency-review-action v5 action.yml",
       "url": "https://github.com/actions/dependency-review-action/blob/v5/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/dependency-review-action/bbc44d14a204704ccc493733616cd1e93a0321ec/action.yml",
+      "archivedAt": "2026-11-17"
     }
   ],
   "provenance": {

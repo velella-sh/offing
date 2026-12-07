@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.clipperhouse.uax29.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/clipperhouse/uax29/v2",
+  "affectedVersions": "vers:golang/v2.1.0|v2.1.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/clipperhouse/uax29/v2 versions retracted by its author",
+  "summary": "v2.1.0: Surprising allocations in this release, do not use.. v2.1.1: This release was effectively identical to v2.0.1, and only exists to revert the regression introduced in v2.1.0..",
+  "sources": [
+    {
+      "title": "github.com/clipperhouse/uax29/v2 v2.7.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/clipperhouse/uax29/v2/@v/v2.7.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/clipperhouse/uax29/b03477d1fbba89df95a6b55da0a222b2e2228610/go.mod",
+      "archivedAt": "2026-02-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

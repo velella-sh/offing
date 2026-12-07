@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.simplesamlphp.simplesamlphp-module-authfacebook.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/simplesamlphp/simplesamlphp-module-authfacebook",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "simplesamlphp/simplesamlphp-module-authfacebook is abandoned",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-authfacebook as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "simplesamlphp/simplesamlphp-module-authfacebook on Packagist",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authfacebook",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260213080726/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authfacebook",
+      "archivedAt": "2026-02-13"
+    },
+    {
+      "title": "simplesamlphp/simplesamlphp-module-authfacebook Composer metadata",
+      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-authfacebook.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.fake.deprecated-5-16-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/FAKE",
+  "affectedVersions": "vers:nuget/5.16.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "FAKE is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of FAKE as deprecated (reasons: Legacy). The publisher's message: \"Please use local or global tools and follow the migration guide https://fake.build/guide/fake-migrate-to-fake-5.html\"",
+  "replacement": "fake-cli",
+  "sources": [
+    {
+      "title": "FAKE NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.64.13/5.16.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/fake.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

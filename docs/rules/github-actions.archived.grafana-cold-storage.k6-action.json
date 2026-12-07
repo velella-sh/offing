@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.grafana-cold-storage.k6-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/grafana-cold-storage/k6-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "grafana-cold-storage/k6-action is archived",
+  "summary": "The owner archived the GitHub Action repository grafana-cold-storage/k6-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: grafana-cold-storage/k6-action",
+      "url": "https://github.com/grafana-cold-storage/k6-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261104195547/https://github.com/grafana-cold-storage/k6-action",
+      "archivedAt": "2026-11-04"
+    },
+    {
+      "title": "GitHub archived flag: grafana-cold-storage/k6-action",
+      "url": "https://api.github.com/repos/grafana-cold-storage/k6-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

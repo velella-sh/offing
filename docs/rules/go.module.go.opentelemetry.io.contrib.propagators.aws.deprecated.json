@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.contrib.propagators.aws.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/contrib/propagators/aws is deprecated",
+  "summary": "The latest go.opentelemetry.io/contrib/propagators/aws module declares: \"This module is no longer supported.\"",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/contrib/propagators/aws v1.48.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/contrib/propagators/aws/@v/v1.48.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go-contrib/185cae79f4b9c1b1335550686f802682b53c34e2/propagators/aws/go.mod",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.goobook.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.goobook.eol.html"
 image: "/assets/og/python.package.goobook.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.goobook.eol.json"
 ---
 
@@ -33,13 +33,13 @@ The maintainer states that the project is no longer maintained.
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by arminazimi |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.goobook.eol` |
 
 ## Sources
 
-- [goobook maintenance notice](https://pypi.org/project/goobook/) (accessed 2026-10-16)
+- [goobook maintenance notice](https://pypi.org/project/goobook/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "goobook is no longer maintained — dates, impact, migration",
       "description": "The maintainer states that the project is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

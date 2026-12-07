@@ -57,6 +57,26 @@
         "kind": "maintainer-review",
         "note": "Read android_splash_screen/android/app/build.gradle:43 at the pinned commit: `targetSdkVersion 34`. This literal inside the Android Gradle block is below the Google Play target API floor for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "add_to_app/plugin/android_using_plugin/app/build.gradle",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 9df2cac15cc3d28a51aace018ad822387d30ac72, add_to_app/plugin/android_using_plugin/app/build.gradle:10 reads \"targetSdk 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "add_to_app/prebuilt_module/android_using_prebuilt_module/app/build.gradle",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 9df2cac15cc3d28a51aace018ad822387d30ac72, add_to_app/prebuilt_module/android_using_prebuilt_module/app/build.gradle:10 reads \"targetSdkVersion 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
     }
   ]
 }

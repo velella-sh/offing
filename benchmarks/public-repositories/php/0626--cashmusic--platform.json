@@ -30,6 +30,66 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:2549 at this commit: `\"version\": \"v5.4.8\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.container-interop.container-interop.abandoned",
+      "path": "composer.lock",
+      "line": 201,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/container-interop/container-interop",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:201 reads \"\\\"version\\\": \\\"1.2.0\\\",\". Ebb 0.2.2: container-interop/container-interop is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 232,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:232 reads \"\\\"version\\\": \\\"v1.4.0\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.doctrine.common.abandoned",
+      "path": "composer.lock",
+      "line": 437,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/common",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:437 reads \"\\\"version\\\": \\\"v2.7.2\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 2666,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:2666 reads \"\\\"version\\\": \\\"v3.2.8\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-code.abandoned",
+      "path": "composer.lock",
+      "line": 2837,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-code",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:2837 reads \"\\\"version\\\": \\\"3.1.0\\\",\". Ebb 0.2.2: zendframework/zend-code is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-eventmanager.abandoned",
+      "path": "composer.lock",
+      "line": 2890,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-eventmanager",
+        "note": "At 4ebdf961d1d17850f166ab2864de7017abf169fc, composer.lock:2890 reads \"\\\"version\\\": \\\"3.1.0\\\",\". Ebb 0.2.2: zendframework/zend-eventmanager is abandoned."
+      }
     }
   ]
 }

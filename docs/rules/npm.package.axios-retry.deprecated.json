@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.axios-retry.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/axios-retry",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "axios-retry is deprecated",
+  "summary": "axios-retry is no longer maintained. See https://github.com/softonic/axios-retry for alternatives.",
+  "sources": [
+    {
+      "title": "axios-retry on npm",
+      "url": "https://www.npmjs.com/package/axios-retry",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250912091958/https://www.npmjs.com/package/axios-retry",
+      "archivedAt": "2025-09-12"
+    },
+    {
+      "title": "axios-retry registry metadata",
+      "url": "https://registry.npmjs.org/axios-retry",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317103521/https://registry.npmjs.org/axios-retry",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

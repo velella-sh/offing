@@ -800,6 +800,26 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 52dd6cfb986208bcb8a88cd13a6070b9ba3aad13, .github/workflows/release-node.yaml:455 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 52dd6cfb986208bcb8a88cd13a6070b9ba3aad13, package.json:80 reads \"\\\"eslint\\\": \\\"^8.52.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.glob.major-1.deprecated",
+      "path": "projects/vite-plugin-typst/package.json",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/glob",
+        "note": "At 52dd6cfb986208bcb8a88cd13a6070b9ba3aad13, projects/vite-plugin-typst/package.json:29 reads \"\\\"glob\\\": \\\"^10.4.5\\\",\". Ebb 0.2.2: glob majors 1–11 are deprecated."
+      }
     }
   ]
 }

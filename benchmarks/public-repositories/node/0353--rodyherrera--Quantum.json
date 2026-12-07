@@ -3,5 +3,46 @@
   "commit": "f9e3af6cf2ab2508339076beec1fca47a2def031",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "docker-compose.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At f9e3af6cf2ab2508339076beec1fca47a2def031, docker-compose.yml:82 reads \"image: postgres:18-alpine\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-18",
+      "path": "packages/api/docker-compose.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At f9e3af6cf2ab2508339076beec1fca47a2def031, packages/api/docker-compose.yml:5 reads \"image: postgres:18-alpine\". Ebb 0.2.2: PostgreSQL image release line 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": "docker-compose.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At f9e3af6cf2ab2508339076beec1fca47a2def031, docker-compose.yml:82 reads \"image: postgres:18-alpine\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-18",
+      "path": "packages/api/docker-compose.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At f9e3af6cf2ab2508339076beec1fca47a2def031, packages/api/docker-compose.yml:5 reads \"image: postgres:18-alpine\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
+      }
+    }
+  ]
 }

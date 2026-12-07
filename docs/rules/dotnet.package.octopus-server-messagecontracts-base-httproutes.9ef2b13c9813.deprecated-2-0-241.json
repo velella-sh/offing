@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2-0-241",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Octopus.Server.MessageContracts.Base.HttpRoutes",
+  "affectedVersions": "vers:nuget/>=2.0.241|<=2024.4.7364",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Octopus.Server.MessageContracts.Base.HttpRoutes is deprecated on NuGet",
+  "summary": "NuGet marks 11254 listed stable version(s) of Octopus.Server.MessageContracts.Base.HttpRoutes as deprecated (reasons: Legacy). The publisher's message: \"This package has been folded into Octopus.Server.MessageContracts\"",
+  "replacement": "Octopus.Server.MessageContracts",
+  "sources": [
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2.0.241/2023.1.3118.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.3230/2023.1.3997.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.4050/2023.1.4817.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.4818/2023.1.5125.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.5127/2023.1.5373.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.5379/2023.1.6240.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.6257/2023.1.6794.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.6801/2023.1.7301.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.7315/2023.1.7716.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.7717/2023.1.8145.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.8150/2023.1.8485.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.8507/2023.1.8911.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.8912/2023.1.9309.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.9319/2023.1.9757.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.9760/2023.1.9955.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.9956/2023.1.10065.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.10066/2023.1.10159.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.10160/2023.1.10283.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.10284/2023.1.10407.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.10412/2023.1.10741.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.10742/2023.1.11048.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.11049/2023.1.11173.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.11177/2023.1.11400.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.11401/2023.1.11628.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.1.11635/2023.2.614.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.629/2023.2.1322.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.1339/2023.2.1788.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.1809/2023.2.2235.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.2238/2023.2.2691.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.2702/2023.2.3234.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.3236/2023.2.3724.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.3732/2023.2.4248.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.4253/2023.2.4666.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.4670/2023.2.4874.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.4875/2023.2.5812.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.5814/2023.2.7041.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.7076/2023.2.9293.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.9299/2023.2.9706.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.9707/2023.2.10019.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.10023/2023.2.10265.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.10268/2023.2.10752.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.10753/2023.2.11467.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.11470/2023.2.11565.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.11570/2023.2.11707.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.11708/2023.2.11882.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.11883/2023.2.12075.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.12206/2023.2.12415.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.12416/2023.2.12590.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.12591/2023.2.12745.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.12746/2023.2.12926.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.12928/2023.2.13190.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.13224/2023.2.13396.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.2.13398/2023.3.63.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.67/2023.3.987.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.1000/2023.3.1494.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.1510/2023.3.2252.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.2255/2023.3.3531.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.3590/2023.3.4301.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.4311/2023.3.5052.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.5054/2023.3.5886.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.5888/2023.3.7150.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.7187/2023.3.7820.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.7821/2023.3.8418.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.8419/2023.3.9064.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.9067/2023.3.9782.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.9783/2023.3.10294.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.10299/2023.3.11172.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.11182/2023.3.11994.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.12001/2023.3.12490.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.12492/2023.3.12701.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.12704/2023.3.12901.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.12902/2023.3.13081.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.13091/2023.3.13300.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.3.13301/2023.4.151.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.154/2023.4.398.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.402/2023.4.909.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.917/2023.4.1840.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.1842/2023.4.2322.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.2331/2023.4.3064.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.3072/2023.4.3601.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.3612/2023.4.4198.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.4208/2023.4.4666.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.4671/2023.4.5337.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.5340/2023.4.6072.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.6087/2023.4.6656.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.6665/2023.4.7146.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.7157/2023.4.7812.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.7818/2023.4.8103.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.8105/2023.4.8315.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.8317/2023.4.8558.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2023.4.8559/2024.1.360.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.372/2024.1.699.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.705/2024.1.1292.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.1294/2024.1.1889.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.1891/2024.1.2331.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.2344/2024.1.2962.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.2970/2024.1.3720.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.3722/2024.1.4337.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.4350/2024.1.4841.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.4853/2024.1.5367.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.5372/2024.1.6784.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.6796/2024.1.7491.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.7518/2024.1.8172.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.8173/2024.1.8729.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.8730/2024.1.9299.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.9303/2024.1.9863.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.9876/2024.1.10600.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.10605/2024.1.11563.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.11566/2024.1.11748.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.11749/2024.1.11854.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.11856/2024.1.11943.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.11944/2024.1.12044.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12045/2024.1.12151.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12152/2024.1.12342.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12367/2024.1.12554.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12555/2024.1.12645.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12647/2024.1.12732.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12733/2024.1.12906.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.1.12912/2024.2.221.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.232/2024.2.787.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.816/2024.2.1487.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.1490/2024.2.1964.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.1971/2024.2.2468.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.2469/2024.2.2837.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.2843/2024.2.3368.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.3372/2024.2.3925.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.3927/2024.2.4622.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.4636/2024.2.6065.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.6073/2024.2.6676.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.6677/2024.2.7205.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.7207/2024.2.7957.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.7973/2024.2.8444.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.8446/2024.2.8930.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.8932/2024.2.9249.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.9252/2024.2.9427.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.9435/2024.2.9573.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.2.9574/2024.3.208.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.223/2024.3.901.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.907/2024.3.1259.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.1284/2024.3.1833.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.1838/2024.3.2161.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.2173/2024.3.2590.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.2591/2024.3.2944.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.2945/2024.3.3312.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.3313/2024.3.3635.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.3636/2024.3.4000.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.4008/2024.3.4412.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.4413/2024.3.4791.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.4797/2024.3.5155.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.5156/2024.3.5661.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.5682/2024.3.6302.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.6304/2024.3.6822.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.6838/2024.3.7626.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.7634/2024.3.8490.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.8503/2024.3.9259.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.9260/2024.3.9939.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.9952/2024.3.10757.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.10768/2024.3.12097.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.12153/2024.3.12841.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.12848/2024.3.12994.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.12997/2024.3.13124.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.13127/2024.3.13221.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.3.13222/2024.4.624.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.633/2024.4.1402.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.1408/2024.4.1965.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.1980/2024.4.2442.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.2473/2024.4.2997.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.3007/2024.4.3550.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.3553/2024.4.4183.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.4194/2024.4.4777.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.4789/2024.4.5736.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.5757/2024.4.6472.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.6490/2024.4.6990.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.6994/2024.4.7132.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.7137/2024.4.7261.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    },
+    {
+      "title": "Octopus.Server.MessageContracts.Base.HttpRoutes NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/octopus.server.messagecontracts.base.httproutes/page/2024.4.7263/2025.1.51.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/octopus.server.messagecontracts.base.httproutes.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

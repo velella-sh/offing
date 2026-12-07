@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.graphql-ws.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/graphql-ws",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "graphql-ws majors 0 are deprecated",
+  "summary": "This package has a new owner and has completely changed as of v1! Please go to https://github.com/enisdenjo/graphql-ws for more info.",
+  "sources": [
+    {
+      "title": "graphql-ws on npm",
+      "url": "https://www.npmjs.com/package/graphql-ws",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250902084906/https://www.npmjs.com/package/graphql-ws",
+      "archivedAt": "2025-09-02"
+    },
+    {
+      "title": "graphql-ws registry metadata",
+      "url": "https://registry.npmjs.org/graphql-ws",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

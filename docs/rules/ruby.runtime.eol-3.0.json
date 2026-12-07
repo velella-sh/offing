@@ -14,14 +14,21 @@
     {
       "title": "Ruby maintenance branches",
       "url": "https://www.ruby-lang.org/en/downloads/branches/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261018000000/https://www.ruby-lang.org/en/downloads/branches/",
-      "archivedAt": "2026-10-18"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+      "archivedAt": "2026-11-18"
+    },
+    {
+      "title": "Ruby 3.0.7 release announcement",
+      "url": "https://www.ruby-lang.org/en/news/2024/04/23/ruby-3-0-7-released/",
+      "archiveUrl": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/bf6433c07cbc9fe85bbf71208238b0c110e807ea/en/news/_posts/2024-04-23-ruby-3-0-7-released.md",
+      "archivedAt": "2024-04-30",
+      "accessedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-18",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

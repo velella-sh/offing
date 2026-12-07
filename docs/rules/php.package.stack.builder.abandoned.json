@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.stack.builder.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/stack/builder",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "stack/builder is abandoned",
+  "summary": "Packagist marks stack/builder as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "stack/builder on Packagist",
+      "url": "https://packagist.org/packages/stack/builder",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260414220919/https://packagist.org/packages/stack/builder",
+      "archivedAt": "2026-04-14"
+    },
+    {
+      "title": "stack/builder Composer metadata",
+      "url": "https://repo.packagist.org/p2/stack/builder.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

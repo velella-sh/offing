@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-class-static-block.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-class-static-block",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-class-static-block is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-static-block instead.",
+  "replacement": "@babel/plugin-transform-class-static-block",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-class-static-block on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-static-block",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250810175417/https://www.npmjs.com/package/@babel/plugin-proposal-class-static-block",
+      "archivedAt": "2025-08-10"
+    },
+    {
+      "title": "@babel/plugin-proposal-class-static-block registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-class-static-block",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

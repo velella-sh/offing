@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.redis.end-of-life-6.0.html"
 canonical_url: "https://velella.sh/offing/rules/database.redis.end-of-life-6.0.html"
 image: "/assets/og/database.redis.end-of-life-6.0.svg"
-review_date: "2026-11-11"
-last_modified_at: "2026-11-11"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/database.redis.end-of-life-6.0.json"
 ---
 
@@ -33,13 +33,13 @@ Redis 6.0 reached end of life on 2022-05-31 and no longer receives fixes from th
 | Affected versions | `vers:semver/>=6.0.0\|<6.1.0` |
 | Date from the source | 2022-05-31 |
 | Evidence last seen | 2026-11-10 |
-| Reviewed | 2026-11-11 by arminazimi, drafted by the `database-2` importer |
-| Review due | 2027-02-09 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `database-2` importer |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `database.redis.end-of-life-6.0` |
 
 ## Sources
 
-- [Redis support policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-11-10)
+- [Redis support policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-06)
 - [endoflife.date (index; the vendor page above is the evidence)](https://endoflife.date/redis) (accessed 2026-11-10)
 - [Redis 7.0 release notes](https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES) (accessed 2026-11-11)
 
@@ -75,18 +75,26 @@ The `database` detector. See [Detectors](../DETECTORS.md) and [Compatibility](..
 ### Other versions of this product
 
 - [Redis 5.0 is end-of-life](database.redis.end-of-life-5.0.html)
+- [Redis 6.2 reaches end of life on 2027-04-01](database.redis.end-of-life-6.2.html)
 - [Redis 7.0 is end-of-life](database.redis.end-of-life-7.0.html)
+- [Redis 7.2 reaches end of life on 2029-12-01](database.redis.end-of-life-7.2.html)
+- [Redis 7.4 reaches end of life on 2029-12-01](database.redis.end-of-life-7.4.html)
+- [Redis 8.0 is end-of-life](database.redis.end-of-life-8.0.html)
+- [Redis 8.2 reaches end of life on 2030-09-01](database.redis.end-of-life-8.2.html)
+- [Redis 8.4 is end-of-life](database.redis.end-of-life-8.4.html)
+- [Redis 8.6 is end-of-life](database.redis.end-of-life-8.6.html)
+- [Redis 8.8 reaches end of life on 2027-01-29](database.redis.end-of-life-8.8.html)
 
 ### Same ecosystem
 
+- [Aurora PostgreSQL 15.10 Extended Support end](database.aurora-15-extended.html)
+- [Aurora PostgreSQL 15 standard support boundary](database.aurora-15-standard.html)
 - [Aurora MySQL version 1 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.6.html)
 - [Aurora MySQL version 2 is past end of standard support](database.aws-aurora-mysql.end-of-support-5.7.html)
 - [Aurora PostgreSQL 11 is past end of standard support](database.aws-aurora-postgresql.end-of-support-11.html)
 - [Aurora PostgreSQL 12 is past end of standard support](database.aws-aurora-postgresql.end-of-support-12.html)
 - [Aurora PostgreSQL 13 is past end of standard support](database.aws-aurora-postgresql.end-of-support-13.html)
 - [Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28](database.aws-aurora-postgresql.scheduled-end-of-support-14.html)
-- [ElastiCache for Redis OSS 4 is past end of standard support](database.aws-elasticache-redis.end-of-support-4.html)
-- [ElastiCache for Redis OSS 5 is past end of standard support](database.aws-elasticache-redis.end-of-support-5.html)
 
 
 ## Data
@@ -105,7 +113,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Redis 6.0 is end-of-life — dates, impact, migration",
       "description": "Redis 6.0 reached end of life on 2022-05-31 and no longer receives fixes from the vendor.",
       "inLanguage": "en",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "database",

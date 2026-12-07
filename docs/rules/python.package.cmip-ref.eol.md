@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.cmip-ref.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.cmip-ref.eol.html"
 image: "/assets/og/python.package.cmip-ref.eol.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.cmip-ref.eol.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainers state that cmip_ref is deprecated, no longer maintained, and ren
 | Date from the source | The source gives no day |
 | Replacement | climate-ref |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.cmip-ref.eol` |
 
 ## Sources
 
-- [cmip_ref rename and maintenance notice](https://pypi.org/project/cmip-ref/) (accessed 2026-10-16)
+- [cmip_ref rename and maintenance notice](https://pypi.org/project/cmip-ref/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "cmip_ref was renamed and is no longer maintained — dates, impact, migration",
       "description": "The maintainers state that cmip_ref is deprecated, no longer maintained, and renamed to climate-ref.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "python",

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.bitnami.prestashop.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/bitnami/prestashop",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bitnami/prestashop Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (22.0.5) deprecated.",
+  "sources": [
+    {
+      "title": "bitnami Helm chart index",
+      "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "bitnami/prestashop on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/bitnami/prestashop",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261003044409id_/https://artifacthub.io/packages/helm/bitnami/prestashop",
+      "archivedAt": "2026-10-03"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

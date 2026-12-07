@@ -14,22 +14,30 @@
     {
       "title": "End of life for Actions Node16",
       "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "archivedAt": "2026-02-13"
     },
     {
       "title": "actions/publish-action v0.2.0 action manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.2.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/8bee35f27a4e7e9947706c00bee2badc69dd6585/action.yml",
+      "archivedAt": "2022-02-24"
     },
     {
       "title": "actions/publish-action v0.2.2 action manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.2.2/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/dca2315f75060c81e52b00dfc86b660107013642/action.yml",
+      "archivedAt": "2023-01-09"
     },
     {
       "title": "actions/publish-action v0.3.0 action manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.3.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/f784495ce78a41bac4ed7e34a73f0034015764bb/action.yml",
+      "archivedAt": "2023-12-07"
     },
     {
       "title": "actions/publish-action v0.4.0 release",
@@ -39,7 +47,9 @@
     {
       "title": "actions/publish-action v0.4.0 runtime manifest",
       "url": "https://github.com/actions/publish-action/blob/v0.4.0/action.yml",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-11-28",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/publish-action/23f4c6f12633a2da8f44938b71fde9afec138fb4/action.yml",
+      "archivedAt": "2025-09-03"
     }
   ],
   "provenance": {

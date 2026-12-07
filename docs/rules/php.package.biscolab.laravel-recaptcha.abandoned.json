@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.biscolab.laravel-recaptcha.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/biscolab/laravel-recaptcha",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "biscolab/laravel-recaptcha is abandoned",
+  "summary": "Packagist marks biscolab/laravel-recaptcha as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "biscolab/laravel-recaptcha on Packagist",
+      "url": "https://packagist.org/packages/biscolab/laravel-recaptcha",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234109/https://packagist.org/packages/biscolab/laravel-recaptcha",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "biscolab/laravel-recaptcha Composer metadata",
+      "url": "https://repo.packagist.org/p2/biscolab/laravel-recaptcha.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234132/https://repo.packagist.org/p2/biscolab/laravel-recaptcha.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -300,6 +300,26 @@
         "kind": "maintainer-review",
         "note": "Read chapter6/gcp/terraform/outputs.tf:2 at this commit: `value = \"${google_compute_instance.bastion.network_interface.0.access_config.0.nat_ip }\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+      "path": "chapter9/anchore/docker-compose.yml",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At e3264e037fd0152f5a2dd95b8d9acb112d5faf1b, chapter9/anchore/docker-compose.yml:93 reads \"image: \\\"postgres:9\\\"\". Ebb 0.2.2: PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life (deadline 2021-11-11)."
+      }
+    },
+    {
+      "ruleId": "go.module.go.mongodb.org.mongo.driver.deprecated",
+      "path": "chapter7/microservices/movies-parser/go.mod",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+        "note": "At e3264e037fd0152f5a2dd95b8d9acb112d5faf1b, chapter7/microservices/movies-parser/go.mod:10 reads \"go.mongodb.org/mongo-driver v1.5.1\". Ebb 0.2.2: go.mongodb.org/mongo-driver is deprecated."
+      }
     }
   ]
 }

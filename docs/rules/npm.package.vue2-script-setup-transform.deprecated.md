@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.vue2-script-setup-transform.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.vue2-script-setup-transform.deprecated.html"
 image: "/assets/og/npm.package.vue2-script-setup-transform.deprecated.svg"
-review_date: "2026-10-19"
-last_modified_at: "2026-10-19"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/npm.package.vue2-script-setup-transform.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ npm marks vue2-script-setup-transform as deprecated: "renamed to `unplugin-vue2-
 | Date from the source | The source gives no day |
 | Replacement | unplugin-vue2-script-setup |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-10-19 by arminazimi, drafted by the `npm-deprecated` importer |
-| Review due | 2027-10-19 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `npm.package.vue2-script-setup-transform.deprecated` |
 
 ## Sources
 
-- [vue2-script-setup-transform on npm](https://www.npmjs.com/package/vue2-script-setup-transform) (accessed 2026-10-19)
-- [vue2-script-setup-transform registry metadata](https://registry.npmjs.org/vue2-script-setup-transform/latest) (accessed 2026-10-19)
+- [vue2-script-setup-transform on npm](https://www.npmjs.com/package/vue2-script-setup-transform) (accessed 2026-12-06)
+- [vue2-script-setup-transform registry metadata](https://registry.npmjs.org/vue2-script-setup-transform/latest) (accessed 2026-12-06)
 
 ## Migration
 
@@ -73,8 +73,8 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 - [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [babel-eslint is deprecated](npm.package.babel-eslint.deprecated.html)
+- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
+- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -93,7 +93,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "vue2-script-setup-transform is deprecated — dates, impact, migration",
       "description": "npm marks vue2-script-setup-transform as deprecated: \"renamed to `unplugin-vue2-script-setup`, see https://github.com/antfu/unplugin-vue2-script-setup/releases/tag/v0.4.0\"",
       "inLanguage": "en",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "npm",

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel.vet.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel/vet",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laravel/vet is abandoned",
+  "summary": "Packagist marks laravel/vet as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "laravel/vet on Packagist",
+      "url": "https://packagist.org/packages/laravel/vet",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206004010/https://packagist.org/packages/laravel/vet",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "laravel/vet Composer metadata",
+      "url": "https://repo.packagist.org/p2/laravel/vet.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206003949/https://repo.packagist.org/p2/laravel/vet.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

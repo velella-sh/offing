@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-11-4",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Azure.Identity",
+  "affectedVersions": "vers:nuget/>=1.11.4|<=1.17.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Azure.Identity is deprecated on NuGet",
+  "summary": "NuGet marks 12 listed stable version(s) of Azure.Identity as deprecated (reasons: Other). The publisher's message: \"This version takes a dependency on a deprecated version of MSAL .NET (Microsoft.Identity.Client).\"",
+  "sources": [
+    {
+      "title": "Azure.Identity NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/azure.identity.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -14,18 +14,29 @@
     {
       "title": "End of life for Actions Node16",
       "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "archivedAt": "2026-02-13"
     },
     {
       "title": "actions/delete-package-versions v4 action.yml",
       "url": "https://github.com/actions/delete-package-versions/blob/v4/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/delete-package-versions/0d39a63126868f5eefaa47169615edd3c0f61e20/action.yml",
+      "archivedAt": "2023-03-09"
+    },
+    {
+      "title": "actions/delete-package-versions v5.0.0 action.yml (runs.using: node20)",
+      "url": "https://raw.githubusercontent.com/actions/delete-package-versions/v5.0.0/action.yml",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/actions/delete-package-versions/e5bc658cc4c965c472efe991f8beea3981499c55/action.yml",
+      "archivedAt": "2026-12-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-11-15",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.graphql.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/graphql",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "graphql majors 0 are deprecated",
+  "summary": "No longer supported; please update to a newer version. Details: https://github.com/graphql/graphql-js#version-support",
+  "sources": [
+    {
+      "title": "graphql on npm",
+      "url": "https://www.npmjs.com/package/graphql",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251206072418/https://www.npmjs.com/package/graphql",
+      "archivedAt": "2025-12-06"
+    },
+    {
+      "title": "graphql registry metadata",
+      "url": "https://registry.npmjs.org/graphql",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260310134411/https://registry.npmjs.org/graphql",
+      "archivedAt": "2026-03-10"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -30,6 +30,17 @@ export interface MatchedPackageRule {
   via?: string[];
 }
 
+/** Express exact exclusions as disjoint intervals so each exclusion adds only one range. */
+function allowedIntervals(excluded: string[]): string[] {
+  const intervals: string[] = [];
+  let lower = "";
+  for (const version of [...new Set(excluded)].sort(semver.compare)) {
+    intervals.push(`${lower}<${version}`);
+    lower = `>${version} `;
+  }
+  return [...intervals, lower.trimEnd()];
+}
+
 function declaredVersionsAffected(vers: string, declared: string): boolean {
   const parsed = parseVers(vers);
   if (parsed.all) return true;
@@ -45,11 +56,16 @@ function declaredVersionsAffected(vers: string, declared: string): boolean {
       if (next) index++;
     }
   }
-  let ranges = alternatives.length === 0 && bounds.length === 0 ? ["*"] : alternatives;
-  for (const excluded of parsed.constraints.filter((item) => item.comparator === "!=")) {
-    ranges = ranges.flatMap((range) => [`${range} <${excluded.version}`, `${range} >${excluded.version}`]);
-  }
-  return ranges.some((range) => semver.intersects(declared, range));
+  const ranges = alternatives.length === 0 && bounds.length === 0 ? ["*"] : alternatives;
+  const excluded = parsed.constraints.filter(({ comparator }) => comparator === "!=").map(({ version }) => version);
+  if (excluded.length === 0) return ranges.some((range) => semver.intersects(declared, range));
+  const intervals = allowedIntervals(excluded);
+  const declaredAlternatives = declared.split("||");
+  return declaredAlternatives.some((requested) =>
+    ranges.some((range) =>
+      intervals.some((interval) => semver.minVersion(`${requested} ${range} ${interval}`) !== null),
+    ),
+  );
 }
 
 export async function loadPackageRules(): Promise<readonly PackageRule[]> {

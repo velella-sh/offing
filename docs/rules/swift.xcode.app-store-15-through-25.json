@@ -7,21 +7,28 @@
   "event": "end-of-support",
   "severity": "high",
   "title": "Xcode 15 through 25 are not accepted for App Store uploads",
-  "summary": "Since April 28, 2026. Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26.",
+  "summary": "App Store Connect required Xcode 16 or later from April 24, 2025 and requires Xcode 26 or later with the applicable platform SDK from April 28, 2026.",
   "replacement": "Xcode 26 or later",
   "deadline": "2026-04-28",
   "sources": [
     {
       "title": "SDK minimum requirements — App Store upcoming requirements (Xcode 26)",
       "url": "https://developer.apple.com/news/upcoming-requirements/?id=04282026a",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://developer.apple.com/news/upcoming-requirements/?id=04282026a",
-      "archivedAt": "2026-10-19"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261008141903/https://developer.apple.com/news/upcoming-requirements/?id=04282026a",
+      "archivedAt": "2026-10-08"
+    },
+    {
+      "title": "Get ready with the latest beta releases — Xcode 16 App Store submission requirement",
+      "url": "https://developer.apple.com/news/?id=9s0rgdy9",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261003174433/https://developer.apple.com/news/?id=9s0rgdy9",
+      "archivedAt": "2026-10-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

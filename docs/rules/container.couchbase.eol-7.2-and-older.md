@@ -1,18 +1,18 @@
 ---
 title: "Couchbase Server image release lines 7.2 and older are end-of-life — dates, impact, migration"
-description: "These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027)."
+description: "These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule."
 layout: doc
 permalink: "/rules/container.couchbase.eol-7.2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.couchbase.eol-7.2-and-older.html"
 image: "/assets/og/container.couchbase.eol-7.2-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.couchbase.eol-7.2-and-older.json"
 ---
 
 # Couchbase Server image release lines 7.2 and older are end-of-life
 
-**End of life** as of 2026-07-31. Replacement: A couchbase image on a supported release line. Source: [Couchbase software lifecycle schedules](https://www.couchbase.com/support-policy/EOL/).
+**End of life** as of 2026-08-01. Replacement: A couchbase image on a supported release line. Source: [Couchbase Software Lifecycle Schedules](https://www.couchbase.com/support-policy/EOL/).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:docker/library/couchbase
 ```
 
-These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027).
+These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,16 @@ These Couchbase Server release lines are past their end-of-life date in the vend
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/couchbase` |
 | Affected versions | `vers:semver/<7.6.0` |
-| Date from the source | 2026-07-31 |
+| Date from the source | 2026-08-01 |
 | Replacement | A couchbase image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.couchbase.eol-7.2-and-older` |
 
 ## Sources
 
-- [Couchbase software lifecycle schedules](https://www.couchbase.com/support-policy/EOL/) (accessed 2026-11-28)
+- [Couchbase Software Lifecycle Schedules](https://www.couchbase.com/support-policy/EOL/) (accessed 2026-12-05)
 - [Couchbase enterprise software support policy](https://www.couchbase.com/support-policy/enterprise-software/) (accessed 2026-11-28)
 - [Docker Official Image tags for couchbase](https://github.com/docker-library/official-images/blob/master/library/couchbase) (accessed 2026-11-28)
 
@@ -76,7 +76,7 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 - [Apache CouchDB image release lines 3.3 and older are end-of-life](container.couchdb.eol-3.3-and-older.html)
 - [Debian image release lines 11 and older are end-of-life](container.debian.eol-11-and-older.html)
 - [Debian 12 image long-term support ends on June 30, 2028](container.debian.eol-12.html)
-- [Debian image release line 10 Extended Long Term Support ends on 2029-06-30](container.debian.extended-support-10.html)
+- [Debian 13 image long-term support ends on 2030-06-30](container.debian.eol-13.html)
 
 
 ## Data
@@ -93,9 +93,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.couchbase.eol-7.2-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.couchbase.eol-7.2-and-older.html",
       "headline": "Couchbase Server image release lines 7.2 and older are end-of-life — dates, impact, migration",
-      "description": "These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027).",
+      "description": "These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -109,7 +109,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Couchbase software lifecycle schedules",
+          "name": "Couchbase Software Lifecycle Schedules",
           "url": "https://www.couchbase.com/support-policy/EOL/"
         },
         {
@@ -140,7 +140,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/couchbase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2026-07-31. Affected versions: vers:semver/\u003c7.6.0. Source: Couchbase software lifecycle schedules (https://www.couchbase.com/support-policy/EOL/)."
+            "text": "End of life as of 2026-08-01. Affected versions: vers:semver/\u003c7.6.0. Source: Couchbase Software Lifecycle Schedules (https://www.couchbase.com/support-policy/EOL/)."
           }
         },
         {

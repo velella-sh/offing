@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.bootstrap.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/bootstrap",
+  "affectedVersions": "vers:npm/>=3.0.0|<5.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bootstrap majors 3–4 are deprecated",
+  "summary": "This version of Bootstrap is no longer supported. Please upgrade to the latest version.",
+  "sources": [
+    {
+      "title": "bootstrap on npm",
+      "url": "https://www.npmjs.com/package/bootstrap",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260129081900/https://www.npmjs.com/package/bootstrap",
+      "archivedAt": "2026-01-29"
+    },
+    {
+      "title": "bootstrap registry metadata",
+      "url": "https://registry.npmjs.org/bootstrap",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260120074004/https://registry.npmjs.org/bootstrap",
+      "archivedAt": "2026-01-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

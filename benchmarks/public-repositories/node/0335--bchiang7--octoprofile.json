@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:40 at this commit: `\"babel-eslint\": \"^10.0.3\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 18712864fc106f04f6079b16891a0f5e3e81fca8, package.json:42 reads \"\\\"eslint\\\": \\\"^6.4.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

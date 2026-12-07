@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.aws-cdk.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/aws-cdk",
+  "affectedVersions": "vers:npm/>=3.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "aws-cdk majors 3 are deprecated",
+  "summary": "This version was published accidentally. Please use 2.x.x instead.",
+  "sources": [
+    {
+      "title": "aws-cdk on npm",
+      "url": "https://www.npmjs.com/package/aws-cdk",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260412173156/https://www.npmjs.com/package/aws-cdk",
+      "archivedAt": "2026-04-12"
+    },
+    {
+      "title": "aws-cdk registry metadata",
+      "url": "https://registry.npmjs.org/aws-cdk",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

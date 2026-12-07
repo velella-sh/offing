@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.datacommons.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.datacommons.deprecated.html"
 image: "/assets/og/python.package.datacommons.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.datacommons.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainers state that datacommons is no longer maintained or functional and
 | Date from the source | The source gives no day |
 | Replacement | datacommons-client |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.datacommons.deprecated` |
 
 ## Sources
 
-- [datacommons deprecation notice](https://pypi.org/project/datacommons/) (accessed 2026-10-16)
+- [datacommons deprecation notice](https://pypi.org/project/datacommons/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "datacommons is deprecated — dates, impact, migration",
       "description": "The maintainers state that datacommons is no longer maintained or functional and direct users to datacommons-client.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.web-token.jwt-encryption.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/web-token/jwt-encryption",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "web-token/jwt-encryption is abandoned",
+  "summary": "Packagist marks web-token/jwt-encryption as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "replacement": "web-token/jwt-library",
+  "sources": [
+    {
+      "title": "web-token/jwt-encryption on Packagist",
+      "url": "https://packagist.org/packages/web-token/jwt-encryption",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260714162257/https://packagist.org/packages/web-token/jwt-encryption",
+      "archivedAt": "2026-07-14"
+    },
+    {
+      "title": "web-token/jwt-encryption Composer metadata",
+      "url": "https://repo.packagist.org/p2/web-token/jwt-encryption.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/code-style.yml:10 at this commit: `- uses: actions/checkout@v1`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.lodash.template.deprecated",
+      "path": "package.json",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/lodash.template",
+        "note": "At f571a78a10156213b0c10ed49ece337f06018ff9, package.json:23 reads \"\\\"lodash.template\\\": \\\"^4.5.0\\\",\". Ebb 0.2.2: lodash.template is deprecated."
+      }
     }
   ]
 }

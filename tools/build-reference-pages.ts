@@ -11,6 +11,7 @@
 // With --check nothing is written: the command exits 1 and names every committed file that differs from
 // what the registry would produce. It reads registry/*.json only and never uses the network.
 
+import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -126,9 +127,13 @@ function requirements(requires: NonNullable<RegistryV2Rule["requires"]>): string
 
 /** The page title: the rule's own title (which names the product and version) plus what the page offers. */
 export function pageTitle(rule: RegistryV2Rule, catalog: readonly RegistryV2Rule[] = []): string {
-  const duplicate = catalog.some((peer) => peer.id !== rule.id && peer.title === rule.title);
-  const versions = duplicate ? ` (${rule.vers.slice(rule.vers.indexOf("/") + 1)})` : "";
-  return `${rule.title}${versions} — dates, impact, migration`;
+  const suffix = " — dates, impact, migration";
+  const peers = catalog.filter((peer) => peer.id !== rule.id && peer.title === rule.title);
+  const versions = peers.length ? ` (${rule.vers.slice(rule.vers.indexOf("/") + 1)})` : "";
+  const title = `${rule.title}${versions}`;
+  if (title.length + suffix.length <= 120 && !peers.some((peer) => peer.vers === rule.vers)) return title + suffix;
+  const key = createHash("sha256").update(rule.id).digest("hex").slice(0, 8);
+  return `${title.slice(0, 116 - suffix.length - key.length).trimEnd()}… ${key}${suffix}`;
 }
 
 /** A short description for search results: the summary, cut at a sentence or word boundary. */
@@ -332,7 +337,7 @@ export function renderRulePage(
     checkCommand(rule),
     "```",
     "",
-    inline(rule.summary),
+    inline(rule.summary.trimEnd()),
     "",
     `[Look up another package or runtime](../lookup/)`,
     "",

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">Published ESLint 9 versions are deprecated</title>
-<desc id="desc">Deprecated. Published ESLint 9 versions are deprecated. npm.</desc>
+<desc id="desc">Deprecated. Published ESLint 9 versions are deprecated. npm · 2026-08-06.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -24,7 +24,7 @@
 <text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">Deprecated</text>
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">Published ESLint 9 versions are</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">deprecated</text>
-<text x="552" y="366" fill="#DCD7BA" fill-opacity=".72" font-size="20">npm</text>
+<text x="552" y="366" fill="#DCD7BA" fill-opacity=".72" font-size="20">npm · 2026-08-06</text>
 <text x="552" y="500" fill="#A592CC" font-size="18" font-weight="500">offing</text>
 </g>
 </svg>

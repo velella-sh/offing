@@ -14,27 +14,37 @@
     {
       "title": "Removal of Node12 from the Actions runner",
       "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "archivedAt": "2025-07-26"
     },
     {
       "title": "github/codeql-action v1 init/action.yml",
       "url": "https://github.com/github/codeql-action/blob/v1/init/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/init/action.yml",
+      "archivedAt": "2023-01-18"
     },
     {
       "title": "github/codeql-action v1 autobuild/action.yml",
       "url": "https://github.com/github/codeql-action/blob/v1/autobuild/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/autobuild/action.yml",
+      "archivedAt": "2023-01-18"
     },
     {
       "title": "github/codeql-action v1 analyze/action.yml",
       "url": "https://github.com/github/codeql-action/blob/v1/analyze/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/analyze/action.yml",
+      "archivedAt": "2023-01-18"
     },
     {
       "title": "github/codeql-action v1 upload-sarif/action.yml",
       "url": "https://github.com/github/codeql-action/blob/v1/upload-sarif/action.yml",
-      "accessedAt": "2026-11-15"
+      "accessedAt": "2026-11-15",
+      "archiveUrl": "https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/upload-sarif/action.yml",
+      "archivedAt": "2023-01-18"
     }
   ],
   "provenance": {

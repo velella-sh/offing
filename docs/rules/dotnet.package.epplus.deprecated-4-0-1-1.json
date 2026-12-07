@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.epplus.deprecated-4-0-1-1",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/EPPlus",
+  "affectedVersions": "vers:nuget/>=4.0.1.1|<=6.2.19",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "EPPlus is deprecated on NuGet",
+  "summary": "NuGet marks 89 listed stable version(s) of EPPlus as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "EPPlus NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/epplus/page/2.8.0.2/5.7.5.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.json"
+    },
+    {
+      "title": "EPPlus NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/epplus/page/5.8.0/7.0.11.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

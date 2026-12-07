@@ -86,6 +86,66 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, .github/workflows/tests.yml:28 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "npm.package.bootstrap.major-3.deprecated",
+      "path": "package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/bootstrap",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, package.json:17 reads \"\\\"bootstrap\\\": \\\"^4.5.3\\\",\". Ebb 0.2.2: bootstrap majors 3–4 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, package.json:30 reads \"\\\"eslint\\\": \\\"^7.14.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.nuxt.major-0.deprecated",
+      "path": "package.json",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/nuxt",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, package.json:21 reads \"\\\"nuxt\\\": \\\"^2.14.7\\\",\". Ebb 0.2.2: nuxt majors 0–2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.vue-i18n.major-0.deprecated",
+      "path": "package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/vue-i18n",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, package.json:25 reads \"\\\"vue-i18n\\\": \\\"^8.22.2\\\"\". Ebb 0.2.2: vue-i18n majors 0–10 are deprecated."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.json",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, composer.json:10 reads \"\\\"fruitcake/laravel-cors\\\": \\\"^2.0\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.fruitcake.laravel-cors.abandoned",
+      "path": "composer.lock",
+      "line": 522,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/fruitcake/laravel-cors",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, composer.lock:522 reads \"\\\"version\\\": \\\"v2.0.3\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
+      }
     }
   ]
 }

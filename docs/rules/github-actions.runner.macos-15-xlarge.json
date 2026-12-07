@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.runner.macos-15-xlarge",
+  "ecosystem": "github-actions",
+  "purl": "pkg:generic/github-runner/macos-15-xlarge",
+  "affectedVersions": "vers:semver/*",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "GitHub Actions runner macos-15-xlarge is scheduled for removal",
+  "summary": "GitHub's announcement dates the retirement of the macos-15-xlarge hosted runner label to 2027-11-29.",
+  "deadline": "2027-11-29",
+  "sources": [
+    {
+      "title": "[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027",
+      "url": "https://github.com/actions/runner-images/issues/15456",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

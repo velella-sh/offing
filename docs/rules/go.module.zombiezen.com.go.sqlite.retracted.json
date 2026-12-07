@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.zombiezen.com.go.sqlite.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/zombiezen.com/go/sqlite",
+  "affectedVersions": "vers:golang/v0.9.0|v0.9.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "zombiezen.com/go/sqlite versions retracted by its author",
+  "summary": "v0.9.1: Contains retractions only.. v0.9.0: Had libc memgrind issues..",
+  "sources": [
+    {
+      "title": "zombiezen.com/go/sqlite v1.4.2 go.mod",
+      "url": "https://proxy.golang.org/zombiezen.com/go/sqlite/@v/v1.4.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/zombiezen/go-sqlite/e5fb83745cf1640f27b86f6560ca32f50b2442e9/go.mod",
+      "archivedAt": "2025-05-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

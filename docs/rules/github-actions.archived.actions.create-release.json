@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.actions.create-release",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/actions/create-release",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "actions/create-release is archived",
+  "summary": "The owner archived the GitHub Action repository actions/create-release. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: actions/create-release",
+      "url": "https://github.com/actions/create-release",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260721193621/https://github.com/actions/create-release",
+      "archivedAt": "2026-07-21"
+    },
+    {
+      "title": "GitHub archived flag: actions/create-release",
+      "url": "https://api.github.com/repos/actions/create-release",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

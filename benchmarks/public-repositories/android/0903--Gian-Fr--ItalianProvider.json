@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 36 of .github/workflows/build.yml reads `uses: actions/setup-java@v1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
+    },
+    {
+      "ruleId": "android.target-sdk.new-apps.default-below-36",
+      "path": "build.gradle.kts",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://developer.android.com/google/play/requirements/target-sdk",
+        "note": "At 4db51cdbdbd2ac2528e0fda6fd824a1338d7bac0, build.gradle.kts:51 reads \"targetSdk = 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
+      }
     }
   ]
 }

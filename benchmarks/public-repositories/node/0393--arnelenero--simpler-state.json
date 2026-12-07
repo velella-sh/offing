@@ -39,6 +39,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 55 of package.json reads `\"babel-eslint\": \"^10.1.0\",`. babel-eslint is deprecated. npm marks babel-eslint as deprecated: \"babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.\" Source: https://www.npmjs.com/package/babel-eslint. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "npm.package.babel.plugin-proposal-object-rest-spread.deprecated",
+      "path": "package.json",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/@babel/plugin-proposal-object-rest-spread",
+        "note": "At 7bd0f35d2be99f218a860c846d48cf1467944923, package.json:49 reads \"\\\"@babel/plugin-proposal-object-rest-spread\\\": \\\"^7.9.5\\\",\". Ebb 0.2.2: @babel/plugin-proposal-object-rest-spread is deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 7bd0f35d2be99f218a860c846d48cf1467944923, package.json:61 reads \"\\\"eslint\\\": \\\"^7.23.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At 7bd0f35d2be99f218a860c846d48cf1467944923, package.json:73 reads \"\\\"rimraf\\\": \\\"^2.7.1\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 7bd0f35d2be99f218a860c846d48cf1467944923, package.json:74 reads \"\\\"sinon\\\": \\\"^7.5.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

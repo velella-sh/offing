@@ -12,6 +12,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 45 of composer.json reads `\"zendframework/zend-stdlib\": \"~2.1\"`. Packagist marks zendframework/zend-stdlib abandoned and suggests laminas/laminas-stdlib; the Laminas Project announced Zend Framework packages were archived when the project moved to Laminas."
       }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-http.abandoned",
+      "path": "composer.json",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-http",
+        "note": "At eaf4b5460da6f85e99c83d1dfd3d57715b22bad3, composer.json:38 reads \"\\\"zendframework/zend-http\\\" : \\\"~2.1\\\",\". Ebb 0.2.2: zendframework/zend-http is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-loader.abandoned",
+      "path": "composer.json",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-loader",
+        "note": "At eaf4b5460da6f85e99c83d1dfd3d57715b22bad3, composer.json:40 reads \"\\\"zendframework/zend-loader\\\": \\\"~2.1\\\",\". Ebb 0.2.2: zendframework/zend-loader is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-servicemanager.abandoned",
+      "path": "composer.json",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-servicemanager",
+        "note": "At eaf4b5460da6f85e99c83d1dfd3d57715b22bad3, composer.json:43 reads \"\\\"zendframework/zend-servicemanager\\\": \\\"~2.1\\\",\". Ebb 0.2.2: zendframework/zend-servicemanager is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.zendframework.zend-validator.abandoned",
+      "path": "composer.json",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/zendframework/zend-validator",
+        "note": "At eaf4b5460da6f85e99c83d1dfd3d57715b22bad3, composer.json:46 reads \"\\\"zendframework/zend-validator\\\": \\\"~2.1\\\",\". Ebb 0.2.2: zendframework/zend-validator is abandoned."
+      }
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.bitnami.kubeapps.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/bitnami/kubeapps",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "bitnami/kubeapps Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (18.0.1) deprecated.",
+  "sources": [
+    {
+      "title": "bitnami Helm chart index",
+      "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+      "archivedAt": "2026-10-17"
+    },
+    {
+      "title": "bitnami/kubeapps on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/bitnami/kubeapps",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250914131811id_/https://artifacthub.io/packages/helm/bitnami/kubeapps",
+      "archivedAt": "2025-09-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

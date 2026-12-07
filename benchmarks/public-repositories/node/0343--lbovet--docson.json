@@ -3,5 +3,26 @@
   "commit": "70649ed5b35901c25420bf9bf52285c151f148b7",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "npm.package.jquery.major-1.deprecated",
+      "path": "package.json",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/jquery",
+        "note": "At 70649ed5b35901c25420bf9bf52285c151f148b7, package.json:57 reads \"\\\"jquery\\\": \\\"^2.2.4\\\",\". Ebb 0.2.2: jquery majors 1–2 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.puppeteer.major-0.deprecated",
+      "path": "package.json",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/puppeteer",
+        "note": "At 70649ed5b35901c25420bf9bf52285c151f148b7, package.json:49 reads \"\\\"puppeteer\\\": \\\"^1.5.0\\\",\". Ebb 0.2.2: puppeteer majors 0–23 are deprecated."
+      }
+    }
+  ]
 }

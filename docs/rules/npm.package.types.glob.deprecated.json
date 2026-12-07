@@ -13,22 +13,22 @@
     {
       "title": "@types/glob on npm",
       "url": "https://www.npmjs.com/package/@types/glob",
-      "accessedAt": "2026-10-19",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/glob",
-      "archivedAt": "2026-10-19"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423195143/https://www.npmjs.com/package/@types/glob",
+      "archivedAt": "2026-04-23"
     },
     {
       "title": "@types/glob version metadata",
       "url": "https://registry.npmjs.org/@types%2fglob",
-      "accessedAt": "2026-10-19",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fglob",
-      "archivedAt": "2026-10-19"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230403185440/https://registry.npmjs.org/@types%2fglob",
+      "archivedAt": "2023-04-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-10-19",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

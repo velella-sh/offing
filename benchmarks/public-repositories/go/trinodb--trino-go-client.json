@@ -1,0 +1,7 @@
+{
+  "repository": "trinodb/trino-go-client",
+  "commit": "ce67b12eb8d5a860466a3c57a793d75ebbb58450",
+  "ecosystem": "go",
+  "selection": "blind",
+  "expected": []
+}

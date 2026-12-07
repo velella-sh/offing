@@ -3,5 +3,16 @@
   "commit": "87e75c2e7d6674f16f9fb30eed41c86507fd841e",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.package.rsa.archived",
+      "path": "requirements.txt",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/project/rsa/",
+        "note": "At 87e75c2e7d6674f16f9fb30eed41c86507fd841e, requirements.txt:43 reads \"rsa==4.6 ; python_version >= \\\"3.12\\\" and python_version < \\\"4.0\\\"\". Ebb 0.2.2: rsa is archived on PyPI."
+      }
+    }
+  ]
 }

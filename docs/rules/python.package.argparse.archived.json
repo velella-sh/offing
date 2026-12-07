@@ -12,29 +12,29 @@
     {
       "title": "argparse on PyPI",
       "url": "https://pypi.org/project/argparse/",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/argparse/",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261111165604/https://pypi.org/project/argparse/",
+      "archivedAt": "2026-11-11"
     },
     {
       "title": "argparse project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/argparse/",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/argparse/",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261015063440/https://pypi.org/simple/argparse/",
+      "archivedAt": "2026-10-15"
     },
     {
       "title": "Project status markers (PEP 792)",
       "url": "https://packaging.python.org/specifications/project-status-markers/",
-      "accessedAt": "2026-10-20",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
       "archivedAt": "2026-10-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

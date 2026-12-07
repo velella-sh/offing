@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/java.jdk.end-of-support-12-16.html"
 canonical_url: "https://velella.sh/offing/rules/java.jdk.end-of-support-12-16.html"
 image: "/assets/og/java.jdk.end-of-support-12-16.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/java.jdk.end-of-support-12-16.json"
 ---
 
 # Java 12 to 16 are no longer supported
 
-**End of support.** The source gives no day. Replacement: Java 25 (LTS) or later. Source: [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html).
+**End of support** as of 2021-09-14. Replacement: Java 25 (LTS) or later. Source: [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/java
 ```
 
-The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 16 as EOSL, with end of availability in September 2021.
+The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,17 +31,21 @@ The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose
 | Ecosystem | `java` |
 | Component | `pkg:generic/java` |
 | Affected versions | `vers:semver/>=12.0.0\|<17.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2021-09-14 |
 | Replacement | Java 25 (LTS) or later |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-05-27 (180 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-06-03 (180 days after the last review) |
 | Rule ID | `java.jdk.end-of-support-12-16` |
 
 ## Sources
 
-- [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) (accessed 2026-11-28)
-- [Eclipse Temurin support](https://adoptium.net/support/) (accessed 2026-11-28)
+- [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) (accessed 2026-12-05)
+- [JDK 13 general availability](https://openjdk.org/projects/jdk/13/) (accessed 2026-12-05)
+- [JDK 14 general availability](https://openjdk.org/projects/jdk/14/) (accessed 2026-12-05)
+- [JDK 15 general availability](https://openjdk.org/projects/jdk/15/) (accessed 2026-12-05)
+- [JDK 16 general availability](https://openjdk.org/projects/jdk/16/) (accessed 2026-12-05)
+- [JDK 17 general availability](https://openjdk.org/projects/jdk/17/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -78,13 +82,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
-- [mysql\:mysql-connector-java has moved to com.mysql\:mysql-connector-j](java.maven.mysql.mysql-connector-java.relocated.html)
-- [org.hibernate\:hibernate-entitymanager has moved to org.hibernate.orm\:hibernate-entitymanager](java.maven.org.hibernate.hibernate-entitymanager.relocated.html)
-- [org.slf4j\:slf4j-log4j12 has moved to org.slf4j\:slf4j-reload4j](java.maven.org.slf4j.slf4j-log4j12.relocated.html)
-- [Spring Boot 3.1 open-source support ended on 2024-06-30](java.maven.spring-boot.end-of-support-3.1.html)
-- [Spring Boot 1.5 commercial support ends on 2020-11-30](java.maven.spring-boot.extended-support-1.5.html)
-- [Spring Boot 2.0 commercial support ends on 2020-06-30](java.maven.spring-boot.extended-support-2.0.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data
@@ -103,7 +107,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
       "headline": "Java 12 to 16 are no longer supported — dates, impact, migration",
       "description": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-support",
         "java",
@@ -122,8 +126,28 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
         },
         {
           "@type": "CreativeWork",
-          "name": "Eclipse Temurin support",
-          "url": "https://adoptium.net/support/"
+          "name": "JDK 13 general availability",
+          "url": "https://openjdk.org/projects/jdk/13/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "JDK 14 general availability",
+          "url": "https://openjdk.org/projects/jdk/14/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "JDK 15 general availability",
+          "url": "https://openjdk.org/projects/jdk/15/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "JDK 16 general availability",
+          "url": "https://openjdk.org/projects/jdk/16/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "JDK 17 general availability",
+          "url": "https://openjdk.org/projects/jdk/17/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/java.json",
@@ -143,7 +167,7 @@ This page is generated from [`registry/java.json`](https://github.com/velella-sh
           "name": "What is the lifecycle status of pkg:generic/java?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:semver/>=12.0.0|\u003c17.0.0. Source: Oracle Java SE Support Roadmap (https://www.oracle.com/java/technologies/java-se-support-roadmap.html)."
+            "text": "End of support as of 2021-09-14. Affected versions: vers:semver/>=12.0.0|\u003c17.0.0. Source: Oracle Java SE Support Roadmap (https://www.oracle.com/java/technologies/java-se-support-roadmap.html)."
           }
         },
         {

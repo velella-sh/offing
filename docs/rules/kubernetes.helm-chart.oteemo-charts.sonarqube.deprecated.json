@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/oteemo-charts/sonarqube",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "oteemo-charts/sonarqube Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (9.11.0) deprecated.",
+  "sources": [
+    {
+      "title": "oteemo-charts Helm chart index",
+      "url": "https://oteemo.github.io/charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/oteemo/charts/48e4a2c9850719d15c8089abc20b027dcd078bb8/index.yaml",
+      "archivedAt": "2022-06-24"
+    },
+    {
+      "title": "oteemo-charts/sonarqube on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/oteemo-charts/sonarqube",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260207015502/https://artifacthub.io/packages/helm/oteemo-charts/sonarqube",
+      "archivedAt": "2026-02-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

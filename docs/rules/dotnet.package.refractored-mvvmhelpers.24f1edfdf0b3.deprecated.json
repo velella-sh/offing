@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.refractored-mvvmhelpers.24f1edfdf0b3.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Refractored.MvvmHelpers",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.6.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Refractored.MvvmHelpers is deprecated on NuGet",
+  "summary": "NuGet marks 7 listed stable version(s) of Refractored.MvvmHelpers as deprecated (reasons: Legacy).",
+  "replacement": "CommunityToolkit.Mvvm",
+  "sources": [
+    {
+      "title": "Refractored.MvvmHelpers NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/refractored.mvvmhelpers/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/refractored.mvvmhelpers.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

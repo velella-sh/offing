@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "go.opentelemetry.io/otel/exporters/jaeger is deprecated",
+  "summary": "The latest go.opentelemetry.io/otel/exporters/jaeger module declares: \"This module is no longer supported. OpenTelemetry dropped support for Jaeger exporter in July 2023. Jaeger officially accepts and recommends using OTLP. Use [go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp] or [go.opentelemetry.io/otel/exporters/otlp/otlptrace/ot…\"",
+  "replacement": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp or go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+  "sources": [
+    {
+      "title": "go.opentelemetry.io/otel/exporters/jaeger v1.17.0 go.mod",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/3c476ce1816ae6f38758e90cc36d8b77ebcc223b/exporters/jaeger/go.mod",
+      "archivedAt": "2023-08-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

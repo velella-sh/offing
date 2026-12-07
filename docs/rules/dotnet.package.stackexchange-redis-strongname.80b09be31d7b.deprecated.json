@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.stackexchange-redis-strongname.80b09be31d7b.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/StackExchange.Redis.StrongName",
+  "affectedVersions": "vers:nuget/>=1.0.320|<=1.2.6",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "StackExchange.Redis.StrongName is deprecated on NuGet",
+  "summary": "NuGet marks 25 listed stable version(s) of StackExchange.Redis.StrongName as deprecated (reasons: Legacy). The publisher's message: \"The StackExchange.Redis package is now strong-named; StackExchange.Redis.StrongName is no longer released separately\"",
+  "replacement": "StackExchange.Redis",
+  "sources": [
+    {
+      "title": "StackExchange.Redis.StrongName NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/stackexchange.redis.strongname/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/stackexchange.redis.strongname.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

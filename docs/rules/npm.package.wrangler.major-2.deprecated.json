@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.wrangler.major-2.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/wrangler",
+  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "wrangler majors 2 are deprecated",
+  "summary": "Wrangler v2 is no longer supported. Please upgrade to Wrangler v4",
+  "sources": [
+    {
+      "title": "wrangler on npm",
+      "url": "https://www.npmjs.com/package/wrangler",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "wrangler registry metadata",
+      "url": "https://registry.npmjs.org/wrangler",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

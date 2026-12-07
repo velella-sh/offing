@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.is-finite.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/is-finite",
+  "affectedVersions": "vers:npm/2.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "is-finite is deprecated",
+  "summary": "Deprecated",
+  "sources": [
+    {
+      "title": "is-finite on npm",
+      "url": "https://www.npmjs.com/package/is-finite",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260521040307/https://www.npmjs.com/package/is-finite",
+      "archivedAt": "2026-05-21"
+    },
+    {
+      "title": "is-finite registry metadata",
+      "url": "https://registry.npmjs.org/is-finite",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260310125931/https://registry.npmjs.org/is-finite",
+      "archivedAt": "2026-03-10"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

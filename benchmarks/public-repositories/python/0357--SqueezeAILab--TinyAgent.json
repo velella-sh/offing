@@ -3,5 +3,16 @@
   "commit": "cc45c0e842f5d163c3df1c8f41d60e90e005867d",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.package.langchain-community.archived",
+      "path": "requirements.txt",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/simple/langchain-community/",
+        "note": "At cc45c0e842f5d163c3df1c8f41d60e90e005867d, requirements.txt:4 reads \"langchain-community==0.0.9\". Ebb 0.2.2: langchain-community is archived on PyPI."
+      }
+    }
+  ]
 }

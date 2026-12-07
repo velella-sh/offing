@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.laravel.lumen-framework.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/laravel/lumen-framework",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "laravel/lumen-framework is abandoned",
+  "summary": "Packagist marks laravel/lumen-framework as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "laravel/lumen-framework on Packagist",
+      "url": "https://packagist.org/packages/laravel/lumen-framework",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206003819/https://packagist.org/packages/laravel/lumen-framework",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "laravel/lumen-framework Composer metadata",
+      "url": "https://repo.packagist.org/p2/laravel/lumen-framework.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206003800/https://repo.packagist.org/p2/laravel/lumen-framework.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

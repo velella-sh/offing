@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.symbol.net.setsimultaneousaccepts.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.symbol.net.setsimultaneousaccepts.html"
 image: "/assets/og/nodejs.symbol.net.setsimultaneousaccepts.svg"
-review_date: "2026-10-21"
-last_modified_at: "2026-10-21"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/nodejs.symbol.net.setsimultaneousaccepts.json"
 ---
 
 # Net._setSimultaneousAccepts has been removed
 
-**Removed.** The source gives no day. Source: [Node.js deprecations: DEP0121](https://nodejs.org/api/deprecations.html).
+**Removed** as of 2025-05-06. Source: [Node.js deprecations: DEP0121](https://nodejs.org/api/deprecations.html).
 
 Check a version:
 
@@ -31,15 +31,16 @@ Node.js removed net._setSimultaneousAccepts (DEP0121: runtime deprecation since 
 | Ecosystem | `nodejs` |
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=24.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2025-05-06 |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-10-21 by arminazimi |
-| Review due | 2027-10-21 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `nodejs.symbol.net.setsimultaneousaccepts` |
 
 ## Sources
 
-- [Node.js deprecations: DEP0121](https://nodejs.org/api/deprecations.html) (accessed 2026-10-21)
+- [Node.js deprecations: DEP0121](https://nodejs.org/api/deprecations.html) (accessed 2026-12-06)
+- [Node.js release index](https://nodejs.org/download/release/index.json) (accessed 2026-12-05)
 
 ## Migration
 
@@ -104,7 +105,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Net._setSimultaneousAccepts has been removed — dates, impact, migration",
       "description": "Node.js removed net._setSimultaneousAccepts (DEP0121: runtime deprecation since v12.0.0, end-of-life since v24.0.0).",
       "inLanguage": "en",
-      "dateModified": "2026-10-21",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "nodejs",
@@ -120,6 +121,11 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "Node.js deprecations: DEP0121",
           "url": "https://nodejs.org/api/deprecations.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -139,7 +145,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:semver/>=24.0.0. Source: Node.js deprecations: DEP0121 (https://nodejs.org/api/deprecations.html)."
+            "text": "Removed as of 2025-05-06. Affected versions: vers:semver/>=24.0.0. Source: Node.js deprecations: DEP0121 (https://nodejs.org/api/deprecations.html)."
           }
         },
         {

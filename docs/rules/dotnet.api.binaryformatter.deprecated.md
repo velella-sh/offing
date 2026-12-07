@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.api.binaryformatter.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.api.binaryformatter.deprecated.html"
 image: "/assets/og/dotnet.api.binaryformatter.deprecated.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/dotnet.api.binaryformatter.deprecated.json"
 ---
 
 # BinaryFormatter serialization methods are obsolete
 
-**Deprecated.** The source gives no day. Replacement: Migrate to an appropriate serializer, such as System.Text.Json.. Source: [BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete).
+**Deprecated** as of 2020-11-10. Replacement: Migrate to an appropriate serializer, such as System.Text.Json.. Source: [BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete).
 
 Check a version:
 
@@ -31,16 +31,17 @@ offing check pkg:generic/dotnet
 | Ecosystem | `dotnet` |
 | Component | `pkg:generic/dotnet` |
 | Affected versions | `vers:semver/>=5.0.0\|<9.0.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-11-10 |
 | Replacement | Migrate to an appropriate serializer, such as System.Text.Json. |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-03-02 (90 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `dotnet.api.binaryformatter.deprecated` |
 
 ## Sources
 
-- [BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete) (accessed 2026-12-02)
+- [BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete) (accessed 2026-12-06)
+- [.NET 5.0.0 release record](https://github.com/dotnet/core/blob/main/release-notes/5.0/5.0.0/5.0.0.md) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -54,14 +55,14 @@ The `dotnet` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../C
 
 ### Same ecosystem
 
-- [Microsoft ASP.NET MVC 4 reached end of support](dotnet.package.microsoft-aspnet-mvc.end-of-support-4.html)
-- [Microsoft.Azure.DocumentDB is deprecated on NuGet](dotnet.package.microsoft-azure-documentdb.deprecated.html)
-- [Microsoft.Azure.ServiceBus is deprecated on NuGet](dotnet.package.microsoft-azure-servicebus.deprecated.html)
-- [Microsoft.Azure.Storage.Blob is deprecated on NuGet](dotnet.package.microsoft-azure-storage-blob.deprecated.html)
-- [EF Core 8.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0.html)
-- [EF Core 9.0 reached end of support](dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0.html)
-- [WindowsAzure.Storage is deprecated on NuGet](dotnet.package.windowsazure-storage.deprecated.html)
-- [.NET Core 1.0 is no longer supported](dotnet.runtime.end-of-support-1.0.html)
+- [Entity Framework 6.0 is unsupported](dotnet.ef6-6.0.html)
+- [Entity Framework 6.1 is unsupported](dotnet.ef6-6.1.html)
+- [Entity Framework 6.2 is unsupported](dotnet.ef6-6.2.html)
+- [Entity Framework 6.3 is unsupported](dotnet.ef6-6.3.html)
+- [Entity Framework 6.4 is unsupported](dotnet.ef6-6.4.html)
+- [ABCpdf is deprecated on NuGet](dotnet.package.abcpdf.deprecated-12-5-0.html)
+- [akavache.core is deprecated on NuGet](dotnet.package.akavache-core.eb0a140efd7f.deprecated-10-2-41.html)
+- [Akka is deprecated on NuGet](dotnet.package.akka.deprecated-1-5-29.html)
 
 
 ## Data
@@ -80,7 +81,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "BinaryFormatter serialization methods are obsolete — dates, impact, migration",
       "description": ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -96,6 +97,11 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "@type": "CreativeWork",
           "name": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
           "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": ".NET 5.0.0 release record",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/5.0/5.0.0/5.0.0.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -115,7 +121,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/dotnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=5.0.0|\u003c9.0.0. Source: BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps (https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete)."
+            "text": "Deprecated as of 2020-11-10. Affected versions: vers:semver/>=5.0.0|\u003c9.0.0. Source: BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps (https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete)."
           }
         },
         {

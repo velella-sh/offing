@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.date-format.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/date-format",
+  "affectedVersions": "vers:npm/<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "date-format majors 0–3 are deprecated",
+  "summary": "3.x is no longer supported. Please upgrade to 4.x or higher.",
+  "sources": [
+    {
+      "title": "date-format on npm",
+      "url": "https://www.npmjs.com/package/date-format",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250620114400/https://www.npmjs.com/package/date-format",
+      "archivedAt": "2025-06-20"
+    },
+    {
+      "title": "date-format registry metadata",
+      "url": "https://registry.npmjs.org/date-format",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250913234520/https://registry.npmjs.org/date-format",
+      "archivedAt": "2025-09-13"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

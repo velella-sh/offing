@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read tox.ini:3, which holds `envlist = py38,py39,linters,dist,insights,molecule`; it matches the declared range of registry rule python.runtime.eol-3.9-and-older, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.package.oauth2client.deprecated",
+      "path": "requirements.txt",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/oauth2client/json",
+        "note": "At f4e1b4501c3598620ae539814f6a5026f0a0441c, requirements.txt:17 reads \"oauth2client==1.4.1;python_version<'3'\". Ebb 0.2.2: oauth2client is deprecated on PyPI."
+      }
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.google-generativeai.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/google-generativeai",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "google-generativeai is deprecated on PyPI",
+  "summary": "PyPI lists google-generativeai 0.8.6 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "google-generativeai on PyPI",
+      "url": "https://pypi.org/project/google-generativeai/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261029212145id_/https://pypi.org/project/google-generativeai/",
+      "archivedAt": "2026-10-29"
+    },
+    {
+      "title": "google-generativeai latest release metadata",
+      "url": "https://pypi.org/pypi/google-generativeai/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260711104818id_/https://pypi.org/pypi/google-generativeai/json",
+      "archivedAt": "2026-07-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.yiisoft.yii2-swiftmailer.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/yiisoft/yii2-swiftmailer",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "yiisoft/yii2-swiftmailer is abandoned",
+  "summary": "Packagist marks yiisoft/yii2-swiftmailer as abandoned and no longer maintained, and the author suggests using yiisoft/yii2-symfonymailer instead.",
+  "replacement": "yiisoft/yii2-symfonymailer",
+  "sources": [
+    {
+      "title": "yiisoft/yii2-swiftmailer on Packagist",
+      "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260610125954/https://packagist.org/packages/yiisoft/yii2-swiftmailer",
+      "archivedAt": "2026-06-10"
+    },
+    {
+      "title": "yiisoft/yii2-swiftmailer Composer metadata",
+      "url": "https://repo.packagist.org/p2/yiisoft/yii2-swiftmailer.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

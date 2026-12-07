@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.codeception.phpunit-wrapper.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/codeception/phpunit-wrapper",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "codeception/phpunit-wrapper is abandoned",
+  "summary": "Packagist marks codeception/phpunit-wrapper as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "codeception/phpunit-wrapper on Packagist",
+      "url": "https://packagist.org/packages/codeception/phpunit-wrapper",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234420/https://packagist.org/packages/codeception/phpunit-wrapper",
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "title": "codeception/phpunit-wrapper Composer metadata",
+      "url": "https://repo.packagist.org/p2/codeception/phpunit-wrapper.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205234443/https://repo.packagist.org/p2/codeception/phpunit-wrapper.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

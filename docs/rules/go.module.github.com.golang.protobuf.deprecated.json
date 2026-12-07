@@ -9,26 +9,41 @@
   "title": "github.com/golang/protobuf is deprecated",
   "summary": "The latest github.com/golang/protobuf module declares: \"Use the \"google.golang.org/protobuf\" module instead.\"",
   "replacement": "google.golang.org/protobuf",
+  "deadline": "2021-03-29",
   "sources": [
     {
       "title": "github.com/golang/protobuf v1.5.4 go.mod",
       "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod",
-      "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod",
-      "archivedAt": "2026-10-20"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/golang/protobuf/75de7c059e36b64f01d0dd234ff2fff404ec3374/go.mod",
+      "archivedAt": "2024-03-06"
     },
     {
       "title": "Go module deprecation reference",
       "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
       "accessedAt": "2026-10-20",
-      "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
-      "archivedAt": "2026-10-20"
+      "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
+      "archivedAt": "2026-10-21"
+    },
+    {
+      "title": "github.com/golang/protobuf v1.5.2 go.mod (first release with the Deprecated directive)",
+      "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.mod",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20241208042038/https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.mod",
+      "archivedAt": "2024-12-08"
+    },
+    {
+      "title": "github.com/golang/protobuf v1.5.2 release info",
+      "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.info",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261205230234/https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.2.info",
+      "archivedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-10-20",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

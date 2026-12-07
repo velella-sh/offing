@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/terraform.syntax.interpolation-only.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.syntax.interpolation-only.html"
 image: "/assets/og/terraform.syntax.interpolation-only.svg"
-review_date: "2026-10-31"
-last_modified_at: "2026-10-31"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/terraform.syntax.interpolation-only.json"
 ---
 
 # Interpolation-only strings are deprecated
 
-**Deprecated.** The source gives no day. Replacement: The same expression without the surrounding quotes, such as var.name. Source: [hashicorp/terraform release v0.12.14](https://github.com/hashicorp/terraform/releases/tag/v0.12.14).
+**Deprecated** as of 2019-11-13. Replacement: The same expression without the surrounding quotes, such as var.name. Source: [hashicorp/terraform release v0.12.14](https://github.com/hashicorp/terraform/releases/tag/v0.12.14).
 
 Check a version:
 
@@ -31,18 +31,18 @@ Terraform v0.12.14 deprecated a string whose whole value is one interpolation, s
 | Ecosystem | `terraform` |
 | Component | `pkg:generic/terraform` |
 | Affected versions | `vers:semver/>=0.12.14` |
-| Date from the source | The source gives no day |
+| Date from the source | 2019-11-13 |
 | Replacement | The same expression without the surrounding quotes, such as var.name |
 | Evidence last seen | 2026-10-31 |
-| Reviewed | 2026-10-31 by arminazimi |
-| Review due | 2027-01-29 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `terraform.syntax.interpolation-only` |
 
 ## Sources
 
-- [hashicorp/terraform release v0.12.14](https://github.com/hashicorp/terraform/releases/tag/v0.12.14) (accessed 2026-10-31)
-- [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15) (accessed 2026-10-31)
-- [Terraform 0.12 upgrade guide: first-class expressions](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12) (accessed 2026-10-31)
+- [hashicorp/terraform release v0.12.14](https://github.com/hashicorp/terraform/releases/tag/v0.12.14) (accessed 2026-12-06)
+- [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15) (accessed 2026-12-05)
+- [Terraform 0.12 upgrade guide: first-class expressions](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12) (accessed 2026-12-05)
 
 ## Migration
 
@@ -70,14 +70,14 @@ The `terraform` detector. See [Detectors](../DETECTORS.md) and [Compatibility](.
 
 ### Same ecosystem
 
-- [AKS 1.28 and earlier are no longer supported](terraform.aks.end-of-life-1.28-and-older.html)
-- [AKS 1.29 is past long-term support](terraform.aks.end-of-life-1.29.html)
-- [AKS 1.30 is past long-term support](terraform.aks.end-of-life-1.30.html)
-- [AKS 1.31 is past its 12-month support window](terraform.aks.end-of-support-1.31.html)
-- [AKS 1.32 is past its 12-month support window](terraform.aks.end-of-support-1.32.html)
-- [AKS 1.33 is past its 12-month support window](terraform.aks.end-of-support-1.33.html)
 - [Terraform CLI 1.0 is no longer a supported release line](terraform.cli.end-of-support-1.0.html)
 - [Terraform CLI 1.1 is no longer a supported release line](terraform.cli.end-of-support-1.1.html)
+- [Terraform CLI 1.10 is no longer a supported release line](terraform.cli.end-of-support-1.10.html)
+- [Terraform CLI 1.11 is no longer a supported release line](terraform.cli.end-of-support-1.11.html)
+- [Terraform CLI 1.12 is no longer a supported release line](terraform.cli.end-of-support-1.12.html)
+- [Terraform CLI 1.13 is no longer a supported release line](terraform.cli.end-of-support-1.13.html)
+- [Terraform CLI 1.14 is no longer a supported release line](terraform.cli.end-of-support-1.14.html)
+- [Terraform CLI 1.15 is no longer a supported release line](terraform.cli.end-of-support-1.15.html)
 
 
 ## Data
@@ -96,7 +96,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "Interpolation-only strings are deprecated — dates, impact, migration",
       "description": "Terraform v0.12.14 deprecated a string whose whole value is one interpolation, such as \"${var.name}\": the same value is written as the bare expression var.name.",
       "inLanguage": "en",
-      "dateModified": "2026-10-31",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "terraform",
@@ -141,7 +141,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:generic/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:semver/>=0.12.14. Source: hashicorp/terraform release v0.12.14 (https://github.com/hashicorp/terraform/releases/tag/v0.12.14)."
+            "text": "Deprecated as of 2019-11-13. Affected versions: vers:semver/>=0.12.14. Source: hashicorp/terraform release v0.12.14 (https://github.com/hashicorp/terraform/releases/tag/v0.12.14)."
           }
         },
         {

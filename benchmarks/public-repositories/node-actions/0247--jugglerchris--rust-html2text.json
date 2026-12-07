@@ -39,6 +39,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/jekyll-gh-pages.yml:56 at this commit: `uses: actions/deploy-pages@v4`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/ci.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/actions-rs/toolchain",
+        "note": "At 3164eb0d303b63fe66848bd7842e93ac31078ae5, .github/workflows/ci.yml:21 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
+      }
     }
   ]
 }

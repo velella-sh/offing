@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.ldez.gomoddirectives.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/ldez/gomoddirectives",
+  "affectedVersions": "vers:golang/v0.3.0|v0.4.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/ldez/gomoddirectives versions retracted by its author",
+  "summary": "v0.4.0: invalid implementation of AnalyzePass. v0.3.0: invalid functions.",
+  "sources": [
+    {
+      "title": "github.com/ldez/gomoddirectives v0.10.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/ldez/gomoddirectives/@v/v0.10.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/ldez/gomoddirectives/72a374a78d2f359be330f1235cd52e10b696a1eb/go.mod",
+      "archivedAt": "2026-09-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

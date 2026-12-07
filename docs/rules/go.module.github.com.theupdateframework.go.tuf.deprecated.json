@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.theupdateframework.go.tuf.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/theupdateframework/go-tuf",
+  "affectedVersions": "vers:golang/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/theupdateframework/go-tuf is deprecated",
+  "summary": "The latest github.com/theupdateframework/go-tuf module declares: \"Use github.com/theupdateframework/go-tuf/v2 instead.\"",
+  "replacement": "github.com/theupdateframework/go-tuf/v2",
+  "sources": [
+    {
+      "title": "github.com/theupdateframework/go-tuf v0.7.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/theupdateframework/go-tuf/@v/v0.7.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/theupdateframework/go-tuf/f083bc19aa10cc3fac92cbd6b4af74bec35a08a4/go.mod",
+      "archivedAt": "2026-11-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

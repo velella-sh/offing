@@ -130,6 +130,16 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At 15681fbaf24f3c54b16c9526cdde983a34f96d21, docker-compose.yml:4 reads `image: postgres:15.3`. PostgreSQL 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-15",
+      "path": "docker-compose.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 15681fbaf24f3c54b16c9526cdde983a34f96d21, docker-compose.yml:4 reads \"image: postgres:15.3\". Ebb 0.2.2: PostgreSQL image release line 15 reaches end of life on 2027-11-11 (deadline 2027-11-11)."
+      }
     }
   ]
 }

@@ -67,13 +67,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Java 12 to 16 are no longer supported](java.jdk.end-of-support-12-16.html)
-- [Java 18 to 20 are no longer supported](java.jdk.end-of-support-18-20.html)
-- [Java 22 to 24 are no longer supported](java.jdk.end-of-support-22-24.html)
-- [Java 26 is no longer supported](java.jdk.end-of-support-26.html)
-- [Java 9 and 10 are no longer supported](java.jdk.end-of-support-9-10.html)
-- [Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027](java.jdk.scheduled-end-of-support-27.html)
-- [Apache Log4j 1.x reached end of life](java.maven.log4j.end-of-life-1x.html)
+- [Maven 3.9.10 is removed from ASF download servers](java.cle.maven.21649.203ac0f414b3d2f4.html)
+- [Maven 3.9.13 is removed from ASF download servers](java.cle.maven.21657.c027f04509365276.html)
+- [Maven 3.9.14 is removed from ASF download servers](java.cle.maven.21658.527ce2f28b9b3421.html)
+- [Maven 1.1.0 is removed from ASF download servers](java.cle.maven.28274.c37dd51d0c9df238.html)
+- [Maven 2.0.11 is removed from ASF download servers](java.cle.maven.28275.116546830bff9aa4.html)
+- [Maven 2.2.1 is removed from ASF download servers](java.cle.maven.28276.eb72d387aeec7806.html)
+- [Maven 3.0.4 is removed from ASF download servers](java.cle.maven.28277.4a37fccb72df2bc1.html)
 
 
 ## Data

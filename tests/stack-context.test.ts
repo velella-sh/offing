@@ -25,7 +25,7 @@ test("stack reports reviewed evidence and preserves unknown runtime support", as
   await writeFile(join(root, ".tool-versions"), "golang 1.25\n");
   await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { request: "2.88.2" } }));
   await writeFile(join(root, "index.cjs"), 'const util = require("node:util");\nutil.isArray([]);\n');
-  const day = "2026-11-27";
+  const day = "2026-12-07";
   const scan = await scanWithBuiltIns(root, { noCache: true, scannedAt: `${day}T00:00:00.000Z` });
   const rules = await bundledRules();
   const pins = await readRuntimePins(root);

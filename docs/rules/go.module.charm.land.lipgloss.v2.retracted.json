@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.charm.land.lipgloss.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/charm.land/lipgloss/v2",
+  "affectedVersions": "vers:golang/v2.0.0-beta1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "charm.land/lipgloss/v2 versions retracted by its author",
+  "summary": "v2.0.0-beta1: We add a \".\" after the \"beta\" in the version number..",
+  "sources": [
+    {
+      "title": "charm.land/lipgloss/v2 v2.1.1 go.mod",
+      "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/lipgloss/a79c946156da0e2998027c6c208d0828e9661f8e/go.mod",
+      "archivedAt": "2026-11-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

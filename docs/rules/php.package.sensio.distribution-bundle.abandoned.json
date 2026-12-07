@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.sensio.distribution-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/sensio/distribution-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "sensio/distribution-bundle is abandoned",
+  "summary": "Packagist marks sensio/distribution-bundle as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "sensio/distribution-bundle on Packagist",
+      "url": "https://packagist.org/packages/sensio/distribution-bundle",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260722163536/https://packagist.org/packages/sensio/distribution-bundle",
+      "archivedAt": "2026-07-22"
+    },
+    {
+      "title": "sensio/distribution-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/sensio/distribution-bundle.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

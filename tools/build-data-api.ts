@@ -149,6 +149,8 @@ export function productId(purl: string): string {
 }
 
 function idFor(purl: PackageUrl): string {
+  // Keep the published npm-koa-router URL for the unscoped package.
+  if (purl.type === "npm" && purl.namespace === "@koa" && purl.name === "router") return "npm-scoped-koa-router";
   const parts = [purl.type, ...(purl.namespace ? purl.namespace.split("/") : []), purl.name];
   return parts
     .join("-")

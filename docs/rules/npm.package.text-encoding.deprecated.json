@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.text-encoding.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/text-encoding",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "text-encoding is deprecated",
+  "summary": "no longer maintained",
+  "sources": [
+    {
+      "title": "text-encoding on npm",
+      "url": "https://www.npmjs.com/package/text-encoding",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251113071441/https://www.npmjs.com/package/text-encoding",
+      "archivedAt": "2025-11-13"
+    },
+    {
+      "title": "text-encoding registry metadata",
+      "url": "https://registry.npmjs.org/text-encoding",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

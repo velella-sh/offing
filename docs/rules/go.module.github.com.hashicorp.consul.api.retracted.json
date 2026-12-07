@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.hashicorp.consul.api.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/hashicorp/consul/api",
+  "affectedVersions": "vers:golang/v1.21.2|v1.27.1|v1.28.0|v1.29.5|v1.31.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/hashicorp/consul/api versions retracted by its author",
+  "summary": "v1.31.1: checksum mismatch with tag. v1.29.5: cut from incorrect branch. v1.28.0: tag was mutated. v1.27.1: tag was mutated. v1.21.2: tag was mutated.",
+  "sources": [
+    {
+      "title": "github.com/hashicorp/consul/api v1.35.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/hashicorp/consul/api/@v/v1.35.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/hashicorp/consul/73d2fde9d9094d24f23d93aa48a0c2e53848d07e/api/go.mod",
+      "archivedAt": "2026-11-26"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

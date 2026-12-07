@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-mgmt.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-mgmt",
+  "affectedVersions": "vers:pypi/>=5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "azure-mgmt is deprecated on PyPI",
+  "summary": "The publisher deprecates the azure-mgmt metapackage starting with version 5.0.0 and directs users to the individual service packages.",
+  "sources": [
+    {
+      "title": "azure-mgmt latest release metadata",
+      "url": "https://pypi.org/pypi/azure-mgmt/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260623091358/https://pypi.org/pypi/azure-mgmt/json",
+      "archivedAt": "2026-06-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

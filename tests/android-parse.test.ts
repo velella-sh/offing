@@ -36,12 +36,12 @@ test("zero fixtures yield the same literal declarations (no lifecycle claim)", a
   assert.deepEqual(parseAndroidBuildGradle(await fixture("zero", "build.gradle.fixture")), [
     { kind: "compileSdk", value: "35", line: 7 },
     { kind: "minSdk", value: "24", line: 11 },
-    { kind: "targetSdk", value: "35", line: 12 },
+    { kind: "targetSdk", value: "36", line: 12 },
   ]);
   assert.deepEqual(parseAndroidBuildGradle(await fixture("zero", "build.gradle.kts.fixture")), [
     { kind: "compileSdk", value: "35", line: 7 },
     { kind: "minSdk", value: "24", line: 11 },
-    { kind: "targetSdk", value: "35", line: 12 },
+    { kind: "targetSdk", value: "36", line: 12 },
   ]);
 });
 

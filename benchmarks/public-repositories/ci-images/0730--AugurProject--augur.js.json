@@ -85,6 +85,36 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 5d1efd1c5e6b2d262ac41a4f58a9fa9691a25abf, package.json:76 reads `\"uuid\": \"3.0.0\",`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.bignumber.js.major-6.deprecated",
+      "path": "package.json",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/bignumber.js",
+        "note": "At 5d1efd1c5e6b2d262ac41a4f58a9fa9691a25abf, package.json:62 reads \"\\\"bignumber.js\\\": \\\"6.0.0\\\",\". Ebb 0.2.2: bignumber.js majors 6 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 5d1efd1c5e6b2d262ac41a4f58a9fa9691a25abf, package.json:93 reads \"\\\"eslint\\\": \\\"3.17.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
+    },
+    {
+      "ruleId": "npm.package.sinon.major-0.deprecated",
+      "path": "package.json",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/sinon",
+        "note": "At 5d1efd1c5e6b2d262ac41a4f58a9fa9691a25abf, package.json:102 reads \"\\\"sinon\\\": \\\"2.0.0\\\",\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.fxamacker.cbor.v2.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/fxamacker/cbor/v2",
+  "affectedVersions": "vers:golang/v2.9.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/fxamacker/cbor/v2 versions retracted by its author",
+  "summary": "v2.9.5: Tagged from wrong branch. Use v2.9.6 or later..",
+  "sources": [
+    {
+      "title": "github.com/fxamacker/cbor/v2 v2.10.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/fxamacker/cbor/cc2e8fb2d4d0a1253033bf25927188bc49a95bd0/go.mod",
+      "archivedAt": "2026-10-28"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -12,6 +12,66 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:854 at this commit: `\"version\": \"v5.3.0\",` for package swiftmailer/swiftmailer; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.package.doctrine.annotations.abandoned",
+      "path": "composer.lock",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/doctrine/annotations",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.lock:92 reads \"\\\"version\\\": \\\"v1.2.1\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.mtdowling.cron-expression.abandoned",
+      "path": "composer.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/mtdowling/cron-expression",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.json:17 reads \"\\\"mtdowling/cron-expression\\\": \\\"~1.0.3\\\",\". Ebb 0.2.2: mtdowling/cron-expression is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.mtdowling.cron-expression.abandoned",
+      "path": "composer.lock",
+      "line": 573,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/mtdowling/cron-expression",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.lock:573 reads \"\\\"version\\\": \\\"v1.0.3\\\",\". Ebb 0.2.2: mtdowling/cron-expression is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.patchwork.utf8.abandoned",
+      "path": "composer.lock",
+      "line": 705,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/patchwork/utf8",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.lock:705 reads \"\\\"version\\\": \\\"v1.1.26\\\",\". Ebb 0.2.2: patchwork/utf8 is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
+      "path": "composer.lock",
+      "line": 2188,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/phpunit/phpunit-mock-objects",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.lock:2188 reads \"\\\"version\\\": \\\"2.3.0\\\",\". Ebb 0.2.2: phpunit/phpunit-mock-objects is abandoned."
+      }
+    },
+    {
+      "ruleId": "php.package.symfony.debug.abandoned",
+      "path": "composer.lock",
+      "line": 963,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://packagist.org/packages/symfony/debug",
+        "note": "At 9548ab90d0c1e9a2ff7239f28e470de4493c00ff, composer.lock:963 reads \"\\\"version\\\": \\\"v2.6.0-BETA1\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
+      }
     }
   ]
 }

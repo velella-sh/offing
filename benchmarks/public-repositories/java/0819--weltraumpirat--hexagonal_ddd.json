@@ -30,6 +30,16 @@
         "note": "Reviewed at this commit: read pom.xml:40, which holds `<release>13</release>`; it matches the declared range of registry rule java.jdk.end-of-support-12-16, whose sources record a non-LTS JDK feature release the Oracle Java SE Support Roadmap lists as superseded. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 40
+    },
+    {
+      "ruleId": "database.mysql.end-of-life-5.6",
+      "path": "docker/docker-compose.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At a1bbdc5da7406f047269d270969ed9750bb92fa8, docker/docker-compose.yml:4 reads \"image: mysql:5.6.36\". Ebb 0.2.2: MySQL 5.6 entered Oracle Sustaining Support (deadline 2021-02-01)."
+      }
     }
   ]
 }

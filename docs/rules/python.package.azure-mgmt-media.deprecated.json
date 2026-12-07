@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.azure-mgmt-media.deprecated",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/azure-mgmt-media",
+  "affectedVersions": "vers:pypi/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "azure-mgmt-media is deprecated on PyPI",
+  "summary": "PyPI lists azure-mgmt-media 10.2.1 as Development Status :: 7 - Inactive.",
+  "sources": [
+    {
+      "title": "azure-mgmt-media latest release metadata",
+      "url": "https://pypi.org/pypi/azure-mgmt-media/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260623185252/https://pypi.org/pypi/azure-mgmt-media/json",
+      "archivedAt": "2026-06-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

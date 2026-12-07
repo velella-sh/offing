@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.js-beautify.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/js-beautify",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "js-beautify majors 0 are deprecated",
+  "summary": "major indenting and html bug fixes in 1.4.0.",
+  "sources": [
+    {
+      "title": "js-beautify on npm",
+      "url": "https://www.npmjs.com/package/js-beautify",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251216162753/https://www.npmjs.com/package/js-beautify",
+      "archivedAt": "2025-12-16"
+    },
+    {
+      "title": "js-beautify registry metadata",
+      "url": "https://registry.npmjs.org/js-beautify",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230331232631/https://registry.npmjs.org/js-beautify",
+      "archivedAt": "2023-03-31"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

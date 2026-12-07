@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.gorm.io.driver.postgres.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/gorm.io/driver/postgres",
+  "affectedVersions": "vers:golang/v1.5.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "gorm.io/driver/postgres versions retracted by its author",
+  "summary": "v1.5.5: Published accidentally..",
+  "sources": [
+    {
+      "title": "gorm.io/driver/postgres v1.6.3 go.mod",
+      "url": "https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/go-gorm/postgres/1a2d67b91586ce34c989a2b2be91f9c37c0cfb86/go.mod",
+      "archivedAt": "2026-09-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.djjudas21.heimdall.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/djjudas21/heimdall",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "djjudas21/heimdall Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (8.5.4) deprecated.",
+  "sources": [
+    {
+      "title": "djjudas21 Helm chart index",
+      "url": "https://djjudas21.github.io/charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/djjudas21/charts/c00c2ff90bf3ec47424d3427665ac959a152a9d4/index.yaml",
+      "archivedAt": "2026-12-01"
+    },
+    {
+      "title": "djjudas21/heimdall on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/djjudas21/heimdall",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

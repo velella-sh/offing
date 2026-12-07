@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.microsoft-extensions-options-dataannotations.479ae077adb2.deprecated-2-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Microsoft.Extensions.Options.DataAnnotations",
+  "affectedVersions": "vers:nuget/>=2.2.0|<=3.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Microsoft.Extensions.Options.DataAnnotations is deprecated on NuGet",
+  "summary": "NuGet marks 5 listed stable version(s) of Microsoft.Extensions.Options.DataAnnotations as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "Microsoft.Extensions.Options.DataAnnotations NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.options.dataannotations/page/2.2.0-preview2-35157/5.0.0.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.options.dataannotations.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.blizzy78.varnamelen.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/blizzy78/varnamelen",
+  "affectedVersions": "vers:golang/v0.6.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/blizzy78/varnamelen versions retracted by its author",
+  "summary": "v0.6.1: see https://github.com/blizzy78/varnamelen/issues/13, use 0.6.2 or later instead.",
+  "sources": [
+    {
+      "title": "github.com/blizzy78/varnamelen v0.8.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/blizzy78/varnamelen/@v/v0.8.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/blizzy78/varnamelen/372fa520ce626d5c174a14d6a74cf6ebc6775cfd/go.mod",
+      "archivedAt": "2022-03-29"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

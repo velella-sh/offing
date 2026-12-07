@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.ungap.structured-clone.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40ungap/structured-clone",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@ungap/structured-clone majors 0 are deprecated",
+  "summary": "Potential CWE-502 - Update to 1.3.1 or higher",
+  "sources": [
+    {
+      "title": "@ungap/structured-clone on npm",
+      "url": "https://www.npmjs.com/package/@ungap/structured-clone",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423173643/https://www.npmjs.com/package/@ungap/structured-clone",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@ungap/structured-clone registry metadata",
+      "url": "https://registry.npmjs.org/@ungap%2fstructured-clone",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251209032808/https://registry.npmjs.org/@ungap%2fstructured-clone",
+      "archivedAt": "2025-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

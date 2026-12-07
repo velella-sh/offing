@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.symfony.class-loader.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/symfony/class-loader",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "symfony/class-loader is abandoned",
+  "summary": "Packagist marks symfony/class-loader as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "symfony/class-loader on Packagist",
+      "url": "https://packagist.org/packages/symfony/class-loader",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260715230410/https://packagist.org/packages/symfony/class-loader",
+      "archivedAt": "2026-07-15"
+    },
+    {
+      "title": "symfony/class-loader Composer metadata",
+      "url": "https://repo.packagist.org/p2/symfony/class-loader.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

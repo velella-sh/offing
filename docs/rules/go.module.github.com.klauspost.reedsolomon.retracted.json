@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.klauspost.reedsolomon.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/klauspost/reedsolomon",
+  "affectedVersions": "vers:golang/v1.11.2|>=v1.11.3|<=v1.11.5|v1.11.6|v1.12.2",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/klauspost/reedsolomon versions retracted by its author",
+  "summary": "v1.12.2: https://github.com/klauspost/reedsolomon/pull/283. v1.11.6: https://github.com/klauspost/reedsolomon/issues/240. v1.11.3 through v1.11.5: https://github.com/klauspost/reedsolomon/pull/238. v1.11.2: https://github.com/klauspost/reedsolomon/pull/229.",
+  "sources": [
+    {
+      "title": "github.com/klauspost/reedsolomon v1.14.2 go.mod",
+      "url": "https://proxy.golang.org/github.com/klauspost/reedsolomon/@v/v1.14.2.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/klauspost/reedsolomon/af9e2b1b1bad1889954523347758996aafd9c805/go.mod",
+      "archivedAt": "2026-08-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

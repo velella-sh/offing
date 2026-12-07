@@ -52,7 +52,7 @@ test("version patterns accept exact pins only", () => {
 
 test("parses .scala-version with a single pin", async () => {
   assert.deepEqual(parseScalaVersion(await fixture("positive/.scala-version")), [{ value: "2.11.12", line: 1 }]);
-  assert.deepEqual(parseScalaVersion(await fixture("zero/.scala-version")), [{ value: "3.3.4", line: 1 }]);
+  assert.deepEqual(parseScalaVersion(await fixture("zero/.scala-version")), [{ value: "2.13.16", line: 1 }]);
   assert.deepEqual(parseScalaVersion(await fixture("malformed/.scala-version")), []);
 });
 

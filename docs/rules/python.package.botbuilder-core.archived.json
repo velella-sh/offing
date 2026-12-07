@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.botbuilder-core.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/botbuilder-core",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "botbuilder-core is archived on PyPI",
+  "summary": "PyPI marks botbuilder-core as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "botbuilder-core project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/botbuilder-core/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709211618/https://pypi.org/simple/botbuilder-core/",
+      "archivedAt": "2025-07-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

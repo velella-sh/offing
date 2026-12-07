@@ -22,6 +22,16 @@
         "url": "https://registry.npmjs.org/uuid/10.0.0",
         "note": "At 755e2e49dd0a69556b39249b57f5db54b4ae893e, package.json:24 reads `\"uuid\": \"^7.0.3\"`. uuid 10 and earlier are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.deprecated",
+      "path": "package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/aws-sdk",
+        "note": "At 755e2e49dd0a69556b39249b57f5db54b4ae893e, package.json:16 reads \"\\\"aws-sdk\\\": \\\"^2.655.0\\\",\". Ebb 0.2.2: aws-sdk is deprecated."
+      }
     }
   ]
 }

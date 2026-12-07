@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.stevehipwell.istio-operator.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "stevehipwell/istio-operator Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (2.16.7) deprecated.",
+  "sources": [
+    {
+      "title": "stevehipwell Helm chart index",
+      "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+      "archivedAt": "2026-12-02"
+    },
+    {
+      "title": "stevehipwell/istio-operator on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/stevehipwell/istio-operator",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20220108045020id_/https://artifacthub.io/packages/helm/stevehipwell/istio-operator",
+      "archivedAt": "2022-01-08"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.google.crc32.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/google/crc32",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "google/crc32 is abandoned",
+  "summary": "Packagist marks google/crc32 as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "google/crc32 on Packagist",
+      "url": "https://packagist.org/packages/google/crc32",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000634/https://packagist.org/packages/google/crc32",
+      "archivedAt": "2026-12-06"
+    },
+    {
+      "title": "google/crc32 Composer metadata",
+      "url": "https://repo.packagist.org/p2/google/crc32.json",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261206000656/https://repo.packagist.org/p2/google/crc32.json",
+      "archivedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}

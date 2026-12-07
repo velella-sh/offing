@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/container.host-debian.end-of-active-support-12.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-debian.end-of-active-support-12.html"
 image: "/assets/og/container.host-debian.end-of-active-support-12.svg"
-review_date: "2026-12-02"
-last_modified_at: "2026-12-02"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.host-debian.end-of-active-support-12.json"
 ---
 
 # Debian 12 full support ended
 
-**End of active support** as of 2026-07-11. Source: [Debian Releases](https://www.debian.org/releases/).
+**End of active support** as of 2026-07-11. Replacement: Debian 13 (trixie). Source: [Debian Releases](https://www.debian.org/releases/).
 
 Check a version:
 
@@ -32,15 +32,16 @@ The final day of full Bookworm support was 2026-07-11. The Debian LTS Team conti
 | Component | `pkg:generic/debian` |
 | Affected versions | `vers:semver/>=12.0.0\|<13.0.0` |
 | Date from the source | 2026-07-11 |
+| Replacement | Debian 13 (trixie) |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-02 by codex-agent |
-| Review due | 2027-12-02 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.host-debian.end-of-active-support-12` |
 
 ## Sources
 
-- [Debian Releases](https://www.debian.org/releases/) (accessed 2026-12-02)
-- [Updated Debian 12: 12.15 released](https://www.debian.org/News/2026/2026071102) (accessed 2026-12-02)
+- [Debian Releases](https://www.debian.org/releases/) (accessed 2026-12-05)
+- [Updated Debian 12: 12.15 released](https://www.debian.org/News/2026/2026071102) (accessed 2026-12-05)
 
 ## Detected by
 
@@ -50,8 +51,10 @@ The [`container`](../detectors/container.md) detector. See [Detectors](../DETECT
 
 ### Other versions of this product
 
+- [Debian 13 full support ends on 2028-08-09](container.host-debian.end-of-active-support-13.html)
 - [Debian 11 and older are end-of-life](container.host-debian.eol-11-and-older.html)
 - [Debian 12 long-term support ends on June 30, 2028](container.host-debian.eol-12.html)
+- [Debian 13 reaches end of life on 2030-06-30](container.host-debian.eol-13.html)
 - [Debian 10 Extended Long Term Support ends on 2029-06-30](container.host-debian.extended-support-10.html)
 - [Debian 11 Extended Long Term Support ends on 2031-06-30](container.host-debian.extended-support-11.html)
 
@@ -83,7 +86,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Debian 12 full support ended — dates, impact, migration",
       "description": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-active-support",
         "container",
@@ -124,6 +127,14 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of active support as of 2026-07-11. Affected versions: vers:semver/>=12.0.0|\u003c13.0.0. Source: Debian Releases (https://www.debian.org/releases/)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:generic/debian?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Debian 13 (trixie)"
           }
         },
         {

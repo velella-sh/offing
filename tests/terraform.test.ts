@@ -1,3 +1,4 @@
+import { legacyRegistry } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -336,13 +337,11 @@ test("matches a patch release and a GKE version suffix in its minor line", async
   );
 });
 
-test("the committed registry judges EKS, GKE, and AKS control-plane versions", async () => {
-  const rules = await committedRules();
-  for (const purl of [
-    "pkg:generic/amazon-eks",
-    "pkg:generic/google-kubernetes-engine",
-    "pkg:generic/azure-kubernetes-service",
-  ]) {
+test("the Kubernetes registry judges EKS, GKE, and AKS control-plane versions in Terraform", async () => {
+  const { rules } = validateRegistryV2(
+    JSON.parse(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
+  );
+  for (const purl of ["pkg:generic/amazon-eks", "pkg:generic/google-gke", "pkg:generic/azure-aks"]) {
     const matching = rules.filter((item) => item.purl === purl);
     assert.ok(matching.length > 0, purl);
     assert.ok(
@@ -368,9 +367,9 @@ resource "azurerm_kubernetes_cluster" "main" {
   assert.deepEqual(
     findings.map((finding) => finding.ruleId),
     [
-      "terraform.eks.end-of-life-1.30-and-older",
-      "terraform.gke.end-of-life-1.29-and-older",
-      "terraform.aks.end-of-life-1.28-and-older",
+      "kubernetes.amazon-eks.1-30-and-older",
+      "kubernetes.google-gke.1.29-and-older",
+      "kubernetes.azure-aks.1-28-and-older",
     ],
   );
 });
@@ -486,8 +485,12 @@ test("a rule file with an unreadable Package URL is skipped", async () => {
   assert.equal(findings.length, 1);
 });
 
-test("every curated Terraform rule has migration guidance with real verification commands", async () => {
-  for (const item of await committedRules()) {
+test("curated Terraform rules still in the Terraform registry retain their migration guidance", async () => {
+  const previous = await legacyRegistry("terraform");
+  const curated = new Set(previous.rules.filter((rule) => rule.migration).map((rule) => rule.id));
+  const current = (await committedRules()).filter((item) => curated.has(item.id));
+  assert.ok(current.some(({ id }) => id === "terraform.cli.end-of-support-1.12"));
+  for (const item of current) {
     assert.ok(item.migration && item.migration.constraints.length >= 1 && item.migration.steps.length >= 1, item.id);
     assert.ok(
       item.migration.verification.some(

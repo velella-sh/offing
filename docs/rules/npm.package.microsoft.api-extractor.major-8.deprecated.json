@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.microsoft.api-extractor.major-8.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40microsoft/api-extractor",
+  "affectedVersions": "vers:npm/>=8.0.0|<9.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@microsoft/api-extractor majors 8 are deprecated",
+  "summary": "DO NOT USE - This release was accidentally published using the wrong version number.",
+  "sources": [
+    {
+      "title": "@microsoft/api-extractor on npm",
+      "url": "https://www.npmjs.com/package/@microsoft/api-extractor",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260423123708/https://www.npmjs.com/package/@microsoft/api-extractor",
+      "archivedAt": "2026-04-23"
+    },
+    {
+      "title": "@microsoft/api-extractor registry metadata",
+      "url": "https://registry.npmjs.org/@microsoft%2fapi-extractor",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250427233701/https://registry.npmjs.org/@microsoft%2fapi-extractor",
+      "archivedAt": "2025-04-27"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -58,6 +58,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 1ca04e9f2fb4a5ee33e2fb0863e6169ecb2c99a0, .github/workflows/main.yml:11 reads `python-version: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.package.svgwrite.deprecated",
+      "path": "requirements.txt",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://pypi.org/pypi/svgwrite/json",
+        "note": "At 1ca04e9f2fb4a5ee33e2fb0863e6169ecb2c99a0, requirements.txt:8 reads \"svgwrite>=1.1.9\". Ebb 0.2.2: svgwrite is deprecated on PyPI."
+      }
     }
   ]
 }

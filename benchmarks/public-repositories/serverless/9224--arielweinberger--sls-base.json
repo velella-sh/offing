@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read serverless.yml:8 at this commit: `runtime: nodejs20.x`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.deprecated",
+      "path": "package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/aws-sdk",
+        "note": "At ac985fbf36056e3d98dc59846e12e6313c5e46e8, package.json:18 reads \"\\\"aws-sdk\\\": \\\"^2.639.0\\\"\". Ebb 0.2.2: aws-sdk is deprecated."
+      }
     }
   ]
 }

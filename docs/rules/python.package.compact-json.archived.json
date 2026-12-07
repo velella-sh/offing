@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.compact-json.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/compact-json",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "compact-json is archived on PyPI",
+  "summary": "PyPI marks compact-json as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "compact-json project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/compact-json/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260301123333/https://pypi.org/simple/compact-json/",
+      "archivedAt": "2026-03-01"
+    },
+    {
+      "title": "compact-json publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/compact-json/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260707190244/https://pypi.org/pypi/compact-json/json",
+      "archivedAt": "2026-07-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

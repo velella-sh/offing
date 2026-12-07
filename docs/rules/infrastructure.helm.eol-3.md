@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/infrastructure.helm.eol-3.html"
 canonical_url: "https://velella.sh/offing/rules/infrastructure.helm.eol-3.html"
 image: "/assets/og/infrastructure.helm.eol-3.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/infrastructure.helm.eol-3.json"
 ---
 
@@ -34,13 +34,13 @@ The Helm project will end security fixes for Helm 3 on 2027-02-10.
 | Date from the source | 2027-02-10 |
 | Replacement | Follow the Helm upgrade documentation to move to a maintained release. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-11-28 by unreviewed |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `infrastructure.helm.eol-3` |
 
 ## Sources
 
-- [Helm 3 End of Life](https://docs.helm.sh/blog/helm-v3-end-of-life/) (accessed 2026-11-28)
+- [Helm 3 End of Life](https://docs.helm.sh/blog/helm-v3-end-of-life/) (accessed 2026-12-06)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "headline": "Helm 3 security support ends — dates, impact, migration",
       "description": "The Helm project will end security fixes for Helm 3 on 2027-02-10.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "scheduled-end-of-life",
         "infrastructure",

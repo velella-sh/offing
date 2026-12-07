@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SumoLogic.Logging.Common",
+  "affectedVersions": "vers:nuget/>=0.0.0.178|<=0.0.0.216",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SumoLogic.Logging.Common is deprecated on NuGet",
+  "summary": "NuGet marks 6 listed stable version(s) of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy).",
+  "sources": [
+    {
+      "title": "SumoLogic.Logging.Common NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/sumologic.logging.common/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sumologic.logging.common.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

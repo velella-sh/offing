@@ -9,6 +9,7 @@
   "title": "agentops-toolkit was renamed and is no longer maintained",
   "summary": "The maintainer states that agentops-toolkit is no longer maintained and now ships as agentops-accelerator.",
   "replacement": "agentops-accelerator",
+  "deadline": "2026-05-29",
   "sources": [
     {
       "title": "agentops-toolkit rename notice",
@@ -16,12 +17,19 @@
       "accessedAt": "2026-10-16",
       "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/agentops-toolkit/",
       "archivedAt": "2026-10-16"
+    },
+    {
+      "title": "Azure AgentOps v0.3.0 rename",
+      "url": "https://github.com/Azure/agentops/releases/tag/v0.3.0",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/agentops/d851677b1948e11f1a52dd3b6f21de38a066a049/CHANGELOG.md",
+      "archivedAt": "2026-05-29"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-10-16",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
   },
   "migration": {
     "constraints": [

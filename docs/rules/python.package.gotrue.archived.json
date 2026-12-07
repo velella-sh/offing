@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.gotrue.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/gotrue",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "gotrue is archived on PyPI",
+  "summary": "PyPI marks gotrue archived. Supabase states that updates ceased on August 7, 2025.",
+  "deadline": "2025-08-07",
+  "sources": [
+    {
+      "title": "gotrue project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/gotrue/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250709211356/https://pypi.org/simple/gotrue/",
+      "archivedAt": "2025-07-09"
+    },
+    {
+      "title": "gotrue publisher metadata on PyPI",
+      "url": "https://pypi.org/pypi/gotrue/json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260711112708/https://pypi.org/pypi/gotrue/json",
+      "archivedAt": "2026-07-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read package.json:43 at this commit: `\"node-sass\": \"^4.14.1\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "npm.package.lodash.template.deprecated",
+      "path": "package.json",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/lodash.template",
+        "note": "At 66b9c59bf6ea9775e960c365f96bb62cc523114b, package.json:48 reads \"\\\"lodash.template\\\": \\\"^4.5.0\\\"\". Ebb 0.2.2: lodash.template is deprecated."
+      }
     }
   ]
 }

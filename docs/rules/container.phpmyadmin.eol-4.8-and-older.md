@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/container.phpmyadmin.eol-4.8-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.phpmyadmin.eol-4.8-and-older.html"
 image: "/assets/og/container.phpmyadmin.eol-4.8-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/container.phpmyadmin.eol-4.8-and-older.json"
 ---
 
 # phpMyAdmin image release lines 4.8 and older are end-of-life
 
-**End of life.** The source gives no day. Replacement: A phpmyadmin image on a supported release line. Source: [phpMyAdmin downloads and version support policy](https://www.phpmyadmin.net/downloads/).
+**End of life** as of 2019-06-04. Replacement: A phpmyadmin image on a supported release line. Source: [phpMyAdmin downloads and version support policy](https://www.phpmyadmin.net/downloads/).
 
 Check a version:
 
@@ -31,16 +31,16 @@ These phpMyAdmin release lines are unsupported: the vendor's downloads page supp
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/phpmyadmin` |
 | Affected versions | `vers:semver/<4.9.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2019-06-04 |
 | Replacement | A phpmyadmin image on a supported release line |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `container.phpmyadmin.eol-4.8-and-older` |
 
 ## Sources
 
-- [phpMyAdmin downloads and version support policy](https://www.phpmyadmin.net/downloads/) (accessed 2026-11-28)
+- [phpMyAdmin downloads and version support policy](https://www.phpmyadmin.net/downloads/) (accessed 2026-12-06)
 - [Docker Official Image tags for phpmyadmin](https://github.com/docker-library/official-images/blob/master/library/phpmyadmin) (accessed 2026-11-28)
 
 ## Migration
@@ -94,7 +94,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "phpMyAdmin image release lines 4.8 and older are end-of-life — dates, impact, migration",
       "description": "These phpMyAdmin release lines are unsupported: the vendor's downloads page supports only the current stable line and the 4.9 LTS line, and says older releases are unsupported.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-06",
       "keywords": [
         "end-of-life",
         "container",
@@ -134,7 +134,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/phpmyadmin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:semver/\u003c4.9.0. Source: phpMyAdmin downloads and version support policy (https://www.phpmyadmin.net/downloads/)."
+            "text": "End of life as of 2019-06-04. Affected versions: vers:semver/\u003c4.9.0. Source: phpMyAdmin downloads and version support policy (https://www.phpmyadmin.net/downloads/)."
           }
         },
         {

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.specflow-internal-json.0df8795296ac.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/SpecFlow.Internal.Json",
+  "affectedVersions": "vers:nuget/>=1.0.2|<=1.0.8",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "SpecFlow.Internal.Json is deprecated on NuGet",
+  "summary": "NuGet marks 2 listed stable version(s) of SpecFlow.Internal.Json as deprecated (reasons: Legacy).",
+  "sources": [
+    {
+      "title": "SpecFlow.Internal.Json NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/specflow.internal.json/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/specflow.internal.json.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

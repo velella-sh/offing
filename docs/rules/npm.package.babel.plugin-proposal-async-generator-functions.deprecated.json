@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.babel.plugin-proposal-async-generator-functions.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40babel/plugin-proposal-async-generator-functions",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@babel/plugin-proposal-async-generator-functions is deprecated",
+  "summary": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead.",
+  "replacement": "@babel/plugin-transform-async-generator-functions",
+  "sources": [
+    {
+      "title": "@babel/plugin-proposal-async-generator-functions on npm",
+      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-async-generator-functions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250815084715/https://www.npmjs.com/package/@babel/plugin-proposal-async-generator-functions",
+      "archivedAt": "2025-08-15"
+    },
+    {
+      "title": "@babel/plugin-proposal-async-generator-functions registry metadata",
+      "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-async-generator-functions",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230405123556/https://registry.npmjs.org/@babel%2fplugin-proposal-async-generator-functions",
+      "archivedAt": "2023-04-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

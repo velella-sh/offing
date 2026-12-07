@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.btcsuite.btcd.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/btcsuite/btcd",
+  "affectedVersions": "vers:golang/v0.13.0-beta|v0.13.0-beta2|v0.14.0|v0.14.1|v0.14.2|v0.14.3|v0.14.4|v0.14.5|v0.14.6|v0.14.7|v0.15.0|v0.15.1|v0.15.2|v0.16.0|v0.16.1|v0.16.2|v0.16.3|v0.16.4|v0.16.5|v0.17.0|v0.17.1|v0.18.0|v0.18.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/btcsuite/btcd versions retracted by its author",
+  "summary": "v0.18.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.18.0: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.17.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.17.0: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.5: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.4: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.3: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.2: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.16.0: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.15.2: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.15.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.15.0: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.7: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.6: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.6: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.5: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.4: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.3: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.2: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.14.0: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.13.0-beta2: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.13.0-beta: The retract statements below fixes an accidental push of the tags of a btcd fork..",
+  "sources": [
+    {
+      "title": "github.com/btcsuite/btcd v0.27.0 go.mod",
+      "url": "https://proxy.golang.org/github.com/btcsuite/btcd/@v/v0.27.0.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/btcsuite/btcd/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/go.mod",
+      "archivedAt": "2026-10-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

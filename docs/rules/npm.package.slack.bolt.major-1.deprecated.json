@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.slack.bolt.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40slack/bolt",
+  "affectedVersions": "vers:npm/>=1.0.0|<2.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@slack/bolt majors 1 are deprecated",
+  "summary": "Bolt-js version 1.x has been deprecated. Please upgrade to the latest version of bolt-js",
+  "sources": [
+    {
+      "title": "@slack/bolt on npm",
+      "url": "https://www.npmjs.com/package/@slack/bolt",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260415184852/https://www.npmjs.com/package/@slack/bolt",
+      "archivedAt": "2026-04-15"
+    },
+    {
+      "title": "@slack/bolt registry metadata",
+      "url": "https://registry.npmjs.org/@slack%2fbolt",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

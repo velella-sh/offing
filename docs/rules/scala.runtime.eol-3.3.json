@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "scala.runtime.eol-3.3",
+  "ecosystem": "scala",
+  "purl": "pkg:generic/scala",
+  "affectedVersions": "vers:semver/>=3.3.0|<3.4.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Scala 3.3 LTS reaches end-of-life in September 2027",
+  "summary": "The Scala project's development guarantees page and Scala 3.9 LTS announcement state that Scala 3.3 LTS is supported until September 2027 (month precision).",
+  "replacement": "Scala 3.9 LTS",
+  "deadline": "2027-09-30",
+  "sources": [
+    {
+      "title": "Scala development guarantees",
+      "url": "https://www.scala-lang.org/development/",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+      "archivedAt": "2026-08-10"
+    },
+    {
+      "title": "Scala 3.9 LTS released",
+      "url": "https://www.scala-lang.org/news/3.9/",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261021113721/https://www.scala-lang.org/news/3.9/",
+      "archivedAt": "2026-10-21"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  },
+  "migration": {
+    "constraints": [
+      "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+      "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+    ],
+    "steps": [
+      {
+        "id": "update-scala-declaration",
+        "title": "Raise the Scala version",
+        "instructions": "Plan to raise the reported declaration from Scala 3.3 LTS to Scala 3.9 LTS before September 2027.",
+        "targets": "declaration"
+      },
+      {
+        "id": "align-scala-surfaces",
+        "title": "Align other Scala version surfaces",
+        "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+        "targets": "all"
+      }
+    ],
+    "verification": [
+      {
+        "command": "scala -version",
+        "purpose": "Confirm the active Scala runtime is the intended release."
+      },
+      {
+        "command": "sbt -Dsbt.supershell=false compile",
+        "purpose": "Compile the project on the new Scala."
+      },
+      {
+        "command": "sbt -Dsbt.supershell=false test",
+        "purpose": "Run the sbt test suite on the new Scala."
+      }
+    ]
+  }
+}

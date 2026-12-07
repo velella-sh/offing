@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-1.9.3.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-1.9.3.html"
 image: "/assets/og/ruby.runtime.eol-1.9.3.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/ruby.runtime.eol-1.9.3.json"
 ---
 
@@ -34,13 +34,14 @@ The Ruby maintenance branches page marks Ruby 1.9.3 as eol: normal maintenance e
 | Date from the source | 2015-02-23 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-03-05 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-1.9.3` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-05)
+- [Ruby core notice for Ruby 1.9.3 end of support](https://www.ruby-lang.org/en/news/2015/02/23/support-for-ruby-1-9-3-has-ended/) (accessed 2026-12-05)
 
 ## Migration
 
@@ -107,7 +108,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 1.9.3 is end-of-life — dates, impact, migration",
       "description": "The Ruby maintenance branches page marks Ruby 1.9.3 as eol: normal maintenance ended on 2014-02-24 and the branch reached end-of-life on 2015-02-23.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "ruby",
@@ -123,6 +124,11 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
           "@type": "CreativeWork",
           "name": "Ruby maintenance branches",
           "url": "https://www.ruby-lang.org/en/downloads/branches/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ruby core notice for Ruby 1.9.3 end of support",
+          "url": "https://www.ruby-lang.org/en/news/2015/02/23/support-for-ruby-1-9-3-has-ended/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ruby.json",

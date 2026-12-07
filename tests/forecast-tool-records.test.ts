@@ -146,7 +146,7 @@ test("acc-predicted-eol emits schema-valid advisory page data and preserves the 
   const files = [
     { path: "go.mod", contents: "module example.com/forecast\n\ngo 1.26.0\n" },
     { path: "go.work", contents: "go 1.26.0\n" },
-    { path: "rust-toolchain.toml", contents: '[toolchain]\nchannel = "1.100.0"\n' },
+    { path: "rust-toolchain.toml", contents: '[toolchain]\nchannel = "1.100.1"\n' },
     { path: ".ruby-version", contents: "3.4.0\n" },
     { path: "web/package.json", contents: '{"dependencies":{"next":"15.0.0"}}' },
   ];

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.runtime-win-x86-microsoft-netcore-dotnethostresolver.355b01501de9.deprecated-2-2-0",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/runtime.win-x86.Microsoft.NETCore.DotNetHostResolver",
+  "affectedVersions": "vers:nuget/>=2.2.0|<=3.0.3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver is deprecated on NuGet",
+  "summary": "NuGet marks 13 listed stable version(s) of runtime.win-x86.Microsoft.NETCore.DotNetHostResolver as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "sources": [
+    {
+      "title": "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnethostresolver/page/2.0.0-preview1-002111-00/3.0.0-preview9-19423-09.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnethostresolver.json"
+    },
+    {
+      "title": "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver NuGet registration page",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnethostresolver/page/3.0.0-rc1-19456-20/5.0.12.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnethostresolver.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

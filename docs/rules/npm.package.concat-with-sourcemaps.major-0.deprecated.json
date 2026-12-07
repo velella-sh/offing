@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.concat-with-sourcemaps.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/concat-with-sourcemaps",
+  "affectedVersions": "vers:npm/<1.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "concat-with-sourcemaps majors 0 are deprecated",
+  "summary": "important fix in v1.0.6",
+  "sources": [
+    {
+      "title": "concat-with-sourcemaps on npm",
+      "url": "https://www.npmjs.com/package/concat-with-sourcemaps",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250731033430/https://www.npmjs.com/package/concat-with-sourcemaps",
+      "archivedAt": "2025-07-31"
+    },
+    {
+      "title": "concat-with-sourcemaps registry metadata",
+      "url": "https://registry.npmjs.org/concat-with-sourcemaps",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260605100120/https://registry.npmjs.org/concat-with-sourcemaps",
+      "archivedAt": "2026-06-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

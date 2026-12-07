@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated",
+  "ecosystem": "kubernetes",
+  "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+  "affectedVersions": "vers:semver/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "kokuwa/fluentd-elasticsearch Helm chart is deprecated",
+  "summary": "The publisher marks the newest chart version (15.0.0) deprecated.",
+  "sources": [
+    {
+      "title": "kokuwa Helm chart index",
+      "url": "https://kokuwaio.github.io/helm-charts/index.yaml",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/kokuwaio/helm-charts/f4c6acbdf0e8b0c86a2093407e5db52478e75913/index.yaml",
+      "archivedAt": "2026-10-21"
+    },
+    {
+      "title": "kokuwa/fluentd-elasticsearch on Artifact Hub",
+      "url": "https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260617232530id_/https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+      "archivedAt": "2026-06-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

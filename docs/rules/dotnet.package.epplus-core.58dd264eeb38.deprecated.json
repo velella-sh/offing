@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.epplus-core.58dd264eeb38.deprecated",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/EPPlus.Core",
+  "affectedVersions": "vers:nuget/>=1.0.0|<=1.5.4",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "EPPlus.Core is deprecated on NuGet",
+  "summary": "NuGet marks 14 listed stable version(s) of EPPlus.Core as deprecated (reasons: Legacy, Other). The publisher's message: \"Latest EPPlus supports .NETStandard 2.0, .NETCoreApp 2.1, .NETFramework 3.5 and .NETFramework 4.0.\"",
+  "replacement": "EPPlus",
+  "sources": [
+    {
+      "title": "EPPlus.Core NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/epplus.core/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.core.json"
+    },
+    {
+      "title": "EPPlus NuGet registration for the replacement release",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/epplus/page/8.6.4/9.0.0-preview2.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

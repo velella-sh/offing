@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/ILogger.Moq",
+  "affectedVersions": "vers:nuget/1.0.33",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "ILogger.Moq is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of ILogger.Moq as deprecated (reasons: Other). The publisher's message: \"Released the wrong version\"",
+  "replacement": "ILogger.Moq",
+  "sources": [
+    {
+      "title": "ILogger.Moq NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/ilogger.moq/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ilogger.moq.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

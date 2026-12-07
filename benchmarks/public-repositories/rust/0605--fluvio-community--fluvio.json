@@ -77,6 +77,146 @@
         "note": "dev-tools/smartmodule.Dockerfile:15. The empty ARCH default leaves the explicit ubuntu:22.04 base.",
         "url": "https://github.com/fluvio-community/fluvio/blob/52673942c1c7364f36f2e05da972436f761243cd/dev-tools/smartmodule.Dockerfile#L14-L15"
       }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/cd_dev.yaml",
+      "line": 125,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/cd_dev.yaml:125 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/cd_dev.yaml",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/cd_dev.yaml:175 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/cd_dev.yaml",
+      "line": 249,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/cd_dev.yaml:249 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/hourly.yml",
+      "line": 235,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/hourly.yml:235 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/publish_crates.yml",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/publish_crates.yml:72 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/publish.yml",
+      "line": 130,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/publish.yml:130 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/publish.yml",
+      "line": 177,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/publish.yml:177 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/publish.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/publish.yml:83 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/release.yml",
+      "line": 126,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/release.yml:126 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/release.yml",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/release.yml:175 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/release.yml",
+      "line": 227,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/release.yml:227 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/release.yml",
+      "line": 293,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/release.yml:293 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/release.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/release.yml:82 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.8398a7.action-slack",
+      "path": ".github/workflows/weekly.yml",
+      "line": 47,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/8398a7/action-slack",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/weekly.yml:47 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
+      }
     }
   ]
 }

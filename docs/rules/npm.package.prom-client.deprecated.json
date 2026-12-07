@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.prom-client.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/prom-client",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "prom-client is deprecated",
+  "summary": "prom-client has been replaced by @prometheus-io/client",
+  "sources": [
+    {
+      "title": "prom-client on npm",
+      "url": "https://www.npmjs.com/package/prom-client",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250808143441/https://www.npmjs.com/package/prom-client",
+      "archivedAt": "2025-08-08"
+    },
+    {
+      "title": "prom-client registry metadata",
+      "url": "https://registry.npmjs.org/prom-client",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20240317084625/https://registry.npmjs.org/prom-client",
+      "archivedAt": "2024-03-17"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

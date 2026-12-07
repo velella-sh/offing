@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.mongodb.end-of-life-8.0",
+  "ecosystem": "database",
+  "purl": "pkg:generic/mongodb",
+  "affectedVersions": "vers:semver/>=8.0.0|<8.1.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "MongoDB 8.0 reaches end of life on 2029-10-31",
+  "summary": "The MongoDB Server lifecycle schedule lists 2029-10-31 as the end of life date for MongoDB 8.0.",
+  "deadline": "2029-10-31",
+  "sources": [
+    {
+      "title": "MongoDB Server lifecycle schedule",
+      "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+      "archivedAt": "2026-11-23"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "claude-agent"
+  }
+}

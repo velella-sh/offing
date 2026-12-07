@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/terraform.function.list-map.html"
 canonical_url: "https://velella.sh/offing/rules/terraform.function.list-map.html"
 image: "/assets/og/terraform.function.list-map.svg"
-review_date: "2026-10-31"
-last_modified_at: "2026-10-31"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/terraform.function.list-map.json"
 ---
 
 # The list() and map() functions were removed in Terraform 0.15
 
-**Removed.** The source gives no day. Replacement: tolist([ ... ]) for list(), tomap({ ... }) for map(). Source: [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15).
+**Removed** as of 2021-04-14. Replacement: tolist([ ... ]) for list(), tomap({ ... }) for map(). Source: [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15).
 
 Check a version:
 
@@ -31,18 +31,19 @@ Terraform v0.12 replaced the list() and map() functions with first-class [ ... ]
 | Ecosystem | `terraform` |
 | Component | `pkg:generic/terraform` |
 | Affected versions | `vers:semver/>=0.15.0` |
-| Date from the source | The source gives no day |
+| Date from the source | 2021-04-14 |
 | Replacement | tolist([ ... ]) for list(), tomap({ ... }) for map() |
 | Evidence last seen | 2026-10-31 |
-| Reviewed | 2026-10-31 by arminazimi |
-| Review due | 2027-01-29 (90 days after the last review) |
+| Reviewed | 2026-12-06 by codex-agent |
+| Review due | 2027-03-06 (90 days after the last review) |
 | Rule ID | `terraform.function.list-map` |
 
 ## Sources
 
-- [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15) (accessed 2026-10-31)
+- [Terraform 0.15 upgrade guide: legacy configuration language features](https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15) (accessed 2026-12-06)
 - [Terraform tolist function](https://developer.hashicorp.com/terraform/language/functions/tolist) (accessed 2026-10-31)
 - [Terraform tomap function](https://developer.hashicorp.com/terraform/language/functions/tomap) (accessed 2026-10-31)
+- [Terraform v0.15.0 release](https://github.com/hashicorp/terraform/releases/tag/v0.15.0) (accessed 2026-12-05)
 
 ## Migration
 
@@ -70,14 +71,14 @@ The `terraform` detector. See [Detectors](../DETECTORS.md) and [Compatibility](.
 
 ### Same ecosystem
 
-- [AKS 1.28 and earlier are no longer supported](terraform.aks.end-of-life-1.28-and-older.html)
-- [AKS 1.29 is past long-term support](terraform.aks.end-of-life-1.29.html)
-- [AKS 1.30 is past long-term support](terraform.aks.end-of-life-1.30.html)
-- [AKS 1.31 is past its 12-month support window](terraform.aks.end-of-support-1.31.html)
-- [AKS 1.32 is past its 12-month support window](terraform.aks.end-of-support-1.32.html)
-- [AKS 1.33 is past its 12-month support window](terraform.aks.end-of-support-1.33.html)
 - [Terraform CLI 1.0 is no longer a supported release line](terraform.cli.end-of-support-1.0.html)
 - [Terraform CLI 1.1 is no longer a supported release line](terraform.cli.end-of-support-1.1.html)
+- [Terraform CLI 1.10 is no longer a supported release line](terraform.cli.end-of-support-1.10.html)
+- [Terraform CLI 1.11 is no longer a supported release line](terraform.cli.end-of-support-1.11.html)
+- [Terraform CLI 1.12 is no longer a supported release line](terraform.cli.end-of-support-1.12.html)
+- [Terraform CLI 1.13 is no longer a supported release line](terraform.cli.end-of-support-1.13.html)
+- [Terraform CLI 1.14 is no longer a supported release line](terraform.cli.end-of-support-1.14.html)
+- [Terraform CLI 1.15 is no longer a supported release line](terraform.cli.end-of-support-1.15.html)
 
 
 ## Data
@@ -96,7 +97,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "headline": "The list() and map() functions were removed in Terraform 0.15 — dates, impact, migration",
       "description": "Terraform v0.12 replaced the list() and map() functions with first-class [ ... ] and { ... } syntax, and the v0.15 upgrade guide states that the deprecated functions were removed in v0.15.",
       "inLanguage": "en",
-      "dateModified": "2026-10-31",
+      "dateModified": "2026-12-06",
       "keywords": [
         "removed",
         "terraform",
@@ -122,6 +123,11 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Terraform tomap function",
           "url": "https://developer.hashicorp.com/terraform/language/functions/tomap"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Terraform v0.15.0 release",
+          "url": "https://github.com/hashicorp/terraform/releases/tag/v0.15.0"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/terraform.json",
@@ -141,7 +147,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:generic/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Removed. The source gives no day. Affected versions: vers:semver/>=0.15.0. Source: Terraform 0.15 upgrade guide: legacy configuration language features (https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15)."
+            "text": "Removed as of 2021-04-14. Affected versions: vers:semver/>=0.15.0. Source: Terraform 0.15 upgrade guide: legacy configuration language features (https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15)."
           }
         },
         {

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.imagej.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.imagej.deprecated.html"
 image: "/assets/og/python.package.imagej.deprecated.svg"
-review_date: "2026-10-16"
-last_modified_at: "2026-10-16"
+review_date: "2026-12-06"
+last_modified_at: "2026-12-06"
 json_twin: "/rules/python.package.imagej.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The maintainers state that the imagej Python package was renamed to pyimagej.
 | Date from the source | The source gives no day |
 | Replacement | pyimagej |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-10-16 by arminazimi |
-| Review due | 2027-10-16 (365 days after the last review) |
+| Reviewed | 2026-12-06 by claude-agent |
+| Review due | 2027-12-06 (365 days after the last review) |
 | Rule ID | `python.package.imagej.deprecated` |
 
 ## Sources
 
-- [imagej rename notice](https://pypi.org/project/imagej/) (accessed 2026-10-16)
+- [imagej rename notice](https://pypi.org/project/imagej/) (accessed 2026-12-06)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "imagej was renamed to pyimagej — dates, impact, migration",
       "description": "The maintainers state that the imagej Python package was renamed to pyimagej.",
       "inLanguage": "en",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-06",
       "keywords": [
         "deprecated",
         "python",

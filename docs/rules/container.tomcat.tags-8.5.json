@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.tomcat.tags-8.5",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/tomcat",
+  "affectedVersions": "vers:semver/8.5-jdk11|8.5-jdk11-corretto|8.5-jdk11-corretto-al2|8.5-jdk11-temurin|8.5-jdk11-temurin-focal|8.5-jdk11-temurin-jammy|8.5-jdk17|8.5-jdk17-corretto|8.5-jdk17-corretto-al2|8.5-jdk17-temurin|8.5-jdk17-temurin-focal|8.5-jdk17-temurin-jammy|8.5-jdk21|8.5-jdk21-corretto|8.5-jdk21-corretto-al2|8.5-jdk21-temurin|8.5-jdk21-temurin-jammy|8.5-jdk8|8.5-jdk8-corretto|8.5-jdk8-corretto-al2|8.5-jdk8-temurin|8.5-jdk8-temurin-focal|8.5-jdk8-temurin-jammy|8.5-jre11|8.5-jre11-temurin|8.5-jre11-temurin-focal|8.5-jre11-temurin-jammy|8.5-jre17|8.5-jre17-temurin|8.5-jre17-temurin-focal|8.5-jre17-temurin-jammy|8.5-jre21|8.5-jre21-temurin|8.5-jre21-temurin-jammy|8.5-jre8|8.5-jre8-temurin|8.5-jre8-temurin-focal|8.5-jre8-temurin-jammy|8.5|8.5.100-jdk11|8.5.100-jdk11-corretto|8.5.100-jdk11-corretto-al2|8.5.100-jdk11-temurin|8.5.100-jdk11-temurin-focal|8.5.100-jdk11-temurin-jammy|8.5.100-jdk17|8.5.100-jdk17-corretto|8.5.100-jdk17-corretto-al2|8.5.100-jdk17-temurin|8.5.100-jdk17-temurin-focal|8.5.100-jdk17-temurin-jammy|8.5.100-jdk21|8.5.100-jdk21-corretto|8.5.100-jdk21-corretto-al2|8.5.100-jdk21-temurin|8.5.100-jdk21-temurin-jammy|8.5.100-jdk8|8.5.100-jdk8-corretto|8.5.100-jdk8-corretto-al2|8.5.100-jdk8-temurin|8.5.100-jdk8-temurin-focal|8.5.100-jdk8-temurin-jammy|8.5.100-jre11|8.5.100-jre11-temurin|8.5.100-jre11-temurin-focal|8.5.100-jre11-temurin-jammy|8.5.100-jre17|8.5.100-jre17-temurin|8.5.100-jre17-temurin-focal|8.5.100-jre17-temurin-jammy|8.5.100-jre21|8.5.100-jre21-temurin|8.5.100-jre21-temurin-jammy|8.5.100-jre8|8.5.100-jre8-temurin|8.5.100-jre8-temurin-focal|8.5.100-jre8-temurin-jammy|8.5.100",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "tomcat official image release line 8.5 has ended",
+  "summary": "The vendor marks the product release used by these tags as end-of-life on 2024-03-31. Docker Official Images declares the affected tags at the recorded commit.",
+  "deadline": "2024-03-31",
+  "sources": [
+    {
+      "title": "Apache Tomcat 8.5.x end of life",
+      "url": "https://tomcat.apache.org/tomcat-85-eol.html",
+      "archiveUrl": "https://web.archive.org/web/20261005152316/https://tomcat.apache.org/tomcat-85-eol.html",
+      "archivedAt": "2026-10-05",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Docker Official Images library/tomcat",
+      "url": "https://github.com/docker-library/official-images/blob/538db143c18ccf293eeb7186eedd0a090b76ad94/library/tomcat",
+      "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/538db143c18ccf293eeb7186eedd0a090b76ad94/library/tomcat",
+      "archivedAt": "2024-03-25",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

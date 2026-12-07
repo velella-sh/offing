@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.teoxoy.profile-readme-stats",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/teoxoy/profile-readme-stats",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "teoxoy/profile-readme-stats is archived",
+  "summary": "The owner archived the GitHub Action repository teoxoy/profile-readme-stats. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: teoxoy/profile-readme-stats",
+      "url": "https://github.com/teoxoy/profile-readme-stats",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260223130957/https://github.com/teoxoy/profile-readme-stats",
+      "archivedAt": "2026-02-23"
+    },
+    {
+      "title": "GitHub archived flag: teoxoy/profile-readme-stats",
+      "url": "https://api.github.com/repos/teoxoy/profile-readme-stats",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

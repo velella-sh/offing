@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.petamoriken.float16.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40petamoriken/float16",
+  "affectedVersions": "vers:npm/<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@petamoriken/float16 majors 0–2 are deprecated",
+  "summary": "critical bug fixed in v3.1.1",
+  "sources": [
+    {
+      "title": "@petamoriken/float16 on npm",
+      "url": "https://www.npmjs.com/package/@petamoriken/float16",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250505185950/https://www.npmjs.com/package/@petamoriken/float16",
+      "archivedAt": "2025-05-05"
+    },
+    {
+      "title": "@petamoriken/float16 registry metadata",
+      "url": "https://registry.npmjs.org/@petamoriken%2ffloat16",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.elasticsearch-net.ad6eaa28d2da.deprecated-7-17-5",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/Elasticsearch.Net",
+  "affectedVersions": "vers:nuget/7.17.5",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Elasticsearch.Net is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of Elasticsearch.Net as deprecated (reasons: Legacy). The publisher's message: \"Elasticsearch.Net goes end of life at the end of the year and will no longer be maintained after this date. Please consider migrating to the new client.\"",
+  "replacement": "Elastic.Clients.Elasticsearch",
+  "sources": [
+    {
+      "title": "Elasticsearch.Net on NuGet (deprecation metadata)",
+      "url": "https://www.nuget.org/packages/Elasticsearch.Net/7.17.5",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260422081417id_/https://www.nuget.org/packages/Elasticsearch.Net/7.17.5",
+      "archivedAt": "2026-04-22"
+    },
+    {
+      "title": "Elasticsearch.Net NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205150709id_/https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/index.json"
+    },
+    {
+      "title": "Elasticsearch.Net NuGet registration page containing 7.17.5",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/page/7.4.2/7.17.5.json",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261205150701id_/https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/page/7.4.2/7.17.5.json",
+      "archivedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

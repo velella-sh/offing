@@ -67,6 +67,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At cb53d749a9e4e78dd511060eb1f7f4093f16dce6, .github/workflows/auto-publish-snapshot.yml:22 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.gradle.gradle-build-action",
+      "path": ".github/workflows/publish-release.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/gradle/gradle-build-action",
+        "note": "At cb53d749a9e4e78dd511060eb1f7f4093f16dce6, .github/workflows/publish-release.yml:32 reads \"uses: gradle/gradle-build-action@v2\". Ebb 0.2.2: gradle/gradle-build-action is archived."
+      }
     }
   ]
 }

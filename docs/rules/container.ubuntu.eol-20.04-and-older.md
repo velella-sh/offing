@@ -1,18 +1,18 @@
 ---
 title: "Ubuntu image release lines 20.04 and older are past standard support end-of-life — dates, impact, migration"
-description: "These Ubuntu releases no longer receive standard security updates from the vendor."
+description: "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date."
 layout: doc
 permalink: "/rules/container.ubuntu.eol-20.04-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.ubuntu.eol-20.04-and-older.html"
 image: "/assets/og/container.ubuntu.eol-20.04-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-05"
+last_modified_at: "2026-12-05"
 json_twin: "/rules/container.ubuntu.eol-20.04-and-older.json"
 ---
 
 # Ubuntu image release lines 20.04 and older are past standard support end-of-life
 
-**End of life** as of 2025-05-31. Replacement: An ubuntu image on a supported release line. Source: [Ubuntu release cycle](https://ubuntu.com/about/release-cycle).
+**End of life** as of 2025-05-29. Replacement: An ubuntu image on a supported release line. Source: [Ubuntu release cycle](https://ubuntu.com/about/release-cycle).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:docker/library/ubuntu
 ```
 
-These Ubuntu releases no longer receive standard security updates from the vendor.
+These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,17 +31,21 @@ These Ubuntu releases no longer receive standard security updates from the vendo
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/ubuntu` |
 | Affected versions | `vers:semver/<20.10.0` |
-| Date from the source | 2025-05-31 |
+| Date from the source | 2025-05-29 |
 | Replacement | An ubuntu image on a supported release line |
 | Evidence last seen | 2026-10-26 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-05 by codex-agent |
+| Review due | 2027-12-05 (365 days after the last review) |
 | Rule ID | `container.ubuntu.eol-20.04-and-older` |
 
 ## Sources
 
 - [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-11-28)
 - [Docker Official Image tags for ubuntu](https://github.com/docker-library/official-images/blob/master/library/ubuntu) (accessed 2026-11-28)
+- [Ubuntu Release Team release archive](https://ubuntu.com/project/docs/release-team/list-of-releases/) (accessed 2026-12-05)
+- [Ubuntu 14.04 basic support ended 25 April 2019](https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html) (accessed 2026-12-05)
+- [Ubuntu 18.04 standard support ended 31 May 2023](https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html) (accessed 2026-12-05)
+- [Ubuntu 20.04 standard support ended 29 May 2025](https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html) (accessed 2026-12-05)
 
 ## Migration
 
@@ -102,9 +106,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "url": "https://velella.sh/offing/rules/container.ubuntu.eol-20.04-and-older.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/container.ubuntu.eol-20.04-and-older.html",
       "headline": "Ubuntu image release lines 20.04 and older are past standard support end-of-life — dates, impact, migration",
-      "description": "These Ubuntu releases no longer receive standard security updates from the vendor.",
+      "description": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-05",
       "keywords": [
         "end-of-life",
         "container",
@@ -125,6 +129,26 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Docker Official Image tags for ubuntu",
           "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",
@@ -144,7 +168,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/ubuntu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2025-05-31. Affected versions: vers:semver/\u003c20.10.0. Source: Ubuntu release cycle (https://ubuntu.com/about/release-cycle)."
+            "text": "End of life as of 2025-05-29. Affected versions: vers:semver/\u003c20.10.0. Source: Ubuntu release cycle (https://ubuntu.com/about/release-cycle)."
           }
         },
         {

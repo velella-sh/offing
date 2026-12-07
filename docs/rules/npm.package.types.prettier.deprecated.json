@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.types.prettier.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40types/prettier",
+  "affectedVersions": "vers:npm/3.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@types/prettier is deprecated",
+  "summary": "This is a stub types definition. prettier provides its own type definitions, so you do not need this installed.",
+  "replacement": "prettier",
+  "sources": [
+    {
+      "title": "@types/prettier on npm",
+      "url": "https://www.npmjs.com/package/@types/prettier",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260411031052/https://www.npmjs.com/package/@types/prettier",
+      "archivedAt": "2026-04-11"
+    },
+    {
+      "title": "@types/prettier registry metadata",
+      "url": "https://registry.npmjs.org/@types%2fprettier",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

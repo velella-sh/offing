@@ -13,19 +13,21 @@
     {
       "title": "superlinked legacy framework notice",
       "url": "https://pypi.org/project/superlinked/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/superlinked/",
-      "archivedAt": "2026-10-16"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20250404195118/https://pypi.org/project/superlinked/",
+      "archivedAt": "2025-04-04"
     },
     {
       "title": "SIE SDK package metadata",
       "url": "https://pypi.org/project/sie-sdk/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20260410152346/https://pypi.org/project/sie-sdk/",
+      "archivedAt": "2026-04-10"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   },
   "migration": {

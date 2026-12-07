@@ -8,17 +8,27 @@
   "severity": "low",
   "title": "Debian 12 long-term support ends on June 30, 2028",
   "summary": "The Debian project schedules the end of Bookworm long-term support for June 30, 2028. During LTS, Debian covers only i386, amd64, armhf, arm64 and ppc64el.",
+  "replacement": "Debian 13 (trixie)",
   "deadline": "2028-06-30",
   "sources": [
     {
       "title": "Debian Bookworm release information",
       "url": "https://www.debian.org/releases/bookworm/",
-      "accessedAt": "2026-11-28"
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261128135427/https://www.debian.org/releases/bookworm/",
+      "archivedAt": "2026-11-28"
+    },
+    {
+      "title": "Debian Bookworm LTS team handover announcement",
+      "url": "https://www.debian.org/News/2026/20260712",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261203221856/https://www.debian.org/News/2026/20260712",
+      "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-28",
-    "reviewedAt": "2026-11-28",
+    "reviewedAt": "2026-12-05",
     "reviewer": "codex-agent"
   }
 }

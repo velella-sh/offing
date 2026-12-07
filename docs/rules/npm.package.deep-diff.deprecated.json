@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.deep-diff.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/deep-diff",
+  "affectedVersions": "vers:npm/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "deep-diff is deprecated",
+  "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
+  "sources": [
+    {
+      "title": "deep-diff on npm",
+      "url": "https://www.npmjs.com/package/deep-diff",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251113091442/https://www.npmjs.com/package/deep-diff",
+      "archivedAt": "2025-11-13"
+    },
+    {
+      "title": "deep-diff registry metadata",
+      "url": "https://registry.npmjs.org/deep-diff",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20230514173931/https://registry.npmjs.org/deep-diff",
+      "archivedAt": "2023-05-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

@@ -9,19 +9,34 @@
   "title": "Sysconfig.expand_makefile_vars is deprecated",
   "summary": "Python 3.14 deprecates sysconfig.expand_makefile_vars, to be removed in Python 3.16.",
   "replacement": "the vars argument of sysconfig.get_paths()",
+  "deadline": "2025-10-07",
   "sources": [
     {
       "title": "Python deprecations: pending removal in 3.16",
       "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-      "accessedAt": "2026-10-21",
-      "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-      "archivedAt": "2026-10-21"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/39afd290ae2b086bc1e7c560229164ead22cd9c4/Doc/deprecations/pending-removal-in-3.16.rst",
+      "archivedAt": "2025-05-02"
+    },
+    {
+      "title": "CPython 3.16 removal entry records the sysconfig deprecation in 3.14",
+      "url": "https://github.com/python/cpython/blob/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst",
+      "archivedAt": "2026-05-07"
+    },
+    {
+      "title": "PEP 745 release schedule",
+      "url": "https://peps.python.org/pep-0745/",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst",
+      "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-21",
-    "reviewedAt": "2026-10-21",
-    "reviewer": "arminazimi"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   },
   "migration": {
     "constraints": [

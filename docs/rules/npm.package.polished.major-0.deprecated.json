@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.polished.major-0.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/polished",
+  "affectedVersions": "vers:npm/!=2.0.0-alpha.0|!=2.0.0-alpha.1|!=2.0.0-beta.0|!=2.0.0-beta.1|<3.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "polished majors 0–2 are deprecated",
+  "summary": "polished@2.X is no longer supported. Please upgrade to @latest for important bug and security fixes.",
+  "sources": [
+    {
+      "title": "polished on npm",
+      "url": "https://www.npmjs.com/package/polished",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250918222353/https://www.npmjs.com/package/polished",
+      "archivedAt": "2025-09-18"
+    },
+    {
+      "title": "polished registry metadata",
+      "url": "https://registry.npmjs.org/polished",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260207161415/https://registry.npmjs.org/polished",
+      "archivedAt": "2026-02-07"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

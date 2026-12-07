@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.jose.major-3.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/jose",
+  "affectedVersions": "vers:npm/>=3.0.0|<4.0.0-0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "jose majors 3 are deprecated",
+  "summary": "this version is no longer supported",
+  "sources": [
+    {
+      "title": "jose on npm",
+      "url": "https://www.npmjs.com/package/jose",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250920193110/https://www.npmjs.com/package/jose",
+      "archivedAt": "2025-09-20"
+    },
+    {
+      "title": "jose registry metadata",
+      "url": "https://registry.npmjs.org/jose",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20251209204127/https://registry.npmjs.org/jose",
+      "archivedAt": "2025-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

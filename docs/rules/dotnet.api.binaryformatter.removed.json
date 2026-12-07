@@ -9,16 +9,33 @@
   "title": "The in-box BinaryFormatter implementation is removed",
   "summary": "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed.",
   "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+  "deadline": "2024-11-12",
   "sources": [
     {
       "title": "In-box BinaryFormatter implementation removed and always throws",
       "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
-      "accessedAt": "2026-12-02"
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/020cd4a325f2f29d82412789c9d679f2940272ae/docs/core/compatibility/serialization/9.0/binaryformatter-removal.md",
+      "archivedAt": "2025-12-03"
+    },
+    {
+      "title": ".NET 9.0.0 release record",
+      "url": "https://github.com/dotnet/core/blob/main/release-notes/9.0/9.0.0/9.0.0.md",
+      "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/1e25f89d8062c1bb82b1fed90f29b5ee8b10e716/release-notes/9.0/9.0.0/9.0.0.md",
+      "archivedAt": "2026-08-26",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "BinaryFormatter migration guide",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20261115125138/https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+      "archivedAt": "2026-11-15"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-02",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
   }
 }

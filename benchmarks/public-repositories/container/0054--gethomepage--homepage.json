@@ -80,6 +80,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, .python-version:1 reads `3.13`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, package.json:57 reads \"\\\"eslint\\\": \\\"^9.25.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

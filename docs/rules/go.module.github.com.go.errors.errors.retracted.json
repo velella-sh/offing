@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "go.module.github.com.go.errors.errors.retracted",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/go-errors/errors",
+  "affectedVersions": "vers:golang/v1.3.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "github.com/go-errors/errors versions retracted by its author",
+  "summary": "v1.3.0: Was not API-compatible with earlier or later releases..",
+  "sources": [
+    {
+      "title": "github.com/go-errors/errors v1.5.1 go.mod",
+      "url": "https://proxy.golang.org/github.com/go-errors/errors/@v/v1.5.1.mod",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/go-errors/errors/1b7bbfb2f065f79536b843f8e2047e36aadd7846/go.mod",
+      "archivedAt": "2023-09-15"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

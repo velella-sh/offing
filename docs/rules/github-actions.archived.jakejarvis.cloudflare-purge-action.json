@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.jakejarvis.cloudflare-purge-action",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/jakejarvis/cloudflare-purge-action",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "jakejarvis/cloudflare-purge-action is archived",
+  "summary": "The owner archived the GitHub Action repository jakejarvis/cloudflare-purge-action. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: jakejarvis/cloudflare-purge-action",
+      "url": "https://github.com/jakejarvis/cloudflare-purge-action",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260812132019/https://github.com/jakejarvis/cloudflare-purge-action",
+      "archivedAt": "2026-08-12"
+    },
+    {
+      "title": "GitHub archived flag: jakejarvis/cloudflare-purge-action",
+      "url": "https://api.github.com/repos/jakejarvis/cloudflare-purge-action",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

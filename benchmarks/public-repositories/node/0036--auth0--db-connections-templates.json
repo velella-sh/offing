@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 17 of .github/workflows/node-tests.yml reads node-version: [12, 16, 18, 22], a Node.js 22 declaration, which is scheduled to reach end-of-life on 2027-04-30."
       }
+    },
+    {
+      "ruleId": "npm.package.rimraf.major-1.deprecated",
+      "path": "package.json",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/rimraf",
+        "note": "At d169ed32e87f5d42fece97e83fd83cd9c66d5bcb, package.json:30 reads \"\\\"rimraf\\\": \\\"^2.6.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
+      }
     }
   ]
 }

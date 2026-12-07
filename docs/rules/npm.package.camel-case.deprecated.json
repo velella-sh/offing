@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.camel-case.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/camel-case",
+  "affectedVersions": "vers:npm/5.0.0",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "camel-case is deprecated",
+  "summary": "Use `change-case`",
+  "sources": [
+    {
+      "title": "camel-case on npm",
+      "url": "https://www.npmjs.com/package/camel-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20250825144201/https://www.npmjs.com/package/camel-case",
+      "archivedAt": "2025-08-25"
+    },
+    {
+      "title": "camel-case registry metadata",
+      "url": "https://registry.npmjs.org/camel-case",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260814211257/https://registry.npmjs.org/camel-case",
+      "archivedAt": "2026-08-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "antigravity-agent"
+  }
+}

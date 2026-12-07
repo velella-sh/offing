@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "dotnet.package.testableio-system-io-abstractions.d6b7c3689821.deprecated-17-2-26",
+  "ecosystem": "dotnet",
+  "purl": "pkg:nuget/TestableIO.System.IO.Abstractions",
+  "affectedVersions": "vers:nuget/17.2.26",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "TestableIO.System.IO.Abstractions is deprecated on NuGet",
+  "summary": "NuGet marks 1 listed stable version(s) of TestableIO.System.IO.Abstractions as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change and will be re-published as v18.\"",
+  "sources": [
+    {
+      "title": "TestableIO.System.IO.Abstractions NuGet registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/testableio.system.io.abstractions/index.json",
+      "accessedAt": "2026-12-05",
+      "archivedAt": "2026-12-05",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/testableio.system.io.abstractions.json"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent"
+  }
+}

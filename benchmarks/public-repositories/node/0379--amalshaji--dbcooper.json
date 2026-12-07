@@ -49,6 +49,66 @@
         "url": "https://registry.npmjs.org/eslint",
         "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, package.json:77 reads `\"eslint\": \"^9.39.4\",`. Published ESLint 9 versions are deprecated."
       }
+    },
+    {
+      "ruleId": "container.mariadb.eol-11.4",
+      "path": "docker-compose.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://mariadb.org/about/#maintenance-policy",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, docker-compose.yml:38 reads \"image: mariadb:11.4\". Ebb 0.2.2: MariaDB 11.4 image release line reaches end of life on 2029-05-29 (deadline 2029-05-29)."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-17",
+      "path": "docker-compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, docker-compose.yml:3 reads \"image: postgres:17-alpine\". Ebb 0.2.2: PostgreSQL image release line 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    },
+    {
+      "ruleId": "database.mariadb-community-11.4",
+      "path": "docker-compose.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://mariadb.org/about/",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, docker-compose.yml:38 reads \"image: mariadb:11.4\". Ebb 0.2.2: MariaDB 11.4 Community maintenance end (deadline 2029-05-29)."
+      }
+    },
+    {
+      "ruleId": "database.mongodb.end-of-life-8.0",
+      "path": "docker-compose.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, docker-compose.yml:86 reads \"image: mongo:8.0\". Ebb 0.2.2: MongoDB 8.0 reaches end of life on 2029-10-31 (deadline 2029-10-31)."
+      }
+    },
+    {
+      "ruleId": "database.postgresql.end-of-life-17",
+      "path": "docker-compose.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, docker-compose.yml:3 reads \"image: postgres:17-alpine\". Ebb 0.2.2: PostgreSQL 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
+      }
+    },
+    {
+      "ruleId": "npm.package.eslint.major-0.deprecated",
+      "path": "package.json",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.npmjs.com/package/eslint",
+        "note": "At beb0809454ca2439c3d0bf84708480e2853ca36c, package.json:77 reads \"\\\"eslint\\\": \\\"^9.39.4\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
+      }
     }
   ]
 }

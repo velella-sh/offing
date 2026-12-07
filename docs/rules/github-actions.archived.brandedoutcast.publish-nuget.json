@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "github-actions.archived.brandedoutcast.publish-nuget",
+  "ecosystem": "github-actions",
+  "purl": "pkg:github/brandedoutcast/publish-nuget",
+  "affectedVersions": "vers:semver/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "brandedoutcast/publish-nuget is archived",
+  "summary": "The owner archived the GitHub Action repository brandedoutcast/publish-nuget. The archive flag does not give a retirement date.",
+  "sources": [
+    {
+      "title": "GitHub repository: brandedoutcast/publish-nuget",
+      "url": "https://github.com/brandedoutcast/publish-nuget",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260514082140/https://github.com/brandedoutcast/publish-nuget",
+      "archivedAt": "2026-05-14"
+    },
+    {
+      "title": "GitHub archived flag: brandedoutcast/publish-nuget",
+      "url": "https://api.github.com/repos/brandedoutcast/publish-nuget",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "gemini-agent"
+  }
+}

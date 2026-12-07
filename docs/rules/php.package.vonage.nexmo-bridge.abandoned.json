@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.vonage.nexmo-bridge.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/vonage/nexmo-bridge",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "vonage/nexmo-bridge is abandoned",
+  "summary": "Packagist marks vonage/nexmo-bridge as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "vonage/nexmo-bridge on Packagist",
+      "url": "https://packagist.org/packages/vonage/nexmo-bridge",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260414093009/https://packagist.org/packages/vonage/nexmo-bridge",
+      "archivedAt": "2026-04-14"
+    },
+    {
+      "title": "vonage/nexmo-bridge Composer metadata",
+      "url": "https://repo.packagist.org/p2/vonage/nexmo-bridge.json",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-06",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent"
+  }
+}
