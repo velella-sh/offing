@@ -54,7 +54,7 @@ async function assertPublicDeclarationsShip(paths: string[]): Promise<void> {
   }
 }
 
-test("the npm tarball ships only the root package.json as a dependency manifest", async () => {
+test("the npm tarball includes only the expected bundled dependency manifests", async () => {
   // Ignore scripts: prepack runs `npm run check`, which would recurse into this test.
   // npm.cmd needs the platform shell on Windows (same pattern as src/guard.ts).
   const { stdout } = await execute("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
@@ -66,7 +66,12 @@ test("the npm tarball ships only the root package.json as a dependency manifest"
   assert.ok(budget.passed, budget.summary);
   const { files } = packed;
   const nested = files.map((file) => file.path).filter((path) => path !== "package.json" && NESTED_MANIFEST.test(path));
-  assert.deepEqual(nested, [], "fixture and example manifests must stay out of the published tarball");
+  const bundled = ["cross-spawn", "isexe", "path-key", "shebang-command", "shebang-regex", "which"];
+  assert.deepEqual(
+    nested.sort(),
+    bundled.map((name) => `node_modules/${name}/package.json`),
+    "only the bundled cross-spawn group may add nested manifests",
+  );
 
   const paths = files.map((file) => file.path);
   await assertPublicDeclarationsShip(paths);
