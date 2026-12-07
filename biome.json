@@ -25,6 +25,7 @@
       "!benchmarks/comparison/endoflife-date.snapshot.json",
       "!benchmarks/comparison/*/raw/**",
       "!benchmarks/comparison/*/*.json",
+      "!benchmarks/fix-evals/results/*/report.json",
       "!dist/**",
       "!plugins/**"
     ]
