@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
@@ -42,4 +42,29 @@ test("the manifest lists exactly what npm would pack, and a changed packed file 
 
   await writeFile(join(root, "lib", "index.js"), "export const value = 2;\n");
   assert.match((await verifyReleaseManifest(root))?.problems.join("\n") ?? "", /lib\/index\.js does not match/);
+});
+
+test("release packing gives the bundled which bin the same mode as on Windows", {
+  skip: process.platform === "win32",
+}, async () => {
+  const root = await tinyPackage();
+  const dependency = join(root, "node_modules", "which");
+  const bin = join(dependency, "bin", "node-which");
+  const manifest = {
+    name: "@velella/offing",
+    version: "9.9.9",
+    dependencies: { which: "2.0.2" },
+    bundleDependencies: ["which"],
+  };
+  await writeFile(join(root, "package.json"), JSON.stringify(manifest));
+  await mkdir(dirname(bin), { recursive: true });
+  await writeFile(
+    join(dependency, "package.json"),
+    JSON.stringify({ name: "which", version: "2.0.2", bin: "bin/node-which" }),
+  );
+  await writeFile(bin, "#!/usr/bin/env node\n", { mode: 0o755 });
+
+  await writeReleaseManifestFromPackList(root);
+
+  assert.equal((await stat(bin)).mode & 0o777, 0o644);
 });
