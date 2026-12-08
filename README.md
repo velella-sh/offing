@@ -2,8 +2,6 @@
 <h1 align="center">Offing</h1>
 <p align="center"><strong>See what's in the offing. Fix it before it lands.</strong><br>Local-first end-of-life and deprecation scanner for your repository.</p>
 
-![Offing 0.1.1 terminal recording of a twelve-month forecast locating an unsupported actions/checkout runtime in a workflow](https://velella.sh/offing/demos/forecast.gif)
-
 <p align="center"><a href="https://github.com/velella-sh/offing/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/velella-sh/offing/ci.yml?branch=main&label=CI&logo=github&logoColor=white&labelColor=1F1F28&color=6A5590&style=flat"></a>
   <a href="https://github.com/velella-sh/offing/actions/workflows/ci.yml"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvelella-sh%2Foffing%2Fbadges%2Fcoverage.json&labelColor=1F1F28&style=flat"></a>
   <a href="https://www.npmjs.com/package/@velella/offing"><img alt="npm" src="https://img.shields.io/npm/v/@velella/offing?logo=npm&logoColor=white&labelColor=1F1F28&color=6A5590&style=flat"></a>
@@ -12,6 +10,8 @@
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/velella-sh/offing"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/offing?label=openssf%20scorecard&labelColor=1F1F28&color=6A5590&style=flat"></a>
   <a href="https://github.com/velella-sh/ebb"><img alt="EOL data by Ebb" src="https://raw.githubusercontent.com/velella-sh/offing/main/brand/badges/eol-data-by-ebb.svg"></a>
   <a href="https://skills.sh/velella-sh/offing/offing"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/offing"></a></p>
+
+<p align="center"><img src="https://velella.sh/offing/demos/forecast.gif" width="900" alt="Offing 0.1.1 terminal recording of a twelve-month forecast locating an unsupported actions/checkout runtime in a workflow"></p>
 
 Your scanner tells you what's vulnerable. Offing tells you what's ending.
 
@@ -30,10 +30,10 @@ npx --yes @velella/offing init --hooks --dry-run
 The [quickstart guide](https://velella.sh/offing/QUICKSTART/) covers the first-run forecast, dependency checks, and adopting a baseline. The hook command previews the Git hook before you install it.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/scan.gif" alt="Terminal recording: npx @velella/offing scan . lists the outdated runtime, package and GitHub Action in the demo project with file, line, severity and replacement">
+  <img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/scan.gif" width="900" alt="Terminal recording: npx @velella/offing scan . lists the outdated runtime, package and GitHub Action in the demo project with file, line, severity and replacement">
 </p>
 
-![Offing 0.1.1 terminal recording of the dependency guard showing the deprecation evidence for request 2.88.2](https://velella.sh/offing/demos/guard.gif)
+<p align="center"><img src="https://velella.sh/offing/demos/guard.gif" width="900" alt="Offing 0.1.1 terminal recording of the dependency guard showing the deprecation evidence for request 2.88.2"></p>
 
 The dependency guard stops a dry-run install of deprecated `request@2.88.2` before npm runs.
 
@@ -69,7 +69,7 @@ Autopilot groups lifecycle findings into migration waves. With Offing built from
 offing autopilot . --dry-run --wave 0
 ```
 
-![A recorded Autopilot replay completes an upgrade and verifies the result in an isolated worktree](https://velella.sh/offing/assets/demos/autopilot.gif)
+<p align="center"><img src="https://velella.sh/offing/assets/demos/autopilot.gif" width="900" alt="A recorded Autopilot replay completes an upgrade and verifies the result in an isolated worktree"></p>
 
 The recording uses a packed source candidate. The [Autopilot walkthrough](https://velella.sh/offing/launch/let-autopilot-do-the-upgrade/) shows how to reproduce the replay and inspect the verification evidence.
 
