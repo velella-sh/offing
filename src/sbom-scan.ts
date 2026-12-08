@@ -5,7 +5,7 @@ import { bundledRules } from "./ebb-data.js";
 import { getActiveData } from "./ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 
-import { checkAgainst } from "./check-dependency.js";
+import { createDependencyChecker } from "./check-dependency.js";
 import type { Finding, ScanResult, UnclassifiedReference } from "./domain.js";
 import { OffingError } from "./offing-error.js";
 import { relativePosix } from "./paths.js";
@@ -39,7 +39,7 @@ async function scanSbom(input: unknown, root: string, path: string): Promise<Sca
   const rules = await bundledRules();
   const unclassified: UnclassifiedReference[] = [];
   const checked = await scanSbomInput(input, {
-    check: (component) => checkAgainst(rules, component),
+    check: createDependencyChecker(rules),
     onMissingPurl: (component, jsonPointer) => {
       unclassified.push({
         detector: "sbom",

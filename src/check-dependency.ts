@@ -1,6 +1,6 @@
+import { createEbb, type CheckMatch, type EbbInstance } from "@velella/ebb";
 import { severityValues } from "./domain.js";
-import { bundledRules } from "./ebb-data.js";
-import { getActiveData, loadDataFile } from "./ebb-data.js";
+import { bundledRules, getActiveData, loadDataFile } from "./ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 import { recordCheck } from "./usage-log.js";
 import { CHECK_SCHEMA_VERSION } from "./check-dependency-types.js";
@@ -9,8 +9,8 @@ import { parsePurl, PurlError, purlIdentity } from "@velella/ebb/purl";
 import { required } from "./required.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVersLenient, versContains } from "@velella/ebb/vers";
-import { isComponentImpactRule, reportLifecycleEvent } from "./lifecycle-event.js";
+import { VersError } from "@velella/ebb/vers";
+import { isSupportPhaseMilestone, reportLifecycleEvent } from "./lifecycle-event.js";
 import { OffingError } from "./offing-error.js";
 
 export { CHECK_SCHEMA_VERSION };
@@ -34,16 +34,8 @@ export interface CheckDependencyInput {
 
 const severityRank = new Map(severityValues.map((severity, index) => [severity, index]));
 
-/** GitHub Action refs are written `v4` or `v4.1`; VERS needs full semantic versions. */
-function normalizeVersion(type: string, version: string): string {
-  if (type !== "github") return version;
-  const bare = version.replace(/^v/i, "");
-  if (/^\d+$/.test(bare)) return `${bare}.0.0`;
-  if (/^\d+\.\d+$/.test(bare)) return `${bare}.0`;
-  return bare;
-}
-
-function toFinding(rule: RegistryV2Rule): DependencyFinding {
+function toFinding(rule: RegistryV2Rule, match?: CheckMatch): DependencyFinding {
+  const deadline = match ? match.date : rule.deadline;
   return {
     ruleId: rule.id,
     ecosystem: rule.ecosystem,
@@ -52,9 +44,9 @@ function toFinding(rule: RegistryV2Rule): DependencyFinding {
     title: rule.title,
     summary: rule.summary,
     ...(rule.replacement ? { replacement: rule.replacement } : {}),
-    ...(rule.deadline ? { deadline: rule.deadline } : {}),
+    ...(deadline ? { deadline } : {}),
     affectedVersions: rule.vers,
-    sources: rule.sources,
+    sources: match?.sources ?? rule.sources,
     ...(rule.migration ? { migration: rule.migration } : {}),
   };
 }
@@ -88,75 +80,73 @@ function summarize(
   }
 }
 
-/** Checks one dependency against rules. Pure: it reads no files and uses no network. */
-export function checkAgainst(rules: readonly RegistryV2Rule[], input: CheckDependencyInput): DependencyCheck {
-  const parsed = parseCheckPurl(input.purl);
-  const identity = purlIdentity(parsed);
-  const rawVersion = input.version ?? parsed.version;
-  const version = rawVersion === undefined || rawVersion === "" ? undefined : normalizeVersion(parsed.type, rawVersion);
+type DependencyChecker = (input: CheckDependencyInput) => DependencyCheck;
 
-  const { status, matching } = matchCandidates(
-    rules.filter((rule) => rule.purl === identity && isComponentImpactRule(rule)),
-    identity,
-    rawVersion,
-    version,
-  );
-  const findings = matching.map(toFinding).sort(bySeverity);
-  const shownVersion = version === undefined ? undefined : rawVersion;
+const checkers = new WeakMap<readonly RegistryV2Rule[], DependencyChecker>();
+
+/** Scope Ebb to the caller's registries and preserve Offing's package report categories. */
+export function createDependencyChecker(rules: readonly RegistryV2Rule[]): DependencyChecker {
+  const existing = checkers.get(rules);
+  if (existing) return existing;
+  // Support-phase milestones alone do not contribute to Offing's out-of-support gates.
+  const eligible = rules.filter(({ event }) => !isSupportPhaseMilestone(event));
+  // Ebb 0.2.2 caches compiled ranges on its input objects. Keep that cache off caller-owned rules.
+  const ebb = createEbb({ ecosystems: [structuredClone(eligible)] });
+  const check: DependencyChecker = ({ purl, version }) => {
+    const parsed = parseCheckPurl(purl);
+    return reportCheck(ebb, purlIdentity(parsed), (version ?? parsed.version) || undefined);
+  };
+  checkers.set(rules, check);
+  return check;
+}
+
+function reportCheck(ebb: EbbInstance, purl: string, version: string | undefined): DependencyCheck {
+  const result = evaluate(ebb, purl, version);
+  const status = reportStatus(ebb, purl, result.status);
+  const matches = new Map(result.matches.map((match) => [match.ruleId, match]));
+  const candidates = new Set("candidateRuleIds" in result ? result.candidateRuleIds : []);
+  const findings =
+    matches.size || candidates.size
+      ? ebb
+          .rulesFor(purl)
+          .filter(({ id }) => matches.has(id) || candidates.has(id))
+          .map((rule) => toFinding(rule, matches.get(rule.id)))
+          .sort(bySeverity)
+      : [];
   return {
     schemaVersion: CHECK_SCHEMA_VERSION,
-    purl: identity,
-    ...(shownVersion === undefined ? {} : { version: shownVersion }),
+    purl,
+    ...(version === undefined ? {} : { version }),
     status,
     findings,
     ...(findings[0] ? { severity: findings[0].severity } : {}),
-    message: summarize(status, identity, shownVersion, findings),
+    message: summarize(status, purl, version, findings),
   };
 }
 
-/** Parses the purl the caller gave, turning a malformed one into a CheckDependencyError. */
+function evaluate(ebb: EbbInstance, purl: string, version: string | undefined): ReturnType<EbbInstance["check"]> {
+  try {
+    return ebb.check(purl, version);
+  } catch (error) {
+    if (!(error instanceof VersError)) throw error;
+    const unversioned = ebb.check(purl);
+    if (unversioned.status === "no-data") return unversioned;
+    throw new CheckDependencyError(`"${version}" is not a valid version for ${purl}: ${error.message}`);
+  }
+}
+
+function reportStatus(ebb: EbbInstance, purl: string, status: ReturnType<EbbInstance["check"]>["status"]): CheckStatus {
+  if (status === "ok") return ebb.check(purl).status === "no-data" ? "no-data" : "not-affected";
+  return status === "no-data" || status === "version-dependent" ? status : "affected";
+}
+
+/** Parses the PURL for the report and keeps the existing invalid-PURL diagnostic. */
 function parseCheckPurl(purl: string): ReturnType<typeof parsePurl> {
   try {
     return parsePurl(purl);
   } catch (error) {
     if (error instanceof PurlError) throw new CheckDependencyError(error.message);
     throw error;
-  }
-}
-
-/**
- * Decides the status and the rules that explain it. Without a version, a rule that covers every version
- * makes the package affected; otherwise the answer depends on the version.
- */
-function matchCandidates(
-  candidates: readonly RegistryV2Rule[],
-  identity: string,
-  rawVersion: string | undefined,
-  version: string | undefined,
-): { status: CheckStatus; matching: readonly RegistryV2Rule[] } {
-  if (candidates.length === 0) return { status: "no-data", matching: [] };
-  if (version === undefined) {
-    const coversEveryVersion = candidates.filter((rule) => parseVersLenient(rule.vers).all);
-    return coversEveryVersion.length > 0
-      ? { status: "affected", matching: coversEveryVersion }
-      : { status: "version-dependent", matching: candidates };
-  }
-  const matching = rulesContaining(candidates, identity, rawVersion, version);
-  return { status: matching.length > 0 ? "affected" : "not-affected", matching };
-}
-
-function rulesContaining(
-  candidates: readonly RegistryV2Rule[],
-  identity: string,
-  rawVersion: string | undefined,
-  version: string,
-): RegistryV2Rule[] {
-  try {
-    return candidates.filter((rule) => versContains(rule.vers, version));
-  } catch (error) {
-    throw new CheckDependencyError(
-      `"${rawVersion}" is not a valid version for ${identity}: ${error instanceof Error ? error.message : String(error)}`,
-    );
   }
 }
 
@@ -177,7 +167,7 @@ export async function systemToolRules(): Promise<RegistryV2Rule[]> {
  */
 export async function checkDependency(input: CheckDependencyInput | string): Promise<DependencyCheck> {
   const rules = await bundledRules();
-  const check = checkAgainst(rules, typeof input === "string" ? { purl: input } : input);
+  const check = createDependencyChecker(rules)(typeof input === "string" ? { purl: input } : input);
   const result = { ...check, data: dataInfoFrom(await getActiveData()) };
   await recordCheck(result);
   return result;

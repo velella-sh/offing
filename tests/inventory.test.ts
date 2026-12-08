@@ -7,7 +7,7 @@ import { test } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { checkAgainst } from "../src/check-dependency.js";
+import { createDependencyChecker } from "../src/check-dependency.js";
 import { redactReport, redactResource, renderInventoryText } from "../src/inventory/command.js";
 import { parseExport, runInventory } from "../src/inventory/index.js";
 import type { InventoryImporter, InventoryItem, InventoryReport } from "../src/inventory/types.js";
@@ -137,7 +137,10 @@ test("redactReport changes only resource names", () => {
     results: [
       {
         item,
-        check: checkAgainst([], { purl: item.purl, ...(item.version === undefined ? {} : { version: item.version }) }),
+        check: createDependencyChecker([])({
+          purl: item.purl,
+          ...(item.version === undefined ? {} : { version: item.version }),
+        }),
       },
     ],
     unrecognized: [],
@@ -163,7 +166,10 @@ test("the text output names the no-data section and does not call no-data safe",
     results: [
       {
         item,
-        check: checkAgainst([], { purl: item.purl, ...(item.version === undefined ? {} : { version: item.version }) }),
+        check: createDependencyChecker([])({
+          purl: item.purl,
+          ...(item.version === undefined ? {} : { version: item.version }),
+        }),
       },
     ],
     unrecognized: ["other.json"],
@@ -182,7 +188,7 @@ test("a report matches schemas/inventory.v1.schema.json and rejects undeclared p
   const validate = ajv.compile(
     JSON.parse(await readFile(resolve("schemas/inventory.v1.schema.json"), "utf8")) as object,
   );
-  const check = checkAgainst([], { purl: "pkg:npm/left-pad", version: "1.3.0" });
+  const check = createDependencyChecker([])({ purl: "pkg:npm/left-pad", version: "1.3.0" });
   const report: InventoryReport = {
     schemaVersion: "offing.inventory.v1",
     results: [

@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parsePurl, purlIdentity } from "@velella/ebb/purl";
+import { parsePurl } from "@velella/ebb/purl";
 
-import { checkAgainst, type DependencyFinding } from "../check-dependency.js";
+import { createDependencyChecker, type DependencyFinding } from "../check-dependency.js";
 import { loadConfig } from "../config.js";
 import { exportRef, git } from "../diff.js";
 import type { Finding, PolicyException, ScanResult, SourceLocation } from "../domain.js";
@@ -82,9 +82,9 @@ export async function sbomObservations(
   const path = file === "-" ? "stdin.sbom.json" : relative.startsWith("../") ? basename(file) : relative;
   const unknown: LifecycleObservation[] = [];
   const predictions: LifecycleObservation[] = [];
-  const byPackage = lifecyclePackageRules(await lifecycleRules());
+  const check = createDependencyChecker(lifecyclePackageRules(await lifecycleRules()));
   const checks = await scanSbomInput(input, {
-    check: (component) => checkAgainst(byPackage.get(purlIdentity(parsePurl(component.purl))) ?? [], component),
+    check,
     onMissingPurl(component, jsonPointer) {
       unknown.push({ component, detector: "sbom", location: { path, jsonPointer } });
     },

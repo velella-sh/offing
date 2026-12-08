@@ -3,7 +3,7 @@ import { getActiveData } from "../ebb-data.js";
 import { parsePurl, purlIdentity } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { daysBetween } from "../baseline.js";
-import { checkAgainst, type DependencyFinding } from "../check-dependency.js";
+import { createDependencyChecker, type DependencyFinding } from "../check-dependency.js";
 import type { UnclassifiedReference } from "../domain.js";
 import { OffingError } from "../offing-error.js";
 import { readSbomDocument } from "../sbom-scan.js";
@@ -40,10 +40,10 @@ function eventAtBuild(rule: RuleDetails, builtOn: string): LifecycleRule {
 async function sbomComponents(file: string, rules: readonly RegistryV2Rule[], builtOn: string): Promise<Observations> {
   const noData: ComponentIdentity[] = [];
   const components: LifecycleComponent[] = [];
-  const byPurl = lifecyclePackageRules(rules);
+  const check = createDependencyChecker(lifecyclePackageRules(rules));
   const entries = await scanSbomInput(await readSbomDocument(file), {
     check: ({ purl, version }) =>
-      checkAgainst(byPurl.get(purlIdentity(parsePurl(purl))) ?? [], {
+      check({
         purl,
         ...(version?.trim() ? { version } : {}),
       }),
