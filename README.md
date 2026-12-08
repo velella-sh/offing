@@ -45,6 +45,7 @@ The dependency guard stops a dry-run install of deprecated `request@2.88.2` befo
 - [Agent Skill](https://velella.sh/offing/AGENT_SKILLS/), [local MCP](https://velella.sh/offing/MCP/), [`llms.txt`](https://velella.sh/offing/llms.txt) and [`llms-full.txt`](https://velella.sh/offing/llms-full.txt).
 - [GitHub Action (`velella-sh/offing@v0.1.1`)](https://velella.sh/offing/GITHUB_ACTION/), [versioned Action contract](https://velella.sh/offing/spec/action/v1/), and [onboarding App](https://velella.sh/offing/ONBOARDING_APP/).
 - [Artifact lifecycle attestations](https://velella.sh/offing/ATTESTATION/) and [release and rollback gates](https://velella.sh/offing/RELEASE_GATE/) when using a build with these commands.
+- [Agent staleness leaderboard](https://velella.sh/offing/leaderboard/) for the scoring method and measured results as they are published.
 - [Validation](https://velella.sh/offing/VALIDATION/), [roadmap](https://velella.sh/offing/ROADMAP/) and [architecture](https://velella.sh/offing/ARCHITECTURE/).
 
 **Fix evaluation.** [On November 28, 2026, Offing measured 50 of 60 pinned repositories, and workflow validation stayed green in all 45 GitHub Actions fixer cases](https://velella.sh/offing/fix-evals/). [Raw run report](https://github.com/velella-sh/offing/blob/main/benchmarks/fix-evals/results/2026-11-28/report.json).
@@ -59,6 +60,18 @@ offing forecast . --target nodejs@22
 ```
 
 The blocker graph groups recorded dependency paths by direct dependency. The target forecast compares current lifecycle deadlines with a proposed target and includes the migration blockers. [Upgrade blocker graph](https://velella.sh/offing/UPGRADE_CHECK/#group-blockers-by-direct-dependency) · [Target forecast](https://velella.sh/offing/WHAT_IF/)
+
+## Autopilot
+
+Autopilot groups lifecycle findings into migration waves. With Offing built from this checkout, preview the first wave from a Git working tree.
+
+```sh
+offing autopilot . --dry-run --wave 0
+```
+
+![A recorded Autopilot replay completes an upgrade and verifies the result in an isolated worktree](https://velella.sh/offing/assets/demos/autopilot.gif)
+
+The recording uses a packed source candidate. The [Autopilot walkthrough](https://velella.sh/offing/launch/let-autopilot-do-the-upgrade/) shows how to reproduce the replay and inspect the verification evidence.
 
 ## Fleet and campaigns
 
