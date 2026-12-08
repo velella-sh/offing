@@ -18,12 +18,12 @@ lists what other commands and integrations read, write, and send.
 
 ## What does `no-data` mean?
 
-Offing has no applicable lifecycle rule for the package. Use the project's
-own support or release information to assess it. With bundled data, this
-example prints `Status: no-data`.
+Offing has no lifecycle rules for the package. Use the project's
+own support or release information to assess it. This example uses a
+fictional package to show `Status: no-data` with bundled data.
 
 ```bash
-offing check pkg:npm/express@4.18.0 --data-version bundled
+offing check pkg:npm/@example/offing-no-data@1.0.0 --data-version bundled
 ```
 
 ## How do I report a false positive?
