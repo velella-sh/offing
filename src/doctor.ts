@@ -8,7 +8,7 @@ import { satisfies } from "semver";
 
 import { parseAutopilotConfig } from "./autopilot/limits/config.js";
 import { childEnvironments } from "./autopilot/limits/secrets.js";
-import { checkAgainst, systemToolRules } from "./check-dependency.js";
+import { createDependencyChecker, systemToolRules } from "./check-dependency.js";
 import { inspectDiscoveredConfig, renderConfigDiagnostic, type ConfigValidationResult } from "./config-validate.js";
 import { selectTestPlan, type TestPlan } from "./test-runners/detect.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
@@ -376,8 +376,9 @@ export async function diagnoseSystem(options: DoctorOptions = {}): Promise<Syste
   if (present.length === 0) return [];
 
   const rules = (options.systemRules ?? (await systemToolRules())).filter((rule) => lifecycleEvents.has(rule.event));
+  const check = createDependencyChecker(rules);
   return present.map(({ spec, version }) => {
-    const finding = checkAgainst(rules, { purl: spec.purl, version }).findings[0];
+    const finding = check({ purl: spec.purl, version }).findings[0];
     const base = { tool: spec.tool, version, line: spec.line(version) };
     if (!finding) return { ...base, status: "supported" as const };
     return {

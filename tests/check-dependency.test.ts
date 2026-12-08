@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { checkAgainst, checkDependency, CheckDependencyError } from "../src/check-dependency.js";
+import { createDependencyChecker, checkDependency, CheckDependencyError } from "../src/check-dependency.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 const rule = (
@@ -84,7 +84,7 @@ test("findings are ordered by severity, then rule id, and the top severity is re
     rule("npm.c", "pkg:npm/left", "vers:npm/*", "critical"),
     rule("npm.a", "pkg:npm/left", "vers:npm/*", "critical"),
   ];
-  const check = checkAgainst(rules, { purl: "pkg:npm/left" });
+  const check = createDependencyChecker(rules)({ purl: "pkg:npm/left" });
   assert.deepEqual(
     check.findings.map((finding) => finding.ruleId),
     ["npm.a", "npm.c", "npm.b"],
@@ -97,16 +97,16 @@ test("range rules need a version: version-dependent without one, scoped to the r
     rule("npm.old", "pkg:npm/lib", "vers:npm/<3.0.0", "high"),
     rule("npm.new", "pkg:npm/lib", "vers:npm/>=5.0.0|<6.0.0", "medium"),
   ];
-  const none = checkAgainst(rules, { purl: "pkg:npm/lib" });
+  const none = createDependencyChecker(rules)({ purl: "pkg:npm/lib" });
   assert.equal(none.status, "version-dependent");
   assert.equal(none.findings.length, 2);
   assert.deepEqual(
-    checkAgainst(rules, { purl: "pkg:npm/lib@2.9.0" }).findings.map((finding) => finding.ruleId),
+    createDependencyChecker(rules)({ purl: "pkg:npm/lib@2.9.0" }).findings.map((finding) => finding.ruleId),
     ["npm.old"],
   );
-  assert.equal(checkAgainst(rules, { purl: "pkg:npm/lib@4.0.0" }).status, "not-affected");
+  assert.equal(createDependencyChecker(rules)({ purl: "pkg:npm/lib@4.0.0" }).status, "not-affected");
   assert.deepEqual(
-    checkAgainst(rules, { purl: "pkg:npm/lib@5.5.0" }).findings.map((finding) => finding.ruleId),
+    createDependencyChecker(rules)({ purl: "pkg:npm/lib@5.5.0" }).findings.map((finding) => finding.ruleId),
     ["npm.new"],
   );
 });
@@ -116,12 +116,25 @@ test("a rule that covers every version makes an unversioned check affected", () 
     rule("npm.all", "pkg:npm/gone", "vers:npm/*", "high"),
     rule("npm.range", "pkg:npm/gone", "vers:npm/<1.0.0", "critical"),
   ];
-  const check = checkAgainst(rules, { purl: "pkg:npm/gone" });
+  const check = createDependencyChecker(rules)({ purl: "pkg:npm/gone" });
   assert.equal(check.status, "affected");
   assert.deepEqual(
     check.findings.map((finding) => finding.ruleId),
     ["npm.all"],
   );
+});
+
+test("the package check reports Ebb's release-line deadline and omits source symbols", async () => {
+  const result = await checkDependency("pkg:generic/nodejs@14");
+  assert.equal(result.status, "affected");
+  assert.deepEqual(
+    result.findings.map(({ ruleId, event, deadline }) => ({ ruleId, event, deadline })),
+    [{ ruleId: "nodejs.runtime.legacy", event: "end-of-life", deadline: "2023-04-30" }],
+  );
+  const versionless = await checkDependency("pkg:generic/nodejs");
+  assert.equal(versionless.status, "version-dependent");
+  assert.ok(versionless.findings.some(({ ruleId }) => ruleId === "nodejs.runtime.legacy"));
+  assert.ok(versionless.findings.every(({ ruleId }) => !ruleId.startsWith("nodejs.symbol.")));
 });
 
 test("results are deterministic and match the published schema", async () => {
