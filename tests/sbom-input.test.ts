@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
-import { CycloneDxError } from "../src/sbom/cyclonedx.js";
+import { CycloneDxError } from "../src/sbom/input.js";
 import { SpdxError, scanCycloneDx, scanCycloneDxFile, scanSpdx, scanSpdxFile } from "../src/sbom/input.js";
 
 const bom = (components: unknown = []) => ({ bomFormat: "CycloneDX", specVersion: "1.6", version: 1, components });

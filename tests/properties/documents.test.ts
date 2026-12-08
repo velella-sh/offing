@@ -11,7 +11,7 @@ import {
 
 /**
  * Property tests for the parsers that read a document rather than text: the inventory importers, the
- * two SBOM enrichers and scanners, and the configuration validator.
+ * SBOM scanners, and the configuration validator.
  *
  * A document parser's round trip is what the deployed thing looks like on the way back. Importers
  * report a name, a PURL, and a version, so the canonical export must hand those values over intact.
@@ -112,35 +112,6 @@ const CASES: readonly DocumentRoundTripCase[] = [
     markers: ({ name, version }) => [`aws_eks_cluster.${name}`, version],
   },
 
-  // SBOM round trips: the enrichers echo the document, the scanners report what they matched.
-  {
-    name: "enrichCycloneDx",
-    document: ({ name, version }) => ({
-      bomFormat: "CycloneDX",
-      specVersion: "1.4",
-      components: [{ purl: `pkg:generic/${name}@${version}`, version }],
-    }),
-    names: "zzmark",
-    versions: "9.8.7|1.21.0",
-    markers: ({ name, version }) => [`pkg:generic/${name}@${version}`, version],
-  },
-  {
-    name: "enrichSpdx",
-    document: ({ name, version }) => ({
-      spdxVersion: "SPDX-2.3",
-      packages: [
-        {
-          SPDXID: "SPDXRef-Package",
-          name,
-          versionInfo: version,
-          externalRefs: [{ referenceType: "purl", referenceLocator: `pkg:generic/${name}@${version}` }],
-        },
-      ],
-    }),
-    names: "zzmark",
-    versions: "9.8.7|1.21.0",
-    markers: ({ name, version }) => [`pkg:generic/${name}@${version}`, name, version],
-  },
   {
     name: "validateConfig",
     document: ({ name, version }) => ({ ignore: [name], dataVersion: version }),

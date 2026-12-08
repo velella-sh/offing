@@ -458,7 +458,7 @@ offing export --format portal [path...] [--data-version <version>] [--report-bas
 offing sbom enrich <bom.json> [--data-version <version>]
 ```
 
-Prints an enriched CycloneDX or SPDX 2.3 document; the format is detected from the file. The input is left unchanged. An unreadable or invalid BOM exits `4`.
+Prints CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD enriched with the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile). Offing detects the format and leaves the input file unchanged. An unreadable or invalid BOM exits `4`.
 
 ### `watch`
 

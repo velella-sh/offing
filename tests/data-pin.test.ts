@@ -18,6 +18,7 @@ import {
 } from "@velella/ebb/data-source";
 import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
+import { enrichSbomFile } from "../src/sbom/enrich.js";
 import { repositoryPredictions } from "../src/predicted/forecast.js";
 import { checkDependency } from "../src/check-dependency.js";
 import { builtInDetectors } from "../src/detectors/index.js";
@@ -66,6 +67,20 @@ test("reads a legacy pin only when the original bundle and its file digests veri
   const repository = await scratch("legacy-prediction");
   await writeFile(join(repository, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
   assert.deepEqual(await repositoryPredictions(repository, "2026-12-05"), []);
+  const bom = join(repository, "bom.json");
+  await writeFile(
+    bom,
+    JSON.stringify({
+      bomFormat: "CycloneDX",
+      specVersion: "1.6",
+      version: 1,
+      components: [{ purl: "pkg:generic/nodejs@20.0.0" }],
+    }),
+  );
+  assert.match(
+    JSON.stringify(await enrichSbomFile(bom)),
+    /https:\/\/github\.com\/nodejs\/Release\/blob\/main\/schedule\.json/,
+  );
   assert.equal(await readFile(join(directory, BUNDLE_FILE), "utf8"), original);
   const tampered = original.replace('"title":', '"title":"changed","originalTitle":');
   assert.notEqual(tampered, original);
