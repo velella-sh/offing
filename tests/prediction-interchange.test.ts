@@ -80,26 +80,51 @@ test("SBOM enrichment preserves supplied predictions for release-gate consumers"
   const root = await fixture(t);
   await writeFile(join(root, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
   const prediction = { ...(await gate(root, [root])), purl: `${purl}@1.26.0` };
-  const input = {
-    bomFormat: "CycloneDX",
-    specVersion: "1.6",
-    version: 1,
-    components: [
-      {
-        type: "application",
-        name: "golang",
-        purl: `${purl}@1.26.0`,
-        properties: [{ name: "offing:lifecycle:predictedEol:v1", value: JSON.stringify(prediction) }],
-      },
-    ],
+  const value = JSON.stringify(prediction);
+  const documents = {
+    cyclonedx: {
+      bomFormat: "CycloneDX",
+      specVersion: "1.6",
+      version: 1,
+      components: [
+        {
+          type: "application",
+          name: "golang",
+          purl: prediction.purl,
+          properties: [{ name: "offing:lifecycle:predictedEol:v1", value }],
+        },
+      ],
+    },
+    spdx: {
+      spdxVersion: "SPDX-2.3",
+      packages: [
+        {
+          SPDXID: "SPDXRef-Go",
+          name: "golang",
+          externalRefs: [
+            { referenceCategory: "PACKAGE-MANAGER", referenceType: "purl", referenceLocator: prediction.purl },
+          ],
+          annotations: [
+            {
+              annotationDate: "2026-12-05T00:00:00Z",
+              annotationType: "OTHER",
+              annotator: "Tool: offing",
+              comment: `offing:predicted-eol:v1:${value}`,
+            },
+          ],
+        },
+      ],
+    },
   };
-  const path = join(root, "bom.json");
-  await writeFile(path, JSON.stringify(input));
-  const result = await runCli(["sbom", "enrich", path], { env });
-  assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(JSON.parse(result.stdout), input);
-  const enriched = join(root, "enriched.json");
-  await writeFile(enriched, result.stdout);
-  check(enriched, 1);
-  assert.deepEqual(await gate(root, ["--sbom", enriched]), prediction);
+  for (const [format, input] of Object.entries(documents)) {
+    const path = join(root, `${format}.json`);
+    await writeFile(path, JSON.stringify(input));
+    const result = await runCli(["sbom", "enrich", path], { env });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), input);
+    const enriched = join(root, `enriched-${format}.json`);
+    await writeFile(enriched, result.stdout);
+    check(enriched, 1);
+    assert.deepEqual(await gate(root, ["--sbom", enriched]), prediction);
+  }
 });
