@@ -5,7 +5,7 @@ description: "Capability mapping, preset comparison, family-identity checklist, 
 
 # Site on Mizzen and Lateen
 
-Offing's documentation site (`docs/`) is built with `@velella/mizzen` (`0.2.7`) and `@velella/lateen` (`0.2.5`). No bespoke HTML, CSS, or JavaScript files live under `docs/` (except the Google Search Console domain verification file).
+Offing's documentation site (`docs/`) is built with `@velella/mizzen` (`0.2.10`) and `@velella/lateen` (`0.2.8`), as pinned in `.github/site-tools/package.json`. No bespoke HTML, CSS, or JavaScript files live under `docs/` (except the Google Search Console domain verification file).
 
 ## Dashboard and lookup capability mapping
 
