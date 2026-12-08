@@ -103,7 +103,7 @@ function checkUnsignedAttestation() {
   writeFileSync(join(root, "artifact.tgz"), "launch guide sample artifact\n");
   writeFileSync(join(root, "bom.cdx.json"), JSON.stringify(sbom));
   runGuide(root, "offing attest --subject artifact.tgz --sbom bom.cdx.json --data-version bundled > lifecycle.intoto.json");
-  const result = runGuide(root, "offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2026-03-31");
+  const result = runGuide(root, "offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2025-05-08");
   assert.match(result.stdout, /alpine@3\.18[^\n]*: 1 days? left/u);
 }
 
