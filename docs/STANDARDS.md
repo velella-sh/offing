@@ -14,9 +14,9 @@ Offing keys every lifecycle rule by [Package URL](https://github.com/package-url
 | [PURL](https://github.com/package-url/purl-spec) | Component identity | Supported | Every rule’s `purl` (version-less); `offing check pkg:…`; CLE identifiers; CycloneDX enrichment matching |
 | [VERS](https://github.com/package-url/purl-spec/blob/master/VERSION-RANGE-SPEC.rst) | Affected version ranges | Supported | Every rule’s `vers`; CLE `versions[].range`; matching in scans, checks, and CycloneDX enrichment |
 | [CLE (ECMA-428)](https://ecma-international.org/publications-and-standards/standards/ecma-428/) | Lifecycle interchange | Supported | Export: `offing export --format cle`. Ingest: maintainer `cle.json` in installed packages during `offing scan` |
-| [CycloneDX](https://cyclonedx.org/) | SBOM enrichment | Supported | `offing sbom enrich <bom.json>` (JSON 1.3–1.6) |
+| [CycloneDX](https://cyclonedx.org/) | SBOM enrichment | Supported | `offing sbom enrich <bom.json>` (JSON 1.3–1.7) |
 | [CycloneDX](https://cyclonedx.org/) | SBOM input | Supported (JSON 1.3–1.7) | `offing scan --sbom <file\|->`, Action input `sbom`, MCP `scan_sbom` |
-| [SPDX](https://spdx.dev/) | SBOM enrichment | Supported (2.3 JSON and 3.0.1 compact JSON-LD) | `offing sbom enrich <bom.json>` |
+| [SPDX](https://spdx.dev/) | SBOM enrichment | Supported (2.3 JSON and 3.0 JSON-LD) | `offing sbom enrich <bom.json>` |
 | [SPDX](https://spdx.dev/) | SBOM input | Supported (2.3 JSON) | `offing scan --sbom <file\|->`, Action input `sbom`, MCP `scan_sbom` |
 | [Syft](https://github.com/anchore/syft) | SBOM input | Supported (Syft JSON) | `offing scan --sbom <file\|->`, Action input `sbom`, MCP `scan_sbom` |
 | [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) | Findings output | Supported | `offing scan --format sarif`; GitHub Action `upload-sarif: true` |
@@ -56,7 +56,7 @@ Only dated component-level `end-of-support`, `end-of-life`, and `scheduled-end-o
 
 ## CycloneDX
 
-**Enrich.** Add official `cdx:lifecycle` milestone properties, Offing rule and evidence properties, and source references to a copy of a CycloneDX JSON BOM. The input file is never modified. Spec versions 1.3 through 1.6 are accepted. Components match by PURL (and version from the PURL or the component `version` field) against the same offline rules as dependency checks. Undated, symbol-only, and version-dependent claims are not written as milestones.
+**Enrich.** Add official `cdx:lifecycle` milestone properties, rule and evidence properties, and source references from the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile). Offing accepts CycloneDX JSON versions 1.3 through 1.7 and leaves the input file unchanged. Ebb writes milestone dates for confirmed lifecycle events and evidence records for other applicable matches.
 
 ```bash
 offing sbom enrich bom.json > bom.enriched.json
@@ -86,7 +86,7 @@ Example property names Offing may add:
 
 ## SPDX
 
-**Enrich.** Use `offing sbom enrich <bom.json>` for legacy SPDX 2.3 package annotations or SPDX 3.0.1 compact JSON-LD graph annotations. The evidence properties and standalone checker are documented in [Lifecycle properties v1](https://velella.sh/offing/spec/lifecycle-properties/v1/).
+**Enrich.** Use `offing sbom enrich <bom.json>` for SPDX 2.3 JSON or SPDX 3.0 JSON-LD. The [Ebb Lifecycle Format](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile) defines the date fields, rule references and annotations.
 
 **Input.** Use the SBOM scanning interfaces for SPDX 2.3 JSON. Offing checks package `externalRefs` with a PURL reference type. A version in the PURL takes precedence over `versionInfo`. Findings locate the package by JSON Pointer.
 

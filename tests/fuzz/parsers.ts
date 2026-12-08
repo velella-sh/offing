@@ -121,9 +121,7 @@ import { NpmDetector } from "../../src/detectors/npm/index.js";
 import { PythonDetector } from "../../src/detectors/python/index.js";
 import { parseExport, inventoryImporters } from "../../src/inventory/index.js";
 import { parseOsReleaseDocument } from "../../src/inventory/os-release.js";
-import { CycloneDxError, enrichCycloneDx } from "../../src/sbom/cyclonedx.js";
-import { enrichSpdx, SpdxError as SpdxExportError } from "../../src/sbom/spdx.js";
-import { scanCycloneDx, scanSpdx, SpdxError as SpdxScanError } from "../../src/sbom/input.js";
+import { CycloneDxError, scanCycloneDx, scanSpdx, SpdxError as SpdxScanError } from "../../src/sbom/input.js";
 import { analyzeJavaScriptFile } from "../../src/usage/javascript.js";
 import { analyzePythonFile } from "../../src/usage/python.js";
 import type { Detector } from "../../src/sdk.js";
@@ -285,8 +283,6 @@ export const documentParsers: readonly DocumentParserEntry[] = [
       },
     }),
   ),
-  { name: "enrichCycloneDx", parse: (document) => enrichCycloneDx(document, []), allowedErrors: [CycloneDxError] },
-  { name: "enrichSpdx", parse: (document) => enrichSpdx(document, []), allowedErrors: [SpdxExportError] },
   {
     name: "validateConfig",
     parse: (document) => validateConfig(document, ".offing.json"),

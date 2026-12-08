@@ -1,7 +1,6 @@
 import { formatPurl, parsePurl } from "@velella/ebb/purl";
 import { isIsoDate } from "@velella/ebb/registry";
 import { z } from "zod";
-import { CDX_PREDICTION, SPDX_PREDICTION } from "../sbom/prediction.js";
 
 const date = z.string().refine(isIsoDate);
 const text = z.string().regex(/\S/);
@@ -21,6 +20,9 @@ const predictionSchema = z.strictObject({
     .min(1),
   modelVersion: text,
 });
+
+const CDX_PREDICTION = "offing:lifecycle:predictedEol:v1";
+const SPDX_PREDICTION = "offing:predicted-eol:v1";
 
 export type GatePrediction = z.infer<typeof predictionSchema>;
 

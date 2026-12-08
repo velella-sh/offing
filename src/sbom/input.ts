@@ -4,7 +4,6 @@ import { checkDependency } from "../check-dependency.js";
 import type { CheckDependencyInput, DependencyCheck } from "../check-dependency.js";
 import { parsePurl } from "@velella/ebb/purl";
 import { required } from "../required.js";
-import { CycloneDxError } from "./cyclonedx.js";
 import { OffingError } from "../offing-error.js";
 
 type JsonObject = Record<string, unknown>;
@@ -30,6 +29,13 @@ interface ScanInputOptions {
 function missingPurl(value: JsonObject, pointer: string, options: ScanInputOptions): void {
   const name = typeof value.name === "string" && value.name.trim() ? value.name : pointer;
   options.onMissingPurl?.(name, pointer);
+}
+
+export class CycloneDxError extends OffingError {
+  constructor(message: string) {
+    super("invalid-sbom", message);
+    this.name = "CycloneDxError";
+  }
 }
 
 export class SpdxError extends OffingError {
