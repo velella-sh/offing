@@ -4,16 +4,18 @@
 <g font-family="system-ui, sans-serif" font-size="12" fill="#202936">
 <text x="16" y="26" fill="#202936">GitHub stars (0–1)</text>
 <path d="M16 80H584" stroke="#ccd4df"/>
-<polyline fill="none" stroke="#28569f" stroke-width="2" points="48,80 451,80 552,80"/>
+<polyline fill="none" stroke="#28569f" stroke-width="2" points="48,80 384,80 468,80 552,80"/>
 <circle cx="48" cy="80" r="3" fill="#28569f"><title>GitHub stars: 0</title></circle>
-<circle cx="451" cy="80" r="3" fill="#28569f"><title>GitHub stars: 0</title></circle>
+<circle cx="384" cy="80" r="3" fill="#28569f"><title>GitHub stars: 0</title></circle>
+<circle cx="468" cy="80" r="3" fill="#28569f"><title>GitHub stars: 0</title></circle>
 <circle cx="552" cy="80" r="3" fill="#28569f"><title>GitHub stars: 0</title></circle>
 <text x="16" y="97" fill="#202936">npm downloads (0–106)</text>
 <path d="M16 151H584" stroke="#ccd4df"/>
-<polyline fill="none" stroke="#a44514" stroke-width="2" points="48,151 451,125 552,107"/>
+<polyline fill="none" stroke="#a44514" stroke-width="2" points="48,151 384,125 468,107 552,116"/>
 <circle cx="48" cy="151" r="3" fill="#a44514"><title>npm downloads: 0</title></circle>
-<circle cx="451" cy="125" r="3" fill="#a44514"><title>npm downloads: 62</title></circle>
-<circle cx="552" cy="107" r="3" fill="#a44514"><title>npm downloads: 106</title></circle>
-<text x="48" y="173">2026-W44</text><text x="552" y="173" text-anchor="end">2026-W49</text>
+<circle cx="384" cy="125" r="3" fill="#a44514"><title>npm downloads: 62</title></circle>
+<circle cx="468" cy="107" r="3" fill="#a44514"><title>npm downloads: 106</title></circle>
+<circle cx="552" cy="116" r="3" fill="#a44514"><title>npm downloads: 84</title></circle>
+<text x="48" y="173">2026-W44</text><text x="552" y="173" text-anchor="end">2026-W50</text>
 </g>
 </svg>
