@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-import { checkAgainst } from "../check-dependency.js";
+import { createDependencyChecker } from "../check-dependency.js";
 import { loadDataFile } from "../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { azureImporter } from "./azure.js";
@@ -65,11 +65,11 @@ export async function runInventory(
       unrecognized.push(file);
       continue;
     }
-    const rules = await rulesFor(importer.registries);
+    const check = createDependencyChecker(await rulesFor(importer.registries));
     for (const item of importer.items(document, file)) {
       results.push({
         item,
-        check: checkAgainst(rules, {
+        check: check({
           purl: item.purl,
           ...(item.version === undefined ? {} : { version: item.version }),
         }),

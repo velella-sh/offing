@@ -1,0 +1,1 @@
+- Use Ebb for package lifecycle checks and SBOM enrichment, including release-line deadlines when available.
