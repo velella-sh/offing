@@ -95,14 +95,15 @@ test("gate conforms to downloaded UTC, exception and missing-evidence examples",
 });
 
 test("packed-format CLI reports consistent SBOM verdicts in text, JSON and SARIF", async () => {
-  const args = ["release-gate", ...today, "--sbom", sbom, "--within-days", "1"];
+  const eveOfDeadline = ["--today", "2025-05-08"];
+  const args = ["release-gate", ...eveOfDeadline, "--sbom", sbom, "--within-days", "1"];
   const [text, json, sarif] = [
     await cli(args),
     await cli([...args, "--json"]),
     await cli([...args, "--format", "sarif"]),
   ];
   assert.deepEqual([text.code, json.code, sarif.code], [1, 1, 1]);
-  assert.match(text.stdout, /container.alpine.eol-3.20-and-older ends 2026-04-01 \(1 days left\)/);
+  assert.match(text.stdout, /container.alpine.eol-3.20-and-older ends 2025-05-09 \(1 days left\)/);
   const result: GateReport = JSON.parse(json.stdout);
   const schema: object = JSON.parse(await readFile("schemas/release-gate.v1.schema.json", "utf8"));
   const ajv = new Ajv2020({ strictRequired: false, strictTypes: false }).addFormat("date", isIsoDate);
@@ -111,7 +112,7 @@ test("packed-format CLI reports consistent SBOM verdicts in text, JSON and SARIF
   const log = JSON.parse(sarif.stdout);
   assert.equal(log.runs[0].results[0].level, "error");
   assert.deepEqual(log.runs[0].properties.offingReleaseGate, result);
-  const pass = await cli(["release-gate", "--sbom", sbom, ...today, "--support-until", "2026-03-31"]);
+  const pass = await cli(["release-gate", "--sbom", sbom, ...eveOfDeadline, "--support-until", "2025-05-08"]);
   assert.equal(pass.code, 0);
   assert.match(pass.stdout, /PASS/);
 });

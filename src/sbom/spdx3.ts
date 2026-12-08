@@ -3,10 +3,9 @@ import { createHash } from "node:crypto";
 import { parsePurl } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { getActiveData } from "../ebb-data.js";
-import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import { required } from "../required.js";
-import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import { createMilestoneChecker, lifecycleRules, milestoneNames, type MilestoneChecker } from "./lifecycle.js";
 import {
   SPDX_PREDICTION,
   predictionStatement,
@@ -62,14 +61,13 @@ function coreAnnotation(subject: string, statement: string, comment: string, cre
   };
 }
 
-function findingsFor(purl: string, version: unknown, rules: readonly RegistryV2Rule[]): DependencyFinding[] {
+function findingsFor(purl: string, version: unknown, milestones: MilestoneChecker): DependencyFinding[] {
   try {
     const resolved = parsePurl(purl).version ?? version;
-    const result = checkAgainst(rules, {
+    return milestones({
       purl,
       ...(typeof resolved === "string" && resolved ? { version: resolved } : {}),
     });
-    return result.status === "affected" ? result.findings : [];
   } catch (error) {
     throw new SpdxError(`Cannot match package ${purl}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -88,7 +86,7 @@ function predictedAnnotations(
 
 function annotationsFor(
   pkg: JsonObject,
-  rules: readonly RegistryV2Rule[],
+  milestones: MilestoneChecker,
   context: SbomPredictionContext | undefined,
 ): JsonObject[] {
   if (pkg.type !== "software_Package" || pkg.software_packageUrl === undefined) return [];
@@ -99,7 +97,7 @@ function annotationsFor(
   if (version !== undefined && typeof version !== "string") {
     throw new SpdxError("SPDX 3 software_packageVersion must be a string.");
   }
-  const findings = findingsFor(purl, version, rules);
+  const findings = findingsFor(purl, version, milestones);
   if (findings.length === 0) return predictedAnnotations(spdxId, purl, version, context);
   const references = pkg.externalRef === undefined ? [] : pkg.externalRef;
   if (!Array.isArray(references) || !references.every(object)) {
@@ -134,10 +132,10 @@ export function enrichSpdx3(
   const { "@context": jsonLdContext, "@graph": existing, ...element } = copy;
   const graph = existing === undefined ? [element] : existing;
   if (!Array.isArray(graph) || !graph.every(object)) throw new SpdxError("SPDX 3 @graph must be an array of objects.");
-  const candidates = milestoneCandidates(rules);
+  const milestones = createMilestoneChecker(rules);
   const ids = new Set(graph.map(({ spdxId }) => spdxId));
   const additions = graph
-    .flatMap((node) => annotationsFor(node, candidates, context))
+    .flatMap((node) => annotationsFor(node, milestones, context))
     .filter(({ spdxId }) => {
       if (ids.has(spdxId)) return false;
       ids.add(spdxId);

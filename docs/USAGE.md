@@ -63,7 +63,7 @@ npx @velella/offing check pkg:npm/request@2.88.2
 npx @velella/offing check pkg:github/actions/checkout@v4 --json
 ```
 
-The command prints the lifecycle problem, replacement, and evidence, and exits `1` when a rule at or above `--fail-on` (default `high`) applies, `0` otherwise, `2` for a wrong command line, and `4` for a Package URL that cannot be parsed (see [exit codes](CAPABILITIES.md#exit-codes-and-error-codes)). A package Offing has no rule for reports `no-data`, which is not a claim that it is safe. Without a version, a package whose rules only cover some versions reports `version-dependent`; add a version to get a definite answer.
+The command prints the lifecycle problem, replacement, and evidence, and exits `1` when a rule at or above `--fail-on` (default `high`) applies, `0` otherwise, `2` for a wrong command line, and `4` for a Package URL that cannot be parsed (see [exit codes](CAPABILITIES.md#exit-codes-and-error-codes)). A package Offing has no rule for reports `no-data`, which is not a claim that it is safe. Without a version, a package whose rules only cover some versions reports `version-dependent`; add a version to get a definite answer. Ebb evaluates the package and supplies the deadline for its release line when one is available. Use `offing scan` to find uses of deprecated or removed symbols in source code.
 
 Lifecycle rules can be refreshed between releases from signed bundles, and scans stay offline unless you ask:
 

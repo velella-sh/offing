@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 
 import { getActiveData } from "../ebb-data.js";
-import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import type { ActiveData } from "@velella/ebb/data-source";
 import { parsePurl } from "@velella/ebb/purl";
@@ -9,7 +8,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { required } from "../required.js";
 import "@velella/ebb/vers/index";
 import { OffingError } from "../offing-error.js";
-import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import { createMilestoneChecker, lifecycleRules, milestoneNames, type MilestoneChecker } from "./lifecycle.js";
 import {
   SPDX_PREDICTION,
   predictionStatement,
@@ -53,14 +52,14 @@ export function enrichSpdx(
     throw new SpdxError('Expected an SPDX JSON document with spdxVersion "SPDX-2.3".');
   }
   const document = structuredClone(input);
-  const candidates = milestoneCandidates(rules);
+  const milestones = createMilestoneChecker(rules);
 
   if (document.packages === undefined) return document;
   if (!Array.isArray(document.packages) || !document.packages.every(object)) {
     throw new SpdxError("SPDX packages must be an array of objects.");
   }
   for (const [index, pkg] of document.packages.entries()) {
-    enrichPackage(pkg, `/packages/${index}`, candidates, context);
+    enrichPackage(pkg, `/packages/${index}`, milestones, context);
   }
   return document;
 }
@@ -68,7 +67,7 @@ export function enrichSpdx(
 function enrichPackage(
   pkg: JsonObject,
   location: string,
-  candidates: readonly RegistryV2Rule[],
+  milestones: MilestoneChecker,
   context: SbomPredictionContext | undefined,
 ): void {
   assertPackageFields(pkg, location);
@@ -77,7 +76,7 @@ function enrichPackage(
   let changed = false;
 
   for (const [referenceIndex, reference] of externalRefs.entries()) {
-    const matched = purlFindings(reference, `${location}/externalRefs/${referenceIndex}`, pkg, candidates);
+    const matched = purlFindings(reference, `${location}/externalRefs/${referenceIndex}`, pkg, milestones);
     if (!matched) continue;
     const { purl, findings } = matched;
     if (findings.length === 0 && context && addPredictionAnnotation(annotations, purl, pkg.versionInfo, context)) {
@@ -109,7 +108,7 @@ function purlFindings(
   reference: JsonObject,
   location: string,
   pkg: JsonObject,
-  candidates: readonly RegistryV2Rule[],
+  milestones: MilestoneChecker,
 ): { purl: string; findings: DependencyFinding[] } | undefined {
   if (typeof reference.referenceType !== "string") {
     throw new SpdxError(`SPDX ${location} referenceType must be a string.`);
@@ -119,10 +118,10 @@ function purlFindings(
     throw new SpdxError(`SPDX ${location} referenceLocator must be a string.`);
   }
 
-  let result;
+  let findings: DependencyFinding[];
   try {
     const version = parsePurl(reference.referenceLocator).version ?? pkg.versionInfo;
-    result = checkAgainst(candidates, {
+    findings = milestones({
       purl: reference.referenceLocator,
       ...(typeof version === "string" && version ? { version } : {}),
     });
@@ -131,7 +130,7 @@ function purlFindings(
       `Cannot match package ${reference.referenceLocator}: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
-  return { purl: reference.referenceLocator, findings: result.status === "affected" ? result.findings : [] };
+  return { purl: reference.referenceLocator, findings };
 }
 
 function addPredictionAnnotation(

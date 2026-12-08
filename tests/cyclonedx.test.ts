@@ -143,6 +143,21 @@ test("CycloneDX matches versions and normalized PURLs, including metadata and ne
   assert.ok(validate(result), JSON.stringify(validate.errors));
 });
 
+test("CycloneDX emits a milestone only when Ebb resolves a deadline for the release line", () => {
+  const input = bom([
+    { type: "library", name: "example-1", purl: "pkg:npm/example@1.2.0" },
+    { type: "library", name: "example-2", purl: "pkg:npm/example@2.0.0" },
+  ]);
+  const releaseLines: RegistryV2Rule = {
+    ...rule,
+    vers: "vers:npm/<3.0.0",
+    "x-release-line-deadlines": { "1": "2025-01-01" },
+  };
+  const [dated, undated] = components(enrichCycloneDx(input, [releaseLines]));
+  assert.deepEqual(dated?.properties, propertiesFor(rule.id, "2025-01-01"));
+  assert.deepEqual(undated, input.components[1]);
+});
+
 test("CycloneDX omits unsupported claims, and keeps unknown components and existing evidence unchanged", () => {
   const { deadline: _, ...undated } = rule;
   const input = bom([{ type: "library", name: "example", purl: "pkg:npm/example@1.0.0" }]);

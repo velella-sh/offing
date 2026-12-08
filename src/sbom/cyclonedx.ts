@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 
 import { getActiveData } from "../ebb-data.js";
-import { checkAgainst } from "../check-dependency.js";
 import type { DependencyFinding } from "../check-dependency.js";
 import type { ActiveData } from "@velella/ebb/data-source";
 import { parsePurl } from "@velella/ebb/purl";
@@ -9,7 +8,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { required } from "../required.js";
 import "@velella/ebb/vers/index";
 import { OffingError } from "../offing-error.js";
-import { lifecycleRules, milestoneCandidates, milestoneNames } from "./lifecycle.js";
+import { createMilestoneChecker, lifecycleRules, milestoneNames, type MilestoneChecker } from "./lifecycle.js";
 import {
   CDX_PREDICTION,
   predictionStatement,
@@ -49,12 +48,12 @@ export function enrichCycloneDx(
     throw new CycloneDxError("Expected a CycloneDX JSON BOM with specVersion 1.3, 1.4, 1.5 or 1.6.");
   }
   const bom = structuredClone(input);
-  const candidates = milestoneCandidates(rules);
+  const milestones = createMilestoneChecker(rules);
 
-  for (const value of entries(bom, "components")) enrichComponent(value, candidates, context);
+  for (const value of entries(bom, "components")) enrichComponent(value, milestones, context);
   if (bom.metadata !== undefined) {
     if (!object(bom.metadata)) throw new CycloneDxError("CycloneDX metadata must be an object.");
-    if (bom.metadata.component !== undefined) enrichComponent(bom.metadata.component, candidates, context);
+    if (bom.metadata.component !== undefined) enrichComponent(bom.metadata.component, milestones, context);
   }
   return bom;
 }
@@ -71,30 +70,30 @@ function entries(parent: JsonObject, key: string): JsonObject[] {
 /** Enriches a component and, depth first, its nested components. */
 function enrichComponent(
   value: unknown,
-  candidates: readonly RegistryV2Rule[],
+  milestones: MilestoneChecker,
   context: SbomPredictionContext | undefined,
 ): void {
   if (!object(value)) throw new CycloneDxError("CycloneDX component must be an object.");
   const children = entries(value, "components");
   const properties = entries(value, "properties");
   const references = entries(value, "externalReferences");
-  if (value.purl !== undefined) enrichPurlComponent(value, properties, references, candidates, context);
-  for (const child of children) enrichComponent(child, candidates, context);
+  if (value.purl !== undefined) enrichPurlComponent(value, properties, references, milestones, context);
+  for (const child of children) enrichComponent(child, milestones, context);
 }
 
 function enrichPurlComponent(
   value: JsonObject,
   properties: JsonObject[],
   references: JsonObject[],
-  candidates: readonly RegistryV2Rule[],
+  milestones: MilestoneChecker,
   context: SbomPredictionContext | undefined,
 ): void {
   const { purl } = value;
   if (typeof purl !== "string" || (value.version !== undefined && typeof value.version !== "string")) {
     throw new CycloneDxError("CycloneDX component purl and version must be strings.");
   }
-  const result = checkComponentPurl(purl, value.version, candidates);
-  if (result.status !== "affected") {
+  const findings = checkComponentPurl(purl, value.version, milestones);
+  if (findings.length === 0) {
     const statement = predictionStatement(purl, value.version, context);
     if (statement !== undefined) {
       addProperty(properties, CDX_PREDICTION, statement);
@@ -103,7 +102,7 @@ function enrichPurlComponent(
     return;
   }
 
-  for (const finding of result.findings) {
+  for (const finding of findings) {
     addLifecycleProperties(properties, finding);
     addEvidenceReferences(references, finding);
   }
@@ -111,14 +110,10 @@ function enrichPurlComponent(
   if (references.length > 0) value.externalReferences = references;
 }
 
-function checkComponentPurl(
-  purl: string,
-  version: unknown,
-  candidates: readonly RegistryV2Rule[],
-): ReturnType<typeof checkAgainst> {
+function checkComponentPurl(purl: string, version: unknown, milestones: MilestoneChecker): DependencyFinding[] {
   try {
     const resolved = parsePurl(purl).version ?? version;
-    return checkAgainst(candidates, {
+    return milestones({
       purl,
       ...(typeof resolved === "string" && resolved ? { version: resolved } : {}),
     });
