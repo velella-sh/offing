@@ -1,0 +1,1 @@
+- Use the Ebb Lifecycle Format in `offing sbom enrich`, including for historical data pins, and preserve advisory predictions already in the input.

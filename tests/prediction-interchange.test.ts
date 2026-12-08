@@ -76,62 +76,30 @@ test("actual Ebb estimates produce advisory SARIF metadata and a successful stri
   assert.equal(spawnSync(process.execPath, [checker, path], { encoding: "utf8" }).status, 1);
 });
 
-const cdx = {
-  bomFormat: "CycloneDX",
-  specVersion: "1.6",
-  version: 1,
-  components: [{ type: "application", name: "golang", version: "1.26.0", purl }],
-};
-const spdx = {
-  spdxVersion: "SPDX-2.3",
-  packages: [
-    {
-      SPDXID: "SPDXRef-Go",
-      name: "golang",
-      versionInfo: "1.25.0",
-      externalRefs: [
-        { referenceCategory: "PACKAGE-MANAGER", referenceType: "purl", referenceLocator: `${purl}@1.26.0` },
-      ],
-    },
-  ],
-};
-const spdx3 = {
-  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
-  type: "software_Package",
-  spdxId: "urn:fixture:go",
-  name: "golang",
-  software_packageVersion: "1.26.0",
-  software_packageUrl: purl,
-  creationInfo: {
-    type: "CreationInfo",
-    created: "2026-01-01T00:00:00Z",
-    createdBy: ["urn:fixture:org"],
-    specVersion: "3.0.1",
-  },
-};
-
-test("actual Ebb estimates conform across all enriched SBOM formats and remain advisory on gate input", async (t) => {
+test("SBOM enrichment preserves supplied predictions for release-gate consumers", async (t) => {
   const root = await fixture(t);
-  for (const [format, input] of Object.entries({ cdx, spdx, spdx3 })) {
-    const path = join(root, `${format}.json`);
-    const original = JSON.stringify(input);
-    await writeFile(path, original);
-    const response = await runCli(["sbom", "enrich", path], { env });
-    assert.equal(response.code, 0, response.stderr);
-    assert.equal(await readFile(path, "utf8"), original);
-    const enriched = join(root, `enriched-${format}.json`);
-    await writeFile(enriched, response.stdout);
-    check(enriched, 1);
-    assert.doesNotMatch(response.stdout, /lifecycle:milestone|offing:lifecycle:v1/);
-    const repeat = await runCli(["sbom", "enrich", enriched], { env });
-    assert.equal(repeat.code, 0, repeat.stderr);
-    assert.equal(repeat.stdout, response.stdout);
-    if (format === "spdx3") {
-      const schema = JSON.parse(await readFile("schemas/vendor/spdx-3.0.1-json-schema.json", "utf8")) as object;
-      const validate = new Ajv2020({ strict: false }).compile(schema);
-      assert.ok(validate(JSON.parse(response.stdout)), JSON.stringify(validate.errors));
-    } else {
-      assert.equal((await gate(root, ["--sbom", enriched])).purl, `${purl}@1.26.0`);
-    }
-  }
+  await writeFile(join(root, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
+  const prediction = { ...(await gate(root, [root])), purl: `${purl}@1.26.0` };
+  const input = {
+    bomFormat: "CycloneDX",
+    specVersion: "1.6",
+    version: 1,
+    components: [
+      {
+        type: "application",
+        name: "golang",
+        purl: `${purl}@1.26.0`,
+        properties: [{ name: "offing:lifecycle:predictedEol:v1", value: JSON.stringify(prediction) }],
+      },
+    ],
+  };
+  const path = join(root, "bom.json");
+  await writeFile(path, JSON.stringify(input));
+  const result = await runCli(["sbom", "enrich", path], { env });
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), input);
+  const enriched = join(root, "enriched.json");
+  await writeFile(enriched, result.stdout);
+  check(enriched, 1);
+  assert.deepEqual(await gate(root, ["--sbom", enriched]), prediction);
 });

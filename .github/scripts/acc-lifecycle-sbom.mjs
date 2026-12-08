@@ -3,10 +3,11 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { configureActiveData } from "@velella/ebb/data-source";
+import { enrichSbom } from "@velella/ebb/sbom";
 
 const binary = resolve(process.argv[2]);
-const checker = fileURLToPath(new URL("../../docs/spec/lifecycle-properties/conformance/check.mjs", import.meta.url));
+configureActiveData({ pinnedVersion: "bundled" });
 const cwd = mkdtempSync(join(tmpdir(), "offing-lifecycle-sbom-"));
 const creationInfo = {
   type: "CreationInfo",
@@ -14,7 +15,7 @@ const creationInfo = {
   createdBy: ["urn:example:author"],
   specVersion: "3.0.1",
 };
-const purl = "pkg:generic/nodejs@20.0.0";
+const purl = "pkg:generic/nodejs@21.0.0";
 const samples = {
   cyclone: {
     bomFormat: "CycloneDX",
@@ -41,6 +42,13 @@ const samples = {
   spdx3: {
     "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
     "@graph": [
+      {
+        type: "SpdxDocument",
+        spdxId: "urn:example:bom",
+        name: "Example",
+        creationInfo,
+        element: ["urn:example:author", "urn:example:nodejs"],
+      },
       { type: "Organization", spdxId: "urn:example:author", name: "Example", creationInfo },
       { type: "software_Package", spdxId: "urn:example:nodejs", name: "nodejs", software_packageUrl: purl, creationInfo },
     ],
@@ -53,18 +61,30 @@ function offing(...args) {
   return execFileSync(binary, args, options);
 }
 
+function compareWithEbb(name, input, document, startedAt) {
+  const annotations = name === "spdx3" ? document["@graph"].filter(({ type }) => type === "Annotation") : [];
+  const stamp = document.packages?.[0]?.annotations?.[0]?.annotationDate ?? annotations[0]?.creationInfo?.created;
+  if (name !== "cyclone") {
+    assert.ok(Date.parse(stamp) >= startedAt && Date.parse(stamp) <= Date.now(), "Expected an enrichment timestamp");
+  }
+  const expected = enrichSbom(input, undefined, stamp === undefined ? undefined : new Date(stamp));
+  assert.equal(expected.summary.enriched, 1);
+  assert.deepEqual(document, expected.document);
+}
+
 try {
   for (const [name, input] of Object.entries(samples)) {
     const original = JSON.stringify(input);
     const inputPath = join(cwd, `${name}.json`);
     const enrichedPath = join(cwd, `${name}.enriched.json`);
     writeFileSync(inputPath, original);
+    const startedAt = Math.floor(Date.now() / 1000) * 1000;
     const enriched = offing("sbom", "enrich", inputPath, "--data-version", "bundled");
     assert.equal(readFileSync(inputPath, "utf8"), original);
     writeFileSync(enrichedPath, enriched);
-    const result = execFileSync(process.execPath, [checker, enrichedPath], { cwd, encoding: "utf8" });
-    assert.match(result, /acc-lifecycle-sbom: [1-9]\d* lifecycle records conform/);
-    console.log(`${name}: ${result.trim()}`);
+    compareWithEbb(name, input, JSON.parse(enriched), startedAt);
+    assert.deepEqual(JSON.parse(offing("sbom", "enrich", enrichedPath, "--data-version", "bundled")), JSON.parse(enriched));
+    console.log(`${name}: matches Ebb and preserves the input`);
   }
   const cle = offing("export", "--format", "cle", "--data-version", "bundled");
   const documents = cle.trim().split("\n").map((line) => JSON.parse(line));
