@@ -5,19 +5,19 @@
     {
       "tape": {
         "path": "demos/forecast.tape",
-        "sha256": "0996792f7b669946a5dc6571bf0981427c693f6eacdcda5808a1a36f0b6dca00",
-        "bytes": 1161
+        "sha256": "ff6dfc9147935ff0bc1654ca5beef63c15c41240ffa0fc3b422bccabf169b569",
+        "bytes": 1700
       },
       "outputs": [
         {
           "path": "docs/assets/demos/forecast.gif",
-          "sha256": "a32fa2983921582919a61b030ec753fc6b143223adfc7a29629cf0d2e541a0af",
-          "bytes": 288306
+          "sha256": "bf3b734e8c05ce9878e5d6089af670488948e9a6ca6147d22faa7d19bb93fbd0",
+          "bytes": 336767
         },
         {
           "path": "docs/demos/forecast.gif",
-          "sha256": "a32fa2983921582919a61b030ec753fc6b143223adfc7a29629cf0d2e541a0af",
-          "bytes": 288306
+          "sha256": "bf3b734e8c05ce9878e5d6089af670488948e9a6ca6147d22faa7d19bb93fbd0",
+          "bytes": 336767
         },
         {
           "path": "docs/demos/forecast.mp4",
@@ -34,14 +34,14 @@
     {
       "tape": {
         "path": "demos/guard.tape",
-        "sha256": "3ecbd0fb30b88a140243a7051f32d7a7c43a18114b10e1110f0e1473c7dd9ce7",
-        "bytes": 1503
+        "sha256": "08edc96b386af6cc44299a743f81e0b096003a6ee9657d3ed421bfcc946d4be7",
+        "bytes": 2042
       },
       "outputs": [
         {
           "path": "docs/demos/guard.gif",
-          "sha256": "21adf6c08701c962a7359408997eb02f125b62a9032ba4028989dcf8a7b53fe6",
-          "bytes": 355349
+          "sha256": "24e93d26bc44d2417c5505d4bdeb521173940804be27e4d202650a9712e716d6",
+          "bytes": 507439
         },
         {
           "path": "docs/demos/guard.mp4",
