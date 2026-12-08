@@ -20,7 +20,7 @@
 import { spawn } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { appendFile, glob, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -651,7 +651,6 @@ async function reportAffected(reason) {
  * @param {{ quarantineOnly: boolean, files: string[] }} options
  */
 async function runSuite(options) {
-  const concurrencyArg = testProcessArgs().find((arg) => arg.startsWith("--test-concurrency="));
   const quarantined = await loadQuarantine();
   const quarantinePaths = quarantineDistSet(quarantined);
   let files = options.files.length > 0 ? options.files.map((file) => resolve(ROOT, file)) : await listDistTests();
@@ -720,6 +719,12 @@ async function runSuite(options) {
     !latencyOnly && !coverageDirectory && coverageRequested(process.env)
       ? resolve(ROOT, COVERAGE_LCOV_PATH)
       : undefined;
+  // Coverage workers also collect and serialize V8 ranges. Oversubscribing
+  // the runner stretches testcase durations under instrumentation.
+  const concurrencyArg =
+    coverageDirectory || coveragePath
+      ? `--test-concurrency=${availableParallelism()}`
+      : testProcessArgs().find((arg) => arg.startsWith("--test-concurrency="));
   return runFilesWithRetry(files, { concurrencyArg, budget: effectiveBudget, coveragePath, coverageDirectory });
 }
 
