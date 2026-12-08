@@ -103,7 +103,7 @@ function checkUnsignedAttestation() {
   writeFileSync(join(root, "artifact.tgz"), "launch guide sample artifact\n");
   writeFileSync(join(root, "bom.cdx.json"), JSON.stringify(sbom));
   runGuide(root, "offing attest --subject artifact.tgz --sbom bom.cdx.json --data-version bundled > lifecycle.intoto.json");
-  const result = runGuide(root, "offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2026-03-31");
+  const result = runGuide(root, "offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2025-05-08");
   assert.match(result.stdout, /alpine@3\.18[^\n]*: 1 days? left/u);
 }
 
@@ -225,7 +225,10 @@ try {
   assert.match(output, /Forecast from 2026-08-01 to 2026-11-01/);
   assert.match(output, /github-actions\.checkout\.node20\)[^\n]*\n\s+\.github\/workflows\/build\.yml:7/);
   assert.match(runGuide(forecast, "npx --yes @velella/offing forecast .").stdout, /Forecast from \d{4}-\d{2}-\d{2}/u);
-  assert.match(runGuide(root, "offing check pkg:npm/express@4.18.0 --data-version bundled").stdout, /Status: no-data/u);
+  assert.match(
+    runGuide(root, "offing check pkg:npm/@example/offing-no-data@1.0.0 --data-version bundled").stdout,
+    /Status: no-data/u,
+  );
   assert.match(runGuide(root, "offing check pkg:npm/request@2.88.2 --data-version bundled", 1).stdout, /request is deprecated/u);
   assert.match(runGuide(root, "npx @velella/offing check pkg:npm/request@2.88.2", 1).stdout, /request is deprecated/u);
   assert.match(runGuide(root, "npx @velella/offing check pkg:pypi/nose", 1).stdout, /Status: affected/u);

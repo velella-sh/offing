@@ -18,12 +18,12 @@ From the build directory, use your artifact and an SBOM in CycloneDX, SPDX 2.3, 
 
 ```sh
 offing attest --subject artifact.tgz --sbom bom.cdx.json --data-version bundled > lifecycle.intoto.json
-offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2026-03-31
+offing attest check lifecycle.intoto.json --subject artifact.tgz --today 2025-05-08
 ```
 
 The first command writes the unsigned statement. The second matches the subject bytes and re-evaluates the
 recorded observations for the given date. To try the date math, use the [Alpine 3.18 sample SBOM](https://velella.sh/offing/ATTESTATION/#generate-at-build-time).
-Its deadline is April 1, 2026, so it has one day left on March 31.
+Alpine 3.18 reached [end of support](https://www.alpinelinux.org/releases/) on May 9, 2025, so the example reports one day left on May 8.
 
 ## Sign the artifact in GitHub Actions
 
