@@ -31,14 +31,14 @@ import {
 const { scripts } = JSON.parse(await readFile("package.json", "utf8")) as { scripts: Record<string, string> };
 
 test("npm test builds first, and npm run check builds only once", () => {
-  assert.equal(scripts.test, "npm run build --silent && node tools/run-tests.mjs");
+  assert.equal(scripts.test, "npm run build --silent && node tools/run-tests.ts");
   assert.equal(
     scripts.check,
     "npm run format:check && npm run check:dead-code && npm run build && node dist/tools/check-pipeline.js",
   );
   assert.equal(
     scripts["check:dead-code"],
-    "node tools/generate-commands-index.mjs && node tools/generate-codemod-registry.mjs && node tools/check-dead-code.mjs",
+    "node tools/generate-commands-index.ts && node tools/generate-codemod-registry.ts && node tools/check-dead-code.ts",
   );
   assert.equal(scripts.check.match(/npm run build/g)?.length, 1);
   assert.match(scripts["check:plugins"]!, /^npm run build --silent && /);
@@ -47,7 +47,7 @@ test("npm test builds first, and npm run check builds only once", () => {
   assert.equal(scripts["prebuild:action"], "npm run build --silent");
   assert.match(
     scripts["build:action"]!,
-    /^node tools\/build-action\.mjs dist\/action && node tools\/copy-ebb-data\.mjs dist\/action$/,
+    /^node tools\/build-action\.ts dist\/action && node tools\/copy-ebb-data\.ts dist\/action$/,
   );
   const lintTargets = LINT_PATTERNS.map((pattern) => `"${pattern}"`).join(" ");
   assert.equal(scripts.lint!, `eslint ${lintTargets} --max-warnings=0`);
@@ -58,7 +58,7 @@ test("the TypeScript build uses build mode, so an unchanged tree is skipped", ()
   // `tsc -p` re-parses and re-binds every file on each run; `tsc -b` skips the project when its outputs are newer than its inputs.
   assert.match(
     scripts.build!,
-    /^node tools\/generate-commands-index\.mjs && node tools\/generate-codemod-registry\.mjs && tsc -b tsconfig\.json && /,
+    /^node tools\/generate-commands-index\.ts && node tools\/generate-codemod-registry\.ts && tsc -b tsconfig\.json && /,
   );
 });
 
@@ -88,7 +88,7 @@ test("check runs the action build, tests, plugin drift, and plugin eval together
     run: async (_command, args) => {
       const name = stepName(args);
       if (name === "build:action") {
-        assert.deepEqual(args, ["tools/build-action.mjs", stagingDir]);
+        assert.deepEqual(args, ["tools/build-action.ts", stagingDir]);
       }
       events.push(`${name}:start`);
       if (name !== "check:action-bundle") await gate;
@@ -288,7 +288,7 @@ test("coverage is requested only when the environment flag is 1", () => {
   assert.equal(coverageRequested({ [COVERAGE_ENV]: "1" }), true);
 });
 
-test("check runs the suite once through run-tests.mjs when coverage is requested", async () => {
+test("check runs the suite once through run-tests.ts when coverage is requested", async () => {
   const suiteCommands: string[][] = [];
   const previous = process.env[COVERAGE_ENV];
   delete process.env[COVERAGE_ENV];
@@ -301,15 +301,15 @@ test("check runs the suite once through run-tests.mjs when coverage is requested
       collectCoverage: true,
       publish: async () => {},
       run: async (_command, args) => {
-        if (args[0] === "tools/run-tests.mjs") suiteCommands.push([...args]);
+        if (args[0] === "tools/run-tests.ts") suiteCommands.push([...args]);
       },
     });
   } finally {
     if (previous === undefined) delete process.env[COVERAGE_ENV];
     else process.env[COVERAGE_ENV] = previous;
   }
-  // Coverage flags live inside run-tests.mjs so CI can shard and merge LCOV.
-  assert.deepEqual(suiteCommands, [["tools/run-tests.mjs"], ["tools/run-tests.mjs", HOOK_LATENCY_TEST]]);
+  // Coverage flags live inside run-tests.ts so CI can shard and merge LCOV.
+  assert.deepEqual(suiteCommands, [["tools/run-tests.ts"], ["tools/run-tests.ts", HOOK_LATENCY_TEST]]);
 });
 
 test("check keeps the project runner when coverage is off", async () => {
@@ -322,10 +322,10 @@ test("check keeps the project runner when coverage is off", async () => {
     collectCoverage: false,
     publish: async () => {},
     run: async (_command, args) => {
-      if (args[0] === "tools/run-tests.mjs") suiteCommands.push([...args]);
+      if (args[0] === "tools/run-tests.ts") suiteCommands.push([...args]);
     },
   });
-  assert.deepEqual(suiteCommands, [["tools/run-tests.mjs"], ["tools/run-tests.mjs", HOOK_LATENCY_TEST]]);
+  assert.deepEqual(suiteCommands, [["tools/run-tests.ts"], ["tools/run-tests.ts", HOOK_LATENCY_TEST]]);
 });
 
 test("check skips the local latency probe when the workflow owns the measurement", async () => {
@@ -597,10 +597,10 @@ test("renderStepTimingSummary includes platform, node, and the marker", () => {
 });
 
 function stepName(args: readonly string[]): string {
-  if (args[0] === "tools/build-action.mjs") return "build:action";
+  if (args[0] === "tools/build-action.ts") return "build:action";
   // The plain run goes through the project runner; the coverage run is a direct `node --test`.
   if (args.includes(HOOK_LATENCY_TEST)) return "test:hook-latency";
-  if (args[0] === "tools/run-tests.mjs") return "test";
+  if (args[0] === "tools/run-tests.ts") return "test";
   if (args.some((arg) => arg.includes("eslint"))) return "lint";
   if (args.some((arg) => arg.includes("generate-commands-index"))) return "check:commands";
   if (args.some((arg) => arg.includes("generate-codemod-registry"))) return "check:codemod-registry";

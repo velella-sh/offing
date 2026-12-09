@@ -1,5 +1,5 @@
-export function codemodTemplate(id) {
-  const name = id.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+export function codemodTemplate(id: string): string {
+  const name = id.replace(/-([a-z])/g, (_: string, letter: string) => letter.toUpperCase());
   return `import { defineCodemod } from "../kit/define.js";
 
 export const ${name}Fixer = defineCodemod({

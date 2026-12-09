@@ -30,14 +30,17 @@ export const MEASUREMENT =
 /**
  * One recorded target. `floor` is the lowest score accepted since, i.e. the last
  * measured value; it starts at the baseline and may only be raised.
- * @typedef {object} Target
- * @property {string} check Scorecard check name, exactly as the results JSON spells it.
- * @property {number} floor Lowest accepted score, -1 (error) through 10.
- * @property {string} reason Written justification for this number.
  */
+export interface Target {
+  /** Scorecard check name, exactly as the results JSON spells it. */
+  check: string;
+  /** Lowest accepted score, -1 (error) through 10. */
+  floor: number;
+  /** Written justification for this number. */
+  reason: string;
+}
 
-/** @type {readonly Target[]} */
-export const RECORDED_TARGETS = Object.freeze([
+export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
   {
     check: "Binary-Artifacts",
     floor: 5,
@@ -139,12 +142,17 @@ export const RECORDED_TARGETS = Object.freeze([
 ]);
 
 /** A message the command line turns into exit code 2 (inputs unusable, not a floor breach). */
+export interface Violations {
+  below: { check: string; score: number; floor: number }[];
+  missing: { check: string; floor: number }[];
+}
+
 export class ScorecardFloorError extends Error {}
 
 /** @returns {string[]} every problem with the recorded table; empty when it is valid. */
-export function validateTargets(targets) {
-  const problems = [];
-  const seen = new Set();
+export function validateTargets(targets: readonly Target[]): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
   for (const entry of targets) {
     if (typeof entry.check !== "string" || entry.check.trim() === "") {
       problems.push("a target has an empty check name");
@@ -167,20 +175,21 @@ export function validateTargets(targets) {
  * @param {unknown} document parsed JSON of the results file.
  * @returns {Map<string, number>}
  */
-export function parseScores(document) {
+export function parseScores(document: unknown): Map<string, number> {
   if (typeof document !== "object" || document === null || Array.isArray(document)) {
     throw new ScorecardFloorError("results must be a JSON object with a checks array");
   }
-  const checks = /** @type {{ checks?: unknown }} */ (document).checks;
+  const checks = (document as { checks?: unknown }).checks;
   if (!Array.isArray(checks)) {
     throw new ScorecardFloorError("results file has no checks array");
   }
-  const scores = new Map();
-  for (const [index, entry] of checks.entries()) {
+  const scores = new Map<string, number>();
+  const list: unknown[] = checks;
+  for (const [index, entry] of list.entries()) {
     if (typeof entry !== "object" || entry === null) {
       throw new ScorecardFloorError(`checks[${index}] is not an object`);
     }
-    const check = /** @type {{ name?: unknown, score?: unknown }} */ (entry);
+    const check: { name?: unknown; score?: unknown } = entry;
     if (typeof check.name !== "string" || check.name === "") {
       throw new ScorecardFloorError(`checks[${index}] has no name`);
     }
@@ -201,22 +210,22 @@ export function parseScores(document) {
  * @param {readonly Target[]} targets
  * @returns {{ below: {check: string, score: number, floor: number}[], missing: {check: string, floor: number}[] }}
  */
-export function findViolations(scores, targets) {
-  const below = [];
-  const missing = [];
+export function findViolations(scores: ReadonlyMap<string, number>, targets: readonly Target[]): Violations {
+  const below: Violations["below"] = [];
+  const missing: Violations["missing"] = [];
   for (const entry of targets) {
-    if (!scores.has(entry.check)) {
+    const score = scores.get(entry.check);
+    if (score === undefined) {
       missing.push({ check: entry.check, floor: entry.floor });
       continue;
     }
-    const score = /** @type {number} */ (scores.get(entry.check));
     if (score < entry.floor) below.push({ check: entry.check, score, floor: entry.floor });
   }
   return { below, missing };
 }
 
 /** One report line per breach; empty when every target is met. */
-export function violationLines({ below, missing }) {
+export function violationLines({ below, missing }: Violations): string[] {
   return [
     ...below.map(
       ({ check, score, floor }) => `BELOW TARGET: ${check} scored ${score}, its recorded target is ${floor}`,
@@ -226,7 +235,7 @@ export function violationLines({ below, missing }) {
 }
 
 /** @param {readonly string[]} args command-line arguments after the script name. */
-export function main(args) {
+export function main(args: readonly string[]): number {
   const problems = validateTargets(RECORDED_TARGETS);
   if (problems.length > 0) {
     for (const problem of problems) console.error(`bad recorded target: ${problem}`);
@@ -236,15 +245,15 @@ export function main(args) {
     console.log(JSON.stringify({ measurement: MEASUREMENT, targets: RECORDED_TARGETS }, null, 2));
     return 0;
   }
-  if (args.length !== 1 || args[0] === "" || args[0].startsWith("-")) {
-    console.error("usage: node tools/scorecard-floor.mjs <results.json> | --list-targets");
+  if (args.length !== 1 || args[0] === "" || args[0]!.startsWith("-")) {
+    console.error("usage: node tools/scorecard-floor.ts <results.json> | --list-targets");
     return 2;
   }
-  let document;
+  let document: unknown;
   try {
-    document = JSON.parse(readFileSync(args[0], "utf8"));
+    document = JSON.parse(readFileSync(args[0]!, "utf8"));
   } catch (error) {
-    console.error(`cannot read the Scorecard results: ${/** @type {Error} */ (error).message}`);
+    console.error(`cannot read the Scorecard results: ${error instanceof Error ? error.message : String(error)}`);
     return 2;
   }
   let scores;

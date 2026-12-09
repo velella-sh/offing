@@ -1,6 +1,6 @@
 // Fails a pull request that commits a build output back into the repository.
 //
-//   node tools/check-generated-files.mjs [--base <git-ref>]
+//   node tools/check-generated-files.ts [--base <git-ref>]
 //
 // The list of outputs comes from the inventory in docs/generated-files.md: every path that page
 // marks Build time or Release time must not be added by a pull request. A new file that carries a
@@ -96,13 +96,13 @@ export const GENERATED_PATHS = Object.freeze([
     path: "src/commands/index.generated.ts",
     directory: false,
     target: "Build time",
-    generator: "node tools/generate-commands-index.mjs",
+    generator: "node tools/generate-commands-index.ts",
   },
   {
     path: "src/fix/registry.generated.ts",
     directory: false,
     target: "Build time",
-    generator: "node tools/generate-codemod-registry.mjs",
+    generator: "node tools/generate-codemod-registry.ts",
   },
   { path: "dist/action/index.js", directory: false, target: "Release time", generator: "npm run build:action" },
   { path: "CHANGELOG.md", directory: false, target: "Release time", generator: "node dist/tools/changelog.js --write" },
@@ -118,10 +118,14 @@ export const MARKER_PATTERNS = Object.freeze([
   /\bcode generated\b.*\bdo not edit\b/i,
 ]);
 
-const normalize = (value) => value.replace(/^\.\//, "").replace(/^\/+/, "").replace(/\/+$/, "");
+const normalize = (value: string): string => value.replace(/^\.\//, "").replace(/^\/+/, "").replace(/\/+$/, "");
+
+export type Finding =
+  | { path: string; kind: "path"; target: string; generator: string }
+  | { path: string; kind: "marker"; marker: string };
 
 /** The inventory entry a path matches, or undefined. */
-export function matchGeneratedPath(filePath) {
+export function matchGeneratedPath(filePath: string) {
   const target = normalize(filePath);
   for (const entry of GENERATED_PATHS) {
     const candidate = normalize(entry.path);
@@ -137,7 +141,7 @@ export function matchGeneratedPath(filePath) {
  * Release time. Only the release pull request may change these; every other change adds a fragment under
  * `changes/` instead.
  */
-export function touchedReleaseFiles(base, root = process.cwd()) {
+export function touchedReleaseFiles(base: string, root: string = process.cwd()): string[] {
   const output = execFileSync("git", ["-C", root, "diff", "--name-only", "-M", base, "HEAD"], {
     encoding: "utf8",
   });
@@ -149,13 +153,13 @@ export function touchedReleaseFiles(base, root = process.cwd()) {
 }
 
 /** The message for a Release time output a pull request edited. */
-export function describeRelease(file) {
+export function describeRelease(file: string): string {
   const entry = matchGeneratedPath(file);
   return `"${file}" is generated at ${entry?.target} (see ${INVENTORY}); only the release pull request (title starts with "chore: release") may change it. Add a fragment under changes/ instead (see changes/README.md).`;
 }
 
 /** The first opening line that carries a generated-file marker, or undefined. */
-export function markerIn(text) {
+export function markerIn(text: string): string | undefined {
   for (const line of text.split(/\r?\n/).slice(0, MARKER_LINES)) {
     for (const pattern of MARKER_PATTERNS) {
       if (pattern.test(line)) return line.trim();
@@ -165,7 +169,7 @@ export function markerIn(text) {
 }
 
 /** The first bytes of a file, without reading the rest of it. */
-function readHead(file) {
+function readHead(file: string): Buffer {
   const descriptor = openSync(file, "r");
   try {
     const buffer = Buffer.alloc(HEAD_BYTES);
@@ -181,11 +185,11 @@ function readHead(file) {
  * exists in the base commit, so a header that says the file was generated (a lockfile, for example) does not
  * mean this pull request introduced a build output. A rename whose content changed is inspected at its new path.
  */
-export function addedFiles(base, root = process.cwd()) {
+export function addedFiles(base: string, root: string = process.cwd()): string[] {
   const output = execFileSync("git", ["-C", root, "diff", "--name-status", "-M", base, "HEAD"], {
     encoding: "utf8",
   });
-  const files = [];
+  const files: string[] = [];
   for (const line of output.split("\n")) {
     const fields = line.split("\t");
     const status = fields[0] ?? "";
@@ -196,7 +200,7 @@ export function addedFiles(base, root = process.cwd()) {
 }
 
 /** The exact upstream SPDX schema is a pinned test input, even though SPDX generates it. */
-function isPinnedVendoredSchema(file, root) {
+function isPinnedVendoredSchema(file: string, root: string): boolean {
   if (normalize(file) !== "schemas/vendor/spdx-3.0.1-json-schema.json") return false;
   const source = readFileSync(join(root, file), "utf8").replaceAll("\r\n", "\n");
   return (
@@ -206,9 +210,9 @@ function isPinnedVendoredSchema(file, root) {
 }
 
 /** Everything wrong with the added files: an inventoried path, or a generated-file marker. */
-export function inspectAdditions(files, options = {}) {
+export function inspectAdditions(files: readonly string[], options: { root?: string } = {}): Finding[] {
   const root = options.root ?? process.cwd();
-  const findings = [];
+  const findings: Finding[] = [];
   for (const file of files) {
     const entry = matchGeneratedPath(file);
     if (entry) {
@@ -216,7 +220,7 @@ export function inspectAdditions(files, options = {}) {
       continue;
     }
 
-    let head;
+    let head: Buffer;
     try {
       head = readHead(join(root, file));
     } catch {
@@ -232,16 +236,16 @@ export function inspectAdditions(files, options = {}) {
 }
 
 /** The message for one finding, naming the source to change and the command to regenerate it. */
-export function describeFinding(finding) {
+export function describeFinding(finding: Finding): string {
   if (finding.kind === "path") {
     return `"${finding.path}" is generated at ${finding.target} (see ${INVENTORY}); do not commit it. Regenerate it locally with: ${finding.generator}.`;
   }
   return `"${finding.path}" looks generated: its header says "${finding.marker}". Commit the source, not the output (see ${INVENTORY}).`;
 }
 
-export const USAGE = "usage: node tools/check-generated-files.mjs [--base <git-ref>] [--release]";
+export const USAGE = "usage: node tools/check-generated-files.ts [--base <git-ref>] [--release]";
 
-export function main(args = process.argv.slice(2)) {
+export function main(args: readonly string[] = process.argv.slice(2)): number {
   if (args.includes("--help") || args.includes("-h")) {
     process.stdout.write(
       `${USAGE}\n\nCompares the added files against ${INVENTORY}, and refuses any edit to a Release time output unless --release is given (the release pull request).\n`,
@@ -250,14 +254,16 @@ export function main(args = process.argv.slice(2)) {
   }
 
   const baseIndex = args.indexOf("--base");
-  const base = baseIndex >= 0 && args[baseIndex + 1] ? args[baseIndex + 1] : DEFAULT_BASE;
+  const base = (baseIndex >= 0 ? args[baseIndex + 1] : undefined) || DEFAULT_BASE;
 
   let files;
   try {
     files = addedFiles(base);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    process.stderr.write(`check-generated-files: cannot diff against "${base}": ${message.split("\n")[0]}\n${USAGE}\n`);
+    process.stderr.write(
+      `check-generated-files: cannot diff against "${base}": ${message.split("\n")[0] ?? ""}\n${USAGE}\n`,
+    );
     return 2;
   }
 
@@ -268,7 +274,9 @@ export function main(args = process.argv.slice(2)) {
     touched = release ? [] : touchedReleaseFiles(base);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    process.stderr.write(`check-generated-files: cannot diff against "${base}": ${message.split("\n")[0]}\n${USAGE}\n`);
+    process.stderr.write(
+      `check-generated-files: cannot diff against "${base}": ${message.split("\n")[0] ?? ""}\n${USAGE}\n`,
+    );
     return 2;
   }
   if (findings.length === 0 && touched.length === 0) {

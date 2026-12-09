@@ -1,4 +1,4 @@
-// Tests for the quarantine gate in tools/run-tests.mjs (issue #2084): a quarantined test file is
+// Tests for the quarantine gate in tools/run-tests.ts (issue #2084): a quarantined test file is
 // skipped only until its required expiry date, and every run fails loudly once that date has passed.
 
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { after, test } from "node:test";
 
-const RUNNER_SOURCE = resolve("tools/run-tests.mjs");
+const RUNNER_SOURCE = resolve("tools/run-tests.ts");
 const ISSUER = "https://github.com/velella-sh/offing/issues";
 const DUMMY = "dist/tests/dummy.test.js";
 const DUMMY_SOURCE =
@@ -74,7 +74,7 @@ async function fakeRepo(text: string): Promise<string> {
   await mkdir(join(root, "tools"), { recursive: true });
   await mkdir(join(root, "tests"), { recursive: true });
   await mkdir(join(root, "dist", "tests"), { recursive: true });
-  await writeFile(join(root, "tools", "run-tests.mjs"), await readFile(RUNNER_SOURCE, "utf8"));
+  await writeFile(join(root, "tools", "run-tests.ts"), await readFile(RUNNER_SOURCE, "utf8"));
   await writeFile(join(root, "tests", "quarantine.json"), text);
   await writeFile(join(root, DUMMY), DUMMY_SOURCE);
   for (const name of await readdir(resolve("dist"))) {
@@ -86,7 +86,7 @@ async function fakeRepo(text: string): Promise<string> {
 }
 
 function runRunner(root: string, event = ""): { code: number; out: string; err: string } {
-  const result = spawnSync(process.execPath, [join(root, "tools", "run-tests.mjs")], {
+  const result = spawnSync(process.execPath, [join(root, "tools", "run-tests.ts")], {
     cwd: root,
     env: runnerEnv(event),
     encoding: "utf8",
@@ -124,7 +124,7 @@ test("raw coverage uses its own timing profile when assigning test files", async
     [undefined, "dummy passes", "other passes"],
     [join(root, "raw"), "other passes", "dummy passes"],
   ] as const) {
-    const result = spawnSync(process.execPath, ["tools/run-tests.mjs"], {
+    const result = spawnSync(process.execPath, ["tools/run-tests.ts"], {
       cwd: root,
       env: coverage ? { ...env, OFFING_TEST_COVERAGE_DIRECTORY: coverage } : env,
       encoding: "utf8",
@@ -137,7 +137,7 @@ test("raw coverage uses its own timing profile when assigning test files", async
 
 test("raw coverage replay combines the exercised paths from both test runs", async () => {
   const root = await fakeRepo(quarantineText([]));
-  const replay = "tools/replay-v8-coverage.mjs";
+  const replay = "tools/replay-v8-coverage.ts";
   await writeFile(join(root, replay), await readFile(replay, "utf8"));
   await writeFile(
     join(root, "branch.mjs"),
@@ -153,7 +153,7 @@ test("raw coverage replay combines the exercised paths from both test runs", asy
       join(root, testFile),
       `import assert from "node:assert/strict";\nimport { sign } from "../../branch.mjs";\nassert.equal(sign(${index === 0}), ${index === 0 ? 1 : -1});\n`,
     );
-    const run = spawnSync(process.execPath, ["tools/run-tests.mjs", testFile], {
+    const run = spawnSync(process.execPath, ["tools/run-tests.ts", testFile], {
       cwd: root,
       env: { ...env, OFFING_TEST_COVERAGE_DIRECTORY: join(root, shard) },
       encoding: "utf8",
@@ -329,7 +329,7 @@ test("an expired entry fails the run with its issue link, whatever the event", a
 
 test("an expired entry also fails the nightly quarantined run", async () => {
   const root = await fakeRepo(quarantineText([{ file: DUMMY, issue: `${ISSUER}/2084`, expires: "2000-01-01" }]));
-  const result = spawnSync(process.execPath, [join(root, "tools", "run-tests.mjs"), "--quarantine-only"], {
+  const result = spawnSync(process.execPath, [join(root, "tools", "run-tests.ts"), "--quarantine-only"], {
     cwd: root,
     env: runnerEnv("schedule"),
     encoding: "utf8",

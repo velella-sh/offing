@@ -4,7 +4,7 @@
 // checkout of this repository with no node_modules, so Ebb finds its registries and the Sigstore trusted root only
 // if they sit beside the bundle: dist/action/registry/*.json and dist/action/data/sigstore-trusted-root.json.
 //
-//   node tools/copy-ebb-data.mjs <bundle directory>
+//   node tools/copy-ebb-data.ts <bundle directory>
 
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -20,7 +20,7 @@ export function ebbPackageDirectory() {
 }
 
 /** Copies Ebb's run-time data into `destination`, replacing any earlier copy. */
-export async function copyEbbData(destination, source = ebbPackageDirectory()) {
+export async function copyEbbData(destination: string, source: string = ebbPackageDirectory()) {
   for (const directory of ["registry", "data"]) {
     await rm(join(destination, directory), { recursive: true, force: true });
   }
@@ -32,7 +32,7 @@ export async function copyEbbData(destination, source = ebbPackageDirectory()) {
   await cp(join(source, "data", "sigstore-trusted-root.json"), join(destination, "data", "sigstore-trusted-root.json"));
 }
 
-async function copySourceParserAssets(destination) {
+async function copySourceParserAssets(destination: string) {
   const vendor = new URL("../src/usage/vendor/tree-sitter/", import.meta.url);
   const payloads = (await readdir(vendor)).filter((file) => file.endsWith(".wasm.b64"));
   // ncc relocates the runtime into the bundle directory. The parser opens grammar files beside it.
@@ -44,7 +44,7 @@ async function copySourceParserAssets(destination) {
   ]);
 }
 
-async function copyReplayWorker(destination) {
+async function copyReplayWorker(destination: string) {
   // This closure matches replayWorkerModules. The container worker uses only committed Offing code and Node built-ins.
   const modules = [
     "agent-drivers/replay",
@@ -71,7 +71,7 @@ async function copyReplayWorker(destination) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const destination = process.argv[2];
   if (!destination) {
-    console.error("usage: node tools/copy-ebb-data.mjs <bundle directory>");
+    console.error("usage: node tools/copy-ebb-data.ts <bundle directory>");
     process.exit(2);
   }
   await copyEbbData(destination);

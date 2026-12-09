@@ -24,22 +24,27 @@ import { availableParallelism, tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import {
-  COVERAGE_EXCLUDES,
-  COVERAGE_LCOV_PATH,
-  HOOK_LATENCY_TEST,
-  coverageRequested,
-  testProcessArgs,
-} from "../dist/tools/check-pipeline.js";
-import {
+import type { TestFileTimings } from "./run-tests-sharding.ts";
+import type { TestTimeBudget, TestTimeBudgetViolation } from "./run-tests-timing.ts";
+
+// The compiled modules are loaded from dist at run time (the build runs first). The path is not a literal so
+// the compiler does not pull dist declarations into the project; the types come from the sources.
+const distModule = async <Module>(name: string): Promise<Module> => {
+  const loaded: unknown = await import(`../dist/tools/${name}.js`);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- each caller names the source module this compiled file is built from
+  return loaded as Module;
+};
+const { COVERAGE_EXCLUDES, COVERAGE_LCOV_PATH, HOOK_LATENCY_TEST, coverageRequested, testProcessArgs } =
+  await distModule<typeof import("./check-pipeline.ts")>("check-pipeline");
+const {
   DEFAULT_TEST_FILE_DURATION_MS,
   mergeLcovReports,
   parseShardEnv,
   parseTestFileTimings,
   selectShardFiles,
   shardLoadsWithinTolerance,
-} from "../dist/tools/run-tests-sharding.js";
-import {
+} = await distModule<typeof import("./run-tests-sharding.ts")>("run-tests-sharding");
+const {
   TEST_TIMING_MARKER,
   evaluateTestTimeBudget,
   fileDurationsFromJunit,
@@ -50,7 +55,7 @@ import {
   renderTestTimeBudgetFailure,
   renderTestTimingSummary,
   testTimeBudgetAnnotation,
-} from "../dist/tools/run-tests-timing.js";
+} = await distModule<typeof import("./run-tests-timing.ts")>("run-tests-timing");
 
 export {
   TEST_TIMING_MARKER,
@@ -70,8 +75,7 @@ export {
   testTimeBudgetAnnotation,
 };
 
-/** @param {string} path */
-function realpathOrResolve(path) {
+function realpathOrResolve(path: string): string {
   try {
     return realpathSync(path);
   } catch {
@@ -90,9 +94,11 @@ export const USER_AGENT = "offing-run-tests (+https://github.com/velella-sh/offi
 
 const ROOT = resolve(import.meta.dirname, "..");
 
-/**
- * @typedef {{ file: string, issue: string, expires: string }} QuarantineEntry
- */
+export interface QuarantineEntry {
+  file: string;
+  issue: string;
+  expires: string;
+}
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -100,10 +106,8 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
  * A real ISO calendar date (`YYYY-MM-DD`), read in UTC so a date that does not exist
  * (`2026-02-30`) and one with a stray offset are both rejected.
  *
- * @param {unknown} value
- * @returns {value is string}
  */
-export function isIsoDate(value) {
+export function isIsoDate(value: unknown): value is string {
   if (typeof value !== "string" || !ISO_DATE.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
@@ -114,17 +118,17 @@ export function currentIsoDate() {
   return new Date().toISOString().slice(0, 10);
 }
 
-/**
- * @param {string} text
- * @returns {QuarantineEntry[]}
- */
-export function parseQuarantine(text) {
-  const parsed = JSON.parse(text);
-  const entries = Array.isArray(parsed) ? parsed : parsed?.quarantined;
+export function parseQuarantine(text: string): QuarantineEntry[] {
+  const parsed: unknown = JSON.parse(text);
+  const entries: unknown = Array.isArray(parsed)
+    ? parsed
+    : typeof parsed === "object" && parsed !== null && "quarantined" in parsed
+      ? parsed.quarantined
+      : undefined;
   if (!Array.isArray(entries)) {
     throw new Error(`${QUARANTINE_PATH} must be an array or { "quarantined": [...] }`);
   }
-  return entries.map((entry, index) => {
+  return entries.map((entry: Record<string, unknown> | null | undefined, index: number): QuarantineEntry => {
     if (!entry || typeof entry.file !== "string" || typeof entry.issue !== "string") {
       throw new Error(`${QUARANTINE_PATH}[${index}] needs string "file" and "issue"`);
     }
@@ -145,27 +149,23 @@ export function parseQuarantine(text) {
  * Entries past their expiry date, oldest first, so the failure names the longest-overdue skip.
  * An entry is still in force on its expiry date and expired the day after it.
  *
- * @param {readonly QuarantineEntry[]} entries
- * @param {string} today ISO date (`YYYY-MM-DD`) to compare against
- * @returns {QuarantineEntry[]}
  */
-export function expiredQuarantineEntries(entries, today) {
+export function expiredQuarantineEntries(entries: readonly QuarantineEntry[], today: string): QuarantineEntry[] {
   if (!isIsoDate(today)) {
     throw new Error(`quarantine expiry needs an ISO date (YYYY-MM-DD) for today: ${String(today)}`);
   }
   return entries
-    .filter((entry) => entry.expires < today)
-    .sort((a, b) => a.expires.localeCompare(b.expires) || a.file.localeCompare(b.file));
+    .filter((entry: QuarantineEntry) => entry.expires < today)
+    .sort(
+      (a: QuarantineEntry, b: QuarantineEntry) => a.expires.localeCompare(b.expires) || a.file.localeCompare(b.file),
+    );
 }
 
-/**
- * @param {readonly QuarantineEntry[]} expired
- */
-export function renderQuarantineExpiryFailure(expired) {
+export function renderQuarantineExpiryFailure(expired: readonly QuarantineEntry[]): string {
   const lines = [
     `Quarantine expired (${QUARANTINE_PATH}): a quarantined test file is skipped only until its expiry date.`,
     "",
-    ...expired.map((entry) => `  - ${entry.file} expired on ${entry.expires} — ${entry.issue}`),
+    ...expired.map((entry: QuarantineEntry) => `  - ${entry.file} expired on ${entry.expires} — ${entry.issue}`),
     "",
     'Fix the file and delete its entry, or move "expires" forward with the reason in the pull request.',
     "Do not add another entry, a skip, or a filter to hide the failure.",
@@ -176,20 +176,17 @@ export function renderQuarantineExpiryFailure(expired) {
 /**
  * Glass box: name every quarantined file with its expiry date and issue, so a skip is never silent.
  *
- * @param {readonly QuarantineEntry[]} entries
- * @param {string} headline
  */
-export function renderQuarantineList(entries, headline) {
-  const sorted = [...entries].sort((a, b) => a.file.localeCompare(b.file));
-  const lines = [headline, ...sorted.map((entry) => `  - ${entry.file} until ${entry.expires} — ${entry.issue}`)];
+export function renderQuarantineList(entries: readonly QuarantineEntry[], headline: string): string {
+  const sorted = [...entries].sort((a: QuarantineEntry, b: QuarantineEntry) => a.file.localeCompare(b.file));
+  const lines = [
+    headline,
+    ...sorted.map((entry: QuarantineEntry) => `  - ${entry.file} until ${entry.expires} — ${entry.issue}`),
+  ];
   return `${lines.join("\n")}\n`;
 }
 
-/**
- * @param {string} sourceFile tests/foo.test.ts or dist/tests/foo.test.js
- * @returns {string} repo-relative dist path with forward slashes
- */
-export function toDistTestPath(sourceFile) {
+export function toDistTestPath(sourceFile: string): string {
   const normalized = sourceFile.replaceAll("\\", "/");
   if (normalized.startsWith("dist/tests/") && normalized.endsWith(".test.js")) return normalized;
   if (normalized.startsWith("tests/") && normalized.endsWith(".test.ts")) {
@@ -198,21 +195,15 @@ export function toDistTestPath(sourceFile) {
   throw new Error(`quarantine file must be tests/*.test.ts or dist/tests/*.test.js: ${sourceFile}`);
 }
 
-/**
- * @param {readonly string[]} files
- * @param {string} tap
- * @param {string} [cwd]
- * @returns {string[]}
- */
-export function failedFilesFromTap(files, tap, cwd = process.cwd()) {
+export function failedFilesFromTap(files: readonly string[], tap: string, cwd: string = process.cwd()): string[] {
   // realpath so macOS /var vs /private/var matches Node's TAP locations.
   const allowed = new Map(
-    files.map((file) => {
+    files.map((file: string): [string, string] => {
       const resolved = resolve(cwd, file);
       return [realpathOrResolve(resolved), resolved];
     }),
   );
-  const failed = new Set();
+  const failed = new Set<string>();
   for (const block of tap.split(/\n(?=# Subtest:)/)) {
     if (!/\nnot ok \d+ -/m.test(`\n${block}`)) continue;
     const location = block.match(/^ {2}location: '([^']+)'/m)?.[1];
@@ -232,10 +223,7 @@ export function failedFilesFromTap(files, tap, cwd = process.cwd()) {
   return [...failed].sort();
 }
 
-/**
- * @param {readonly string[]} flakyFiles
- */
-export function renderFlakySummary(flakyFiles) {
+export function renderFlakySummary(flakyFiles: readonly string[]): string {
   const lines = ["### Flaky tests", FLAKY_MARKER, ""];
   if (flakyFiles.length === 0) {
     lines.push("_None this run._", "");
@@ -247,12 +235,17 @@ export function renderFlakySummary(flakyFiles) {
   return lines.join("\n");
 }
 
-/**
- * @param {string[]} argv
- */
-export function parseArgs(argv) {
-  /** @type {{ quarantineOnly: boolean, listWeeklyFlaky: boolean, selfTest: boolean, mergeLcov: string[], mergeLcovOut: string, files: string[] }} */
-  const options = {
+export interface RunOptions {
+  quarantineOnly: boolean;
+  listWeeklyFlaky: boolean;
+  selfTest: boolean;
+  mergeLcov: string[];
+  mergeLcovOut: string;
+  files: string[];
+}
+
+export function parseArgs(argv: string[]): RunOptions {
+  const options: RunOptions = {
     quarantineOnly: false,
     listWeeklyFlaky: false,
     selfTest: false,
@@ -261,7 +254,7 @@ export function parseArgs(argv) {
     files: [],
   };
   for (let index = 0; index < argv.length; index += 1) {
-    const arg = argv[index];
+    const arg = argv[index] ?? "";
     if (arg === "--quarantine-only") options.quarantineOnly = true;
     else if (arg === "--list-weekly-flaky") options.listWeeklyFlaky = true;
     else if (arg === "--self-test") options.selfTest = true;
@@ -289,14 +282,12 @@ function isPullRequestEvent() {
 /**
  * Insert reporter flags after `--test` / concurrency flags and before file paths.
  *
- * @param {readonly string[]} nodeArgs
- * @param {readonly string[]} reporters
  */
-export function insertReportersBeforeFiles(nodeArgs, reporters) {
+export function insertReportersBeforeFiles(nodeArgs: readonly string[], reporters: readonly string[]): string[] {
   if (reporters.length === 0) return [...nodeArgs];
   let insertAt = 0;
   for (let index = 0; index < nodeArgs.length; index += 1) {
-    const arg = nodeArgs[index];
+    const arg = nodeArgs[index] ?? "";
     if (arg === "--test" || arg.startsWith("--test-concurrency=")) {
       insertAt = index + 1;
       continue;
@@ -311,11 +302,9 @@ export function insertReportersBeforeFiles(nodeArgs, reporters) {
  * refuses a command line over 32,767 characters (`spawn ENAMETOOLONG`); absolute runner paths add about 25
  * characters to each of the 500 files, which is enough to cross it.
  *
- * @param {readonly string[]} nodeArgs
- * @param {string} cwd
  */
-export function shortenFilePaths(nodeArgs, cwd) {
-  return nodeArgs.map((arg) => {
+export function shortenFilePaths(nodeArgs: readonly string[], cwd: string): string[] {
+  return nodeArgs.map((arg: string) => {
     if (arg.startsWith("-") || !isAbsolute(arg)) return arg;
     const shortened = relative(cwd, arg);
     return shortened === "" || shortened.startsWith("..") || isAbsolute(shortened) ? arg : shortened;
@@ -327,15 +316,26 @@ export function shortenFilePaths(nodeArgs, cwd) {
  * Capture mode uses TAP (flaky-retry parsing); otherwise spec keeps local output readable.
  * When coveragePath is set, an lcov reporter writes the shard (or full) coverage report.
  *
- * @param {readonly string[]} nodeArgs
- * @param {{ cwd?: string, env?: NodeJS.ProcessEnv, capture?: boolean, junitPath?: string, coveragePath?: string }} [options]
- * @returns {Promise<{ code: number, signal: NodeJS.Signals | null, output: string, junitPath?: string }>}
  */
-export function spawnTest(nodeArgs, options = {}) {
+export interface SpawnTestOptions {
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  capture?: boolean;
+  junitPath?: string;
+  coveragePath?: string | undefined;
+}
+
+export interface SpawnTestResult {
+  code: number;
+  signal: NodeJS.Signals | null;
+  output: string;
+  junitPath?: string | undefined;
+}
+
+export function spawnTest(nodeArgs: readonly string[], options: SpawnTestOptions = {}): Promise<SpawnTestResult> {
   const junitPath = options.junitPath;
   const coveragePath = options.coveragePath;
-  /** @type {string[]} */
-  const reporters = [];
+  const reporters: string[] = [];
   if (junitPath || coveragePath) {
     reporters.push(options.capture ? "--test-reporter=tap" : "--test-reporter=spec");
     reporters.push("--test-reporter-destination=stdout");
@@ -350,20 +350,19 @@ export function spawnTest(nodeArgs, options = {}) {
   }
   // Reporter flags must come before test file paths; Node treats later tokens as files.
   const args = insertReportersBeforeFiles(shortenFilePaths(nodeArgs, options.cwd ?? process.cwd()), reporters);
-  return new Promise((resolvePromise, reject) => {
-    /** @type {Buffer[]} */
-    const chunks = [];
+  return new Promise<SpawnTestResult>((resolvePromise, reject) => {
+    const chunks: Buffer[] = [];
     const child = spawn(process.execPath, args, {
       cwd: options.cwd,
       env: options.env ?? process.env,
       stdio: options.capture ? ["ignore", "pipe", "pipe"] : "inherit",
     });
     if (options.capture) {
-      child.stdout.on("data", (chunk) => {
+      child.stdout?.on("data", (chunk: Buffer) => {
         chunks.push(chunk);
         process.stdout.write(chunk);
       });
-      child.stderr.on("data", (chunk) => {
+      child.stderr?.on("data", (chunk: Buffer) => {
         chunks.push(chunk);
         process.stderr.write(chunk);
       });
@@ -380,11 +379,8 @@ export function spawnTest(nodeArgs, options = {}) {
   });
 }
 
-/**
- * @returns {Promise<string[]>}
- */
-async function listDistTests() {
-  const files = [];
+async function listDistTests(): Promise<string[]> {
+  const files: string[] = [];
   for await (const file of glob("dist/tests/**/*.test.js", { cwd: ROOT })) {
     // Both latency tests run through the dedicated hook-latency test entry point.
     const path = resolve(ROOT, file);
@@ -395,31 +391,25 @@ async function listDistTests() {
   return files.sort();
 }
 
-/**
- * @param {QuarantineEntry[]} entries
- */
-function quarantineDistSet(entries) {
-  return new Set(entries.map((entry) => resolve(ROOT, toDistTestPath(entry.file))));
+function quarantineDistSet(entries: readonly QuarantineEntry[]): Set<string> {
+  return new Set(entries.map((entry: QuarantineEntry) => resolve(ROOT, toDistTestPath(entry.file))));
 }
 
 /**
  * The quarantined entries this run would actually skip: entries naming a file in the list, so the
  * skip report names real files instead of stale entries.
  *
- * @param {readonly string[]} files absolute paths the run would execute
- * @param {readonly QuarantineEntry[]} entries
- * @param {string} [root]
- * @returns {QuarantineEntry[]}
  */
-export function quarantinedEntriesInRun(files, entries, root = ROOT) {
+export function quarantinedEntriesInRun(
+  files: readonly string[],
+  entries: readonly QuarantineEntry[],
+  root: string = ROOT,
+): QuarantineEntry[] {
   const inRun = new Set(files);
-  return entries.filter((entry) => inRun.has(resolve(root, toDistTestPath(entry.file))));
+  return entries.filter((entry: QuarantineEntry) => inRun.has(resolve(root, toDistTestPath(entry.file))));
 }
 
-/**
- * @param {string[]} flakyRelative
- */
-async function reportFlaky(flakyRelative) {
+async function reportFlaky(flakyRelative: string[]): Promise<void> {
   const summary = renderFlakySummary(flakyRelative);
   process.stdout.write(`\n${FLAKY_LOG_PREFIX}${JSON.stringify(flakyRelative)}\n`);
   for (const file of flakyRelative) {
@@ -430,12 +420,8 @@ async function reportFlaky(flakyRelative) {
   else process.stdout.write(`\n${summary}`);
 }
 
-/**
- * @param {readonly { file: string, durationMs: number }[]} entries
- * @param {number} [totalMs]
- */
-async function reportTestTiming(entries, totalMs) {
-  const summary = renderTestTimingSummary(entries, { limit: 30, totalMs });
+async function reportTestTiming(entries: readonly { file: string; durationMs: number }[], totalMs?: number) {
+  const summary = renderTestTimingSummary(entries, { limit: 30, ...(totalMs === undefined ? {} : { totalMs }) });
   process.stdout.write(`\n${summary}`);
   const stepSummary = process.env.GITHUB_STEP_SUMMARY;
   if (stepSummary) await appendFile(stepSummary, `\n${summary}`);
@@ -445,17 +431,16 @@ async function loadTimeBudget() {
   try {
     return parseTestTimeBudget(await readFile(resolve(ROOT, TIME_BUDGET_PATH), "utf8"));
   } catch (error) {
-    throw new Error(`cannot read ${TIME_BUDGET_PATH}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`cannot read ${TIME_BUDGET_PATH}: ${error instanceof Error ? error.message : String(error)}`, {
+      cause: error,
+    });
   }
 }
 
-/**
- * @param {readonly import("../dist/tools/run-tests-timing.js").TestTimeBudgetViolation[]} violations
- */
-async function reportTimeBudgetViolations(violations) {
-  const lines = violations.map((violation) => formatTestTimeBudgetViolation(violation));
+async function reportTimeBudgetViolations(violations: readonly TestTimeBudgetViolation[]) {
+  const lines = violations.map((violation: TestTimeBudgetViolation) => formatTestTimeBudgetViolation(violation));
   process.stderr.write(
-    `\nTest time budget exceeded (${TIME_BUDGET_PATH}):\n${lines.map((line) => `  ${line}`).join("\n")}\n`,
+    `\nTest time budget exceeded (${TIME_BUDGET_PATH}):\n${lines.map((line: string) => `  ${line}`).join("\n")}\n`,
   );
   for (const violation of violations) process.stdout.write(`${testTimeBudgetAnnotation(violation)}\n`);
   const summary = renderTestTimeBudgetFailure(violations, { budgetPath: TIME_BUDGET_PATH });
@@ -474,11 +459,16 @@ async function loadQuarantine() {
   return entries;
 }
 
-/**
- * @param {string[]} files absolute paths
- * @param {{ cwd?: string, env?: NodeJS.ProcessEnv, concurrencyArg?: string, budget?: import("../dist/tools/run-tests-timing.js").TestTimeBudget, coveragePath?: string, coverageDirectory?: string }} [options]
- */
-async function runFilesWithRetry(files, options = {}) {
+interface RunFilesOptions {
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  concurrencyArg?: string | undefined;
+  budget?: TestTimeBudget;
+  coveragePath?: string | undefined;
+  coverageDirectory?: string | undefined;
+}
+
+async function runFilesWithRetry(files: string[], options: RunFilesOptions = {}): Promise<number> {
   const cwd = options.cwd ?? ROOT;
   const env = options.env ?? process.env;
   const concurrencyArg = options.concurrencyArg;
@@ -486,16 +476,15 @@ async function runFilesWithRetry(files, options = {}) {
   const coveragePath = options.coveragePath;
   const coverageDirectory = options.coverageDirectory;
   const shouldRetry = env.OFFING_RETRY_FLAKY !== "0" && (env.CI === "true" || env.OFFING_RETRY_FLAKY === "1");
-  /** @type {string[]} */
-  const baseArgs = ["--test", concurrencyArg];
+  const baseArgs: (string | undefined)[] = ["--test", concurrencyArg];
   if (coveragePath) {
     baseArgs.push(
       "--experimental-test-coverage",
-      ...COVERAGE_EXCLUDES.map((path) => `--test-coverage-exclude=${path}`),
+      ...COVERAGE_EXCLUDES.map((path: string) => `--test-coverage-exclude=${path}`),
     );
   }
   baseArgs.push(...files);
-  const filteredArgs = baseArgs.filter((arg) => typeof arg === "string");
+  const filteredArgs = baseArgs.filter((arg): arg is string => typeof arg === "string");
   const junitDir = await mkdtemp(join(tmpdir(), "offing-test-junit-"));
   try {
     const junitPath = join(junitDir, "suite.xml");
@@ -507,8 +496,7 @@ async function runFilesWithRetry(files, options = {}) {
       firstEnv.NODE_V8_COVERAGE = coverageDirectory;
     }
     const first = await spawnTest(filteredArgs, { cwd, env: firstEnv, capture: shouldRetry, junitPath, coveragePath });
-    /** @type {{ file: string, durationMs: number }[]} */
-    let timingEntries = [];
+    let timingEntries: { file: string; durationMs: number }[] = [];
     try {
       const xml = await readFile(junitPath, "utf8");
       timingEntries = fileDurationsFromJunit(xml, cwd);
@@ -539,12 +527,12 @@ async function runFilesWithRetry(files, options = {}) {
 
     process.stdout.write(`\nRetrying ${failed.length} failed test file(s) once to detect flakes…\n`);
     /** @type {string[]} */
-    const flaky = [];
+    const flaky: string[] = [];
     /** @type {string[]} */
     const hard = [];
     for (const file of failed) {
       const result = await spawnTest(
-        ["--test", concurrencyArg, file].filter((arg) => typeof arg === "string"),
+        ["--test", concurrencyArg, file].filter((arg): arg is string => typeof arg === "string"),
         {
           cwd,
           env: testEnv,
@@ -571,20 +559,17 @@ async function runFilesWithRetry(files, options = {}) {
   }
 }
 
-/** @param {string} timingsPath */
-async function loadFileTimings(timingsPath) {
+async function loadFileTimings(timingsPath: string) {
   try {
     return parseTestFileTimings(await readFile(resolve(ROOT, timingsPath), "utf8"));
   } catch (error) {
-    throw new Error(`cannot read ${timingsPath}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`cannot read ${timingsPath}: ${error instanceof Error ? error.message : String(error)}`, {
+      cause: error,
+    });
   }
 }
 
-/**
- * @param {string} absoluteFile
- * @param {import("../dist/tools/run-tests-sharding.js").TestFileTimings} timings
- */
-function durationMsForFile(absoluteFile, timings) {
+function durationMsForFile(absoluteFile: string, timings: TestFileTimings) {
   const sourcePath = normalizeTestFilePath(absoluteFile, ROOT);
   return timings.durations[sourcePath] ?? DEFAULT_TEST_FILE_DURATION_MS;
 }
@@ -597,19 +582,19 @@ function durationMsForFile(absoluteFile, timings) {
  * scheduled workflow, and a local `npm test` never narrow. Coverage also stays whole, because the
  * floors are measured on every file.
  *
- * @param {readonly string[]} allFiles absolute paths of the compiled test files this run could run
- * @param {{ root?: string, env?: NodeJS.ProcessEnv }} [options]
- * @returns {Promise<{ files: string[], reason: string, full: boolean } | undefined>}
  */
-export async function affectedTestFiles(allFiles, options = {}) {
+export async function affectedTestFiles(
+  allFiles: readonly string[],
+  options: { root?: string; env?: NodeJS.ProcessEnv } = {},
+): Promise<{ files: string[]; reason: string; full: boolean } | undefined> {
   const root = options.root ?? ROOT;
   const env = options.env ?? process.env;
   const listPath = env[AFFECTED_FILES_ENV];
   if (!listPath) return undefined;
   if (coverageRequested(env) || env.OFFING_TEST_COVERAGE_DIRECTORY) {
-    return { files: allFiles, reason: "full suite — coverage is measured on every test file", full: true };
+    return { files: [...allFiles], reason: "full suite — coverage is measured on every test file", full: true };
   }
-  let changed;
+  let changed: string[];
   try {
     changed = (await readFile(listPath, "utf8"))
       .split("\n")
@@ -617,21 +602,21 @@ export async function affectedTestFiles(allFiles, options = {}) {
       .filter((line) => line.length > 0);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { files: allFiles, reason: `full suite — cannot read the change list (${message})`, full: true };
+    return { files: [...allFiles], reason: `full suite — cannot read the change list (${message})`, full: true };
   }
-  let selection;
+  let selection: Awaited<ReturnType<typeof import("./run-tests-selection.ts")["selectAffectedTests"]>>;
   try {
     // Imported lazily: the map's TypeScript parser is only worth loading on the lane that narrows.
-    const { selectAffectedTests } = await import("../dist/tools/run-tests-selection.js");
+    const { selectAffectedTests } = await distModule<typeof import("./run-tests-selection.ts")>("run-tests-selection");
     selection = await selectAffectedTests(changed, { root });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { files: allFiles, reason: `full suite — the test map could not be built (${message})`, full: true };
+    return { files: [...allFiles], reason: `full suite — the test map could not be built (${message})`, full: true };
   }
-  if (selection.full) return { files: allFiles, reason: selection.reason, full: true };
+  if (selection.full) return { files: [...allFiles], reason: selection.reason, full: true };
 
-  const selected = new Set(selection.tests.map((file) => toDistTestPath(file)));
-  const files = allFiles.filter((file) => selected.has(relative(root, file).replaceAll("\\", "/")));
+  const selected = new Set(selection.tests.map((file: string) => toDistTestPath(file)));
+  const files = allFiles.filter((file: string) => selected.has(relative(root, file).replaceAll("\\", "/")));
   return {
     files,
     reason: `${selection.reason}; ${files.length} of ${allFiles.length} compiled file(s) run`,
@@ -639,21 +624,18 @@ export async function affectedTestFiles(allFiles, options = {}) {
   };
 }
 
-/** @param {string} reason */
-async function reportAffected(reason) {
+async function reportAffected(reason: string) {
   process.stdout.write(`\nAffected tests: ${reason}\n`);
   const summary = `### Affected tests\n\n${reason}\n`;
   const stepSummary = process.env.GITHUB_STEP_SUMMARY;
   if (stepSummary) await appendFile(stepSummary, `\n${summary}`);
 }
 
-/**
- * @param {{ quarantineOnly: boolean, files: string[] }} options
- */
-async function runSuite(options) {
+async function runSuite(options: { quarantineOnly: boolean; files: string[] }): Promise<number> {
   const quarantined = await loadQuarantine();
   const quarantinePaths = quarantineDistSet(quarantined);
-  let files = options.files.length > 0 ? options.files.map((file) => resolve(ROOT, file)) : await listDistTests();
+  let files =
+    options.files.length > 0 ? options.files.map((file: string) => resolve(ROOT, file)) : await listDistTests();
 
   let narrowed = false;
   if (options.files.length === 0 && !options.quarantineOnly) {
@@ -677,7 +659,7 @@ async function runSuite(options) {
     process.stdout.write(renderQuarantineList(quarantined, `Quarantined files in this run (${QUARANTINE_PATH}):`));
   } else if (isPullRequestEvent()) {
     const skipped = quarantinedEntriesInRun(files, quarantined);
-    files = files.filter((file) => !quarantinePaths.has(file));
+    files = files.filter((file: string) => !quarantinePaths.has(file));
     if (skipped.length > 0) {
       process.stdout.write(
         renderQuarantineList(
@@ -728,13 +710,9 @@ async function runSuite(options) {
   return runFilesWithRetry(files, { concurrencyArg, budget: effectiveBudget, coveragePath, coverageDirectory });
 }
 
-/**
- * @param {string[]} inputs
- * @param {string} outPath
- */
-async function runMergeLcov(inputs, outPath) {
+async function runMergeLcov(inputs: string[], outPath: string): Promise<number> {
   if (inputs.length === 0) throw new Error("--merge-lcov needs at least one input path");
-  const reports = await Promise.all(inputs.map((path) => readFile(resolve(ROOT, path), "utf8")));
+  const reports = await Promise.all(inputs.map((path: string) => readFile(resolve(ROOT, path), "utf8")));
   const merged = mergeLcovReports(reports);
   await writeFile(resolve(ROOT, outPath), merged);
   process.stdout.write(`Merged ${inputs.length} LCOV report(s) into ${outPath}\n`);
@@ -744,7 +722,7 @@ async function runMergeLcov(inputs, outPath) {
 /**
  * Deliberate flake: fails once, then passes. Proves CI reports flakes instead of failing.
  */
-async function runSelfTest() {
+async function runSelfTest(): Promise<number> {
   const dir = await mkdtemp(join(tmpdir(), "offing-flaky-self-"));
   try {
     const file = join(dir, "deliberate-flake.test.js");
@@ -776,19 +754,19 @@ test("deliberate flake fails once then passes", () => {
   }
 }
 
-/** @type {(url: string, headers?: Record<string, string>) => Promise<{ status: number, text: string }>} */
-const defaultFetcher = async (url, headers = {}) => {
+type Fetcher = (url: string, headers?: Record<string, string>) => Promise<{ status: number; text: string }>;
+
+const defaultFetcher: Fetcher = async (url: string, headers: Record<string, string> = {}) => {
   const response = await fetch(url, { headers, redirect: "follow" });
   return { status: response.status, text: await response.text() };
 };
 
-/**
- * @param {string} repo
- * @param {string | undefined} token
- * @param {(url: string, headers?: Record<string, string>) => Promise<{ status: number, text: string }>} [fetcher]
- */
-export async function listWeeklyFlaky(repo, token, fetcher = defaultFetcher) {
-  const headers = {
+export async function listWeeklyFlaky(
+  repo: string,
+  token: string | undefined,
+  fetcher: Fetcher = defaultFetcher,
+): Promise<{ file: string; runs: number[] }[]> {
+  const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": USER_AGENT,
     "X-GitHub-Api-Version": "2022-11-28",
@@ -801,17 +779,21 @@ export async function listWeeklyFlaky(repo, token, fetcher = defaultFetcher) {
   if (runsResponse.status >= 400) {
     throw new Error(`HTTP ${runsResponse.status} for ${runsUrl}`);
   }
-  const runs = JSON.parse(runsResponse.text).workflow_runs ?? [];
-  /** @type {Map<string, { file: string, runs: number[] }>} */
-  const byFile = new Map();
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the GitHub REST response, read at the boundary
+  const runsDocument = JSON.parse(runsResponse.text) as { workflow_runs?: { id: number }[] };
+  const runs: { id: number }[] = runsDocument.workflow_runs ?? [];
+  const byFile = new Map<string, { file: string; runs: number[] }>();
 
   for (const run of runs) {
     const jobsUrl = `https://api.github.com/repos/${repo}/actions/runs/${run.id}/jobs?per_page=100`;
     const jobsResponse = await fetcher(jobsUrl, headers);
     if (jobsResponse.status >= 400) continue;
-    const jobs = (JSON.parse(jobsResponse.text).jobs ?? []).filter(
-      (/** @type {{ name?: string, conclusion?: string | null }} */ job) =>
-        job.conclusion === "success" && /^check \(ubuntu-latest, node 24(, shard 0)?\)$/.test(job.name ?? ""),
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the GitHub REST response, read at the boundary
+    const jobsDocument = JSON.parse(jobsResponse.text) as {
+      jobs?: { id: number; name?: string; conclusion?: string | null }[];
+    };
+    const jobs = (jobsDocument.jobs ?? []).filter(
+      (job) => job.conclusion === "success" && /^check \(ubuntu-latest, node 24(, shard 0)?\)$/.test(job.name ?? ""),
     );
     for (const job of jobs) {
       const logsUrl = `https://api.github.com/repos/${repo}/actions/jobs/${job.id}/logs`;
@@ -824,7 +806,7 @@ export async function listWeeklyFlaky(repo, token, fetcher = defaultFetcher) {
         const index = line.indexOf(FLAKY_LOG_PREFIX);
         if (index === -1) continue;
         try {
-          const listed = JSON.parse(line.slice(index + FLAKY_LOG_PREFIX.length));
+          const listed: unknown = JSON.parse(line.slice(index + FLAKY_LOG_PREFIX.length));
           if (!Array.isArray(listed)) continue;
           for (const file of listed) {
             if (typeof file !== "string") continue;
@@ -842,10 +824,7 @@ export async function listWeeklyFlaky(repo, token, fetcher = defaultFetcher) {
   return [...byFile.values()].sort((a, b) => a.file.localeCompare(b.file));
 }
 
-/**
- * @param {Awaited<ReturnType<typeof listWeeklyFlaky>>} entries
- */
-export function renderWeeklyFlakySummary(entries) {
+export function renderWeeklyFlakySummary(entries: Awaited<ReturnType<typeof listWeeklyFlaky>>): string {
   const lines = ["### Flaky tests this week", FLAKY_MARKER, ""];
   if (entries.length === 0) {
     lines.push("_No flaky tests recorded in ci.yml logs this week._", "");

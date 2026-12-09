@@ -1,7 +1,7 @@
 // Pull-request test selection: the tests a change can break, from the import graph.
 //
 // `.github/workflows/ci.yml` writes the files a pull request changes to a list and points
-// `OFFING_AFFECTED_FILES` at it. `tools/run-tests.mjs` asks this module which test files reach
+// `OFFING_AFFECTED_FILES` at it. `tools/run-tests.ts` asks this module which test files reach
 // those files through `import` / `export ... from` edges and runs only those on the pull-request
 // lane. The merge queue, `main`, and every other run have no list, so they run the whole suite: a
 // miss here costs a review round-trip, never a landing proof.

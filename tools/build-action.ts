@@ -5,7 +5,7 @@ import ncc from "@vercel/ncc";
 
 const directory = process.argv[2] ?? "dist/action";
 // Preserve Ebb's asynchronous ESM imports. Limit asset relocation to dependencies so paths into scanned repositories
-// still resolve at runtime. Offing's own runtime assets are copied by copy-ebb-data.mjs.
+// still resolve at runtime. Offing's own runtime assets are copied by copy-ebb-data.ts.
 const { code, assets } = await ncc(resolve("dist/src/action.js"), {
   minify: true,
   filterAssetBase: resolve("node_modules"),

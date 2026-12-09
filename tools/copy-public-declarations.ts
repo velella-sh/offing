@@ -4,9 +4,13 @@ import ts from "typescript";
 
 const source = resolve("dist/src");
 const output = resolve("dist/public-types");
-const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the repository's own manifest, read from disk
+const manifest = JSON.parse(readFileSync("package.json", "utf8")) as {
+  types: string;
+  exports: Record<string, { types?: string } | undefined>;
+};
 const publicEntries = [manifest.types, ...Object.values(manifest.exports).map((entry) => entry?.types)];
-const moduleRoots = [...new Set(publicEntries.filter(Boolean))].map((entry) =>
+const moduleRoots = [...new Set(publicEntries.filter((entry): entry is string => Boolean(entry)))].map((entry) =>
   resolve(source, relative(output, entry)),
 );
 

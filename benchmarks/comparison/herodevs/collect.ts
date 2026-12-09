@@ -19,8 +19,8 @@ const cliInputs = [
   "package-lock.json",
   "tsconfig.json",
   "tsconfig.base.json",
-  "tools/generate-commands-index.mjs",
-  "tools/generate-codemod-registry.mjs",
+  "tools/generate-commands-index.ts",
+  "tools/generate-codemod-registry.ts",
 ];
 const dateEvents = new Set(["end-of-life", "end-of-support", "scheduled-end-of-life"]);
 

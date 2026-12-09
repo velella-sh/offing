@@ -196,14 +196,14 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(latency.if, "matrix.node == 24 && matrix.shard == 0");
   assert.ok(checkSteps.indexOf(latency) < checkSteps.indexOf(check));
   assert.equal(checkEnv.OFFING_HOOK_LATENCY, "0");
-  const suiteRuns = checkSteps.filter((step) => /test:coverage|run-tests\.mjs|--test\b/.test(String(step.run ?? "")));
+  const suiteRuns = checkSteps.filter((step) => /test:coverage|run-tests\.ts|--test\b/.test(String(step.run ?? "")));
   assert.deepEqual(suiteRuns, [latency, check]);
-  assert.match(String(latency.run), /node tools\/run-tests\.mjs dist\/tests\/agent-hooks-latency\.test\.js/);
+  assert.match(String(latency.run), /node tools\/run-tests\.ts dist\/tests\/agent-hooks-latency\.test\.js/);
   assert.match(
     String(check.run),
     /"\$GITHUB_EVENT_NAME" == pull_request && "\$OFFING_TEST_SHARD" != 0 && "\$OFFING_VERIFY_ACTION_BUNDLE" != 1/,
   );
-  assert.match(String(check.run), /npm run build --silent\s+node tools\/run-tests\.mjs\s+else\s+npm run check/);
+  assert.match(String(check.run), /npm run build --silent\s+node tools\/run-tests\.ts\s+else\s+npm run check/);
 
   const record = workflow.jobs["coverage-record"];
   assert.equal(record.needs, "changes");
@@ -216,7 +216,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.deepEqual(recordSetup?.with, { "node-version": "24", cache: "npm" });
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
   assert.ok(raw);
-  assert.match(String(raw.run), /run-tests\.mjs/);
+  assert.match(String(raw.run), /run-tests\.ts/);
   const rawEnv = raw.env as Record<string, string>;
   assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
   assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "2");
@@ -239,14 +239,14 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
     (step) => typeof step.name === "string" && /Replay raw V8 ranges/i.test(step.name),
   );
   assert.ok(replay);
-  assert.match(String(replay.run), /replay-v8-coverage\.mjs/);
+  assert.match(String(replay.run), /replay-v8-coverage\.ts/);
   assert.match(String(replay.run), /offing-coverage-0/);
   assert.match(String(replay.run), /offing-coverage-1/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);
   assert.equal((collect.env as Record<string, string>)[COVERAGE_ENV], "1");
-  assert.match(String(collect.run), /run-tests\.mjs/);
+  assert.match(String(collect.run), /run-tests\.ts/);
 
   // The floors run on every pull request too, not only on pushes to main.
   const thresholds = coverageNamed(/coverage floors/i);

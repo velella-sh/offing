@@ -161,9 +161,9 @@ test("testTimeBudgetAnnotation escapes characters that break workflow commands",
   assert.ok(annotation.startsWith("::error file=tests/odd%2Cname%3A100%25.test.ts,title="), annotation);
 });
 
-test("run-tests.mjs re-exports the timing helpers", async () => {
+test("run-tests.ts re-exports the timing helpers", async () => {
   // Resolve from the repo root: compiled tests live under dist/tests/.
-  const exported = await import(pathToFileURL(resolve("tools/run-tests.mjs")).href);
+  const exported = await import(pathToFileURL(resolve("tools/run-tests.ts")).href);
   assert.equal(exported.TEST_TIMING_MARKER, TEST_TIMING_MARKER);
   assert.equal(typeof exported.fileDurationsFromJunit, "function");
   assert.equal(typeof exported.renderTestTimingSummary, "function");
@@ -174,7 +174,7 @@ test("run-tests.mjs re-exports the timing helpers", async () => {
 });
 
 test("insertReportersBeforeFiles keeps reporter flags ahead of test paths", async () => {
-  const { insertReportersBeforeFiles } = await import(pathToFileURL(resolve("tools/run-tests.mjs")).href);
+  const { insertReportersBeforeFiles } = await import(pathToFileURL(resolve("tools/run-tests.ts")).href);
   assert.deepEqual(
     insertReportersBeforeFiles(
       ["--test", "--test-concurrency=4", "dist/tests/a.test.js", "dist/tests/b.test.js"],
@@ -192,7 +192,7 @@ test("insertReportersBeforeFiles keeps reporter flags ahead of test paths", asyn
 });
 
 test("shortenFilePaths makes test files relative to the working directory so the suite fits a Windows command line", async () => {
-  const { shortenFilePaths } = await import(pathToFileURL(resolve("tools/run-tests.mjs")).href);
+  const { shortenFilePaths } = await import(pathToFileURL(resolve("tools/run-tests.ts")).href);
   const cwd = resolve("some-root");
   assert.deepEqual(
     shortenFilePaths(

@@ -205,7 +205,7 @@ test("release publication and consumer workflows wire the same opt-in lifecycle 
   const gateIndex = steps.findIndex(({ run }) => run === "bash .github/scripts/release-gate.sh");
   assert.ok(gateIndex > 0);
   const latencyIndex = steps.findIndex(
-    ({ run }) => run === "node tools/run-tests.mjs dist/tests/agent-hooks-latency.test.js",
+    ({ run }) => run === "node tools/run-tests.ts dist/tests/agent-hooks-latency.test.js",
   );
   const packIndex = steps.findIndex(({ run }) => run?.includes("npm pack"));
   assert.ok(latencyIndex > gateIndex && packIndex > latencyIndex);

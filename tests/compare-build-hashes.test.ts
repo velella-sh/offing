@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
-const SCRIPT = resolve("tools/compare-build-hashes.mjs");
+const SCRIPT = resolve("tools/compare-build-hashes.ts");
 const HASH_A = "a".repeat(64);
 const HASH_B = "b".repeat(64);
 
@@ -65,5 +65,5 @@ test("a record without a valid hash fails instead of being skipped", async () =>
 test("no directory is a usage error", () => {
   const result = spawnSync(process.execPath, [SCRIPT], { encoding: "utf8" });
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /usage: node tools\/compare-build-hashes\.mjs/);
+  assert.match(result.stderr, /usage: node tools\/compare-build-hashes\.ts/);
 });

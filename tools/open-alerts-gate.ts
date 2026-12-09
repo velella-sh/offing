@@ -16,94 +16,127 @@ import { pathToFileURL } from "node:url";
 
 export class OpenAlertsGateError extends Error {}
 
+export type AlertKind = "code-scanning" | "dependabot";
+
+export interface OpenAlert {
+  key: string;
+  summary: string;
+  url: string;
+}
+
+interface AlertDocument {
+  number: number | string;
+  state?: string;
+  html_url?: unknown;
+  rule?: { id?: unknown };
+  most_recent_instance?: { location?: { path?: unknown } };
+  dependency?: { package?: { name?: unknown }; manifest_path?: unknown };
+  security_advisory?: { ghsa_id?: unknown };
+}
+
 /**
  * Key of one alert: its kind and the number the API gives it. Numbers are unique within
  * one kind, so `code-scanning#236` names one alert for as long as the alert exists.
- * @param {"code-scanning" | "dependabot"} kind
- * @param {{ number: unknown }} alert
  */
-export function alertKey(kind, alert) {
-  return `${kind}#${alert.number}`;
+export function alertKey(kind: AlertKind, alert: { number: unknown }): string {
+  return `${kind}#${text(alert.number, "")}`;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+/** An API field as report text: strings and numbers as they are, a missing value as `fallback`. */
+function text(value: unknown, fallback: string): string {
+  if (typeof value === "string") return value;
+  if (value === undefined || value === null) return fallback;
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return String(value);
+  return JSON.stringify(value);
 }
 
 /**
  * Turn the two API documents into the list of open alerts this gate judges.
  * Only `state: "open"` counts, even though the requests already filter on it.
- * @param {unknown} codeScanning array from GET /repos/{owner}/{repo}/code-scanning/alerts.
- * @param {unknown} dependabot array from GET /repos/{owner}/{repo}/dependabot/alerts.
- * @returns {{ key: string, summary: string, url: string }[]}
+ * @param codeScanning array from GET /repos/{owner}/{repo}/code-scanning/alerts.
+ * @param dependabot array from GET /repos/{owner}/{repo}/dependabot/alerts.
  */
-export function openAlerts(codeScanning, dependabot) {
+export function openAlerts(codeScanning: unknown, dependabot: unknown): OpenAlert[] {
   if (!Array.isArray(codeScanning)) throw new OpenAlertsGateError("code-scanning alerts are not an array");
   if (!Array.isArray(dependabot)) throw new OpenAlertsGateError("Dependabot alerts are not an array");
-  const alerts = [];
-  for (const alert of codeScanning) {
+  const alerts: OpenAlert[] = [];
+  for (const alert of codeScanning as unknown[]) {
     if (!isAlert(alert)) throw new OpenAlertsGateError("a code-scanning alert has no number");
     if (alert.state !== "open") continue;
-    const rule = alert.rule?.id ?? "unknown rule";
-    const path = alert.most_recent_instance?.location?.path ?? "no file";
+    const rule = text(alert.rule?.id, "unknown rule");
+    const path = text(alert.most_recent_instance?.location?.path, "no file");
     alerts.push({
       key: alertKey("code-scanning", alert),
       summary: `${rule} in ${path}`,
-      url: String(alert.html_url ?? ""),
+      url: text(alert.html_url, ""),
     });
   }
-  for (const alert of dependabot) {
+  for (const alert of dependabot as unknown[]) {
     if (!isAlert(alert)) throw new OpenAlertsGateError("a Dependabot alert has no number");
     if (alert.state !== "open") continue;
-    const name = alert.dependency?.package?.name ?? "unknown package";
-    const manifest = alert.dependency?.manifest_path ?? "unknown manifest";
-    const advisory = alert.security_advisory?.ghsa_id ?? "no advisory id";
+    const name = text(alert.dependency?.package?.name, "unknown package");
+    const manifest = text(alert.dependency?.manifest_path, "unknown manifest");
+    const advisory = text(alert.security_advisory?.ghsa_id, "no advisory id");
     alerts.push({
       key: alertKey("dependabot", alert),
       summary: `${name} in ${manifest} (${advisory})`,
-      url: String(alert.html_url ?? ""),
+      url: text(alert.html_url, ""),
     });
   }
   return alerts;
 }
 
-/**
- * @param {unknown} alert
- * @returns {alert is { number: number | string, state?: string }}
- */
-function isAlert(alert) {
+function isAlert(alert: unknown): alert is AlertDocument {
   return typeof alert === "object" && alert !== null && "number" in alert && alert.number !== undefined;
 }
 
 /**
  * Check the baseline document: a list of accepted keys, each with a written reason.
- * @param {unknown} baseline
- * @returns {string[]} problems; empty when the baseline is well formed.
+ * @returns problems; empty when the baseline is well formed.
  */
-export function validateBaseline(baseline) {
-  if (typeof baseline !== "object" || baseline === null || !Array.isArray(baseline.accepted)) {
+export function validateBaseline(baseline: unknown): string[] {
+  if (!isRecord(baseline) || !Array.isArray(baseline.accepted)) {
     return ["the baseline needs an accepted array"];
   }
-  const problems = [];
-  const seen = new Set();
-  for (const entry of baseline.accepted) {
-    const key = typeof entry === "object" && entry !== null ? entry.key : undefined;
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of baseline.accepted as unknown[]) {
+    const key: unknown = isRecord(entry) ? entry.key : undefined;
     if (typeof key !== "string" || !/^(code-scanning|dependabot)#\d+$/.test(key)) {
       problems.push(`an accepted entry has a bad key: ${JSON.stringify(key)}`);
       continue;
     }
     if (seen.has(key)) problems.push(`${key} is listed twice`);
     seen.add(key);
-    if (typeof entry.reason !== "string" || entry.reason.trim() === "") {
+    const reason = isRecord(entry) ? entry.reason : undefined;
+    if (typeof reason !== "string" || reason.trim() === "") {
       problems.push(`${key} has no written reason`);
     }
   }
   return problems;
 }
 
+/** The keys of a baseline `validateBaseline` accepted. */
+function acceptedKeysOf(baseline: unknown): string[] {
+  if (!isRecord(baseline) || !Array.isArray(baseline.accepted)) return [];
+  const keys: string[] = [];
+  for (const entry of baseline.accepted as unknown[]) {
+    if (isRecord(entry) && typeof entry.key === "string") keys.push(entry.key);
+  }
+  return keys;
+}
+
 /**
  * Compare the open alerts with the accepted baseline.
- * @param {readonly { key: string, summary: string, url: string }[]} open
- * @param {readonly string[]} acceptedKeys
- * @returns {{ fresh: { key: string, summary: string, url: string }[], stale: string[] }}
  */
-export function findNewAlerts(open, acceptedKeys) {
+export function findNewAlerts(
+  open: readonly OpenAlert[],
+  acceptedKeys: readonly string[],
+): { fresh: OpenAlert[]; stale: string[] } {
   const accepted = new Set(acceptedKeys);
   const openKeys = new Set(open.map((alert) => alert.key));
   return {
@@ -112,22 +145,22 @@ export function findNewAlerts(open, acceptedKeys) {
   };
 }
 
-/** @param {readonly string[]} args command-line arguments after the script name. */
-export function main(args) {
+/** @param args command-line arguments after the script name. */
+export function main(args: readonly string[]): number {
   const options = parseArgs(args);
   if (options === undefined) {
     console.error(
-      "usage: node tools/open-alerts-gate.mjs --code-scanning <alerts.json> --dependabot <alerts.json> --baseline <open-alerts-baseline.json>",
+      "usage: node tools/open-alerts-gate.ts --code-scanning <alerts.json> --dependabot <alerts.json> --baseline <open-alerts-baseline.json>",
     );
     return 2;
   }
-  let open;
-  let baseline;
+  let open: OpenAlert[];
+  let baseline: unknown;
   try {
     open = openAlerts(readJson(options.codeScanning), readJson(options.dependabot));
     baseline = readJson(options.baseline);
   } catch (error) {
-    console.error(`cannot read the alerts: ${/** @type {Error} */ (error).message}`);
+    console.error(`cannot read the alerts: ${error instanceof Error ? error.message : String(error)}`);
     return 2;
   }
   const problems = validateBaseline(baseline);
@@ -135,7 +168,7 @@ export function main(args) {
     for (const problem of problems) console.error(`bad baseline: ${problem}`);
     return 2;
   }
-  const acceptedKeys = baseline.accepted.map((entry) => entry.key);
+  const acceptedKeys = acceptedKeysOf(baseline);
   const { fresh, stale } = findNewAlerts(open, acceptedKeys);
   for (const key of stale) {
     console.log(
@@ -156,12 +189,10 @@ export function main(args) {
   return 0;
 }
 
-/**
- * @param {readonly string[]} args
- * @returns {{ codeScanning: string, dependabot: string, baseline: string } | undefined}
- */
-function parseArgs(args) {
-  const flags = new Map();
+function parseArgs(
+  args: readonly string[],
+): { codeScanning: string; dependabot: string; baseline: string } | undefined {
+  const flags = new Map<string, string>();
   for (let i = 0; i < args.length; i += 2) {
     const name = args[i];
     const value = args[i + 1];
@@ -175,8 +206,7 @@ function parseArgs(args) {
   return { codeScanning, dependabot, baseline };
 }
 
-/** @param {string} path */
-function readJson(path) {
+function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 

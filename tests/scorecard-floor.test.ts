@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 import { parse } from "yaml";
 
-const toolPath = resolve("tools/scorecard-floor.mjs");
+const toolPath = resolve("tools/scorecard-floor.ts");
 const fixturePath = resolve("tests/fixtures/scorecard/published-2026-11-01.json");
 const workflowPath = resolve(".github/workflows/scorecard.yml");
 
@@ -150,7 +150,7 @@ test("unreadable or malformed results exit 2 without claiming a breach", () => {
 
   const noArgs = runTool();
   assert.equal(noArgs.status, 2);
-  assert.match(noArgs.stderr, /usage: node tools\/scorecard-floor\.mjs/);
+  assert.match(noArgs.stderr, /usage: node tools\/scorecard-floor\.ts/);
 });
 
 test("--list-targets prints the table and the measurement it came from", () => {
@@ -210,7 +210,7 @@ test("scorecard.yml keeps its Scorecard job to actions and runs the floor gate s
     "the floor job must download results.json",
   );
   assert.ok(
-    floor.steps.some((step) => step.run === "node tools/scorecard-floor.mjs results.json"),
+    floor.steps.some((step) => step.run === "node tools/scorecard-floor.ts results.json"),
     "the floor job must run the gate over results.json",
   );
 });

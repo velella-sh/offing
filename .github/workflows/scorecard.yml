@@ -96,6 +96,6 @@ jobs:
           install: "false"
       - name: Check scores against recorded targets
         # Fails this run, naming each check, when a score is below its recorded target in
-        # tools/scorecard-floor.mjs. Targets only rise, never fall, without a written reason.
+        # tools/scorecard-floor.ts. Targets only rise, never fall, without a written reason.
         # Reads the downloaded result; no network access.
-        run: node tools/scorecard-floor.mjs results.json
+        run: node tools/scorecard-floor.ts results.json

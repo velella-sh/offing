@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 import { parse } from "yaml";
 
-const toolPath = resolve("tools/check-generated-files.mjs");
+const toolPath = resolve("tools/check-generated-files.ts");
 const workflowPath = resolve(".github/workflows/ci.yml");
 
 interface Finding {
@@ -189,7 +189,7 @@ test("an unknown base ref exits 2 with the usage line", () => {
   const run = runTool(root, "--base", "does-not-exist");
   assert.equal(run.status, 2);
   assert.match(run.stderr, /cannot diff against "does-not-exist"/);
-  assert.match(run.stderr, /usage: node tools\/check-generated-files\.mjs/);
+  assert.match(run.stderr, /usage: node tools\/check-generated-files\.ts/);
 });
 
 test("described findings name the regeneration command and the inventory", () => {
@@ -217,7 +217,7 @@ test("ci.yml runs the guard on pull requests and ci-ok requires it", () => {
   assert.match(job.if ?? "", /pull_request/);
   assert.match(job.if ?? "", /merge_group/);
   const commands = (job.steps ?? []).map((step) => step.run ?? "").join("\n");
-  assert.match(commands, /tools\/check-generated-files\.mjs/);
+  assert.match(commands, /tools\/check-generated-files\.ts/);
 
   const needs = workflow.jobs["ci-ok"]?.needs;
   const list = Array.isArray(needs) ? needs : needs === undefined ? [] : [needs];
@@ -258,7 +258,7 @@ test("the command leaves a change that adds a changelog fragment alone", () => {
 
 test("ci.yml passes --release to the guard only for the release pull request", () => {
   const text = readFileSync(workflowPath, "utf8");
-  assert.match(text, /check-generated-files\.mjs --base "\$BASE_SHA" \$\{RELEASE:\+--release\}/);
+  assert.match(text, /check-generated-files\.ts --base "\$BASE_SHA" \$\{RELEASE:\+--release\}/);
   assert.match(
     text,
     /startsWith\(github\.event\.pull_request\.title, 'chore: release'\)[^\n]*merge_group\.head_commit\.message/,
