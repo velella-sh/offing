@@ -61,6 +61,12 @@ const supplemental = [
     sourceRevision: "b821f1ce170475aea318e7e72dc93a1c1af700ee",
   },
   {
+    path: "docs/assets/demos/hero.gif",
+    sha256: "5b9f082191cb3f87c1794fde36c61b3435b270c8b8242d08bf04396f628889b0",
+    kind: "candidate",
+    sourceRevision: "225af17efb8396bf449505e0cccc21fb17ecf61e",
+  },
+  {
     path: "docs/demos/first-run.gif",
     sha256: "b727d22b172fcc855ac1b12afa6d339066a267c32904541b9b38c48d07eb47f0",
     kind: "candidate",
