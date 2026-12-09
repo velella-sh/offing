@@ -1,0 +1,5 @@
+# The SBOMs in this directory are sample inputs for Offing's SBOM commands. They list request@2.88.2 on purpose,
+# as a deprecated package for Offing to report; nothing in this repository installs or runs it.
+[[IgnoredVulns]]
+id = "GHSA-p8p7-x288-28g6"
+reason = "Sample SBOM input, not a dependency: request@2.88.2 is listed on purpose and is never installed."
