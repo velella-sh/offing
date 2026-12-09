@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { PassThrough } from "node:stream";
 import { after, test } from "node:test";
 
 import type { Finding, ScanResult } from "../src/domain.js";
-import { canBrowse, editorCommand, reduce, renderList } from "../src/tui.js";
+import { browseFindings, canBrowse, editorCommand, reduce, renderList } from "../src/tui.js";
 import { runCli } from "./cli-runner.js";
 
 const roots: string[] = [];
@@ -86,4 +87,82 @@ test("scan --interactive falls back to the text report when not a terminal", asy
   assert.equal(plain.code, 0);
   assert.equal(interactive.code, 0);
   assert.equal(interactive.stdout, plain.stdout);
+});
+
+const fullFinding = (path: string, line?: number, title = "Old thing"): Finding =>
+  ({
+    id: `f-${path}`,
+    ruleId: "rule.example",
+    title,
+    severity: "high",
+    summary: `${title} summary`,
+    location: { path, ...(line ? { line } : {}) },
+    sources: [{ title: "Notice", url: "https://example.test/notice" }],
+  }) as unknown as Finding;
+
+function fakeTerminal() {
+  const input = new PassThrough() as unknown as NodeJS.ReadStream & PassThrough;
+  const modes: boolean[] = [];
+  Object.assign(input, {
+    isTTY: true,
+    setRawMode(mode: boolean) {
+      modes.push(mode);
+      return input;
+    },
+  });
+  let written = "";
+  const output = {
+    write(text: string) {
+      written += text;
+      return true;
+    },
+  } as unknown as NodeJS.WriteStream;
+  return { input, output, modes, text: () => written };
+}
+
+test("browseFindings with no findings prints the empty list and never touches the terminal", async () => {
+  const terminal = fakeTerminal();
+  await browseFindings({ root: "/r", findings: [] } as unknown as ScanResult, terminal);
+  assert.equal(terminal.text(), "Offing: no findings.\n");
+  assert.deepEqual(terminal.modes, []);
+});
+
+test("browseFindings moves, shows details, runs the editor without a shell, and restores the terminal", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-tui-browse-"));
+  roots.push(root);
+  const result = {
+    root,
+    findings: [fullFinding("package.json", 2), fullFinding("src/app.js", 7, "Second thing"), fullFinding("../x", 1)],
+  } as unknown as ScanResult;
+  const terminal = fakeTerminal();
+  const done = browseFindings(result, { ...terminal, env: { VISUAL: "true" } });
+  // j selects the second finding, enter shows its detail, o runs the editor, b goes back,
+  // j selects the finding outside the repository whose open request is ignored, and q quits.
+  for (const key of ["j", "\r", "o", "b", "j", "o", "q"]) terminal.input.write(key);
+  await done;
+  const text = terminal.text();
+  assert.match(text, /^> HIGH {5}Second thing {2}src\/app\.js:7$/m);
+  assert.match(text, /HIGH Second thing\nID: f-src\/app\.js\nRule: rule\.example/);
+  assert.match(text, /o open in editor · b or esc back · q quit/);
+  assert.match(text, /^> HIGH {5}Old thing {2}\.\.\/x:1$/m);
+  assert.ok(text.endsWith("\u001b[2J\u001b[H"), "the screen is cleared on exit");
+  // Raw mode is entered, dropped once around the single editor run inside the repository, then released.
+  assert.deepEqual(terminal.modes, [true, false, true, false]);
+  assert.equal(terminal.input.isPaused(), true);
+});
+
+test("editorCommand passes file:line as one argument to the editors that expect it", () => {
+  const root = resolve("repo");
+  const file = resolve(root, "a.py");
+  for (const editor of ["subl", "/usr/local/bin/zed", "mate"]) {
+    assert.deepEqual(editorCommand(root, finding("a.py", 9), { EDITOR: editor }), {
+      command: editor,
+      args: [`${file}:9`],
+    });
+  }
+  assert.deepEqual(editorCommand(root, finding("a.py", 9), { VISUAL: "/opt/bin/cursor.cmd" }), {
+    command: "/opt/bin/cursor.cmd",
+    args: ["--goto", `${file}:9`],
+  });
+  assert.equal(editorCommand(root, finding("a.py", 9), { VISUAL: "   " }), undefined);
 });
