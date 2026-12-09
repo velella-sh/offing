@@ -5,7 +5,7 @@ notes_dir="$(mktemp -d)"
 trap 'rm -rf "$notes_dir"' EXIT
 # Read the file at the immutable tag, not the default branch's newer changelog.
 git show "refs/tags/$TAG:CHANGELOG.md" > "$notes_dir/CHANGELOG.md"
-node .github/scripts/release-notes.mjs "$TAG" "$notes_dir/CHANGELOG.md" --body > "$notes_dir/notes.md"
+node .github/scripts/release-notes.ts "$TAG" "$notes_dir/CHANGELOG.md" --body > "$notes_dir/notes.md"
 if [ "${DRY_RUN:-false}" = "true" ]; then
   cat "$notes_dir/notes.md"
   if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat "$notes_dir/notes.md" >> "$GITHUB_STEP_SUMMARY"; fi

@@ -2,7 +2,7 @@
 
 **Offing H1 — Coverage & Proof** · 2026-10-15 → 2027-04-15 · 21 phases, each its own milestone, run in order · [project board](https://github.com/users/arminazimi/projects/3)
 
-> This file is generated from `planning/roadmap/` by `node planning/roadmap/roadmap-md.mjs`. Edit the data, not this file.
+> This file is generated from `planning/roadmap/` by `node planning/roadmap/roadmap-md.ts`. Edit the data, not this file.
 > Roadmap plans and timelines live in the [organization roadmap](https://github.com/velella-sh/org/tree/main/offing/roadmap).
 > Scope changes still require an explicit decision recorded in `docs/decisions/`.
 

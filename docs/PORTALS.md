@@ -123,7 +123,7 @@ With no configuration the dashboard reads the sample catalog under [`integration
 
 ## Port
 
-[`integrations/port/map.mjs`](../integrations/port/map.mjs) turns the export into a bulk entity upsert for the [`offing-service`](../integrations/port/blueprint.json) blueprint.
+[`integrations/port/map.ts`](../integrations/port/map.ts) turns the export into a bulk entity upsert for the [`offing-service`](../integrations/port/blueprint.json) blueprint.
 
 ### Create the blueprint (once)
 
@@ -147,7 +147,7 @@ Create a client ID and client secret in Port and store them as `PORT_CLIENT_ID` 
   with:
     node-version: 22
 - run: npx --yes @velella/offing@<version> export --format portal services/api services/web > offing-portal.json
-- run: node integrations/port/map.mjs offing-portal.json > port-entities.json
+- run: node integrations/port/map.ts offing-portal.json > port-entities.json
 - run: |
     TOKEN=$(curl -sS -X POST "https://api.us.port.io/v1/auth/access_token" \
       -H "Content-Type: application/json" \
@@ -164,12 +164,12 @@ Create a client ID and client secret in Port and store them as `PORT_CLIENT_ID` 
 `upsert=true` creates missing entities and updates existing ones; `merge=true` updates only the properties in this payload. Try the mapping locally:
 
 ```bash
-node integrations/port/map.mjs integrations/port/sample-data/portal-export.json
+node integrations/port/map.ts integrations/port/sample-data/portal-export.json
 ```
 
 ## Cortex
 
-[`integrations/cortex/map.mjs`](../integrations/cortex/map.mjs) turns the export into a bulk custom-data push. Each scanned path becomes one entry under its entity tag (the last path segment), with values under the key `offing-lifecycle`. Custom data attaches to entities that already exist; it does not create them. Make sure each service's `x-cortex-tag` matches the directory name you scan.
+[`integrations/cortex/map.ts`](../integrations/cortex/map.ts) turns the export into a bulk custom-data push. Each scanned path becomes one entry under its entity tag (the last path segment), with values under the key `offing-lifecycle`. Custom data attaches to entities that already exist; it does not create them. Make sure each service's `x-cortex-tag` matches the directory name you scan.
 
 ### Map and push in CI
 
@@ -180,7 +180,7 @@ Create an API key with **Edit entities** and store it as `CORTEX_API_TOKEN`.
   with:
     node-version: 22
 - run: npx --yes @velella/offing@<version> export --format portal services/api services/web > offing-portal.json
-- run: node integrations/cortex/map.mjs offing-portal.json > cortex-custom-data.json
+- run: node integrations/cortex/map.ts offing-portal.json > cortex-custom-data.json
 - run: |
     curl -sS -X PUT "https://api.getcortexapp.com/api/v1/catalog/custom-data" \
       -H "Authorization: Bearer $CORTEX_API_TOKEN" \
@@ -193,7 +193,7 @@ Create an API key with **Edit entities** and store it as `CORTEX_API_TOKEN`.
 Use `https://api.eu.cortex.io` for the EU region. Try the mapping locally:
 
 ```bash
-node integrations/cortex/map.mjs integrations/cortex/sample-data/portal-export.json
+node integrations/cortex/map.ts integrations/cortex/sample-data/portal-export.json
 ```
 
 ## Privacy and network

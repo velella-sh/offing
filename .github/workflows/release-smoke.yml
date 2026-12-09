@@ -55,7 +55,7 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
         run: npx --yes "@velella/offing@$VERSION" scan "$GITHUB_WORKSPACE" --json > "$RUNNER_TEMP/published.json"
       - name: Compare the summaries
-        run: node .github/scripts/release-smoke.mjs "$RUNNER_TEMP/built.json" "$RUNNER_TEMP/published.json"
+        run: node .github/scripts/release-smoke.ts "$RUNNER_TEMP/built.json" "$RUNNER_TEMP/published.json"
 
       - name: Install the exact published package for first-fix replay # zizmor: ignore[adhoc-packages] -- Consumer install tests the version from the checked release tag with scripts disabled.
         env:
@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           cli="$RUNNER_TEMP/offing-local-first-fix/node_modules/@velella/offing/dist/src/cli.js"
-          node .github/scripts/acc-local-first-fix-cli.mjs "$cli" "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/acc-local-first-fix-cli.ts "$cli" "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: acc-local-first-fix-agent (published)
         env:
@@ -94,7 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           cli="$RUNNER_TEMP/offing-local-first-fix/node_modules/@velella/offing/dist/src/cli.js"
-          node .github/scripts/acc-local-first-fix-agent.mjs "$cli" "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/acc-local-first-fix-agent.ts "$cli" "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
 
   quickstart:
     # README quickstart must work from what users install. Dry run uses the local CLI.
@@ -151,9 +151,9 @@ jobs:
 
           if [ "$DRY_RUN" = "true" ]; then
             cli="$GITHUB_WORKSPACE/dist/src/cli.js"
-            node "$GITHUB_WORKSPACE/.github/scripts/smoke.mjs" "$dir" -- node "$cli"
-            node "$GITHUB_WORKSPACE/.github/scripts/quickstart-smoke.mjs" --local "$cli"
+            node "$GITHUB_WORKSPACE/.github/scripts/smoke.ts" "$dir" -- node "$cli"
+            node "$GITHUB_WORKSPACE/.github/scripts/quickstart-smoke.ts" --local "$cli"
           else
-            node "$GITHUB_WORKSPACE/.github/scripts/smoke.mjs" "$dir" -- npx --yes "@velella/offing@$VERSION"
-            node "$GITHUB_WORKSPACE/.github/scripts/quickstart-smoke.mjs" --published "$VERSION"
+            node "$GITHUB_WORKSPACE/.github/scripts/smoke.ts" "$dir" -- npx --yes "@velella/offing@$VERSION"
+            node "$GITHUB_WORKSPACE/.github/scripts/quickstart-smoke.ts" --published "$VERSION"
           fi

@@ -1,6 +1,6 @@
 # Quickstart smoke test
 
-The release smoke stage's `quickstart` job (via `.github/scripts/quickstart-smoke.mjs`) runs the commands
+The release smoke stage's `quickstart` job (via `.github/scripts/quickstart-smoke.ts`) runs the commands
 documented in the README [Quickstart](../README.md#quickstart) section with
 `npx --yes @velella/offing@<version>` — the package users get from npm, never a local build — on Linux,
 macOS, and Windows runners. The job fails the release when any command's exit code or output differs from the
@@ -34,7 +34,7 @@ rules an end-of-life calendar keeps adding). What is pinned is the shape and the
 
 ### The package smoke script
 
-`.github/scripts/smoke.mjs` runs first (the same script the publish workflow uses), so `--help`,
+`.github/scripts/smoke.ts` runs first (the same script the publish workflow uses), so `--help`,
 `capabilities --json`, and `scan` of the fixture must pass on every platform.
 
 ### `scan . --json`

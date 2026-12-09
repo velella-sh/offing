@@ -102,7 +102,7 @@ export const COVERAGE_EXCLUDES: readonly string[] = [
   "dist/action/**",
   "dist/src/usage/vendor/**",
   // CLI entry for the onboarding app; covered by dedicated tests, not the package coverage floor.
-  "integrations/github-app/replay.mjs",
+  "integrations/github-app/replay.ts",
 ];
 
 /** Whether this process should collect coverage, from the environment or an explicit option. */

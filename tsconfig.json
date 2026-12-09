@@ -11,7 +11,15 @@
     "examples/**/*.ts",
     "benchmarks/**/*.ts",
     "tools/**/*.ts",
-    "validation/**/*.ts"
+    "validation/**/*.ts",
+    ".github/scripts/**/*.ts",
+    "brand/tools/**/*.ts",
+    "demos/**/*.ts",
+    "extensions/vscode/scripts/**/*.ts",
+    "integrations/github-app/**/*.ts",
+    "integrations/cortex/**/*.ts",
+    "integrations/port/**/*.ts",
+    "planning/**/*.ts"
   ],
   "exclude": ["dist", "node_modules"]
 }

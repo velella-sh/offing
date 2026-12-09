@@ -52,7 +52,7 @@ Create an API key with the **Edit entities** permission (**Settings → API keys
   with:
     node-version: 22
 - run: npx --yes @velella/offing@<version> export --format portal services/api services/web > offing-portal.json
-- run: node integrations/cortex/map.mjs offing-portal.json > cortex-custom-data.json
+- run: node integrations/cortex/map.ts offing-portal.json > cortex-custom-data.json
 - run: |
     curl -sS -X PUT "https://api.getcortexapp.com/api/v1/catalog/custom-data" \
       -H "Authorization: Bearer $CORTEX_API_TOKEN" \
@@ -67,7 +67,7 @@ Use `https://api.eu.cortex.io` instead of `https://api.getcortexapp.com` for the
 Run the mapping locally against the sample catalog to see the payload:
 
 ```bash
-node integrations/cortex/map.mjs integrations/cortex/sample-data/portal-export.json
+node integrations/cortex/map.ts integrations/cortex/sample-data/portal-export.json
 ```
 
 ## Notes

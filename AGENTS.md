@@ -66,7 +66,7 @@ Trust rules that apply to every change:
 | `docs/assets/og/` | `npm run build:og-images` (source: `registry/*.json`, brand social-preview template) |
 | `docs/eol/` | `npm run build:answer-pages` (source: `registry/*.json`) |
 | `docs/state-of-eol.md` tables | `node dist/tools/coverage-matrix.js --site` (source: `benchmarks/public-repositories/` and `registry/*.json`; the committed page keeps a placeholder between its markers and the Pages workflow fills the tables; no pull request commits them) |
-| `docs/ROADMAP.md` | `node planning/roadmap/roadmap-md.mjs` (source: `planning/roadmap/`) |
+| `docs/ROADMAP.md` | `node planning/roadmap/roadmap-md.ts` (source: `planning/roadmap/`) |
 
 CI fails when generated output drifts from its source. Exceptions not committed on `main`: `dist/action/index.js` (each merge rewrote the same minified lines, so parallel pull requests conflicted; release tags still need it — see `docs/RELEASING.md`, step 5); and `docs/llms-full.txt`, `docs/sitemap.xml`, `docs/rules/index.md`, `docs/dashboard/data.json`, and `docs/api/v1/` (Pages generates them during the site build; `check:reference`, `check:llms`, `check:dashboard`, and `check:data-api` fail when the sources would not produce a well-formed site).
 
