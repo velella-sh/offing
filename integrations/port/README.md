@@ -51,7 +51,7 @@ Create a client ID and client secret (**Credentials**, from the `…` menu in th
   with:
     node-version: 22
 - run: npx --yes @velella/offing@<version> export --format portal services/api services/web > offing-portal.json
-- run: node integrations/port/map.mjs offing-portal.json > port-entities.json
+- run: node integrations/port/map.ts offing-portal.json > port-entities.json
 - run: |
     TOKEN=$(curl -sS -X POST "https://api.us.port.io/v1/auth/access_token" \
       -H "Content-Type: application/json" \
@@ -70,7 +70,7 @@ Create a client ID and client secret (**Credentials**, from the `…` menu in th
 Run the mapping locally against the sample catalog to see the payload:
 
 ```bash
-node integrations/port/map.mjs integrations/port/sample-data/portal-export.json
+node integrations/port/map.ts integrations/port/sample-data/portal-export.json
 ```
 
 ## Identifier rules

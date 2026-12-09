@@ -14,18 +14,18 @@ Tests use Node's built-in runner (`node:test`) and `node:assert/strict`; there i
 ```bash
 npm ci
 npm test                                  # build, then every test file
-npm test -- dist/tests/cli.test.js        # one file; the argument goes to tools/run-tests.mjs
+npm test -- dist/tests/cli.test.js        # one file; the argument goes to tools/run-tests.ts
 npm run test:coverage                     # coverage floors: 96% lines, 87% branches, 93% functions
 npm run test:fuzz                         # the parser fuzz suite
 npm run test:mutation                     # Stryker on the core engine, version ranges, and reporters
 npm run check                             # build, Action bundle, tests, plugin checks, evals
 ```
 
-`npm run check` is the gate. It runs the tests in `tools/check-pipeline.ts` (`testProcessArgs` at `tools/check-pipeline.ts:59`) alongside the Action bundle, plugin drift, and plugin evals. A new `tests/*.test.ts` file needs no registration: the runner globs `dist/tests/**/*.test.js` (`tools/run-tests.mjs:241`). Helper modules such as `tests/fuzz/parsers.ts` are compiled but not run as tests.
+`npm run check` is the gate. It runs the tests in `tools/check-pipeline.ts` (`testProcessArgs` at `tools/check-pipeline.ts:59`) alongside the Action bundle, plugin drift, and plugin evals. A new `tests/*.test.ts` file needs no registration: the runner globs `dist/tests/**/*.test.js` (`tools/run-tests.ts:241`). Helper modules such as `tests/fuzz/parsers.ts` are compiled but not run as tests.
 
 ## Affected tests on pull requests
 
-`ci.yml` writes the files a pull request changes to a list and points `OFFING_AFFECTED_FILES` at it. On that lane, `tools/run-tests.mjs` runs only the test files that reach a changed module through imports (`tools/run-tests-selection.ts`). Every other lane — the merge queue, `main`, a schedule, and a local `npm test` — has no list and runs the whole suite.
+`ci.yml` writes the files a pull request changes to a list and points `OFFING_AFFECTED_FILES` at it. On that lane, `tools/run-tests.ts` runs only the test files that reach a changed module through imports (`tools/run-tests-selection.ts`). Every other lane — the merge queue, `main`, a schedule, and a local `npm test` — has no list and runs the whole suite.
 
 - A changed test file runs itself.
 - A changed module under `src/` or `tests/` runs every test that imports it, directly or through a test helper.
@@ -38,7 +38,7 @@ Reproduce a narrowed run locally:
 ```bash
 npm run build --silent
 printf '%s\n' src/detectors/npm/index.ts > /tmp/changed.txt
-OFFING_AFFECTED_FILES=/tmp/changed.txt node tools/run-tests.mjs
+OFFING_AFFECTED_FILES=/tmp/changed.txt node tools/run-tests.ts
 ```
 
 The run prints `Affected tests: ...` and writes the same line to the job summary. When a shard is set, the summary notes that the subset is not balanced against the committed timings.
@@ -291,7 +291,7 @@ Committed fixtures go under `tests/fixtures/`. Dynamic fixtures use `mkdtemp(joi
 
 ### Quarantine and flaky tests
 
-CI retries a failed test file once. A file that passes on retry is reported as flaky and the run still passes; the flaky marker is summarized in the job output (`tools/run-tests.mjs:288`). A genuinely flaky file goes in `tests/quarantine.json`:
+CI retries a failed test file once. A file that passes on retry is reported as flaky and the run still passes; the flaky marker is summarized in the job output (`tools/run-tests.ts:288`). A genuinely flaky file goes in `tests/quarantine.json`:
 
 ```json
 {
@@ -304,7 +304,7 @@ CI retries a failed test file once. A file that passes on retry is reported as f
 }
 ```
 
-`tests/quarantine.json:1` is currently empty. Quarantined files are skipped on `pull_request` and `merge_group` and run nightly by `ci-health` with `--quarantine-only` (`.github/workflows/ci-health.yml:91`). Every entry needs an open issue URL; the parser rejects anything else (`tools/run-tests.mjs:56`). Quarantine is for a real flake with an owner and a plan, never for a test that is red because the change is unfinished.
+`tests/quarantine.json:1` is currently empty. Quarantined files are skipped on `pull_request` and `merge_group` and run nightly by `ci-health` with `--quarantine-only` (`.github/workflows/ci-health.yml:91`). Every entry needs an open issue URL; the parser rejects anything else (`tools/run-tests.ts:56`). Quarantine is for a real flake with an owner and a plan, never for a test that is red because the change is unfinished.
 
 ### Coverage
 

@@ -155,7 +155,7 @@ function appKeyPem(): string {
 }
 
 test("webhook signatures reject tampering and accept a matching HMAC", async () => {
-  const { signBody, verifySignature } = await load<VerifyModule>("verify-signature.mjs");
+  const { signBody, verifySignature } = await load<VerifyModule>("verify-signature.ts");
   const body = '{"ok":true}';
   const signature = signBody("secret", body);
   assert.equal(verifySignature("secret", signature, body), true);
@@ -165,7 +165,7 @@ test("webhook signatures reject tampering and accept a matching HMAC", async () 
 });
 
 test("installation payloads list selected repositories and ignore other actions", async () => {
-  const { repositoriesFromPayload } = await load<HandleModule>("handle-webhook.mjs");
+  const { repositoriesFromPayload } = await load<HandleModule>("handle-webhook.ts");
   assert.deepEqual(
     repositoriesFromPayload("installation", {
       action: "created",
@@ -184,7 +184,7 @@ test("installation payloads list selected repositories and ignore other actions"
 });
 
 test("the pull request body names added files and how to remove them", async () => {
-  const { onboardingPullRequestBody } = await load<PrBodyModule>("pr-body.mjs");
+  const { onboardingPullRequestBody } = await load<PrBodyModule>("pr-body.ts");
   const body = onboardingPullRequestBody({
     repository: "acme/demo",
     stacks: ["node"],
@@ -202,8 +202,8 @@ test("the pull request body names added files and how to remove them", async () 
 });
 
 test("a local webhook replay opens the offing/onboarding pull request", async () => {
-  const { replayInstallationWebhook } = await load<ReplayModule>("replay.mjs");
-  const { ONBOARDING_BRANCH, ONBOARDING_PULL_REQUEST_TITLE } = await load<PrBodyModule>("pr-body.mjs");
+  const { replayInstallationWebhook } = await load<ReplayModule>("replay.ts");
+  const { ONBOARDING_BRANCH, ONBOARDING_PULL_REQUEST_TITLE } = await load<PrBodyModule>("pr-body.ts");
   const { result, opened, installationTokenCalls } = await replayInstallationWebhook();
   const first = result.results[0];
   assert.equal(first?.["status"], "opened");
@@ -221,7 +221,7 @@ test("a local webhook replay opens the offing/onboarding pull request", async ()
 });
 
 test("replay skips a repository that already has the Offing workflow", async () => {
-  const { replayInstallationWebhook } = await load<ReplayModule>("replay.mjs");
+  const { replayInstallationWebhook } = await load<ReplayModule>("replay.ts");
   const { result, opened } = await replayInstallationWebhook({
     files: {
       [CI_WORKFLOW_FILE]: "name: Offing\n",
@@ -234,7 +234,7 @@ test("replay skips a repository that already has the Offing workflow", async () 
 });
 
 test("handleWebhook rejects a bad signature before calling GitHub", async () => {
-  const { handleWebhook, WebhookUnauthorizedError } = await load<HandleModule>("handle-webhook.mjs");
+  const { handleWebhook, WebhookUnauthorizedError } = await load<HandleModule>("handle-webhook.ts");
   const rawBody = await readFile(resolve(root, "fixtures/installation.created.json"), "utf8");
   await assert.rejects(
     () =>
@@ -255,7 +255,7 @@ test("handleWebhook rejects a bad signature before calling GitHub", async () => 
 
 test("createInstallationToken follows Link pages until the installation id is found", async () => {
   const { createInstallationToken, parseInstallationId, nextInstallationsUrl } =
-    await load<GitHubApiModule>("github-api.mjs");
+    await load<GitHubApiModule>("github-api.ts");
   assert.equal(parseInstallationId(150), "150");
   assert.equal(
     nextInstallationsUrl(
@@ -320,7 +320,7 @@ test("createInstallationToken follows Link pages until the installation id is fo
 });
 
 test("readBody rejects oversize payloads before the stream ends", async () => {
-  const { readBody, PayloadTooLargeError, MAX_WEBHOOK_BODY_BYTES } = await load<ServerModule>("server.mjs");
+  const { readBody, PayloadTooLargeError, MAX_WEBHOOK_BODY_BYTES } = await load<ServerModule>("server.ts");
   assert.equal(MAX_WEBHOOK_BODY_BYTES, 25 * 1024 * 1024);
   const stream = Readable.from([Buffer.alloc(10, 0x61), Buffer.alloc(10, 0x62)]);
   await assert.rejects(() => readBody(stream, 15), PayloadTooLargeError);
@@ -333,7 +333,7 @@ test("readBody rejects oversize payloads before the stream ends", async () => {
 });
 
 test("webhook server answers 413 when the body exceeds the configured limit", async () => {
-  const { createWebhookServer } = await load<ServerModule>("server.mjs");
+  const { createWebhookServer } = await load<ServerModule>("server.ts");
   const server = createWebhookServer({
     appId: "1",
     privateKeyPem: appKeyPem(),
@@ -377,8 +377,8 @@ test("webhook server answers 413 when the body exceeds the configured limit", as
 });
 
 test("handleWebhook continues after one repository fails", async () => {
-  const { handleWebhook } = await load<HandleModule>("handle-webhook.mjs");
-  const { signBody } = await load<VerifyModule>("verify-signature.mjs");
+  const { handleWebhook } = await load<HandleModule>("handle-webhook.ts");
+  const { signBody } = await load<VerifyModule>("verify-signature.ts");
   const rawBody = JSON.stringify({
     action: "created",
     installation: { id: 9 },
@@ -430,7 +430,7 @@ test("handleWebhook continues after one repository fails", async () => {
 });
 
 test("commitFilesAndOpenPullRequest skips when offing/onboarding already exists", async () => {
-  const { commitFilesAndOpenPullRequest, ensureBranch } = await load<CommitFilesModule>("commit-files.mjs");
+  const { commitFilesAndOpenPullRequest, ensureBranch } = await load<CommitFilesModule>("commit-files.ts");
   let updateRefCalls = 0;
   const github = {
     async listOpenPulls() {
@@ -488,7 +488,7 @@ test("commitFilesAndOpenPullRequest skips when offing/onboarding already exists"
 });
 
 test("parseInstallationId and assertRepoName reject unsafe values", async () => {
-  const { parseInstallationId, assertRepoName } = await load<GitHubApiModule>("github-api.mjs");
+  const { parseInstallationId, assertRepoName } = await load<GitHubApiModule>("github-api.ts");
   assert.equal(parseInstallationId("42"), "42");
   assert.throws(() => parseInstallationId("0"), /positive integer/);
   assert.throws(() => parseInstallationId("abc"), /positive integer/);
@@ -497,7 +497,7 @@ test("parseInstallationId and assertRepoName reject unsafe values", async () => 
 });
 
 test("createGitHubClient covers the REST helpers used to open a pull request", async () => {
-  const { createGitHubClient } = await load<GitHubApiModule>("github-api.mjs");
+  const { createGitHubClient } = await load<GitHubApiModule>("github-api.ts");
   const calls: Array<{ method: string; url: string; body?: string }> = [];
   const fetchImpl: FetchStub = async (url, init) => {
     const request = (init ?? {}) as { method?: string; body?: string };
@@ -627,7 +627,7 @@ test("createGitHubClient covers the REST helpers used to open a pull request", a
 });
 
 test("createInstallationToken fails when the installation is missing from every page", async () => {
-  const { createInstallationToken } = await load<GitHubApiModule>("github-api.mjs");
+  const { createInstallationToken } = await load<GitHubApiModule>("github-api.ts");
   await assert.rejects(
     () =>
       createInstallationToken({
@@ -647,7 +647,7 @@ test("createInstallationToken fails when the installation is missing from every 
 });
 
 test("commitFilesAndOpenPullRequest skips when an onboarding pull request already exists", async () => {
-  const { commitFilesAndOpenPullRequest } = await load<CommitFilesModule>("commit-files.mjs");
+  const { commitFilesAndOpenPullRequest } = await load<CommitFilesModule>("commit-files.ts");
   const result = await commitFilesAndOpenPullRequest({
     github: {
       async listOpenPulls() {
@@ -675,7 +675,7 @@ test("commitFilesAndOpenPullRequest skips when an onboarding pull request alread
 });
 
 test("commitFilesAndOpenPullRequest opens when the branch is created", async () => {
-  const { commitFilesAndOpenPullRequest } = await load<CommitFilesModule>("commit-files.mjs");
+  const { commitFilesAndOpenPullRequest } = await load<CommitFilesModule>("commit-files.ts");
   const result = await commitFilesAndOpenPullRequest({
     github: {
       async listOpenPulls() {
@@ -712,7 +712,7 @@ test("commitFilesAndOpenPullRequest opens when the branch is created", async () 
 });
 
 test("openOnboardingPullRequest skips repositories that already have the workflow", async () => {
-  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.mjs");
+  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.ts");
   const result = await openOnboardingPullRequest({
     owner: "acme",
     repo: "demo",
@@ -730,7 +730,7 @@ test("openOnboardingPullRequest skips repositories that already have the workflo
 });
 
 test("openOnboardingPullRequest keeps a README that already contains the badge snippet", async () => {
-  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.mjs");
+  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.ts");
   const badge = "![offing](https://example/badge)";
   const blobs: string[] = [];
   const result = await openOnboardingPullRequest({
@@ -782,7 +782,7 @@ test("openOnboardingPullRequest keeps a README that already contains the badge s
 });
 
 test("webhook server answers healthz, 404, and 401", async () => {
-  const { createWebhookServer } = await load<ServerModule>("server.mjs");
+  const { createWebhookServer } = await load<ServerModule>("server.ts");
   const server = createWebhookServer({
     appId: "1",
     privateKeyPem: appKeyPem(),
@@ -878,7 +878,7 @@ async function httpExchange(
 }
 
 test("runReplayCli prints ok for a successful local replay", async () => {
-  const { runReplayCli } = (await load("replay.mjs")) as {
+  const { runReplayCli } = (await load("replay.ts")) as {
     runReplayCli: () => Promise<void>;
   };
   const chunks: string[] = [];
@@ -896,7 +896,7 @@ test("runReplayCli prints ok for a successful local replay", async () => {
 });
 
 test("runReplayCli fails when the replay does not open a pull request", async () => {
-  const { runReplayCli } = (await load("replay.mjs")) as {
+  const { runReplayCli } = (await load("replay.ts")) as {
     runReplayCli: (replay?: () => Promise<unknown>) => Promise<void>;
   };
   const previous = process.exitCode;
@@ -913,7 +913,7 @@ test("runReplayCli fails when the replay does not open a pull request", async ()
 });
 
 test("readConfig requires the GitHub App environment and accepts escaped PEM newlines", async () => {
-  const { readConfig } = (await load("server.mjs")) as {
+  const { readConfig } = (await load("server.ts")) as {
     readConfig: (env?: NodeJS.ProcessEnv) => {
       appId: string;
       privateKeyPem: string;
@@ -935,8 +935,8 @@ test("readConfig requires the GitHub App environment and accepts escaped PEM new
 });
 
 test("webhook server answers 200 for a signed delivery with no repositories", async () => {
-  const { createWebhookServer } = await load<ServerModule>("server.mjs");
-  const { signBody } = await load<VerifyModule>("verify-signature.mjs");
+  const { createWebhookServer } = await load<ServerModule>("server.ts");
+  const { signBody } = await load<VerifyModule>("verify-signature.ts");
   const rawBody = JSON.stringify({ action: "deleted", installation: { id: 1 }, repositories: [] });
   const server = createWebhookServer({
     appId: "1",
@@ -967,8 +967,8 @@ test("webhook server answers 200 for a signed delivery with no repositories", as
 });
 
 test("webhook server answers 500 when handling throws after a valid signature", async () => {
-  const { createWebhookServer } = await load<ServerModule>("server.mjs");
-  const { signBody } = await load<VerifyModule>("verify-signature.mjs");
+  const { createWebhookServer } = await load<ServerModule>("server.ts");
+  const { signBody } = await load<VerifyModule>("verify-signature.ts");
   const rawBody = JSON.stringify({
     action: "created",
     installation: {},
@@ -1004,7 +1004,7 @@ test("webhook server answers 500 when handling throws after a valid signature", 
 });
 
 test("createInstallationToken rejects a failed list page and a failed token response", async () => {
-  const { createInstallationToken, nextInstallationsUrl } = await load<GitHubApiModule>("github-api.mjs");
+  const { createInstallationToken, nextInstallationsUrl } = await load<GitHubApiModule>("github-api.ts");
   assert.equal(nextInstallationsUrl('<not a url>; rel="next"'), undefined);
   await assert.rejects(
     () =>
@@ -1053,7 +1053,7 @@ test("createInstallationToken rejects a failed list page and a failed token resp
 });
 
 test("openOnboardingPullRequest rejects a proposal that omits the workflow", async () => {
-  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.mjs");
+  const { openOnboardingPullRequest } = await load<OpenOnboardingModule>("open-onboarding-pr.ts");
   await assert.rejects(
     () =>
       openOnboardingPullRequest({
@@ -1074,7 +1074,7 @@ test("openOnboardingPullRequest rejects a proposal that omits the workflow", asy
 });
 
 test("ensureBranch rethrows unexpected createRef failures", async () => {
-  const { ensureBranch } = await load<CommitFilesModule>("commit-files.mjs");
+  const { ensureBranch } = await load<CommitFilesModule>("commit-files.ts");
   await assert.rejects(
     () =>
       ensureBranch(
@@ -1092,10 +1092,10 @@ test("ensureBranch rethrows unexpected createRef failures", async () => {
 });
 
 test("runReplayCli fails on unexpected pull request shape and file list", async () => {
-  const { runReplayCli } = (await load("replay.mjs")) as {
+  const { runReplayCli } = (await load("replay.ts")) as {
     runReplayCli: (replay?: () => Promise<unknown>) => Promise<void>;
   };
-  const { ONBOARDING_BRANCH, ONBOARDING_PULL_REQUEST_TITLE } = await load<PrBodyModule>("pr-body.mjs");
+  const { ONBOARDING_BRANCH, ONBOARDING_PULL_REQUEST_TITLE } = await load<PrBodyModule>("pr-body.ts");
   const previous = process.exitCode;
   process.exitCode = 0;
   try {

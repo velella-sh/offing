@@ -7,7 +7,7 @@
 // 100 completed runs of a workflow, buckets them by ISO week (UTC, by completion time), and
 // publishes per week: run count, median and p90 duration, failure rate, cancellation rate, and the
 // rerun count — the workflow-level flake signal that complements the per-test flaky list from
-// `tools/run-tests.mjs --list-weekly-flaky`. It writes metrics/ci/health-<date>.json and appends a
+// `tools/run-tests.ts --list-weekly-flaky`. It writes metrics/ci/health-<date>.json and appends a
 // Markdown summary; the weekly job in `.github/workflows/ci-health.yml` runs it every Monday.
 
 import { mkdir, writeFile } from "node:fs/promises";
@@ -222,7 +222,7 @@ export function renderHealthSummary(report: CiHealthReport): string {
     `Bucketed the last ${report.fetched} completed runs of \`${report.workflow}\` by ISO week (UTC, completion time).`,
     "",
     "Reruns are runs started more than once — the workflow-level flake signal. The per-test view",
-    "stays in the weekly flaky list from `tools/run-tests.mjs --list-weekly-flaky`.",
+    "stays in the weekly flaky list from `tools/run-tests.ts --list-weekly-flaky`.",
     "",
     "| Week | Runs | p50 | p90 | Failure rate | Cancellation rate | Reruns |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",

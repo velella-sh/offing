@@ -74,7 +74,7 @@ jobs:
           docker build -t offing-smoke .
           mkdir -p "$RUNNER_TEMP/offing-smoke"
           cp tests/fixtures/smoke/package.json.fixture "$RUNNER_TEMP/offing-smoke/package.json"
-          node .github/scripts/smoke.mjs /workspace -- docker run --rm --network none --read-only -v "$RUNNER_TEMP/offing-smoke:/workspace:ro" offing-smoke
+          node .github/scripts/smoke.ts /workspace -- docker run --rm --network none --read-only -v "$RUNNER_TEMP/offing-smoke:/workspace:ro" offing-smoke
       - name: Publish image
         id: image
         if: ${{ !inputs.dry_run }}

@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 
-const scriptPath = resolve(".github/scripts/release-notes.mjs");
+const scriptPath = resolve(".github/scripts/release-notes.ts");
 const writerPath = resolve(".github/scripts/write-release-notes.sh");
 const script = (await import(pathToFileURL(scriptPath).href)) as {
   releaseSection(tag: string, text: string): string;
@@ -76,7 +76,7 @@ async function rehearsal() {
     assert.equal(result.status, 0, result.stderr);
   };
   await mkdir(join(dir, ".github/scripts"), { recursive: true });
-  await writeFile(join(dir, ".github/scripts/release-notes.mjs"), await readFile(scriptPath));
+  await writeFile(join(dir, ".github/scripts/release-notes.ts"), await readFile(scriptPath));
   await writeFile(join(dir, "CHANGELOG.md"), changelog);
   git("init", "--quiet");
   git("add", ".");

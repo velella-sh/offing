@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
-const toolPath = resolve("tools/open-alerts-gate.mjs");
+const toolPath = resolve("tools/open-alerts-gate.ts");
 const baselinePath = resolve("tools/open-alerts-baseline.json");
 
 const tool = (await import(pathToFileURL(toolPath).href)) as {

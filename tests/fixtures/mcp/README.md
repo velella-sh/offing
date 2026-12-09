@@ -42,8 +42,8 @@ After a deliberate change to an answer, record again and review the diff:
 
 ```bash
 npm run build --silent
-UPDATE_GOLDEN=1 node tools/run-tests.mjs dist/tests/mcp-recorded.test.js
-node tools/run-tests.mjs dist/tests/mcp-recorded.test.js
+UPDATE_GOLDEN=1 node tools/run-tests.ts dist/tests/mcp-recorded.test.js
+node tools/run-tests.ts dist/tests/mcp-recorded.test.js
 ```
 
 A new tool needs a `<tool>.json` named after it, holding its `request` and an empty `response` for the first

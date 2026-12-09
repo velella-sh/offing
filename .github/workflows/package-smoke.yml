@@ -358,7 +358,7 @@ jobs:
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$tarball" | cut -d ' ' -f 1)"
             printf -- '- Installed CLI version %s\n' "$("$bin" --version)"
             printf -- '- Tested commit %s\n' "$GITHUB_SHA"
-            node .github/scripts/acc-launch-docs.mjs "$bin"
+            node .github/scripts/acc-launch-docs.ts "$bin"
             OFFING_FLEET_TEST_CLI="$out/npm-install/node_modules/@velella/offing/dist/src/cli.js" \
               node --test --test-name-pattern '^fleet forecast acceptance' dist/tests/fleet-scan.test.js
           } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -398,7 +398,7 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/package-smoke"
-          node .github/scripts/acc-sbom-scan.mjs "$out"/*.tgz \
+          node .github/scripts/acc-sbom-scan.ts "$out"/*.tgz \
             "$out/npm-install/node_modules/.bin/offing" dist/action/index.js
 
       - name: acc-lifecycle-sbom
@@ -409,7 +409,7 @@ jobs:
           bin="$out/npm-install/node_modules/.bin/offing"
           {
             printf '### acc-lifecycle-sbom\n\n'
-            node "$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-sbom.mjs" "$bin"
+            node "$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-sbom.ts" "$bin"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: acc-version-files
@@ -446,7 +446,7 @@ jobs:
           out="$RUNNER_TEMP/package-smoke"
           python3 -m venv "$out/pre-commit"
           "$out/pre-commit/bin/pip" install "pre-commit==4.5.1"
-          node .github/scripts/acc-config-validate.mjs "$out"/*.tgz \
+          node .github/scripts/acc-config-validate.ts "$out"/*.tgz \
             "$out/npm-install/node_modules/.bin/offing" "$out/pre-commit/bin/pre-commit"
 
       - name: acc-guard-protocol
@@ -460,7 +460,7 @@ jobs:
           tarball="$(ls "$out"/*.tgz)"
           suite="$GITHUB_WORKSPACE/docs/spec/agent-guard/conformance"
           node "$suite/check.mjs" "$bin" guard --protocol
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-guard-protocol.mjs" "$bin"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-guard-protocol.ts" "$bin"
           {
             printf '### acc-guard-protocol\n\n'
             printf -- '- Tarball %s\n' "$(basename "$tarball")"
@@ -479,7 +479,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/package-smoke"
           bin="$out/npm-install/node_modules/.bin/offing"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-verify-contract.mjs" "$bin"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-verify-contract.ts" "$bin"
           {
             printf '### acc-verify-contract\n\n'
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
@@ -497,7 +497,7 @@ jobs:
             printf '### acc-local-first-fix-cli (candidate)\n\n'
             printf -- '- Installed version %s from commit %s\n' "$version" "$GITHUB_SHA"
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
-            node .github/scripts/acc-local-first-fix-cli.mjs "$cli" "$version"
+            node .github/scripts/acc-local-first-fix-cli.ts "$cli" "$version"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: acc-local-first-fix-agent
@@ -510,7 +510,7 @@ jobs:
             printf '### acc-local-first-fix-agent (candidate)\n\n'
             printf -- '- Installed version %s from commit %s\n' "$version" "$GITHUB_SHA"
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
-            node .github/scripts/acc-local-first-fix-agent.mjs "$cli" "$version"
+            node .github/scripts/acc-local-first-fix-agent.ts "$cli" "$version"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: acc-upgrade-blockers
@@ -522,7 +522,7 @@ jobs:
           out="$RUNNER_TEMP/package-smoke"
           bin="$out/npm-install/node_modules/.bin/offing"
           tarball="$(ls "$out"/*.tgz)"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-upgrade-blockers.mjs" "$bin"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-upgrade-blockers.ts" "$bin"
           {
             printf '### acc-upgrade-blockers\n\n'
             printf -- '- Tarball %s\n' "$(basename "$tarball")"
@@ -541,7 +541,7 @@ jobs:
           out="$RUNNER_TEMP/package-smoke"
           bin="$out/npm-install/node_modules/.bin/offing"
           tarball="$(ls "$out"/*.tgz)"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-base-image-lineage.mjs" "$bin"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-base-image-lineage.ts" "$bin"
           {
             printf '### acc-base-image-lineage\n\n'
             printf -- '- Tarball %s\n' "$(basename "$tarball")"
@@ -560,7 +560,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/package-smoke"
           bin="$out/npm-install/node_modules/.bin/offing"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-policy.mjs" "$bin" "$GITHUB_WORKSPACE/dist/action/index.js"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-policy.ts" "$bin" "$GITHUB_WORKSPACE/dist/action/index.js"
           {
             printf '### acc-policy\n\n'
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
@@ -614,7 +614,7 @@ jobs:
           bin="$out/npm-install/node_modules/.bin/offing"
           test -f "$package/schemas/fleet-policy.v1.schema.json"
           node "$GITHUB_WORKSPACE/docs/spec/fleet-policy/conformance/check.mjs" "$bin"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-fleet-policy.mjs" "$bin" "$GITHUB_WORKSPACE/dist/action/index.js"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-fleet-policy.ts" "$bin" "$GITHUB_WORKSPACE/dist/action/index.js"
           {
             printf '### acc-fleet-policy\n\n'
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
@@ -770,7 +770,7 @@ jobs:
           out="$RUNNER_TEMP/package-smoke"
           bin="$out/npm-install/node_modules/.bin/offing"
           package="$out/npm-install/node_modules/@velella/offing"
-          node "$GITHUB_WORKSPACE/.github/scripts/acc-campaigns.mjs" "$bin" "$package"
+          node "$GITHUB_WORKSPACE/.github/scripts/acc-campaigns.ts" "$bin" "$package"
           OFFING_CAMPAIGN_DOCKER=1 OFFING_CAMPAIGN_CLI="$package/dist/src/cli.js" \
             node --test --test-name-pattern 'campaigns process|pinned local repository|campaign operations issue' "$GITHUB_WORKSPACE/dist/tests/campaign-run.test.js"
           OFFING_CAMPAIGN_20=1 OFFING_CAMPAIGN_CLI="$package/dist/src/cli.js" \
@@ -803,7 +803,7 @@ jobs:
           out="$RUNNER_TEMP/package-smoke"
           package="$out/npm-install/node_modules/@velella/offing"
           cli="$package/dist/src/cli.js"
-          node .github/scripts/acc-campaign-board.mjs "$cli" "$package" "$tools/node_modules" tests/fixtures/campaign-board/synthetic-state.json tests/fixtures/campaign-20/state.json
+          node .github/scripts/acc-campaign-board.ts "$cli" "$package" "$tools/node_modules" tests/fixtures/campaign-board/synthetic-state.json tests/fixtures/campaign-20/state.json
           {
             printf '### acc-campaign-board\n\n'
             printf -- '- Tarball SHA-256 %s\n' "$(sha256sum "$out"/*.tgz | cut -d ' ' -f 1)"
@@ -830,7 +830,7 @@ jobs:
             --mount "type=bind,src=$site,dst=/site,readonly" \
             --mount "type=bind,src=$evidence,dst=/out" \
             mcr.microsoft.com/playwright@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579 \
-            node .github/scripts/check-campaign-demo.mjs /tools /site /out
+            node .github/scripts/check-campaign-demo.ts /tools /site /out
           printf -- '- The production demo route passed the WCAG axe audit, forced-colors and keyboard checks, and Lateen desktop and mobile visual comparison.\n' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Campaign Board browser evidence
@@ -942,8 +942,8 @@ jobs:
           test -n "$ACTION_REPORT"
           test -f "$ACTION_REPORT"
           test -n "$ACTION_COUNT"
-          node .github/scripts/release-smoke.mjs "$NPM_SCAN" "$DOCKER_SCAN"
-          node .github/scripts/release-smoke.mjs "$NPM_SCAN" "$ACTION_REPORT"
+          node .github/scripts/release-smoke.ts "$NPM_SCAN" "$DOCKER_SCAN"
+          node .github/scripts/release-smoke.ts "$NPM_SCAN" "$ACTION_REPORT"
           # shellcheck disable=SC2016
           node -e '
             const fs = require("fs");

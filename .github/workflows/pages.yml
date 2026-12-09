@@ -106,7 +106,7 @@ jobs:
         # Presets and theme options only (checkSitePolicy), then the home and comparison pages at three widths in both themes.
         run: |
           (cd "$RUNNER_TEMP/site-tools" && npx playwright install --with-deps chromium)
-          node tools/check-site-visual.mjs docs docs/_site "$RUNNER_TEMP/site-shots" "$RUNNER_TEMP/site-tools"
+          node tools/check-site-visual.ts docs docs/_site "$RUNNER_TEMP/site-shots" "$RUNNER_TEMP/site-tools"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:

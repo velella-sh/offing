@@ -432,7 +432,7 @@ test("ci-health runs weekly, writes the summary and metrics, and opens at most o
   assert.match(measure.run!, /--summary "\$GITHUB_STEP_SUMMARY"/);
   assert.match(measure.run!, /--open-issue/);
 
-  const flakyWeek = job.steps.find((step) => step.run?.includes("run-tests.mjs --list-weekly-flaky"))!;
+  const flakyWeek = job.steps.find((step) => step.run?.includes("run-tests.ts --list-weekly-flaky"))!;
   assert.ok(flakyWeek);
   assert.equal(flakyWeek.env?.GITHUB_TOKEN, "${{ secrets.GITHUB_TOKEN }}");
 
@@ -442,7 +442,7 @@ test("ci-health runs weekly, writes the summary and metrics, and opens at most o
 
   const quarantine = workflow.jobs.quarantine!;
   assert.ok(quarantine);
-  const quarantineRun = quarantine.steps.find((step) => step.run?.includes("run-tests.mjs --quarantine-only"))!;
+  const quarantineRun = quarantine.steps.find((step) => step.run?.includes("run-tests.ts --quarantine-only"))!;
   assert.ok(quarantineRun);
 
   for (const step of [...job.steps, ...quarantine.steps].filter((item) => item.uses)) {

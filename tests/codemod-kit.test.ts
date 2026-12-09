@@ -177,7 +177,7 @@ test("scaffolding makes a distinct codemod with a single fixture and refuses col
   await mkdir(join(root, "tests/fixtures/codemods"), { recursive: true });
   await writeFile(join(root, "src/fix/kit/define.ts"), "");
   const scaffold = (id: string) =>
-    execFileSync(process.execPath, [resolve("tools/scaffold/codemod.mjs"), id], {
+    execFileSync(process.execPath, [resolve("tools/scaffold/codemod.ts"), id], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
@@ -198,8 +198,8 @@ test("the registry generator discovers a new codemod and checks for stale output
   const root = await scratch(t);
   await cp(resolve("src/fix"), join(root, "src/fix"), { recursive: true });
   await mkdir(join(root, "tools"));
-  const generator = join(root, "tools/generate-codemod-registry.mjs");
-  await cp(resolve("tools/generate-codemod-registry.mjs"), generator);
+  const generator = join(root, "tools/generate-codemod-registry.ts");
+  await cp(resolve("tools/generate-codemod-registry.ts"), generator);
   const generate = (...args: string[]) =>
     execFileSync(process.execPath, [generator, ...args], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
   generate();
