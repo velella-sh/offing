@@ -326,7 +326,7 @@ lines: 92.4% (floor 93) FAIL
 ```
 
 The step prints one `metric: percent (floor N) ok|FAIL` row for every metric it checks. Floors live
-in `package.json` under `coverageFloors` (today 93 lines / 87 branches / 93 functions) and pull
+in `package.json` under `coverageFloors` (today 96 lines / 87 branches / 93 functions) and pull
 requests must meet the same floors as `main`.
 
 **Cause.** New or changed `src/` code the suite does not exercise. Coverage is collected once, in
