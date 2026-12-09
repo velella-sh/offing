@@ -81,7 +81,7 @@ test("shared paths, configuration, and unknown root files run the full suite", (
   for (const path of [
     "package-lock.json",
     "package.json",
-    "tools/run-tests.mjs",
+    "tools/run-tests.ts",
     "tests/fixtures/npm/positive/package.json",
     ".github/workflows/ci.yml",
     "benchmarks/test-file-timings.json",

@@ -37,14 +37,14 @@ jobs:
       - name: Generate the SBOM from what the package installs
         run: |
           npm ls --omit=dev --all --json > npm-tree.json
-          node .github/scripts/release-sbom.mjs generate --tree npm-tree.json --output sbom.cdx.json
+          node .github/scripts/release-sbom.ts generate --tree npm-tree.json --output sbom.cdx.json
       - name: Enrich the SBOM with the Ebb Lifecycle Format
         run: |
           npm run build --silent
           node dist/src/cli.js sbom enrich sbom.cdx.json --data-version bundled > sbom.enriched.json
           mv sbom.enriched.json sbom.cdx.json
       - name: Validate the SBOM against the CycloneDX schema and the release tree
-        run: node .github/scripts/release-sbom.mjs check sbom.cdx.json --tree npm-tree.json
+        run: node .github/scripts/release-sbom.ts check sbom.cdx.json --tree npm-tree.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: lifecycle-release-sbom
@@ -52,8 +52,8 @@ jobs:
           if-no-files-found: error
       - name: Generate and validate the VEX file from security/vex
         run: |
-          node .github/scripts/release-vex.mjs generate --sbom sbom.cdx.json --statements security/vex --output vex.cdx.json
-          node .github/scripts/release-vex.mjs check vex.cdx.json --sbom sbom.cdx.json --statements security/vex
+          node .github/scripts/release-vex.ts generate --sbom sbom.cdx.json --statements security/vex --output vex.cdx.json
+          node .github/scripts/release-vex.ts check vex.cdx.json --sbom sbom.cdx.json --statements security/vex
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
         if: ${{ !inputs.dry_run }}
       - name: Sign and verify the SBOM (keyless)

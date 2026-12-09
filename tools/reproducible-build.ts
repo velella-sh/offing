@@ -14,7 +14,7 @@
 //
 // `--record` is the other half of the check: it packs the tree the caller already built and
 // writes a small JSON record with the tarball hash. CI runs it on Linux, Windows, and macOS and
-// `tools/compare-build-hashes.mjs` fails unless every runner packed the same bytes. Two builds on
+// `tools/compare-build-hashes.ts` fails unless every runner packed the same bytes. Two builds on
 // one machine cannot catch a host-dependent step; another runner can.
 //
 // The release workflow runs the local check on every release and the PR and merge-queue lanes run
@@ -46,7 +46,7 @@ export interface ReproducibleBuildResult {
   hashes: readonly string[];
 }
 
-/** One runner's packed tarball, written by `--record` and compared by `tools/compare-build-hashes.mjs`. */
+/** One runner's packed tarball, written by `--record` and compared by `tools/compare-build-hashes.ts`. */
 export interface BuildHashRecord {
   /** Where the build ran, for the comparison message. CI passes the runner's OS. */
   label: string;

@@ -34,7 +34,7 @@ Hosting is also undecided in #1641. Until that lands, run this as a small Node p
 From the repository root after `npm run build`:
 
 ```bash
-node integrations/github-app/server.mjs
+node integrations/github-app/server.ts
 ```
 
 `POST /webhook` accepts GitHub deliveries. `GET /healthz` returns `ok`.
@@ -45,7 +45,7 @@ Proves the install path without calling GitHub:
 
 ```bash
 npm run build --silent
-node integrations/github-app/replay.mjs
+node integrations/github-app/replay.ts
 ```
 
 The replay signs [`fixtures/installation.created.json`](fixtures/installation.created.json), drives the handler against an in-memory GitHub stand-in, and prints the pull request that would open (branch `offing/onboarding`, workflow + config files).

@@ -123,8 +123,8 @@ end_of_record
   assert.match(merged, /^BRH:2$/m);
 });
 
-test("run-tests.mjs re-exports the sharding helpers", async () => {
-  const exported = await import(pathToFileURL(resolve("tools/run-tests.mjs")).href);
+test("run-tests.ts re-exports the sharding helpers", async () => {
+  const exported = await import(pathToFileURL(resolve("tools/run-tests.ts")).href);
   assert.equal(typeof exported.parseShardEnv, "function");
   assert.equal(typeof exported.mergeLcovReports, "function");
   assert.equal(typeof exported.selectShardFiles, "function");

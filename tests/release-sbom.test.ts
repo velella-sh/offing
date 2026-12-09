@@ -65,7 +65,7 @@ interface Workflow {
   jobs: Record<string, Job>;
 }
 
-const scriptPath = resolve(".github/scripts/release-sbom.mjs");
+const scriptPath = resolve(".github/scripts/release-sbom.ts");
 const script = (await import(pathToFileURL(scriptPath).href)) as {
   SPEC_VERSION: string;
   purlFor(name: string, version: string): string;
@@ -286,7 +286,7 @@ test("the release workflow attaches a signed SBOM after the binaries create the 
 
   const steps = job.steps ?? [];
   const generate = steps.findIndex((step) => step.run?.includes("npm ls --omit=dev --all --json"));
-  const validate = steps.findIndex((step) => step.run?.includes("release-sbom.mjs check sbom.cdx.json"));
+  const validate = steps.findIndex((step) => step.run?.includes("release-sbom.ts check sbom.cdx.json"));
   const sign = steps.findIndex((step) => step.run?.includes("cosign sign-blob"));
   const verify = steps.findIndex((step) => step.run?.includes("cosign verify-blob"));
   const upload = steps.findIndex((step) => step.run?.includes("gh release upload"));
@@ -300,7 +300,7 @@ test("the release workflow attaches a signed SBOM after the binaries create the 
   );
   assert.match(
     steps[generate]!.run ?? "",
-    /npm ls --omit=dev --all --json > npm-tree\.json[\s\S]*release-sbom\.mjs generate/,
+    /npm ls --omit=dev --all --json > npm-tree\.json[\s\S]*release-sbom\.ts generate/,
   );
   assert.match(steps[validate]!.run ?? "", /--tree npm-tree\.json/);
 

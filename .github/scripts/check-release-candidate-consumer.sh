@@ -39,6 +39,6 @@ expected_version=$(node -p "require('./package.json').version")
 test "$("$bin" --version)" = "$expected_version"
 mkdir "$scratch/fixture"
 cp tests/fixtures/smoke/package.json.fixture "$scratch/fixture/package.json"
-node .github/scripts/smoke.mjs "$scratch/fixture" -- "$bin"
+node .github/scripts/smoke.ts "$scratch/fixture" -- "$bin"
 printf 'Verified @velella/offing@%s from %s\n' "$expected_version" "$(git rev-parse HEAD)"
 sha256sum -- "$tarball"

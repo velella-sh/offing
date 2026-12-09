@@ -68,7 +68,7 @@ jobs:
           tags="$(git tag --points-at "$release_sha")"
           version="$(git show "$release_sha:package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
           echo "release-sha=$release_sha" >> "$GITHUB_OUTPUT"
-          node .github/scripts/major-tag.mjs select --tags "$tags" --package-version "$version" >> "$GITHUB_OUTPUT"
+          node .github/scripts/major-tag.ts select --tags "$tags" --package-version "$version" >> "$GITHUB_OUTPUT"
       - name: Check the major tag only moves forward
         id: direction
         if: steps.release.outputs.move == 'true'
@@ -84,7 +84,7 @@ jobs:
             current_tags="$(git tag --points-at "$old_commit")"
           fi
           echo "old-target=$old_target" >> "$GITHUB_OUTPUT"
-          node .github/scripts/major-tag.mjs direction --major "$MAJOR_TAG" --release "$RELEASE_TAG" --current-tags "$current_tags" >> "$GITHUB_OUTPUT"
+          node .github/scripts/major-tag.ts direction --major "$MAJOR_TAG" --release "$RELEASE_TAG" --current-tags "$current_tags" >> "$GITHUB_OUTPUT"
       - name: Say what would happen (dry run)
         if: env.DRY_RUN == 'true'
         env:

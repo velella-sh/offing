@@ -45,7 +45,7 @@ test("a binary is built for every supported platform", async () => {
 
 test("every binary is smoke-tested before it is uploaded", () => {
   const names = binary.steps!.map((step) => step.run ?? step.uses ?? "");
-  const smoke = names.findIndex((text) => text.includes("smoke.mjs"));
+  const smoke = names.findIndex((text) => text.includes("smoke.ts"));
   const upload = names.findIndex((text) => text.startsWith("actions/upload-artifact@"));
   assert.ok(smoke !== -1 && upload > smoke);
   assert.ok(

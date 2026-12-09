@@ -71,7 +71,7 @@ jobs:
       - name: Compare with the baseline
         run: |
           set -euo pipefail
-          node tools/open-alerts-gate.mjs \
+          node tools/open-alerts-gate.ts \
             --code-scanning "$RUNNER_TEMP/code-scanning.json" \
             --dependabot "$RUNNER_TEMP/dependabot.json" \
             --baseline tools/open-alerts-baseline.json | tee -a "$GITHUB_STEP_SUMMARY"

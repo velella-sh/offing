@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 import { parse } from "yaml";
 
-const scriptPath = resolve(".github/scripts/major-tag.mjs");
+const scriptPath = resolve(".github/scripts/major-tag.ts");
 const script = (await import(pathToFileURL(scriptPath).href)) as {
   parseStableTag(tag: string): { major: number; minor: number; patch: number } | null;
   compareStableTags(left: string, right: string): number;
@@ -135,8 +135,8 @@ test("the workflow uses the script, keeps write access to the major-tag job, and
   assert.match(push.run ?? "", /verify-tag[\s\S]+push origin/);
   assert.match(push.run ?? "", /--force-with-lease/);
   const text = steps.map((step) => step.run ?? "").join("\n");
-  assert.match(text, /major-tag\.mjs select/);
-  assert.match(text, /major-tag\.mjs direction/);
+  assert.match(text, /major-tag\.ts select/);
+  assert.match(text, /major-tag\.ts direction/);
   assert.doesNotMatch(text, /sort -V/, "version ordering is done by the tested script, not by shell");
   const checkout = steps.find((step) => step.uses?.startsWith("actions/checkout"));
   assert.ok(checkout, "the job checks out the repository");

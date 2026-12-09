@@ -87,7 +87,7 @@ Do not raise it to make a single change pass.
 - Dogfood the Action against this repository's baseline on that same job.
 - Pack the npm tarball on Linux and on the cross-OS runner and compare the hashes in `ci-ok`, so a
   build step that depends on the host — a path, a line ending, a file-ordering difference — fails
-  before merge (`record:reproducible`, [`compare-build-hashes.mjs`](../tools/compare-build-hashes.mjs)).
+  before merge (`record:reproducible`, [`compare-build-hashes.ts`](../tools/compare-build-hashes.ts)).
 - Decision-record presence when `schemas/`, `src/sdk.ts`, or `src/mcp.ts` change
   ([`decisions.yml`](../.github/workflows/decisions.yml)).
 - Rule fixtures when they change or `@velella/ebb` moves to another version ([`rules.yml`](../.github/workflows/rules.yml)).
@@ -271,7 +271,7 @@ as direction, not a service-level figure.
 **Symptom.** The `npm run check` step ends with a line naming the failed pipeline step, for example:
 
 ```
-test: node tools/run-tests.mjs exited 1
+test: node tools/run-tests.ts exited 1
 ```
 
 Above it, the failing test file and assertion. The Linux `check` job runs as two time-balanced
@@ -294,14 +294,14 @@ quarantining, or loosening is not a fix an author may make to get a merge.
 Failed once, then passed on a single retry:
 ```
 
-**Cause.** [`tools/run-tests.mjs`](../tools/run-tests.mjs) re-runs a failed test file once in CI and
+**Cause.** [`tools/run-tests.ts`](../tools/run-tests.ts) re-runs a failed test file once in CI and
 reports single-retry passes as flaky. Flakiness is real signal, not noise to swallow.
 
 **Fix.** Open an issue naming the file, reproduce with the same command under load, and fix the
 test. The weekly `ci-health` run lists what has been flaky this week
-(`node tools/run-tests.mjs --list-weekly-flaky`). Only an open issue buys a test a quarantine
+(`node tools/run-tests.ts --list-weekly-flaky`). Only an open issue buys a test a quarantine
 entry in [`tests/quarantine.json`](../tests/quarantine.json); quarantined files are skipped on
-`pull_request`/`merge_group` and still run nightly via `node tools/run-tests.mjs --quarantine-only`.
+`pull_request`/`merge_group` and still run nightly via `node tools/run-tests.ts --quarantine-only`.
 Details: [TESTING.md — Quarantine and flaky tests](TESTING.md#quarantine-and-flaky-tests).
 
 ### Red on Windows only (`check (windows-latest, node 24)`)
@@ -331,7 +331,7 @@ requests must meet the same floors as `main`.
 
 **Cause.** New or changed `src/` code the suite does not exercise. Coverage is collected once, in
 the unsharded `coverage` job (`OFFING_CHECK_COVERAGE=1`), so the report you are judged by is the
-one from `node tools/run-tests.mjs` with coverage on.
+one from `node tools/run-tests.ts` with coverage on.
 
 **Fix.** Add tests for the uncovered paths; reproduce with `npm run test:coverage`. Lowering a floor
 in `package.json` is not an author-side fix — floors are a repo-wide decision for maintainers, in a

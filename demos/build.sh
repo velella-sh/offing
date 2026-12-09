@@ -60,7 +60,7 @@ render_guard_agent() {
   # The amd64 VHS 0.12.1 image also pins Chromium, ttyd, fonts and FFmpeg.
   local renderer='ghcr.io/charmbracelet/vhs@sha256:3afed459e6d7860f6bb8b9a22ae29d5927d628dac6e30f32a250113406a348b9'
   mkdir "$output_dir"
-  node demos/guard-agent.mjs "$OFFING_CLI" "$output_dir" "$agent_replay_mode"
+  node demos/guard-agent.ts "$OFFING_CLI" "$output_dir" "$agent_replay_mode"
   cp demos/guard-agent.tape docs/demos/guard-agent.srt "$output_dir/"
 
   # Record the three terminal states, then give each still frame a fixed length.

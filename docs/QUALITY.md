@@ -217,7 +217,7 @@ mutation score as the ratio of mutants the tests detect.
 
 **Enforced by.**
 
-- `npm run check`: the command registry (`generate-commands-index.mjs --check`) and the docs tests.
+- `npm run check`: the command registry (`generate-commands-index.ts --check`) and the docs tests.
 - `ci.yml`, Linux Node 24: `check:reference`, `check:og-images`, `check:answer-pages`, `check:llms`,
   `check:data-api`, and `check:dashboard`. Reference, Open Graph, and answer checks fail on drift from
   their source; `check:llms`, `check:data-api`, and `check:dashboard` fail when the sources would not

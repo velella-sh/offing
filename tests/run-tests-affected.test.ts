@@ -8,7 +8,7 @@ import { parse as parseYaml } from "yaml";
 
 // The runner is JavaScript with no type declarations; the dynamic import keeps its exports untyped,
 // as tests/run-tests-sharding.test.ts already does for the sharding helpers.
-const runner = await import(pathToFileURL(resolve("tools/run-tests.mjs")).href);
+const runner = await import(pathToFileURL(resolve("tools/run-tests.ts")).href);
 const ENV = runner.AFFECTED_FILES_ENV;
 
 const roots: string[] = [];

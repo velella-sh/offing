@@ -12,7 +12,7 @@ after(async () => {
   await Promise.all(fixtureRoots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
-const script = resolve(".github/scripts/smoke.mjs");
+const script = resolve(".github/scripts/smoke.ts");
 const fixture = smokeFixture;
 
 function smoke(...command: string[]) {
@@ -54,8 +54,8 @@ test("the publish workflow runs the smoke script on a fresh job after publishing
   const smokeJob = workflow.jobs.smoke;
   assert.equal(smokeJob.needs, undefined, "release.yml runs the whole publish stage first");
   assert.deepEqual(smokeJob.permissions, { contents: "read" });
-  const step = smokeJob.steps.find((item) => item.run?.includes("smoke.mjs"));
-  assert.ok(step, "a step runs smoke.mjs");
+  const step = smokeJob.steps.find((item) => item.run?.includes("smoke.ts"));
+  assert.ok(step, "a step runs smoke.ts");
   assert.match(step.run!, /npx --yes "@velella\/offing@\$version"/);
   assert.match(
     step["working-directory"] ?? "",
