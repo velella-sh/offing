@@ -6,7 +6,7 @@
 // data-age.test executes dist/action/index.js, and ncc would otherwise truncate that file while
 // the test is reading it. The git diff stays after the copy.
 //
-// The suite always runs through tools/run-tests.mjs (quarantine, flaky retry, time-balanced CI
+// The suite always runs through tools/run-tests.ts (quarantine, flaky retry, time-balanced CI
 // shards, and optional coverage). CI records coverage separately from this pipeline and evaluates
 // the thresholds and changed-file coverage against a single LCOV report.
 //
@@ -102,7 +102,7 @@ export const COVERAGE_EXCLUDES: readonly string[] = [
   "dist/action/**",
   "dist/src/usage/vendor/**",
   // CLI entry for the onboarding app; covered by dedicated tests, not the package coverage floor.
-  "integrations/github-app/replay.mjs",
+  "integrations/github-app/replay.ts",
 ];
 
 /** Whether this process should collect coverage, from the environment or an explicit option. */
@@ -272,7 +272,7 @@ export function runCommand(command: string, args: readonly string[]): Promise<vo
 
 /**
  * Copies the staged bundle into place, with the Ebb data it reads beside it: ncc inlines Ebb's code but not the JSON
- * Ebb reads from disk, and the Action runs from a checkout with no node_modules (see tools/copy-ebb-data.mjs).
+ * Ebb reads from disk, and the Action runs from a checkout with no node_modules (see tools/copy-ebb-data.ts).
  */
 export async function publishActionBundle(
   stagingDir: string,
@@ -448,24 +448,24 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
     const steps: DependentStep[] = [
       {
         id: "check:commands",
-        run: () => run(process.execPath, ["tools/generate-commands-index.mjs", "--check"]),
+        run: () => run(process.execPath, ["tools/generate-commands-index.ts", "--check"]),
       },
       {
         id: "check:codemod-registry",
-        run: () => run(process.execPath, ["tools/generate-codemod-registry.mjs", "--check"]),
+        run: () => run(process.execPath, ["tools/generate-codemod-registry.ts", "--check"]),
       },
       {
         id: "build:action",
-        run: () => run(process.execPath, ["tools/build-action.mjs", stagingDir]),
+        run: () => run(process.execPath, ["tools/build-action.ts", stagingDir]),
       },
       {
         id: "test",
-        // Coverage stays in run-tests.mjs so CI can shard by measured time and merge LCOV after.
+        // Coverage stays in run-tests.ts so CI can shard by measured time and merge LCOV after.
         run: async () => {
           const previous = process.env[COVERAGE_ENV];
           if (collectCoverage) process.env[COVERAGE_ENV] = "1";
           try {
-            await run(process.execPath, ["tools/run-tests.mjs"]);
+            await run(process.execPath, ["tools/run-tests.ts"]);
           } finally {
             if (collectCoverage) {
               if (previous === undefined) delete process.env[COVERAGE_ENV];
@@ -517,7 +517,7 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
         after: steps.map(({ id }) => id),
         run: async () => {
           if (options.hookLatency === false) return { reason: "measured by the reference CI job" };
-          await run(process.execPath, ["tools/run-tests.mjs", HOOK_LATENCY_TEST]);
+          await run(process.execPath, ["tools/run-tests.ts", HOOK_LATENCY_TEST]);
         },
       },
     ]);

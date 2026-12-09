@@ -42,13 +42,13 @@ interface Vex {
   [key: string]: unknown;
 }
 
-const script = (await import(pathToFileURL(resolve(".github/scripts/release-vex.mjs")).href)) as {
+const script = (await import(pathToFileURL(resolve(".github/scripts/release-vex.ts")).href)) as {
   statementProblems(statement: unknown): string[];
   readStatements(directory: string): Statement[];
   buildVex(sbom: Sbom, statements: Statement[], serialNumber?: string): Vex;
   vexProblems(document: unknown, sbom: Sbom, statements: Statement[]): string[];
 };
-const sbomScript = (await import(pathToFileURL(resolve(".github/scripts/release-sbom.mjs")).href)) as {
+const sbomScript = (await import(pathToFileURL(resolve(".github/scripts/release-sbom.ts")).href)) as {
   schemaProblems(document: unknown): string[];
 };
 
@@ -154,7 +154,7 @@ test("the release stage validates the VEX file, signs it, and attaches it beside
     jobs: Record<string, { steps: { run?: string; if?: string }[] }>;
   };
   const steps = workflow.jobs.sbom!.steps;
-  const check = steps.findIndex((step) => step.run?.includes("release-vex.mjs check vex.cdx.json"));
+  const check = steps.findIndex((step) => step.run?.includes("release-vex.ts check vex.cdx.json"));
   const sign = steps.findIndex((step) =>
     step.run?.includes("cosign sign-blob --yes --bundle vex.cdx.json.sigstore.json"),
   );

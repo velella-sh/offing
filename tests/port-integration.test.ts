@@ -46,7 +46,7 @@ interface Blueprint {
 }
 
 const execute = promisify(execFile);
-const mapperPath = resolve("integrations/port/map.mjs");
+const mapperPath = resolve("integrations/port/map.ts");
 const mapper = (await import(pathToFileURL(mapperPath).href)) as PortMapper;
 const sample = JSON.parse(
   await readFile(resolve("integrations/port/sample-data/portal-export.json"), "utf8"),
@@ -171,7 +171,7 @@ test("the CLI prints the same payload for the sample and exits 2 without a file"
   await assert.rejects(execute(process.execPath, [mapperPath]), (error: unknown) => {
     const failure = error as { code: number; stderr: string };
     assert.equal(failure.code, 2);
-    assert.match(failure.stderr, /Usage: node integrations\/port\/map\.mjs <offing-portal\.json>/);
+    assert.match(failure.stderr, /Usage: node integrations\/port\/map\.ts <offing-portal\.json>/);
     return true;
   });
 });

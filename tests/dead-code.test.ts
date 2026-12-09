@@ -11,7 +11,7 @@ import { promisify } from "node:util";
 import ts from "typescript";
 import { functionMeasures, TARGETS } from "../tools/check-quality.js";
 
-const checker = fileURLToPath(new URL("../../tools/check-dead-code.mjs", import.meta.url));
+const checker = fileURLToPath(new URL("../../tools/check-dead-code.ts", import.meta.url));
 const exec = promisify(execFile);
 
 async function fixture(t: TestContext, files: Record<string, string>, manifest: object = {}) {

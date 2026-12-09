@@ -142,7 +142,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           # Only the release pull request may edit CHANGELOG.md; everything else adds a fragment under changes/.
           RELEASE: "${{ (startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.merge_group.head_commit.message, 'chore: release')) && '1' || '' }}"
-        run: node tools/check-generated-files.mjs --base "$BASE_SHA" ${RELEASE:+--release}
+        run: node tools/check-generated-files.ts --base "$BASE_SHA" ${RELEASE:+--release}
 
   check:
     # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the two
@@ -208,7 +208,7 @@ jobs:
         # Measure on one reference runner before the CPU-intensive build and test suite.
         run: |
           npm run build --silent
-          node tools/run-tests.mjs dist/tests/agent-hooks-latency.test.js
+          node tools/run-tests.ts dist/tests/agent-hooks-latency.test.js
       - name: npm run check
         # The committed action bundle is verified only for a release; ordinary pull requests would conflict on it.
         env:
@@ -225,7 +225,7 @@ jobs:
           # need the same compiled tests, but repeating lint and the Action build competes for CPU.
           if [[ "$GITHUB_EVENT_NAME" == pull_request && "$OFFING_TEST_SHARD" != 0 && "$OFFING_VERIFY_ACTION_BUNDLE" != 1 ]]; then
             npm run build --silent
-            node tools/run-tests.mjs
+            node tools/run-tests.ts
           else
             npm run check
           fi
@@ -372,7 +372,7 @@ jobs:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
           OFFING_TEST_SHARD_COUNT: "2"
           OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
-        run: node tools/run-tests.mjs
+        run: node tools/run-tests.ts
       - name: Compress the raw coverage ranges
         # The ranges repeat across processes, so compress the shard as one stream.
         run: >-
@@ -410,7 +410,7 @@ jobs:
       - name: Run the suite once with coverage
         env:
           OFFING_CHECK_COVERAGE: "1"
-        run: node tools/run-tests.mjs
+        run: node tools/run-tests.ts
       - &coverage-floors
         name: Enforce coverage floors
         # Reads the lcov.info the suite just wrote. Pull requests meet the same floors as main.
@@ -526,7 +526,7 @@ jobs:
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
           done
-          node tools/replay-v8-coverage.mjs \
+          node tools/replay-v8-coverage.ts \
             "$RUNNER_TEMP/offing-coverage/offing-coverage-0" \
             "$RUNNER_TEMP/offing-coverage/offing-coverage-1"
       - *coverage-floors
@@ -790,6 +790,6 @@ jobs:
       - name: Compare the packed tarball hashes
         # A host-dependent build step shows up here and nowhere else: each record comes from another runner.
         if: needs.check.result == 'success' && needs.check-cross-os.result == 'success'
-        run: node tools/compare-build-hashes.mjs "${{ runner.temp }}/reproducible"
+        run: node tools/compare-build-hashes.ts "${{ runner.temp }}/reproducible"
       - name: Pass when every needed job succeeded or was skipped
         run: echo "Every needed job succeeded or was skipped."

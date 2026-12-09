@@ -64,7 +64,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           mkdir -p "$RUNNER_TEMP/offing-smoke"
           cp "$GITHUB_WORKSPACE/tests/fixtures/smoke/package.json.fixture" "$RUNNER_TEMP/offing-smoke/package.json"
-          node "$GITHUB_WORKSPACE/.github/scripts/smoke.mjs" "$RUNNER_TEMP/offing-smoke" -- npx --yes "@velella/offing@$version"
+          node "$GITHUB_WORKSPACE/.github/scripts/smoke.ts" "$RUNNER_TEMP/offing-smoke" -- npx --yes "@velella/offing@$version"
 
   # The release fails if the npm attestation is missing or does not match the published tarball.
   # npm generates it during trusted publishing on a GitHub-hosted runner, so the builder identity

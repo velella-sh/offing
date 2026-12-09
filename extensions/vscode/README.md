@@ -84,7 +84,7 @@ The unit tests run with Node's built-in test runner and do not need a VS Code wi
 
 ```bash
 npm run build
-node extensions/vscode/scripts/record-fixtures.mjs
+node extensions/vscode/scripts/record-fixtures.ts
 ```
 
 The recorder only normalizes the machine-specific `root` field; findings, locations, severities, and sources are exactly what the CLI printed.

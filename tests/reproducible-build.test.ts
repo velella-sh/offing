@@ -161,7 +161,7 @@ test("CI records the tarball hash on Linux and the cross-OS runner, and ci-ok co
   assert.equal(download.with?.pattern, "reproducible-*");
   assert.equal(download.with?.["merge-multiple"], true);
   assert.ok(
-    steps.some((step) => step.run?.includes("node tools/compare-build-hashes.mjs")),
+    steps.some((step) => step.run?.includes("node tools/compare-build-hashes.ts")),
     "ci-ok does not compare the recorded hashes",
   );
 });

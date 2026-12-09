@@ -226,7 +226,7 @@ test("renderHealthSummary prints the weekly table and names the flake signal", (
   assert.match(summary, /\| Week \| Runs \| p50 \| p90 \| Failure rate \| Cancellation rate \| Reruns \|/);
   assert.match(summary, /\| 2026-W44 \| 3 \| 4m 0s \| 4m 50s \| 33\.3% \| 0\.0% \| 1 \|/);
   assert.match(summary, /\| 2026-W45 \| 2 \| 3m 30s \| 5m 30s \| 0\.0% \| 50\.0% \| 0 \|/);
-  assert.match(summary, /run-tests\.mjs --list-weekly-flaky/);
+  assert.match(summary, /run-tests\.ts --list-weekly-flaky/);
 
   const empty = renderHealthSummary(summarizeHealth({ date: "2026-11-02", workflow: "ci.yml", runs: [], limit: 8 }));
   assert.match(empty, /\| — \| 0 \| — \| — \| 0\.0% \| 0\.0% \| 0 \|/);

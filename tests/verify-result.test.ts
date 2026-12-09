@@ -150,7 +150,7 @@ test("the PR receipt uses an artifact reference above the UTF-8 block limit", ()
 test("branch JSON, saved-scan CLI receipt and the embedded PR document agree", async () => {
   const { stdout } = await execute(
     process.execPath,
-    [".github/scripts/acc-verify-contract.mjs", resolve("dist/src/cli.js")],
+    [".github/scripts/acc-verify-contract.ts", resolve("dist/src/cli.js")],
     { env: { ...process.env, OFFING_DATA_VERSION: "bundled", OFFING_NO_CACHE: "1" } },
   );
   assert.match(stdout, /branch fix, receipt, pull request block and independent comparison agree/);

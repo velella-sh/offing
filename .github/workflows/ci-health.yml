@@ -64,7 +64,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node tools/run-tests.mjs --list-weekly-flaky
+        run: node tools/run-tests.ts --list-weekly-flaky
       - name: Publish weekly CI health numbers
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -98,7 +98,7 @@ jobs:
         # Quarantined files are skipped on pull requests; this nightly job is where they still run.
         env:
           OFFING_RETRY_FLAKY: "0"
-        run: node tools/run-tests.mjs --quarantine-only
+        run: node tools/run-tests.ts --quarantine-only
 
   main-red:
     # workflow_run also fires for pull request runs; the branch filter above narrows the trigger and

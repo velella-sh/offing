@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 import { parse } from "yaml";
 
-const scriptPath = resolve(".github/scripts/release-smoke.mjs");
+const scriptPath = resolve(".github/scripts/release-smoke.ts");
 const script = (await import(pathToFileURL(scriptPath).href)) as {
   summarize(scan: unknown): { findings: string[]; unclassified: string[]; dataVersion: string | null };
   compareScans(built: unknown, published: unknown): { match: boolean; built?: string; published?: string };
@@ -72,6 +72,6 @@ test("the release workflow compares the published package with the build after a
   const commands = job.steps.map((step) => step.run ?? "").join("\n");
   assert.match(commands, /npx --yes "@velella\/offing@\$VERSION" scan/);
   assert.match(commands, /dist\/src\/cli\.js scan/);
-  assert.match(commands, /release-smoke\.mjs/);
+  assert.match(commands, /release-smoke\.ts/);
   assert.equal(job.permissions, undefined, "inherits the read-only workflow permissions");
 });
