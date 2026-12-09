@@ -53,14 +53,14 @@ Then preview the fix without writing anything: `npx --yes @velella/offing fix . 
 
 ## Where it fits
 
-| You want to                              | Run                                                                                                                                                   |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| See what is ending in this repository    | `npx @velella/offing scan .`                                                                                                                          |
-| See what ends in the next twelve months  | `npx @velella/offing forecast .`                                                                                                                      |
-| Check one dependency before you add it   | `npx @velella/offing check pkg:npm/request@2.88.2`                                                                                                    |
-| Stop deprecated code before it is pushed | `npx @velella/offing init --hooks --dry-run` previews the Git hook                                                                                    |
-| Gate every pull request                  | the [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) below                                                                                   |
-| Keep your coding agent honest            | `npx skills add velella-sh/offing` ([Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)) or the [local MCP server](https://velella.sh/offing/MCP/) |
+| You want to                              | Run                                                                                                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| See what is ending in this repository    | `npx @velella/offing scan .`                                                                                                                                                                                  |
+| See what ends in the next twelve months  | `npx @velella/offing forecast .`                                                                                                                                                                              |
+| Check one dependency before you add it   | `npx @velella/offing check pkg:npm/request@2.88.2`                                                                                                                                                            |
+| Stop deprecated code before it is pushed | `npx @velella/offing init --hooks --dry-run` previews the Git hook                                                                                                                                            |
+| Gate every pull request                  | the [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) below                                                                                                                                           |
+| Keep your coding agent honest            | `npx skills add velella-sh/offing` ([Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)) or the [local MCP server](https://velella.sh/offing/MCP/) (also [`llms.txt`](https://velella.sh/offing/llms.txt)) |
 
 Add it to CI:
 
