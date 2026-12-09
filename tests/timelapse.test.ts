@@ -243,3 +243,105 @@ test("CLI rejects bad flags and --json with --svg", async () => {
   assert.equal((await runCli(["timelapse", root, "--from", "nope"])).code, 2);
   assert.equal((await runCli(["timelapse", root, "--json", "--svg", "x.svg"])).code, 2);
 });
+
+test("a key press skips a colored TTY animation straight to the final frame", async () => {
+  const frames: TimelapseFrame[] = [
+    { month: "2026-10", findings: 0, files: [] },
+    { month: "2026-11", findings: 1, files: ["a.js"] },
+    { month: "2026-12", findings: 2, files: ["a.js", "b.js"] },
+  ];
+  const chunks: string[] = [];
+  let press: (() => void) | undefined;
+  let keyDisposed = false;
+  const sleeps: number[] = [];
+  const code = await playTimelapse(frames, {
+    color: true,
+    io: {
+      isTTY: true,
+      write: (text) => {
+        chunks.push(text);
+      },
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        press?.();
+      },
+      onInterrupt: () => () => undefined,
+      onKey: (handler) => {
+        press = handler;
+        return () => {
+          keyDisposed = true;
+        };
+      },
+    },
+  });
+  assert.equal(code, 0);
+  assert.equal(keyDisposed, true);
+  // One pause, then the second frame, then the final frame instead of a second pause.
+  assert.deepEqual(sleeps, [Math.floor(TIMELAPSE_MAX_MS / frames.length)]);
+  const text = chunks.join("");
+  assert.match(text, /Timelapse 2026-10/);
+  assert.match(text, /Timelapse 2026-11/);
+  assert.match(text, /Timelapse 2026-12/);
+  assert.ok(text.includes("\u001b[31m* b.js\u001b[0m"), "an active file is red");
+  assert.ok(text.includes("\u001b[2m  b.js\u001b[0m"), "an inactive file is dim");
+  assert.ok(text.endsWith("\u001b[?25h"), "the cursor is shown again");
+});
+
+test("the default terminal I/O animates on a TTY and a key on stdin skips to the end", async () => {
+  const frames: TimelapseFrame[] = Array.from({ length: 60 }, (_, index) => ({
+    month: `20${String(21 + Math.floor(index / 12))}-${String((index % 12) + 1).padStart(2, "0")}`,
+    findings: index,
+    files: ["package.json"],
+  }));
+  const stdout = process.stdout as { isTTY?: boolean | undefined; write: typeof process.stdout.write };
+  const stdin = process.stdin as { isTTY?: boolean | undefined };
+  const original = { stdoutTTY: stdout.isTTY, stdinTTY: stdin.isTTY, write: stdout.write };
+  const listeners = { sigint: process.listenerCount("SIGINT"), data: process.stdin.listenerCount("data") };
+  const chunks: string[] = [];
+  stdout.isTTY = true;
+  stdin.isTTY = true;
+  stdout.write = ((chunk: unknown, ...rest: unknown[]) => {
+    if (typeof chunk === "string") {
+      chunks.push(chunk);
+      return true;
+    }
+    return (original.write as (...args: unknown[]) => boolean).call(process.stdout, chunk, ...rest);
+  }) as typeof process.stdout.write;
+  try {
+    const play = playTimelapse(frames, { color: false });
+    process.stdin.emit("data", Buffer.from("x"));
+    assert.equal(await play, 0);
+  } finally {
+    stdout.write = original.write;
+    stdout.isTTY = original.stdoutTTY;
+    stdin.isTTY = original.stdinTTY;
+    process.stdin.pause();
+  }
+  const text = chunks.join("");
+  assert.ok(text.startsWith("\u001b[?25l"), "the cursor is hidden first");
+  assert.match(text, /Timelapse 2021-01/);
+  assert.match(text, /Timelapse 2025-12\n/);
+  assert.doesNotMatch(text, /Timelapse 2021-03/, "the skip happens after the first pause");
+  assert.ok(text.endsWith("\u001b[?25h"));
+  assert.equal(process.listenerCount("SIGINT"), listeners.sigint, "the SIGINT handler is removed");
+  assert.equal(process.stdin.listenerCount("data"), listeners.data, "the key handler is removed");
+});
+
+test("--no-animation prints the static text through the default terminal I/O", async () => {
+  const frames: TimelapseFrame[] = [{ month: "2026-12", findings: 1, files: ["a.js"] }];
+  const original = process.stdout.write;
+  const chunks: string[] = [];
+  process.stdout.write = ((chunk: unknown, ...rest: unknown[]) => {
+    if (typeof chunk === "string") {
+      chunks.push(chunk);
+      return true;
+    }
+    return (original as (...args: unknown[]) => boolean).call(process.stdout, chunk, ...rest);
+  }) as typeof process.stdout.write;
+  try {
+    assert.equal(await playTimelapse(frames, { noAnimation: true, color: false }), 0);
+  } finally {
+    process.stdout.write = original;
+  }
+  assert.equal(chunks.join(""), `${renderTimelapseText(frames)}\n`);
+});

@@ -108,10 +108,13 @@ function transitiveMatch(
   vers: string | undefined,
   declared: Map<string, { range: string; section: string }>,
 ): MatchedPackageRule | undefined {
-  const via = shortestDependencyPath(project.graph, declared.keys(), rule.package);
+  // Check the cheap version conditions before walking the lockfile graph: most rules name packages the lockfile never
+  // resolves, and a graph walk per rule per project dominated scans of large monorepos.
   const versions = [...(project.resolved.get(rule.package) ?? [])];
-  if (!via || versions.length === 0) return undefined;
+  if (versions.length === 0) return undefined;
   if (vers && !parseVers(vers).all && !versions.some((version) => versContains(vers, version))) return undefined;
+  const via = shortestDependencyPath(project.graph, declared.keys(), rule.package);
+  if (!via) return undefined;
   const root = required(declared.get(required(via[0], "dependency path")), "direct dependency");
   return { rule, project, range: root.range, section: root.section, via };
 }

@@ -15,7 +15,7 @@ Tests use Node's built-in runner (`node:test`) and `node:assert/strict`; there i
 npm ci
 npm test                                  # build, then every test file
 npm test -- dist/tests/cli.test.js        # one file; the argument goes to tools/run-tests.mjs
-npm run test:coverage                     # coverage floors: 93% lines, 87% branches, 93% functions
+npm run test:coverage                     # coverage floors: 96% lines, 87% branches, 93% functions
 npm run test:fuzz                         # the parser fuzz suite
 npm run test:mutation                     # Stryker on the core engine, version ranges, and reporters
 npm run check                             # build, Action bundle, tests, plugin checks, evals
@@ -308,7 +308,7 @@ CI retries a failed test file once. A file that passes on retry is reported as f
 
 ### Coverage
 
-`npm run test:coverage` enforces 93% lines, 87% branches, and 93% functions (`package.json`). `main` enforces the floors; pull requests diff per-file line coverage against `main` for changed `src/` files. New code comes with tests. Raise a floor when coverage rises; never lower one to make a change pass.
+`npm run test:coverage` enforces 96% lines, 87% branches, and 93% functions (`package.json`). `main` enforces the floors; pull requests diff per-file line coverage against `main` for changed `src/` files. New code comes with tests. Raise a floor when coverage rises; never lower one to make a change pass.
 
 ### Mutation testing
 
