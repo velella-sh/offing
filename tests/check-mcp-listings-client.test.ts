@@ -40,10 +40,11 @@ const respond =
 /** Answers every checked listing with the expected version, or a stale one for the official Registry. */
 function catalogFetcher(registryVersion: string): TextFetcher {
   return async (url) => {
-    if (url.includes("registry.modelcontextprotocol.io")) {
+    const { hostname } = new URL(url);
+    if (hostname === "registry.modelcontextprotocol.io") {
       return { status: 200, text: JSON.stringify({ server: { version: registryVersion } }) };
     }
-    if (url.includes("raw.githubusercontent.com")) return { status: 200, text: `version: ${EXPECTED}\n` };
+    if (hostname === "raw.githubusercontent.com") return { status: 200, text: `version: ${EXPECTED}\n` };
     return { status: 200, text: `<p>offing ${EXPECTED}</p>` };
   };
 }
