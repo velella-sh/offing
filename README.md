@@ -30,20 +30,26 @@ npx --yes @velella/offing scan .
 ```
 
 ```text
-Found 1 lifecycle risk. The most urgent:
+Found 5 lifecycle risks. The most urgent:
   HIGH Unsupported actions/checkout runtime (.github/workflows/ci.yml:9)
+  MEDIUM Node.js 18 is end-of-life (package.json:5)
+  MEDIUM Node.js 19 is end-of-life (package.json:5)
+  …and 2 more below.
 
-HIGH Unsupported actions/checkout runtime
-.github/workflows/ci.yml:9
-Confidence: exact
-actions/checkout@v4: This release predates the action's Node.js 24 runtime.
-GitHub no longer provides Node.js 20 on Actions runners.
-Replacement: actions/checkout@v5 or later
-Deadline: 2026-09-23
-Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/
+HIGH request is deprecated
+package.json:8
+Confidence: range
+request is declared in dependencies as 2.88.2. The package is fully deprecated
+and no new changes are expected.
+Replacement: Native fetch or a maintained HTTP client
+Deadline: 2020-02-11
+Advisories: GHSA-p8p7-x288-28g6
+Usage: src/client.js:1 — import request
+Usage: src/client.js:4 — call request.get
+Source: https://www.npmjs.com/package/request
 ```
 
-Want the calendar view? `npx --yes @velella/offing forecast .` lists what ends in the next twelve months, month by month.
+Then preview the fix without writing anything: `npx --yes @velella/offing fix . --dry-run`. Want the calendar view? `npx --yes @velella/offing forecast .` lists what ends in the next twelve months, month by month.
 
 ## Where it fits
 
