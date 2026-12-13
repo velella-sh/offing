@@ -57,6 +57,7 @@ jobs:
         with:
           name: mizzen-build-profile
           path: docs/.mizzen/build-*.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
       - name: Measure the pages against the budgets
