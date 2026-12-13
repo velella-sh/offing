@@ -1,0 +1,1 @@
+- Fix the container image build by dropping the `COPY web` step, since the standalone `web/` directory was removed when the forecast moved to a Mizzen tool island (`#1289`); the 0.1.2 image failed with `"/web": not found`.
