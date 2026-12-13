@@ -1,1 +1,0 @@
-- Skip the lockfile dependency walk for npm rules whose package the lockfile never resolves, restoring large-monorepo scan times.

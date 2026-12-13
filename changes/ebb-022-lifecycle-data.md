@@ -1,1 +1,0 @@
-- Refresh lifecycle data with Ebb 0.2.2 and preserve managed Kubernetes findings in Terraform scans.

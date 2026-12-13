@@ -53,6 +53,10 @@ test("the historical v2 data reports the same findings as the v1 migration fixtu
   } = result;
   // Node.js runtime finding ids embed the scanned folder's absolute path, so compare with it masked.
   const masked = JSON.parse(JSON.stringify(stable).split(root).join("<root>"));
+  // The fixture bundle has a fixed creation date, so its age warning changes with the calendar; ignore it.
+  masked.diagnostics = masked.diagnostics.filter(
+    (message: string) => !/^The lifecycle data is \d+ days old/u.test(message),
+  );
   const expected = JSON.parse(await readFile(resolve("tests/fixtures/registry-equivalence.expected.json"), "utf8"));
   assert.deepEqual(masked, expected);
   assert.equal(new Set(stable.findings.map((finding) => finding.ruleId)).size, 17);

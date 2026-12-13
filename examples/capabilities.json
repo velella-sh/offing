@@ -4,7 +4,7 @@
   "product": {
     "name": "Offing",
     "package": "@velella/offing",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "compatibility": {
     "node": ">=22",
@@ -451,7 +451,7 @@
       "id": "cli",
       "kind": "cli",
       "status": "supported",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "entryPoints": [
         "offing"
       ],
@@ -470,7 +470,7 @@
       "id": "mcp",
       "kind": "mcp",
       "status": "supported",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "entryPoints": [
         "offing mcp"
       ],
@@ -521,7 +521,7 @@
       "id": "ci.github-actions",
       "kind": "ci",
       "status": "supported",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "entryPoints": [
         "action.yml",
         "offing"
@@ -535,7 +535,7 @@
       "id": "ci.gitlab",
       "kind": "ci",
       "status": "experimental",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "entryPoints": [
         "offing"
       ],

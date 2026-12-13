@@ -13,7 +13,7 @@ On GitLab.com, include the Catalog release. Pin the component to a plain semver 
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.1
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.2
     inputs:
       fail_on_severity: high
 ```

@@ -1,1 +1,0 @@
-- Plan offline dependency swaps from reviewed Ebb successor rules with explicit version ranges, and explain when a manifest cannot be changed safely.

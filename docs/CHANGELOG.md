@@ -9,6 +9,257 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+<a id="v0.1.2"></a>
+
+## 0.1.2 - 2026-12-13 {#v0.1.2}
+
+- Stabilize the Claude Code, Codex, and Cursor edit hooks with host detection, installation reports, safe removal, and a warning when lifecycle data is unavailable.
+- Catch deprecated and removed APIs in snippets and block supported agent writes before they reach disk.
+- Serve the browser forecast through a Mizzen and Lateen `tool-island` page at `/forecast/app/`, removing the standalone `web/forecast/` HTML, CSS, and build pipeline (`#363`, `#729`, `#771`, `#803`, `#832`).
+- Verify recorded Autopilot migrations against their original wave, show live progress, and resume exhausted recordings without resetting the run budget.
+- Preview an Autopilot migration wave, candidate commands and a prompt, or prepare and undo an isolated Git worktree with a versioned phase record. (#366)
+- Add the migration proof v1 format, redacted artifact preparation, and `offing proof verify` for offline Git and log checks.
+- Add `offing fleet` for pinned, bounded GitHub organization and GitLab group scans with resumable caching and rollup reports.
+- Plan pinned migration campaigns from a Fleet recording and read saved campaign state through CLI and MCP.
+- Run approved local campaign replays in bounded batches and retain resumable per-repository verification evidence.
+- Upgrade blocker graphs show the first supporting dependency release when it is available in the installed Ebb compatibility data.
+- Add offline runtime upgrade simulations to forecast and MCP with pinned fleet readiness evidence.
+- Add `offing attest` to bind artifact SHA-256 digests to lifecycle evidence and re-evaluate attested deadlines offline.
+- Add lifecycle release and rollback decisions for repositories, SBOMs, and verified attestations, with an optional release gate for GitHub Actions.
+- Explain when the first forecast has no offline Autopilot fixes and omit an empty preview command.
+- Add a launch readiness report with evidence links, open-issue counts, adoption snapshots, and optional checks against a deployed Pages build.
+- Package import codemods use Ebb’s reviewed successor data and edit only the observed module specifiers.
+- Check Go, Java, and C# source snippets for the lifecycle usage rules in the selected Ebb registry.
+- Export the Fleet v1 schema from the npm package, build the organization scanner from the exact reusable workflow commit, and retain the reusable organization workflow's reports and opt-in owner digests for 14 days.
+- Publish reproducible Offing accuracy by ecosystem and detector maturity, with a separate held-out comparison and per-ecosystem trends.
+- The GitHub Action's diff report now finds deprecated APIs on changed JavaScript, TypeScript and Python lines, locates newly added npm dependencies at their declarations, and records the evidence used to attribute a PR to a coding agent.
+- Include deterministic fix suggestions and migration packets in agent PR reviews, and leave findings already posted inline out of the PR countdown comment.
+- Add optional verified bot attribution and inline lifecycle reviews to GitHub Action diff mode.
+- Add an opt-in Claude Code migration driver to the GitHub Action with scoped edits, approved Docker tests and a single workflow-selected credential.
+- Publish pull request lifecycle forecasts in the GitHub Actions job summary, Offing comment, and calendar artifact.
+- Define the GitHub Action v1 contract, report UTC days to the next deadline, and make JSON artifact uploads opt-in.
+- Add a versioned local Agent Driver contract, deterministic replay, and opt-in Claude Code, Codex, Gemini CLI and Aider drivers with an independent conformance check.
+- Added Agent Guard v1, a shared lifecycle decision for CLI, MCP, and agent hooks, with standalone conformance checks.
+- Replay and rescore captured agent experiments with a pinned private task holdout.
+- Add `offing migrate` to run a local agent against a scoped migration packet and record the result on a reviewable Git branch.
+- Add a least-privilege GitHub Actions template for informational lifecycle reviews of same-repository agent pull requests.
+- Reconcile bot-owned agent review comments on reruns and support informational fork reviews through separate read-only and write jobs.
+- Recalculate Autopilot evaluation rates and medians offline from an explicitly synthetic fixture with verified failure links.
+- Prepare recorded Autopilot edits in an isolated checkout with exact path, budget and secret guards, and record the reason a replay stops.
+- Validate the optional Autopilot settings for budgets, path scope, test commands, driver selection and secret environment names in .offing.json.
+- Show signed Ebb runtime estimates with confidence and date ranges in the browser forecast, including public repository links.
+- Define browser forecast records v1 for dated findings, coverage notices and calendar downloads.
+- Bundle the pinned command-launch dependencies to reduce cold-install registry fetches.
+- Queue campaign board Pages builds from reviewed state artifacts so pending runs can retain their own snapshots.
+- Add `offing campaign-board` to export campaign progress, estimates and a README badge for Mizzen and Lateen.
+- Publish verified campaign branches and proof bundles to approved GitHub and GitLab repositories, reconcile saved requests, refresh host evidence, and track progress in a private GitHub operations issue.
+- Allow campaign branch creation on Windows while keeping Git configuration, hooks, and credentials isolated.
+- Expand offline fix previews for runtime pins, GitHub Actions, Python packaging, and Kubernetes APIs with fixture-tested patches and explicit refusal reasons.
+- Fix Codemod Kit fixture checks on Git for Windows by using an empty temporary Git configuration.
+- Add a fixture-driven codemod kit, a built-in scaffolding command, and `offing codemod test` for testing an external declaration.
+- Validate Offing config with `offing config validate`, `offing doctor`, and the `offing-config` pre-commit hook. Diagnostics include source locations and fixes, with a versioned JSON result for CI.
+- Show the same configured test commands in doctor and Autopilot previews, and use a lockfile-preserving install flag for Yarn Classic.
+- Ship the manual Autopilot and opt-in scheduled Campaign workflow templates with the npm package. (#957, #1015)
+- Default explicitly requested replay and test execution to pinned Docker and verify the guard and proof paths with packaged fixtures.
+- Build the container image without the removed `registry` and `data` directories, so the release publishes it.
+- Add offline container image lineage to the CLI, MCP, and container scan evidence, with opt-in public digest lookups and cross-repository fleet links.
+- Fix Docker builds by including the forecast web sources required by the TypeScript build.
+- Refresh lifecycle data with Ebb 0.2.2 and preserve managed Kubernetes findings in Terraform scans.
+- Resolve Debian and Ubuntu release codenames with Ebb's packaged table in Docker tags and root filesystems.
+- Show Ebb end-of-life estimates and their confidence ranges in matching Forecast horizons.
+- Show the implied base operating system for reviewed official container images in lineage reports, with exact-tag and digest evidence from Ebb.
+- Use Ebb for package lifecycle checks and SBOM enrichment, including release-line deadlines when available.
+- Use the Ebb Lifecycle Format in `offing sbom enrich`, including for historical data pins, and preserve advisory predictions already in the input.
+- Continue to verify and use older signed lifecycle data bundles after upgrading to Ebb 0.2.1. (#1232)
+- Extend Gradle and Android parsing (`libs.versions.toml` `[plugins]` and multi-line tables, `libs.*` catalog resolution, `compileSdk(34)` and legacy `*Version` forms, `gradle-wrapper.properties` and AGP `no-data` reporting, and `mise.toml` Java pins).
+- Keep the first forecast read-only and show how to add agent guard instructions.
+- First run now reports confirmed offline Autopilot codemods in the first wave and gives the exact read-only preview command.
+- Reproduce deterministic fix measurements from pinned repositories with `npm run fix-evals`.
+- Include JUnit failures and standalone test-run records with hash-verifiable logs in isolated fix evaluations.
+- Include verification receipts and artifacts in scheduled fix pull requests, preserve branches with contributor commits, and expose optional labels and PR outputs.
+- Add organization lifecycle forecasts by owner and repository, with portable pinned evidence, shareable SVG cards, owner calendars and Markdown digests.
+- Scan exact public GitHub revisions across owners with a pinned `fleet --repos` file.
+- Apply organization and team lifecycle policy with an offline commit pin and explain where each rule value came from.
+- Add `buckets` to the forecast JSON and to `forecast_repository`: the events grouped by how many months away they are (0-3, 3-6, 6-12, then up to the horizon), the same grouping the terminal report prints.
+- Show forecast weather, dated events by horizon, affected locations, and lifecycle data gaps in the terminal forecast.
+- Forecast coverage gaps for npm dependencies now point to the declaration line in `package.json`.
+- Export repository lifecycle dates as an iCalendar file with `offing forecast --ics [file]`, including all-day events and upcoming reminders.
+- Match published forecast dates to pinned containers and Python runtimes, and distinguish artifact service and runtime retirement when Ebb provides separate rules.
+- Show forecast predictions as tentative iCalendar events and in a labeled SVG lane.
+- Filter repository forecast estimates with `--min-confidence` or hide them with `--no-predicted`.
+- Run public GitHub repository forecasts from shareable browser links with explicit approval, cancellation and per-file results.
+- Use terminal runtime matching in browser forecasts and read npm lockfile v1 and templated requirements files.
+- Expose the browser forecast through the Mizzen tool-island module contract.
+- Export the typed forecast tool module and its records schema for offline consumers.
+- Add a browser lifecycle forecast for npm and Python dependency files and GitHub Actions workflows, with signed Ebb data and local calendar and text exports.
+- Add versioned local stack context through MCP and supported agent session-start hooks.
+- Guard installs across npm, pnpm, Yarn, Bun, pip, and uv with configurable severity and one-time package allowances.
+- Compress the vendored Tree-sitter payloads to reduce the npm download size while bundling the Go, Java and C# grammars.
+- Add opt-in guarded Autopilot waves, budget summaries, and verifiable pull request evidence to the GitHub Action.
+- Speed up unchanged re-scans by reusing results keyed on file fingerprints, detector version, and data version; a warm hit skips content hashing when size and mtime still match.
+- Add named lifecycle policy rules, expiring exceptions, and `offing scan --lookahead` gates.
+- Keep .NET source-only API rules and future Node.js retirement notices from producing unrelated runtime findings. (#1232)
+- Add versioned CycloneDX lifecycle evidence properties and SPDX 3.0.1 annotations to `offing sbom enrich`.
+- Hold every MCP tool answer under 2,000 tokens. A cut answer keeps the most severe findings and ends with a `more` field that counts what is missing and says where to read it; `check_dependency` now answers with the replacement before the status.
+- Exit successfully when the MCP stdio client disconnects.
+- Record npm's indexed dependents count in weekly launch metrics and the readiness report. (#1279)
+- Skip the lockfile dependency walk for npm rules whose package the lockfile never resolves, restoring large-monorepo scan times.
+- Plan offline dependency swaps from reviewed Ebb successor rules with explicit version ranges, and explain when a manifest cannot be changed safely.
+- Run explicitly requested Autopilot tests in the pinned Fix Evals containers and report cases that pass on retry.
+- Show grouped lifecycle deadlines for changed lines in pull request comments and use the same summary on forks.
+- Publish the optional predicted end-of-life evidence contract for Forecast v1.
+- Include Ebb end-of-life predictions in SARIF and enriched SBOMs, and report them as advisory warnings in release gates.
+- Let repository policy opt into Ebb-predicted dates by confidence and label estimates in stack context.
+- Attest redacted migration proofs in GitHub Actions and document how to verify the workflow signature.
+- Reduce the number of files npm unpacks by shipping only TypeScript declarations reachable from public exports.
+- Keep Python requirement, classifier and version specifier parsing responsive on malformed input.
+- Build redacted migration proof from a recorded Autopilot run, including verified test outcomes and log digests.
+- Warn about explicitly labeled end-of-life predictions in release-gate SBOMs and add SARIF output for rollback readiness.
+- Register reviewed npm and PyPI package replacement codemods and document dry-run diffs in `docs/CODEMODS.md`.
+- Check changed Go, Java and C# source lines for deprecated and removed APIs in GitHub Action diff reviews.
+- Define the rollback-readiness CLI flags and validate rollback candidates and the warning window.
+- Include versioned lifecycle evidence in SARIF rules and results and provide a standalone checker for SARIF profile v1.
+- Scan CycloneDX, SPDX, and Syft JSON SBOMs offline from the CLI, GitHub Action, or MCP, with component JSON Pointer locations and the existing report formats.
+- Publish Offing's public JSON schemas at their canonical identifiers and include the previous identifiers as compatibility aliases for one release.
+- Let snippet checks compare Go, Java, and C# lifecycle findings with explicitly supplied project runtime evidence.
+- Promote the Terraform and database detectors to stable.
+- Add `offing doctor --tests` to preview test and build commands for JavaScript, Python, Go, Maven, Gradle, and .NET from local project files.
+- Group runtime upgrade blockers by their locked dependency paths in the CLI and MCP, with Mermaid and SVG output.
+- Verify guarded Autopilot replay turns with pinned container tests and retain local migration evidence.
+- Add a versioned verification result for receipts, branch fixes, MCP, and pull request receipts.
+- Scan runtime declarations in mise and npm devEngines files and Python and pip declarations in Conda environments.
+- Run a local scan and show a short lifecycle forecast when Offing is invoked without a subcommand.
+- Delegate SBOM enrichment to Ebb (#1228). (#1316)
+- Finish agent leaderboard site cards, navigation, and monthly workflow (#383). (#1294)
+- Serve browser forecast as a Mizzen tool island (#363). (#1289)
+- Add reviewed npm and PyPI package replacement codemods (#357). (#1288)
+- Record npm dependents in launch metrics. (#1279)
+- Filter repository forecast predictions. (#1274)
+- Show signed Ebb predictions in browser forecasts. (#1270)
+- Replay private agent benchmark holdouts. (#1264)
+- Score Java, Go, and .NET leaderboard tasks. (#1260)
+- Plan offline package successor manifest swaps. (#1258)
+- Apply labeled predictions in policy and stack context. (#1257)
+- Report declared runtime targets in snippet checks. (#1253)
+- Check Go, Java and C# snippets against Ebb rules. (#1247)
+- Exchange advisory Ebb predictions through SARIF and SBOMs. (#1243)
+- Export forecast predictions in calendars and SVGs. (#1241)
+- Report reviewed base operating systems in lineage. (#1240)
+- Show Ebb predictions in repository forecasts. (#1236)
+- Expose the forecast tool island contract. (#1234)
+- Ship Autopilot and Campaign consumer workflows. (#1218)
+- Read scoped launch documentation evidence. (#1213)
+- Verify released demo inventory and readiness. (#1212)
+- Ship agent review consumer conformance and verify launch links. (#1210)
+- Publish the recorded Campaign Board demo. (#1205)
+- Publish and reconcile approved campaign reviews. (#1200)
+- Align supported forecast files with terminal runtime matching. (#1198)
+- Verify and queue packaged campaign board builds. (#1197)
+- Run forecasts from consented public GitHub links. (#1196)
+- Keep predicted lifecycle dates advisory in release gates. (#1195)
+- Export the versioned forecast tool module. (#1194)
+- Replay and rescore pinned agent benchmark experiments. (#1191)
+- Publish guarded Autopilot waves from the GitHub Action. (#1187)
+- Publish audited fix evaluation results. (#1182)
+- Run approved local migration campaign batches. (#1183)
+- Finish first-minute guidance and gate release timing. (#1178)
+- Enrich upgrade blockers with Ebb runtime support. (#1177)
+- Preview offline Autopilot fixes on first run. (#1153)
+- Run the scoped migration driver from the Action. (#1151)
+- Complete and resume verified Autopilot replays. (#1142)
+- Attest and verify migration proof bundles. (#1140)
+- Verify recorded Autopilot migrations in pinned containers. (#1134)
+- Default approved Autopilot replay and tests to pinned Docker. (#1133)
+- Prepare the offline forecast-island module. (#1131)
+- Run approved tests in pinned containers. (#1129)
+- Vendor and load three local guard language frontends. (#1127)
+- Enforce Autopilot guards in prepared replay workflows. (#1126)
+- Reconcile agent reviews and support isolated fork publication. (#1125)
+- Publish proof from recorded Autopilot runs. (#1124)
+- Bound public GitHub reads for Forecast Link. (#1123)
+- Capture isolated JUnit and test-run evidence. (#1122)
+- Enrich agent lifecycle reviews with deterministic fixes. (#1120)
+- Pin fleet rollout and export its schema. (#1119)
+- Share configured test plans and preserve lockfiles. (#1118)
+- Attribute and review agent-introduced lifecycle findings. (#1117)
+- Report synthetic Autopilot evaluations offline. (#1115)
+- Pin the State of EOL 2027 repository cohort (#458). (#1114)
+- Specify predicted end-of-life evidence in Forecast v1 (#381). (#1112)
+- Report changed-line lifecycle evidence for agent PRs (#384). (#1107)
+- Report launch readiness evidence (#391). (#1108)
+- Verify portable migration proof bundles. (#1103)
+- Share browser forecast records and parsers. (#1104)
+- Supply reviewed freshness context to coding agents (#385). (#1099)
+- Export campaign progress as a Mizzen board. (#1100)
+- Measure cold first forecasts and bound the npm package (#389). (#1089)
+- Plan and inspect pinned migration campaigns. (#1097)
+- Simulate runtime upgrades on repositories and fleet results. (#1095)
+- Prepare and preview Autopilot migration runs (#366). (#1091)
+- Expand lifecycle codemod coverage (#364). (#1087)
+- Add Autopilot safety limits and guarded replay (#372). (#1088)
+- Reproduce deterministic fix evaluation from pinned repositories. (#1086)
+- Gate releases and rollback on lifecycle evidence (#388). (#1085)
+- Preview project test commands and record test evidence (#368). (#1083)
+- Add a fixture-driven codemod kit (#362). (#1082)
+- Attest artifact lifecycle evidence (#387). (#1081)
+- Trace container base image lineage (#380). (#1080)
+- Show pinned fleet deadlines by owner and repository (#374). (#1079)
+- Apply commit-pinned lifecycle policies across fleets (#377). (#1077)
+- Scan pinned repository fleets (#373). (#1075)
+- Publish the opt-in agent driver contract (#367). (#1074)
+- Safeguard scheduled fix pull requests and attach evidence (#358). (#1073)
+- Publish versioned SBOM lifecycle properties (#354). (#1072)
+- Run scoped local agent migrations (#365). (#1070)
+- Enforce forward-looking lifecycle policy gates (#356). (#1071)
+- Visualize runtime upgrade blockers (#378). (#1067)
+- Publish one verification result contract (#361). (#1066)
+- Scan local SBOMs from CLI, MCP, and GitHub Action (#355). (#1064)
+- Publish the reproducible accuracy dashboard (#352). (#1062)
+- Publish Agent Guard v1 protocol (#347). (#1059)
+- Publish stable JSON schema contracts (#344). (#1058)
+- Complete Gradle and Android lifecycle detection (#349). (#1055)
+- Validate Offing configuration before merge. (#1053)
+- Show lifecycle countdowns on changed PR lines. (#1052)
+- Publish and verify the lifecycle SARIF profile. (#1050)
+- Scan version-manager and environment files. (#978)
+- Publish the Offing Action v1 contract. (#903)
+- Return short, actionable answers from the MCP tools. (#330)
+- Run a zero-config first-run forecast. (#319)
+- Guard deprecated APIs before agent file writes. (#314)
+- Guard installs across package managers. (#313)
+- Stabilize agent edit hooks. (#311)
+- Run lifecycle forecasts in the browser. (#310)
+- Publish lifecycle forecasts in pull requests. (#309)
+- Export forecast dates as an iCalendar file. (#308)
+- Ship the terminal forecast report. (#307)
+- Promote terraform and database detectors to stable. (#96)
+- Incremental scans that reuse unchanged results. (#93)
+- Stabilize warm hook latency test and log pinned-dependency dismissals. (#1327)
+- Restore monorepo scan budget, clear the sample-SBOM alert, and raise line coverage to 96%. (#1318)
+- Use Ebb for package lifecycle checks. (#1314)
+- Adopt Ebb 0.2.2 lifecycle data and refresh site tools. (#1309)
+- Read Debian and Ubuntu codenames from Ebb (#746). (#1290)
+- Review changed Java, Go and .NET lifecycle usage. (#1255)
+- Use Ebb successors for compatible package imports. (#1235)
+- Pass matched release lines to repository forecasts. (#1227)
+- Avoid backtracking in Python input parsers. (#1219)
+- Isolate campaign Git on Windows. (#1209)
+- Bind lifecycle attestations to exact release artifacts. (#1184)
+- Stabilize main CI. (#1155)
+- Restore the nightly mutation build and baseline. (#1137)
+- Bound Windows test workers to available CPUs. (#1101)
+- Wait for both badge artifact producers. (#1098)
+- Use the self-repository action in Fix Evals. (#1093)
+- Use portable Git config for codemod conformance. (#1090)
+- Run the agent driver checker example from any directory. (#1076)
+- Run the standalone verify checker on Windows. (#1069)
+- Link to deployed Agent Guard resources. (#1065)
+- Keep the full validation corpus fetchable and cached. (#1054)
+- Include forecast web sources in Docker builds. (#1049)
+- Copy tsconfig.base.json so the image build uses the project compiler options. (#101)
+- Match scoped npm pack tarball in package smoke. (#100)
+- Stop copying registry and data, which no longer exist. (#44)
+
 <a id="v0.1.1"></a>
 
 ## 0.1.1 - 2026-11-12 {#v0.1.1}

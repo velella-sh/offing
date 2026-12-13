@@ -208,12 +208,14 @@ function checkRecordedFleet() {
 
 function checkReadmeQuickstart() {
   const readme = readFileSync(resolve(dirname(realpathSync(bin)), "../../README.md"), "utf8");
-  const block = readme.match(/^## Quickstart[\s\S]*?```bash\n([^`]+)```/m)?.[1];
-  assert.ok(block, "The packed README has a quickstart shell block");
-  const commands: string[][] = [["scan", "."], ["forecast", "."], ["init", "--hooks", "--dry-run"]];
+  const section = readme.match(/^## Try it now\n([\s\S]*?)(?=^## )/m)?.[1];
+  assert.ok(section, "The packed README has a 'Try it now' section");
+  assert.ok(/```bash\n[^`]+```/u.test(section), "The packed README has a quickstart shell block");
+  const commands: string[][] = [["scan", "."], ["fix", ".", "--dry-run"], ["forecast", "."]];
+  const found = [...section.matchAll(/npx --yes @velella\/offing ([^`\n]+)/gu)].map((match) => match[1]?.trim());
   assert.deepEqual(
-    block.trim().split("\n"),
-    commands.map((args) => `npx --yes @velella/offing ${args.join(" ")}`),
+    found,
+    commands.map((args) => args.join(" ")),
     "Unexpected commands in the packed README quickstart",
   );
   const project = join(root, "readme");
@@ -222,10 +224,11 @@ function checkReadmeQuickstart() {
   cpSync(join(project, "package.json.fixture"), manifest);
   assert.equal(spawnSync("git", ["init", "-q", project]).status, 0);
   assert.match(run(project, commands[0] ?? []).stdout, /actions\/checkout/);
-  assert.match(run(project, commands[1] ?? []).stdout, /Forecast from \d{4}-\d{2}-\d{2}/);
-  assert.match(run(project, commands[2] ?? []).stdout, /Would create \.git\/hooks\/pre-push/);
-  assert.equal(existsSync(join(project, ".git/hooks/pre-push")), false);
-  console.log("acc-readme: packed quickstart scanned the fixture, forecast deadlines, and previewed the Git hook");
+  const preview = run(project, commands[1] ?? []).stdout;
+  assert.match(preview, /^\+\+\+ b\/\.github\/workflows\/ci\.yml$/mu);
+  assert.equal(spawnSync("git", ["-C", project, "status", "--porcelain"]).stdout.toString().includes("workflows"), false);
+  assert.match(run(project, commands[2] ?? []).stdout, /Forecast from \d{4}-\d{2}-\d{2}/);
+  console.log("acc-readme: packed quickstart scanned the fixture, previewed the fix without writing, and forecast deadlines");
 }
 
 try {

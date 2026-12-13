@@ -48,7 +48,7 @@ Add the Action to a pull-request workflow:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.1
+- uses: velella-sh/offing@v0.1.2
   with:
     fail-on-severity: high
 ```

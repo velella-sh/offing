@@ -17,7 +17,7 @@ prepare_cli() {
   else
     local version=${OFFING_VERSION:-}
     if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
-      echo 'Set OFFING_VERSION to an exact published version, for example 0.1.1.' >&2
+      echo 'Set OFFING_VERSION to an exact published version, for example 0.1.2.' >&2
       return 2
     fi
     npm install --prefix "$build_dir/installed" --registry https://registry.npmjs.org \
