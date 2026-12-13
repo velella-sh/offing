@@ -1,0 +1,143 @@
+{
+  "repository": "rust-bio/rust-bio",
+  "commit": "1493d647a97ef454aa54a5d5800b1d6d4ef7586b",
+  "ecosystem": "rust",
+  "selection": "targeted",
+  "expected": [
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/release-please.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release-please.yml:40 at the pinned commit: `uses: actions-rs/cargo@v1`. The actions-rs/cargo repository is archived and read-only (https://github.com/actions-rs/cargo)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/rust.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:80 at the pinned commit: `uses: actions-rs/cargo@v1`. The actions-rs/cargo repository is archived and read-only (https://github.com/actions-rs/cargo)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.cargo",
+      "path": ".github/workflows/rust.yml",
+      "line": 104,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:104 at the pinned commit: `uses: actions-rs/cargo@v1`. The actions-rs/cargo repository is archived and read-only (https://github.com/actions-rs/cargo)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/release-please.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release-please.yml:24 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:17 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:33 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:68 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:74 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:95 at the pinned commit: `uses: actions-rs/toolchain@v1`. The actions-rs/toolchain repository is archived and read-only (https://github.com/actions-rs/toolchain)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/release-please.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release-please.yml:20 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/rust-clippy.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust-clippy.yml:29 at the pinned commit: `uses: actions/checkout@v4`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/rust.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:14 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/rust.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:30 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/rust.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:66 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/workflows/rust.yml",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/rust.yml:92 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
+      }
+    }
+  ]
+}

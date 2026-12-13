@@ -38,7 +38,7 @@
       "repositories": 37
     },
     "github-actions": {
-      "findings": 4886,
+      "findings": 4894,
       "repositories": 651
     },
     "go": {
@@ -66,16 +66,16 @@
       "repositories": 50
     },
     "python": {
-      "findings": 1090,
-      "repositories": 234
+      "findings": 1089,
+      "repositories": 233
     },
     "ruby": {
       "findings": 309,
       "repositories": 81
     },
     "rust": {
-      "findings": 139,
-      "repositories": 103
+      "findings": 138,
+      "repositories": 102
     },
     "scala": {
       "findings": 78,
