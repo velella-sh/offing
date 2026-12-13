@@ -338,13 +338,21 @@ test("reports exact release verification and a complete zero adoption snapshot",
   }
 });
 
-test("acc-launch-readiness verifies the published demos and links stale or missing media", async (context) => {
+// The recorded demos move to each new release; these fixtures pin release 0.1.1, so copy the demo files and record that version.
+async function demoRootRecordedAt(context: TestContext, version: string): Promise<string> {
   const demoRoot = await temporary(context);
   const root = resolve(import.meta.dirname, "../..");
   for (const path of ["docs/demos", "docs/assets/demos", "demos"]) {
     await mkdir(join(demoRoot, path), { recursive: true });
     await cp(join(root, path), join(demoRoot, path), { recursive: true });
   }
+  const manifest = join(demoRoot, "docs/demos/manifest.json");
+  await writeFile(manifest, (await readFile(manifest, "utf8")).replace(/"offingVersion": "[^"]+"/u, `"offingVersion": "${version}"`));
+  return demoRoot;
+}
+
+test("acc-launch-readiness verifies the published demos and links stale or missing media", async (context) => {
+  const demoRoot = await demoRootRecordedAt(context, "0.1.1");
   const input = { commit, date: "2026-11-27", milestone: 2, version: "0.1.1", demoRoot };
   const collect = () => collectReadiness(input, releaseFixture(7.8, true, "success"), demoRoot);
   const check = (report: Awaited<ReturnType<typeof collect>>) =>
@@ -420,7 +428,8 @@ test("acc-launch-readiness reports complete, failing and unavailable recorded ev
   context.mock.method(Socket.prototype, "connect", denyNetwork);
   const directory = await siteFixture(context);
   const timing = await temporary(context);
-  const input = { commit, date: "2026-11-28", milestone: 2, version: "0.1.1", site: { directory, run: "123" }, timing };
+  const demoRoot = await demoRootRecordedAt(context, "0.1.1");
+  const input = { commit, date: "2026-11-28", milestone: 2, version: "0.1.1", site: { directory, run: "123" }, timing, demoRoot };
   const snapshot = join(directory, "2026-W48.json");
   await writeFile(
     snapshot,
