@@ -1,0 +1,1 @@
+- Run the npm publish job in a GitHub `npm` environment so each release appears under the repository's Deployments; the npm Trusted Publisher must name the `npm` environment before the next release.

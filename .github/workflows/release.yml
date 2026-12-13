@@ -54,6 +54,7 @@ jobs:
     if: ${{ !cancelled() && needs.first-minute.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: npm # shows the publish under Deployments; the npm Trusted Publisher must name this environment
     permissions:
       contents: read
       id-token: write # the npm trusted-publishing exchange and the provenance attestation; nothing else
@@ -136,7 +137,6 @@ jobs:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
       release_tag: ${{ inputs.release_tag || '' }}
       release_sha: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.sha || '' }}
-
   publish-container:
     needs: [publish-npm]
     if: >-
