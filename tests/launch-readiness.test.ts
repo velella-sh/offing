@@ -347,7 +347,10 @@ async function demoRootRecordedAt(context: TestContext, version: string): Promis
     await cp(join(root, path), join(demoRoot, path), { recursive: true });
   }
   const manifest = join(demoRoot, "docs/demos/manifest.json");
-  await writeFile(manifest, (await readFile(manifest, "utf8")).replace(/"offingVersion": "[^"]+"/u, `"offingVersion": "${version}"`));
+  await writeFile(
+    manifest,
+    (await readFile(manifest, "utf8")).replace(/"offingVersion": "[^"]+"/u, `"offingVersion": "${version}"`),
+  );
   return demoRoot;
 }
 
@@ -429,7 +432,15 @@ test("acc-launch-readiness reports complete, failing and unavailable recorded ev
   const directory = await siteFixture(context);
   const timing = await temporary(context);
   const demoRoot = await demoRootRecordedAt(context, "0.1.1");
-  const input = { commit, date: "2026-11-28", milestone: 2, version: "0.1.1", site: { directory, run: "123" }, timing, demoRoot };
+  const input = {
+    commit,
+    date: "2026-11-28",
+    milestone: 2,
+    version: "0.1.1",
+    site: { directory, run: "123" },
+    timing,
+    demoRoot,
+  };
   const snapshot = join(directory, "2026-W48.json");
   await writeFile(
     snapshot,
