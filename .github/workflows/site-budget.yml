@@ -50,7 +50,15 @@ jobs:
           (cd "$RUNNER_TEMP/site-tools" && npm ci --no-audit --no-fund)
       - name: Build the documentation site
         # Mounted under the site's base path (/offing) so the absolute links resolve on the static server.
-        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out _serve/offing --workers auto'
+        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out _serve/offing --workers auto --diagnose'
+      - name: Keep the Mizzen build profile
+        # --diagnose writes the build report, stage report, and profile (.mizzen/build-profile.json) that name where the build spends its time.
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mizzen-build-profile
+          path: docs/.mizzen/build-*.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Measure the pages against the budgets
         run: npx --yes @lhci/cli@0.15.1 autorun --config=lighthouserc.json
       - name: Report page weight and speed
