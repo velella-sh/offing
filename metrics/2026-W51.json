@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-15",
+  "week": "2026-W51",
+  "github": {
+    "stars": 0,
+    "forks": 0
+  },
+  "npm": {
+    "downloads": 331,
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "dependents": 0
+  },
+  "listings": {
+    "officialRegistry": 1
+  }
+}
