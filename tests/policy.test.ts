@@ -133,6 +133,51 @@ test("lookahead validates a duration, keeps past-due findings, and reports a nam
   }
 });
 
+test("CLI and Action lifecycle gates agree on ended, upcoming and outside-window findings", async (t) => {
+  const root = await repository(t);
+  const cases = [
+    { today: "2027-04-01", flags: ["--fail-on-eol"], failOnEol: true },
+    { today: "2027-04-30", flags: ["--fail-on-eol"], failOnEol: true, rule: "--fail-on-eol" },
+    { today: "2027-05-01", flags: ["--fail-within", "29"], failWithin: 29 },
+    { today: "2027-04-01", flags: ["--fail-within", "28"], failWithin: 28 },
+    { today: "2027-04-01", flags: ["--fail-within", "29"], failWithin: 29, rule: "--fail-within" },
+    {
+      today: "2027-04-30",
+      flags: ["--fail-on-eol", "--fail-within", "0"],
+      failOnEol: true,
+      failWithin: 0,
+      rule: "--fail-on-eol",
+    },
+  ];
+  for (const { today, flags, failOnEol, failWithin, rule } of cases) {
+    const cli = await runCli(["scan", root, "--today", today, "--json", ...flags]);
+    const action = await runGitHubAction({
+      root,
+      today,
+      failOnSeverity: "none",
+      ...(failOnEol === undefined ? {} : { failOnEol }),
+      ...(failWithin === undefined ? {} : { failWithin }),
+      reportPath: join(root, "report.json"),
+    });
+    assert.equal(cli.code, rule ? 1 : 0);
+    assert.equal(action.failed, Boolean(rule));
+    assert.deepEqual((JSON.parse(cli.stdout) as ScanResult).policy, action.result.policy);
+    assert.deepEqual(
+      [...new Set(action.result.policy?.violations.map((violation) => violation.rule))],
+      rule ? [rule] : [],
+    );
+  }
+});
+
+test("scan rejects invalid or repeated --fail-within values", async (t) => {
+  const root = await repository(t);
+  for (const flags of [[], ["-1"], ["2w"], ["3651"], ["1", "--fail-within"], ["1", "--fail-within", "2"]]) {
+    const result = await runCli(["scan", root, "--fail-within", ...flags]);
+    assert.equal(result.code, 2);
+    assert.match(result.stderr, /--fail-within requires one whole number/);
+  }
+});
+
 test("several repository scans apply each config and keep one JSON document", async (t) => {
   const one = await repository(t);
   const two = await repository(t);

@@ -1,0 +1,1 @@
+- Add opt-in `--fail-on-eol` and `--fail-within` scan gates and matching Action inputs, with migration guides for xeol and the Ebb Action.

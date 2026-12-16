@@ -30,7 +30,7 @@ import {
   suggestionComment,
 } from "./github-action.js";
 import { readReleaseGateDays, releaseGateSummary } from "./github-action/release-gate.js";
-import { parseFleetPolicyInput } from "./github-action/inputs.js";
+import { parseFleetPolicyInput, parseLifecycleGateInputs } from "./github-action/inputs.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
 import { preparePullRequestCountdown } from "./github-action/pr-context.js";
@@ -565,6 +565,7 @@ function policyOptionsFor(ctx: RunContext): Pick<RunOptions, "failOnSeverity"> &
   const releaseGateDays = readReleaseGateDays(env["INPUT_RELEASE-GATE-DAYS"]);
   return {
     ...(policy ? { policy } : {}),
+    ...(ctx.proposeBaseline ? {} : parseLifecycleGateInputs(env["INPUT_FAIL-ON-EOL"], env["INPUT_FAIL-WITHIN"])),
     ...(releaseGateDays === undefined ? {} : { releaseGateDays }),
     ...(env["INPUT_BASELINE-WARN-DAYS"] ? { baselineWarnDays: Number(env["INPUT_BASELINE-WARN-DAYS"]) } : {}),
     ...(env["INPUT_ON-EXPIRED"] ? { onExpired: env["INPUT_ON-EXPIRED"] as ExpiredPolicy } : {}),

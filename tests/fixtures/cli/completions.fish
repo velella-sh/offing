@@ -84,6 +84,8 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l today
 complete -c offing -n '__fish_seen_subcommand_from scan' -l write-status
 complete -c offing -n '__fish_seen_subcommand_from scan' -l interactive
 complete -c offing -n '__fish_seen_subcommand_from scan' -l lookahead
+complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-on-eol
+complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-within
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy-online
 complete -c offing -n '__fish_seen_subcommand_from scan' -l all

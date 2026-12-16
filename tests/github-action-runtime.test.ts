@@ -83,6 +83,25 @@ async function runActionFixture(
   return { code, stdout, outputs: await readFile(output, "utf8"), summary: await readFile(summary, "utf8") };
 }
 
+test("Action entry point translates lifecycle gate inputs and rejects malformed input", async () => {
+  const root = await fixtureRepository();
+  await writeFile(join(root, "package.json"), '{"engines":{"node":"18"}}');
+  const inputs = { "INPUT_FAIL-ON-SEVERITY": "none" };
+  const ended = await runActionFixture(root, { ...inputs, "INPUT_FAIL-ON-EOL": "true" });
+  assert.equal(ended.code, 1);
+  assert.match(ended.stdout, /Policy rule --fail-on-eol failed/);
+  const upcoming = await runActionFixture(root, { ...inputs, "INPUT_FAIL-WITHIN": "90" });
+  assert.equal(upcoming.code, 0);
+  for (const [input, message] of [
+    [{ "INPUT_FAIL-WITHIN": "2w" }, /fail-within must be a whole number/],
+    [{ "INPUT_FAIL-ON-EOL": "maybe" }, /fail-on-eol must be true or false/],
+  ] as const) {
+    const invalid = await runActionFixture(root, { ...inputs, ...input });
+    assert.equal(invalid.code, 1);
+    assert.match(invalid.stdout, message);
+  }
+});
+
 test("the standalone v1 conformance runner verifies the failure gate, dated outputs and local SARIF", async () => {
   const root = await fixtureRepository();
   const workflows = join(root, ".github", "workflows");

@@ -7,6 +7,8 @@ description: "A reusable Action that scans the checked-out repository locally, a
 
 Offing's reusable Action scans the checked-out repository locally, emits GitHub annotations for findings, compares against an optional baseline, enforces a severity gate, and writes the versioned JSON result.
 
+Coming from Ebb's deprecated `fail-on` input? See [Migrate the Ebb Action gate](guides/from-ebb-action.md).
+
 ## What it looks like
 
 One comment per pull request, updated in place on every re-run, with the severity counts, the top findings, and their exact location. Each row links to the source the rule cites, so a reviewer can check the claim before changing code.
@@ -75,6 +77,8 @@ Every workflow input is optional. The wrapper preserves the defaults shown below
 | `on-expired` | `resurface` | `resurface` or `fail` after a suppression's `expires` day. |
 | `min-support-days` | empty | Warn on lines whose support ends within this many days. |
 | `fail-on-severity` | `high` | Lowest failing level: `none`, `info`, `low`, `medium`, `high`, or `critical`. |
+| `fail-on-eol` | `false` | Fail on known deadlines on or before the current UTC date. |
+| `fail-within` | empty | Fail on known future deadlines within this many whole days (0–3650, inclusive). |
 | `mode` | `scan` | `scan` or `diff` (diff fetches full history for the base and head SHAs). |
 | `annotations` | empty | `changed`, `all`, or `none`; empty keeps the Action default. |
 | `report-name` | `offing-report` | Artifact name when `upload-report` is true. |
