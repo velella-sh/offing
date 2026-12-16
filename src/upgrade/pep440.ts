@@ -1,3 +1,6 @@
+import { VersError } from "@velella/ebb/vers";
+import { pep440Matches } from "@velella/ebb/vers/pep440";
+
 /** A PEP 440 version, reduced to the parts specifier matching needs. */
 export interface ParsedVersion {
   readonly epoch: number;
@@ -74,13 +77,6 @@ export function compareVersions(left: ParsedVersion, right: ParsedVersion): numb
   );
 }
 
-function releaseHasPrefix(release: readonly number[], prefix: readonly number[]): boolean {
-  for (let index = 0; index < prefix.length; index += 1) {
-    if ((release[index] ?? 0) !== prefix[index]) return false;
-  }
-  return true;
-}
-
 function incrementLast(release: readonly number[]): number[] {
   const copy = release.length === 0 ? [0] : [...release];
   const last = copy.length - 1;
@@ -101,118 +97,24 @@ function tildeUpper(release: readonly number[]): number[] {
   return incrementLast(release.length >= 3 ? release.slice(0, -1) : [...release]);
 }
 
-type Comparator =
-  | { readonly kind: "any" }
-  | { readonly kind: "prefix"; readonly prefix: readonly number[]; readonly negate: boolean }
-  | { readonly kind: "exact"; readonly version: ParsedVersion; readonly negate: boolean }
-  | { readonly kind: "range"; readonly op: "<" | "<=" | ">" | ">="; readonly version: ParsedVersion };
-
-function upperVersion(epoch: number, release: readonly number[]): ParsedVersion {
-  return { epoch, release };
-}
-
-/** One clause shape: the comparators the text after the operator expands to, or undefined when it names none. */
-type ClauseBuilder = (raw: string, op: string) => readonly Comparator[] | undefined;
-
-/** A bounded form expands to the half-open range from the version to the limit its rule computes. */
-function boundedRange(
-  raw: string,
-  upper: (release: readonly number[]) => readonly number[] | undefined,
-): readonly Comparator[] | undefined {
-  const version = parseVersion(raw);
-  if (version === undefined) return undefined;
-  const limit = upper(version.release);
-  if (limit === undefined) return undefined;
-  return [
-    { kind: "range", op: ">=", version },
-    { kind: "range", op: "<", version: upperVersion(version.epoch, limit) },
-  ];
-}
-
-/** `~=1.4` bounds the release its last segment names: drop that segment and bump what remains. */
-function compatibleUpper(release: readonly number[]): readonly number[] | undefined {
-  return release.length < 2 ? undefined : incrementLast(release.slice(0, -1));
-}
-
-/** A single-sided range is its own operator over the version the text names. */
-function rangeComparator(op: "<" | "<=" | ">" | ">="): ClauseBuilder {
-  return (raw) => {
-    const version = parseVersion(raw);
-    return version === undefined ? undefined : [{ kind: "range", op, version }];
-  };
-}
-
-/** A `.*` prefix states a release and nothing else, as PEP 440 requires. */
-function isPlainRelease(version: ParsedVersion): boolean {
-  return (
-    version.pre === undefined && version.post === undefined && version.dev === undefined && version.local === undefined
-  );
-}
-
-/** `==`, `!=`, `===` and a bare version name one release, or a prefix when the text ends in `.*`. */
-const bareComparator: ClauseBuilder = (raw, op) => {
-  const negate = op === "!=";
-  if (raw.endsWith(".*")) {
-    const prefix = parseVersion(raw.slice(0, -2));
-    if (prefix === undefined || !isPlainRelease(prefix)) return undefined;
-    return [{ kind: "prefix", prefix: prefix.release, negate }];
-  }
-  const version = parseVersion(raw);
-  return version === undefined ? undefined : [{ kind: "exact", version, negate }];
-};
-
-/** How each operator reads the text after it. The empty key is a clause written without one. */
-const CLAUSES_BY_OP: Readonly<Record<string, ClauseBuilder>> = {
-  "": bareComparator,
-  "!=": bareComparator,
-  "==": bareComparator,
-  "===": bareComparator,
-  "<": rangeComparator("<"),
-  "<=": rangeComparator("<="),
-  ">": rangeComparator(">"),
-  ">=": rangeComparator(">="),
-  "^": (raw) => boundedRange(raw, caretUpper),
-  "~": (raw) => boundedRange(raw, tildeUpper),
-  "~=": (raw) => boundedRange(raw, compatibleUpper),
-};
-
 const OPERATOR = /^(===|==|!=|>=|<=|~=|>|<|\^|~)/;
 
-function parseClause(text: string): readonly Comparator[] | undefined {
+/** Normalize Poetry syntax; Ebb owns interpretation of the resulting PEP 440 clauses. */
+function normalizeClause(text: string): string | undefined {
   const clause = text.trim();
-  const op = OPERATOR.exec(clause)?.[0] ?? "";
-  const raw = clause.slice(op.length).trim();
+  const operator = OPERATOR.exec(clause)?.[0] ?? "";
+  const raw = clause.slice(operator.length).trim();
   if (!raw) return undefined;
-  if (raw === "*") return op === "" || op === "==" ? [{ kind: "any" }] : undefined;
-  return CLAUSES_BY_OP[op]?.(raw, op);
+  if (raw === "*" && (operator === "" || operator === "==")) return "";
+  if (operator !== "^" && operator !== "~") return `${operator || "=="}${raw}`;
+  const version = parseVersion(raw);
+  if (version === undefined) return undefined;
+  const upper = operator === "^" ? caretUpper(version.release) : tildeUpper(version.release);
+  const epoch = version.epoch === 0 ? "" : `${version.epoch}!`;
+  return `>=${raw},<${epoch}${upper.join(".")}`;
 }
 
-function matchesComparator(comparator: Comparator, version: ParsedVersion): boolean {
-  if (comparator.kind === "any") return true;
-  if (comparator.kind === "prefix") {
-    const matches = releaseHasPrefix(version.release, comparator.prefix);
-    return comparator.negate ? !matches : matches;
-  }
-  if (comparator.kind === "exact") {
-    const same =
-      compareVersions(version, comparator.version) === 0 &&
-      (comparator.version.local === undefined || comparator.version.local === version.local);
-    return comparator.negate ? !same : same;
-  }
-  const comparison = compareVersions(version, comparator.version);
-  switch (comparator.op) {
-    case "<":
-      return comparison < 0;
-    case "<=":
-      return comparison <= 0;
-    case ">":
-      return comparison > 0;
-    case ">=":
-      return comparison >= 0;
-  }
-}
-
-function matchesAll(text: string, version: ParsedVersion): boolean | undefined {
+function matchesAll(text: string, version: string): boolean | undefined {
   // Poetry writes AND sets with commas, and also accepts whitespace between comparators.
   const parts = text.split(",").flatMap((part) =>
     part
@@ -222,16 +124,14 @@ function matchesAll(text: string, version: ParsedVersion): boolean | undefined {
       )
       .split(","),
   );
-  if (parts.length === 0) return undefined;
-  for (const part of parts) {
-    if (!part.trim()) return undefined;
-    const comparators = parseClause(part);
-    if (!comparators) return undefined;
-    for (const comparator of comparators) {
-      if (!matchesComparator(comparator, version)) return false;
-    }
+  const clauses = parts.map(normalizeClause);
+  if (clauses.some((clause) => clause === undefined)) return undefined;
+  try {
+    return pep440Matches(version, clauses.filter(Boolean).join(","));
+  } catch (error) {
+    if (error instanceof VersError) return undefined;
+    throw error;
   }
-  return true;
 }
 
 /**
@@ -242,13 +142,12 @@ function matchesAll(text: string, version: ParsedVersion): boolean | undefined {
 export function matchesSpecifier(specifier: string, versionText: string): boolean | undefined {
   const trimmed = specifier.trim();
   if (!trimmed) return undefined;
-  const version = parseVersion(versionText);
-  if (!version) return undefined;
+  if (!parseVersion(versionText)) return undefined;
   const alternatives = trimmed.split("||");
   if (alternatives.some((alternative) => !alternative.trim())) return undefined;
   let unknown = false;
   for (const alternative of alternatives) {
-    const matches = matchesAll(alternative.trim(), version);
+    const matches = matchesAll(alternative.trim(), versionText);
     if (matches === undefined) unknown = true;
     else if (matches) return true;
   }
