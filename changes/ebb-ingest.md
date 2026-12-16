@@ -1,0 +1,1 @@
+- Read SBOMs and installed lifecycle declarations through Ebb, support SPDX 3.0 JSON-LD scans, and write Ebb SBOM predictions.

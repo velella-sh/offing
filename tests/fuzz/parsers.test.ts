@@ -7,7 +7,7 @@ import { after, test } from "node:test";
 
 import fc from "fast-check";
 
-import { parseCleDocument } from "../../src/cle-ingest.js";
+import { matchingCleEvents } from "../../src/cle-ingest.js";
 import { NpmDetector } from "../../src/detectors/npm/index.js";
 import { PythonDetector } from "../../src/detectors/python/index.js";
 import { parseTf } from "../../src/detectors/serverless/parse-tf.js";
@@ -263,15 +263,15 @@ test("parseTf terminates on `<<` that does not start a heredoc", () => {
   assert.deepEqual(parseTf("<<1"), []);
 });
 
-test("parseCleDocument tolerates hostile input", { timeout: TEST_TIMEOUT_MS }, () => {
+test("CLE matching tolerates hostile input", { timeout: TEST_TIMEOUT_MS }, () => {
   fc.assert(
     fc.property(fc.jsonValue({ maxDepth: 5 }), (document) => {
       const started = performance.now();
       try {
-        parseCleDocument(document);
+        matchingCleEvents(document, "pkg:npm/example", "1.0.0", "2026-01-01");
       } finally {
         const elapsed = performance.now() - started;
-        assert.ok(elapsed <= SINGLE_RUN_BUDGET_MS, `parseCleDocument spent ${Math.round(elapsed)}ms on one input`);
+        assert.ok(elapsed <= SINGLE_RUN_BUDGET_MS, `CLE matching spent ${Math.round(elapsed)}ms on one input`);
       }
     }),
     { numRuns: RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },

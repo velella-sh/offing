@@ -34,6 +34,32 @@ test("acc-sbom-scan: CycloneDX file and SPDX stdin report component JSON Pointer
   assert.equal(repo.unclassified?.references[0]?.location.jsonPointer, "/packages/1");
 });
 
+test("SPDX 3 locations survive JSON-LD graph entries and external PURL identifiers", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-spdx3-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const path = join(root, "spdx3.json");
+  await writeFile(
+    path,
+    JSON.stringify({
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        { type: "SpdxDocument", name: "fixture" },
+        {
+          type: "software_Package",
+          name: "request",
+          software_packageVersion: "2.88.2",
+          externalIdentifier: { externalIdentifierType: "packageUrl", identifier: "pkg:npm/request" },
+        },
+        { type: "software_Package", name: "no identity" },
+      ],
+    }),
+  );
+  const result = await scanSbomFile(path, root);
+  assert.equal(result.findings[0]?.ruleId, findingRule);
+  assert.deepEqual(result.findings[0]?.location, { path: "spdx3.json", jsonPointer: "/@graph/1" });
+  assert.equal(result.unclassified?.references[0]?.location.jsonPointer, "/@graph/2");
+});
+
 test("Syft honors explicit PURL versions, skips missing PURLs, and preserves offline provenance", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "offing-syft-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));

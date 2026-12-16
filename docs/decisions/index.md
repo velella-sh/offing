@@ -129,3 +129,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0098](0098-check-snippet-runtime-target.md) | Report declared runtime targets in snippet checks | Compare explicit project evidence with Ebb rules while preserving snippet isolation. |
 | [0107](0107-policy-and-stack-predictions.md) | Use labeled predictions in policy and stack context | Keep modeled dates distinct and gate them only by explicit confidence. |
 | [0109](0109-ebb-sbom-enrichment.md) | Use the Ebb Lifecycle Format for SBOM enrichment | Keep the Offing command and data pins while delegating SBOM output to Ebb. |
+| [0110](0110-ebb-input-readers.md) | Read SBOMs and installed lifecycle declarations with Ebb | Add SPDX 3.0 and local OpenEoX inputs, preserve CLE findings and migrate SBOM predictions. |
