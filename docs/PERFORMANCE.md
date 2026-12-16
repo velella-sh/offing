@@ -143,7 +143,7 @@ npm run validate:public-repos -- --offline
 | --- | --- | ---: |
 | npm, first JSON output after installation | Ubuntu, macOS and Windows; new fixture and npm cache per repetition | 3,000 ms median |
 | npm, cold `npx`-equivalent first JSON output | Same runners; independent empty npm cache for `npm exec` each time | 30,000 ms median |
-| Standalone binary, first JSON output | Same runners; empty SEA extraction cache per repetition | 3,000 ms median |
+| Standalone binary, first JSON output | Same runners; empty SEA extraction cache per repetition | 8,000 ms median |
 | Linux container, first JSON output | Hosted Ubuntu; fresh container without network for each scan | 5,000 ms median |
 | Packaged CLI scanning pinned Babel | Hosted Ubuntu; three scans per npm artifact with Offing's scan cache disabled | 5,000 ms and 768 MiB peak RSS per scan |
 

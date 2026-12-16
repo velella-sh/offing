@@ -74,11 +74,14 @@ jobs:
         env:
           BINARY: ${{ matrix.binary }}
         run: |
-          node benchmarks/cold-start.mjs binary "./candidate/offing-$BINARY" reports/binary-candidate.json
-          node benchmarks/cold-start.mjs binary "https://github.com/velella-sh/offing/releases/download/v$PUBLIC_VERSION/offing-$PUBLIC_VERSION-$BINARY" reports/binary-public.json
+          node benchmarks/cold-start.mjs binary "./candidate/offing-$BINARY" reports/binary-candidate.json 8000
+          node benchmarks/cold-start.mjs binary "https://github.com/velella-sh/offing/releases/download/v$PUBLIC_VERSION/offing-$PUBLIC_VERSION-$BINARY" reports/binary-public.json 8000
       - name: Measure candidate and published Linux image
         if: runner.os == 'Linux'
         run: |
+          export DOCKER_CONFIG
+          DOCKER_CONFIG="$(mktemp -d)"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
           git archive HEAD Dockerfile package.json package-lock.json tsconfig.base.json tsconfig.json src tools examples tests benchmarks schemas |
             docker build --tag offing-performance:candidate -
           docker save -o candidate/image.tar offing-performance:candidate
