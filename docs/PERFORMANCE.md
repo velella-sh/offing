@@ -134,3 +134,30 @@ npm run validate:public-repos -- --offline
 - Corpus harness and pins: [`benchmarks/public-repositories.ts`](../benchmarks/public-repositories.ts), [`benchmarks/public-repositories/`](../benchmarks/public-repositories/)
 - Methodology and ceilings: [Benchmarks](BENCHMARKS.md)
 - Accuracy record: [Validation](VALIDATION.md), [Validation corpus](validation/corpus.md)
+
+## Release cold-start matrix
+
+[Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. Until publication, the workflow's public baseline is 0.1.2.
+
+| Metric | Runner and cache conditions | Ceiling |
+| --- | --- | ---: |
+| npm, first JSON output after installation | Ubuntu, macOS and Windows; new fixture and npm cache per repetition | 3,000 ms median |
+| npm, cold `npx`-equivalent first JSON output | Same runners; independent empty npm cache for `npm exec` each time | 30,000 ms median |
+| Standalone binary, first JSON output | Same runners; empty SEA extraction cache per repetition | 3,000 ms median |
+| Linux container, first JSON output | Hosted Ubuntu; fresh container without network for each scan | 5,000 ms median |
+| Packaged CLI scanning pinned Babel | Hosted Ubuntu; three scans per npm artifact with Offing's scan cache disabled | 5,000 ms and 768 MiB peak RSS per scan |
+
+`npm pack` measures acquiring the main tarball; `npm install` measures extraction and dependency resolution, including any dependency downloads. Candidate tarball acquisition is local. For standalone binaries, the public download and the copy/permission step are distinct. Docker reports `pull` (transfer and layer unpack together) or local `load`, then container creation and first output separately. Each Docker sample removes its image after use; for a fully cold comparison start with a fresh engine without shared layers. For macOS or Windows with Docker Desktop in Linux-container mode, run the same probe locally and identify the engine architecture in the evidence. GitHub-hosted macOS and Windows jobs do not provision a Linux Docker engine.
+
+The download and install samples include network variance. Compare the raw samples along with the median; do not compare local candidate acquisition times to public network download times as though they represented the same phase. Scan budgets reuse the fixture, synthetic monorepo and pinned Babel checks from `ci.yml` and apply on merge-queue runs and pushes to `main`. CI also forces both budget violations on the synthetic fixture and checks that both are reported with a failing exit status.
+
+```bash
+node benchmarks/cold-start.mjs npm @velella/offing@0.1.2 npm-public.json
+node benchmarks/cold-start.mjs npm ./candidate.tgz npm-candidate.json
+node benchmarks/cold-start.mjs binary ./offing-binary binary-candidate.json
+node benchmarks/cold-start.mjs docker ghcr.io/velella-sh/offing:0.1.2 docker-public.json 5000
+# Deliberately fail the gate after recording the samples.
+node benchmarks/cold-start.mjs npm @velella/offing@0.1.2 budget-failure.json 0.001
+```
+
+Comparable-tool observation: [Renovate #12736](https://github.com/renovatebot/renovate/issues/12736) reports a self-hosted performance regression and requests investigation (0 GitHub reactions when checked). This is one report, with no inference about wider demand.
