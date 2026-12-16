@@ -60,7 +60,8 @@ import {
   checkLookahead,
   failOnSeverity,
   multiScanPhase,
-  requestedLookahead,
+  scanGateRules,
+  checkFailWithin,
   resolveScanLifecyclePolicy,
   checkPolicyReference,
   scanIgnorePatterns,
@@ -81,6 +82,7 @@ const valueOptions = new Set([
   "--as-of",
   "--min-support-days",
   "--lookahead",
+  "--fail-within",
   "--policy",
   "--baseline-warn-days",
   "--on-expired",
@@ -332,6 +334,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--lookahead is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--fail-on-eol") || state.args.includes("--fail-within"),
+    rejection: "--fail-on-eol and --fail-within are only available for the scan command.",
+  },
+  {
     taken: (state) => state.args.includes("--write-status"),
     rejection: "--write-status is only available for the scan command.",
   },
@@ -489,7 +495,7 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   if (typeof gated === "number") return gated;
   const takesFindingId = command === "explain" || command === "context" || command === "report-issue";
   if (takesFindingId && !gated.findingId) return ctx.fail("usage", "Missing finding ID.", `\n${ctx.help}`);
-  const lookaheadError = checkLookahead(gated, ctx) ?? checkPolicyReference(gated, ctx);
+  const lookaheadError = checkLookahead(gated, ctx) ?? checkFailWithin(gated, ctx) ?? checkPolicyReference(gated, ctx);
   if (lookaheadError !== undefined) return lookaheadError;
   if (gated.args.includes("--sbom")) {
     return preScanPhase(gated, ctx) ?? runSbomScan(gated, ctx);
@@ -524,14 +530,14 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
   const policy =
     state.command === "scan" ? await resolveScanLifecyclePolicy(state, result.root, state.config) : undefined;
   const today = scanPolicyDay(state);
-  const lookahead = state.command === "scan" ? requestedLookahead(state) : undefined;
+  const rules = scanGateRules(state);
   const reviewed =
     state.command === "scan"
       ? await applyRepositoryPolicy(
           suppressed.result,
           policy,
           today,
-          lookahead,
+          rules,
           state.demo || state.optionValue("--sbom") !== undefined
             ? undefined
             : { ignore: scanIgnorePatterns(state, state.config) },
@@ -541,7 +547,7 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
     state.format === "sarif"
       ? {
           baseline: suppressed.suppressed,
-          policy: policySuppressedFindings(reviewed.findings, policy, today, lookahead),
+          policy: policySuppressedFindings(reviewed.findings, policy, today, rules),
         }
       : undefined;
   const early = await printFindings(state, reviewed, asOfValue, ctx, sarifSuppressions);

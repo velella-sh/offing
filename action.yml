@@ -57,6 +57,14 @@ inputs:
     description: Lowest severity that fails the job (none, info, low, medium, high, or critical).
     required: false
     default: high
+  fail-on-eol:
+    description: Fail on findings with a known deadline on or before today (true or false).
+    required: false
+    default: "false"
+  fail-within:
+    description: Fail on findings with a known future deadline within this many whole days (0 through 3650).
+    required: false
+    default: ""
   mode:
     description: >-
       scan (default) scans the checked-out tree. diff compares the pull request base and head from the
@@ -290,6 +298,8 @@ runs:
         INPUT_ON-EXPIRED: ${{ inputs.on-expired }}
         INPUT_MIN-SUPPORT-DAYS: ${{ inputs.min-support-days }}
         INPUT_FAIL-ON-SEVERITY: ${{ inputs.fail-on-severity }}
+        INPUT_FAIL-ON-EOL: ${{ inputs.fail-on-eol }}
+        INPUT_FAIL-WITHIN: ${{ inputs.fail-within }}
         INPUT_MODE: ${{ inputs.mode }}
         INPUT_ANNOTATIONS: ${{ inputs.annotations }}
         INPUT_UPLOAD-REPORT: ${{ inputs.upload-report }}

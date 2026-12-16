@@ -905,6 +905,53 @@ jobs:
             console.log(`docker scan: ${scan.findings.length} findings`);
           ' "$out/docker-scan.json"
 
+      - name: Replay lifecycle gates with packaged npm and Docker consumers
+        working-directory: ${{ runner.temp }}
+        env:
+          OFFING_DATA_VERSION: bundled
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-gates.mjs"
+          bin="$RUNNER_TEMP/package-smoke/npm-install/node_modules/.bin/offing"
+          {
+            printf '### Lifecycle gates\n\nCandidate ref: `%s`\n\n```text\n' "$GITHUB_SHA"
+            node "$script" "$bin"
+            node "$script" docker run --rm -i --network none --read-only offing-package-smoke
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare lifecycle Action fixture
+        run: |
+          mkdir "$RUNNER_TEMP/offing-lifecycle-gates"
+          printf '%s\n' '{"bomFormat":"CycloneDX","specVersion":"1.5","components":[{"name":"checkout","purl":"pkg:github/actions/checkout@v4"}]}' > "$RUNNER_TEMP/offing-lifecycle-gates/inventory.cdx.json"
+
+      - name: Lifecycle Action blocks an ended SBOM component # zizmor: ignore[self-repository] -- exercises the candidate Action
+        id: lifecycle_ended
+        continue-on-error: true
+        uses: ./
+        with:
+          path: ${{ runner.temp }}/offing-lifecycle-gates
+          sbom: inventory.cdx.json
+          fail-on-severity: none
+          fail-on-eol: "true"
+
+      - name: Assert the ended Action gate failed for the expected rule
+        env:
+          OUTCOME: ${{ steps.lifecycle_ended.outcome }}
+          REPORT: ${{ steps.lifecycle_ended.outputs.report-path }}
+        run: |
+          set -euo pipefail
+          test "$OUTCOME" = failure
+          node -e 'const report = JSON.parse(require("node:fs").readFileSync(process.env.REPORT, "utf8")); if (!report.policy?.violations.some(({ rule }) => rule === "--fail-on-eol")) process.exit(1);'
+
+      - name: Lifecycle Action allows the ended SBOM component under the upcoming-only gate # zizmor: ignore[self-repository] -- exercises the candidate Action
+        uses: ./
+        with:
+          path: ${{ runner.temp }}/offing-lifecycle-gates
+          sbom: inventory.cdx.json
+          fail-on-severity: none
+          fail-within: "30"
+
       - name: acc-fix-pr
         env:
           OFFING_FIX_PR_ACTION: ${{ github.workspace }}/dist/action/index.js
