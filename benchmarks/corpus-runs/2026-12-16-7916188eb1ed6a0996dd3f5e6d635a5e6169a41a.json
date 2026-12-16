@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-16",
+  "commit": "7916188eb1ed6a0996dd3f5e6d635a5e6169a41a",
+  "repositories": 1657,
+  "findings": 13437,
+  "precision": 1,
+  "recall": 1,
+  "perDetector": {
+    "android": {
+      "truePositives": 195,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "ci-images": {
+      "truePositives": 64,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "container": {
+      "truePositives": 1555,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "cpp": {
+      "truePositives": 276,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "dart": {
+      "truePositives": 140,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "database": {
+      "truePositives": 98,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "deno": {
+      "truePositives": 75,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "dotnet": {
+      "truePositives": 1134,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "elixir": {
+      "truePositives": 90,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "github-actions": {
+      "truePositives": 4894,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "go": {
+      "truePositives": 195,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "java": {
+      "truePositives": 79,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "kubernetes": {
+      "truePositives": 186,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "nodejs": {
+      "truePositives": 1159,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "npm": {
+      "truePositives": 495,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "php": {
+      "truePositives": 201,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "python": {
+      "truePositives": 1096,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "ruby": {
+      "truePositives": 309,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "rust": {
+      "truePositives": 138,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "scala": {
+      "truePositives": 78,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "serverless": {
+      "truePositives": 195,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "shell": {
+      "truePositives": 211,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "swift": {
+      "truePositives": 75,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "terraform": {
+      "truePositives": 499,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    }
+  },
+  "ebbVersion": "0.2.2",
+  "perEcosystem": {
+    "android": {
+      "truePositives": 490,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 84,
+      "misses": []
+    },
+    "ci-images": {
+      "truePositives": 1963,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 98,
+      "misses": []
+    },
+    "container": {
+      "truePositives": 451,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 42,
+      "misses": []
+    },
+    "cpp": {
+      "truePositives": 120,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 17,
+      "misses": []
+    },
+    "dart": {
+      "truePositives": 814,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 75,
+      "misses": []
+    },
+    "database": {
+      "truePositives": 281,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 36,
+      "misses": []
+    },
+    "deno": {
+      "truePositives": 318,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 75,
+      "misses": []
+    },
+    "dotnet": {
+      "truePositives": 335,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 21,
+      "misses": []
+    },
+    "elixir": {
+      "truePositives": 268,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 36,
+      "misses": []
+    },
+    "go": {
+      "truePositives": 266,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 44,
+      "misses": []
+    },
+    "java": {
+      "truePositives": 112,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 26,
+      "misses": []
+    },
+    "kubernetes": {
+      "truePositives": 379,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 36,
+      "misses": []
+    },
+    "node": {
+      "truePositives": 1708,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 201,
+      "misses": []
+    },
+    "node-actions": {
+      "truePositives": 230,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 34,
+      "misses": []
+    },
+    "php": {
+      "truePositives": 391,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 108,
+      "misses": []
+    },
+    "python": {
+      "truePositives": 1594,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 201,
+      "misses": []
+    },
+    "ruby": {
+      "truePositives": 400,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 60,
+      "misses": []
+    },
+    "rust": {
+      "truePositives": 1453,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 199,
+      "misses": []
+    },
+    "scala": {
+      "truePositives": 440,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 80,
+      "misses": []
+    },
+    "serverless": {
+      "truePositives": 420,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 41,
+      "misses": []
+    },
+    "shell": {
+      "truePositives": 536,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 43,
+      "misses": []
+    },
+    "swift": {
+      "truePositives": 375,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 85,
+      "misses": []
+    },
+    "terraform": {
+      "truePositives": 43,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "repositories": 15,
+      "misses": []
+    }
+  },
+  "recordedAt": "2026-12-16T01:41:17.378Z"
+}

@@ -271,30 +271,30 @@ Moved to [Differential testing: Differential testing against Pluto](validation/d
 Precision is true positives over true positives plus false positives; recall is true positives over true positives plus false negatives. Both come from the last full corpus run recorded in [`benchmarks/thresholds.json`](../benchmarks/thresholds.json), so a reader can regenerate every number: run `npm run record:corpus-run`, then `npm run build:coverage`. The table below is generated; a test fails when it drifts from the recorded run. `nodejs` is the Node.js runtime rules served by the npm detector. A dash means the last full run did not score that detector.
 
 <!-- accuracy-tables:start -->
-Measured on 1645 pinned repositories at commit `8cf721a7d5aae87d3a243f6497d160c020e79829` on 2026-11-26. Regenerate with `npm run build:coverage` after `npm run record:corpus-run`.
+Measured on 1657 pinned repositories at commit `7916188eb1ed6a0996dd3f5e6d635a5e6169a41a` on 2026-12-16. Regenerate with `npm run build:coverage` after `npm run record:corpus-run`.
 
 | Detector | Maturity | True positives | False positives | False negatives | Precision | Recall |
 | --- | --- | --- | --- | --- | --- | --- |
-| android | Supported | 172 | 0 | 0 | 1.000 | 1.000 |
+| android | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
 | ci-images | Supported | 64 | 0 | 0 | 1.000 | 1.000 |
-| container | Supported | 1469 | 0 | 0 | 1.000 | 1.000 |
+| container | Supported | 1555 | 0 | 0 | 1.000 | 1.000 |
 | cpp | Supported | 276 | 0 | 0 | 1.000 | 1.000 |
 | dart | Supported | 140 | 0 | 0 | 1.000 | 1.000 |
-| database | Supported | 61 | 0 | 0 | 1.000 | 1.000 |
-| deno | Supported | 71 | 0 | 0 | 1.000 | 1.000 |
-| dotnet | Supported | 621 | 0 | 0 | 1.000 | 1.000 |
-| elixir | Supported | 86 | 0 | 0 | 1.000 | 1.000 |
-| github-actions | Supported | 4687 | 0 | 0 | 1.000 | 1.000 |
-| go | Supported | 169 | 0 | 0 | 1.000 | 1.000 |
-| java | Supported | 75 | 0 | 0 | 1.000 | 1.000 |
+| database | Supported | 98 | 0 | 0 | 1.000 | 1.000 |
+| deno | Supported | 75 | 0 | 0 | 1.000 | 1.000 |
+| dotnet | Supported | 1134 | 0 | 0 | 1.000 | 1.000 |
+| elixir | Supported | 90 | 0 | 0 | 1.000 | 1.000 |
+| github-actions | Supported | 4894 | 0 | 0 | 1.000 | 1.000 |
+| go | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
+| java | Supported | 79 | 0 | 0 | 1.000 | 1.000 |
 | kubernetes | Supported | 186 | 0 | 0 | 1.000 | 1.000 |
-| nodejs | Supported | 825 | 0 | 0 | 1.000 | 1.000 |
-| npm | Supported | 161 | 0 | 0 | 1.000 | 1.000 |
-| php | Supported | 72 | 0 | 0 | 1.000 | 1.000 |
-| python | Supported | 243 | 0 | 0 | 1.000 | 1.000 |
-| ruby | Supported | 297 | 0 | 0 | 1.000 | 1.000 |
-| rust | Supported | 131 | 0 | 0 | 1.000 | 1.000 |
-| scala | Supported | 77 | 0 | 0 | 1.000 | 1.000 |
+| nodejs | Supported | 1159 | 0 | 0 | 1.000 | 1.000 |
+| npm | Supported | 495 | 0 | 0 | 1.000 | 1.000 |
+| php | Supported | 201 | 0 | 0 | 1.000 | 1.000 |
+| python | Supported | 1096 | 0 | 0 | 1.000 | 1.000 |
+| ruby | Supported | 309 | 0 | 0 | 1.000 | 1.000 |
+| rust | Supported | 138 | 0 | 0 | 1.000 | 1.000 |
+| scala | Supported | 78 | 0 | 0 | 1.000 | 1.000 |
 | serverless | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
 | shell | Beta | 211 | 0 | 0 | 1.000 | 1.000 |
 | swift | Supported | 75 | 0 | 0 | 1.000 | 1.000 |

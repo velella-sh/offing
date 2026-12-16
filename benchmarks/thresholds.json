@@ -127,15 +127,15 @@
     }
   },
   "lastFullRun": {
-    "date": "2026-11-26",
-    "commit": "8cf721a7d5aae87d3a243f6497d160c020e79829",
-    "repositories": 1645,
-    "findings": 10863,
+    "date": "2026-12-16",
+    "commit": "7916188eb1ed6a0996dd3f5e6d635a5e6169a41a",
+    "repositories": 1657,
+    "findings": 13437,
     "precision": 1,
     "recall": 1,
     "perDetector": {
       "android": {
-        "truePositives": 172,
+        "truePositives": 195,
         "falsePositives": 0,
         "falseNegatives": 0
       },
@@ -145,7 +145,7 @@
         "falseNegatives": 0
       },
       "container": {
-        "truePositives": 1469,
+        "truePositives": 1555,
         "falsePositives": 0,
         "falseNegatives": 0
       },
@@ -160,37 +160,37 @@
         "falseNegatives": 0
       },
       "database": {
-        "truePositives": 61,
+        "truePositives": 98,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "deno": {
-        "truePositives": 71,
+        "truePositives": 75,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "dotnet": {
-        "truePositives": 621,
+        "truePositives": 1134,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "elixir": {
-        "truePositives": 86,
+        "truePositives": 90,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "github-actions": {
-        "truePositives": 4687,
+        "truePositives": 4894,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "go": {
-        "truePositives": 169,
+        "truePositives": 195,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "java": {
-        "truePositives": 75,
+        "truePositives": 79,
         "falsePositives": 0,
         "falseNegatives": 0
       },
@@ -200,37 +200,37 @@
         "falseNegatives": 0
       },
       "nodejs": {
-        "truePositives": 825,
+        "truePositives": 1159,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "npm": {
-        "truePositives": 161,
+        "truePositives": 495,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "php": {
-        "truePositives": 72,
+        "truePositives": 201,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "python": {
-        "truePositives": 243,
+        "truePositives": 1096,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "ruby": {
-        "truePositives": 297,
+        "truePositives": 309,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "rust": {
-        "truePositives": 131,
+        "truePositives": 138,
         "falsePositives": 0,
         "falseNegatives": 0
       },
       "scala": {
-        "truePositives": 77,
+        "truePositives": 78,
         "falsePositives": 0,
         "falseNegatives": 0
       },
