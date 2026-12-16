@@ -88,9 +88,9 @@ export async function sbomObservations(
     onMissingPurl(component, jsonPointer) {
       unknown.push({ component, detector: "sbom", location: { path, jsonPointer } });
     },
-    onComponent({ version, findings, location: jsonPointer }, purl, owner, format) {
+    onComponent({ version, findings, location: jsonPointer }, purl, owner, format, ebbPredictions) {
       if (!version || findings.some(({ event, deadline }) => deadline && event !== "deprecated")) return;
-      for (const prediction of componentPredictions(purl, version, owner, format)) {
+      for (const prediction of componentPredictions(purl, version, owner, format, ebbPredictions)) {
         predictions.push({ component: prediction.purl, detector: "sbom", location: { path, jsonPointer }, prediction });
       }
     },

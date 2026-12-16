@@ -53,6 +53,8 @@ Minimal example:
 
 Exporting Offing’s own registry as CLE snapshots is separate: `offing export --format cle`.
 
+Offing also reads an `openeox.json` file alongside `package.json` in installed dependencies. Use the [Ebb OpenEoX reader's envelope](https://github.com/velella-sh/ebb/tree/v0.2.4#read-cle-and-openeox) with a Package URL identifier and VERS-scoped records. Findings cite the local file and its record; Offing does not fetch documents or follow pagination links.
+
 ## What not to put in CLE
 
 Do not invent lifecycle claims. CLE has no faithful representation for a soft deprecation that is not end of support, development, life, or distribution. Prefer an authoritative URL in `references` when one exists.

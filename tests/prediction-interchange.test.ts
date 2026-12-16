@@ -7,6 +7,7 @@ import { test, type TestContext } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { isIsoDate } from "@velella/ebb/registry";
+import { readSbom } from "@velella/ebb/sbom";
 import type { GatePrediction } from "../src/release-gate/prediction.js";
 import type { GateReport } from "../src/release-gate/decision.js";
 import { runCli } from "./cli-runner.js";
@@ -76,7 +77,7 @@ test("actual Ebb estimates produce advisory SARIF metadata and a successful stri
   assert.equal(spawnSync(process.execPath, [checker, path], { encoding: "utf8" }).status, 1);
 });
 
-test("SBOM enrichment preserves supplied predictions for release-gate consumers", async (t) => {
+test("legacy predictions still read, and enrichment writes predictions through Ebb", async (t) => {
   const root = await fixture(t);
   await writeFile(join(root, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
   const prediction = { ...(await gate(root, [root])), purl: `${purl}@1.26.0` };
@@ -119,9 +120,12 @@ test("SBOM enrichment preserves supplied predictions for release-gate consumers"
   for (const [format, input] of Object.entries(documents)) {
     const path = join(root, `${format}.json`);
     await writeFile(path, JSON.stringify(input));
+    check(path, 1);
+    assert.deepEqual(await gate(root, ["--sbom", path]), prediction);
     const result = await runCli(["sbom", "enrich", path], { env });
     assert.equal(result.code, 0, result.stderr);
-    assert.deepEqual(JSON.parse(result.stdout), input);
+    assert.equal(readSbom(result.stdout).components[0]?.predictions.length, 1);
+    assert.deepEqual(JSON.parse(await readFile(path, "utf8")), input);
     const enriched = join(root, `enriched-${format}.json`);
     await writeFile(enriched, result.stdout);
     check(enriched, 1);
