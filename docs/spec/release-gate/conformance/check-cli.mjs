@@ -200,11 +200,11 @@ function checkSigned([bundle, artifact, tampered, trustedRoot, repository, workf
   const args = (subject, today) => ["release-gate", "--attestation", bundle, "--subject", subject,
     "--repo", repository, "--signer-workflow", workflow, "--trusted-root", trustedRoot, "--today", today,
     "--within-days", "0", "--no-data", "ignore"];
-  verify(root, args(artifact, "2026-03-31"), [["attestation", bundle, "pass"]], 0);
-  const blocked = verify(root, args(artifact, "2026-04-01"), [["attestation", bundle, "block"]], 1);
-  assert(blocked.decisions[0].reasons.some(({ deadline, daysLeft, component }) => deadline === "2026-04-01" && daysLeft === 0 && component === "pkg:docker/library/alpine@3.18"));
+  verify(root, args(artifact, "2025-05-08"), [["attestation", bundle, "pass"]], 0);
+  const blocked = verify(root, args(artifact, "2025-05-09"), [["attestation", bundle, "block"]], 1);
+  assert(blocked.decisions[0].reasons.some(({ deadline, daysLeft, component }) => deadline === "2025-05-09" && daysLeft === 0 && component === "pkg:docker/library/alpine@3.18"));
   for (const format of formats) {
-    const output = invoke(root, args(tampered, "2026-04-01"), format, 4);
+    const output = invoke(root, args(tampered, "2025-05-09"), format, 4);
     if (format === "json") {
       const rejected = JSON.parse(output);
       assert.equal(rejected.schemaVersion, "offing.error.v1");

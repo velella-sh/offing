@@ -6,9 +6,10 @@ import { join, resolve } from "node:path";
 import { test, type TestContext } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
+import { predictEol } from "@velella/ebb/predict";
 import { isIsoDate } from "@velella/ebb/registry";
 import { readSbom } from "@velella/ebb/sbom";
-import type { GatePrediction } from "../src/release-gate/prediction.js";
+import { componentPredictions, type GatePrediction } from "../src/release-gate/prediction.js";
 import type { GateReport } from "../src/release-gate/decision.js";
 import { runCli } from "./cli-runner.js";
 
@@ -130,5 +131,19 @@ test("legacy predictions still read, and enrichment writes predictions through E
     await writeFile(enriched, result.stdout);
     check(enriched, 1);
     assert.deepEqual(await gate(root, ["--sbom", enriched]), prediction);
+  }
+});
+
+test("a supplied Ebb prediction must match the component, VERS range and interval", () => {
+  const prediction = predictEol(purl, "1.26.0");
+  assert.ok(prediction);
+  for (const invalid of [
+    { ...prediction, purl: "pkg:npm/example" },
+    { ...prediction, lineVers: "vers:golang/>=1.27.0" },
+    { ...prediction, lineVers: "invalid VERS" },
+    { ...prediction, predictedEnd: { ...prediction.predictedEnd, high: "2024-01-01" } },
+    { ...prediction, evidence: [{ kind: "policy" as const, url: "file:///private", accessedAt: "2026-01-01" }] },
+  ]) {
+    assert.deepEqual(componentPredictions(purl, "1.26.0", {}, "cyclonedx", [invalid]), []);
   }
 });

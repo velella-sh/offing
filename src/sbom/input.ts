@@ -89,10 +89,7 @@ async function checkComponent(
   options: ScanInputOptions,
 ): Promise<SbomComponentCheck> {
   const { purl = "", id } = component;
-  const location =
-    format === "spdx2"
-      ? (component.purlPointer?.replace(/\/referenceLocator$/, "") ?? component.pointer)
-      : component.pointer;
+  const location = componentLocation(component, format);
   try {
     const version = parsePurl(purl).version ?? component.version;
     const check = await (options.check ?? checkDependency)({ purl, ...(version ? { version } : {}) });
@@ -108,6 +105,13 @@ async function checkComponent(
       cause: error,
     });
   }
+}
+
+function componentLocation(component: SbomComponent, format: SbomFamily): string {
+  if (format === "spdx2") return component.purlPointer?.replace(/\/referenceLocator$/, "") ?? component.pointer;
+  // The existing report schema requires a nonempty pointer. For a standalone SPDX 3 package,
+  // point to its identifying field rather than the empty pointer for the entire document.
+  return component.pointer || component.purlPointer || "/type";
 }
 
 const pointerOrder = new Intl.Collator("en", { numeric: true });
@@ -126,7 +130,7 @@ async function scanEbb(input: unknown, options: ScanInputOptions, expected: "cyc
       if (format === "cyclonedx") validateStrings(owner, ["purl", "version", "bom-ref"], component.pointer);
       const references = format === "spdx2" ? spdx2References(component, owner) : [component];
       const usable = references.filter(({ purl }) => purl !== undefined && (purl !== "" || !options.onMissingPurl));
-      if (usable.length === 0) missingPurl(component, options);
+      if (usable.length === 0) missingPurl(component, options, componentLocation(component, format));
       for (const reference of usable) results.push(await checkComponent(reference, owner, format, options));
     }
     return results;
@@ -137,8 +141,12 @@ async function scanEbb(input: unknown, options: ScanInputOptions, expected: "cyc
   }
 }
 
-function missingPurl(component: Pick<SbomComponent, "name" | "pointer">, options: ScanInputOptions): void {
-  options.onMissingPurl?.(component.name?.trim() ? component.name : component.pointer, component.pointer);
+function missingPurl(
+  component: Pick<SbomComponent, "name" | "pointer">,
+  options: ScanInputOptions,
+  pointer = component.pointer,
+): void {
+  options.onMissingPurl?.(component.name?.trim() ? component.name : pointer, pointer);
 }
 
 export function scanCycloneDx(input: unknown, options: ScanInputOptions = {}): Promise<SbomComponentCheck[]> {

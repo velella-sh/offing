@@ -33,7 +33,8 @@ syft <image> -o cyclonedx-json | offing scan --sbom -
 Syft supplies the inventory. The Offing stage only reads that inventory and
 local lifecycle data. The standard scan reporters and `--fail-on` severity
 gate are available. In JSON, `findings[].location.jsonPointer` locates the
-component inside the file. Reports label input from stdin as `stdin.sbom.json`.
+component inside the file. For a standalone SPDX 3 package, it points to the
+identifying field at the document root. Reports label input from stdin as `stdin.sbom.json`.
 `unclassified.references` lists the components
 skipped because they have no PURL. An SBOM with no findings may still include
 packages for which the local data has no rule.
