@@ -58,6 +58,25 @@ test("SPDX 3 locations survive JSON-LD graph entries and external PURL identifie
   assert.equal(result.findings[0]?.ruleId, findingRule);
   assert.deepEqual(result.findings[0]?.location, { path: "spdx3.json", jsonPointer: "/@graph/1" });
   assert.equal(result.unclassified?.references[0]?.location.jsonPointer, "/@graph/2");
+  await writeFile(
+    path,
+    JSON.stringify({
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      type: "software_Package",
+      software_packageUrl: "pkg:npm/request@2.88.2",
+    }),
+  );
+  const standalone = await scanSbomFile(path, root);
+  assert.deepEqual(standalone.findings[0]?.location, { path: "spdx3.json", jsonPointer: "/software_packageUrl" });
+  await writeFile(
+    path,
+    JSON.stringify({
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      type: "software_Package",
+    }),
+  );
+  const unknown = await scanSbomFile(path, root);
+  assert.equal(unknown.unclassified?.references[0]?.location.jsonPointer, "/type");
 });
 
 test("Syft honors explicit PURL versions, skips missing PURLs, and preserves offline provenance", async (t) => {

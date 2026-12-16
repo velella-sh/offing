@@ -243,7 +243,7 @@ jobs:
           expect_rejection verify_gh "$tampered" "$signer"
           expect_rejection verify_cosign "$tampered" "$signer"
           expect_rejection node "$verifier" lifecycle.intoto.json "$tampered"
-          for example in 2026-03-31:1 2026-04-01:0 2026-04-02:-1; do
+          for example in 2025-05-08:1 2025-05-09:0 2025-05-10:-1; do
             npm-install/node_modules/.bin/offing attest check lifecycle.sigstore.json \
               --subject "${tarballs[0]}" --today "${example%:*}" |
               grep -F -- '"pkg:docker/library/alpine@3.18"' |
