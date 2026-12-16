@@ -74,8 +74,10 @@ export interface GitHubActionOptions {
   sbom?: string;
   /** Local or already pinned organization policy selected for the scan. */
   policy?: string;
-  /** When set, also write the findings as SARIF 2.1.0 to this path, for upload to code scanning. */
+  /** When set, write the complete SARIF 2.1.0 report. */
   sarifPath?: string;
+  /** Also write a copy for GitHub code scanning without accepted results. */
+  uploadSarif?: boolean;
   /** When set, write a Shields.io endpoint JSON file for optional publication. */
   badgePath?: string;
   baselinePath?: string;
@@ -117,6 +119,7 @@ export interface GitHubActionOutcome {
   result: ScanResult;
   reportPath: string;
   sarifPath?: string;
+  sarifUploadPath?: string;
   badgePath?: string;
   /** The same badge as an SVG in the Offing brand colors, written next to `badgePath`. */
   badgeSvgPath?: string;

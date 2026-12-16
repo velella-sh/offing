@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 
 import { evaluateBaseline, expiredSuppressionsFail, readBaseline } from "./baseline.js";
 import type { ExpiredPolicy } from "./baseline.js";
-import type { ScanResult } from "./domain.js";
+import type { Finding, ScanResult } from "./domain.js";
 import type { ScanOptions } from "./engine/index.js";
 import { supportWarning } from "./policy.js";
 import { scanSbomFile } from "./sbom-scan.js";
@@ -27,6 +27,7 @@ export interface ScanRequestOutcome {
   result: ScanResult;
   /** True when `onExpired` is `fail` and a suppression has expired. */
   expiredFailure: boolean;
+  suppressed: Finding[];
 }
 
 /**
@@ -41,7 +42,7 @@ export async function runScanRequest(request: ScanRequest): Promise<ScanRequestO
     : await scanWithBuiltIns(request.root, request.engine);
   const today = request.today ?? new Date().toISOString().slice(0, 10);
   result = supportWarning(result, request.minSupportDays, today);
-  if (!request.baselinePath) return { result, expiredFailure: false };
+  if (!request.baselinePath) return { result, expiredFailure: false, suppressed: [] };
   const evaluated = evaluateBaseline(result, await readBaseline(resolve(request.root, request.baselinePath)), {
     today,
     ...(request.baselineWarnDays === undefined ? {} : { warnWithinDays: request.baselineWarnDays }),
@@ -49,6 +50,7 @@ export async function runScanRequest(request: ScanRequest): Promise<ScanRequestO
   });
   return {
     result: evaluated.result,
+    suppressed: evaluated.suppressed,
     expiredFailure: expiredSuppressionsFail(request.onExpired, evaluated.expired),
   };
 }

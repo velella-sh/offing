@@ -140,6 +140,36 @@ function predictionViolation(
   );
 }
 
+/** Findings excepted from a rule that would otherwise apply to them. */
+export function policySuppressedFindings(
+  findings: readonly Finding[],
+  policy: LifecyclePolicy | undefined,
+  today: string,
+  lookahead?: number,
+): Finding[] {
+  const exceptions = policy?.exceptions;
+  if (!exceptions?.length) return [];
+  const rules = scanPolicyRules(policy, lookahead);
+  return findings.filter((finding) => {
+    const exception = matchingPolicyException(
+      exceptions,
+      finding.detector,
+      finding.ruleId,
+      finding.location.path,
+      today,
+    );
+    return (
+      exception !== undefined && exception.expires >= today && rules.some((rule) => matchesRule(rule, finding, today))
+    );
+  });
+}
+
+function scanPolicyRules(policy: LifecyclePolicy | undefined, lookahead: number | undefined): PolicyRule[] {
+  const rules = [...(policy?.rules ?? [])];
+  if (lookahead !== undefined) rules.push({ id: "--lookahead", "days-left": lookahead });
+  return rules;
+}
+
 function applyPolicy(
   result: ScanResult,
   policy: LifecyclePolicy | undefined,
@@ -148,8 +178,7 @@ function applyPolicy(
   predictions: readonly RuntimePrediction[] = [],
 ): ScanResult {
   if (policy === undefined && lookahead === undefined) return result;
-  const rules = [...(policy?.rules ?? [])];
-  if (lookahead !== undefined) rules.push({ id: "--lookahead", "days-left": lookahead });
+  const rules = scanPolicyRules(policy, lookahead);
   const exceptions = policy?.exceptions ?? [];
   const violations = rules.flatMap((rule) => [
     ...result.findings.flatMap((finding) => policyViolation(rule, finding, exceptions, today)),

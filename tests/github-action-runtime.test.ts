@@ -88,7 +88,7 @@ test("the standalone v1 conformance runner verifies the failure gate, dated outp
   const workflows = join(root, ".github", "workflows");
   await mkdir(workflows, { recursive: true });
   await writeFile(join(workflows, "ci.yml"), "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n");
-  const gate = await runActionFixture(root, { INPUT_SARIF: "true" });
+  const gate = await runActionFixture(root, { "INPUT_UPLOAD-SARIF": "true" });
   assert.equal(gate.code, 1);
   const outputs = Object.fromEntries(
     gate.outputs
@@ -105,6 +105,8 @@ test("the standalone v1 conformance runner verifies the failure gate, dated outp
 
   const sarif = outputs["sarif-path"];
   assert.ok(sarif);
+  assert.ok(outputs["sarif-upload-path"]);
+  assert.notEqual(outputs["sarif-upload-path"], sarif);
   const profileChecker = resolve("docs/spec/sarif/conformance/check.mjs");
   const profile = execFileSync(process.execPath, [profileChecker, sarif], { encoding: "utf8" });
   assert.match(profile, /acc-sarif-profile: profile v1 passed/);
@@ -268,8 +270,8 @@ test("action metadata declares the optional SARIF upload to code scanning", asyn
   const upload = metadata.runs?.steps?.find((step) => step.uses?.startsWith("github/codeql-action/upload-sarif@"));
   assert.ok(upload, "an upload-sarif step exists");
   assert.match(upload.if ?? "", /inputs\.upload-sarif == 'true'/);
-  assert.match(upload.if ?? "", /steps\.scan\.outputs\.sarif-path != ''/);
-  assert.equal(upload.with?.sarif_file, "${{ steps.scan.outputs.sarif-path }}");
+  assert.match(upload.if ?? "", /steps\.scan\.outputs\.sarif-upload-path != ''/);
+  assert.equal(upload.with?.sarif_file, "${{ steps.scan.outputs.sarif-upload-path }}");
 });
 
 const finding = (id: string, severity: Finding["severity"], title: string, path: string, line?: number): Finding => ({

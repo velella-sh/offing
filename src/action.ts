@@ -541,6 +541,7 @@ function scanOptionsFor(ctx: RunContext): Partial<RunOptions> {
     ...(scanPaths ? { paths: scanPaths } : {}),
     ...(ctx.sbom ? { sbom: ctx.sbom } : {}),
     ...(reportPaths.sarifPath ? { sarifPath: reportPaths.sarifPath } : {}),
+    uploadSarif: env["INPUT_UPLOAD-SARIF"] === "true",
     ...(reportPaths.badgePath ? { badgePath: reportPaths.badgePath } : {}),
     ...(diff ? { mode: "diff" as const } : {}),
     ...(diff?.diffRange ? { diffRange: diff.diffRange } : {}),
@@ -588,6 +589,7 @@ async function publishOutputs(outcome: RunOutcome): Promise<void> {
   const { findings } = outcome.result;
   await setOutput("report-path", outcome.reportPath);
   if (outcome.sarifPath) await setOutput("sarif-path", outcome.sarifPath);
+  if (outcome.sarifUploadPath) await setOutput("sarif-upload-path", outcome.sarifUploadPath);
   if (outcome.badgePath) await setOutput("badge-path", outcome.badgePath);
   if (outcome.badgeSvgPath) await setOutput("badge-svg-path", outcome.badgeSvgPath);
   await setOutput("finding-count", String(findings.length));

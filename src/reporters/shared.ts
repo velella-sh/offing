@@ -18,6 +18,10 @@ export interface ReporterOptions {
   readonly firstRun?: boolean | undefined;
   /** HTML: optional forecast chart above the findings. */
   readonly forecast?: Forecast | undefined;
+  /** SARIF: stable category for this scan scope. */
+  readonly sarifCategory?: string | undefined;
+  /** SARIF: findings accepted by the baseline or excepted from a matching policy rule. */
+  readonly sarifSuppressions?: { baseline: readonly Finding[]; policy: readonly Finding[] } | undefined;
   /** SARIF: advisory predictions kept outside the finding arrays. */
   readonly predictions?: readonly ForecastPrediction[] | undefined;
 }

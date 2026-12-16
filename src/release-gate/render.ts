@@ -44,7 +44,7 @@ function gateFinding(reason: GateReason, root: string, index: number): Finding {
         ? "Lifecycle deadline"
         : "Missing lifecycle evidence",
     summary: reasonText(reason),
-    severity: reason.outcome === "block" ? "high" : "medium",
+    severity: reason.outcome === "warn" ? "medium" : "high",
     sources: (reason.prediction?.sources ?? reason.sources ?? []).map((url) => ({ title: "Lifecycle evidence", url })),
     detector: "release-gate",
     confidence: "exact",
@@ -55,19 +55,29 @@ function gateFinding(reason: GateReason, root: string, index: number): Finding {
 
 function renderGateSarif(report: GateReport): string {
   const root = report.decisions[0]?.input.target ?? ".";
-  const findings = report.decisions.flatMap(({ input, reasons }) =>
-    reasons
-      .filter(({ outcome }) => outcome !== "excepted")
-      .map((reason, index) => gateFinding(reason, input.target, index)),
+  const entries = report.decisions.flatMap(({ input, reasons }) =>
+    reasons.map((reason, index) => ({
+      finding: gateFinding(reason, input.target, index),
+      excepted: reason.outcome === "excepted",
+    })),
   );
   const sarif: unknown = JSON.parse(
-    renderSarif({
-      schemaVersion: "offing.scan.v1",
-      root,
-      scannedAt: report.asOf,
-      findings,
-      diagnostics: [],
-    }),
+    renderSarif(
+      {
+        schemaVersion: "offing.scan.v1",
+        root,
+        scannedAt: report.asOf,
+        findings: entries.map(({ finding }) => finding),
+        diagnostics: [],
+      },
+      {
+        sarifCategory: "offing-release-gate",
+        sarifSuppressions: {
+          baseline: [],
+          policy: entries.filter(({ excepted }) => excepted).map(({ finding }) => finding),
+        },
+      },
+    ),
   );
   if (!isRecord(sarif) || !Array.isArray(sarif.runs)) throw new Error("Expected SARIF runs.");
   const predictions = report.decisions.flatMap(({ reasons }) =>
@@ -75,7 +85,11 @@ function renderGateSarif(report: GateReport): string {
   );
   for (const run of sarif.runs) {
     if (!isRecord(run)) throw new Error("Expected a SARIF run.");
-    run.properties = { ...(predictions.length ? { offingPredictedEol: predictions } : {}), offingReleaseGate: report };
+    run.properties = {
+      ...(isRecord(run.properties) ? run.properties : {}),
+      ...(predictions.length ? { offingPredictedEol: predictions } : {}),
+      offingReleaseGate: report,
+    };
   }
   return JSON.stringify(sarif, null, 2);
 }

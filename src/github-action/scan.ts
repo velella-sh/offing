@@ -8,7 +8,7 @@ import type { DataInfo, Finding, ScanResult, SuppressionRef, SuppressionState } 
 import { relativePosix } from "../paths.js";
 import { required } from "../required.js";
 import { diffWithBuiltIns } from "../scan-builtins.js";
-import { runScanRequest } from "../scan-request.js";
+import { runScanRequest, type ScanRequestOutcome } from "../scan-request.js";
 import { agentAttribution } from "./agent-authors.js";
 import { reviewFindings, reviewRange } from "./review.js";
 import type { GitHubActionOptions, PackageScanSummary } from "./types.js";
@@ -16,9 +16,7 @@ import type { GitHubActionOptions, PackageScanSummary } from "./types.js";
 type DiffSummary = Pick<DiffResult, "base" | "head" | "fixed" | "unchanged">;
 
 /** What one Action run scanned, before the reports, annotations, and gates are produced. */
-export interface ScanOutcome {
-  result: ScanResult;
-  expiredFailure: boolean;
+export interface ScanOutcome extends ScanRequestOutcome {
   diff?: DiffSummary;
   packages?: PackageScanSummary[];
   agent?: AgentIntroducedFindings;
@@ -71,7 +69,7 @@ async function scanOneRoot(
     GitHubActionOptions,
     "sbom" | "baselinePath" | "today" | "baselineWarnDays" | "onExpired" | "minSupportDays"
   >,
-): Promise<{ result: ScanResult; expiredFailure: boolean }> {
+): Promise<ScanRequestOutcome> {
   return runScanRequest({
     root,
     ...(options.sbom === undefined ? {} : { sbom: options.sbom }),
@@ -128,7 +126,7 @@ async function scanDiffMode(
   const agent = attribution
     ? { author: options.pullRequestAuthor ?? attribution.login, findings, attribution }
     : undefined;
-  return { result, expiredFailure: false, diff, ...(agent ? { agent } : {}) };
+  return { result, expiredFailure: false, suppressed: [], diff, ...(agent ? { agent } : {}) };
 }
 
 async function scanPathsMode(
@@ -139,6 +137,7 @@ async function scanPathsMode(
   const scannedAt = new Date().toISOString();
   const packageResults: PackageScanSummary[] = [];
   const allFindings: Finding[] = [];
+  const suppressed: Finding[] = [];
   const allDiagnostics: string[] = [];
   const suppressionStates: SuppressionState[] = [];
   let expiredFailure = false;
@@ -152,6 +151,7 @@ async function scanPathsMode(
     const findings = scanned.result.findings.map((finding) => relocateFinding(finding, prefix));
     packageResults.push({ path: prefix, findings });
     allFindings.push(...findings);
+    suppressed.push(...scanned.suppressed.map((finding) => relocateFinding(finding, prefix)));
     allDiagnostics.push(...scanned.result.diagnostics.map((line) => (prefix === "." ? line : `${prefix}: ${line}`)));
     if (scanned.result.suppressions) {
       suppressionStates.push({
@@ -174,7 +174,7 @@ async function scanPathsMode(
     ...(data ? { data } : {}),
     ...(suppressions ? { suppressions } : {}),
   };
-  return { result, expiredFailure, packages: packageResults };
+  return { result, expiredFailure, suppressed, packages: packageResults };
 }
 
 /** Scans the checked-out tree, one package path, or a pull request range, depending on the inputs. */
@@ -188,6 +188,5 @@ export async function scanInMode(
   }
   if (options.mode === "diff") return scanDiffMode(root, options, compare);
   if (options.paths && options.paths.length > 0) return scanPathsMode(root, options, options.paths);
-  const scanned = await scanOneRoot(root, options);
-  return { result: scanned.result, expiredFailure: scanned.expiredFailure };
+  return scanOneRoot(root, options);
 }

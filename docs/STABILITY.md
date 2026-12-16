@@ -48,6 +48,14 @@ integrations should use [offing.verify-result.v1](https://velella.sh/offing/spec
 replacement is available as `offing receipt --format verify-result`,
 `offing fix --branch --json`, and the MCP `verifyResult` field.
 
+## SARIF profile
+
+[Offing lifecycle SARIF v1](spec/sarif/v1.md) uses the same compatibility and
+notice rules. `runs[].properties.offingSarifProfile` identifies
+`offing.sarif.v1` independently of the base SARIF `version` (`2.1.0`). The
+profile covers lifecycle properties, rule/result references, fingerprints,
+severity mapping, analysis categories, and the suppression representation.
+
 ## Schema identifiers
 
 Resolve references using the schema set shipped in the same npm package as

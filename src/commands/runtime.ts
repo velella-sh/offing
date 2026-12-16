@@ -1,3 +1,4 @@
+import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
 import { stat, writeFile } from "node:fs/promises";
 import process from "node:process";
@@ -25,14 +26,14 @@ import { DataPinError } from "@velella/ebb/data-source";
 import { scanDemo } from "../demo.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
-import type { ScanSelection, ScanResult, Severity } from "../domain.js";
+import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
 import { invalidConfig, renderActionable, unreadablePath, type ActionableMessage } from "../errors.js";
 import { buildForecast } from "@velella/ebb/forecast";
 import { hasPersonalConfig } from "../init-personal.js";
 import { parseMinSupportDays } from "@velella/ebb/min-support";
-import { applyRepositoryPolicy, policyViolationText, supportWarning } from "../policy.js";
+import { applyRepositoryPolicy, policySuppressedFindings, policyViolationText, supportWarning } from "../policy.js";
 import { createMigrationPacket } from "../migration-packet.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";
 import { isIsoDate } from "@velella/ebb/registry";
@@ -520,19 +521,30 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
   if (state.command === "baseline") return writeBaselineFile(state, result);
   const suppressed = await suppressFromBaselines(state, result, asOfValue, ctx);
   if (typeof suppressed === "number") return suppressed;
+  const policy =
+    state.command === "scan" ? await resolveScanLifecyclePolicy(state, result.root, state.config) : undefined;
+  const today = scanPolicyDay(state);
+  const lookahead = state.command === "scan" ? requestedLookahead(state) : undefined;
   const reviewed =
     state.command === "scan"
       ? await applyRepositoryPolicy(
           suppressed.result,
-          await resolveScanLifecyclePolicy(state, result.root, state.config),
-          scanPolicyDay(state),
-          requestedLookahead(state),
+          policy,
+          today,
+          lookahead,
           state.demo || state.optionValue("--sbom") !== undefined
             ? undefined
             : { ignore: scanIgnorePatterns(state, state.config) },
         )
       : suppressed.result;
-  const early = await printFindings(state, reviewed, asOfValue, ctx);
+  const sarifSuppressions =
+    state.format === "sarif"
+      ? {
+          baseline: suppressed.suppressed,
+          policy: policySuppressedFindings(reviewed.findings, policy, today, lookahead),
+        }
+      : undefined;
+  const early = await printFindings(state, reviewed, asOfValue, ctx, sarifSuppressions);
   if (early !== undefined) return early;
   if (suppressed.expiredFailure) {
     return ctx.fail("policy", "Failing because a baseline suppression has expired (--on-expired fail).");
@@ -595,9 +607,9 @@ async function suppressFromBaselines(
   result: ScanResult,
   asOfValue: string | undefined,
   ctx: CommandContext,
-): Promise<{ result: ScanResult; expiredFailure: boolean } | number> {
+): Promise<{ result: ScanResult; expiredFailure: boolean; suppressed: Finding[] } | number> {
   const paths = state.args.includes("--baseline") ? state.optionValues("--baseline") : (state.config?.baseline ?? []);
-  if (paths.length === 0) return { result, expiredFailure: false };
+  if (paths.length === 0) return { result, expiredFailure: false, suppressed: [] };
   const today = asOfValue ?? new Date().toISOString().slice(0, 10);
   const warnValue = state.optionValue("--baseline-warn-days");
   const warnWithinDays = warnValue === undefined ? DEFAULT_WARN_DAYS : Number(warnValue);
@@ -622,7 +634,11 @@ async function suppressFromBaselines(
     return ctx.failActionable("parse", invalidConfig(detail));
   }
   const evaluated = evaluateBaseline(result, baseline, { today, warnWithinDays, onExpired });
-  return { result: evaluated.result, expiredFailure: expiredSuppressionsFail(onExpired, evaluated.expired) };
+  return {
+    result: evaluated.result,
+    suppressed: evaluated.suppressed,
+    expiredFailure: expiredSuppressionsFail(onExpired, evaluated.expired),
+  };
 }
 
 /** What the command prints. A number is the exit code for the whole run; `undefined` means the gates still apply. */
@@ -631,6 +647,7 @@ async function printFindings(
   result: ScanResult,
   asOfValue: string | undefined,
   ctx: CommandContext,
+  sarifSuppressions: ReporterOptions["sarifSuppressions"],
 ): Promise<number | undefined> {
   if (state.command === "context") return printContextPacket(state, result, ctx);
   if (state.command === "report-issue") return printIssueReport(state, result, ctx);
@@ -641,7 +658,7 @@ async function printFindings(
     return undefined;
   }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
-  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue);
+  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue, sarifSuppressions);
   process.stdout.write(`${output}\n`);
   if (!args.includes("--write-status")) return undefined;
   const statusRoot = resolve(state.pathArgument);
@@ -714,10 +731,16 @@ async function identifyJsonScan(state: Gated, result: ScanResult): Promise<ScanR
 }
 
 /** The scan report in the format asked for; text and JSON are the fallback. */
-async function renderScanReport(state: Gated, result: ScanResult, asOfValue: string | undefined): Promise<string> {
+async function renderScanReport(
+  state: Gated,
+  result: ScanResult,
+  asOfValue: string | undefined,
+  sarifSuppressions: ReporterOptions["sarifSuppressions"],
+): Promise<string> {
   const { format, json, command } = state;
   const asOf = asOfValue ?? new Date().toISOString().slice(0, 10);
-  const firstRun = command === "scan" && !state.args.includes("--sbom") && !(await hasPersonalConfig());
+  const sbom = state.args.includes("--sbom");
+  const firstRun = command === "scan" && !sbom && !(await hasPersonalConfig());
   if (format !== undefined) {
     const reporter = getScanReporter(format);
     if (reporter) {
@@ -727,8 +750,13 @@ async function renderScanReport(state: Gated, result: ScanResult, asOfValue: str
           forecast: command === "scan" ? buildForecast(result, await bundledRules(), asOf) : undefined,
         });
       }
-      if (format === "sarif" && !state.demo && !state.args.includes("--sbom")) {
-        return reporter.render(result, { predictions: await repositoryPredictions(result.root, asOf) });
+      if (format === "sarif") {
+        const sarifCategory = sbom ? "offing-sbom" : state.demo ? "offing-demo" : undefined;
+        return reporter.render(result, {
+          sarifCategory,
+          sarifSuppressions,
+          predictions: sarifCategory === undefined ? await repositoryPredictions(result.root, asOf) : undefined,
+        });
       }
       if (format === "mermaid") return reporter.render(result, { asOf });
       if (format === "text") return reporter.render(result, { firstRun });

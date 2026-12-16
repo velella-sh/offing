@@ -491,7 +491,7 @@ can keep the artifact private or deliberately publish only this aggregate file.
 
 ## Code scanning
 
-Set `upload-sarif: true` to show findings in the repository's **Security → Code scanning** tab. The Action writes the same findings as SARIF 2.1.0 and hands the file to `github/codeql-action/upload-sarif` under the category `offing`. The job needs one more permission:
+Set `upload-sarif: true` to show findings in the repository's **Security → Code scanning** tab. The Action writes the full SARIF 2.1.0 report to `sarif-path` and hands a separate copy containing only active results to `github/codeql-action/upload-sarif`. Repository scans use the category `offing`; other scan scopes have [separate categories](spec/sarif/v1.md#code-scanning-consumers). The job needs one more permission:
 
 ![GitHub code scanning alert opened from Offing SARIF for a deprecated package, with replacement and verification steps](assets/screenshots/sarif-alert.webp)
 
