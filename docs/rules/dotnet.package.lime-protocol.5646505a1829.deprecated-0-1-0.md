@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0.html"
 image: "/assets/og/dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0.json"
 ---
 
@@ -34,23 +34,23 @@ NuGet marks 504 listed stable version(s) of Lime.Protocol as deprecated (reasons
 | Date from the source | The source gives no day |
 | Replacement | Lime.Protocol |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.lime-protocol.5646505a1829.deprecated-0-1-0` |
 
 ## Sources
 
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.0/0.1.154.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.155/0.2.226.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.228/0.2.307.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.308/0.2.373.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.374/0.3.11.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.3.14/0.5.7.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.5.8/0.6.42.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.6.43/0.7.66-beta.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.67-beta/0.7.173-beta.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.174-beta/0.8.28-beta.json) (accessed 2026-12-05)
-- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.8.29-beta/0.9.8-beta.json) (accessed 2026-12-05)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.0/0.1.154.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.1.155/0.2.226.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.228/0.2.307.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.308/0.2.373.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.2.374/0.3.11.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.3.14/0.5.7.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.5.8/0.6.42.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.6.43/0.7.66-beta.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.67-beta/0.7.173-beta.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.7.174-beta/0.8.28-beta.json) (accessed 2026-12-09)
+- [Lime.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/lime.protocol/page/0.8.29-beta/0.9.8-beta.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -86,7 +86,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Lime.Protocol is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 504 listed stable version(s) of Lime.Protocol as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

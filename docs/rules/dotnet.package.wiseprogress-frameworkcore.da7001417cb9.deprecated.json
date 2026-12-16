@@ -13,14 +13,14 @@
     {
       "title": "WiseProgress.FrameworkCore NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/wiseprogress.frameworkcore/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/wiseprogress.frameworkcore.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/0fe2a44d78da601ae58a0d75f23d081a679b8ffa03128ee332613676fa22d3c0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

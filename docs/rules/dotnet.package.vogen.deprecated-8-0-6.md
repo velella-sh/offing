@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.vogen.deprecated-8-0-6.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.vogen.deprecated-8-0-6.html"
 image: "/assets/og/dotnet.package.vogen.deprecated-8-0-6.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.vogen.deprecated-8-0-6.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Vogen as deprecated (reasons: Other). 
 | Date from the source | The source gives no day |
 | Replacement | Vogen |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.vogen.deprecated-8-0-6` |
 
 ## Sources
 
-- [Vogen NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/vogen/index.json) (accessed 2026-12-05)
+- [Vogen NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/vogen/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Vogen is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of Vogen as deprecated (reasons: Other). The publisher's message: \"This version might cause issues when upgrading from 8.0.5 due an assembly version stamp…",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

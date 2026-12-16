@@ -12,14 +12,14 @@
     {
       "title": "charm.land/bubbletea/v2 v2.2.0 go.mod",
       "url": "https://proxy.golang.org/charm.land/bubbletea/v2/@v/v2.2.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/bubbletea/f510168f189558d57c36ea990c4509c7ba9778f1/go.mod",
       "archivedAt": "2026-11-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

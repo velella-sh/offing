@@ -12,14 +12,14 @@
     {
       "title": "AsyncKeyedLock NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/asynckeyedlock/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/asynckeyedlock.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/c9eff65d1115393b799d59dad1517f600bc23f93b8ebb3f01617a3050a69d975.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

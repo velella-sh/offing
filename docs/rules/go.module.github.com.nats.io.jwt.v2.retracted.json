@@ -12,14 +12,14 @@
     {
       "title": "github.com/nats-io/jwt/v2 v2.8.3 go.mod",
       "url": "https://proxy.golang.org/github.com/nats-io/jwt/v2/@v/v2.8.3.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/nats-io/jwt/629763d5789ab14aea85761700cdde2735bee35e/v2/go.mod",
       "archivedAt": "2026-11-06"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

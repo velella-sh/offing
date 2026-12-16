@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.shabbyrobe.gocovmerge.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.shabbyrobe.gocovmerge.deprecated.html"
 image: "/assets/og/go.module.github.com.shabbyrobe.gocovmerge.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.shabbyrobe.gocovmerge.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest github.com/shabbyrobe/gocovmerge module declares: "This repo has move
 | Date from the source | The source gives no day |
 | Replacement | go.shabbyrobe.org/gocovmerge |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.shabbyrobe.gocovmerge.deprecated` |
 
 ## Sources
 
-- [github.com/shabbyrobe/gocovmerge v0.0.0-20230507112040-c3350d9342df go.mod](https://proxy.golang.org/github.com/shabbyrobe/gocovmerge/@v/v0.0.0-20230507112040-c3350d9342df.mod) (accessed 2026-12-05)
+- [github.com/shabbyrobe/gocovmerge v0.0.0-20230507112040-c3350d9342df go.mod](https://proxy.golang.org/github.com/shabbyrobe/gocovmerge/@v/v0.0.0-20230507112040-c3350d9342df.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/shabbyrobe/gocovmerge is deprecated — dates, impact, migration",
       "description": "The latest github.com/shabbyrobe/gocovmerge module declares: \"This repo has moved to https://git.sr.ht/~shabbyrobe/gocovmerge. The new import path is go.shabbyrobe.org/gocovmerge.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

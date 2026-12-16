@@ -12,14 +12,14 @@
     {
       "title": "runtime.osx-x64.runtime.native.System.IO.Ports NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.osx-x64.runtime.native.system.io.ports/page/4.6.0-preview3.19128.7/9.0.0-preview.5.24306.7.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.osx-x64.runtime.native.system.io.ports.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

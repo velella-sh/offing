@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted.html"
 image: "/assets/og/go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v0.12.0: Contains broken dependency on go.opentelemetry.io/otel/sdk/log/logtest.
 | Affected versions | `vers:golang/v0.12.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted` |
 
 ## Sources
 
-- [go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/@v/v0.24.0.mod) (accessed 2026-12-05)
+- [go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/@v/v0.24.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp versions retracted by its author — dates, impact, migration",
       "description": "v0.12.0: Contains broken dependency on go.opentelemetry.io/otel/sdk/log/logtest..",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

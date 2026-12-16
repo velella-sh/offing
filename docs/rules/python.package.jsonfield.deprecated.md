@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.jsonfield.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.jsonfield.deprecated.html"
 image: "/assets/og/python.package.jsonfield.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.jsonfield.deprecated.json"
 ---
 
 # jsonfield is deprecated on PyPI
 
-**Deprecated.** The source gives no day. Source: [jsonfield on PyPI](https://pypi.org/project/jsonfield/).
+**Deprecated.** The source gives no day. Source: [jsonfield official PyPI package metadata](https://pypi.org/pypi/jsonfield/json).
 
 Check a version:
 
@@ -33,14 +33,13 @@ PyPI lists jsonfield 3.2.0 as Development Status :: 7 - Inactive.
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-inactive` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `pypi-inactive` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.jsonfield.deprecated` |
 
 ## Sources
 
-- [jsonfield on PyPI](https://pypi.org/project/jsonfield/) (accessed 2026-12-05)
-- [jsonfield latest release metadata](https://pypi.org/pypi/jsonfield/json) (accessed 2026-12-05)
+- [jsonfield official PyPI package metadata](https://pypi.org/pypi/jsonfield/json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +75,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "jsonfield is deprecated on PyPI — dates, impact, migration",
       "description": "PyPI lists jsonfield 3.2.0 as Development Status :: 7 - Inactive.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "python",
@@ -90,12 +89,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "jsonfield on PyPI",
-          "url": "https://pypi.org/project/jsonfield/"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "jsonfield latest release metadata",
+          "name": "jsonfield official PyPI package metadata",
           "url": "https://pypi.org/pypi/jsonfield/json"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/jsonfield?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: jsonfield on PyPI (https://pypi.org/project/jsonfield/)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: jsonfield official PyPI package metadata (https://pypi.org/pypi/jsonfield/json)."
           }
         },
         {

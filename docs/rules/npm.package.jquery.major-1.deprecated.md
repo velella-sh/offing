@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.jquery.major-1.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.jquery.major-1.deprecated.html"
 image: "/assets/og/npm.package.jquery.major-1.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.jquery.major-1.deprecated.json"
 ---
 
 # jquery majors 1–2 are deprecated
 
-**Deprecated.** The source gives no day. Source: [jquery on npm](https://www.npmjs.com/package/jquery).
+**Deprecated.** The source gives no day. Source: [jquery official npm registry metadata](https://registry.npmjs.org/jquery).
 
 Check a version:
 
@@ -30,17 +30,16 @@ This version is deprecated. Please upgrade to the latest version or find support
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/jquery` |
-| Affected versions | `vers:npm/>=1.0.0\|<3.0.0-0` |
+| Affected versions | `vers:npm/1.5.1\|1.6.2\|1.6.3\|1.7.2\|1.7.3\|1.8.2\|1.8.3\|1.9.1\|1.11.0-beta3\|1.11.0-rc1\|1.11.0\|1.11.1-beta1\|1.11.1-rc1\|1.11.1-rc2\|1.11.1\|1.11.2\|1.11.3\|1.12.0\|1.12.1\|1.12.2\|1.12.3\|1.12.4\|2.1.0-beta2\|2.1.0-beta3\|2.1.0-rc1\|2.1.0\|2.1.1-beta1\|2.1.1-rc1\|2.1.1-rc2\|2.1.1\|2.1.2\|2.1.3\|2.1.4\|2.2.0\|2.2.1\|2.2.2\|2.2.3\|2.2.4` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.jquery.major-1.deprecated` |
 
 ## Sources
 
-- [jquery on npm](https://www.npmjs.com/package/jquery) (accessed 2026-12-06)
-- [jquery registry metadata](https://registry.npmjs.org/jquery) (accessed 2026-12-06)
+- [jquery official npm registry metadata](https://registry.npmjs.org/jquery) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "jquery majors 1–2 are deprecated — dates, impact, migration",
       "description": "This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "jquery on npm",
-          "url": "https://www.npmjs.com/package/jquery"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "jquery registry metadata",
+          "name": "jquery official npm registry metadata",
           "url": "https://registry.npmjs.org/jquery"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/jquery?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/>=1.0.0|\u003c3.0.0-0. Source: jquery on npm (https://www.npmjs.com/package/jquery)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/1.5.1|1.6.2|1.6.3|1.7.2|1.7.3|1.8.2|1.8.3|1.9.1|1.11.0-beta3|1.11.0-rc1|1.11.0|1.11.1-beta1|1.11.1-rc1|1.11.1-rc2|1.11.1|1.11.2|1.11.3|1.12.0|1.12.1|1.12.2|1.12.3|1.12.4|2.1.0-beta2|2.1.0-beta3|2.1.0-rc1|2.1.0|2.1.1-beta1|2.1.1-rc1|2.1.1-rc2|2.1.1|2.1.2|2.1.3|2.1.4|2.2.0|2.2.1|2.2.2|2.2.3|2.2.4. Source: jquery official npm registry metadata (https://registry.npmjs.org/jquery)."
           }
         },
         {

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated.html"
 image: "/assets/og/go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/m
 | Date from the source | The source gives no day |
 | Replacement | go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated` |
 
 ## Sources
 
-- [github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 go.mod](https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod) (accessed 2026-12-05)
+- [github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 go.mod](https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric is deprecated — dates, impact, migration",
       "description": "The latest github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric module declares: \"Use the standard OpenTelemetry OTLP metric exporter…",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

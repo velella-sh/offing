@@ -10,16 +10,16 @@
   "summary": "PyPI lists azure-servicemanagement-legacy 0.20.8 as Development Status :: 7 - Inactive.",
   "sources": [
     {
-      "title": "azure-servicemanagement-legacy latest release metadata",
+      "title": "azure-servicemanagement-legacy official PyPI package metadata",
       "url": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20241023171013/https://pypi.org/pypi/azure-servicemanagement-legacy/json",
-      "archivedAt": "2024-10-23"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/066da94a7793bf6b966164ce6c85771818440218/importer-evidence/reverify/2026-12-09/b051176e68d4146bcd662393dea3ac27d17284e491eeaaf66a0a4a8aa7a7b89a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

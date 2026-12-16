@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.postgresql.end-of-life-19.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-19.html"
 image: "/assets/og/database.postgresql.end-of-life-19.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.postgresql.end-of-life-19.json"
 ---
 
@@ -33,13 +33,13 @@ The PostgreSQL Global Development Group lists 2031-11-19 as the final release da
 | Affected versions | `vers:semver/>=19.0.0\|<20.0.0` |
 | Date from the source | 2031-11-19 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-19` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-05)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -88,7 +88,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "PostgreSQL 19 reaches end of life on 2031-11-19 — dates, impact, migration",
       "description": "The PostgreSQL Global Development Group lists 2031-11-19 as the final release date for major version 19. Community bug and security fixes end after that release.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "database",

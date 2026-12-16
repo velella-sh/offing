@@ -11,24 +11,17 @@
   "replacement": "@popperjs/core",
   "sources": [
     {
-      "title": "popper.js package deprecation notice",
-      "url": "https://www.npmjs.com/package/popper.js",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251225161021/https://www.npmjs.com/package/popper.js",
-      "archivedAt": "2025-12-25"
-    },
-    {
-      "title": "popper.js version metadata",
+      "title": "popper.js official npm registry metadata",
       "url": "https://registry.npmjs.org/popper.js",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260923040959/https://registry.npmjs.org/popper.js",
-      "archivedAt": "2026-09-23"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/73f5890ba5902b11d9550a2fdc29512f5f09a7d272ca1df5aa7af64ff05d0a00.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

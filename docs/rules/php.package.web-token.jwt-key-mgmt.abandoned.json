@@ -11,21 +11,16 @@
   "replacement": "web-token/jwt-library",
   "sources": [
     {
-      "title": "web-token/jwt-key-mgmt on Packagist",
-      "url": "https://packagist.org/packages/web-token/jwt-key-mgmt",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260608181834/https://packagist.org/packages/web-token/jwt-key-mgmt",
-      "archivedAt": "2026-06-08"
-    },
-    {
-      "title": "web-token/jwt-key-mgmt Composer metadata",
-      "url": "https://repo.packagist.org/p2/web-token/jwt-key-mgmt.json",
-      "accessedAt": "2026-12-06"
+      "title": "web-token/jwt-key-mgmt official Packagist package metadata",
+      "url": "https://packagist.org/packages/web-token/jwt-key-mgmt.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e41bff4b69ff84d1e07adfc0a6b488e08bbc0f4ae42be6eebdd126c96a789836.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

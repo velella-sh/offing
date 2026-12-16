@@ -3,7 +3,7 @@
   "id": "php.runtime.eol-7.4",
   "ecosystem": "php",
   "purl": "pkg:generic/php",
-  "affectedVersions": "vers:semver/>=7.4.0|<8.0.0",
+  "affectedVersions": "vers:semver/>=7.4.0|<7.5.0",
   "event": "end-of-life",
   "severity": "high",
   "title": "PHP 7.4 is end-of-life",
@@ -14,22 +14,22 @@
     {
       "title": "PHP unsupported branches",
       "url": "https://www.php.net/eol.php",
-      "accessedAt": "2026-11-28",
+      "accessedAt": "2026-12-12",
       "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
       "archivedAt": "2026-11-29"
     },
     {
       "title": "PHP supported versions",
       "url": "https://www.php.net/supported-versions.php",
-      "accessedAt": "2026-11-28",
+      "accessedAt": "2026-12-12",
       "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
       "archivedAt": "2026-11-29"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@13"
   },
   "migration": {
     "constraints": [

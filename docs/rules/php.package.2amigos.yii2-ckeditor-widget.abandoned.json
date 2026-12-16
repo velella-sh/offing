@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.2amigos.yii2-ckeditor-widget.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/2amigos/yii2-ckeditor-widget",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "2amigos/yii2-ckeditor-widget is abandoned",
+  "summary": "Packagist marks 2amigos/yii2-ckeditor-widget as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "2amigos/yii2-ckeditor-widget on Packagist",
+      "url": "https://packagist.org/packages/2amigos/yii2-ckeditor-widget",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/1a3736fa6102f556b9c4a2724df224009fa08b190823a43ae7b6b77f06b30655",
+      "archivedAt": "2026-12-12"
+    },
+    {
+      "title": "2amigos/yii2-ckeditor-widget Composer metadata",
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+      "archivedAt": "2026-12-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
+  }
+}

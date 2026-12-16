@@ -14,22 +14,22 @@
     {
       "title": "App Engine standard environment runtime support schedule",
       "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-11",
       "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
       "archivedAt": "2025-10-13"
     },
     {
       "title": "App Engine upgrade guide: Go 1.11 end of support",
       "url": "https://docs.cloud.google.com/appengine/docs/standard/go/upgrade-go-runtime",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260419104924/https://docs.cloud.google.com/appengine/docs/standard/go/upgrade-go-runtime",
-      "archivedAt": "2026-04-19"
+      "accessedAt": "2026-12-11",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/fdf7d603a28e0639a5f8431c9df7362896218e330ebce96fd15f610006477363.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-11",
+    "reviewer": "ebb-gates@9"
   },
   "migration": {
     "constraints": [

@@ -10,23 +10,16 @@
   "summary": "PyPI marks azure-applicationinsights as archived: the project does not expect to be updated in the future.",
   "sources": [
     {
-      "title": "azure-applicationinsights project status (PyPI Simple API)",
+      "title": "azure-applicationinsights official PyPI project status",
       "url": "https://pypi.org/simple/azure-applicationinsights/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261205195815id_/https://pypi.org/simple/azure-applicationinsights/",
-      "archivedAt": "2026-12-05"
-    },
-    {
-      "title": "azure-applicationinsights publisher metadata on PyPI",
-      "url": "https://pypi.org/pypi/azure-applicationinsights/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260623001243/https://pypi.org/pypi/azure-applicationinsights/json",
-      "archivedAt": "2026-06-23"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/066da94a7793bf6b966164ce6c85771818440218/importer-evidence/reverify/2026-12-09/8fea0f5efdc1f6054983d0bff37b580872768b6577cbe7af639ba6909a876bae.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

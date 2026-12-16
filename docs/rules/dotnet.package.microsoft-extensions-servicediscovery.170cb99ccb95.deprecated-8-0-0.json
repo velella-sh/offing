@@ -13,14 +13,14 @@
     {
       "title": "Microsoft.Extensions.ServiceDiscovery NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.servicediscovery/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.servicediscovery.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/b32ffd15b38c3bfbe905a59e86a1e7e9f72843ae658a0a0974ba5dd4237fa263.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -13,12 +13,14 @@
     {
       "title": "Amazon RDS for MariaDB calendar, 11.8.5: standard support",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-12",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/94ab73ba0e06c8e15fff7aea9c43e52adbe56e01/importer-evidence/reverify/2026-12-09/ac7ec3f16c138bb17728fd0755122211d2773daff70e4ff059a49b709ab93194.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "gemini-agent"
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
   }
 }

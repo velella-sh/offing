@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.modernc.org.libc.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.modernc.org.libc.retracted.html"
 image: "/assets/og/go.module.modernc.org.libc.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.modernc.org.libc.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.43.0: no rationale in go.mod. v1.67.5: no rationale in go.mod. v1.74.2: freea
 | Affected versions | `vers:golang/v1.43.0\|v1.67.5\|v1.74.2\|v1.74.3\|v1.77.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.modernc.org.libc.retracted` |
 
 ## Sources
 
-- [modernc.org/libc v1.83.0 go.mod](https://proxy.golang.org/modernc.org/libc/@v/v1.83.0.mod) (accessed 2026-12-05)
+- [modernc.org/libc v1.83.0 go.mod](https://proxy.golang.org/modernc.org/libc/@v/v1.83.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "modernc.org/libc versions retracted by its author — dates, impact, migration",
       "description": "v1.43.0: no rationale in go.mod. v1.67.5: no rationale in go.mod. v1.74.2: freeaddrinfo leaks a locked ___lock entry; deadlocks name resolution, fixed in v1.74.4.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

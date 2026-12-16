@@ -13,14 +13,14 @@
     {
       "title": "github.com/go-chi/chi v1.5.5 go.mod",
       "url": "https://proxy.golang.org/github.com/go-chi/chi/@v/v1.5.5.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/go-chi/chi/bbb989dcdf2943dd4cc8bc3381057cb632d1e73e/go.mod",
       "archivedAt": "2023-09-07"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/php.package.paypal.paypalhttp.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.paypal.paypalhttp.abandoned.html"
 image: "/assets/og/php.package.paypal.paypalhttp.abandoned.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/php.package.paypal.paypalhttp.abandoned.json"
 ---
 
 # paypal/paypalhttp is abandoned
 
-**Deprecated.** The source gives no day. Source: [paypal/paypalhttp on Packagist](https://packagist.org/packages/paypal/paypalhttp).
+**Deprecated.** The source gives no day. Source: [paypal/paypalhttp official Packagist package metadata](https://packagist.org/packages/paypal/paypalhttp.json).
 
 Check a version:
 
@@ -33,14 +33,13 @@ Packagist marks paypal/paypalhttp as abandoned and no longer maintained.
 | Affected versions | `vers:composer/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by claude-agent, drafted by the `php-2` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `php-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `php.package.paypal.paypalhttp.abandoned` |
 
 ## Sources
 
-- [paypal/paypalhttp on Packagist](https://packagist.org/packages/paypal/paypalhttp) (accessed 2026-12-06)
-- [paypal/paypalhttp Composer metadata](https://repo.packagist.org/p2/paypal/paypalhttp.json) (accessed 2026-12-06)
+- [paypal/paypalhttp official Packagist package metadata](https://packagist.org/packages/paypal/paypalhttp.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -50,14 +49,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
 - [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "paypal/paypalhttp is abandoned — dates, impact, migration",
       "description": "Packagist marks paypal/paypalhttp as abandoned and no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "php",
@@ -90,13 +89,8 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "paypal/paypalhttp on Packagist",
-          "url": "https://packagist.org/packages/paypal/paypalhttp"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "paypal/paypalhttp Composer metadata",
-          "url": "https://repo.packagist.org/p2/paypal/paypalhttp.json"
+          "name": "paypal/paypalhttp official Packagist package metadata",
+          "url": "https://packagist.org/packages/paypal/paypalhttp.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/php.json",
@@ -116,7 +110,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:composer/paypal/paypalhttp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:composer/*. Source: paypal/paypalhttp on Packagist (https://packagist.org/packages/paypal/paypalhttp)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:composer/*. Source: paypal/paypalhttp official Packagist package metadata (https://packagist.org/packages/paypal/paypalhttp.json)."
           }
         },
         {

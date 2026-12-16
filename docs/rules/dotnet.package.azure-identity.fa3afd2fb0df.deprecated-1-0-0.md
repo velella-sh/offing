@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0.html"
 image: "/assets/og/dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 26 listed stable version(s) of Azure.Identity as deprecated (reasons
 | Affected versions | `vers:nuget/>=1.0.0\|<=1.11.3` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0` |
 
 ## Sources
 
-- [Azure.Identity NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json) (accessed 2026-12-05)
+- [Azure.Identity NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Azure.Identity is deprecated on NuGet (>=1.0.0|\u003c=1.11.3) — dates, impact, migration",
       "description": "NuGet marks 26 listed stable version(s) of Azure.Identity as deprecated (reasons: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

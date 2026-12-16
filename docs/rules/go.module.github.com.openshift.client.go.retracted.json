@@ -12,14 +12,14 @@
     {
       "title": "github.com/openshift/client-go v0.0.0-20261117110410-e591d492769c go.mod",
       "url": "https://proxy.golang.org/github.com/openshift/client-go/@v/v0.0.0-20261117110410-e591d492769c.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/openshift/client-go/e591d492769c9fa690efb80f147ffdc94e4930f2/go.mod",
       "archivedAt": "2026-11-17"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -11,23 +11,16 @@
   "replacement": "symfony/mime",
   "sources": [
     {
-      "title": "laminas/laminas-mime on Packagist",
-      "url": "https://packagist.org/packages/laminas/laminas-mime",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206003218/https://packagist.org/packages/laminas/laminas-mime",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "laminas/laminas-mime Composer metadata",
-      "url": "https://repo.packagist.org/p2/laminas/laminas-mime.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206003240/https://repo.packagist.org/p2/laminas/laminas-mime.json",
-      "archivedAt": "2026-12-06"
+      "title": "laminas/laminas-mime official Packagist package metadata",
+      "url": "https://packagist.org/packages/laminas/laminas-mime.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/268ef322a7fd4b735f2b41fe418d1ec455d5ab78bc16912caeed723d997623ac.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

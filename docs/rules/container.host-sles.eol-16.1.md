@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-sles.eol-16.1.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-sles.eol-16.1.html"
 image: "/assets/og/container.host-sles.eol-16.1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.host-sles.eol-16.1.json"
 ---
 
@@ -33,13 +33,13 @@ The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 1
 | Affected versions | `vers:semver/>=16.1.0\|<16.2.0` |
 | Date from the source | 2028-11-30 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `vendor-sles` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.host-sles.eol-16.1` |
 
 ## Sources
 
-- [SUSE Linux Enterprise Server product lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-12-05)
+- [SUSE Linux Enterprise Server product lifecycle](https://www.suse.com/lifecycle/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -81,7 +81,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "SLES 16.1 reaches end of life on 2028-11-30 — dates, impact, migration",
       "description": "The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 16.1 ending on November 30, 2028. Long-term support ends on November 30, 2031.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",

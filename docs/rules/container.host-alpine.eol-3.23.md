@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-alpine.eol-3.23.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-alpine.eol-3.23.html"
 image: "/assets/og/container.host-alpine.eol-3.23.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.host-alpine.eol-3.23.json"
 ---
 
@@ -33,13 +33,14 @@ Alpine ends regular 3.23 main repository support on 2027-11-01.
 | Affected versions | `vers:semver/>=3.23.0\|<3.24.0` |
 | Date from the source | 2027-11-01 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `distro-alpine` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.host-alpine.eol-3.23` |
 
 ## Sources
 
-- [Alpine release branches](https://alpinelinux.org/releases/) (accessed 2026-12-06)
+- [Alpine release branches](https://alpinelinux.org/releases/) (accessed 2026-12-09)
+- [Alpine Linux release branches](https://alpinelinux.org/releases.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -82,7 +83,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Alpine 3.23 main support ends — dates, impact, migration",
       "description": "Alpine ends regular 3.23 main repository support on 2027-11-01.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -98,6 +99,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Alpine release branches",
           "url": "https://alpinelinux.org/releases/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

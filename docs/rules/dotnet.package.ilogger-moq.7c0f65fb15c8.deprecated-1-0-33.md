@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33.html"
 image: "/assets/og/dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of ILogger.Moq as deprecated (reasons: Ot
 | Date from the source | The source gives no day |
 | Replacement | ILogger.Moq |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33` |
 
 ## Sources
 
-- [ILogger.Moq NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ilogger.moq/index.json) (accessed 2026-12-05)
+- [ILogger.Moq NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ilogger.moq/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "ILogger.Moq is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of ILogger.Moq as deprecated (reasons: Other). The publisher's message: \"Released the wrong version\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -12,14 +12,14 @@
     {
       "title": "google.golang.org/api v0.317.0 go.mod",
       "url": "https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-api-go-client/02c388d20cd4c8f3b07f7430d13ba1850a24daa9/go.mod",
       "archivedAt": "2026-11-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

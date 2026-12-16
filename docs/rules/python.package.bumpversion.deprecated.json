@@ -12,14 +12,14 @@
     {
       "title": "bumpversion latest release metadata",
       "url": "https://pypi.org/pypi/bumpversion/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260623191717/https://pypi.org/pypi/bumpversion/json",
-      "archivedAt": "2026-06-23"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/67353c71fb1e6dc8630f2d5f46291523757bf24cb12360496d976ada7e449579.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

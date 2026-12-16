@@ -50,14 +50,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
 - [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
 
 
 ## Data

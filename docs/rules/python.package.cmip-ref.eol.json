@@ -11,17 +11,17 @@
   "replacement": "climate-ref",
   "sources": [
     {
-      "title": "cmip_ref rename and maintenance notice",
-      "url": "https://pypi.org/project/cmip-ref/",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250317073132/https://pypi.org/project/cmip-ref/",
-      "archivedAt": "2025-03-17"
+      "title": "cmip-ref official PyPI project status",
+      "url": "https://pypi.org/simple/cmip-ref/",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/066da94a7793bf6b966164ce6c85771818440218/importer-evidence/reverify/2026-12-09/0683a045eea86e8107a54d5725bf0597a7a26428397806ed0c981d9776432ce9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   },
   "migration": {
     "constraints": [

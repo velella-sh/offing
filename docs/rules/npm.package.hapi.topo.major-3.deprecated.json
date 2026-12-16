@@ -3,28 +3,23 @@
   "id": "npm.package.hapi.topo.major-3.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40hapi/topo",
-  "affectedVersions": "vers:npm/>=3.0.0|<5.0.0-0",
+  "affectedVersions": "vers:npm/3.1.0|3.1.2|3.1.3|3.1.4|3.1.5|3.1.6|4.0.0|4.0.1",
   "event": "deprecated",
   "severity": "medium",
   "title": "@hapi/topo majors 3–4 are deprecated",
   "summary": "This version has been deprecated and is no longer supported or maintained",
   "sources": [
     {
-      "title": "@hapi/topo on npm",
-      "url": "https://www.npmjs.com/package/@hapi/topo",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423123715/https://www.npmjs.com/package/@hapi/topo",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@hapi/topo registry metadata",
+      "title": "@hapi/topo official npm registry metadata",
       "url": "https://registry.npmjs.org/@hapi%2ftopo",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/efdd07db4baad944ca1f2e30b354b3dbe49a8858bc8e97f8f86fc09827d4fbe9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

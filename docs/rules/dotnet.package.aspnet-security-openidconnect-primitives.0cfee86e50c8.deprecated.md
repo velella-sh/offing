@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.aspnet-security-openidconnect-primitives.0cfee86e50c8.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.aspnet-security-openidconnect-primitives.0cfee86e50c8.deprecated.html"
 image: "/assets/og/dotnet.package.aspnet-security-openidconnect-primitives.0cfee86e50c8.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.aspnet-security-openidconnect-primitives.0cfee86e50c8.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 5 listed stable version(s) of AspNet.Security.OpenIdConnect.Primitiv
 | Date from the source | The source gives no day |
 | Replacement | OpenIddict.AspNetCore |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.aspnet-security-openidconnect-primitives.0cfee86e50c8.deprecated` |
 
 ## Sources
 
-- [AspNet.Security.OpenIdConnect.Primitives NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspnet.security.openidconnect.primitives/index.json) (accessed 2026-12-05)
-- [OpenIddict.AspNetCore NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/openiddict.aspnetcore/index.json) (accessed 2026-12-05)
+- [AspNet.Security.OpenIdConnect.Primitives NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspnet.security.openidconnect.primitives/index.json) (accessed 2026-12-09)
+- [OpenIddict.AspNetCore NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/openiddict.aspnetcore/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "AspNet.Security.OpenIdConnect.Primitives is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 5 listed stable version(s) of AspNet.Security.OpenIdConnect.Primitives as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

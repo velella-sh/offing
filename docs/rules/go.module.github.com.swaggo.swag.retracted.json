@@ -12,14 +12,14 @@
     {
       "title": "github.com/swaggo/swag v1.16.6 go.mod",
       "url": "https://proxy.golang.org/github.com/swaggo/swag/@v/v1.16.6.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/swaggo/swag/f676981e12b892b4a2c5f50cd3dbc96d469ca358/go.mod",
       "archivedAt": "2025-07-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

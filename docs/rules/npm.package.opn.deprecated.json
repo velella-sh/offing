@@ -11,23 +11,16 @@
   "replacement": "open",
   "sources": [
     {
-      "title": "opn on npm",
-      "url": "https://www.npmjs.com/package/opn",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250506011124/https://www.npmjs.com/package/opn",
-      "archivedAt": "2025-05-06"
-    },
-    {
-      "title": "opn registry metadata",
+      "title": "opn official npm registry metadata",
       "url": "https://registry.npmjs.org/opn",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230516142046/https://registry.npmjs.org/opn",
-      "archivedAt": "2023-05-16"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/64e70fce582af3117fcea5ae59e6ab1f599ee7b9a763ee445d9be771d3d31b05.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

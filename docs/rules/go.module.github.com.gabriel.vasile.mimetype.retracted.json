@@ -12,14 +12,14 @@
     {
       "title": "github.com/gabriel-vasile/mimetype v1.4.16 go.mod",
       "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/gabriel-vasile/mimetype/c2e13b679777049e68b44bd20009ee3b0ab5e6cb/go.mod",
       "archivedAt": "2026-10-17"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

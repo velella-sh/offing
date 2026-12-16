@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html"
 image: "/assets/og/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.json"
 ---
 
 # NuGet.Protocol is deprecated on NuGet
 
-**Deprecated.** The source gives no day. Source: [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.3.6558.json).
+**Deprecated.** The source gives no day. Source: [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json).
 
 Check a version:
 
@@ -33,13 +33,13 @@ NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons:
 | Affected versions | `vers:nuget/>=4.3.1\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1` |
 
 ## Sources
 
-- [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.3.6558.json) (accessed 2026-12-05)
+- [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "NuGet.Protocol is deprecated on NuGet (>=4.3.1|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd1… b05f59fe — dates, impact, migration",
       "description": "NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -94,7 +94,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "NuGet.Protocol NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.3.6558.json"
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -114,7 +114,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:nuget/NuGet.Protocol?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=4.3.1|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Protocol NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.3.6558.json)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=4.3.1|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Protocol NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json)."
           }
         },
         {

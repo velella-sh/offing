@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.imagej.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.imagej.deprecated.html"
 image: "/assets/og/python.package.imagej.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.imagej.deprecated.json"
 ---
 
 # imagej was renamed to pyimagej
 
-**Deprecated.** The source gives no day. Replacement: pyimagej. Source: [imagej rename notice](https://pypi.org/project/imagej/).
+**Deprecated.** The source gives no day. Replacement: pyimagej. Source: [imagej official PyPI package metadata](https://pypi.org/pypi/imagej/json).
 
 Check a version:
 
@@ -34,13 +34,13 @@ The maintainers state that the imagej Python package was renamed to pyimagej.
 | Date from the source | The source gives no day |
 | Replacement | pyimagej |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.imagej.deprecated` |
 
 ## Sources
 
-- [imagej rename notice](https://pypi.org/project/imagej/) (accessed 2026-12-06)
+- [imagej official PyPI package metadata](https://pypi.org/pypi/imagej/json) (accessed 2026-12-09)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "imagej was renamed to pyimagej — dates, impact, migration",
       "description": "The maintainers state that the imagej Python package was renamed to pyimagej.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "python",
@@ -104,8 +104,8 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "imagej rename notice",
-          "url": "https://pypi.org/project/imagej/"
+          "name": "imagej official PyPI package metadata",
+          "url": "https://pypi.org/pypi/imagej/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +125,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/imagej?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: imagej rename notice (https://pypi.org/project/imagej/)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: imagej official PyPI package metadata (https://pypi.org/pypi/imagej/json)."
           }
         },
         {

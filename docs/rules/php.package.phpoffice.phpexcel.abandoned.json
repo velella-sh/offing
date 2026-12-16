@@ -11,23 +11,16 @@
   "replacement": "phpoffice/phpspreadsheet",
   "sources": [
     {
-      "title": "phpoffice/phpexcel on Packagist",
-      "url": "https://packagist.org/packages/phpoffice/phpexcel",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206011356/https://packagist.org/packages/phpoffice/phpexcel",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "phpoffice/phpexcel Composer metadata",
-      "url": "https://repo.packagist.org/p2/phpoffice/phpexcel.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206011416/https://repo.packagist.org/p2/phpoffice/phpexcel.json",
-      "archivedAt": "2026-12-06"
+      "title": "phpoffice/phpexcel official Packagist package metadata",
+      "url": "https://packagist.org/packages/phpoffice/phpexcel.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/70928f8b625ebe659ac21b2e936795defa377a7e33f9914f755bffd838d50fad.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

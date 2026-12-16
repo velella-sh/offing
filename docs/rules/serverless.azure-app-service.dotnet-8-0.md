@@ -1,18 +1,18 @@
 ---
-title: "App Service .NET 8 stack is scheduled to leave support — dates, impact, migration"
-description: "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…"
+title: "Azure App Service ended support for .NET 8 on 2026-11-10 — dates, impact, migration"
+description: "Azure App Service follows the community support timeline for its runtime stacks. .NET 8 reached end of support on November 10, 2026."
 layout: doc
 permalink: "/rules/serverless.azure-app-service.dotnet-8-0.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-8-0.html"
 image: "/assets/og/serverless.azure-app-service.dotnet-8-0.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/serverless.azure-app-service.dotnet-8-0.json"
 ---
 
-# App Service .NET 8 stack is scheduled to leave support
+# Azure App Service ended support for .NET 8 on 2026-11-10
 
-**Scheduled end of life** as of 2026-11-10. Replacement: App Service .NET 10 or later. Source: [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy).
+**End of support** as of 2026-11-10. Replacement: App Service .NET 10 or later. Source: [Language runtime support policy for Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy).
 
 Check a version:
 
@@ -20,13 +20,13 @@ Check a version:
 offing check pkg:generic/azure-app-service/dotnet
 ```
 
-Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The .NET support policy announces the end of support for .NET 8 on 2026-11-10, so plan the DOTNETCORE|8.0 stack upgrade before that date.
+Azure App Service follows the community support timeline for its runtime stacks. .NET 8 reached end of support on November 10, 2026. Apps using .NET 8 continue to run, but Azure App Service no longer provides security patches or related support for that runtime.
 
 [Look up another package or runtime](../lookup/)
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | End of support |
 | Severity | low |
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/azure-app-service/dotnet` |
@@ -34,15 +34,15 @@ Azure App Service follows the community support timeline for each language stack
 | Date from the source | 2026-11-10 |
 | Replacement | App Service .NET 10 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `serverless.azure-app-service.dotnet-8-0` |
 
 ## Sources
 
-- [Language Runtime Support Policy - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-11-28)
-- [.NET and ASP.NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-28)
-- [Deploy .NET 10 to App Service](https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore) (accessed 2026-11-28)
+- [Language runtime support policy for Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) (accessed 2026-12-09)
+- [.NET releases index and end-of-support dates](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json) (accessed 2026-12-09)
+- [Deploy .NET 10 to Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore) (accessed 2026-12-09)
 
 ## Migration
 
@@ -99,34 +99,34 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "@id": "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-8-0.html",
       "url": "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-8-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/serverless.azure-app-service.dotnet-8-0.html",
-      "headline": "App Service .NET 8 stack is scheduled to leave support — dates, impact, migration",
-      "description": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related…",
+      "headline": "Azure App Service ended support for .NET 8 on 2026-11-10 — dates, impact, migration",
+      "description": "Azure App Service follows the community support timeline for its runtime stacks. .NET 8 reached end of support on November 10, 2026.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-support",
         "serverless",
         "low"
       ],
       "about": {
         "@type": "Thing",
-        "name": "App Service .NET 8 stack is scheduled to leave support",
+        "name": "Azure App Service ended support for .NET 8 on 2026-11-10",
         "identifier": "pkg:generic/azure-app-service/dotnet"
       },
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Language Runtime Support Policy - Azure App Service",
+          "name": "Language runtime support policy for Azure App Service",
           "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy"
         },
         {
           "@type": "CreativeWork",
-          "name": ".NET and ASP.NET Core Support Policy",
-          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+          "name": ".NET releases index and end-of-support dates",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json"
         },
         {
           "@type": "CreativeWork",
-          "name": "Deploy .NET 10 to App Service",
+          "name": "Deploy .NET 10 to Azure App Service",
           "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
         }
       ],
@@ -147,7 +147,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/azure-app-service/dotnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-10. Affected versions: vers:semver/>=8.0.0|\u003c9.0.0. Source: Language Runtime Support Policy - Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/language-support-policy)."
+            "text": "End of support as of 2026-11-10. Affected versions: vers:semver/>=8.0.0|\u003c9.0.0. Source: Language runtime support policy for Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/language-support-policy)."
           }
         },
         {

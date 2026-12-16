@@ -70,9 +70,12 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Same ecosystem
 
+- [adler is unmaintained](rust.crate.adler.unmaintained.html)
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
+- [instant is unmaintained](rust.crate.instant.unmaintained.html)
+- [paste is unmaintained](rust.crate.paste.unmaintained.html)
 - [tempdir is no longer maintained](rust.crate.tempdir.unmaintained.html)
 
 

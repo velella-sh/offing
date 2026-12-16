@@ -12,14 +12,14 @@
     {
       "title": "modernc.org/sqlite v1.64.0 go.mod",
       "url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://gitlab.com/cznic/sqlite/-/raw/6a88625bbbb68b6e93f486ee2a6b04e00126e683/go.mod",
       "archivedAt": "2026-12-01"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

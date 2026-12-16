@@ -8,26 +8,27 @@
   "severity": "low",
   "title": ".NET 11 reaches end of support on 2028-11-14",
   "summary": ".NET 11 (Standard Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
-  "replacement": ".NET 10 (LTS), or the newest supported LTS release",
   "deadline": "2028-11-14",
   "sources": [
     {
-      "title": ".NET and .NET Core official support policy",
-      "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
-      "archivedAt": "2021-11-25"
+      "title": "Microsoft .NET release metadata",
+      "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
     },
     {
-      "title": ".NET Core releases index",
-      "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-      "accessedAt": "2026-12-06"
+      "title": "Microsoft .NET support policy",
+      "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   },
   "migration": {
     "constraints": [

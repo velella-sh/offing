@@ -12,21 +12,21 @@
     {
       "title": "NuGet.Configuration NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.configuration/page/1.0.0-master-50021939/4.8.2.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.configuration.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/66afbc95b54a6782682c36b2d31c95ac255b0f4a6e0edf3f9d686027a6c53ab6.snapshot"
     },
     {
       "title": "NuGet.Configuration NuGet registration page",
-      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.configuration/page/4.9.0-rtm.5658/6.0.6.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.configuration.json"
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.configuration/page/4.9.0-rtm.5658/6.0.3-rc.1.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/745dad8e264eca4d699e8a002e907ec3abf484433ec410801703a69275960381.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

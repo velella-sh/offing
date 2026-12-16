@@ -14,22 +14,22 @@
     {
       "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
       "archivedAt": "2026-11-20"
     },
     {
       "title": "AWS Security Hub CSPM: EKS standard support changes",
       "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260702182826/https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html",
-      "archivedAt": "2026-07-02"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a00c626cdd11125d48923d8f29957427700911ea666fa38559c2b6b9c48f5f1c.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-03",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

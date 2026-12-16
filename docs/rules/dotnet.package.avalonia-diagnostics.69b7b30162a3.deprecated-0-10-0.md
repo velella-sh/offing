@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0.html"
 image: "/assets/og/dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 73 listed stable version(s) of Avalonia.Diagnostics as deprecated (r
 | Date from the source | The source gives no day |
 | Replacement | AvaloniaUI.DiagnosticsSupport |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.avalonia-diagnostics.69b7b30162a3.deprecated-0-10-0` |
 
 ## Sources
 
-- [Avalonia.Diagnostics NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/avalonia.diagnostics/index.json) (accessed 2026-12-05)
+- [Avalonia.Diagnostics NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/avalonia.diagnostics/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Avalonia.Diagnostics is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 73 listed stable version(s) of Avalonia.Diagnostics as deprecated (reasons: Legacy). The publisher's message: \"Legacy DevTools are no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

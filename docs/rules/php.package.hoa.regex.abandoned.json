@@ -10,21 +10,16 @@
   "summary": "Packagist marks hoa/regex as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "hoa/regex on Packagist",
-      "url": "https://packagist.org/packages/hoa/regex",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206001647/https://packagist.org/packages/hoa/regex",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "hoa/regex Composer metadata",
-      "url": "https://repo.packagist.org/p2/hoa/regex.json",
-      "accessedAt": "2026-12-06"
+      "title": "hoa/regex official Packagist package metadata",
+      "url": "https://packagist.org/packages/hoa/regex.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fb85fa0d351348218b1639586cc6b9966274877697fb9bba4f6ada8fa2d01656.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

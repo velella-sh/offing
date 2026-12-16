@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.awssdk.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.awssdk.deprecated.html"
 image: "/assets/og/dotnet.package.awssdk.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.awssdk.deprecated.json"
 ---
 
@@ -34,16 +34,16 @@ NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legac
 | Date from the source | The source gives no day |
 | Replacement | AWSSDK.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.awssdk.deprecated` |
 
 ## Sources
 
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.3.4.1/1.5.12.1.json) (accessed 2026-12-05)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.5.13/2.0.0.2-beta.json) (accessed 2026-12-05)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.0.0.3-beta/2.3.8.1.json) (accessed 2026-12-05)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.3.9/2.3.55.2.json) (accessed 2026-12-05)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.3.4.1/1.5.12.1.json) (accessed 2026-12-09)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.5.13/2.0.0.2-beta.json) (accessed 2026-12-09)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.0.0.3-beta/2.3.8.1.json) (accessed 2026-12-09)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.3.9/2.3.55.2.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "AWSSDK is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legacy). The publisher's message: \"AWS SDK for .NET version 1 and version 2 have reached the end of support.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

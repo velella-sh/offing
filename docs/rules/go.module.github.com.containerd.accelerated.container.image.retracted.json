@@ -12,14 +12,14 @@
     {
       "title": "github.com/containerd/accelerated-container-image v1.4.5 go.mod",
       "url": "https://proxy.golang.org/github.com/containerd/accelerated-container-image/@v/v1.4.5.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/containerd/accelerated-container-image/940d0abfe3509c422c39319cece0b867fd9ef04f/go.mod",
       "archivedAt": "2026-09-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

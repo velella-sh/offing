@@ -3,7 +3,7 @@
   "id": "npm.package.auth0.major-6.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/auth0",
-  "affectedVersions": "vers:npm/>=6.0.0|<7.0.0-0",
+  "affectedVersions": "vers:npm/6.0.0|6.1.0|6.2.0|6.3.0|6.4.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "auth0 majors 6 are deprecated",
@@ -11,21 +11,16 @@
   "replacement": "@auth0/auth0-auth-js",
   "sources": [
     {
-      "title": "auth0 on npm",
-      "url": "https://www.npmjs.com/package/auth0",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251023012422/https://www.npmjs.com/package/auth0",
-      "archivedAt": "2025-10-23"
-    },
-    {
-      "title": "auth0 registry metadata",
+      "title": "auth0 official npm registry metadata",
       "url": "https://registry.npmjs.org/auth0",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0d047d458a8b4f0635083e7440dbca078533b904e8b75679cc800ad0b32515ea.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

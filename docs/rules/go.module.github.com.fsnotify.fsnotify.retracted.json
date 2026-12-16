@@ -12,14 +12,14 @@
     {
       "title": "github.com/fsnotify/fsnotify v1.10.1 go.mod",
       "url": "https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/fsnotify/fsnotify/76b01a6e8f502187fecedea8b025e79e5a86085c/go.mod",
       "archivedAt": "2026-05-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

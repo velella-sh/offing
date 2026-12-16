@@ -13,21 +13,21 @@
     {
       "title": "Polly.Extensions.Http on NuGet (deprecation metadata)",
       "url": "https://www.nuget.org/packages/Polly.Extensions.Http",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20260718175151id_/https://www.nuget.org/packages/Polly.Extensions.Http",
       "archivedAt": "2026-07-18"
     },
     {
       "title": "Polly.Extensions.Http NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20261205151232id_/https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
       "archivedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

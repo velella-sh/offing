@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.btcsuite.btcd.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.btcsuite.btcd.retracted.html"
 image: "/assets/og/go.module.github.com.btcsuite.btcd.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.btcsuite.btcd.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v0.18.1: The retract statements below fixes an accidental push of the tags of a 
 | Affected versions | `vers:golang/v0.13.0-beta\|v0.13.0-beta2\|v0.14.0\|v0.14.1\|v0.14.2\|v0.14.3\|v0.14.4\|v0.14.5\|v0.14.6\|v0.14.7\|v0.15.0\|v0.15.1\|v0.15.2\|v0.16.0\|v0.16.1\|v0.16.2\|v0.16.3\|v0.16.4\|v0.16.5\|v0.17.0\|v0.17.1\|v0.18.0\|v0.18.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.btcsuite.btcd.retracted` |
 
 ## Sources
 
-- [github.com/btcsuite/btcd v0.27.0 go.mod](https://proxy.golang.org/github.com/btcsuite/btcd/@v/v0.27.0.mod) (accessed 2026-12-05)
+- [github.com/btcsuite/btcd v0.27.0 go.mod](https://proxy.golang.org/github.com/btcsuite/btcd/@v/v0.27.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/btcsuite/btcd versions retracted by its author — dates, impact, migration",
       "description": "v0.18.1: The retract statements below fixes an accidental push of the tags of a btcd fork.. v0.18.0: The retract statements below fixes an accidental push of the tags of a btcd fork..",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

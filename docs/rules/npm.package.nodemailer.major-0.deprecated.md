@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.nodemailer.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.nodemailer.major-0.deprecated.html"
 image: "/assets/og/npm.package.nodemailer.major-0.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.nodemailer.major-0.deprecated.json"
 ---
 
 # nodemailer majors 0–3 are deprecated
 
-**Deprecated.** The source gives no day. Source: [nodemailer on npm](https://www.npmjs.com/package/nodemailer).
+**Deprecated.** The source gives no day. Source: [nodemailer official npm registry metadata](https://registry.npmjs.org/nodemailer).
 
 Check a version:
 
@@ -30,17 +30,16 @@ All versions below 4.0.1 of Nodemailer are deprecated. See https://nodemailer.co
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/nodemailer` |
-| Affected versions | `vers:npm/!=1.0.0-rc.1\|!=2.0.0-beta.0\|!=2.0.0-beta.1\|!=2.0.0-beta.2\|!=2.0.0-rc.1\|!=2.0.0-rc.2\|!=2.1.0-beta.0\|!=2.1.0-beta.1\|!=2.1.0-beta.2\|!=2.1.0-beta.3\|!=2.1.0-rc.0\|!=2.1.0-rc.1\|!=2.2.0-beta.0\|!=2.2.0-beta.1\|!=2.2.0-beta.2\|!=2.2.0-beta.3\|!=2.2.0-beta.4\|!=2.2.0-beta.5\|!=2.2.0-beta.6\|!=2.2.0-rc.7\|!=2.2.0-rc.8\|!=2.2.0-rc.9\|!=2.2.0-rc.10\|!=2.2.0-rc.11\|!=2.3.0-beta.0\|!=2.3.0-beta.1\|!=2.3.0-rc.2\|!=2.3.0-rc.3\|!=2.3.1-rc.0\|!=2.4.0-beta.0\|<4.0.0-0` |
+| Affected versions | `vers:npm/0.1.1\|0.1.2\|0.1.3\|0.1.4\|0.1.5\|0.1.6\|0.1.7\|0.1.8\|0.1.9\|0.1.10\|0.1.11\|0.1.12\|0.1.13\|0.1.14\|0.1.15\|0.1.16\|0.1.17\|0.1.18\|0.1.19\|0.1.20\|0.1.21\|0.1.22\|0.1.23\|0.1.24\|0.2.0\|0.2.1\|0.2.2\|0.2.3\|0.2.4\|0.3.0\|0.3.1\|0.3.2\|0.3.3\|0.3.4\|0.3.5\|0.3.6\|0.3.7\|0.3.8\|0.3.9\|0.3.10\|0.3.11\|0.3.12\|0.3.13\|0.3.14\|0.3.15\|0.3.16\|0.3.17\|0.3.18\|0.3.19\|0.3.20\|0.3.21\|0.3.22\|0.3.23\|0.3.24\|0.3.25\|0.3.26\|0.3.27\|0.3.28\|0.3.29\|0.3.30\|0.3.31\|0.3.32\|0.3.33\|0.3.34\|0.3.35\|0.3.37\|0.3.38\|0.3.39\|0.3.40\|0.3.41\|0.3.42\|0.3.43\|0.3.44\|0.4.0\|0.4.1\|0.4.2\|0.4.3\|0.4.4\|0.5.0\|0.5.1\|0.5.2\|0.5.3\|0.5.4\|0.5.5\|0.5.6\|0.5.7\|0.5.8\|0.5.9\|0.5.10\|0.5.11\|0.5.12\|0.5.13\|0.5.14\|0.5.15\|0.6.0\|0.6.1\|0.6.2\|0.6.3\|0.6.4\|0.6.5\|0.7.0\|0.7.1\|1.0.0\|1.0.1\|1.0.2\|1.0.3\|1.0.4\|1.1.0\|1.1.1\|1.1.2\|1.2.0\|1.2.1\|1.2.2\|1.3.0\|1.3.1\|1.3.2\|1.3.3\|1.3.4\|1.4.0\|1.5.0\|1.6.0\|1.7.0\|1.8.0\|1.9.0\|1.10.0\|1.11.0\|2.0.0\|2.1.0\|2.2.0\|2.2.1\|2.3.0\|2.3.1\|2.3.2\|2.4.0\|2.4.1\|2.4.2\|2.5.0\|2.6.0\|2.6.1\|2.6.2\|2.6.3\|2.6.4\|2.7.0\|2.7.1\|2.7.2\|3.0.0\|3.0.1\|3.0.2\|3.1.0\|3.1.1\|3.1.2\|3.1.3\|3.1.4\|3.1.5\|3.1.6\|3.1.7\|3.1.8` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.nodemailer.major-0.deprecated` |
 
 ## Sources
 
-- [nodemailer on npm](https://www.npmjs.com/package/nodemailer) (accessed 2026-12-06)
-- [nodemailer registry metadata](https://registry.npmjs.org/nodemailer) (accessed 2026-12-06)
+- [nodemailer official npm registry metadata](https://registry.npmjs.org/nodemailer) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "nodemailer majors 0–3 are deprecated — dates, impact, migration",
       "description": "All versions below 4.0.1 of Nodemailer are deprecated. See https://nodemailer.com/status/",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "nodemailer on npm",
-          "url": "https://www.npmjs.com/package/nodemailer"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "nodemailer registry metadata",
+          "name": "nodemailer official npm registry metadata",
           "url": "https://registry.npmjs.org/nodemailer"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/nodemailer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/!=1.0.0-rc.1|!=2.0.0-beta.0|!=2.0.0-beta.1|!=2.0.0-beta.2|!=2.0.0-rc.1|!=2.0.0-rc.2|!=2.1.0-beta.0|!=2.1.0-beta.1|!=2.1.0-beta.2|!=2.1.0-beta.3|!=2.1.0-rc.0|!=2.1.0-rc.1|!=2.2.0-beta.0|!=2.2.0-beta.1|!=2.2.0-beta.2|!=2.2.0-beta.3|!=2.2.0-beta.4|!=2.2.0-beta.5|!=2.2.0-beta.6|!=2.2.0-rc.7|!=2.2.0-rc.8|!=2.2.0-rc.9|!=2.2.0-rc.10|!=2.2.0-rc.11|!=2.3.0-beta.0|!=2.3.0-beta.1|!=2.3.0-rc.2|!=2.3.0-rc.3|!=2.3.1-rc.0|!=2.4.0-beta.0|\u003c4.0.0-0. Source: nodemailer on npm (https://www.npmjs.com/package/nodemailer)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.1.1|0.1.2|0.1.3|0.1.4|0.1.5|0.1.6|0.1.7|0.1.8|0.1.9|0.1.10|0.1.11|0.1.12|0.1.13|0.1.14|0.1.15|0.1.16|0.1.17|0.1.18|0.1.19|0.1.20|0.1.21|0.1.22|0.1.23|0.1.24|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.3.9|0.3.10|0.3.11|0.3.12|0.3.13|0.3.14|0.3.15|0.3.16|0.3.17|0.3.18|0.3.19|0.3.20|0.3.21|0.3.22|0.3.23|0.3.24|0.3.25|0.3.26|0.3.27|0.3.28|0.3.29|0.3.30|0.3.31|0.3.32|0.3.33|0.3.34|0.3.35|0.3.37|0.3.38|0.3.39|0.3.40|0.3.41|0.3.42|0.3.43|0.3.44|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.5.0|0.5.1|0.5.2|0.5.3|0.5.4|0.5.5|0.5.6|0.5.7|0.5.8|0.5.9|0.5.10|0.5.11|0.5.12|0.5.13|0.5.14|0.5.15|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|0.6.5|0.7.0|0.7.1|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.1.0|1.1.1|1.1.2|1.2.0|1.2.1|1.2.2|1.3.0|1.3.1|1.3.2|1.3.3|1.3.4|1.4.0|1.5.0|1.6.0|1.7.0|1.8.0|1.9.0|1.10.0|1.11.0|2.0.0|2.1.0|2.2.0|2.2.1|2.3.0|2.3.1|2.3.2|2.4.0|2.4.1|2.4.2|2.5.0|2.6.0|2.6.1|2.6.2|2.6.3|2.6.4|2.7.0|2.7.1|2.7.2|3.0.0|3.0.1|3.0.2|3.1.0|3.1.1|3.1.2|3.1.3|3.1.4|3.1.5|3.1.6|3.1.7|3.1.8. Source: nodemailer official npm registry metadata (https://registry.npmjs.org/nodemailer)."
           }
         },
         {

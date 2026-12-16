@@ -67,7 +67,7 @@ The `ci-images` detector. See [Detectors](../DETECTORS.md) and [Compatibility](.
 
 ### Other versions of this product
 
-- [Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23](ci-images.azure-pipelines.macos-14.html)
+- [Azure Pipelines macOS-14 hosted image removal on 2026-11-23](ci-images.azure-pipelines.macos-14.html)
 
 ### Same ecosystem
 

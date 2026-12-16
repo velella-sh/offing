@@ -74,7 +74,7 @@ The `serverless` detector. See [Detectors](../DETECTORS.md) and [Compatibility](
 
 - [App Service .NET 6 stack is past end of support](serverless.azure-app-service.dotnet-6-0.html)
 - [App Service .NET 7 stack is past end of support](serverless.azure-app-service.dotnet-7-0.html)
-- [App Service .NET 8 stack is scheduled to leave support](serverless.azure-app-service.dotnet-8-0.html)
+- [Azure App Service ended support for .NET 8 on 2026-11-10](serverless.azure-app-service.dotnet-8-0.html)
 
 ### Same ecosystem
 

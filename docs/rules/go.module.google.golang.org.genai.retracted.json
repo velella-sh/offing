@@ -12,14 +12,14 @@
     {
       "title": "google.golang.org/genai v1.80.0 go.mod",
       "url": "https://proxy.golang.org/google.golang.org/genai/@v/v1.80.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/googleapis/go-genai/27375d075c00f610108cf372a47ad59d26f155c5/go.mod",
       "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

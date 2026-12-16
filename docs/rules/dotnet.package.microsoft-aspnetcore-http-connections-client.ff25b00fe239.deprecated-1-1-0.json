@@ -11,15 +11,15 @@
   "sources": [
     {
       "title": "Microsoft.AspNetCore.Http.Connections.Client NuGet registration page",
-      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.http.connections.client/page/1.0.0-preview2-final/3.1.28.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.http.connections.client.json"
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.http.connections.client/page/1.0.0-preview2-final/3.1.27.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/e9beb72466b1c7f5b0ab533c0355b91bff7bfb0361f5465c9e4ab9f1e3f5eeff.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

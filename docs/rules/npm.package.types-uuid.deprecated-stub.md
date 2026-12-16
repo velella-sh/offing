@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.types-uuid.deprecated-stub.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.types-uuid.deprecated-stub.html"
 image: "/assets/og/npm.package.types-uuid.deprecated-stub.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.types-uuid.deprecated-stub.json"
 ---
 
 # @types/uuid 11.0.0 is a deprecated stub
 
-**Deprecated.** The source gives no day. Replacement: Use the declarations bundled with uuid.. Source: [npm registry: @types/uuid@11.0.0](https://registry.npmjs.org/@types%2Fuuid/11.0.0).
+**Deprecated.** The source gives no day. Replacement: Use the declarations bundled with uuid.. Source: [@types/uuid official npm registry metadata](https://registry.npmjs.org/@types%2fuuid).
 
 Check a version:
 
@@ -34,14 +34,14 @@ npm marks this declaration stub deprecated because uuid provides its own TypeScr
 | Date from the source | The source gives no day |
 | Replacement | Use the declarations bundled with uuid. |
 | Evidence last seen | 2026-11-28 |
-| Reviewed | 2026-12-05 by codex-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.types-uuid.deprecated-stub` |
 
 ## Sources
 
-- [npm registry: @types/uuid@11.0.0](https://registry.npmjs.org/@types%2Fuuid/11.0.0) (accessed 2026-12-05)
-- [DefinitelyTyped package replacement and first bundled declaration version](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json) (accessed 2026-12-05)
+- [@types/uuid official npm registry metadata](https://registry.npmjs.org/@types%2fuuid) (accessed 2026-12-09)
+- [DefinitelyTyped package replacement and first bundled declaration version](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -56,13 +56,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -81,7 +81,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@types/uuid 11.0.0 is a deprecated stub — dates, impact, migration",
       "description": "npm marks this declaration stub deprecated because uuid provides its own TypeScript declarations.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -95,8 +95,8 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "npm registry: @types/uuid@11.0.0",
-          "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0"
+          "name": "@types/uuid official npm registry metadata",
+          "url": "https://registry.npmjs.org/@types%2fuuid"
         },
         {
           "@type": "CreativeWork",
@@ -121,7 +121,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40types/uuid?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/11.0.0. Source: npm registry: @types/uuid@11.0.0 (https://registry.npmjs.org/@types%2Fuuid/11.0.0)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/11.0.0. Source: @types/uuid official npm registry metadata (https://registry.npmjs.org/@types%2fuuid)."
           }
         },
         {

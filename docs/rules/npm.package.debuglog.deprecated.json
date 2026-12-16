@@ -3,30 +3,23 @@
   "id": "npm.package.debuglog.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/debuglog",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.0.4|1.0.0|1.0.1",
   "event": "deprecated",
   "severity": "medium",
   "title": "debuglog is deprecated",
   "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
   "sources": [
     {
-      "title": "debuglog on npm",
-      "url": "https://www.npmjs.com/package/debuglog",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250808140951/https://www.npmjs.com/package/debuglog",
-      "archivedAt": "2025-08-08"
-    },
-    {
-      "title": "debuglog registry metadata",
+      "title": "debuglog official npm registry metadata",
       "url": "https://registry.npmjs.org/debuglog",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260628174324/https://registry.npmjs.org/debuglog",
-      "archivedAt": "2026-06-28"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/398671f2a3e547f10ff894c18b9077c0cdb30b2bc32a899e21e53bfc155f6265.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

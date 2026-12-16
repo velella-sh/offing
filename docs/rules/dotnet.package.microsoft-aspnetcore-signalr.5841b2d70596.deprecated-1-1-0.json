@@ -12,14 +12,14 @@
     {
       "title": "Microsoft.AspNetCore.SignalR NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.signalr.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/3c609ea8dd195cfeef9f74e593e5b839efa6076585c330b938de98520590d6fe.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

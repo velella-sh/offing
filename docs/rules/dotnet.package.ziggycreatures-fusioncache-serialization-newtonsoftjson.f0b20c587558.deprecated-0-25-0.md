@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0.html"
 image: "/assets/og/dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Serializati
 | Date from the source | The source gives no day |
 | Replacement | ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0` |
 
 ## Sources
 
-- [ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ziggycreatures.fusioncache.serialization.newtonsoftjson/index.json) (accessed 2026-12-05)
+- [ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ziggycreatures.fusioncache.serialization.newtonsoftjson/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson as deprecated (reasons: Other). The publisher's message: \"Superseded by v0.26.0, please update.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

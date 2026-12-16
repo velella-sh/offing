@@ -10,21 +10,16 @@
   "summary": "Packagist marks opentracing/opentracing as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "opentracing/opentracing on Packagist",
-      "url": "https://packagist.org/packages/opentracing/opentracing",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260613091937/https://packagist.org/packages/opentracing/opentracing",
-      "archivedAt": "2026-06-13"
-    },
-    {
-      "title": "opentracing/opentracing Composer metadata",
-      "url": "https://repo.packagist.org/p2/opentracing/opentracing.json",
-      "accessedAt": "2026-12-06"
+      "title": "opentracing/opentracing official Packagist package metadata",
+      "url": "https://packagist.org/packages/opentracing/opentracing.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d9c130af489e9bb444f1d8de3cafb9a03980f1ce6d6e2efc9bd855b2602a8306.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

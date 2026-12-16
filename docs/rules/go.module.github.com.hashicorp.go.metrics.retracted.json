@@ -12,14 +12,14 @@
     {
       "title": "github.com/hashicorp/go-metrics v0.7.0 go.mod",
       "url": "https://proxy.golang.org/github.com/hashicorp/go-metrics/@v/v0.7.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/hashicorp/go-metrics/5a9e5caa3d2779bca6a8ae2218b8f884194855e7/go.mod",
       "archivedAt": "2026-09-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

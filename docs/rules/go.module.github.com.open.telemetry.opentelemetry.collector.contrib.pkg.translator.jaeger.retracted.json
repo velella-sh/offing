@@ -12,14 +12,14 @@
     {
       "title": "github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger v0.166.0 go.mod",
       "url": "https://proxy.golang.org/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger/@v/v0.166.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/706ba19f3c7773e7085225c2547e05ee89e9b8fa/pkg/translator/jaeger/go.mod",
       "archivedAt": "2026-11-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

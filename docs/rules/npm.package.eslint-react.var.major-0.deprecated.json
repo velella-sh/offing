@@ -3,26 +3,23 @@
   "id": "npm.package.eslint-react.var.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40eslint-react/var",
-  "affectedVersions": "vers:npm/<1.0.0-0",
+  "affectedVersions": "vers:npm/0.10.6-beta.0|0.10.6|0.10.7|0.10.8|0.10.9|0.10.10-beta.0|0.10.10|0.10.11-beta.0|0.10.11-beta.1|0.10.11-beta.2|0.10.11|0.10.12-beta.0|0.10.12",
   "event": "deprecated",
   "severity": "medium",
   "title": "@eslint-react/var majors 0 are deprecated",
   "summary": "0.x.x is no longer supported",
   "sources": [
     {
-      "title": "@eslint-react/var on npm",
-      "url": "https://www.npmjs.com/package/@eslint-react/var",
-      "accessedAt": "2026-12-06"
-    },
-    {
-      "title": "@eslint-react/var registry metadata",
+      "title": "@eslint-react/var official npm registry metadata",
       "url": "https://registry.npmjs.org/@eslint-react%2fvar",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/6b75ab92942ac68543d126242d32cbbf44a6aaefc2e8af49f1ab24b2334b9915.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

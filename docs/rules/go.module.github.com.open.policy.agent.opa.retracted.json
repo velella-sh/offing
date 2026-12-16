@@ -12,14 +12,14 @@
     {
       "title": "github.com/open-policy-agent/opa v1.23.0 go.mod",
       "url": "https://proxy.golang.org/github.com/open-policy-agent/opa/@v/v1.23.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/open-policy-agent/opa/7c0ba9de299900febb624e46c8255fdf97847b12/go.mod",
       "archivedAt": "2026-11-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

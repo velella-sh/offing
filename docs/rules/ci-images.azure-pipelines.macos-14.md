@@ -1,18 +1,18 @@
 ---
-title: "Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23 — dates, impact, migration"
-description: "The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its scheduled removal moved to 2026-11-23 (from 2026-11-02), per Microsoft's hosted image deprecation schedule."
+title: "Azure Pipelines macOS-14 hosted image removal on 2026-11-23 — dates, impact, migration"
+description: "Microsoft set November 23, 2026 as the final removal date for the Azure Pipelines macOS-14 hosted image. The deprecation schedule moved the final removal date from November 2 to November 23, 2026."
 layout: doc
 permalink: "/rules/ci-images.azure-pipelines.macos-14.html"
 canonical_url: "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-14.html"
 image: "/assets/og/ci-images.azure-pipelines.macos-14.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/ci-images.azure-pipelines.macos-14.json"
 ---
 
-# Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23
+# Azure Pipelines macOS-14 hosted image removal on 2026-11-23
 
-**Scheduled end of life** as of 2026-11-23. Replacement: macos-latest or macos-15. Source: [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule).
+**Removed** as of 2026-11-23. Replacement: macos-latest or macos-15. Source: [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops).
 
 Check a version:
 
@@ -20,13 +20,13 @@ Check a version:
 offing check pkg:generic/azure-pipelines/macos-image
 ```
 
-The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its scheduled removal moved to 2026-11-23 (from 2026-11-02), per Microsoft's hosted image deprecation schedule. Brownouts run through 2026-11-20.
+Microsoft set November 23, 2026 as the final removal date for the Azure Pipelines macOS-14 hosted image. The deprecation schedule moved the final removal date from November 2 to November 23, 2026.
 
 [Look up another package or runtime](../lookup/)
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | Removed |
 | Severity | low |
 | Ecosystem | `ci-images` |
 | Component | `pkg:generic/azure-pipelines/macos-image` |
@@ -34,20 +34,21 @@ The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its sched
 | Date from the source | 2026-11-23 |
 | Replacement | macos-latest or macos-15 |
 | Evidence last seen | 2026-11-07 |
-| Reviewed | 2026-12-06 by codex-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `ci-images.azure-pipelines.macos-14` |
 
 ## Sources
 
-- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule) (accessed 2026-12-06)
+- [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops) (accessed 2026-12-09)
+- [Microsoft-hosted agents for Azure Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops) (accessed 2026-12-09)
 
 ## Migration
 
 **Constraints**
 
 - Change only Microsoft-hosted pool.vmImage labels. The macOS 14 schedule does not apply to self-hosted macOS 14 agents.
-- Move off macos-14 before the scheduled removal on 2026-11-23. The notice names macos-latest or macos-15.
+- The macos-14 removal date was 2026-11-23. Use macos-latest or macos-15 for Microsoft-hosted pools.
 
 **Steps**
 
@@ -88,25 +89,30 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
       "@id": "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-14.html",
       "url": "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-14.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/ci-images.azure-pipelines.macos-14.html",
-      "headline": "Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23 — dates, impact, migration",
-      "description": "The macOS 14 Sonoma hosted image deprecation started on 2026-07-06 and its scheduled removal moved to 2026-11-23 (from 2026-11-02), per Microsoft's hosted image deprecation schedule.",
+      "headline": "Azure Pipelines macOS-14 hosted image removal on 2026-11-23 — dates, impact, migration",
+      "description": "Microsoft set November 23, 2026 as the final removal date for the Azure Pipelines macOS-14 hosted image. The deprecation schedule moved the final removal date from November 2 to November 23, 2026.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "removed",
         "ci-images",
         "low"
       ],
       "about": {
         "@type": "Thing",
-        "name": "Azure Pipelines macOS 14 Sonoma hosted image is scheduled for removal on 2026-11-23",
+        "name": "Azure Pipelines macOS-14 hosted image removal on 2026-11-23",
         "identifier": "pkg:generic/azure-pipelines/macos-image"
       },
       "citation": [
         {
           "@type": "CreativeWork",
           "name": "Microsoft-hosted image deprecation schedule",
-          "url": "https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule"
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft-hosted agents for Azure Pipelines",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ci-images.json",
@@ -126,7 +132,7 @@ This page is generated from [`registry/ci-images.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:generic/azure-pipelines/macos-image?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-23. Affected versions: vers:intdot/14. Source: Microsoft-hosted image deprecation schedule (https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule)."
+            "text": "Removed as of 2026-11-23. Affected versions: vers:intdot/14. Source: Microsoft-hosted image deprecation schedule (https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops)."
           }
         },
         {

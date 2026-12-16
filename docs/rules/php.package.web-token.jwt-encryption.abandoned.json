@@ -11,21 +11,16 @@
   "replacement": "web-token/jwt-library",
   "sources": [
     {
-      "title": "web-token/jwt-encryption on Packagist",
-      "url": "https://packagist.org/packages/web-token/jwt-encryption",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260714162257/https://packagist.org/packages/web-token/jwt-encryption",
-      "archivedAt": "2026-07-14"
-    },
-    {
-      "title": "web-token/jwt-encryption Composer metadata",
-      "url": "https://repo.packagist.org/p2/web-token/jwt-encryption.json",
-      "accessedAt": "2026-12-06"
+      "title": "web-token/jwt-encryption official Packagist package metadata",
+      "url": "https://packagist.org/packages/web-token/jwt-encryption.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8129c83e0c81ef0d3ac189248b5452646a17f6a5189c5fc7268b5ded6ebb9c5b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

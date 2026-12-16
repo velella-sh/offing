@@ -10,23 +10,16 @@
   "summary": "Packagist marks fgrosse/phpasn1 as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "fgrosse/phpasn1 on Packagist",
-      "url": "https://packagist.org/packages/fgrosse/phpasn1",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000053/https://packagist.org/packages/fgrosse/phpasn1",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "fgrosse/phpasn1 Composer metadata",
-      "url": "https://repo.packagist.org/p2/fgrosse/phpasn1.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000110/https://repo.packagist.org/p2/fgrosse/phpasn1.json",
-      "archivedAt": "2026-12-06"
+      "title": "fgrosse/phpasn1 official Packagist package metadata",
+      "url": "https://packagist.org/packages/fgrosse/phpasn1.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6a96c539ca5f62e3091af3ff3dc067a9dafb38a342e1d1c85b66556116559155.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

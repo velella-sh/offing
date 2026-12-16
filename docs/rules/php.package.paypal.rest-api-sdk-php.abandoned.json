@@ -11,23 +11,16 @@
   "replacement": "paypal/paypal-server-sdk",
   "sources": [
     {
-      "title": "paypal/rest-api-sdk-php on Packagist",
-      "url": "https://packagist.org/packages/paypal/rest-api-sdk-php",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206010413/https://packagist.org/packages/paypal/rest-api-sdk-php",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "paypal/rest-api-sdk-php Composer metadata",
-      "url": "https://repo.packagist.org/p2/paypal/rest-api-sdk-php.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206010439/https://repo.packagist.org/p2/paypal/rest-api-sdk-php.json",
-      "archivedAt": "2026-12-06"
+      "title": "paypal/rest-api-sdk-php official Packagist package metadata",
+      "url": "https://packagist.org/packages/paypal/rest-api-sdk-php.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6c4c6d43164ff07292ccf27c9c603c144e7e52b62111bc8312ea27c575cd6988.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

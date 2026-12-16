@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.cake.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.cake.deprecated.html"
 image: "/assets/og/dotnet.package.cake.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/dotnet.package.cake.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 120 listed stable version(s) of Cake as deprecated (reasons: Legacy)
 | Date from the source | The source gives no day |
 | Replacement | Cake.Tool |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-13 (90 days after the last review) |
 | Rule ID | `dotnet.package.cake.deprecated` |
 
 ## Sources
 
-- [Cake NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/cake/index.json) (accessed 2026-12-05)
+- [Cake NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/cake/index.json) (accessed 2026-12-13)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Cake is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 120 listed stable version(s) of Cake as deprecated (reasons: Legacy). The publisher's message: \"We recommend using the Cake dotnet tool moving forward -…",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-13",
       "keywords": [
         "deprecated",
         "dotnet",

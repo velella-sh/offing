@@ -12,14 +12,14 @@
     {
       "title": "github.com/fxamacker/cbor/v2 v2.10.0 go.mod",
       "url": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/fxamacker/cbor/cc2e8fb2d4d0a1253033bf25927188bc49a95bd0/go.mod",
       "archivedAt": "2026-10-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-ubuntu.eol-24.04.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-ubuntu.eol-24.04.html"
 image: "/assets/og/container.host-ubuntu.eol-24.04.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.host-ubuntu.eol-24.04.json"
 ---
 
@@ -34,13 +34,14 @@ Canonical lists Ubuntu 24.04 LTS standard security maintenance through 2029-05.
 | Date from the source | 2029-05-31 |
 | Replacement | Ubuntu 26.04 LTS |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `distro-ubuntu` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.host-ubuntu.eol-24.04` |
 
 ## Sources
 
-- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-12-06)
+- [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) (accessed 2026-12-09)
+- [distro-info-data Ubuntu releases](https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -85,7 +86,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ubuntu 24.04 LTS standard support ends in 2029-05 — dates, impact, migration",
       "description": "Canonical lists Ubuntu 24.04 LTS standard security maintenance through 2029-05.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",
@@ -101,6 +102,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Ubuntu release cycle",
           "url": "https://ubuntu.com/about/release-cycle"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

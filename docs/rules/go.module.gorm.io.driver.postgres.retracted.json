@@ -12,14 +12,14 @@
     {
       "title": "gorm.io/driver/postgres v1.6.3 go.mod",
       "url": "https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/go-gorm/postgres/1a2d67b91586ce34c989a2b2be91f9c37c0cfb86/go.mod",
       "archivedAt": "2026-09-14"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

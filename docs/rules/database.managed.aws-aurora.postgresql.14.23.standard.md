@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.aws-aurora.postgresql.14.23.standard.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.aws-aurora.postgresql.14.23.standard.html"
 image: "/assets/og/database.managed.aws-aurora.postgresql.14.23.standard.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/database.managed.aws-aurora.postgresql.14.23.standard.json"
 ---
 
@@ -33,13 +33,13 @@ Amazon Aurora PostgreSQL lists 2027-02-28 as the standard support boundary for 1
 | Affected versions | `vers:intdot/14.23` |
 | Date from the source | 2027-02-28 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-aws-database` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@14, drafted by the `managed-aws-database` importer |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `database.managed.aws-aurora.postgresql.14.23.standard` |
 
 ## Sources
 
-- [Amazon Aurora PostgreSQL calendar, 14.23: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) (accessed 2026-12-06)
+- [Amazon Aurora PostgreSQL calendar, 14.23: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Amazon Aurora PostgreSQL 14.23 reaches the end of standard support — dates, impact, migration",
       "description": "Amazon Aurora PostgreSQL lists 2027-02-28 as the standard support boundary for 14.23.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "keywords": [
         "scheduled-end-of-life",
         "database",

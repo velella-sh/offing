@@ -12,22 +12,22 @@
   "sources": [
     {
       "title": "Microsoft.AspNetCore.Authentication.AzureAD.UI NuGet registration page",
-      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.azuread.ui/page/2.1.0-preview2-final/3.1.31.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.authentication.azuread.ui.json"
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.azuread.ui/page/2.1.0-preview2-final/3.1.30.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4d97ea6ad17d89ccb2258569c21bb457e02f881dc362c080b85b67595f739139.snapshot"
     },
     {
       "title": "Microsoft.Identity.Web.UI NuGet registration for the replacement release",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/3.6.1/4.18.0.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

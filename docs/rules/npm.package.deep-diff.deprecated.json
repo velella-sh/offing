@@ -3,30 +3,23 @@
   "id": "npm.package.deep-diff.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/deep-diff",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.1.0|0.1.1|0.1.2|0.1.3|0.1.4|0.1.6|0.1.7|0.2.0|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|1.0.0-pre.1|1.0.0-pre.2|1.0.0|1.0.1|1.0.2",
   "event": "deprecated",
   "severity": "medium",
   "title": "deep-diff is deprecated",
   "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
   "sources": [
     {
-      "title": "deep-diff on npm",
-      "url": "https://www.npmjs.com/package/deep-diff",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251113091442/https://www.npmjs.com/package/deep-diff",
-      "archivedAt": "2025-11-13"
-    },
-    {
-      "title": "deep-diff registry metadata",
+      "title": "deep-diff official npm registry metadata",
       "url": "https://registry.npmjs.org/deep-diff",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230514173931/https://registry.npmjs.org/deep-diff",
-      "archivedAt": "2023-05-14"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/253d0b2d41f143eb70a1517e2f158142167544363d4a7f5091ab4f3b2eded9ef.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

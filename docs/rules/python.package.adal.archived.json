@@ -12,21 +12,21 @@
     {
       "title": "adal project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/adal/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709212202/https://pypi.org/simple/adal/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d682e8511fbbf7489807dd87c324610d0aa7749a75c249d520084e322a71cf06.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "adal publisher metadata on PyPI",
       "url": "https://pypi.org/pypi/adal/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260618164447/https://pypi.org/pypi/adal/json",
-      "archivedAt": "2026-06-18"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2d29e04021fe7a9ccb1766995fdf128143c06a9057eb8b20884cf4d76e841887.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -13,14 +13,14 @@
     {
       "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 go.mod",
       "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/663a9e4ba49f0b9592a70e29dd9550318adce35b/feature/s3/manager/go.mod",
       "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

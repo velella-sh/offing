@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.runtime.end-of-support-9.0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.runtime.end-of-support-9.0.html"
 image: "/assets/og/dotnet.runtime.end-of-support-9.0.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.runtime.end-of-support-9.0.json"
 ---
 
 # .NET 9 is no longer supported
 
-**End of support** as of 2026-11-10. Replacement: .NET 10 (LTS), or the newest supported .NET release. Source: [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
+**End of support** as of 2026-11-10. Replacement: .NET 10 (LTS), or the newest supported .NET release. Source: [Microsoft .NET release metadata](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json).
 
 Check a version:
 
@@ -34,14 +34,14 @@ offing check pkg:generic/dotnet
 | Date from the source | 2026-11-10 |
 | Replacement | .NET 10 (LTS), or the newest supported .NET release |
 | Evidence last seen | 2026-11-10 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.runtime.end-of-support-9.0` |
 
 ## Sources
 
-- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-11-28)
-- [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json) (accessed 2026-11-28)
+- [Microsoft .NET release metadata](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json) (accessed 2026-12-09)
+- [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) (accessed 2026-12-09)
 
 ## Migration
 
@@ -111,7 +111,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": ".NET 9 is no longer supported — dates, impact, migration",
       "description": ".NET 9 (Standard Term Support) reached the end of its support on 2026-11-10. Microsoft no longer ships security or quality fixes for it.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-support",
         "dotnet",
@@ -125,13 +125,13 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": ".NET and .NET Core official support policy",
-          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+          "name": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json"
         },
         {
           "@type": "CreativeWork",
-          "name": ".NET releases index (channel, support phase, end-of-life date)",
-          "url": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json"
+          "name": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -151,7 +151,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/dotnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support as of 2026-11-10. Affected versions: vers:semver/>=9.0.0|\u003c9.1.0. Source: .NET and .NET Core official support policy (https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
+            "text": "End of support as of 2026-11-10. Affected versions: vers:semver/>=9.0.0|\u003c9.1.0. Source: Microsoft .NET release metadata (https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json)."
           }
         },
         {

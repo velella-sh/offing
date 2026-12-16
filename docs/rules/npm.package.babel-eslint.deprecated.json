@@ -11,24 +11,17 @@
   "replacement": "@babel/eslint-parser",
   "sources": [
     {
-      "title": "babel-eslint on npm",
-      "url": "https://www.npmjs.com/package/babel-eslint",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251207040145/https://www.npmjs.com/package/babel-eslint",
-      "archivedAt": "2025-12-07"
-    },
-    {
-      "title": "babel-eslint version metadata",
+      "title": "babel-eslint official npm registry metadata",
       "url": "https://registry.npmjs.org/babel-eslint",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20220803075133/https://registry.npmjs.org/babel-eslint",
-      "archivedAt": "2022-08-03"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/b4690dc541be0f97ab3763ee0ddf72031d477de310b7287796a7500f49ed397b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.postgresql.end-of-life-10.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-10.html"
 image: "/assets/og/database.postgresql.end-of-life-10.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.postgresql.end-of-life-10.json"
 ---
 
@@ -34,13 +34,13 @@ The PostgreSQL Global Development Group lists 10 as unsupported: its final relea
 | Date from the source | 2022-11-10 |
 | Replacement | PostgreSQL 15 or later |
 | Evidence last seen | 2026-10-29 |
-| Reviewed | 2026-12-06 by codex-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `database-1` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-10` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-06)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-09)
 
 ## Migration
 
@@ -110,7 +110,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "PostgreSQL 10 is no longer a supported major version — dates, impact, migration",
       "description": "The PostgreSQL Global Development Group lists 10 as unsupported: its final release was on 2022-11-10, so it receives no further bug or security fixes.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "database",

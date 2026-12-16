@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/database.redis.end-of-life-7.2.html"
 canonical_url: "https://velella.sh/offing/rules/database.redis.end-of-life-7.2.html"
 image: "/assets/og/database.redis.end-of-life-7.2.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.redis.end-of-life-7.2.json"
 ---
 
 # Redis 7.2 reaches end of life on 2029-12-01
 
-**Scheduled end of life** as of 2029-12-01. Source: [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/).
+**Scheduled end of life** as of 2029-12-01. Replacement: Redis 7.4. Source: [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/).
 
 Check a version:
 
@@ -32,14 +32,15 @@ The Redis Open Source version management page lists December 1, 2029 as the EOL 
 | Component | `pkg:generic/redis` |
 | Affected versions | `vers:semver/>=7.2.0\|<7.3.0` |
 | Date from the source | 2029-12-01 |
+| Replacement | Redis 7.4 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.redis.end-of-life-7.2` |
 
 ## Sources
 
-- [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-05)
+- [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -88,7 +89,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Redis 7.2 reaches end of life on 2029-12-01 — dates, impact, migration",
       "description": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.2.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "database",
@@ -124,6 +125,14 @@ This page is generated from [`registry/database.json`](https://github.com/velell
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Scheduled end of life as of 2029-12-01. Affected versions: vers:semver/>=7.2.0|\u003c7.3.0. Source: Redis Open Source supported versions (https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces pkg:generic/redis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Redis 7.4"
           }
         },
         {

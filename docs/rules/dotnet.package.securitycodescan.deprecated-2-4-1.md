@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.securitycodescan.deprecated-2-4-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.securitycodescan.deprecated-2-4-1.html"
 image: "/assets/og/dotnet.package.securitycodescan.deprecated-2-4-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.securitycodescan.deprecated-2-4-1.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 16 listed stable version(s) of SecurityCodeScan as deprecated (reaso
 | Date from the source | The source gives no day |
 | Replacement | SecurityCodeScan.VS2019 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.securitycodescan.deprecated-2-4-1` |
 
 ## Sources
 
-- [SecurityCodeScan NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/securitycodescan/index.json) (accessed 2026-12-05)
+- [SecurityCodeScan NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/securitycodescan/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "SecurityCodeScan is deprecated on NuGet (>=2.4.1|\u003c=3.5.3) — dates, impact, migration",
       "description": "NuGet marks 16 listed stable version(s) of SecurityCodeScan as deprecated (reasons: Legacy). The publisher's message: \"Please use SecurityCodeScan.VS2019 NuGet instead.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

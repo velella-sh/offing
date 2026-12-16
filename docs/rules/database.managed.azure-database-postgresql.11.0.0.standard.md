@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.azure-database-postgresql.11.0.0.standard.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.standard.html"
 image: "/assets/og/database.managed.azure-database-postgresql.11.0.0.standard.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.managed.azure-database-postgresql.11.0.0.standard.json"
 ---
 
@@ -34,14 +34,14 @@ Azure Database for PostgreSQL flexible server lists 2026-07-31 as the standard s
 | Date from the source | 2026-07-31 |
 | Replacement | Plan an upgrade to Azure Database for PostgreSQL flexible server 16. |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-azure-database` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `managed-azure-database` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.managed.azure-database-postgresql.11.0.0.standard` |
 
 ## Sources
 
-- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-12-06)
-- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) (accessed 2026-12-05)
+- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-12-09)
+- [Azure Database for PostgreSQL flexible server calendar, 11: standard support](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for PostgreSQL flexible server 11 reaches the end of standard support — dates, impact, migration",
       "description": "Azure Database for PostgreSQL flexible server lists 2026-07-31 as the standard support boundary for 11.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-support",
         "database",

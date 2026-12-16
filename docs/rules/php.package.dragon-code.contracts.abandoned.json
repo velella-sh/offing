@@ -10,23 +10,16 @@
   "summary": "Packagist marks dragon-code/contracts as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "dragon-code/contracts on Packagist",
-      "url": "https://packagist.org/packages/dragon-code/contracts",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205235320/https://packagist.org/packages/dragon-code/contracts",
-      "archivedAt": "2026-12-05"
-    },
-    {
-      "title": "dragon-code/contracts Composer metadata",
-      "url": "https://repo.packagist.org/p2/dragon-code/contracts.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205235343/https://repo.packagist.org/p2/dragon-code/contracts.json",
-      "archivedAt": "2026-12-05"
+      "title": "dragon-code/contracts official Packagist package metadata",
+      "url": "https://packagist.org/packages/dragon-code/contracts.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/76b08fcd593dca699c1fed8abe23c18a99363c623f4adc8b294c296796f3d0e3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

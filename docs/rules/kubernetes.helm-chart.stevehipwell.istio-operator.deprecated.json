@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.helm-chart.stevehipwell.istio-operator.deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
   "affectedVersions": "vers:semver/*",
   "event": "deprecated",

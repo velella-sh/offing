@@ -12,14 +12,14 @@
     {
       "title": "github.com/godror/godror v0.54.0 go.mod",
       "url": "https://proxy.golang.org/github.com/godror/godror/@v/v0.54.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/godror/godror/0eb0368f67fe843e147e89a2db950b581e3e88c3/go.mod",
       "archivedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

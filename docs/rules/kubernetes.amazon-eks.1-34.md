@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/kubernetes.amazon-eks.1-34.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.amazon-eks.1-34.html"
 image: "/assets/og/kubernetes.amazon-eks.1-34.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/kubernetes.amazon-eks.1-34.json"
 ---
 
 # EKS 1.34 cluster is scheduled to leave standard support
 
-**Scheduled end of life** as of 2026-12-02. Replacement: Amazon EKS 1.35 or later. Source: [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
+**End of support** as of 2026-12-02. Replacement: Amazon EKS 1.35 or later. Source: [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
 
 Check a version:
 
@@ -26,7 +26,7 @@ The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | End of support |
 | Severity | low |
 | Ecosystem | `kubernetes` |
 | Component | `pkg:generic/amazon-eks` |
@@ -34,13 +34,13 @@ The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02
 | Date from the source | 2026-12-02 |
 | Replacement | Amazon EKS 1.35 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-12-06 by codex-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@4 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `kubernetes.amazon-eks.1-34` |
 
 ## Sources
 
-- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-12-06)
+- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-12-09)
 
 ## Migration
 
@@ -106,9 +106,9 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "EKS 1.34 cluster is scheduled to leave standard support — dates, impact, migration",
       "description": "The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-support",
         "kubernetes",
         "low"
       ],
@@ -141,7 +141,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/amazon-eks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-12-02. Affected versions: vers:semver/>=1.34.0|\u003c1.35.0. Source: Amazon EKS: Understand the Kubernetes version lifecycle (https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)."
+            "text": "End of support as of 2026-12-02. Affected versions: vers:semver/>=1.34.0|\u003c1.35.0. Source: Amazon EKS: Understand the Kubernetes version lifecycle (https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)."
           }
         },
         {

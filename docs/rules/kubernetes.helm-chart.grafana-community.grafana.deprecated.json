@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.helm-chart.grafana-community.grafana.deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "purl": "pkg:generic/helm-chart/grafana-community/grafana",
   "affectedVersions": "vers:semver/5.5.6|5.5.7|10.5.15",
   "event": "deprecated",

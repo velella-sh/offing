@@ -13,21 +13,21 @@
     {
       "title": "Microsoft.Identity.Web NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web/page/0.1.0-preview/1.25.6.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.json"
     },
     {
       "title": "Microsoft.Identity.Web NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web/page/1.25.7/3.6.0.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

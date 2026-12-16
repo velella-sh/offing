@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.10up.wp-minions.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/10up/wp-minions",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "10up/wp-minions is abandoned",
+  "summary": "Packagist marks 10up/wp-minions as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "10up/wp-minions on Packagist",
+      "url": "https://packagist.org/packages/10up/wp-minions",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/abee9cf1e91193da945fbad321148065984a97c8c445a8c14f5285427b935990",
+      "archivedAt": "2026-12-12"
+    },
+    {
+      "title": "10up/wp-minions Composer metadata",
+      "url": "https://repo.packagist.org/p2/10up/wp-minions.json",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+      "archivedAt": "2026-12-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
+  }
+}

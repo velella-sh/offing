@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.helm-chart.bitnami.dokuwiki.deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "purl": "pkg:generic/helm-chart/bitnami/dokuwiki",
   "affectedVersions": "vers:semver/*",
   "event": "deprecated",

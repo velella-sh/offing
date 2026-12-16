@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17.html"
 image: "/assets/og/dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of VectorRAG.Net as deprecated (reasons: 
 | Affected versions | `vers:nuget/>=0.1.17\|<=0.1.18` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.vectorrag-net.b6321297cd3c.deprecated-0-1-17` |
 
 ## Sources
 
-- [VectorRAG.Net NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/vectorrag.net/index.json) (accessed 2026-12-05)
+- [VectorRAG.Net NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/vectorrag.net/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "VectorRAG.Net is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 2 listed stable version(s) of VectorRAG.Net as deprecated (reasons: CriticalBugs, Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

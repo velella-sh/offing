@@ -12,14 +12,14 @@
     {
       "title": "botframework-connector project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/botframework-connector/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709220959/https://pypi.org/simple/botframework-connector/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/dbe6804480724d9c444f9d2c78071d0bd5852820bb791f25585f211cae3433fd.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

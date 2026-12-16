@@ -3,30 +3,23 @@
   "id": "npm.package.multer.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/multer",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.0.4|0.0.5|0.0.6|0.0.7|0.1.0|0.1.1|0.1.2|0.1.3|0.1.4|0.1.6|0.1.7|0.1.8|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.1.0|1.2.0|1.2.1|1.3.0|1.3.1|1.4.0|1.4.1|1.4.2|1.4.3|1.4.4-lts.1|1.4.4|1.4.5-lts.1|1.4.5-lts.2",
   "event": "deprecated",
   "severity": "medium",
   "title": "multer majors 0–1 are deprecated",
   "summary": "Multer 1.x is affected by CVE-2022-24434. This is fixed in v1.4.4-lts.1 which drops support for versions of Node.js before 6. Please upgrade to at least Node.js 6 and version 1.4.4-lts.1 of Multer. If you need support for older versions of Node.js, we are open to accepting patches that would fix the CVE on the main 1.x release line, whilst maintaining compatibility with Node.js 0.10.",
   "sources": [
     {
-      "title": "multer on npm",
-      "url": "https://www.npmjs.com/package/multer",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251112192214/https://www.npmjs.com/package/multer",
-      "archivedAt": "2025-11-12"
-    },
-    {
-      "title": "multer registry metadata",
+      "title": "multer official npm registry metadata",
       "url": "https://registry.npmjs.org/multer",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260705231712/https://registry.npmjs.org/multer",
-      "archivedAt": "2026-07-05"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0eb8211a5c5f5e414f62f77022679f22dd14eff30672ef32d0ad01de5ad78af1.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

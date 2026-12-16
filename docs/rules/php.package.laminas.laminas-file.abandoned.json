@@ -10,23 +10,16 @@
   "summary": "Packagist marks laminas/laminas-file as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "laminas/laminas-file on Packagist",
-      "url": "https://packagist.org/packages/laminas/laminas-file",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206002922/https://packagist.org/packages/laminas/laminas-file",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "laminas/laminas-file Composer metadata",
-      "url": "https://repo.packagist.org/p2/laminas/laminas-file.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206002942/https://repo.packagist.org/p2/laminas/laminas-file.json",
-      "archivedAt": "2026-12-06"
+      "title": "laminas/laminas-file official Packagist package metadata",
+      "url": "https://packagist.org/packages/laminas/laminas-file.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/ef71d0427438940aea0281cb6ad1aa5fccbb6d3c9eb72c069c87601f78236463.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -12,14 +12,14 @@
     {
       "title": "github.com/libp2p/go-libp2p v0.52.0 go.mod",
       "url": "https://proxy.golang.org/github.com/libp2p/go-libp2p/@v/v0.52.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/libp2p/go-libp2p/ca96fd813d33c56dc2168459c10fdfb884640147/go.mod",
       "archivedAt": "2026-11-14"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

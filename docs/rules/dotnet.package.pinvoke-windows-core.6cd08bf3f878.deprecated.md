@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.pinvoke-windows-core.6cd08bf3f878.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.pinvoke-windows-core.6cd08bf3f878.deprecated.html"
 image: "/assets/og/dotnet.package.pinvoke-windows-core.6cd08bf3f878.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.pinvoke-windows-core.6cd08bf3f878.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 25 listed stable version(s) of PInvoke.Windows.Core as deprecated (r
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Windows.CsWin32 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.pinvoke-windows-core.6cd08bf3f878.deprecated` |
 
 ## Sources
 
-- [PInvoke.Windows.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/pinvoke.windows.core/index.json) (accessed 2026-12-05)
+- [PInvoke.Windows.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/pinvoke.windows.core/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "PInvoke.Windows.Core is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 25 listed stable version(s) of PInvoke.Windows.Core as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -13,12 +13,14 @@
     {
       "title": "Azure Database for PostgreSQL flexible server calendar, 18: standard support",
       "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "gemini-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.managed.google-gke.1.35.0.extended.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.managed.google-gke.1.35.0.extended.html"
 image: "/assets/og/kubernetes.managed.google-gke.1.35.0.extended.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-11"
+last_modified_at: "2026-12-11"
 json_twin: "/rules/kubernetes.managed.google-gke.1.35.0.extended.json"
 ---
 
@@ -33,13 +33,13 @@ Google Kubernetes Engine lists 2028-02-11 as the extended support boundary for 1
 | Affected versions | `vers:semver/>=1.35.0\|<1.36.0` |
 | Date from the source | 2028-02-11 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-google-kubernetes` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-11 by ebb-gates@9, drafted by the `managed-google-kubernetes` importer |
+| Review due | 2027-12-11 (365 days after the last review) |
 | Rule ID | `kubernetes.managed.google-gke.1.35.0.extended` |
 
 ## Sources
 
-- [Google Kubernetes Engine calendar, 1.35: extended support](https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-12-06)
+- [Google Kubernetes Engine calendar, 1.35: extended support](https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-12-11)
 
 ## Detected by
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Google Kubernetes Engine 1.35 reaches the end of extended support — dates, impact, migration",
       "description": "Google Kubernetes Engine lists 2028-02-11 as the extended support boundary for 1.35.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-11",
       "keywords": [
         "end-of-extended-support",
         "kubernetes",

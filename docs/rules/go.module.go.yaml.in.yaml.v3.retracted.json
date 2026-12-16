@@ -12,14 +12,14 @@
     {
       "title": "go.yaml.in/yaml/v3 v3.0.6 go.mod",
       "url": "https://proxy.golang.org/go.yaml.in/yaml/v3/@v/v3.0.6.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/yaml/go-yaml/5a62aba63b773192cd10ab954e21e143d7b00c7a/go.mod",
       "archivedAt": "2026-10-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

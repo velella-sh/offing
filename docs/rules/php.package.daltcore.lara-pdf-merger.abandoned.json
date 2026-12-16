@@ -10,23 +10,16 @@
   "summary": "Packagist marks daltcore/lara-pdf-merger as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "daltcore/lara-pdf-merger on Packagist",
-      "url": "https://packagist.org/packages/daltcore/lara-pdf-merger",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205234618/https://packagist.org/packages/daltcore/lara-pdf-merger",
-      "archivedAt": "2026-12-05"
-    },
-    {
-      "title": "daltcore/lara-pdf-merger Composer metadata",
-      "url": "https://repo.packagist.org/p2/daltcore/lara-pdf-merger.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205234641/https://repo.packagist.org/p2/daltcore/lara-pdf-merger.json",
-      "archivedAt": "2026-12-05"
+      "title": "daltcore/lara-pdf-merger official Packagist package metadata",
+      "url": "https://packagist.org/packages/daltcore/lara-pdf-merger.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/213222244f93dd75bc1eaa8b0908de3bff48769e3b3f0f0be9b3c34c010d64da.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

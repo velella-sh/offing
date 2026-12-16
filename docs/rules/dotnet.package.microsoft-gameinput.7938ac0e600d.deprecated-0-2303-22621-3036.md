@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-gameinput.7938ac0e600d.deprecated-0-2303-22621-3036.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-gameinput.7938ac0e600d.deprecated-0-2303-22621-3036.html"
 image: "/assets/og/dotnet.package.microsoft-gameinput.7938ac0e600d.deprecated-0-2303-22621-3036.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-gameinput.7938ac0e600d.deprecated-0-2303-22621-3036.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 3 listed stable version(s) of Microsoft.GameInput as deprecated (rea
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.GameInput |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-gameinput.7938ac0e600d.deprecated-0-2303-22621-3036` |
 
 ## Sources
 
-- [Microsoft.GameInput NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.gameinput/index.json) (accessed 2026-12-05)
+- [Microsoft.GameInput NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.gameinput/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.GameInput is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 3 listed stable version(s) of Microsoft.GameInput as deprecated (reasons: CriticalBugs). The publisher's message: \"This version of GameInput has critical bugs.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

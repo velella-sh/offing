@@ -9,6 +9,8 @@ import { renderDiff } from "../agent-instructions.js";
 import { loadDataFile } from "../ebb-data.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
+import { addDays } from "@velella/ebb/forecast";
+import { DEFAULT_MINIMUM_SUPPORT_DAYS } from "../recommend.js";
 import { declarationOffset, parsePackageManifest } from "../detectors/npm/manifest.js";
 import { MISE_FILE_NAMES, parseMisePins } from "../version-files/mise.js";
 import { parseToolVersionEntries } from "../version-files/tool-versions.js";
@@ -154,7 +156,7 @@ export function runtimeTarget(result: ScanResult): (runtime: Runtime, value: str
   let python: Promise<string | undefined> | undefined;
   const day = result.asOf ?? result.scannedAt.slice(0, 10);
   return async (runtime, value) => {
-    if (runtime === "node") return nextSupportedNode(await (covered ??= coveredNodeMajors()), value, day);
+    if (runtime === "node") return nextSupportedNode(await (covered ??= coveredNodeMajors(day)), value, day);
     const target = await (python ??= lowestSupportedPython(day));
     const current = semver.coerce(value);
     return target && current && semver.lt(current, `${target}.0`) ? target : undefined;
@@ -243,15 +245,17 @@ function refusalReason(line: string, pin: Pin, target: string | undefined): stri
 }
 
 /** Every Node.js major an active runtime rule covers; `<18.0.0` covers 0 through 17. */
-async function coveredNodeMajors(): Promise<Set<number>> {
+async function coveredNodeMajors(day: string): Promise<Set<number>> {
   const covered = new Set<number>();
+  const horizon = addDays(day, DEFAULT_MINIMUM_SUPPORT_DAYS);
   for (const rule of validateRegistryV2(await loadDataFile("registry/nodejs.json")).rules) {
     if (!rule.id.startsWith("nodejs.runtime.")) continue;
     const range = NODE_MAJOR_RANGE.exec(rule.vers);
     if (range) {
       const major = Number.parseInt(required(range[1], "node major range floor"), 10);
       const replacement = /^Node\.js (\d+)\b/.exec(rule.replacement ?? "")?.[1];
-      if (rule.event !== "scheduled-end-of-life" || Number(replacement) > major) covered.add(major);
+      const scheduledUpgrade = Number(replacement) > major && rule.deadline !== undefined && rule.deadline < horizon;
+      if (rule.event !== "scheduled-end-of-life" || scheduledUpgrade) covered.add(major);
       continue;
     }
     const below = NODE_BELOW_MAJOR.exec(rule.vers);

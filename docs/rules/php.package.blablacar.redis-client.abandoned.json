@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.blablacar.redis-client.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/blablacar/redis-client",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "blablacar/redis-client is abandoned",
+  "summary": "Packagist marks blablacar/redis-client as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "blablacar/redis-client on Packagist",
+      "url": "https://packagist.org/packages/blablacar/redis-client",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/592ad5dcdea923f7c2b75449b12a27601079a9f5/importer-evidence/registries-rest/2026-12-09/cc5118368dce9e45451b5c1c7b918bf2482fb0ba8e3d6d070423888735e77068",
+      "archivedAt": "2026-12-09"
+    },
+    {
+      "title": "blablacar/redis-client Composer metadata",
+      "url": "https://repo.packagist.org/p2/blablacar/redis-client.json",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/592ad5dcdea923f7c2b75449b12a27601079a9f5/importer-evidence/registries-rest/2026-12-09/efef441a48f8211deb1ab8b018095f324163700a67d63c4c1e860f0631337540",
+      "archivedAt": "2026-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-09",
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@7"
+  }
+}

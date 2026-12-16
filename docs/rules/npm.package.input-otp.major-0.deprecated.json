@@ -3,28 +3,23 @@
   "id": "npm.package.input-otp.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/input-otp",
-  "affectedVersions": "vers:npm/<1.0.0-0",
+  "affectedVersions": "vers:npm/0.2.1|0.2.3|0.2.4|0.3.0-beta.1|0.3.1-beta|0.3.2-beta|0.3.12-beta|0.3.31-beta",
   "event": "deprecated",
   "severity": "medium",
   "title": "input-otp majors 0 are deprecated",
   "summary": "please run: npm install input-otp@latest (or 1.1.0)",
   "sources": [
     {
-      "title": "input-otp on npm",
-      "url": "https://www.npmjs.com/package/input-otp",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250517162459/https://www.npmjs.com/package/input-otp",
-      "archivedAt": "2025-05-17"
-    },
-    {
-      "title": "input-otp registry metadata",
+      "title": "input-otp official npm registry metadata",
       "url": "https://registry.npmjs.org/input-otp",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/2f6c418f4eef931c9d120b408ebd4af1baa030b325184a5f58dfdb9ffe2ff857.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

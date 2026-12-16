@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.opentelemetry.io.collector.pdata.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.opentelemetry.io.collector.pdata.retracted.html"
 image: "/assets/og/go.module.go.opentelemetry.io.collector.pdata.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.opentelemetry.io.collector.pdata.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.0.0-rc10: RC version scheme discovered to be alphabetical, use v1.0.0-rcv0011
 | Affected versions | `vers:golang/v0.57.0\|v0.57.1\|v1.0.0-rc10` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.opentelemetry.io.collector.pdata.retracted` |
 
 ## Sources
 
-- [go.opentelemetry.io/collector/pdata v1.72.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/collector/pdata/@v/v1.72.0.mod) (accessed 2026-12-05)
+- [go.opentelemetry.io/collector/pdata v1.72.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/collector/pdata/@v/v1.72.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.opentelemetry.io/collector/pdata versions retracted by its author — dates, impact, migration",
       "description": "v1.0.0-rc10: RC version scheme discovered to be alphabetical, use v1.0.0-rcv0011 instead. v0.57.1: Release failed, use v0.57.2. v0.57.0: Release failed, use v0.57.2.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

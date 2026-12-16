@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.package.nuget-commands.f1f67a97ed34.deprecated-3-2-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-commands.f1f67a97ed34.deprecated-3-2-0.html"
 image: "/assets/og/dotnet.package.nuget-commands.f1f67a97ed34.deprecated-3-2-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.nuget-commands.f1f67a97ed34.deprecated-3-2-0.json"
 ---
 
 # NuGet.Commands is deprecated on NuGet
 
-**Deprecated.** The source gives no day. Source: [NuGet.Commands NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5867.json).
+**Deprecated.** The source gives no day. Source: [NuGet.Commands NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5856.json).
 
 Check a version:
 
@@ -33,13 +33,13 @@ NuGet marks 14 listed stable version(s) of NuGet.Commands as deprecated (reasons
 | Affected versions | `vers:nuget/>=3.2.0\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-commands.f1f67a97ed34.deprecated-3-2-0` |
 
 ## Sources
 
-- [NuGet.Commands NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5867.json) (accessed 2026-12-05)
+- [NuGet.Commands NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5856.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "NuGet.Commands is deprecated on NuGet (>=3.2.0|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd1… 7c5464e7 — dates, impact, migration",
       "description": "NuGet marks 14 listed stable version(s) of NuGet.Commands as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -94,7 +94,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "NuGet.Commands NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5867.json"
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5856.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -114,7 +114,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:nuget/NuGet.Commands?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=3.2.0|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Commands NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5867.json)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=3.2.0|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Commands NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.commands/page/3.2.0/5.0.0-rtm.5856.json)."
           }
         },
         {

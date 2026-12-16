@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.maven.org.hibernate.hibernate-core.relocated",
+  "ecosystem": "java",
+  "purl": "pkg:maven/org.hibernate/hibernate-core",
+  "affectedVersions": "vers:maven/>=7.4.11.Final|<=8.0.0.Beta1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "org.hibernate:hibernate-core has moved to org.hibernate.orm:hibernate-core",
+  "summary": "The POM of org.hibernate:hibernate-core 8.0.0.Beta1 declares a relocation to org.hibernate.orm:hibernate-core.",
+  "replacement": "org.hibernate.orm:hibernate-core",
+  "sources": [
+    {
+      "title": "org.hibernate:hibernate-core 8.0.0.Beta1 POM on Maven Central",
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-core/8.0.0.Beta1/hibernate-core-8.0.0.Beta1.pom",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/60c0043d981cc07f69ea748abcfe11882057ebfc/importer-evidence/pypi-maven-full/2026-12-09/hibernate-core-8.0.0.Beta1.pom",
+      "archivedAt": "2026-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-09",
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@4"
+  }
+}

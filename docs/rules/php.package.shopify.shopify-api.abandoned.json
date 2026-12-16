@@ -11,21 +11,16 @@
   "replacement": "shopify/shopify-app-php",
   "sources": [
     {
-      "title": "shopify/shopify-api on Packagist",
-      "url": "https://packagist.org/packages/shopify/shopify-api",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260617130146/https://packagist.org/packages/shopify/shopify-api",
-      "archivedAt": "2026-06-17"
-    },
-    {
-      "title": "shopify/shopify-api Composer metadata",
-      "url": "https://repo.packagist.org/p2/shopify/shopify-api.json",
-      "accessedAt": "2026-12-06"
+      "title": "shopify/shopify-api official Packagist package metadata",
+      "url": "https://packagist.org/packages/shopify/shopify-api.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9f42d8865f46dc9d930d7e338150e4d68e1ec07ff162805d021ba3edb29be47f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

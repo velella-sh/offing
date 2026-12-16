@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-servicemanager",
   "sources": [
     {
-      "title": "zendframework/zend-servicemanager on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-servicemanager",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260518010145/https://packagist.org/packages/zendframework/zend-servicemanager",
-      "archivedAt": "2026-05-18"
-    },
-    {
-      "title": "zendframework/zend-servicemanager Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-servicemanager.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-servicemanager official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-servicemanager.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a52f4f30ce435f220a1bd401ca15bf79a1e2b31cb99c3aa98bab517ba7250c7e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

@@ -3,30 +3,23 @@
   "id": "npm.package.attr-accept.major-3.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/attr-accept",
-  "affectedVersions": "vers:npm/>=3.0.0|<4.0.0-0",
+  "affectedVersions": "vers:npm/3.0.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "attr-accept majors 3 are deprecated",
   "summary": "This version was accidental",
   "sources": [
     {
-      "title": "attr-accept on npm",
-      "url": "https://www.npmjs.com/package/attr-accept",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250830074233/https://www.npmjs.com/package/attr-accept",
-      "archivedAt": "2025-08-30"
-    },
-    {
-      "title": "attr-accept registry metadata",
+      "title": "attr-accept official npm registry metadata",
       "url": "https://registry.npmjs.org/attr-accept",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20220803075711/https://registry.npmjs.org/attr-accept",
-      "archivedAt": "2022-08-03"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/cac5e04c2a75ee78f8381ed67d4df2fd344ff10b150eafff6dd7aef4a87242ab.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -10,21 +10,16 @@
   "summary": "Packagist marks twig/extensions as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "twig/extensions on Packagist",
-      "url": "https://packagist.org/packages/twig/extensions",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260629220818/https://packagist.org/packages/twig/extensions",
-      "archivedAt": "2026-06-29"
-    },
-    {
-      "title": "twig/extensions Composer metadata",
-      "url": "https://repo.packagist.org/p2/twig/extensions.json",
-      "accessedAt": "2026-12-06"
+      "title": "twig/extensions official Packagist package metadata",
+      "url": "https://packagist.org/packages/twig/extensions.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/83c0948bfba75e4e1487b777c52e291464d8ef7e985b973ef10992c2367a276c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

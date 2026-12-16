@@ -12,14 +12,14 @@
     {
       "title": "github.com/ovh/go-ovh v1.10.0 go.mod",
       "url": "https://proxy.golang.org/github.com/ovh/go-ovh/@v/v1.10.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/ovh/go-ovh/848d5657f9ce8b2341949d4a337ad053c706f3f5/go.mod",
       "archivedAt": "2026-11-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

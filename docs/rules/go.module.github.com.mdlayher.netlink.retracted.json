@@ -12,14 +12,14 @@
     {
       "title": "github.com/mdlayher/netlink v1.11.2 go.mod",
       "url": "https://proxy.golang.org/github.com/mdlayher/netlink/@v/v1.11.2.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/mdlayher/netlink/847c7b8181120b0e93dd7174b64914995edcfade/go.mod",
       "archivedAt": "2026-05-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

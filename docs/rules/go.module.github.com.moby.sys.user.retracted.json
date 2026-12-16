@@ -12,14 +12,14 @@
     {
       "title": "github.com/moby/sys/user v0.5.1 go.mod",
       "url": "https://proxy.golang.org/github.com/moby/sys/user/@v/v0.5.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/moby/sys/a06183e97fd2e5da72c44b28d438ac7780ac98fc/user/go.mod",
       "archivedAt": "2026-11-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

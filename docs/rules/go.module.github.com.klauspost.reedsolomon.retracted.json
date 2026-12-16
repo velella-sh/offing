@@ -12,14 +12,14 @@
     {
       "title": "github.com/klauspost/reedsolomon v1.14.2 go.mod",
       "url": "https://proxy.golang.org/github.com/klauspost/reedsolomon/@v/v1.14.2.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/klauspost/reedsolomon/af9e2b1b1bad1889954523347758996aafd9c805/go.mod",
       "archivedAt": "2026-08-12"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.aspire-projecttemplates.9ad6e5632ee3.deprecated-8-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.aspire-projecttemplates.9ad6e5632ee3.deprecated-8-0-0.html"
 image: "/assets/og/dotnet.package.aspire-projecttemplates.9ad6e5632ee3.deprecated-8-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.aspire-projecttemplates.9ad6e5632ee3.deprecated-8-0-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 11 listed stable version(s) of Aspire.ProjectTemplates as deprecated
 | Date from the source | The source gives no day |
 | Replacement | Aspire.ProjectTemplates |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.aspire-projecttemplates.9ad6e5632ee3.deprecated-8-0-0` |
 
 ## Sources
 
-- [Aspire.ProjectTemplates NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspire.projecttemplates/index.json) (accessed 2026-12-05)
+- [Aspire.ProjectTemplates NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspire.projecttemplates/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Aspire.ProjectTemplates is deprecated on NuGet (>=8.0.0|\u003c=9.2.1) — dates, impact, migration",
       "description": "NuGet marks 11 listed stable version(s) of Aspire.ProjectTemplates as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

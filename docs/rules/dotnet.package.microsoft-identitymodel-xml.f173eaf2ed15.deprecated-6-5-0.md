@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-6-5-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-6-5-0.html"
 image: "/assets/og/dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-6-5-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-6-5-0.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Xml as deprec
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.IdentityModel.Xml |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identitymodel-xml.f173eaf2ed15.deprecated-6-5-0` |
 
 ## Sources
 
-- [Microsoft.IdentityModel.Xml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.xml/page/5.2.0-preview1-408290725/6.33.0.json) (accessed 2026-12-05)
-- [Microsoft.IdentityModel.Xml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.xml/page/6.34.0/8.19.2.json) (accessed 2026-12-05)
+- [Microsoft.IdentityModel.Xml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.xml/page/5.2.0-preview1-408290725/6.33.0.json) (accessed 2026-12-09)
+- [Microsoft.IdentityModel.Xml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.xml/page/6.34.0/8.19.2.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.IdentityModel.Xml is deprecated on NuGet (>=6.5.0|\u003c=7.7.0) — dates, impact, migration",
       "description": "NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Xml as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

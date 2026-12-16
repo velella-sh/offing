@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.verify-xunit.019d45608ba3.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.verify-xunit.019d45608ba3.deprecated.html"
 image: "/assets/og/dotnet.package.verify-xunit.019d45608ba3.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.verify-xunit.019d45608ba3.deprecated.json"
 ---
 
@@ -34,25 +34,25 @@ NuGet marks 597 listed stable version(s) of Verify.Xunit as deprecated (reasons:
 | Date from the source | The source gives no day |
 | Replacement | Verify.XunitV3 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.verify-xunit.019d45608ba3.deprecated` |
 
 ## Sources
 
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/1.0.0-beta.1/1.11.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/1.11.1/2.3.1.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/3.0.0/6.23.1.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/6.23.3/10.1.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/10.2.0/11.19.1-beta.1.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/11.19.1/14.11.4.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/14.12.0/17.3.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/17.3.1/19.3.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/19.4.0-beta.1/22.1.2.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/22.1.3/25.1.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/25.1.1/28.14.0-beta.5.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/28.14.0-beta.6/31.4.0.json) (accessed 2026-12-05)
-- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/31.4.1/31.12.5.json) (accessed 2026-12-05)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/1.0.0-beta.1/1.11.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/1.11.1/2.3.1.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/3.0.0/6.23.1.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/6.23.3/10.1.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/10.2.0/11.19.1-beta.1.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/11.19.1/14.11.4.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/14.12.0/17.3.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/17.3.1/19.3.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/19.4.0-beta.1/22.1.2.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/22.1.3/25.1.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/25.1.1/28.14.0-beta.5.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/28.14.0-beta.6/31.4.0.json) (accessed 2026-12-09)
+- [Verify.Xunit NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/verify.xunit/page/31.4.1/31.12.5.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -88,7 +88,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Verify.Xunit is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 597 listed stable version(s) of Verify.Xunit as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

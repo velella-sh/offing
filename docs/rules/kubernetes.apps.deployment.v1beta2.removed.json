@@ -14,22 +14,22 @@
     {
       "title": "Kubernetes Deprecated API Migration Guide",
       "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261119191838/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-      "archivedAt": "2026-11-19"
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+      "archivedAt": "2026-12-09",
+      "accessedAt": "2026-12-09"
     },
     {
       "title": "Kubernetes 1.16: Custom Resources, Overhauled Metrics, and Volume Extensions (release announcement, 2019-09-18)",
       "url": "https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261119191844/https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/",
-      "archivedAt": "2026-11-19"
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/019700a0ac9c6366a9a0d45d3d5c281dab95ca4261672388e411611a22f69d41.snapshot",
+      "archivedAt": "2026-12-09",
+      "accessedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   },
   "migration": {
     "constraints": [

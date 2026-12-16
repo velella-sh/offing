@@ -10,23 +10,16 @@
   "summary": "Use `change-case`",
   "sources": [
     {
-      "title": "camel-case on npm",
-      "url": "https://www.npmjs.com/package/camel-case",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250825144201/https://www.npmjs.com/package/camel-case",
-      "archivedAt": "2025-08-25"
-    },
-    {
-      "title": "camel-case registry metadata",
+      "title": "camel-case official npm registry metadata",
       "url": "https://registry.npmjs.org/camel-case",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260814211257/https://registry.npmjs.org/camel-case",
-      "archivedAt": "2026-08-14"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d1834e7a0008f252e00bd76d44cbfe102c3b74b374786baa8aa1d2128e9dddb5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

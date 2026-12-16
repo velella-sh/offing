@@ -11,21 +11,16 @@
   "replacement": "symfony/string",
   "sources": [
     {
-      "title": "symfony/inflector on Packagist",
-      "url": "https://packagist.org/packages/symfony/inflector",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260815164823/https://packagist.org/packages/symfony/inflector",
-      "archivedAt": "2026-08-15"
-    },
-    {
-      "title": "symfony/inflector Composer metadata",
-      "url": "https://repo.packagist.org/p2/symfony/inflector.json",
-      "accessedAt": "2026-12-06"
+      "title": "symfony/inflector official Packagist package metadata",
+      "url": "https://packagist.org/packages/symfony/inflector.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6d21c59deb5f81f5e1946d2d758d26d730fefbe564a85fecc43c133ab38a6127.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10</title>
-<desc id="desc">Scheduled end of life. AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10. serverless · 2026-11-10.</desc>
+<desc id="desc">Deprecated. AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10. serverless · 2026-11-10.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -21,7 +21,7 @@
 <text x="1086" y="86" fill="#DCD7BA" fill-opacity=".5">LOCAL-FIRST</text>
 </g>
 <g font-family="Inter, Arial, sans-serif">
-<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">Scheduled end of life</text>
+<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">Deprecated</text>
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">AWS Lambda .NET 9 (container</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">only) runtime reaches end of</text>
 <text x="552" y="338" fill="#DCD7BA" font-size="36" font-weight="700">life on 2026-11-10</text>

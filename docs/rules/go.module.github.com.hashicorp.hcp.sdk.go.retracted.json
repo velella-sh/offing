@@ -12,14 +12,14 @@
     {
       "title": "github.com/hashicorp/hcp-sdk-go v0.176.0 go.mod",
       "url": "https://proxy.golang.org/github.com/hashicorp/hcp-sdk-go/@v/v0.176.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/hashicorp/hcp-sdk-go/93da7ac5df09e674a34d158016eac041c5ace126/go.mod",
       "archivedAt": "2026-10-07"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

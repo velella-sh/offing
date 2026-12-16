@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.gorm.io.driver.postgres.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.gorm.io.driver.postgres.retracted.html"
 image: "/assets/og/go.module.gorm.io.driver.postgres.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.gorm.io.driver.postgres.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.5.5: Published accidentally..
 | Affected versions | `vers:golang/v1.5.5` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.gorm.io.driver.postgres.retracted` |
 
 ## Sources
 
-- [gorm.io/driver/postgres v1.6.3 go.mod](https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod) (accessed 2026-12-05)
+- [gorm.io/driver/postgres v1.6.3 go.mod](https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "gorm.io/driver/postgres versions retracted by its author — dates, impact, migration",
       "description": "v1.5.5: Published accidentally..",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

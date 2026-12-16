@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.postgresql.end-of-life-15.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-15.html"
 image: "/assets/og/database.postgresql.end-of-life-15.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/database.postgresql.end-of-life-15.json"
 ---
 
@@ -34,13 +34,13 @@ The PostgreSQL Global Development Group lists 2027-11-11 as the final release da
 | Date from the source | 2027-11-11 |
 | Replacement | PostgreSQL 16 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-06 by codex-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15 |
+| Review due | 2027-03-13 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-15` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-06)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-13)
 
 ## Detected by
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "PostgreSQL 15 reaches end of life on 2027-11-11 — dates, impact, migration",
       "description": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-13",
       "keywords": [
         "scheduled-end-of-life",
         "database",

@@ -11,24 +11,17 @@
   "replacement": "@socket.io/redis-adapter",
   "sources": [
     {
-      "title": "socket.io-redis on npm",
-      "url": "https://www.npmjs.com/package/socket.io-redis",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251113044202/https://www.npmjs.com/package/socket.io-redis",
-      "archivedAt": "2025-11-13"
-    },
-    {
-      "title": "socket.io-redis version metadata",
+      "title": "socket.io-redis official npm registry metadata",
       "url": "https://registry.npmjs.org/socket.io-redis",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230309040432/https://registry.npmjs.org/socket.io-redis",
-      "archivedAt": "2023-03-09"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7d0cfcac6b2e16ed7d5360d10bd6300834c940a621aa29219037bb299be82932.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

@@ -3,30 +3,23 @@
   "id": "npm.package.hoek.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/hoek",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.0.4|0.0.5|0.0.6|0.0.7|0.0.8|0.0.9|0.0.10|0.0.11|0.0.12|0.0.13|0.0.14|0.0.15|0.0.16|0.0.17|0.0.18|0.0.19|0.0.21|0.1.0|0.2.0|0.3.0|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.4.5|0.5.0|0.6.0|0.6.1|0.6.2|0.7.0|0.7.1|0.7.2|0.7.3|0.7.4|0.7.5|0.7.6|0.8.0|0.8.1|0.8.2|0.8.3|0.8.4|0.8.5|0.9.0|0.9.1|0.10.0|1.0.0|1.0.1|1.0.2|1.0.3|1.1.0|1.1.1|1.1.2|1.2.0|1.3.0|1.4.0|1.4.1|1.5.0|1.5.1|1.5.2|2.0.0|2.1.0|2.1.1|2.2.0|2.3.0|2.4.0|2.4.1|2.5.0|2.5.1|2.6.0|2.7.0|2.8.0|2.8.1|2.9.0|2.9.1|2.10.0|2.11.0|2.11.1|2.12.0|2.13.0|2.13.1|2.14.0|2.15.0|2.16.0|2.16.1|2.16.2|2.16.3|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|4.0.0|4.0.1|4.0.2|4.1.0|4.1.1|4.2.0|4.2.1|4.3.1|5.0.0|5.0.1|5.0.2|5.0.3|5.0.4|6.0.0|6.0.1|6.0.2|6.0.3|6.0.4|6.1.1|6.1.2|6.1.3",
   "event": "deprecated",
   "severity": "medium",
   "title": "hoek is deprecated",
   "summary": "This module has moved and is now available at @hapi/hoek. Please update your dependencies as this version is no longer maintained an may contain bugs and security issues.",
   "sources": [
     {
-      "title": "hoek on npm",
-      "url": "https://www.npmjs.com/package/hoek",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250523154057/https://www.npmjs.com/package/hoek",
-      "archivedAt": "2025-05-23"
-    },
-    {
-      "title": "hoek registry metadata",
+      "title": "hoek official npm registry metadata",
       "url": "https://registry.npmjs.org/hoek",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260814060219/https://registry.npmjs.org/hoek",
-      "archivedAt": "2026-08-14"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/a80cba39e13ac5c8442729d67d1147860c01e65f71e83606e2ab3b569aebfb2f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

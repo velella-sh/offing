@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.cncf.udpa.go.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.cncf.udpa.go.deprecated.html"
 image: "/assets/og/go.module.github.com.cncf.udpa.go.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.cncf.udpa.go.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ The latest github.com/cncf/udpa/go module declares: "use github.com/cncf/xds/go 
 | Date from the source | The source gives no day |
 | Replacement | github.com/cncf/xds/go |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-06-04 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.cncf.udpa.go.deprecated` |
 
 ## Sources
 
-- [github.com/cncf/udpa/go v0.0.0-20220112060539-c52dc94e7fbe go.mod](https://proxy.golang.org/github.com/cncf/udpa/go/@v/v0.0.0-20220112060539-c52dc94e7fbe.mod) (accessed 2026-12-06)
-- [Go module deprecation reference](https://go.dev/ref/mod#go-mod-file-module-deprecation) (accessed 2026-12-06)
+- [github.com/cncf/udpa/go v0.0.0-20220112060539-c52dc94e7fbe go.mod](https://proxy.golang.org/github.com/cncf/udpa/go/@v/v0.0.0-20220112060539-c52dc94e7fbe.mod) (accessed 2026-12-09)
+- [Go module deprecation reference](https://go.dev/ref/mod#go-mod-file-module-deprecation) (accessed 2026-12-09)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/cncf/udpa/go is deprecated — dates, impact, migration",
       "description": "The latest github.com/cncf/udpa/go module declares: \"use github.com/cncf/xds/go instead.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

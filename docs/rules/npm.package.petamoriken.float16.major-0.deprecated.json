@@ -3,28 +3,23 @@
   "id": "npm.package.petamoriken.float16.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40petamoriken/float16",
-  "affectedVersions": "vers:npm/<3.0.0-0",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.0.7|1.0.8|1.1.0|1.1.1|2.0.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "@petamoriken/float16 majors 0–2 are deprecated",
   "summary": "critical bug fixed in v3.1.1",
   "sources": [
     {
-      "title": "@petamoriken/float16 on npm",
-      "url": "https://www.npmjs.com/package/@petamoriken/float16",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250505185950/https://www.npmjs.com/package/@petamoriken/float16",
-      "archivedAt": "2025-05-05"
-    },
-    {
-      "title": "@petamoriken/float16 registry metadata",
+      "title": "@petamoriken/float16 official npm registry metadata",
       "url": "https://registry.npmjs.org/@petamoriken%2ffloat16",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/126e55c64ad8df47a04112a2de6ae386d05f703e69b0e9ed6305eb55b39438b0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

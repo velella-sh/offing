@@ -12,14 +12,14 @@
     {
       "title": "github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 go.mod",
       "url": "https://proxy.golang.org/github.com/!azure!a!d/microsoft-authentication-library-for-go/@v/v1.10.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-go/637b540f84c3557318bdb473c353c86e5b2220fd/go.mod",
       "archivedAt": "2026-09-29"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

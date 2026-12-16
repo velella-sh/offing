@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.2amigos.yii2-editable-widget.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/2amigos/yii2-editable-widget",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "2amigos/yii2-editable-widget is abandoned",
+  "summary": "Packagist marks 2amigos/yii2-editable-widget as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "2amigos/yii2-editable-widget on Packagist",
+      "url": "https://packagist.org/packages/2amigos/yii2-editable-widget",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/c6436ae524c969492c9edc3ca2d2a6188f0ccee01fba410c61c219f1cebb280c",
+      "archivedAt": "2026-12-12"
+    },
+    {
+      "title": "2amigos/yii2-editable-widget Composer metadata",
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+      "archivedAt": "2026-12-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
+  }
+}

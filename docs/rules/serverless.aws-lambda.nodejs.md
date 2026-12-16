@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.nodejs.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.nodejs.html"
 image: "/assets/og/serverless.aws-lambda.nodejs.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/serverless.aws-lambda.nodejs.json"
 ---
 
@@ -34,14 +34,14 @@ The AWS Lambda runtimes table lists nodejs under Deprecated runtimes with deprec
 | Date from the source | 2016-08-30 |
 | Replacement | nodejs24.x or nodejs22.x |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `serverless-1` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.nodejs` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
-- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-06)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-09)
+- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-09)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Node.js 0.10 runtime is end-of-life — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists nodejs under Deprecated runtimes with deprecation date 2016-08-30. AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "serverless",

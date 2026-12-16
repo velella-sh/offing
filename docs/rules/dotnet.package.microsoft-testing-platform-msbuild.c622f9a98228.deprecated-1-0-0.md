@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-testing-platform-msbuild.c622f9a98228.deprecated-1-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-testing-platform-msbuild.c622f9a98228.deprecated-1-0-0.html"
 image: "/assets/og/dotnet.package.microsoft-testing-platform-msbuild.c622f9a98228.deprecated-1-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-testing-platform-msbuild.c622f9a98228.deprecated-1-0-0.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 48 listed stable version(s) of Microsoft.Testing.Platform.MSBuild as
 | Affected versions | `vers:nuget/>=1.0.0\|<=2.5.2` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-testing-platform-msbuild.c622f9a98228.deprecated-1-0-0` |
 
 ## Sources
 
-- [Microsoft.Testing.Platform.MSBuild NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.testing.platform.msbuild/index.json) (accessed 2026-12-05)
+- [Microsoft.Testing.Platform.MSBuild NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.testing.platform.msbuild/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Testing.Platform.MSBuild is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 48 listed stable version(s) of Microsoft.Testing.Platform.MSBuild as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

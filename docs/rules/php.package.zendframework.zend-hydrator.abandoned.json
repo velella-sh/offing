@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-hydrator",
   "sources": [
     {
-      "title": "zendframework/zend-hydrator on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-hydrator",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260813094023/https://packagist.org/packages/zendframework/zend-hydrator",
-      "archivedAt": "2026-08-13"
-    },
-    {
-      "title": "zendframework/zend-hydrator Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-hydrator.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-hydrator official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-hydrator.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/27542ece871b6de431feb0552fca1ab5c90128c1aeec6cf2063214a2e0fc32fc.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

@@ -19,13 +19,9 @@
       "purl": "pkg:generic/nodejs",
       "name": "nodejs"
     },
-    "recommended": "25",
-    "supportedUntil": "2026-06-01",
+    "recommended": "24",
+    "supportedUntil": "2028-04-30",
     "alternatives": [
-      {
-        "line": "24",
-        "supportedUntil": "2028-04-30"
-      },
       {
         "line": "22",
         "supportedUntil": "2027-04-30"
@@ -71,12 +67,19 @@
       {
         "title": "Node.js Release Working Group schedule",
         "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-        "accessedAt": "2026-12-05",
-        "archiveUrl": "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+        "accessedAt": "2026-12-13",
+        "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/c3e8696312969c95643cb52f05f124c161db87b2/schedule.json",
         "archivedAt": "2026-10-31",
-        "pointer": "/v25/end"
+        "pointer": "/v24/end"
+      },
+      {
+        "title": "Node.js 24.11.0 LTS announcement and support schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/pages/en/blog/release/v24.11.0.md",
+        "accessedAt": "2026-12-13",
+        "archiveUrl": "https://raw.githubusercontent.com/nodejs/nodejs.org/19b8d5fd0e565740846e906f3eb5fd75ed421ecd/apps/site/pages/en/blog/release/v24.11.0.md",
+        "archivedAt": "2026-12-03"
       }
     ],
-    "message": "Write nodejs 25: the bundled data supports it until 2026-06-01. This covers only what Offing's data lists; it is not a statement about newer versions."
+    "message": "Write nodejs 24: the bundled data supports it until 2028-04-30. This covers only what Offing's data lists; it is not a statement about newer versions."
   }
 }

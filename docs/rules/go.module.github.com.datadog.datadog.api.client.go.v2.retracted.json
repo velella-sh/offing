@@ -12,14 +12,14 @@
     {
       "title": "github.com/DataDog/datadog-api-client-go/v2 v2.67.0 go.mod",
       "url": "https://proxy.golang.org/github.com/!data!dog/datadog-api-client-go/v2/@v/v2.67.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/DataDog/datadog-api-client-go/e213faced2355de30d379b6de280272db2884f1d/go.mod",
       "archivedAt": "2026-10-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

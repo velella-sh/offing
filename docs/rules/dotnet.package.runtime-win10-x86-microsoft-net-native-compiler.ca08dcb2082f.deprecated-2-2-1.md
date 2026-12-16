@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-compiler.ca08dcb2082f.deprecated-2-2-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-compiler.ca08dcb2082f.deprecated-2-2-1.html"
 image: "/assets/og/dotnet.package.runtime-win10-x86-microsoft-net-native-compiler.ca08dcb2082f.deprecated-2-2-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-compiler.ca08dcb2082f.deprecated-2-2-1.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native
 | Affected versions | `vers:nuget/>=2.2.1\|<=2.2.3` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.runtime-win10-x86-microsoft-net-native-compiler.ca08dcb2082f.deprecated-2-2-1` |
 
 ## Sources
 
-- [runtime.win10-x86.Microsoft.Net.Native.Compiler NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/runtime.win10-x86.microsoft.net.native.compiler/index.json) (accessed 2026-12-05)
+- [runtime.win10-x86.Microsoft.Net.Native.Compiler NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/runtime.win10-x86.microsoft.net.native.compiler/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "runtime.win10-x86.Microsoft.Net.Native.Compiler is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native.Compiler as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

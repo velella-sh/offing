@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.klauspost.compress.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.klauspost.compress.retracted.html"
 image: "/assets/og/go.module.github.com.klauspost.compress.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.klauspost.compress.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.18.1: https://github.com/klauspost/compress/issues/1114. v1.14.3: https://git
 | Affected versions | `vers:golang/v1.14.1\|v1.14.2\|v1.14.3\|v1.18.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.klauspost.compress.retracted` |
 
 ## Sources
 
-- [github.com/klauspost/compress v1.20.5 go.mod](https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod) (accessed 2026-12-05)
+- [github.com/klauspost/compress v1.20.5 go.mod](https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/klauspost/compress versions retracted by its author — dates, impact, migration",
       "description": "v1.18.1: https://github.com/klauspost/compress/issues/1114. v1.14.3: https://github.com/klauspost/compress/pull/503. v1.14.2: no rationale in go.mod. v1.14.1: no rationale in go.mod.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

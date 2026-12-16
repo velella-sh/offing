@@ -12,14 +12,14 @@
     {
       "title": "github.com/klauspost/compress v1.20.5 go.mod",
       "url": "https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/klauspost/compress/25ef2419b213082aab10f81dc5a41d4f152c2532/go.mod",
       "archivedAt": "2026-11-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.elastic.go.elasticsearch.v8.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.elastic.go.elasticsearch.v8.retracted.html"
 image: "/assets/og/go.module.github.com.elastic.go.elasticsearch.v8.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.elastic.go.elasticsearch.v8.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v8.18.0: no rationale in go.mod.
 | Affected versions | `vers:golang/v8.18.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.elastic.go.elasticsearch.v8.retracted` |
 
 ## Sources
 
-- [github.com/elastic/go-elasticsearch/v8 v8.19.7 go.mod](https://proxy.golang.org/github.com/elastic/go-elasticsearch/v8/@v/v8.19.7.mod) (accessed 2026-12-05)
+- [github.com/elastic/go-elasticsearch/v8 v8.19.7 go.mod](https://proxy.golang.org/github.com/elastic/go-elasticsearch/v8/@v/v8.19.7.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/elastic/go-elasticsearch/v8 versions retracted by its author — dates, impact, migration",
       "description": "v8.18.0: no rationale in go.mod.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

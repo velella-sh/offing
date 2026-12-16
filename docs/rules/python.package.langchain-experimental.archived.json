@@ -12,14 +12,14 @@
     {
       "title": "langchain-experimental project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/langchain-experimental/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709215152/https://pypi.org/simple/langchain-experimental/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/3d9b6a7a8693f7f2e48e396cac8f44769a8a251ee3dbe29e88346922de4bd803.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

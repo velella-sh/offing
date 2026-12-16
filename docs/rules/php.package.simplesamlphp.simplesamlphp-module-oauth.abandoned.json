@@ -10,21 +10,16 @@
   "summary": "Packagist marks simplesamlphp/simplesamlphp-module-oauth as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "simplesamlphp/simplesamlphp-module-oauth on Packagist",
-      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-oauth",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260520195325/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-oauth",
-      "archivedAt": "2026-05-20"
-    },
-    {
-      "title": "simplesamlphp/simplesamlphp-module-oauth Composer metadata",
-      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-oauth.json",
-      "accessedAt": "2026-12-06"
+      "title": "simplesamlphp/simplesamlphp-module-oauth official Packagist package metadata",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-oauth.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/32689124a95c9ed4b856c4a2b58a6ec9d897be66bdfea4d9ed59a33130b4cbd5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

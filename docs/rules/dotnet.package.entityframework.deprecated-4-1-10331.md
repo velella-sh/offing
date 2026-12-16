@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.entityframework.deprecated-4-1-10331.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.entityframework.deprecated-4-1-10331.html"
 image: "/assets/og/dotnet.package.entityframework.deprecated-4-1-10331.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.entityframework.deprecated-4-1-10331.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 17 listed stable version(s) of EntityFramework as deprecated (reason
 | Date from the source | The source gives no day |
 | Replacement | EntityFramework |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.entityframework.deprecated-4-1-10331` |
 
 ## Sources
 
-- [EntityFramework NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/entityframework/index.json) (accessed 2026-12-05)
+- [EntityFramework NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/entityframework/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "EntityFramework is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 17 listed stable version(s) of EntityFramework as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

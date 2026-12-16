@@ -10,21 +10,16 @@
   "summary": "Packagist marks sonata-project/google-authenticator as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "sonata-project/google-authenticator on Packagist",
-      "url": "https://packagist.org/packages/sonata-project/google-authenticator",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260608110451/https://packagist.org/packages/sonata-project/google-authenticator",
-      "archivedAt": "2026-06-08"
-    },
-    {
-      "title": "sonata-project/google-authenticator Composer metadata",
-      "url": "https://repo.packagist.org/p2/sonata-project/google-authenticator.json",
-      "accessedAt": "2026-12-06"
+      "title": "sonata-project/google-authenticator official Packagist package metadata",
+      "url": "https://packagist.org/packages/sonata-project/google-authenticator.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a1400d5a82f7e32e62bb5f33d16c080c15829a79f2658570a33a4ad05b2dd286.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

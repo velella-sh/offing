@@ -13,35 +13,35 @@
     {
       "title": "HotChocolate.AspNetCore NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.0.0-rc.1/12.4.0-preview.8.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
     },
     {
       "title": "HotChocolate.AspNetCore NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.4.0-preview.9/12.7.0-preview.15.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
     },
     {
       "title": "HotChocolate.AspNetCore NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.7.0-preview.16/12.15.0.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
     },
     {
       "title": "HotChocolate.AspNetCore NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.15.1/13.0.0-preview.53.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

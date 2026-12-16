@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-soap",
   "sources": [
     {
-      "title": "zendframework/zend-soap on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-soap",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260719071043/https://packagist.org/packages/zendframework/zend-soap",
-      "archivedAt": "2026-07-19"
-    },
-    {
-      "title": "zendframework/zend-soap Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-soap.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-soap official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-soap.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9df5303819eef84405fb5d0587d7b2a2bd9d5413a9b1beee67fe233bdb318af3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

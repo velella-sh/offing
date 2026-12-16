@@ -11,23 +11,16 @@
   "replacement": "cookie",
   "sources": [
     {
-      "title": "@types/cookie on npm",
-      "url": "https://www.npmjs.com/package/@types/cookie",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250622054407/https://www.npmjs.com/package/@types/cookie",
-      "archivedAt": "2025-06-22"
-    },
-    {
-      "title": "@types/cookie registry metadata",
+      "title": "@types/cookie official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fcookie",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230403095610/https://registry.npmjs.org/@types%2fcookie",
-      "archivedAt": "2023-04-03"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/32b2c394010ba079d1fdc62376d31bdc1a4ab057d671455511870e1516557596.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

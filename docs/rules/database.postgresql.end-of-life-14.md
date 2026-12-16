@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.postgresql.end-of-life-14.html"
 canonical_url: "https://velella.sh/offing/rules/database.postgresql.end-of-life-14.html"
 image: "/assets/og/database.postgresql.end-of-life-14.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/database.postgresql.end-of-life-14.json"
 ---
 
@@ -34,13 +34,13 @@ The PostgreSQL Global Development Group lists 14 as unsupported following its fi
 | Date from the source | 2026-11-12 |
 | Replacement | PostgreSQL 16 or later |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-12-06 by codex-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `database-1` importer |
+| Review due | 2027-03-13 (90 days after the last review) |
 | Rule ID | `database.postgresql.end-of-life-14` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-06)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-13)
 
 ## Migration
 
@@ -110,7 +110,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "PostgreSQL 14 is end-of-life — dates, impact, migration",
       "description": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-13",
       "keywords": [
         "end-of-life",
         "database",

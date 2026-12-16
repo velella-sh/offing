@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.pil.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.pil.archived.html"
 image: "/assets/og/python.package.pil.archived.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.pil.archived.json"
 ---
 
 # PIL is archived on PyPI
 
-**End of life.** The source gives no day. Source: [PIL on PyPI](https://pypi.org/project/pil/).
+**End of life.** The source gives no day. Source: [pil official PyPI project status](https://pypi.org/simple/pil/).
 
 Check a version:
 
@@ -33,15 +33,13 @@ PyPI marks PIL as archived: the project does not expect to be updated in the fut
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.pil.archived` |
 
 ## Sources
 
-- [PIL on PyPI](https://pypi.org/project/pil/) (accessed 2026-12-06)
-- [PIL project status (PyPI Simple API)](https://pypi.org/simple/pil/) (accessed 2026-12-06)
-- [Project status markers (PEP 792)](https://packaging.python.org/specifications/project-status-markers/) (accessed 2026-12-06)
+- [pil official PyPI project status](https://pypi.org/simple/pil/) (accessed 2026-12-09)
 
 ## Migration
 
@@ -92,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "PIL is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks PIL as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",
@@ -106,18 +104,8 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "PIL on PyPI",
-          "url": "https://pypi.org/project/pil/"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "PIL project status (PyPI Simple API)",
+          "name": "pil official PyPI project status",
           "url": "https://pypi.org/simple/pil/"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "Project status markers (PEP 792)",
-          "url": "https://packaging.python.org/specifications/project-status-markers/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -137,7 +125,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/pil?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: PIL on PyPI (https://pypi.org/project/pil/)."
+            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: pil official PyPI project status (https://pypi.org/simple/pil/)."
           }
         },
         {

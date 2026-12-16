@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-cloud-functions.go121.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.go121.html"
 image: "/assets/og/serverless.google-cloud-functions.go121.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/serverless.google-cloud-functions.go121.json"
 ---
 
@@ -34,13 +34,13 @@ The Cloud Run functions runtime support schedule lists Go 1.21 (runtime ID go121
 | Date from the source | 2026-03-03 |
 | Replacement | go126 or go127 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `serverless-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.go121` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-06)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-09)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "Google Cloud Functions Go 1.21 runtime is end-of-life — dates, impact, migration",
       "description": "The Cloud Run functions runtime support schedule lists Go 1.21 (runtime ID go121) as deprecated on 2025-09-03 and decommissioned on 2026-03-03. Google no longer provides maintenance for that runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "serverless",

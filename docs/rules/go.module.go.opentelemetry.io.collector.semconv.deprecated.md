@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.opentelemetry.io.collector.semconv.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.opentelemetry.io.collector.semconv.deprecated.html"
 image: "/assets/og/go.module.go.opentelemetry.io.collector.semconv.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.opentelemetry.io.collector.semconv.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest go.opentelemetry.io/collector/semconv module declares: "[v0.126.0] Th
 | Date from the source | The source gives no day |
 | Replacement | go.opentelemetry.io/otel |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.opentelemetry.io.collector.semconv.deprecated` |
 
 ## Sources
 
-- [go.opentelemetry.io/collector/semconv v0.128.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/collector/semconv/@v/v0.128.0.mod) (accessed 2026-12-05)
+- [go.opentelemetry.io/collector/semconv v0.128.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/collector/semconv/@v/v0.128.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.opentelemetry.io/collector/semconv is deprecated — dates, impact, migration",
       "description": "The latest go.opentelemetry.io/collector/semconv module declares: \"[v0.126.0] This package has been deprecated, use go.opentelemetry.io/otel/semconv instead.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

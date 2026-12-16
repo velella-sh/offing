@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.package.24slides.laravel-saml2.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.24slides.laravel-saml2.abandoned.html"
 image: "/assets/og/php.package.24slides.laravel-saml2.abandoned.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/php.package.24slides.laravel-saml2.abandoned.json"
 ---
 
@@ -34,14 +34,14 @@ Packagist marks 24slides/laravel-saml2 as abandoned and no longer maintained, an
 | Date from the source | The source gives no day |
 | Replacement | scaler-tech/laravel-saml2 |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by claude-agent, drafted by the `php-2` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@14, drafted by the `php-2` importer |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `php.package.24slides.laravel-saml2.abandoned` |
 
 ## Sources
 
-- [24slides/laravel-saml2 on Packagist](https://packagist.org/packages/24slides/laravel-saml2) (accessed 2026-12-06)
-- [24slides/laravel-saml2 Composer metadata](https://repo.packagist.org/p2/24slides/laravel-saml2.json) (accessed 2026-12-06)
+- [24slides/laravel-saml2 on Packagist](https://packagist.org/packages/24slides/laravel-saml2) (accessed 2026-12-12)
+- [24slides/laravel-saml2 Composer metadata](https://repo.packagist.org/p2/24slides/laravel-saml2.json) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -51,14 +51,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
-- [azjezz/psl is abandoned](php.package.azjezz.psl.abandoned.html)
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
+- [2amigos/yii2-dosamigos-asset-bundle is abandoned](php.package.2amigos.yii2-dosamigos-asset-bundle.abandoned.html)
 
 
 ## Data
@@ -77,7 +77,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "24slides/laravel-saml2 is abandoned — dates, impact, migration",
       "description": "Packagist marks 24slides/laravel-saml2 as abandoned and no longer maintained, and the author suggests using scaler-tech/laravel-saml2 instead.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "keywords": [
         "deprecated",
         "php",

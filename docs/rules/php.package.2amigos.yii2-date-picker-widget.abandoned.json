@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.2amigos.yii2-date-picker-widget.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/2amigos/yii2-date-picker-widget",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "2amigos/yii2-date-picker-widget is abandoned",
+  "summary": "Packagist marks 2amigos/yii2-date-picker-widget as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "2amigos/yii2-date-picker-widget on Packagist",
+      "url": "https://packagist.org/packages/2amigos/yii2-date-picker-widget",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/3d5475064e52b181b61fc03094c24fcf5618927f037bef79af8b53a01eaea1da",
+      "archivedAt": "2026-12-12"
+    },
+    {
+      "title": "2amigos/yii2-date-picker-widget Composer metadata",
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+      "archivedAt": "2026-12-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
+  }
+}

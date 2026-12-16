@@ -12,14 +12,14 @@
     {
       "title": "azure-mgmt-scheduler latest release metadata",
       "url": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260623211241/https://pypi.org/pypi/azure-mgmt-scheduler/json",
-      "archivedAt": "2026-06-23"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/1977f823aa9275427eb904b73f31f41a49340d66c61fe555c2a203d7a43d53f6.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

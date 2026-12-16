@@ -11,21 +11,16 @@
   "replacement": "getbrevo/brevo-php",
   "sources": [
     {
-      "title": "sendinblue/api-v3-sdk on Packagist",
-      "url": "https://packagist.org/packages/sendinblue/api-v3-sdk",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260515142812/https://packagist.org/packages/sendinblue/api-v3-sdk",
-      "archivedAt": "2026-05-15"
-    },
-    {
-      "title": "sendinblue/api-v3-sdk Composer metadata",
-      "url": "https://repo.packagist.org/p2/sendinblue/api-v3-sdk.json",
-      "accessedAt": "2026-12-06"
+      "title": "sendinblue/api-v3-sdk official Packagist package metadata",
+      "url": "https://packagist.org/packages/sendinblue/api-v3-sdk.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/91370675ded8243fb29a8110295c820d0c0e9dd50e2bec8cfe5b449595f7efa6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

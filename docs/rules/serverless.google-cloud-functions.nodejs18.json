@@ -14,15 +14,15 @@
     {
       "title": "Cloud Run functions runtime support",
       "url": "https://cloud.google.com/functions/docs/runtime-support",
-      "accessedAt": "2026-12-06",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
       "archivedAt": "2025-10-11"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

@@ -10,21 +10,16 @@
   "summary": "Packagist marks sonata-project/cache as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "sonata-project/cache on Packagist",
-      "url": "https://packagist.org/packages/sonata-project/cache",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260117131532/https://packagist.org/packages/sonata-project/cache",
-      "archivedAt": "2026-01-17"
-    },
-    {
-      "title": "sonata-project/cache Composer metadata",
-      "url": "https://repo.packagist.org/p2/sonata-project/cache.json",
-      "accessedAt": "2026-12-06"
+      "title": "sonata-project/cache official Packagist package metadata",
+      "url": "https://packagist.org/packages/sonata-project/cache.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/1df335a5d4869756e8f5dccba68290415ccd6b809c92b3f35d456652f92c0dd9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

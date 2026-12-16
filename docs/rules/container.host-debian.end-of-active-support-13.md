@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.host-debian.end-of-active-support-13.html"
 canonical_url: "https://velella.sh/offing/rules/container.host-debian.end-of-active-support-13.html"
 image: "/assets/og/container.host-debian.end-of-active-support-13.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.host-debian.end-of-active-support-13.json"
 ---
 
@@ -33,13 +33,14 @@ The Debian release page gives the initial three years of full Debian support for
 | Affected versions | `vers:semver/>=13.0.0\|<14.0.0` |
 | Date from the source | 2028-08-09 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `distro-debian` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.host-debian.end-of-active-support-13` |
 
 ## Sources
 
-- [Debian 13 (trixie) release information](https://www.debian.org/releases/trixie/) (accessed 2026-12-05)
+- [Debian 13 (trixie) release information](https://www.debian.org/releases/trixie/) (accessed 2026-12-09)
+- [distro-info-data Debian releases](https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -84,7 +85,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Debian 13 full support ends on 2028-08-09 — dates, impact, migration",
       "description": "The Debian release page gives the initial three years of full Debian support for trixie until 2028-08-09. Long Term Support follows until 2030-06-30.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-active-support",
         "container",
@@ -100,6 +101,11 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "@type": "CreativeWork",
           "name": "Debian 13 (trixie) release information",
           "url": "https://www.debian.org/releases/trixie/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/container.json",

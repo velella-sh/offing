@@ -10,23 +10,16 @@
   "summary": "Packagist marks laminas/laminas-oauth as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "laminas/laminas-oauth on Packagist",
-      "url": "https://packagist.org/packages/laminas/laminas-oauth",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260813084756/https://packagist.org/packages/laminas/laminas-oauth",
-      "archivedAt": "2026-08-13"
-    },
-    {
-      "title": "laminas/laminas-oauth Composer metadata",
-      "url": "https://repo.packagist.org/p2/laminas/laminas-oauth.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206003301/https://repo.packagist.org/p2/laminas/laminas-oauth.json",
-      "archivedAt": "2026-12-06"
+      "title": "laminas/laminas-oauth official Packagist package metadata",
+      "url": "https://packagist.org/packages/laminas/laminas-oauth.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d521060cbf324e7240f1b5c7468160ef8afd1a5e9c3f2b171692be7c37804d01.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

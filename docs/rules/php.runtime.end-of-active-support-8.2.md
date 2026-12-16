@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.runtime.end-of-active-support-8.2.html"
 canonical_url: "https://velella.sh/offing/rules/php.runtime.end-of-active-support-8.2.html"
 image: "/assets/og/php.runtime.end-of-active-support-8.2.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/php.runtime.end-of-active-support-8.2.json"
 ---
 
@@ -34,14 +34,14 @@ The PHP supported versions table lists active support for PHP 8.2 until 2024-12-
 | Date from the source | 2024-12-31 |
 | Replacement | PHP 8.5 or later |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15 |
+| Review due | 2027-03-13 (90 days after the last review) |
 | Rule ID | `php.runtime.end-of-active-support-8.2` |
 
 ## Sources
 
-- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-11-28)
-- [PHP unsupported branches](https://www.php.net/eol.php) (accessed 2026-11-28)
+- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-12-13)
+- [PHP unsupported branches](https://www.php.net/eol.php) (accessed 2026-12-13)
 
 ## Migration
 
@@ -84,14 +84,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
 - [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
 
 
 ## Data
@@ -110,7 +110,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "PHP 8.2 active support ended on 2024-12-31 — dates, impact, migration",
       "description": "The PHP supported versions table lists active support for PHP 8.2 until 2024-12-31. After that date the branch receives security fixes only until 2026-12-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-13",
       "keywords": [
         "end-of-active-support",
         "php",

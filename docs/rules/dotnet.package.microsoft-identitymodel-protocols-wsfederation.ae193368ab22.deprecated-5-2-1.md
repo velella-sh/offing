@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-identitymodel-protocols-wsfederation.ae193368ab22.deprecated-5-2-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-protocols-wsfederation.ae193368ab22.deprecated-5-2-1.html"
 image: "/assets/og/dotnet.package.microsoft-identitymodel-protocols-wsfederation.ae193368ab22.deprecated-5-2-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-identitymodel-protocols-wsfederation.ae193368ab22.deprecated-5-2-1.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 7 listed stable version(s) of Microsoft.IdentityModel.Protocols.WsFe
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.IdentityModel.Protocols.WsFederation |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identitymodel-protocols-wsfederation.ae193368ab22.deprecated-5-2-1` |
 
 ## Sources
 
-- [Microsoft.IdentityModel.Protocols.WsFederation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.protocols.wsfederation/page/2.0.0-beta7-208241120/6.32.2.json) (accessed 2026-12-05)
+- [Microsoft.IdentityModel.Protocols.WsFederation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.protocols.wsfederation/page/2.0.0-beta7-208241120/6.32.2.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -81,7 +81,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.IdentityModel.Protocols.WsFederation is deprecated on NuGet (>=5.2.1|\u003c=5.6.0) — dates, impact, migration",
       "description": "NuGet marks 7 listed stable version(s) of Microsoft.IdentityModel.Protocols.WsFederation as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

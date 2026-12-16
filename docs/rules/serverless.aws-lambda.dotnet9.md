@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.dotnet9.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.dotnet9.html"
 image: "/assets/og/serverless.aws-lambda.dotnet9.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/serverless.aws-lambda.dotnet9.json"
 ---
 
 # AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10
 
-**Scheduled end of life** as of 2026-11-10. Replacement: dotnet10. Source: [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+**Deprecated** as of 2026-11-10. Replacement: dotnet10. Source: [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
 
 Check a version:
 
@@ -26,7 +26,7 @@ The AWS Lambda runtimes table lists dotnet9 as supported with a projected deprec
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | Deprecated |
 | Severity | low |
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/aws-lambda-runtime/dotnet9` |
@@ -34,14 +34,14 @@ The AWS Lambda runtimes table lists dotnet9 as supported with a projected deprec
 | Date from the source | 2026-11-10 |
 | Replacement | dotnet10 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@3 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.dotnet9` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
-- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-06)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-09)
+- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-09)
 
 ## Migration
 
@@ -94,9 +94,9 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda .NET 9 (container only) runtime reaches end of life on 2026-11-10 — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists dotnet9 as supported with a projected deprecation date of 2026-11-10. After that date AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "deprecated",
         "serverless",
         "low"
       ],
@@ -134,7 +134,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/aws-lambda-runtime/dotnet9?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-10. Affected versions: vers:semver/*. Source: AWS Lambda runtimes (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)."
+            "text": "Deprecated as of 2026-11-10. Affected versions: vers:semver/*. Source: AWS Lambda runtimes (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)."
           }
         },
         {

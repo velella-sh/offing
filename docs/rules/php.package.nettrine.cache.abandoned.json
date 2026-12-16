@@ -11,23 +11,16 @@
   "replacement": "symfony/cache",
   "sources": [
     {
-      "title": "nettrine/cache on Packagist",
-      "url": "https://packagist.org/packages/nettrine/cache",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206005603/https://packagist.org/packages/nettrine/cache",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "nettrine/cache Composer metadata",
-      "url": "https://repo.packagist.org/p2/nettrine/cache.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206005625/https://repo.packagist.org/p2/nettrine/cache.json",
-      "archivedAt": "2026-12-06"
+      "title": "nettrine/cache official Packagist package metadata",
+      "url": "https://packagist.org/packages/nettrine/cache.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/b58eb6c264a9c8402540d2003ca21ea504e462a056a4d9b7ac80a9934a231154.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

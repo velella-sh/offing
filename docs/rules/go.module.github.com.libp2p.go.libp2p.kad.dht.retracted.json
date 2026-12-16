@@ -12,14 +12,14 @@
     {
       "title": "github.com/libp2p/go-libp2p-kad-dht v0.43.1 go.mod",
       "url": "https://proxy.golang.org/github.com/libp2p/go-libp2p-kad-dht/@v/v0.43.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/libp2p/go-libp2p-kad-dht/7ac7522c2f96e9ea605183eb434f29406fa29b29/go.mod",
       "archivedAt": "2026-11-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

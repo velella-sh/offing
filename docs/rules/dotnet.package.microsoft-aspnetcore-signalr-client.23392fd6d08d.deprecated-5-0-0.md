@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-signalr-client.23392fd6d08d.deprecated-5-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-signalr-client.23392fd6d08d.deprecated-5-0-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-signalr-client.23392fd6d08d.deprecated-5-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-signalr-client.23392fd6d08d.deprecated-5-0-0.json"
 ---
 
 # Microsoft.AspNetCore.SignalR.Client is deprecated on NuGet
 
-**Deprecated.** The source gives no day. Source: [Microsoft.AspNetCore.SignalR.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.25/6.0.19.json).
+**Deprecated.** The source gives no day. Source: [Microsoft.AspNetCore.SignalR.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.24/6.0.18.json).
 
 Check a version:
 
@@ -33,13 +33,13 @@ NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.SignalR.Client a
 | Affected versions | `vers:nuget/>=5.0.0\|<=5.0.17` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-signalr-client.23392fd6d08d.deprecated-5-0-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.SignalR.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.25/6.0.19.json) (accessed 2026-12-05)
+- [Microsoft.AspNetCore.SignalR.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.24/6.0.18.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.AspNetCore.SignalR.Client is deprecated on NuGet (>=5.0.0|\u003c=5.0.17) — dates, impact, migration",
       "description": "NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.SignalR.Client as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -95,7 +95,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "Microsoft.AspNetCore.SignalR.Client NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.25/6.0.19.json"
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.24/6.0.18.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -115,7 +115,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:nuget/Microsoft.AspNetCore.SignalR.Client?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=5.0.0|\u003c=5.0.17. Source: Microsoft.AspNetCore.SignalR.Client NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.25/6.0.19.json)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=5.0.0|\u003c=5.0.17. Source: Microsoft.AspNetCore.SignalR.Client NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client/page/3.1.24/6.0.18.json)."
           }
         },
         {

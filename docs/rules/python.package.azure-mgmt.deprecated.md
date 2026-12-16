@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.azure-mgmt.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.azure-mgmt.deprecated.html"
 image: "/assets/og/python.package.azure-mgmt.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.azure-mgmt.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ The publisher deprecates the azure-mgmt metapackage starting with version 5.0.0 
 | Affected versions | `vers:pypi/>=5.0.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-inactive` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `pypi-inactive` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.azure-mgmt.deprecated` |
 
 ## Sources
 
-- [azure-mgmt latest release metadata](https://pypi.org/pypi/azure-mgmt/json) (accessed 2026-12-05)
+- [azure-mgmt latest release metadata](https://pypi.org/pypi/azure-mgmt/json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "azure-mgmt is deprecated on PyPI — dates, impact, migration",
       "description": "The publisher deprecates the azure-mgmt metapackage starting with version 5.0.0 and directs users to the individual service packages.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "python",

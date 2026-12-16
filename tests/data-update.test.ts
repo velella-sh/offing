@@ -212,17 +212,11 @@ test("exact updates verify historical bundles and report a failed historical dow
   assert.deepEqual(result.to, { source: "pinned", version });
   assert.equal(result.contentDigest, contentDigest);
 
-  fixture.requests.length = 0;
+  fixture.respond(`/download/${version}/bundle`, 503);
   await assert.rejects(
     updatePinnedData(version, {
       ...options,
-      async fetch(input, init) {
-        if (fixture.requests.filter((path) => path.startsWith("/releases")).length > 0) {
-          const url = new URL(String(input));
-          if (url.pathname === "/releases") return new Response("unavailable", { status: 503 });
-        }
-        return fetch(input, init);
-      },
+      cacheDirectory: await scratch("legacy-update-failure"),
     }),
     DataUpdateError,
   );

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.postgres.eol-17.html"
 canonical_url: "https://velella.sh/offing/rules/container.postgres.eol-17.html"
 image: "/assets/og/container.postgres.eol-17.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/container.postgres.eol-17.json"
 ---
 
@@ -33,13 +33,13 @@ The PostgreSQL versioning policy lists 2029-11-08 as the final release date for 
 | Affected versions | `vers:semver/>=17.0.0\|<18.0.0` |
 | Date from the source | 2029-11-08 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@10 |
+| Review due | 2027-12-12 (365 days after the last review) |
 | Rule ID | `container.postgres.eol-17` |
 
 ## Sources
 
-- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-05)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -84,7 +84,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "PostgreSQL image release line 17 reaches end of life on 2029-11-08 — dates, impact, migration",
       "description": "The PostgreSQL versioning policy lists 2029-11-08 as the final release date for major version 17, which the official postgres image tags follow.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-12",
       "keywords": [
         "scheduled-end-of-life",
         "container",

@@ -13,21 +13,21 @@
     {
       "title": "Microsoft.Identity.Web.Certificate NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.certificate/page/1.17.0/2.17.4.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.certificate.json"
     },
     {
       "title": "Microsoft.Identity.Web.Certificate NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.certificate/page/2.17.5/4.12.0.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.certificate.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

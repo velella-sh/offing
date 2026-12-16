@@ -12,14 +12,14 @@
     {
       "title": "botbuilder-core project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/botbuilder-core/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709211618/https://pypi.org/simple/botbuilder-core/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0d05c74d2293187f460a2a944bd697dafc4feabad29cf916b1a292567e7a3d22.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

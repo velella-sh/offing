@@ -13,14 +13,14 @@
     {
       "title": "github.com/garyburd/redigo v1.6.4 go.mod",
       "url": "https://proxy.golang.org/github.com/garyburd/redigo/@v/v1.6.4.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/garyburd/redigo/5b01704ea83ce843de253e7adf26e91ae6da7f1b/go.mod",
       "archivedAt": "2022-08-31"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

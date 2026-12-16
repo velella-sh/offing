@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.redis.eol-8.2.html"
 canonical_url: "https://velella.sh/offing/rules/container.redis.eol-8.2.html"
 image: "/assets/og/container.redis.eol-8.2.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.redis.eol-8.2.json"
 ---
 
@@ -33,13 +33,13 @@ The Redis Open Source version management page lists September 1, 2030 as the EOL
 | Affected versions | `vers:semver/>=8.2.0\|<8.3.0` |
 | Date from the source | 2030-09-01 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by claude-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.redis.eol-8.2` |
 
 ## Sources
 
-- [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-05)
+- [Redis Open Source supported versions](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -86,7 +86,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Redis image release line 8.2 reaches end of life on 2030-09-01 — dates, impact, migration",
       "description": "The Redis Open Source version management page lists September 1, 2030 as the EOL date for Redis 8.2. Official redis image tags follow these release lines.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",

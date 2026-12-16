@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.ibm.sarama.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.ibm.sarama.retracted.html"
 image: "/assets/og/go.module.github.com.ibm.sarama.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.ibm.sarama.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.32.0: producer hangs on retry https://github.com/IBM/sarama/issues/2150. v1.3
 | Affected versions | `vers:golang/>=v1.24.1\|<=v1.25.0\|>=v1.26.0\|<=v1.26.1\|>=v1.31.0\|<=v1.31.1\|v1.32.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.ibm.sarama.retracted` |
 
 ## Sources
 
-- [github.com/IBM/sarama v1.62.0 go.mod](https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod) (accessed 2026-12-05)
+- [github.com/IBM/sarama v1.62.0 go.mod](https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/IBM/sarama versions retracted by its author — dates, impact, migration",
       "description": "v1.32.0: producer hangs on retry https://github.com/IBM/sarama/issues/2150. v1.31.0 through v1.31.1: producer deadlock https://github.com/IBM/sarama/issues/2129.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

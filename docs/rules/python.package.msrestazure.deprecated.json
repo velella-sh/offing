@@ -12,14 +12,14 @@
     {
       "title": "msrestazure latest release metadata",
       "url": "https://pypi.org/pypi/msrestazure/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260701070713/https://pypi.org/pypi/msrestazure/json",
-      "archivedAt": "2026-07-01"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/89bbaabcd0f07792ba3bfc42b9d6095acf1635b9a56b75d4c5674a8e2d106933.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

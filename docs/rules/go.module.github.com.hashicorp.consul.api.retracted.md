@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.hashicorp.consul.api.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.hashicorp.consul.api.retracted.html"
 image: "/assets/og/go.module.github.com.hashicorp.consul.api.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.hashicorp.consul.api.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.31.1: checksum mismatch with tag. v1.29.5: cut from incorrect branch. v1.28.0
 | Affected versions | `vers:golang/v1.21.2\|v1.27.1\|v1.28.0\|v1.29.5\|v1.31.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.hashicorp.consul.api.retracted` |
 
 ## Sources
 
-- [github.com/hashicorp/consul/api v1.35.1 go.mod](https://proxy.golang.org/github.com/hashicorp/consul/api/@v/v1.35.1.mod) (accessed 2026-12-05)
+- [github.com/hashicorp/consul/api v1.35.1 go.mod](https://proxy.golang.org/github.com/hashicorp/consul/api/@v/v1.35.1.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/hashicorp/consul/api versions retracted by its author — dates, impact, migration",
       "description": "v1.31.1: checksum mismatch with tag. v1.29.5: cut from incorrect branch. v1.28.0: tag was mutated. v1.27.1: tag was mutated. v1.21.2: tag was mutated.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

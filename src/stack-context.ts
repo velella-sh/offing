@@ -87,6 +87,7 @@ function boundedReleaseVersion(range: string): string | undefined {
 function releaseLine(rule: RegistryV2Rule, today: string): SupportedLine | undefined {
   const source = rule.sources[0]?.url;
   if (source === undefined || rule.deadline === undefined || rule.deadline <= today) return undefined;
+  if (rule.releaseDate !== undefined && rule.releaseDate > today) return undefined;
   if (!endEvents.has(rule.event) || rule.event === "removed") return undefined;
   const version = boundedReleaseVersion(rule.vers);
   return version === undefined ? undefined : { version, endOfLife: rule.deadline, ruleId: rule.id, source };

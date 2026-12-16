@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25.html"
 image: "/assets/og/dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 37 listed stable version(s) of LibGit2Sharp.NativeBinaries as deprec
 | Affected versions | `vers:nuget/>=1.0.25\|<=1.0.260` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25` |
 
 ## Sources
 
-- [LibGit2Sharp.NativeBinaries NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/libgit2sharp.nativebinaries/index.json) (accessed 2026-12-05)
+- [LibGit2Sharp.NativeBinaries NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/libgit2sharp.nativebinaries/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "LibGit2Sharp.NativeBinaries is deprecated on NuGet (>=1.0.25|\u003c=1.0.260) — dates, impact, migration",
       "description": "NuGet marks 37 listed stable version(s) of LibGit2Sharp.NativeBinaries as deprecated (reasons: CriticalBugs).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-server",
   "sources": [
     {
-      "title": "zendframework/zend-server on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-server",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260710234634/https://packagist.org/packages/zendframework/zend-server",
-      "archivedAt": "2026-07-10"
-    },
-    {
-      "title": "zendframework/zend-server Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-server.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-server official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-server.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/38ff37fcc71d1084745d94038a0e34c2db1302451f3aaa46b6718e8fafaf8c05.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

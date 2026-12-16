@@ -11,23 +11,16 @@
   "replacement": "paypal/paypal-server-sdk",
   "sources": [
     {
-      "title": "paypal/merchant-sdk-php on Packagist",
-      "url": "https://packagist.org/packages/paypal/merchant-sdk-php",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206010217/https://packagist.org/packages/paypal/merchant-sdk-php",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "paypal/merchant-sdk-php Composer metadata",
-      "url": "https://repo.packagist.org/p2/paypal/merchant-sdk-php.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206010232/https://repo.packagist.org/p2/paypal/merchant-sdk-php.json",
-      "archivedAt": "2026-12-06"
+      "title": "paypal/merchant-sdk-php official Packagist package metadata",
+      "url": "https://packagist.org/packages/paypal/merchant-sdk-php.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ed8cc9dcfa0eaa35a7d9cf42221977ab03f8ae062dd0f401554c4ddfad66b526.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

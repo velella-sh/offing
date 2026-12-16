@@ -3,7 +3,7 @@
   "id": "npm.package.boom.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/boom",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.1.0|0.2.0|0.2.1|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.4.0|0.4.1|0.4.2|1.0.0|1.0.1|1.0.2|1.1.0|1.1.1|1.1.2|1.2.0|1.2.1|2.0.0|2.1.0|2.2.0|2.2.1|2.2.2|2.3.0|2.4.0|2.4.1|2.4.2|2.5.0|2.5.1|2.6.0|2.6.1|2.7.0|2.7.1|2.7.2|2.8.0|2.9.0|2.10.0|2.10.1|3.0.0|3.1.0|3.1.1|3.1.2|3.1.3|3.2.0|3.2.1|3.2.2|4.0.0|4.1.0|4.2.0|4.3.0|4.3.1|5.0.0|5.1.0|5.2.0|5.3.2|5.3.3|6.0.0|7.1.1|7.2.0|7.2.1|7.2.2|7.3.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "boom is deprecated",
@@ -11,24 +11,17 @@
   "replacement": "@hapi/boom",
   "sources": [
     {
-      "title": "boom package deprecation notice",
-      "url": "https://www.npmjs.com/package/boom",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250819222443/https://www.npmjs.com/package/boom",
-      "archivedAt": "2025-08-19"
-    },
-    {
-      "title": "boom registry metadata",
-      "url": "https://registry.npmjs.org/boom/latest",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/boom/latest",
-      "archivedAt": "2026-10-16"
+      "title": "boom official npm registry metadata",
+      "url": "https://registry.npmjs.org/boom",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/8aeb09b9114af9223a631f5baf4e6748bdcdf4e20924c74b6a477e91bae4e71f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

@@ -12,21 +12,21 @@
     {
       "title": "avro-python3 on PyPI",
       "url": "https://pypi.org/project/avro-python3/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260710133211id_/https://pypi.org/project/avro-python3/",
-      "archivedAt": "2026-07-10"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4efc2d520265ce3a16a64d4e338cfdedbac8b3b57a5a34405b967d8131d632ed.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "avro-python3 latest release metadata",
       "url": "https://pypi.org/pypi/avro-python3/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260704185646id_/https://pypi.org/pypi/avro-python3/json",
-      "archivedAt": "2026-07-04"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/b27acd0d224fd546aef395502624bf27b0ff49814ef2ac48fc8c876d2531260e.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

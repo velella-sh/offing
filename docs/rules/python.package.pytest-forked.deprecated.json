@@ -12,14 +12,14 @@
     {
       "title": "pytest-forked latest release metadata",
       "url": "https://pypi.org/pypi/pytest-forked/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260625232514/https://pypi.org/pypi/pytest-forked/json",
-      "archivedAt": "2026-06-25"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/ff98caebf7baa9f6adaa1836aeb46e1bae134dc2dfb0aea9e9ca02f971d1676e.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

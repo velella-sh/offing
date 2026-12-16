@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.svgo.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.svgo.major-0.deprecated.html"
 image: "/assets/og/npm.package.svgo.major-0.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.svgo.major-0.deprecated.json"
 ---
 
 # svgo majors 0–1 are deprecated
 
-**Deprecated.** The source gives no day. Source: [svgo on npm](https://www.npmjs.com/package/svgo).
+**Deprecated.** The source gives no day. Source: [svgo official npm registry metadata](https://registry.npmjs.org/svgo).
 
 Check a version:
 
@@ -30,17 +30,16 @@ This SVGO version is no longer supported. Upgrade to v2.x.x.
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/svgo` |
-| Affected versions | `vers:npm/<2.0.0-0` |
+| Affected versions | `vers:npm/0.0.1-2\|0.0.1-3\|0.0.1\|0.0.2\|0.0.3\|0.0.4\|0.0.5-1\|0.0.5\|0.0.6\|0.0.7-1\|0.0.7\|0.0.8\|0.0.9-1\|0.0.9\|0.1.0\|0.1.1\|0.1.2\|0.1.3\|0.1.4\|0.1.5\|0.1.6\|0.1.7\|0.1.8\|0.1.9-1\|0.1.9\|0.2.0\|0.2.1\|0.2.2\|0.2.3\|0.2.4\|0.3.0\|0.3.1\|0.3.2\|0.3.3\|0.3.4\|0.3.5\|0.3.6\|0.3.7\|0.4.0\|0.4.1\|0.4.2\|0.4.3\|0.4.4\|0.4.5\|0.5.0\|0.5.1\|0.5.2\|0.5.3\|0.5.4\|0.5.5\|0.5.6\|0.6.0\|0.6.1\|0.6.2\|0.6.3\|0.6.4\|0.6.5\|0.6.6\|0.7.0\|0.7.1\|0.7.2\|1.0.0\|1.0.1\|1.0.2\|1.0.3\|1.0.4\|1.0.5\|1.1.0\|1.1.1\|1.2.0\|1.2.1\|1.2.2\|1.3.0\|1.3.1\|1.3.2` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.svgo.major-0.deprecated` |
 
 ## Sources
 
-- [svgo on npm](https://www.npmjs.com/package/svgo) (accessed 2026-12-06)
-- [svgo registry metadata](https://registry.npmjs.org/svgo) (accessed 2026-12-06)
+- [svgo official npm registry metadata](https://registry.npmjs.org/svgo) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "svgo majors 0–1 are deprecated — dates, impact, migration",
       "description": "This SVGO version is no longer supported. Upgrade to v2.x.x.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "svgo on npm",
-          "url": "https://www.npmjs.com/package/svgo"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "svgo registry metadata",
+          "name": "svgo official npm registry metadata",
           "url": "https://registry.npmjs.org/svgo"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/svgo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/\u003c2.0.0-0. Source: svgo on npm (https://www.npmjs.com/package/svgo)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.0.1-2|0.0.1-3|0.0.1|0.0.2|0.0.3|0.0.4|0.0.5-1|0.0.5|0.0.6|0.0.7-1|0.0.7|0.0.8|0.0.9-1|0.0.9|0.1.0|0.1.1|0.1.2|0.1.3|0.1.4|0.1.5|0.1.6|0.1.7|0.1.8|0.1.9-1|0.1.9|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.4.5|0.5.0|0.5.1|0.5.2|0.5.3|0.5.4|0.5.5|0.5.6|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|0.6.5|0.6.6|0.7.0|0.7.1|0.7.2|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.1.0|1.1.1|1.2.0|1.2.1|1.2.2|1.3.0|1.3.1|1.3.2. Source: svgo official npm registry metadata (https://registry.npmjs.org/svgo)."
           }
         },
         {
