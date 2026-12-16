@@ -2,7 +2,6 @@ name: Release performance
 
 on:
   push:
-    branches: [main]
     paths:
       - benchmarks/cold-start.mjs
       - .github/workflows/release-performance.yml
