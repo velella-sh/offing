@@ -15,11 +15,23 @@
         "kind": "runtime",
         "component": "nodejs",
         "inUse": "20",
-        "status": "no-data",
-        "endOfLife": null,
-        "ruleId": null,
-        "source": null,
+        "status": "known",
+        "endOfLife": "2026-04-30",
+        "ruleId": "nodejs.runtime.eol-20",
+        "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
         "supportedVersions": [
+          {
+            "version": "22",
+            "endOfLife": "2027-04-30",
+            "ruleId": "nodejs.runtime.eol-22",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+          },
+          {
+            "version": "24",
+            "endOfLife": "2028-04-30",
+            "ruleId": "nodejs.runtime.eol-24",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+          },
           {
             "version": "26",
             "endOfLife": "2029-04-30",
