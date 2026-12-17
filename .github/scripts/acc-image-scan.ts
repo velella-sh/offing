@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 
@@ -84,6 +84,7 @@ async function checkFixture({ name, ref, rules, packagePrefix, platform }: (type
   const archive = `official-${name}.tar`;
   execFileSync("docker", ["image", "save", "--output", archive, ref], common);
   // mkdtemp is private on Linux; expose only the fixture to the non-root scanner.
+  await chmod(join(cwd, archive), 0o644);
   const mount = `${join(cwd, archive)}:/workspace/${archive}:ro`;
   const docker = JSON.parse(execFileSync("docker", [
     "run", "--rm", "--network", "none", "--read-only", "-e", "OFFING_DATA_VERSION=bundled",

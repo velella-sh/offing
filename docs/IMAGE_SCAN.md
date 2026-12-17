@@ -17,7 +17,7 @@ offing scan image:node:24-trixie-slim
 offing scan image:node:24-trixie-slim --image-pull --json
 
 # Export one platform, then scan without Docker or registry access.
-docker image save --platform linux/amd64 -o image.tar node:24-trixie-slim
+docker image save --platform linux/amd64 node:24-trixie-slim > image.tar
 offing scan --image image.tar --format sarif --fail-on high
 ```
 
@@ -27,10 +27,11 @@ Use a single-image, single-platform Linux archive from `docker image save`; a gz
 
 ## Offing Docker image
 
-Mount the archive read-only. For example, after making the Offing scanner image available locally:
+Mount the archive read-only. Make it readable by the scanner's container user, or run the scanner with your host user ID as below. The Offing scanner image must already be available locally for an offline run:
 
 ```sh
 docker run --rm --network none --read-only \
+  --user "$(id -u):$(id -g)" \
   -v "$PWD/image.tar:/workspace/image.tar:ro" \
   ghcr.io/velella-sh/offing:0.1.3 scan --image image.tar --json
 ```
