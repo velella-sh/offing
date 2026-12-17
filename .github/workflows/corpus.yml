@@ -137,6 +137,9 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'full')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -167,9 +170,13 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           SHARD_COUNT: "8"
+          GH_TOKEN: ${{ github.token }}
         # One repository at a time, each in a child process with a memory ceiling (--memory-limit). A
         # repository that fails is named in the report and fails the run instead of crashing it.
-        run: node dist/benchmarks/public-repositories.js --shard "$SHARD/$SHARD_COUNT" --output "corpus-result-$SHARD.json"
+        run: |
+          scanned_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          unset GH_TOKEN
+          OFFING_CORPUS_SCANNED_AT="$scanned_at" node dist/benchmarks/public-repositories.js --shard "$SHARD/$SHARD_COUNT" --output "corpus-result-$SHARD.json"
       - name: Save the shard cache
         if: success() && steps.corpus-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -191,10 +198,13 @@ jobs:
     name: corpus (merge shards)
     needs: full
     if: >-
-      always() && needs.full.result == 'success' &&
+      !cancelled() && (needs.full.result == 'success' || needs.full.result == 'failure') &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -224,6 +234,30 @@ jobs:
           path: corpus-result.json
           if-no-files-found: ignore
           retention-days: 30
+      - name: Record reproducible EOL index evidence
+        id: index
+        # Accuracy mismatches still fail Corpus. The index reports observed counts from a complete scan.
+        if: ${{ !cancelled() && hashFiles('corpus-result.json') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! jq -e '.summary.scanErrors == 0' corpus-result.json >/dev/null; then
+            echo 'Skipping EOL index evidence: some corpus repositories could not be scanned.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          scanned_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          OFFING_CORPUS_SCANNED_AT="$scanned_at" node dist/tools/eol-index.js record corpus-result.json eol-index-pin.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Upload EOL index evidence
+        if: ${{ !cancelled() && steps.index.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: eol-index-evidence
+          path: |
+            corpus-result.json
+            eol-index-pin.json
+          if-no-files-found: error
+          retention-days: 90
 
   record:
     name: corpus (record)

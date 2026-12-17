@@ -4,16 +4,17 @@ import { join, resolve } from "node:path";
 import { severityValues } from "../domain.js";
 import type { ImageInput } from "../image-scan/input.js";
 import { relativePosix } from "../paths.js";
-import { parseFailWithin } from "../policy.js";
+import { OffingError } from "../offing-error.js";
+import { DEFAULT_SCAN_SEVERITY, parseFailWithin } from "../policy.js";
 import { MAXIMUM_WORKSPACE_DEPTH, SKIPPED_DIRECTORIES, globToRegExp } from "../workspaces.js";
 import type { AnnotationScope, GitHubActionOptions, SeverityGate } from "./types.js";
 
 export const severityRank = new Map(severityValues.map((severity, index) => [severity, index]));
 
-export function parseGate(value: SeverityGate | undefined): SeverityGate {
-  const gate = value ?? "high";
+export function parseGate(value: SeverityGate | undefined, configured?: SeverityGate): SeverityGate {
+  const gate = value ?? configured ?? DEFAULT_SCAN_SEVERITY;
   if (gate !== "none" && !severityRank.has(gate)) {
-    throw new Error(`Invalid severity gate: ${gate}`);
+    throw new OffingError("invalid-argument", `Invalid severity gate: ${gate}`);
   }
   return gate;
 }
@@ -32,12 +33,14 @@ export function parseFleetPolicyInput(value: string | undefined): string | undef
 
 export function parseLifecycleGateInputs(endedInput?: string, daysInput?: string) {
   const ended = endedInput?.trim() || "false";
-  if (ended !== "true" && ended !== "false") throw new Error("fail-on-eol must be true or false.");
+  if (ended !== "true" && ended !== "false")
+    throw new OffingError("invalid-argument", "fail-on-eol must be true or false.");
   const failOnEol = ended === "true";
   const days = daysInput?.trim();
   if (!days) return { failOnEol };
   const failWithin = parseFailWithin(days);
-  if (failWithin === undefined) throw new Error("fail-within must be a whole number of days from 0 through 3650.");
+  if (failWithin === undefined)
+    throw new OffingError("invalid-argument", "fail-within must be a whole number of days from 0 through 3650.");
   return { failOnEol, failWithin };
 }
 
@@ -49,17 +52,18 @@ export function parseSbomInput(
   const path = value?.trim();
   if (!path) return undefined;
   if (mode === "diff" || paths.length > 0)
-    throw new Error("sbom requires scan mode and cannot be combined with paths.");
+    throw new OffingError("invalid-argument", "sbom requires scan mode and cannot be combined with paths.");
   return path;
 }
 
 export function parseImageInput(value: string | undefined, pull: string | undefined): ImageInput | undefined {
   const target = value?.trim();
   if (pull === "true") {
-    if (!target?.startsWith("image:")) throw new Error("image-pull requires an image:<ref> target.");
+    if (!target?.startsWith("image:"))
+      throw new OffingError("invalid-argument", "image-pull requires an image:<ref> target.");
     return { target, pull: true };
   }
-  if (pull && pull !== "false") throw new Error("image-pull must be true or false.");
+  if (pull && pull !== "false") throw new OffingError("invalid-argument", "image-pull must be true or false.");
   return target ? { target } : undefined;
 }
 
@@ -70,7 +74,10 @@ export function validateImageScanMode(
 ): void {
   if (!options.image) return;
   if (options.sbom || options.mode === "diff" || options.paths?.length || options.releaseGateDays !== undefined) {
-    throw new Error("image requires scan mode and cannot be combined with sbom, paths or release-gate-days.");
+    throw new OffingError(
+      "invalid-argument",
+      "image requires scan mode and cannot be combined with sbom, paths or release-gate-days.",
+    );
   }
 }
 
@@ -173,7 +180,7 @@ export async function resolveScanPaths(base: string, patterns: readonly string[]
 export function parseAnnotations(value: AnnotationScope | undefined, mode: "scan" | "diff"): AnnotationScope {
   if (value === undefined) return mode === "diff" ? "changed" : "all";
   if (value !== "all" && value !== "changed" && value !== "none") {
-    throw new Error(`Invalid annotations: ${value}. Use "changed", "all", or "none".`);
+    throw new OffingError("invalid-argument", `Invalid annotations: ${value}. Use "changed", "all", or "none".`);
   }
   return value;
 }

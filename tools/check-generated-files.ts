@@ -91,6 +91,12 @@ export const GENERATED_PATHS = Object.freeze([
     target: "Build time",
     generator: "node dist/tools/build-campaign-demo.js",
   })),
+  ...["docs/_data/eol-index.html", "docs/eol-index/repositories", "docs/eol-index/snapshot.json"].map((path) => ({
+    path,
+    directory: path.endsWith("/repositories"),
+    target: "Build time",
+    generator: "node dist/tools/eol-index.js build",
+  })),
   { path: "docs/api/v1", directory: true, target: "Build time", generator: "npm run build:data-api" },
   {
     path: "src/commands/index.generated.ts",

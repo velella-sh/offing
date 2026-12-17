@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
 const read = (path: string) => readFile(resolve(path), "utf8");
+
+test("CI documentation and component pins match the release version", () => {
+  execFileSync(process.execPath, ["tools/release-pins.mjs", "--check"], { stdio: "pipe" });
+});
 
 test("docs/RELEASING.md only names npm scripts that exist", async () => {
   const text = await read("docs/RELEASING.md");

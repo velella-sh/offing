@@ -1,0 +1,105 @@
+name: CI contract acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published stable tag to replay (empty tests the source candidate).
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      refs: ${{ steps.refs.outputs.refs }}
+      release_sha: ${{ steps.refs.outputs.release_sha }}
+      version: ${{ steps.refs.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: refs
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if [[ -z "$RELEASE_TAG" ]]; then
+            jq -cn --arg ref "$GITHUB_SHA" '[$ref]' | sed 's/^/refs=/' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          release_sha="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          major="${RELEASE_TAG%%.*}"
+          jq -cn --arg major "refs/tags/$major" --arg exact "refs/tags/$RELEASE_TAG" --arg sha "$release_sha" '[$major, $exact, $sha]' | sed 's/^/refs=/' >> "$GITHUB_OUTPUT"
+          printf 'release_sha=%s\nversion=%s\n' "$release_sha" "${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+
+  action:
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: ${{ fromJSON(needs.select.outputs.refs) }}
+    uses: ./.github/workflows/action-conformance.yml # zizmor: ignore[self-repository] -- check each selected consumer ref
+    with:
+      action_ref: ${{ matrix.ref }}
+      expected_sha: ${{ needs.select.outputs.release_sha }}
+      build: ${{ inputs.release_tag == '' }}
+
+  distribution:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Pack and build the candidate
+        if: inputs.release_tag == ''
+        id: candidate
+        shell: bash
+        run: |
+          npm ci
+          npm run build
+          tarball="$(npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP" --json | jq -er '.[0].filename')"
+          tarball="$RUNNER_TEMP/$tarball"
+          sha256sum "$tarball" >> "$GITHUB_STEP_SUMMARY"
+          printf 'package=%s\n' "$tarball" >> "$GITHUB_OUTPUT"
+          docker build -t offing-ci-contract .
+      - name: Compare installed npm and Docker exit statuses # zizmor: ignore[adhoc-packages] -- installs only the candidate tarball or exact published release, without scripts
+        shell: bash
+        env:
+          TARBALL: ${{ steps.candidate.outputs.package }}
+          VERSION: ${{ needs.select.outputs.version }}
+          RELEASE_SHA: ${{ needs.select.outputs.release_sha }}
+        run: |
+          image=offing-ci-contract
+          package="$TARBALL"
+          if [[ -n "$VERSION" ]]; then
+            package="@velella/offing@$VERSION"
+            image="ghcr.io/velella-sh/offing:$VERSION"
+            docker pull "$image"
+          fi
+          work="$(mktemp -d)"
+          if [[ -n "$TARBALL" ]]; then
+            node dist/tools/prepare-package-smoke.js "$TARBALL" "$work"
+            npm ci --prefix "$work" --ignore-scripts --omit=dev --no-audit --no-fund
+          else
+            npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --save-exact "$package"
+          fi
+          {
+            printf 'Commit: %s\n\nPackage: %s\n\n' "${RELEASE_SHA:-$GITHUB_SHA}" "$package"
+            jq -er '.packages["node_modules/@velella/offing"].integrity' "$work/package-lock.json"
+            docker image inspect --format 'Image: {{.Id}} {{join .RepoDigests " "}}' "$image"
+            node .github/scripts/acc-ci-contract.mjs cli "$work/node_modules/.bin/offing"
+            node .github/scripts/acc-ci-contract.mjs docker "$image"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

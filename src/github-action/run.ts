@@ -115,8 +115,8 @@ async function planAnnotations(
 /** Scans, writes the requested reports, evaluates the gates, and reports whether the job should fail. */
 export async function runGitHubAction(options: GitHubActionOptions): Promise<GitHubActionOutcome> {
   const root = resolve(options.root);
-  const gate = parseGate(options.failOnSeverity);
   const config = await loadConfig(root);
+  const gate = parseGate(options.failOnSeverity, config?.failOn);
   const policy = await resolveLifecyclePolicy({
     root,
     config,

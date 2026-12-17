@@ -25,13 +25,13 @@ async function load() {
   };
 }
 
-test("the GitLab component mirrors the gate and baseline inputs of the Action, with the same defaults", async () => {
+test("the GitLab component mirrors the baseline inputs and explicitly gates at high", async () => {
   const { inputs, action } = await load();
   for (const name of ["path", "baseline", "baseline-warn-days", "on-expired", "min-support-days", "fail-on-severity"]) {
     assert.equal(
       String(inputs[name.replaceAll("-", "_")]?.default),
-      String(action.inputs[name]!.default),
-      `default of "${name}" differs from action.yml`,
+      name === "fail-on-severity" ? "high" : String(action.inputs[name]!.default),
+      `unexpected default for "${name}"`,
     );
   }
 });

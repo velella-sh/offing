@@ -78,7 +78,7 @@ Every workflow input is optional. The wrapper preserves the defaults shown below
 | `baseline-warn-days` | `14` | Warn when a baseline suppression expires within this many days. |
 | `on-expired` | `resurface` | `resurface` or `fail` after a suppression's `expires` day. |
 | `min-support-days` | empty | Warn on lines whose support ends within this many days. |
-| `fail-on-severity` | `high` | Lowest failing level: `none`, `info`, `low`, `medium`, `high`, or `critical`. |
+| `fail-on-severity` | empty | Starting in 0.1.3, uses the repository's `failOn`, then `none`. Set `high` explicitly to retain the previous default. |
 | `fail-on-eol` | `false` | Fail on known deadlines on or before the current UTC date. |
 | `fail-within` | empty | Fail on known future deadlines within this many whole days (0–3650, inclusive). |
 | `mode` | `scan` | `scan` or `diff` (diff fetches full history for the base and head SHAs). |
@@ -92,6 +92,17 @@ The workflow exposes these result outputs (`report-path`, `finding-count`, `has-
 To offer a starter workflow in the Actions "New workflow" gallery, copy [`templates/workflows/`](https://github.com/velella-sh/offing/tree/main/templates/workflows) into that repository's `workflow-templates/` directory. See [Organization rollout](ORG_ROLLOUT.md).
 
 ### SHA-pinned actions
+
+Use `velella-sh/offing@v0.1.2` for a fixed release, or resolve that tag to its
+full release commit SHA and record the version in a comment:
+
+```yaml
+- uses: velella-sh/offing@<release-commit-sha> # v0.1.2
+```
+
+In `git ls-remote --tags` output, use the peeled `^{}` line for an annotated
+tag or the tag line itself for a lightweight tag. Use `@v0` to follow stable
+0.x releases starting with 0.1.3. Pre-releases do not move it.
 
 For the first-party actions covered by Offing, a full 40-character commit pin is classified in this order:
 

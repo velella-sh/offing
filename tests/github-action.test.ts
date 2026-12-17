@@ -507,7 +507,7 @@ test("an invalid annotations value fails the run before any scan", async () => {
   const root = await repositoryWithoutFindings();
   const run = await runAction(root, { INPUT_ANNOTATIONS: "everywhere" });
 
-  assert.equal(run.code, 1);
+  assert.equal(run.code, 2);
   assert.match(run.stdout, /Invalid annotations: everywhere/);
 });
 

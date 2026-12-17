@@ -40,7 +40,7 @@ offing scan .
 ```
 :::
 
-**Verify.** `npx @velella/offing --version` prints the published version (currently `0.1.1`). `npx @velella/offing demo` reports findings for the demo project.
+**Verify.** `npx @velella/offing@0.1.2 --version` checks the pinned package. `npx @velella/offing demo` reports findings for the demo project.
 
 ## GitHub Action
 
@@ -116,7 +116,7 @@ The image is `ghcr.io/velella-sh/offing` (`latest` and each release tag). Mount 
 
 ```bash
 docker run --rm --network none --read-only -v "$PWD:/workspace:ro" \
-  ghcr.io/velella-sh/offing:latest scan /workspace
+  ghcr.io/velella-sh/offing:0.1.2 scan /workspace
 ```
 
 On Apple Silicon, pass `--platform linux/amd64` because the image is published for that architecture.

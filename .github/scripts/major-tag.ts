@@ -5,13 +5,13 @@
 //
 // It makes no git calls and no network calls: the workflow gives it the tags, and it prints `key=value` lines
 // that the workflow appends to $GITHUB_OUTPUT. It exits 1 with a message when the release must not move a tag.
-// Only stable releases from 1.0.0 on move a major tag; pre-releases and 0.x releases leave every tag alone.
+// Stable releases move their major tag, including v0. Pre-releases leave all moving tags alone.
 
 import { pathToFileURL } from "node:url";
 
-const STABLE = /^v([1-9][0-9]*)\.([0-9]+)\.([0-9]+)$/;
+const STABLE = /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
 
-/** `v1.4.2` as { major, minor, patch }, or null for anything that is not a stable post-1.0 release tag. */
+/** `v1.4.2` as { major, minor, patch }, or null for anything that is not a stable release tag. */
 export function parseStableTag(tag: string): { major: number; minor: number; patch: number } | null {
   const match = STABLE.exec(tag);
   return match?.[1] !== undefined && match[2] !== undefined && match[3] !== undefined ? { major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3]) } : null;
@@ -34,7 +34,7 @@ const lines = (text: unknown): string[] => String(text ?? "").split("\n").map((l
  */
 export function selectRelease(tagsAtCommit: string, packageVersion: string): { move: false; reason: string } | { move: true; releaseTag: string; majorTag: string } {
   const stable = lines(tagsAtCommit).filter((tag) => parseStableTag(tag) !== null);
-  if (stable.length === 0) return { move: false, reason: "No stable post-1.0 release tag points at this commit; leaving major tags unchanged." };
+  if (stable.length === 0) return { move: false, reason: "No stable release tag points at this commit; leaving major tags unchanged." };
   if (stable.length > 1) throw new Error(`More than one stable release tag points at this commit: ${stable.join(", ")}.`);
   const releaseTag = stable[0] as string;
   if (releaseTag !== `v${packageVersion}`) throw new Error(`Release tag ${releaseTag} does not match package.json version v${packageVersion}.`);
