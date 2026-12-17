@@ -95,7 +95,18 @@ test("scan image tarball through CLI and Action with the same lifecycle evidence
   assert.ok(found.sources[0]?.url.startsWith("https://"));
   const text = await runCli(["scan", "--image", archive], { cwd: root });
   assert.equal(text.code, 0, text.stderr);
+  assert.ok(result.image);
+  const { components } = result.image;
+  const unknown = components.filter(({ status }) => status === "no-data").length;
+  assert.ok(text.stdout.includes(`Image: ${JSON.stringify(archive)}`));
   assert.match(text.stdout, /OS: pkg:generic\/alpine@3\.18\.12/);
+  assert.match(text.stdout, /Runtime: pkg:generic\/nodejs@18\.20\.8/);
+  assert.ok(
+    text.stdout.includes(
+      `Components checked: ${components.length} (${unknown} without lifecycle data; use JSON for details)`,
+    ),
+  );
+  assert.doesNotMatch(text.stdout, /Runtime: pkg:apk\//);
 
   const reportPath = join(root, "report.json");
   const action = await runGitHubAction({
@@ -110,6 +121,23 @@ test("scan image tarball through CLI and Action with the same lifecycle evidence
   assert.deepEqual(action.result.findings, result.findings);
   assert.deepEqual(action.result.image, result.image);
   assert.match(await readFile(join(root, "report.sarif"), "utf8"), /offing-image/);
+});
+
+test("report the coverage gap for an image without supported metadata", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-image-empty-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(
+    join(root, "empty.tar"),
+    await tar({
+      "manifest.json": JSON.stringify([{ Config: "config.json", Layers: [] }]),
+      "config.json": '{"os":"linux"}',
+    }),
+  );
+  const text = await runCli(["scan", "--image", "empty.tar"], { cwd: root });
+  assert.equal(text.code, 0, text.stderr);
+  assert.match(text.stdout, /Components checked: 0 \(0 without lifecycle data/);
+  assert.match(text.stdout, /No lifecycle findings for the observed image components\./);
+  assert.match(text.stdout, /No supported OS, runtime or package metadata was identified/);
 });
 
 test("rejects unsafe and incomplete image inputs before reporting a clean result", async (t) => {
