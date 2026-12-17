@@ -32,9 +32,9 @@ not resolve. The archived results are still available and carry their original s
 | --- | --- |
 | `xeol sbom:./sbom.json` | `offing scan --sbom ./sbom.json` |
 | `xeol -o json sbom:./sbom.json` | `offing scan --sbom ./sbom.json --json` |
-| `xeol --fail-on-eol-found sbom:./sbom.json` | Use `offing scan --sbom ./sbom.json --fail-on info` to gate on any reported lifecycle finding. Rule coverage and evidence can differ. |
+| `xeol --fail-on-eol-found sbom:./sbom.json` | Use `offing scan --sbom ./sbom.json --fail-on-eol --fail-within 30` for the default 30-day lookahead. Rule coverage and evidence can differ. |
 | `xeol <image>` | Generate an SBOM with Syft, then run `offing scan --sbom ./sbom.json`. |
 | `xeol db status` | `offing data status` |
 
-See [Coming from xeol](../SBOM_SCAN.md#coming-from-xeol) for the input formats, exit codes, database
+See [Migrate from xeol](../guides/from-xeol.md) for the input formats, exit codes, database
 updates, and container layer options.
