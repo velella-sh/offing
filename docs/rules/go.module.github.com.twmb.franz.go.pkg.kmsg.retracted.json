@@ -12,14 +12,14 @@
     {
       "title": "github.com/twmb/franz-go/pkg/kmsg v1.15.3 go.mod",
       "url": "https://proxy.golang.org/github.com/twmb/franz-go/pkg/kmsg/@v/v1.15.3.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/twmb/franz-go/8112c51a2cb35bd6bad8125ea90e2fff51c9759b/pkg/kmsg/go.mod",
       "archivedAt": "2026-12-02"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

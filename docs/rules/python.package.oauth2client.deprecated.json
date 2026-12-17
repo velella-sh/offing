@@ -12,14 +12,14 @@
     {
       "title": "oauth2client latest release metadata",
       "url": "https://pypi.org/pypi/oauth2client/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20241018070044/https://pypi.org/pypi/oauth2client/json",
-      "archivedAt": "2024-10-18"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/138499d2062e9b3543193c9071f91b49eae13d4f5f4438959d64be0a6ba63d5e.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

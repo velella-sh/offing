@@ -13,14 +13,14 @@
     {
       "title": "ExpressionEvaluator NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/expressionevaluator/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/expressionevaluator.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/b8e5389d85078829d8110cf3ee0875ddfe6d5cc0e402783243f4195626144134.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

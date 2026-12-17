@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.runtime-osx-x64-runtime-native-system-io-ports.33b1dbd4e50f.deprecated-5-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.runtime-osx-x64-runtime-native-system-io-ports.33b1dbd4e50f.deprecated-5-0-0.html"
 image: "/assets/og/dotnet.package.runtime-osx-x64-runtime-native-system-io-ports.33b1dbd4e50f.deprecated-5-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.runtime-osx-x64-runtime-native-system-io-ports.33b1dbd4e50f.deprecated-5-0-0.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of runtime.osx-x64.runtime.native.System.
 | Affected versions | `vers:nuget/5.0.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.runtime-osx-x64-runtime-native-system-io-ports.33b1dbd4e50f.deprecated-5-0-0` |
 
 ## Sources
 
-- [runtime.osx-x64.runtime.native.System.IO.Ports NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/runtime.osx-x64.runtime.native.system.io.ports/page/4.6.0-preview3.19128.7/9.0.0-preview.5.24306.7.json) (accessed 2026-12-05)
+- [runtime.osx-x64.runtime.native.System.IO.Ports NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/runtime.osx-x64.runtime.native.system.io.ports/page/4.6.0-preview3.19128.7/9.0.0-preview.5.24306.7.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "runtime.osx-x64.runtime.native.System.IO.Ports is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of runtime.osx-x64.runtime.native.System.IO.Ports as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

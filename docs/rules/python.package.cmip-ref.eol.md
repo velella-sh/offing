@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.cmip-ref.eol.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.cmip-ref.eol.html"
 image: "/assets/og/python.package.cmip-ref.eol.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.cmip-ref.eol.json"
 ---
 
 # cmip_ref was renamed and is no longer maintained
 
-**End of life.** The source gives no day. Replacement: climate-ref. Source: [cmip_ref rename and maintenance notice](https://pypi.org/project/cmip-ref/).
+**End of life.** The source gives no day. Replacement: climate-ref. Source: [cmip-ref official PyPI project status](https://pypi.org/simple/cmip-ref/).
 
 Check a version:
 
@@ -34,13 +34,13 @@ The maintainers state that cmip_ref is deprecated, no longer maintained, and ren
 | Date from the source | The source gives no day |
 | Replacement | climate-ref |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.cmip-ref.eol` |
 
 ## Sources
 
-- [cmip_ref rename and maintenance notice](https://pypi.org/project/cmip-ref/) (accessed 2026-12-06)
+- [cmip-ref official PyPI project status](https://pypi.org/simple/cmip-ref/) (accessed 2026-12-09)
 
 ## Migration
 
@@ -90,7 +90,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "cmip_ref was renamed and is no longer maintained — dates, impact, migration",
       "description": "The maintainers state that cmip_ref is deprecated, no longer maintained, and renamed to climate-ref.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",
@@ -104,8 +104,8 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "cmip_ref rename and maintenance notice",
-          "url": "https://pypi.org/project/cmip-ref/"
+          "name": "cmip-ref official PyPI project status",
+          "url": "https://pypi.org/simple/cmip-ref/"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -125,7 +125,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/cmip-ref?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: cmip_ref rename and maintenance notice (https://pypi.org/project/cmip-ref/)."
+            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: cmip-ref official PyPI project status (https://pypi.org/simple/cmip-ref/)."
           }
         },
         {

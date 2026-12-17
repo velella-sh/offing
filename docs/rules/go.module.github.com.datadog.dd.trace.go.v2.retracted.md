@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.datadog.dd.trace.go.v2.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.datadog.dd.trace.go.v2.retracted.html"
 image: "/assets/og/go.module.github.com.datadog.dd.trace.go.v2.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.datadog.dd.trace.go.v2.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v2.12.0-dev: Tags point to a commit orphaned by an accidental squash-merge; supe
 | Affected versions | `vers:golang/v2.0.0-20240516153256-8d6fa2bea61d\|>=v2.0.0-beta.1\|<=v2.0.0-beta.11\|>=v2.0.0-rc.1\|<=v2.0.0-rc.22\|v2.12.0-dev` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.datadog.dd.trace.go.v2.retracted` |
 
 ## Sources
 
-- [github.com/DataDog/dd-trace-go/v2 v2.12.0 go.mod](https://proxy.golang.org/github.com/!data!dog/dd-trace-go/v2/@v/v2.12.0.mod) (accessed 2026-12-05)
+- [github.com/DataDog/dd-trace-go/v2 v2.12.0 go.mod](https://proxy.golang.org/github.com/!data!dog/dd-trace-go/v2/@v/v2.12.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/DataDog/dd-trace-go/v2 versions retracted by its author — dates, impact, migration",
       "description": "v2.12.0-dev: Tags point to a commit orphaned by an accidental squash-merge; superseded by v2.12.0-dev.1. v2.0.0-rc.1 through v2.0.0-rc.22: no rationale in go.mod.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

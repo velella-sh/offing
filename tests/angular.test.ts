@@ -65,7 +65,7 @@ test("reports v21 as scheduled end of life at the end of its announced month", a
   assert.match(findings[0]?.summary ?? "", /month-precision/);
 });
 
-test("reports v20 as scheduled end of life with its announced deadline", async () => {
+test("reports v20 as out of support with its announced deadline", async () => {
   const findings = await new NpmDetector().scan({ root: resolve(fixtures, "positive/v20") });
 
   assert.equal(findings.length, 1);
@@ -73,7 +73,7 @@ test("reports v20 as scheduled end of life with its announced deadline", async (
   assert.equal(findings[0]?.severity, "low");
   assert.equal(findings[0]?.deadline, "2026-11-28");
   assert.match(findings[0]?.summary ?? "", /resolved: 20\.3\.0/);
-  assert.equal(findings[0]?.sources?.[0]?.url, "https://angular.dev/reference/releases");
+  assert.equal(findings[0]?.sources?.[0]?.url, "https://v21.angular.dev/reference/releases");
   assert.equal(findings[0]?.usages?.length, 0);
 });
 
@@ -130,7 +130,7 @@ test("every Angular rule cites the release schedule and has a verifiable migrati
     assert.ok(
       rule.sources.some(
         ({ url }) =>
-          url === "https://angular.dev/reference/releases" ||
+          /^https:\/\/(?:v\d+\.)?angular\.dev\/reference\/releases$/.test(url) ||
           /^https:\/\/github\.com\/angular\/angular\/blob\/[0-9a-f]{40}\/adev\/src\/content\/reference\/releases\.md$/.test(
             url,
           ),
@@ -147,5 +147,6 @@ test("every Angular rule cites the release schedule and has a verifiable migrati
   const deadlines = Object.fromEntries(
     rules.filter((rule) => rule.event === "scheduled-end-of-life").map((rule) => [rule.id, rule.deadline]),
   );
-  assert.deepEqual(deadlines, { [RULE_V22]: "2028-06-30", [RULE_V21]: "2027-06-30", [RULE_V20]: "2026-11-28" });
+  assert.deepEqual(deadlines, { [RULE_V22]: "2028-06-30", [RULE_V21]: "2027-06-30" });
+  assert.equal(rules.find(({ id }) => id === RULE_V20)?.event, "end-of-support");
 });

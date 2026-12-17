@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/php.runtime.eol-7.4.html"
 canonical_url: "https://velella.sh/offing/rules/php.runtime.eol-7.4.html"
 image: "/assets/og/php.runtime.eol-7.4.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/php.runtime.eol-7.4.json"
 ---
 
@@ -30,18 +30,18 @@ The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 202
 | Severity | high |
 | Ecosystem | `php` |
 | Component | `pkg:generic/php` |
-| Affected versions | `vers:semver/>=7.4.0\|<8.0.0` |
+| Affected versions | `vers:semver/>=7.4.0\|<7.5.0` |
 | Date from the source | 2022-11-28 |
 | Replacement | PHP 8.3 or later |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-02-26 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@13 |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `php.runtime.eol-7.4` |
 
 ## Sources
 
-- [PHP unsupported branches](https://www.php.net/eol.php) (accessed 2026-11-28)
-- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-11-28)
+- [PHP unsupported branches](https://www.php.net/eol.php) (accessed 2026-12-12)
+- [PHP supported versions](https://www.php.net/supported-versions.php) (accessed 2026-12-12)
 
 ## Migration
 
@@ -84,14 +84,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
 - [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
 
 
 ## Data
@@ -110,7 +110,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "PHP 7.4 is end-of-life — dates, impact, migration",
       "description": "The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-12",
       "keywords": [
         "end-of-life",
         "php",
@@ -150,7 +150,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:generic/php?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life as of 2022-11-28. Affected versions: vers:semver/>=7.4.0|\u003c8.0.0. Source: PHP unsupported branches (https://www.php.net/eol.php)."
+            "text": "End of life as of 2022-11-28. Affected versions: vers:semver/>=7.4.0|\u003c7.5.0. Source: PHP unsupported branches (https://www.php.net/eol.php)."
           }
         },
         {

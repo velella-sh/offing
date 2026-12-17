@@ -11,23 +11,16 @@
   "replacement": "history",
   "sources": [
     {
-      "title": "@types/history on npm",
-      "url": "https://www.npmjs.com/package/@types/history",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423124517/https://www.npmjs.com/package/@types/history",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@types/history registry metadata",
+      "title": "@types/history official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fhistory",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260107191018/https://registry.npmjs.org/@types%2fhistory",
-      "archivedAt": "2026-01-07"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/583a64e247af29df0c3f3afdab5190c005dbf8843971b80c253bebdcb279e0dd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

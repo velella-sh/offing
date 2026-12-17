@@ -12,14 +12,14 @@
     {
       "title": "github.com/go-gorp/gorp/v3 v3.1.0 go.mod",
       "url": "https://proxy.golang.org/github.com/go-gorp/gorp/v3/@v/v3.1.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/go-gorp/gorp/2db0f5e22596df067c3d4edf9b2f3e0727cc31ca/go.mod",
       "archivedAt": "2022-10-18"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

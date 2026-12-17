@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.system-io-abstractions.77b1d0a688a4.deprecated-17-2-26.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.system-io-abstractions.77b1d0a688a4.deprecated-17-2-26.html"
 image: "/assets/og/dotnet.package.system-io-abstractions.77b1d0a688a4.deprecated-17-2-26.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.system-io-abstractions.77b1d0a688a4.deprecated-17-2-26.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of System.IO.Abstractions as deprecated (
 | Affected versions | `vers:nuget/17.2.26` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.system-io-abstractions.77b1d0a688a4.deprecated-17-2-26` |
 
 ## Sources
 
-- [System.IO.Abstractions NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/system.io.abstractions/page/16.1.1/19.2.15.json) (accessed 2026-12-05)
+- [System.IO.Abstractions NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/system.io.abstractions/page/16.1.1/19.2.15.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "System.IO.Abstractions is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of System.IO.Abstractions as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change and will be re-published as v18.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

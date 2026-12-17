@@ -12,14 +12,14 @@
     {
       "title": "github.com/digitalocean/godo v1.250.0 go.mod",
       "url": "https://proxy.golang.org/github.com/digitalocean/godo/@v/v1.250.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/digitalocean/godo/458b783d03454538312b2f509d362ffedce34e40/go.mod",
       "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

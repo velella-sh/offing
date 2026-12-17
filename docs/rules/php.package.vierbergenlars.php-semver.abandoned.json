@@ -11,21 +11,16 @@
   "replacement": "composer/semver",
   "sources": [
     {
-      "title": "vierbergenlars/php-semver on Packagist",
-      "url": "https://packagist.org/packages/vierbergenlars/php-semver",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260617073501/https://packagist.org/packages/vierbergenlars/php-semver",
-      "archivedAt": "2026-06-17"
-    },
-    {
-      "title": "vierbergenlars/php-semver Composer metadata",
-      "url": "https://repo.packagist.org/p2/vierbergenlars/php-semver.json",
-      "accessedAt": "2026-12-06"
+      "title": "vierbergenlars/php-semver official Packagist package metadata",
+      "url": "https://packagist.org/packages/vierbergenlars/php-semver.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a0e981681f9338642e9dca10ef64d9450cbff3abc0794cff73872941ea78ed99.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

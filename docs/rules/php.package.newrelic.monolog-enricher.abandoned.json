@@ -10,23 +10,16 @@
   "summary": "Packagist marks newrelic/monolog-enricher as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "newrelic/monolog-enricher on Packagist",
-      "url": "https://packagist.org/packages/newrelic/monolog-enricher",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206005713/https://packagist.org/packages/newrelic/monolog-enricher",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "newrelic/monolog-enricher Composer metadata",
-      "url": "https://repo.packagist.org/p2/newrelic/monolog-enricher.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206005724/https://repo.packagist.org/p2/newrelic/monolog-enricher.json",
-      "archivedAt": "2026-12-06"
+      "title": "newrelic/monolog-enricher official Packagist package metadata",
+      "url": "https://packagist.org/packages/newrelic/monolog-enricher.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0ae181c251bd2889efab8610a807bafecf152c788c2970ab7884e3abce798cd0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

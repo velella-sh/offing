@@ -11,24 +11,17 @@
   "replacement": "socket.io-client",
   "sources": [
     {
-      "title": "@types/socket.io-client on npm",
-      "url": "https://www.npmjs.com/package/@types/socket.io-client",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250525050259/https://www.npmjs.com/package/@types/socket.io-client",
-      "archivedAt": "2025-05-25"
-    },
-    {
-      "title": "@types/socket.io-client version metadata",
+      "title": "@types/socket.io-client official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fsocket.io-client",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fsocket.io-client",
-      "archivedAt": "2026-10-19"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/cfb419f372dde5a93c71300173b65261927bb6508899c5b06713f1b81a12b5c3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

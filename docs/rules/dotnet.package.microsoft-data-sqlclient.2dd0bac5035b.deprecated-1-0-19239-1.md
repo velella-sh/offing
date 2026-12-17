@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html"
 image: "/assets/og/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Data.SqlClient |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1` |
 
 ## Sources
 
-- [Microsoft.Data.SqlClient NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.data.sqlclient/index.json) (accessed 2026-12-05)
+- [Microsoft.Data.SqlClient NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.data.sqlclient/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -83,7 +83,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Data.SqlClient is deprecated on NuGet (>=1.0.19239.1|\u003c=1.1.4) — dates, impact, migration",
       "description": "NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated (reasons: CriticalBugs). The publisher's message: \"An important security issue exists in this version of the package.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

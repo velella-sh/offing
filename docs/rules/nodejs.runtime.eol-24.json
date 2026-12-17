@@ -8,28 +8,29 @@
   "severity": "low",
   "title": "Node.js 24 reaches end-of-life on 2028-04-30",
   "summary": "Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, according to the Node.js Release Working Group schedule.",
-  "replacement": "Node.js 24 LTS or later",
+  "replacement": "Node.js 26 LTS or later",
   "deadline": "2028-04-30",
   "sources": [
     {
       "title": "Node.js Release Working Group schedule",
-      "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
-      "archivedAt": "2026-11-03"
+      "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "accessedAt": "2026-12-13",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/c3e8696312969c95643cb52f05f124c161db87b2/schedule.json",
+      "archivedAt": "2026-10-31",
+      "pointer": "/v24/end"
     },
     {
       "title": "Node.js 24.11.0 LTS announcement and support schedule",
-      "url": "https://nodejs.org/en/blog/release/v24.11.0",
-      "accessedAt": "2026-12-05",
+      "url": "https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/pages/en/blog/release/v24.11.0.md",
+      "accessedAt": "2026-12-13",
       "archiveUrl": "https://raw.githubusercontent.com/nodejs/nodejs.org/19b8d5fd0e565740846e906f3eb5fd75ed421ecd/apps/site/pages/en/blog/release/v24.11.0.md",
       "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-11-15",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "unreviewed"
+    "reviewedAt": "2026-12-13",
+    "reviewer": "ebb-gates@15"
   },
   "migration": {
     "constraints": [
@@ -40,7 +41,7 @@
       {
         "id": "update-runtime-declaration",
         "title": "Update the Node.js declaration",
-        "instructions": "Raise the reported engines or pinned runtime declaration to Node.js 24 LTS or later.",
+        "instructions": "Raise the reported engines or pinned runtime declaration to Node.js 26 LTS or later.",
         "targets": "declaration"
       },
       {

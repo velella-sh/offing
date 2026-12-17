@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-eventmanager",
   "sources": [
     {
-      "title": "zendframework/zend-eventmanager on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-eventmanager",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260521202039/https://packagist.org/packages/zendframework/zend-eventmanager",
-      "archivedAt": "2026-05-21"
-    },
-    {
-      "title": "zendframework/zend-eventmanager Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-eventmanager.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-eventmanager official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-eventmanager.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/705e65e1f5cceccaa621eb48bd561060e488c3f81309c1731c8e61005e7fc042.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

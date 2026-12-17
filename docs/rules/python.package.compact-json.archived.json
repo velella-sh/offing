@@ -12,21 +12,21 @@
     {
       "title": "compact-json project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/compact-json/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260301123333/https://pypi.org/simple/compact-json/",
-      "archivedAt": "2026-03-01"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2b801f038b72891a4767ac07dd0fce1c93360560d0101c4ccd1570becd711065.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "compact-json publisher metadata on PyPI",
       "url": "https://pypi.org/pypi/compact-json/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260707190244/https://pypi.org/pypi/compact-json/json",
-      "archivedAt": "2026-07-07"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c73075052b0ac29dc983224277ca432d2049670be8f3cb79fd55ea34a9c6e293.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

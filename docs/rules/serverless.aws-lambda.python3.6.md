@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.aws-lambda.python3.6.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.aws-lambda.python3.6.html"
 image: "/assets/og/serverless.aws-lambda.python3.6.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/serverless.aws-lambda.python3.6.json"
 ---
 
@@ -34,14 +34,14 @@ The AWS Lambda runtimes table lists python3.6 under Deprecated runtimes with dep
 | Date from the source | 2022-07-18 |
 | Replacement | python3.14 or python3.13 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@9, drafted by the `serverless-1` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `serverless.aws-lambda.python3.6` |
 
 ## Sources
 
-- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-06)
-- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-06)
+- [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) (accessed 2026-12-09)
+- [AWS Lambda runtime deprecation policy and deprecated runtimes](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) (accessed 2026-12-09)
 
 ## Migration
 
@@ -93,7 +93,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "AWS Lambda Python 3.6 runtime is end-of-life — dates, impact, migration",
       "description": "The AWS Lambda runtimes table lists python3.6 under Deprecated runtimes with deprecation date 2022-07-18. AWS no longer applies security or other updates to that managed runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "serverless",

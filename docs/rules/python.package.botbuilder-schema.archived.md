@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.botbuilder-schema.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.botbuilder-schema.archived.html"
 image: "/assets/og/python.package.botbuilder-schema.archived.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.botbuilder-schema.archived.json"
 ---
 
@@ -33,13 +33,13 @@ PyPI marks botbuilder-schema as archived: the project does not expect to be upda
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-status` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `pypi-status` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.botbuilder-schema.archived` |
 
 ## Sources
 
-- [botbuilder-schema project status (PyPI Simple API)](https://pypi.org/simple/botbuilder-schema/) (accessed 2026-12-05)
+- [botbuilder-schema project status (PyPI Simple API)](https://pypi.org/simple/botbuilder-schema/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "botbuilder-schema is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks botbuilder-schema as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",

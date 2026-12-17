@@ -11,21 +11,16 @@
   "replacement": "symfony/mailer",
   "sources": [
     {
-      "title": "symfony/swiftmailer-bundle on Packagist",
-      "url": "https://packagist.org/packages/symfony/swiftmailer-bundle",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260613181109/https://packagist.org/packages/symfony/swiftmailer-bundle",
-      "archivedAt": "2026-06-13"
-    },
-    {
-      "title": "symfony/swiftmailer-bundle Composer metadata",
-      "url": "https://repo.packagist.org/p2/symfony/swiftmailer-bundle.json",
-      "accessedAt": "2026-12-06"
+      "title": "symfony/swiftmailer-bundle official Packagist package metadata",
+      "url": "https://packagist.org/packages/symfony/swiftmailer-bundle.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/366054c43b271b69b53b53bddb1f8a076da552fde1d51c8e2745c267027c207f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

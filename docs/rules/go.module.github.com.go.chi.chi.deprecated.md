@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.go.chi.chi.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.go.chi.chi.deprecated.html"
 image: "/assets/og/go.module.github.com.go.chi.chi.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.go.chi.chi.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest github.com/go-chi/chi module declares: "Please upgrade to the latest 
 | Date from the source | The source gives no day |
 | Replacement | github.com/go-chi/chi/v5 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.go.chi.chi.deprecated` |
 
 ## Sources
 
-- [github.com/go-chi/chi v1.5.5 go.mod](https://proxy.golang.org/github.com/go-chi/chi/@v/v1.5.5.mod) (accessed 2026-12-05)
+- [github.com/go-chi/chi v1.5.5 go.mod](https://proxy.golang.org/github.com/go-chi/chi/@v/v1.5.5.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/go-chi/chi is deprecated — dates, impact, migration",
       "description": "The latest github.com/go-chi/chi module declares: \"Please upgrade to the latest major version: go get github.com/go-chi/chi/v5\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html"
 image: "/assets/og/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.json"
 ---
 
 # NuGet.Credentials is deprecated on NuGet
 
-**Deprecated.** The source gives no day. Source: [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0.json).
+**Deprecated.** The source gives no day. Source: [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json).
 
 Check a version:
 
@@ -33,13 +33,13 @@ NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reaso
 | Affected versions | `vers:nuget/>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372e275f2e3a4a\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a` |
 
 ## Sources
 
-- [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0.json) (accessed 2026-12-05)
+- [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "NuGet.Credentials is deprecated on NuGet (>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372… b640b2f0 — dates, impact, migration",
       "description": "NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -94,7 +94,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "NuGet.Credentials NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0.json"
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -114,7 +114,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:nuget/NuGet.Credentials?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372e275f2e3a4a|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Credentials NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0.json)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:nuget/>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372e275f2e3a4a|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583. Source: NuGet.Credentials NuGet registration page (https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json)."
           }
         },
         {

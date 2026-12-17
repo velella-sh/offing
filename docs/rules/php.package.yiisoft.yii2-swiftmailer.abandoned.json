@@ -11,21 +11,16 @@
   "replacement": "yiisoft/yii2-symfonymailer",
   "sources": [
     {
-      "title": "yiisoft/yii2-swiftmailer on Packagist",
-      "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260610125954/https://packagist.org/packages/yiisoft/yii2-swiftmailer",
-      "archivedAt": "2026-06-10"
-    },
-    {
-      "title": "yiisoft/yii2-swiftmailer Composer metadata",
-      "url": "https://repo.packagist.org/p2/yiisoft/yii2-swiftmailer.json",
-      "accessedAt": "2026-12-06"
+      "title": "yiisoft/yii2-swiftmailer official Packagist package metadata",
+      "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a85d7072ed5d251cb0cdc649c56c947e6360fcf6fb8dac0b0b7b5ea845b6d674.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

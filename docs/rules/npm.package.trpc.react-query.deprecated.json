@@ -11,21 +11,16 @@
   "replacement": "@trpc/tanstack-react-query",
   "sources": [
     {
-      "title": "@trpc/react-query on npm",
-      "url": "https://www.npmjs.com/package/@trpc/react-query",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250808184616/https://www.npmjs.com/package/@trpc/react-query",
-      "archivedAt": "2025-08-08"
-    },
-    {
-      "title": "@trpc/react-query registry metadata",
+      "title": "@trpc/react-query official npm registry metadata",
       "url": "https://registry.npmjs.org/@trpc%2freact-query",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c5163a0ed52144d9b5b554dcc7e4ec6d89c1389e4b98e66c3002a948e9eced3e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

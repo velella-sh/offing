@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.redis.eol-6.2-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.redis.eol-6.2-and-older.html"
 image: "/assets/og/container.redis.eol-6.2-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.redis.eol-6.2-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor 
 | Date from the source | 2027-04-01 |
 | Replacement | A redis image on a later supported release line |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.redis.eol-6.2-and-older` |
 
 ## Sources
 
-- [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-11-28)
-- [Docker Official Image tags for redis](https://github.com/docker-library/official-images/blob/master/library/redis) (accessed 2026-11-28)
+- [Redis release policy (vendor)](https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/) (accessed 2026-12-09)
+- [Docker Official Image tags for redis](https://github.com/docker-library/official-images/blob/master/library/redis) (accessed 2026-12-09)
 
 ## Migration
 
@@ -105,7 +105,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Redis image release line 6.2 reaches end-of-life on 2027-04-01 — dates, impact, migration",
       "description": "The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor on 2027-04-01.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",

@@ -12,19 +12,21 @@
     {
       "title": "braintrust-langchain project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/braintrust-langchain/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709212432/https://pypi.org/simple/braintrust-langchain/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e2afcdb312f4a7f4a54b8b75d53842bac2001f90e08997e8d1ebdf41b78d88b7.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "braintrust-langchain publisher metadata on PyPI",
       "url": "https://pypi.org/pypi/braintrust-langchain/json",
-      "accessedAt": "2026-12-05"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/019fba23a4e3a69ea5bbf2095609508a9541a0279780b1c6cf9de918aa0e8679.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

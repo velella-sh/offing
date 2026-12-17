@@ -3,30 +3,23 @@
   "id": "npm.package.tough-cookie.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/tough-cookie",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.9.0|0.9.1|0.9.3|0.9.4|0.9.5|0.9.6|0.9.7|0.9.8|0.9.9|0.9.11|0.9.12|0.9.13|0.9.14|0.9.15|0.10.0|0.11.0|0.12.0|0.12.1|0.13.0|1.0.0|1.1.0|1.2.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "tough-cookie majors 0–1 are deprecated",
   "summary": "ReDoS vulnerability parsing Set-Cookie https://nodesecurity.io/advisories/130",
   "sources": [
     {
-      "title": "tough-cookie on npm",
-      "url": "https://www.npmjs.com/package/tough-cookie",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250909221008/https://www.npmjs.com/package/tough-cookie",
-      "archivedAt": "2025-09-09"
-    },
-    {
-      "title": "tough-cookie registry metadata",
+      "title": "tough-cookie official npm registry metadata",
       "url": "https://registry.npmjs.org/tough-cookie",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260702014900/https://registry.npmjs.org/tough-cookie",
-      "archivedAt": "2026-07-02"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/780bc2255682f4ba7647b7e228e4e66c92f36f0c0da089f30236d571eeb51527.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

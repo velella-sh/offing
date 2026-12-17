@@ -3,30 +3,23 @@
   "id": "npm.package.ejs.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/ejs",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.0.4|0.1.0|0.2.0|0.2.1|0.3.0|0.3.1|0.4.0|0.4.1|0.4.2|0.4.3|0.5.0|0.6.0|0.6.1|0.7.0|0.7.1|0.7.2|0.8.0|0.8.1|0.8.2|0.8.3|0.8.4|0.8.5|0.8.6|0.8.8|1.0.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "ejs majors 0–1 are deprecated",
   "summary": "Critical security bugs fixed in 2.5.5",
   "sources": [
     {
-      "title": "ejs on npm",
-      "url": "https://www.npmjs.com/package/ejs",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250814011049/https://www.npmjs.com/package/ejs",
-      "archivedAt": "2025-08-14"
-    },
-    {
-      "title": "ejs registry metadata",
+      "title": "ejs official npm registry metadata",
       "url": "https://registry.npmjs.org/ejs",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260815011617/https://registry.npmjs.org/ejs",
-      "archivedAt": "2026-08-15"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/cadb6e58a261a7f1c777ec28e33e00384f196969e87b4a7eb48c956896f9639c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

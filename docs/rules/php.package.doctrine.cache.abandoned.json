@@ -11,31 +11,24 @@
   "replacement": "Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter.",
   "sources": [
     {
-      "title": "doctrine/cache on Packagist",
-      "url": "https://packagist.org/packages/doctrine/cache",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261205235009/https://packagist.org/packages/doctrine/cache",
-      "archivedAt": "2026-12-05"
-    },
-    {
-      "title": "doctrine/cache Composer metadata",
-      "url": "https://repo.packagist.org/p2/doctrine/cache.json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261205235031/https://repo.packagist.org/p2/doctrine/cache.json",
-      "archivedAt": "2026-12-05"
+      "title": "doctrine/cache official Packagist package metadata",
+      "url": "https://packagist.org/packages/doctrine/cache.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4a179d0fd4a7f211d238750887870a580b00fe9cd96f06d726aee39e0cf8d1ba.snapshot"
     },
     {
       "title": "Doctrine Cache deprecation notice",
       "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20260622150123/https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
       "archivedAt": "2026-06-22"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-20",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

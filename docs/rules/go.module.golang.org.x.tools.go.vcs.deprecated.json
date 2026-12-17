@@ -12,14 +12,14 @@
     {
       "title": "golang.org/x/tools/go/vcs v0.1.0-deprecated go.mod",
       "url": "https://proxy.golang.org/golang.org/x/tools/go/vcs/@v/v0.1.0-deprecated.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/golang/tools/d03a819dc0620bc996dc43fa7762619faf44d58e/go/vcs/go.mod",
       "archivedAt": "2023-06-26"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

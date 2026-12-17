@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.azure-database-postgresql.11.0.0.extended.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.11.0.0.extended.html"
 image: "/assets/og/database.managed.azure-database-postgresql.11.0.0.extended.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/database.managed.azure-database-postgresql.11.0.0.extended.json"
 ---
 
@@ -33,13 +33,13 @@ Azure Database for PostgreSQL flexible server lists 2027-03-31 as the extended s
 | Affected versions | `vers:semver/>=11.0.0\|<12.0.0` |
 | Date from the source | 2027-03-31 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-azure-database` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `managed-azure-database` importer |
+| Review due | 2027-03-13 (90 days after the last review) |
 | Rule ID | `database.managed.azure-database-postgresql.11.0.0.extended` |
 
 ## Sources
 
-- [Azure Database for PostgreSQL flexible server calendar, 11: extended support](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) (accessed 2026-12-06)
+- [Azure Database for PostgreSQL flexible server calendar, 11: extended support](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) (accessed 2026-12-13)
 
 ## Detected by
 
@@ -87,7 +87,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for PostgreSQL flexible server 11 reaches the end of extended support — dates, impact, migration",
       "description": "Azure Database for PostgreSQL flexible server lists 2027-03-31 as the extended support boundary for 11.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-13",
       "keywords": [
         "end-of-extended-support",
         "database",

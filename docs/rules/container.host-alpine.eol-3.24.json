@@ -13,14 +13,21 @@
     {
       "title": "Alpine release branches",
       "url": "https://alpinelinux.org/releases/",
-      "accessedAt": "2026-12-06",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20261204041655/https://alpinelinux.org/releases/",
       "archivedAt": "2026-12-04"
+    },
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/16f135d465dc40cdc869e8262fb2d016973628c7/importer-evidence/vendor-feeds/2026-12-09/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-02",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@9"
   }
 }

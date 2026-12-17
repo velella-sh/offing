@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/php.package.utopia-php.async.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.utopia-php.async.abandoned.html"
 image: "/assets/og/php.package.utopia-php.async.abandoned.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/php.package.utopia-php.async.abandoned.json"
 ---
 
 # utopia-php/async is abandoned
 
-**Deprecated.** The source gives no day. Source: [utopia-php/async on Packagist](https://packagist.org/packages/utopia-php/async).
+**Deprecated.** The source gives no day. Source: [utopia-php/async official Packagist package metadata](https://packagist.org/packages/utopia-php/async.json).
 
 Check a version:
 
@@ -33,14 +33,13 @@ Packagist marks utopia-php/async as abandoned and no longer maintained.
 | Affected versions | `vers:composer/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by claude-agent, drafted by the `php-2` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `php-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `php.package.utopia-php.async.abandoned` |
 
 ## Sources
 
-- [utopia-php/async on Packagist](https://packagist.org/packages/utopia-php/async) (accessed 2026-12-06)
-- [utopia-php/async Composer metadata](https://repo.packagist.org/p2/utopia-php/async.json) (accessed 2026-12-06)
+- [utopia-php/async official Packagist package metadata](https://packagist.org/packages/utopia-php/async.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -50,14 +49,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
+- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
 - [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [acquia/memcache-settings is abandoned](php.package.acquia.memcache-settings.abandoned.html)
-- [alleyinteractive/wp-command-palette is abandoned](php.package.alleyinteractive.wp-command-palette.abandoned.html)
-- [apache/log4php is abandoned](php.package.apache.log4php.abandoned.html)
-- [appwrite/php-clamav is abandoned](php.package.appwrite.php-clamav.abandoned.html)
-- [aptoma/twig-markdown is abandoned](php.package.aptoma.twig-markdown.abandoned.html)
-- [authy/php is abandoned](php.package.authy.php.abandoned.html)
-- [automattic/wp-feature-api is abandoned](php.package.automattic.wp-feature-api.abandoned.html)
+- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
+- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
+- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
+- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
+- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
+- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "headline": "utopia-php/async is abandoned — dates, impact, migration",
       "description": "Packagist marks utopia-php/async as abandoned and no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "php",
@@ -90,13 +89,8 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "utopia-php/async on Packagist",
-          "url": "https://packagist.org/packages/utopia-php/async"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "utopia-php/async Composer metadata",
-          "url": "https://repo.packagist.org/p2/utopia-php/async.json"
+          "name": "utopia-php/async official Packagist package metadata",
+          "url": "https://packagist.org/packages/utopia-php/async.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/php.json",
@@ -116,7 +110,7 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:composer/utopia-php/async?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:composer/*. Source: utopia-php/async on Packagist (https://packagist.org/packages/utopia-php/async)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:composer/*. Source: utopia-php/async official Packagist package metadata (https://packagist.org/packages/utopia-php/async.json)."
           }
         },
         {

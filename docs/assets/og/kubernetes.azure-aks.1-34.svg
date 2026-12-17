@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
 <title id="title">AKS 1.34 cluster is scheduled to leave its 12-month support window</title>
-<desc id="desc">Scheduled end of life. AKS 1.34 cluster is scheduled to leave its 12-month support window. kubernetes · 2026-11-30.</desc>
+<desc id="desc">End of life. AKS 1.34 cluster is scheduled to leave its 12-month support window. kubernetes · 2026-11-30.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
 <path d="M32 0H0V32" fill="none" stroke="#DCD7BA" stroke-opacity=".035"/>
@@ -21,7 +21,7 @@
 <text x="1086" y="86" fill="#DCD7BA" fill-opacity=".5">LOCAL-FIRST</text>
 </g>
 <g font-family="Inter, Arial, sans-serif">
-<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">Scheduled end of life</text>
+<text x="552" y="200" fill="#A592CC" font-size="22" font-weight="600">End of life</text>
 <text x="552" y="250" fill="#DCD7BA" font-size="36" font-weight="700">AKS 1.34 cluster is scheduled to</text>
 <text x="552" y="294" fill="#DCD7BA" font-size="36" font-weight="700">leave its 12-month support</text>
 <text x="552" y="338" fill="#DCD7BA" font-size="36" font-weight="700">window</text>

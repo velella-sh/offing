@@ -3,30 +3,23 @@
   "id": "npm.package.hapi.address.major-1.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40hapi/address",
-  "affectedVersions": "vers:npm/>=1.0.0|<5.0.0-0",
+  "affectedVersions": "vers:npm/1.0.1|2.0.0|2.1.0|2.1.1|2.1.2|2.1.3|2.1.4|3.1.0|3.2.0|3.2.1|3.2.2|4.0.0|4.0.1|4.1.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "@hapi/address majors 1–4 are deprecated",
   "summary": "Moved to 'npm install @sideway/address'",
   "sources": [
     {
-      "title": "@hapi/address on npm",
-      "url": "https://www.npmjs.com/package/@hapi/address",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250722150218/https://www.npmjs.com/package/@hapi/address",
-      "archivedAt": "2025-07-22"
-    },
-    {
-      "title": "@hapi/address registry metadata",
+      "title": "@hapi/address official npm registry metadata",
       "url": "https://registry.npmjs.org/@hapi%2faddress",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230513210457/https://registry.npmjs.org/@hapi%2faddress",
-      "archivedAt": "2023-05-13"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/7ee4a67b3e1651e89dda9483b6420a2bef5128b9d9ae9bef63f0147497e48e0b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

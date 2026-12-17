@@ -10,21 +10,16 @@
   "summary": "Packagist marks simplesamlphp/simplesamlphp-module-authfacebook as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "simplesamlphp/simplesamlphp-module-authfacebook on Packagist",
-      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authfacebook",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260213080726/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authfacebook",
-      "archivedAt": "2026-02-13"
-    },
-    {
-      "title": "simplesamlphp/simplesamlphp-module-authfacebook Composer metadata",
-      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-authfacebook.json",
-      "accessedAt": "2026-12-06"
+      "title": "simplesamlphp/simplesamlphp-module-authfacebook official Packagist package metadata",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authfacebook.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c6c1b3500ee6bb564babec5653680958314b769efd1ee567381f85cfbb7d7d29.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

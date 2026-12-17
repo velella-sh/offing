@@ -12,14 +12,14 @@
     {
       "title": "lukechampine.com/blake3 v1.5.3 go.mod",
       "url": "https://proxy.golang.org/lukechampine.com/blake3/@v/v1.5.3.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/lukechampine/blake3/b2deac5d63afd765283710ed9edcf5515e7bf804/go.mod",
       "archivedAt": "2026-11-23"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

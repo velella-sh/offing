@@ -184,7 +184,7 @@ function classify(findings: readonly LookupFinding[], query: RecommendResult["qu
   const avoid: AvoidedLine[] = [];
   for (const finding of findings) {
     const candidate = toCandidate(finding);
-    const start = candidate && schedule?.[candidate.line]?.[0];
+    const start = finding.releaseDate ?? (candidate && schedule?.[candidate.line]?.[0]);
     if (start && start > query.asOf) continue;
     if (candidate !== undefined && dayNumber(candidate.endDate) >= thresholdDay) qualifying.push(candidate);
     else avoid.push(avoidEntry(finding, asOfDay, thresholdDay));

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "rust.crate.instant.unmaintained",
+  "ecosystem": "rust",
+  "purl": "pkg:cargo/instant",
+  "affectedVersions": "vers:cargo/*",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "instant is unmaintained",
+  "summary": "RustSec advisory RUSTSEC-2024-0384 marks the instant crate as unmaintained.",
+  "replacement": "web-time",
+  "sources": [
+    {
+      "title": "RustSec advisory RUSTSEC-2024-0384 (OSV response)",
+      "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2024-0384",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b882f64bdf793aacac95e9b7a8088664c07f2b43/importer-evidence/registries-rest/2026-12-09/c5e7c20e9994f60fbaf1338c0bb6ab84b34f001b742c1b201273086c6fcfed72",
+      "archivedAt": "2026-12-09"
+    },
+    {
+      "title": "instant on crates.io",
+      "url": "https://crates.io/api/v1/crates/instant",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b882f64bdf793aacac95e9b7a8088664c07f2b43/importer-evidence/registries-rest/2026-12-09/e48736fee71cc5b0ee84e62b69901e9ce7669c5bcda1adc188e2a123483d60dd",
+      "archivedAt": "2026-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-09",
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@7"
+  }
+}

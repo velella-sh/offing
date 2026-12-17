@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.fake.deprecated-1-46-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.fake.deprecated-1-46-1.html"
 image: "/assets/og/dotnet.package.fake.deprecated-1-46-1.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.fake.deprecated-1-46-1.json"
 ---
 
@@ -34,31 +34,31 @@ NuGet marks 818 listed stable version(s) of FAKE as deprecated (reasons: Legacy)
 | Date from the source | The source gives no day |
 | Replacement | fake-cli |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.fake.deprecated-1-46-1` |
 
 ## Sources
 
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.0.0-alpha-10/1.66.1.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.66.2/1.74.50.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.51/1.74.146.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.147/1.74.239.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.241/2.0.83-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.1.750-alpha/2.3.41-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.3.43-alpha/2.5.31-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.5.32-alpha/2.7.0.24-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.7.0.25-alpha/2.9.24-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.9.26-alpha/2.11.22-alpha.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.11.25-alpha/3.0.0-alpha5.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.0.0-alpha6/3.7.4.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.7.5/3.18.1.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.18.2/3.34.7.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.35.0/4.9.3.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.9.5/4.23.5.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.23.6/4.44.3.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.44.4/4.64.12.json) (accessed 2026-12-05)
-- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.64.13/5.16.0.json) (accessed 2026-12-05)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.0.0-alpha-10/1.66.1.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.66.2/1.74.50.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.51/1.74.146.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.147/1.74.239.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/1.74.241/2.0.83-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.1.750-alpha/2.3.41-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.3.43-alpha/2.5.31-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.5.32-alpha/2.7.0.24-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.7.0.25-alpha/2.9.24-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.9.26-alpha/2.11.22-alpha.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/2.11.25-alpha/3.0.0-alpha5.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.0.0-alpha6/3.7.4.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.7.5/3.18.1.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.18.2/3.34.7.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/3.35.0/4.9.3.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.9.5/4.23.5.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.23.6/4.44.3.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.44.4/4.64.12.json) (accessed 2026-12-09)
+- [FAKE NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/fake/page/4.64.13/5.16.0.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -98,7 +98,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "FAKE is deprecated on NuGet (>=1.46.1|\u003c=5.8.4) — dates, impact, migration",
       "description": "NuGet marks 818 listed stable version(s) of FAKE as deprecated (reasons: Legacy). The publisher's message: \"Please use local or global tools and follow the migration guide…",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -27,6 +27,7 @@
                   "lifecycle",
                   "github-actions"
                 ],
+                "security-severity": "4.0",
                 "offingLifecycle": {
                   "severity": "medium"
                 }
@@ -51,6 +52,7 @@
                   "lifecycle",
                   "npm"
                 ],
+                "security-severity": "7.0",
                 "offingLifecycle": {
                   "severity": "high",
                   "endOfLifeDate": "2020-02-11",
@@ -61,6 +63,12 @@
             }
           ]
         }
+      },
+      "automationDetails": {
+        "id": "offing/"
+      },
+      "properties": {
+        "offingSarifProfile": "offing.sarif.v1"
       },
       "results": [
         {
@@ -88,6 +96,7 @@
           },
           "properties": {
             "confidence": "exact",
+            "security-severity": "4.0",
             "offingLifecycle": {
               "severity": "medium"
             }
@@ -118,6 +127,7 @@
           },
           "properties": {
             "confidence": "exact",
+            "security-severity": "7.0",
             "offingLifecycle": {
               "severity": "high",
               "endOfLifeDate": "2020-02-11",

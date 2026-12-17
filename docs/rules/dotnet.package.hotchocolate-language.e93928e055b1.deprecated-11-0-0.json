@@ -13,35 +13,35 @@
     {
       "title": "HotChocolate.Language NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/11.0.0-preview.134/11.0.5.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
     },
     {
       "title": "HotChocolate.Language NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/11.0.6/11.1.0-preview.58.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
     },
     {
       "title": "HotChocolate.Language NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/11.1.0-preview.59/11.2.0-preview.19.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
     },
     {
       "title": "HotChocolate.Language NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/11.2.0-preview.20/12.0.0-preview.24.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

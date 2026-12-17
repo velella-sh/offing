@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.popper.js.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.popper.js.deprecated.html"
 image: "/assets/og/npm.package.popper.js.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.popper.js.deprecated.json"
 ---
 
 # popper.js is deprecated
 
-**Deprecated.** The source gives no day. Replacement: @popperjs/core. Source: [popper.js package deprecation notice](https://www.npmjs.com/package/popper.js).
+**Deprecated.** The source gives no day. Replacement: @popperjs/core. Source: [popper.js official npm registry metadata](https://registry.npmjs.org/popper.js).
 
 Check a version:
 
@@ -34,14 +34,13 @@ npm identifies popper.js as the legacy Popper v1 package and directs users to @p
 | Date from the source | The source gives no day |
 | Replacement | @popperjs/core |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-06 by claude-agent, drafted by the `npm-deprecated` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.popper.js.deprecated` |
 
 ## Sources
 
-- [popper.js package deprecation notice](https://www.npmjs.com/package/popper.js) (accessed 2026-12-06)
-- [popper.js version metadata](https://registry.npmjs.org/popper.js) (accessed 2026-12-06)
+- [popper.js official npm registry metadata](https://registry.npmjs.org/popper.js) (accessed 2026-12-09)
 
 ## Migration
 
@@ -67,13 +66,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -92,7 +91,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "popper.js is deprecated — dates, impact, migration",
       "description": "npm identifies popper.js as the legacy Popper v1 package and directs users to @popperjs/core for Popper v2.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -106,12 +105,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "popper.js package deprecation notice",
-          "url": "https://www.npmjs.com/package/popper.js"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "popper.js version metadata",
+          "name": "popper.js official npm registry metadata",
           "url": "https://registry.npmjs.org/popper.js"
         }
       ],
@@ -132,7 +126,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/popper.js?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.2.5|0.2.6|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.4.0|0.4.1|0.4.2|0.5.0|0.5.1|0.5.2|0.5.3|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.0.7|1.0.8|1.5.0|1.5.1|1.5.2|1.6.0|1.7.0|1.8.0|1.8.1|1.8.2|1.8.3|1.8.4|1.8.5|1.8.6|1.9.0|1.9.1|1.9.2|1.9.3|1.9.4|1.9.5|1.9.6|1.9.7|1.9.8|1.9.9|1.10.0|1.10.1|1.10.2|1.10.3|1.10.4|1.10.5|1.10.6|1.10.7|1.10.8|1.11.0|1.11.1|1.12.0|1.12.1|1.12.2|1.12.3|1.12.4|1.12.5|1.12.6|1.12.7|1.12.8|1.12.9|1.13.0|1.14.0|1.14.1|1.14.2|1.14.3|1.14.4|1.14.5|1.14.6|1.14.7|1.15.0|1.16.0|1.16.1. Source: popper.js package deprecation notice (https://www.npmjs.com/package/popper.js)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.2.5|0.2.6|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.4.0|0.4.1|0.4.2|0.5.0|0.5.1|0.5.2|0.5.3|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.0.7|1.0.8|1.5.0|1.5.1|1.5.2|1.6.0|1.7.0|1.8.0|1.8.1|1.8.2|1.8.3|1.8.4|1.8.5|1.8.6|1.9.0|1.9.1|1.9.2|1.9.3|1.9.4|1.9.5|1.9.6|1.9.7|1.9.8|1.9.9|1.10.0|1.10.1|1.10.2|1.10.3|1.10.4|1.10.5|1.10.6|1.10.7|1.10.8|1.11.0|1.11.1|1.12.0|1.12.1|1.12.2|1.12.3|1.12.4|1.12.5|1.12.6|1.12.7|1.12.8|1.12.9|1.13.0|1.14.0|1.14.1|1.14.2|1.14.3|1.14.4|1.14.5|1.14.6|1.14.7|1.15.0|1.16.0|1.16.1. Source: popper.js official npm registry metadata (https://registry.npmjs.org/popper.js)."
           }
         },
         {

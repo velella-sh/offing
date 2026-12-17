@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.hapi.topo.major-3.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.hapi.topo.major-3.deprecated.html"
 image: "/assets/og/npm.package.hapi.topo.major-3.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.hapi.topo.major-3.deprecated.json"
 ---
 
 # @hapi/topo majors 3–4 are deprecated
 
-**Deprecated.** The source gives no day. Source: [@hapi/topo on npm](https://www.npmjs.com/package/@hapi/topo).
+**Deprecated.** The source gives no day. Source: [@hapi/topo official npm registry metadata](https://registry.npmjs.org/@hapi%2ftopo).
 
 Check a version:
 
@@ -30,17 +30,16 @@ This version has been deprecated and is no longer supported or maintained
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/%40hapi/topo` |
-| Affected versions | `vers:npm/>=3.0.0\|<5.0.0-0` |
+| Affected versions | `vers:npm/3.1.0\|3.1.2\|3.1.3\|3.1.4\|3.1.5\|3.1.6\|4.0.0\|4.0.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.hapi.topo.major-3.deprecated` |
 
 ## Sources
 
-- [@hapi/topo on npm](https://www.npmjs.com/package/@hapi/topo) (accessed 2026-12-06)
-- [@hapi/topo registry metadata](https://registry.npmjs.org/@hapi%2ftopo) (accessed 2026-12-06)
+- [@hapi/topo official npm registry metadata](https://registry.npmjs.org/@hapi%2ftopo) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@hapi/topo majors 3–4 are deprecated — dates, impact, migration",
       "description": "This version has been deprecated and is no longer supported or maintained",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "@hapi/topo on npm",
-          "url": "https://www.npmjs.com/package/@hapi/topo"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "@hapi/topo registry metadata",
+          "name": "@hapi/topo official npm registry metadata",
           "url": "https://registry.npmjs.org/@hapi%2ftopo"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40hapi/topo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/>=3.0.0|\u003c5.0.0-0. Source: @hapi/topo on npm (https://www.npmjs.com/package/@hapi/topo)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/3.1.0|3.1.2|3.1.3|3.1.4|3.1.5|3.1.6|4.0.0|4.0.1. Source: @hapi/topo official npm registry metadata (https://registry.npmjs.org/@hapi%2ftopo)."
           }
         },
         {

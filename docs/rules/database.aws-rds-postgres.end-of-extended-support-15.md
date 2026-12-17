@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-postgres.end-of-extended-support-15.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.end-of-extended-support-15.html"
 image: "/assets/og/database.aws-rds-postgres.end-of-extended-support-15.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/database.aws-rds-postgres.end-of-extended-support-15.json"
 ---
 
@@ -33,14 +33,14 @@ AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 20
 | Affected versions | `vers:intdot/>=15\|<16` |
 | Date from the source | 2031-02-28 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@14 |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.end-of-extended-support-15` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-06)
-- [Amazon RDS Extended Support with Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-02)
+- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-12)
+- [Amazon RDS Extended Support with Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -86,7 +86,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for PostgreSQL 15 Extended Support ends on 2031-02-28 — dates, impact, migration",
       "description": "AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 2028-03-01 through 2031-02-28 at the major engine version level.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "keywords": [
         "end-of-extended-support",
         "database",

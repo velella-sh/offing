@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.ef6-6.0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.ef6-6.0.html"
 image: "/assets/og/dotnet.ef6-6.0.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/dotnet.ef6-6.0.json"
 ---
 
 # Entity Framework 6.0 is unsupported
 
-**End of support.** The source gives no day. Source: [Microsoft Entity Framework support policy](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support).
+**End of support.** The source gives no day. Source: [Microsoft Entity Framework support policy](https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md).
 
 Check a version:
 
@@ -33,13 +33,13 @@ Microsoft lists the Entity Framework 6.0 NuGet line as unsupported and gives no 
 | Affected versions | `vers:nuget/>=6.0.0\|<6.1.0-0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@14 |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `dotnet.ef6-6.0` |
 
 ## Sources
 
-- [Microsoft Entity Framework support policy](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) (accessed 2026-12-06)
+- [Microsoft Entity Framework support policy](https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Entity Framework 6.0 is unsupported — dates, impact, migration",
       "description": "Microsoft lists the Entity Framework 6.0 NuGet line as unsupported and gives no effective cutoff day.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "keywords": [
         "end-of-support",
         "dotnet",
@@ -97,7 +97,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support"
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -117,7 +117,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:nuget/EntityFramework?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of support. The source gives no day. Affected versions: vers:nuget/>=6.0.0|\u003c6.1.0-0. Source: Microsoft Entity Framework support policy (https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support)."
+            "text": "End of support. The source gives no day. Affected versions: vers:nuget/>=6.0.0|\u003c6.1.0-0. Source: Microsoft Entity Framework support policy (https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md)."
           }
         },
         {

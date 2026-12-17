@@ -3,30 +3,23 @@
   "id": "npm.package.raw-body.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/raw-body",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.1.0|0.1.1|0.2.0|1.0.0|1.0.1|1.1.0|1.1.1|1.1.2|1.1.3|1.1.4|1.1.5|1.1.6|1.1.7|1.2.0|1.2.1|1.2.2|1.2.3|1.3.0|1.3.1|1.3.2|1.3.3|1.3.4",
   "event": "deprecated",
   "severity": "medium",
   "title": "raw-body majors 0–1 are deprecated",
   "summary": "No longer maintained. Please upgrade to a stable version.",
   "sources": [
     {
-      "title": "raw-body on npm",
-      "url": "https://www.npmjs.com/package/raw-body",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250815132254/https://www.npmjs.com/package/raw-body",
-      "archivedAt": "2025-08-15"
-    },
-    {
-      "title": "raw-body registry metadata",
+      "title": "raw-body official npm registry metadata",
       "url": "https://registry.npmjs.org/raw-body",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260814221210/https://registry.npmjs.org/raw-body",
-      "archivedAt": "2026-08-14"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/b659096e7e32583a0355bd4b6545597c95599ac993a7e4c224160cdc2a449ff9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

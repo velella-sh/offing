@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.package.2amigos.yii2-dosamigos-asset-bundle.abandoned",
+  "ecosystem": "php",
+  "purl": "pkg:composer/2amigos/yii2-dosamigos-asset-bundle",
+  "affectedVersions": "vers:composer/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "2amigos/yii2-dosamigos-asset-bundle is abandoned",
+  "summary": "Packagist marks 2amigos/yii2-dosamigos-asset-bundle as abandoned and no longer maintained.",
+  "sources": [
+    {
+      "title": "2amigos/yii2-dosamigos-asset-bundle on Packagist",
+      "url": "https://packagist.org/packages/2amigos/yii2-dosamigos-asset-bundle",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/2a598fab659c30e38a5e747eac4c3c3b41ecb347541a213546bceae49b89ed4e",
+      "archivedAt": "2026-12-12"
+    },
+    {
+      "title": "2amigos/yii2-dosamigos-asset-bundle Composer metadata",
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json",
+      "accessedAt": "2026-12-12",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+      "archivedAt": "2026-12-12"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@14"
+  }
+}

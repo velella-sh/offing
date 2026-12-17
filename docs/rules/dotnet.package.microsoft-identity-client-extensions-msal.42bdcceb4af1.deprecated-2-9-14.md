@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14.html"
 image: "/assets/og/dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14.json"
 ---
 
@@ -34,15 +34,15 @@ NuGet marks 60 listed stable version(s) of Microsoft.Identity.Client.Extensions.
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Identity.Client |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14` |
 
 ## Sources
 
-- [Microsoft.Identity.Client.Extensions.Msal NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/1.0.3-preview/2.25.1.json) (accessed 2026-12-05)
-- [Microsoft.Identity.Client.Extensions.Msal NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/2.25.2/4.74.0.json) (accessed 2026-12-05)
-- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-05)
+- [Microsoft.Identity.Client.Extensions.Msal NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/1.0.3-preview/2.25.1.json) (accessed 2026-12-09)
+- [Microsoft.Identity.Client.Extensions.Msal NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.extensions.msal/page/2.25.2/4.74.0.json) (accessed 2026-12-09)
+- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Identity.Client.Extensions.Msal is deprecated on NuGet (>=2.9.14|\u003c=4.61.1) — dates, impact, migration",
       "description": "NuGet marks 60 listed stable version(s) of Microsoft.Identity.Client.Extensions.Msal as deprecated (reasons: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

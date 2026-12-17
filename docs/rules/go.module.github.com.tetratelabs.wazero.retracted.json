@@ -12,14 +12,14 @@
     {
       "title": "github.com/tetratelabs/wazero v1.12.0 go.mod",
       "url": "https://proxy.golang.org/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/tetratelabs/wazero/2ab480b55fa408d6b35df97fe32a60d08bd6e201/go.mod",
       "archivedAt": "2026-05-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

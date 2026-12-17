@@ -12,14 +12,14 @@
     {
       "title": "github.com/btcsuite/btcd v0.27.0 go.mod",
       "url": "https://proxy.golang.org/github.com/btcsuite/btcd/@v/v0.27.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/btcsuite/btcd/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/go.mod",
       "archivedAt": "2026-10-21"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

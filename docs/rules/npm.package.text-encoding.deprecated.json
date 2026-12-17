@@ -3,28 +3,23 @@
   "id": "npm.package.text-encoding.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/text-encoding",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.0.0|0.1.0|0.5.0|0.5.1|0.5.2|0.5.5|0.6.0|0.6.1|0.6.2|0.6.4|0.7.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "text-encoding is deprecated",
   "summary": "no longer maintained",
   "sources": [
     {
-      "title": "text-encoding on npm",
-      "url": "https://www.npmjs.com/package/text-encoding",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251113071441/https://www.npmjs.com/package/text-encoding",
-      "archivedAt": "2025-11-13"
-    },
-    {
-      "title": "text-encoding registry metadata",
+      "title": "text-encoding official npm registry metadata",
       "url": "https://registry.npmjs.org/text-encoding",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/1691093c7748327b3f5ccf15292f60789da2fa4291a43b115288269101dc6c6e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

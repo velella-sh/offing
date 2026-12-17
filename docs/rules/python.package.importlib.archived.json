@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "python.package.importlib.archived",
+  "ecosystem": "python",
+  "purl": "pkg:pypi/importlib",
+  "affectedVersions": "vers:pypi/*",
+  "event": "end-of-life",
+  "severity": "medium",
+  "title": "importlib is archived on PyPI",
+  "summary": "PyPI marks importlib as archived: the project does not expect to be updated in the future.",
+  "sources": [
+    {
+      "title": "importlib project status (PyPI Simple API)",
+      "url": "https://pypi.org/simple/importlib/",
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/60c0043d981cc07f69ea748abcfe11882057ebfc/importer-evidence/pypi-maven-full/2026-12-09/importlib-simple.json",
+      "archivedAt": "2026-12-09"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-09",
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@4"
+  }
+}

@@ -13,14 +13,14 @@
     {
       "title": "PDFtoImage NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/pdftoimage/index.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pdftoimage.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/644a36bf351b8dd534922da5672e7e412105ea3c07deb831003336aceec87e9a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

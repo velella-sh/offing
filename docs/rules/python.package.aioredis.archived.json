@@ -12,14 +12,14 @@
     {
       "title": "aioredis project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/aioredis/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250709221822/https://pypi.org/simple/aioredis/",
-      "archivedAt": "2025-07-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2fded3f7b9f3f20bdf051c25d2e5b7ae05bbd177b0a5e88038bb25a3a7043b7d.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

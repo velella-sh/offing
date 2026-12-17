@@ -11,21 +11,16 @@
   "replacement": "laravel/agent-detector",
   "sources": [
     {
-      "title": "shipfastlabs/agent-detector on Packagist",
-      "url": "https://packagist.org/packages/shipfastlabs/agent-detector",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260208193816/https://packagist.org/packages/shipfastlabs/agent-detector",
-      "archivedAt": "2026-02-08"
-    },
-    {
-      "title": "shipfastlabs/agent-detector Composer metadata",
-      "url": "https://repo.packagist.org/p2/shipfastlabs/agent-detector.json",
-      "accessedAt": "2026-12-06"
+      "title": "shipfastlabs/agent-detector official Packagist package metadata",
+      "url": "https://packagist.org/packages/shipfastlabs/agent-detector.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/9164635e5cbb030a3d1510729442768511d3846a36aee3904de137bb5be18ce0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

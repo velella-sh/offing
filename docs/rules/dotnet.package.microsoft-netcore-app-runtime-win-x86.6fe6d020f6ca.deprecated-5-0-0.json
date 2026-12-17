@@ -12,21 +12,21 @@
     {
       "title": "Microsoft.NETCore.App.Runtime.win-x86 NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-x86/page/3.0.0-preview7-27912-14/5.0.9.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.netcore.app.runtime.win-x86.json"
     },
     {
       "title": "Microsoft.NETCore.App.Runtime.win-x86 NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-x86/page/5.0.10/7.0.0.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.netcore.app.runtime.win-x86.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

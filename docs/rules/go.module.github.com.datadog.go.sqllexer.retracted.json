@@ -12,14 +12,14 @@
     {
       "title": "github.com/DataDog/go-sqllexer v0.2.7 go.mod",
       "url": "https://proxy.golang.org/github.com/!data!dog/go-sqllexer/@v/v0.2.7.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/DataDog/go-sqllexer/2677103dd0cabdc3b62bbaf2464a460bd6218126/go.mod",
       "archivedAt": "2026-11-20"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

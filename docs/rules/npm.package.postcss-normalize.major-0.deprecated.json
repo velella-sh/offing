@@ -3,7 +3,7 @@
   "id": "npm.package.postcss-normalize.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/postcss-normalize",
-  "affectedVersions": "vers:npm/<1.0.0-0",
+  "affectedVersions": "vers:npm/0.1.0|0.1.1|0.1.2|0.2.0|0.3.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "postcss-normalize majors 0 are deprecated",
@@ -11,23 +11,16 @@
   "replacement": "postcss-import",
   "sources": [
     {
-      "title": "postcss-normalize on npm",
-      "url": "https://www.npmjs.com/package/postcss-normalize",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250803173401/https://www.npmjs.com/package/postcss-normalize",
-      "archivedAt": "2025-08-03"
-    },
-    {
-      "title": "postcss-normalize registry metadata",
+      "title": "postcss-normalize official npm registry metadata",
       "url": "https://registry.npmjs.org/postcss-normalize",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251009234837/https://registry.npmjs.org/postcss-normalize",
-      "archivedAt": "2025-10-09"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/23dc6392c03f2136d91545c18bcb122d07a6d4d73b0a56800b54a2ed9f544bd1.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

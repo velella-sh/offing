@@ -12,14 +12,14 @@
     {
       "title": "go.opentelemetry.io/collector/semconv v0.128.0 go.mod",
       "url": "https://proxy.golang.org/go.opentelemetry.io/collector/semconv/@v/v0.128.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/ab80fb406a16757997b480707b709b72dfa36459/semconv/go.mod",
       "archivedAt": "2025-06-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

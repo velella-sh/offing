@@ -12,21 +12,21 @@
     {
       "title": "NuGet.Packaging NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.packaging/page/1.0.0-juste-43290204/4.5.3.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.packaging.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/63e8daf3e2ec799b10b8804e73282c3b290930ff86e0063a55f7ea063a84cc7a.snapshot"
     },
     {
       "title": "NuGet.Packaging NuGet registration page",
-      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.packaging/page/4.6.0-rtm-4791/5.8.1.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.packaging.json"
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.packaging/page/4.6.0-rtm-4791/5.8.0.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4dec588b7f96caa0806c2d09e86cb7828723031c8d90c2e58343d531f7f21d0c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

@@ -11,23 +11,16 @@
   "replacement": "lara-zeus/spatie-translatable",
   "sources": [
     {
-      "title": "filament/spatie-laravel-translatable-plugin on Packagist",
-      "url": "https://packagist.org/packages/filament/spatie-laravel-translatable-plugin",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000128/https://packagist.org/packages/filament/spatie-laravel-translatable-plugin",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "filament/spatie-laravel-translatable-plugin Composer metadata",
-      "url": "https://repo.packagist.org/p2/filament/spatie-laravel-translatable-plugin.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000203/https://repo.packagist.org/p2/filament/spatie-laravel-translatable-plugin.json",
-      "archivedAt": "2026-12-06"
+      "title": "filament/spatie-laravel-translatable-plugin official Packagist package metadata",
+      "url": "https://packagist.org/packages/filament/spatie-laravel-translatable-plugin.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a45501b517be938129203d02e25b3c6a8a610b0c7566d783c408379fd14b737a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

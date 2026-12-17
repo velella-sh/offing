@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.helm-chart.grafana-community.tempo.deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "purl": "pkg:generic/helm-chart/grafana-community/tempo",
   "affectedVersions": "vers:semver/1.24.4",
   "event": "deprecated",

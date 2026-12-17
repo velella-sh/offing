@@ -3,30 +3,23 @@
   "id": "npm.package.log4js.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/log4js",
-  "affectedVersions": "vers:npm/<6.0.0-0",
+  "affectedVersions": "vers:npm/0.1.0|0.2.0|0.2.2|0.2.3|0.2.4|0.2.5|0.2.6|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.3.9|0.4.0|0.4.1|0.4.2|0.4.3|0.5.0|0.5.1|0.5.2|0.5.3|0.5.4|0.5.5|0.5.6|0.5.7|0.5.8|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|0.6.5|0.6.6|0.6.7|0.6.8|0.6.9|0.6.10|0.6.11|0.6.12|0.6.13|0.6.14|0.6.15|0.6.16|0.6.17|0.6.18|0.6.19|0.6.20|0.6.21|0.6.22|0.6.23|0.6.24|0.6.25|0.6.26|0.6.27|0.6.28|0.6.29|0.6.30|0.6.31|0.6.32|0.6.33|0.6.34|0.6.35|0.6.36|0.6.37|0.6.38|1.0.0|1.0.1|1.1.0|1.1.1|2.0.0|2.0.1|2.1.0|2.2.0|2.3.0|2.3.1|2.3.2|2.3.3|2.3.4|2.3.5|2.3.6|2.3.7|2.3.8|2.3.9|2.3.10|2.3.11|2.3.12|2.4.1|2.5.0|2.5.1|2.5.2|2.5.3|2.6.0|2.6.1|2.7.0|2.8.0|2.9.0|2.10.0|2.11.0|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|4.0.0|4.0.1|4.0.2|4.1.0|4.1.1|4.2.0|4.3.0|4.3.1|4.3.2|4.4.0|4.5.0|4.5.1|5.0.0|5.1.0|5.2.0|5.2.1|5.2.2|5.3.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "log4js majors 0–5 are deprecated",
   "summary": "5.x is no longer supported. Please upgrade to 6.x or higher.",
   "sources": [
     {
-      "title": "log4js on npm",
-      "url": "https://www.npmjs.com/package/log4js",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250806204041/https://www.npmjs.com/package/log4js",
-      "archivedAt": "2025-08-06"
-    },
-    {
-      "title": "log4js registry metadata",
+      "title": "log4js official npm registry metadata",
       "url": "https://registry.npmjs.org/log4js",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260227021701/https://registry.npmjs.org/log4js",
-      "archivedAt": "2026-02-27"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/a4884a3121e26cc571316b0fb687c64657cc654fe5b3d30a5dd5bf6789228c18.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

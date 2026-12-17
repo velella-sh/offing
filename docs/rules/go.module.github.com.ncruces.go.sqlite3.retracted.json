@@ -12,14 +12,14 @@
     {
       "title": "github.com/ncruces/go-sqlite3 v0.38.2 go.mod",
       "url": "https://proxy.golang.org/github.com/ncruces/go-sqlite3/@v/v0.38.2.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/ncruces/go-sqlite3/bcc92cb738b95a539eb16eae0bc20edae43f7274/go.mod",
       "archivedAt": "2026-11-30"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

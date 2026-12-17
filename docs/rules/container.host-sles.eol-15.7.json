@@ -13,14 +13,14 @@
     {
       "title": "SUSE Linux Enterprise Server product lifecycle",
       "url": "https://www.suse.com/lifecycle/",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-12",
       "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
       "archivedAt": "2026-11-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-12",
+    "reviewer": "ebb-gates@11"
   }
 }

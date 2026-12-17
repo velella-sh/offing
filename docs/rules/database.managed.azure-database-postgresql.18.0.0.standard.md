@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.azure-database-postgresql.18.0.0.standard.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.azure-database-postgresql.18.0.0.standard.html"
 image: "/assets/og/database.managed.azure-database-postgresql.18.0.0.standard.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.managed.azure-database-postgresql.18.0.0.standard.json"
 ---
 
@@ -33,13 +33,13 @@ Azure Database for PostgreSQL flexible server lists 2030-11-14 as the standard s
 | Affected versions | `vers:semver/>=18.0.0\|<19.0.0` |
 | Date from the source | 2030-11-14 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-azure-database` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `managed-azure-database` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.managed.azure-database-postgresql.18.0.0.standard` |
 
 ## Sources
 
-- [Azure Database for PostgreSQL flexible server calendar, 18: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-12-06)
+- [Azure Database for PostgreSQL flexible server calendar, 18: standard support](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -87,7 +87,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for PostgreSQL flexible server 18 reaches the end of standard support — dates, impact, migration",
       "description": "Azure Database for PostgreSQL flexible server lists 2030-11-14 as the standard support boundary for 18.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "database",

@@ -12,28 +12,28 @@
     {
       "title": "opentracing on PyPI",
       "url": "https://pypi.org/project/opentracing/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261205194808id_/https://pypi.org/project/opentracing/",
-      "archivedAt": "2026-12-05"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4c2e2f4f858c3bf6f40fa8f5d67c6d3905b77ebba3b8449efe3bcf78f0d9e28c.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "opentracing project status (PyPI Simple API)",
       "url": "https://pypi.org/simple/opentracing/",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261205195131id_/https://pypi.org/simple/opentracing/",
-      "archivedAt": "2026-12-05"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/86feed8e75966d45d982c0bbee237480b198dab253e23d840ba6a0ddd8287e8c.snapshot",
+      "archivedAt": "2026-12-09"
     },
     {
       "title": "Project status markers (PEP 792)",
       "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
       "archivedAt": "2026-12-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

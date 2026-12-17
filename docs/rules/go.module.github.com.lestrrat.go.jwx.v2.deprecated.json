@@ -13,14 +13,14 @@
     {
       "title": "github.com/lestrrat-go/jwx/v2 v2.1.7 go.mod",
       "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/f818e265669a6c2e0dbde490163c10c58ab6871b/go.mod",
       "archivedAt": "2026-06-29"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

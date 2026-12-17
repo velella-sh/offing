@@ -3,30 +3,23 @@
   "id": "npm.package.aws-crypto.supports-web-crypto.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40aws-crypto/supports-web-crypto",
-  "affectedVersions": "vers:npm/!=0.1.0-preview.1|!=0.1.0-preview.2|!=0.1.0-preview.3|!=0.1.0-preview.4|<1.0.0-0",
+  "affectedVersions": "vers:npm/0.1.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "@aws-crypto/supports-web-crypto majors 0 are deprecated",
   "summary": "Depended on 0.1.0 versions of sdk package versions that were never published",
   "sources": [
     {
-      "title": "@aws-crypto/supports-web-crypto on npm",
-      "url": "https://www.npmjs.com/package/@aws-crypto/supports-web-crypto",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260424005050/https://www.npmjs.com/package/@aws-crypto/supports-web-crypto",
-      "archivedAt": "2026-04-24"
-    },
-    {
-      "title": "@aws-crypto/supports-web-crypto registry metadata",
+      "title": "@aws-crypto/supports-web-crypto official npm registry metadata",
       "url": "https://registry.npmjs.org/@aws-crypto%2fsupports-web-crypto",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20240317092010/https://registry.npmjs.org/@aws-crypto%2fsupports-web-crypto",
-      "archivedAt": "2024-03-17"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/8eef31d06de1a9324408767385dcfd8166dd7fd38a14fcf9d281d47f5da982e5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

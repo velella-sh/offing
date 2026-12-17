@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-12-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-12-0-0.html"
 image: "/assets/og/dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-12-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-12-0-0.json"
 ---
 
@@ -34,16 +34,16 @@ NuGet marks 48 listed stable version(s) of HotChocolate.AspNetCore as deprecated
 | Date from the source | The source gives no day |
 | Replacement | HotChocolate.AspNetCore |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-12-0-0` |
 
 ## Sources
 
-- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.0.0-rc.1/12.4.0-preview.8.json) (accessed 2026-12-05)
-- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.4.0-preview.9/12.7.0-preview.15.json) (accessed 2026-12-05)
-- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.7.0-preview.16/12.15.0.json) (accessed 2026-12-05)
-- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.15.1/13.0.0-preview.53.json) (accessed 2026-12-05)
+- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.0.0-rc.1/12.4.0-preview.8.json) (accessed 2026-12-09)
+- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.4.0-preview.9/12.7.0-preview.15.json) (accessed 2026-12-09)
+- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.7.0-preview.16/12.15.0.json) (accessed 2026-12-09)
+- [HotChocolate.AspNetCore NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/12.15.1/13.0.0-preview.53.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -86,7 +86,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "HotChocolate.AspNetCore is deprecated on NuGet (>=12.0.0|\u003c=12.22.7) — dates, impact, migration",
       "description": "NuGet marks 48 listed stable version(s) of HotChocolate.AspNetCore as deprecated (reasons: CriticalBugs).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -1,18 +1,18 @@
 ---
 title: "HtmlToOpenXml.dll is deprecated on NuGet (3.2.6) — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reasons: Other). The publisher's message: \"Wrong packaging - it's same code as 3.2.5. Please use 3.2.7+ instead\""
+description: "NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package build."
 layout: doc
 permalink: "/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html"
 image: "/assets/og/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.json"
 ---
 
 # HtmlToOpenXml.dll is deprecated on NuGet
 
-**Deprecated.** The source gives no day. Replacement: HtmlToOpenXml.dll. Source: [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json).
+**Deprecated.** The source gives no day. Replacement: HtmlToOpenXml. Source: [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/HtmlToOpenXml.dll
 ```
 
-NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reasons: Other). The publisher's message: "Wrong packaging - it's same code as 3.2.5. Please use 3.2.7+ instead"
+NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package build.
 
 [Look up another package or runtime](../lookup/)
 
@@ -32,15 +32,15 @@ NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reaso
 | Component | `pkg:nuget/HtmlToOpenXml.dll` |
 | Affected versions | `vers:nuget/3.2.6` |
 | Date from the source | The source gives no day |
-| Replacement | HtmlToOpenXml.dll |
+| Replacement | HtmlToOpenXml |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@13, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6` |
 
 ## Sources
 
-- [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json) (accessed 2026-12-05)
+- [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json) (accessed 2026-12-12)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html",
       "headline": "HtmlToOpenXml.dll is deprecated on NuGet (3.2.6) — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reasons: Other). The publisher's message: \"Wrong packaging - it's same code as 3.2.5. Please use 3.2.7+ instead\"",
+      "description": "NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package build.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-12",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -123,7 +123,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What replaces pkg:nuget/HtmlToOpenXml.dll?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "HtmlToOpenXml.dll"
+            "text": "HtmlToOpenXml"
           }
         },
         {

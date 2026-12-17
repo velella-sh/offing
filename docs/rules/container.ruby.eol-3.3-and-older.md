@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/container.ruby.eol-3.3-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.ruby.eol-3.3-and-older.html"
 image: "/assets/og/container.ruby.eol-3.3-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.ruby.eol-3.3-and-older.json"
 ---
 
@@ -34,14 +34,14 @@ Ruby 3.3 is in security maintenance and is scheduled to stop receiving fixes fro
 | Date from the source | 2027-03-31 |
 | Replacement | A ruby image on a later supported release line |
 | Evidence last seen | 2026-10-29 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.ruby.eol-3.3-and-older` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-11-28)
-- [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) (accessed 2026-11-28)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-09)
+- [Docker Official Image tags for ruby](https://github.com/docker-library/official-images/blob/master/library/ruby) (accessed 2026-12-09)
 
 ## Migration
 
@@ -98,7 +98,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "Ruby image release line 3.3 reaches end-of-life on 2027-03-31 — dates, impact, migration",
       "description": "Ruby 3.3 is in security maintenance and is scheduled to stop receiving fixes from the Ruby core team on 2027-03-31.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "container",

@@ -10,23 +10,16 @@
   "summary": "This is not needed anymore. Use `require('os').homedir()` instead.",
   "sources": [
     {
-      "title": "os-homedir on npm",
-      "url": "https://www.npmjs.com/package/os-homedir",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250217133419/https://www.npmjs.com/package/os-homedir",
-      "archivedAt": "2025-02-17"
-    },
-    {
-      "title": "os-homedir registry metadata",
+      "title": "os-homedir official npm registry metadata",
       "url": "https://registry.npmjs.org/os-homedir",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251011151656/https://registry.npmjs.org/os-homedir",
-      "archivedAt": "2025-10-11"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0cbf806badf9a1c38187a576e071ca145ea19a35fd749f259dc4f32947a7f04b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

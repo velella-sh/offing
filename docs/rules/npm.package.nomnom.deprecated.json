@@ -3,7 +3,7 @@
   "id": "npm.package.nomnom.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/nomnom",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.1.2|0.1.3|0.2.0|0.3.0|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.4.6|0.4.8|0.5.0|0.6.0|0.6.1|1.0.0|1.5.0|1.5.1|1.5.2|1.5.3|1.6.0|1.6.1|1.6.2|1.7.0|1.8.0|1.8.1",
   "event": "deprecated",
   "severity": "medium",
   "title": "nomnom is deprecated",
@@ -11,31 +11,24 @@
   "replacement": "commander",
   "sources": [
     {
-      "title": "nomnom registry deprecation notice",
-      "url": "https://www.npmjs.com/package/nomnom",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250803154515/https://www.npmjs.com/package/nomnom",
-      "archivedAt": "2025-08-03"
-    },
-    {
-      "title": "nomnom registry metadata",
-      "url": "https://registry.npmjs.org/nomnom/latest",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/nomnom/latest",
-      "archivedAt": "2026-10-16"
+      "title": "nomnom official npm registry metadata",
+      "url": "https://registry.npmjs.org/nomnom",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/eef17d8d0598783fed7ee7e836dcd6699eb9227ad697dcd0af2c991a5ede9e3f.snapshot"
     },
     {
       "title": "Nomnom README deprecation notice and recommendation",
       "url": "https://github.com/harthur/nomnom/blob/master/README.md",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/harthur/nomnom/6110ac36f9d94b7b7a0799e70ace729872fb26eb/README.md",
-      "archivedAt": "2015-09-09"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/a87cbd045fc823327794c080b8752072c5dd704f33a58096907d4d946b7405e8.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

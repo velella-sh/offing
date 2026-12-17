@@ -12,14 +12,14 @@
     {
       "title": "github.com/yandex-cloud/go-sdk/v2 v2.194.0 go.mod",
       "url": "https://proxy.golang.org/github.com/yandex-cloud/go-sdk/v2/@v/v2.194.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/yandex-cloud/go-sdk/38a85aa082cf5d71b424d6be51a2cfb13d651581/go.mod",
       "archivedAt": "2026-12-03"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -12,14 +12,14 @@
     {
       "title": "github.com/prometheus/common v0.74.0 go.mod",
       "url": "https://proxy.golang.org/github.com/prometheus/common/@v/v0.74.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/prometheus/common/261004127306ec7d79df97ee04ab87e894502d4b/go.mod",
       "archivedAt": "2026-11-12"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

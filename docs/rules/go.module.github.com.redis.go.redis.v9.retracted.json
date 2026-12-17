@@ -12,14 +12,14 @@
     {
       "title": "github.com/redis/go-redis/v9 v9.24.1 go.mod",
       "url": "https://proxy.golang.org/github.com/redis/go-redis/v9/@v/v9.24.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/redis/go-redis/c05142b97cd6a9b06b634149820e8e14837f619d/go.mod",
       "archivedAt": "2026-11-27"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

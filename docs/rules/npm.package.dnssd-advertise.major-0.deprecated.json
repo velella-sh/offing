@@ -3,26 +3,23 @@
   "id": "npm.package.dnssd-advertise.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/dnssd-advertise",
-  "affectedVersions": "vers:npm/<1.0.0-0",
+  "affectedVersions": "vers:npm/0.1.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "dnssd-advertise majors 0 are deprecated",
   "summary": "Initial Publish",
   "sources": [
     {
-      "title": "dnssd-advertise on npm",
-      "url": "https://www.npmjs.com/package/dnssd-advertise",
-      "accessedAt": "2026-12-06"
-    },
-    {
-      "title": "dnssd-advertise registry metadata",
+      "title": "dnssd-advertise official npm registry metadata",
       "url": "https://registry.npmjs.org/dnssd-advertise",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/2da983bff797906efa04e736f6b1c3e8a1d9f5d2526d3ae9ba149837b366cdc6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

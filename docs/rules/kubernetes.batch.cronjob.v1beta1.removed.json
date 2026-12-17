@@ -14,22 +14,22 @@
     {
       "title": "Kubernetes Deprecated API Migration Guide",
       "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20261119191838/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-      "archivedAt": "2026-11-19"
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+      "archivedAt": "2026-12-09",
+      "accessedAt": "2026-12-09"
     },
     {
       "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
       "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
-      "accessedAt": "2026-11-28",
-      "archiveUrl": "https://web.archive.org/web/20260706020744/https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
-      "archivedAt": "2026-07-06"
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+      "archivedAt": "2026-12-09",
+      "accessedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-17",
-    "reviewedAt": "2026-11-28",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   },
   "migration": {
     "constraints": [

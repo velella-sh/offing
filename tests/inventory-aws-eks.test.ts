@@ -183,7 +183,7 @@ test("the EKS rules give every document type a verdict against the bundled regis
       finding.event,
       finding.deadline,
     ]),
-    [["kubernetes.amazon-eks.1-34", "scheduled-end-of-life", "2026-12-02"]],
+    [["kubernetes.amazon-eks.1-34", "end-of-support", "2026-12-02"]],
   );
   assert.equal(find("describe-all.json", "/1/nodegroup/amiType").severity, "high");
   assert.deepEqual(

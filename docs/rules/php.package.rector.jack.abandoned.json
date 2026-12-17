@@ -11,21 +11,16 @@
   "replacement": "rector/swiss-knife",
   "sources": [
     {
-      "title": "rector/jack on Packagist",
-      "url": "https://packagist.org/packages/rector/jack",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260317121657/https://packagist.org/packages/rector/jack",
-      "archivedAt": "2026-03-17"
-    },
-    {
-      "title": "rector/jack Composer metadata",
-      "url": "https://repo.packagist.org/p2/rector/jack.json",
-      "accessedAt": "2026-12-06"
+      "title": "rector/jack official Packagist package metadata",
+      "url": "https://packagist.org/packages/rector/jack.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/dff942bcb93e7ac898ab523f13a1d9c36b11a7b5c255563b50019a1ef6689a96.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

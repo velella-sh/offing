@@ -12,14 +12,14 @@
     {
       "title": "github.com/microcosm-cc/bluemonday v1.0.27 go.mod",
       "url": "https://proxy.golang.org/github.com/microcosm-cc/bluemonday/@v/v1.0.27.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/microcosm-cc/bluemonday/10b8ac69db438c65c6d5469bb3c345aaa81f18d9/go.mod",
       "archivedAt": "2024-07-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

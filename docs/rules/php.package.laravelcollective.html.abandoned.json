@@ -11,23 +11,16 @@
   "replacement": "spatie/laravel-html",
   "sources": [
     {
-      "title": "laravelcollective/html on Packagist",
-      "url": "https://packagist.org/packages/laravelcollective/html",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206004005/https://packagist.org/packages/laravelcollective/html",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "laravelcollective/html Composer metadata",
-      "url": "https://repo.packagist.org/p2/laravelcollective/html.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206004034/https://repo.packagist.org/p2/laravelcollective/html.json",
-      "archivedAt": "2026-12-06"
+      "title": "laravelcollective/html official Packagist package metadata",
+      "url": "https://packagist.org/packages/laravelcollective/html.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/17f85fed009958cc70c5849a3f7f7bff5c96e7a45a5d51b8b06cb8592473b2a1.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -11,23 +11,16 @@
   "replacement": "mime",
   "sources": [
     {
-      "title": "@types/mime on npm",
-      "url": "https://www.npmjs.com/package/@types/mime",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250620094324/https://www.npmjs.com/package/@types/mime",
-      "archivedAt": "2025-06-20"
-    },
-    {
-      "title": "@types/mime registry metadata",
+      "title": "@types/mime official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fmime",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230402135038/https://registry.npmjs.org/@types%2fmime",
-      "archivedAt": "2023-04-02"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/def3a8e65852e64657204c57aa6e5ead44edc1ccd11fe13efacf1d68a6c7a989.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

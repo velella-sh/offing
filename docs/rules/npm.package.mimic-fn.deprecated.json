@@ -11,23 +11,16 @@
   "replacement": "mimic-function",
   "sources": [
     {
-      "title": "mimic-fn on npm",
-      "url": "https://www.npmjs.com/package/mimic-fn",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250825234015/https://www.npmjs.com/package/mimic-fn",
-      "archivedAt": "2025-08-25"
-    },
-    {
-      "title": "mimic-fn registry metadata",
+      "title": "mimic-fn official npm registry metadata",
       "url": "https://registry.npmjs.org/mimic-fn",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260630091423/https://registry.npmjs.org/mimic-fn",
-      "archivedAt": "2026-06-30"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c393bd495d42544bbcabf45a108d615104942754705be386311ca416c0d8115d.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

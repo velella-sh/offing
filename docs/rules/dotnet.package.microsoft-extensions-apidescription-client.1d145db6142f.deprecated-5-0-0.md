@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-5-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-5-0-0.html"
 image: "/assets/og/dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-5-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-5-0-0.json"
 ---
 
@@ -33,14 +33,14 @@ NuGet marks 18 listed stable version(s) of Microsoft.Extensions.ApiDescription.C
 | Affected versions | `vers:nuget/>=5.0.0\|<=5.0.17` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-5-0-0` |
 
 ## Sources
 
-- [Microsoft.Extensions.ApiDescription.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/0.3.0-preview5-19227-01/5.0.8.json) (accessed 2026-12-05)
-- [Microsoft.Extensions.ApiDescription.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/5.0.9/7.0.1.json) (accessed 2026-12-05)
+- [Microsoft.Extensions.ApiDescription.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/0.3.0-preview5-19227-01/5.0.8.json) (accessed 2026-12-09)
+- [Microsoft.Extensions.ApiDescription.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/5.0.9/7.0.1.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -81,7 +81,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Extensions.ApiDescription.Client is deprecated on NuGet (>=5.0.0|\u003c=5.0.17) — dates, impact, migration",
       "description": "NuGet marks 18 listed stable version(s) of Microsoft.Extensions.ApiDescription.Client as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

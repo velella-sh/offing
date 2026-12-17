@@ -11,23 +11,16 @@
   "replacement": "@angular/platform-browser",
   "sources": [
     {
-      "title": "@angular/platform-browser-dynamic on npm",
-      "url": "https://www.npmjs.com/package/@angular/platform-browser-dynamic",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423123658/https://www.npmjs.com/package/@angular/platform-browser-dynamic",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@angular/platform-browser-dynamic registry metadata",
+      "title": "@angular/platform-browser-dynamic official npm registry metadata",
       "url": "https://registry.npmjs.org/@angular%2fplatform-browser-dynamic",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20240813053632/https://registry.npmjs.org/@angular%2fplatform-browser-dynamic",
-      "archivedAt": "2024-08-13"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/54595258a4c600b046527226c048d878fffd5be746b24d7b661a2d463440575f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

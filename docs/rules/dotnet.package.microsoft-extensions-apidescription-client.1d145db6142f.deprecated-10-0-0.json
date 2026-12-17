@@ -12,14 +12,14 @@
     {
       "title": "Microsoft.Extensions.ApiDescription.Client NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/9.0.0-preview.4.24267.6/11.0.0-preview.7.26381.103.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.apidescription.client.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/4e81a376e5aea0e7e1b58d6a4fa2e4472ba90a95cfe57f9621e1d5b199ac9bc7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

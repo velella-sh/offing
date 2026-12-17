@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated.html"
 image: "/assets/og/dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 25 listed stable version(s) of WiseProgress.FrameworkCore as depreca
 | Date from the source | The source gives no day |
 | Replacement | WiseProgress.Framework |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated` |
 
 ## Sources
 
-- [WiseProgress.FrameworkCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/wiseprogress.frameworkcore/index.json) (accessed 2026-12-05)
+- [WiseProgress.FrameworkCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/wiseprogress.frameworkcore/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "WiseProgress.FrameworkCore is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 25 listed stable version(s) of WiseProgress.FrameworkCore as deprecated (reasons: Other). The publisher's message: \"Merged into one library\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -3,28 +3,23 @@
   "id": "npm.package.orpc.client.major-2.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40orpc/client",
-  "affectedVersions": "vers:npm/>=2.0.0|<3.0.0-0",
+  "affectedVersions": "vers:npm/2.0.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "@orpc/client majors 2 are deprecated",
   "summary": "accidential",
   "sources": [
     {
-      "title": "@orpc/client on npm",
-      "url": "https://www.npmjs.com/package/@orpc/client",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250914113924/https://www.npmjs.com/package/@orpc/client",
-      "archivedAt": "2025-09-14"
-    },
-    {
-      "title": "@orpc/client registry metadata",
+      "title": "@orpc/client official npm registry metadata",
       "url": "https://registry.npmjs.org/@orpc%2fclient",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/baef2293bda74137ddedb4c7e5903765cbbb8df75787c21f2a35a54c18c51646.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

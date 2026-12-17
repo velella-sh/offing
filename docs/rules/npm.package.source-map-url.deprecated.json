@@ -3,7 +3,7 @@
   "id": "npm.package.source-map-url.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/source-map-url",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/0.1.0|0.2.0|0.3.0|0.4.0|0.4.1",
   "event": "deprecated",
   "severity": "medium",
   "title": "source-map-url is deprecated",
@@ -11,31 +11,24 @@
   "replacement": "convert-source-map",
   "sources": [
     {
+      "title": "source-map-url official npm registry metadata",
+      "url": "https://registry.npmjs.org/source-map-url",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/9c400674ba8ef799f33700eb3749a5b597bd663a8a61fc533062e6f6cb703cc2.snapshot"
+    },
+    {
       "title": "source-map-url maintainer deprecation notice",
       "url": "https://github.com/lydell/source-map-url#deprecated",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20260928043013/https://github.com/lydell/source-map-url",
       "archivedAt": "2026-09-28"
-    },
-    {
-      "title": "source-map-url registry metadata",
-      "url": "https://registry.npmjs.org/source-map-url/latest",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/source-map-url/latest",
-      "archivedAt": "2026-10-16"
-    },
-    {
-      "title": "source-map-url registry deprecation notice",
-      "url": "https://www.npmjs.com/package/source-map-url",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20250715074425/https://www.npmjs.com/package/source-map-url",
-      "archivedAt": "2025-07-15"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

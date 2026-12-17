@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.types.sequelize.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.types.sequelize.deprecated.html"
 image: "/assets/og/npm.package.types.sequelize.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.types.sequelize.deprecated.json"
 ---
 
 # @types/sequelize is deprecated
 
-**Deprecated.** The source gives no day. Replacement: sequelize. Source: [@types/sequelize on npm](https://www.npmjs.com/package/@types/sequelize).
+**Deprecated.** The source gives no day. Replacement: sequelize. Source: [@types/sequelize official npm registry metadata](https://registry.npmjs.org/@types%2fsequelize).
 
 Check a version:
 
@@ -34,14 +34,13 @@ npm marks @types/sequelize as deprecated: "This is a stub types definition. sequ
 | Date from the source | The source gives no day |
 | Replacement | sequelize |
 | Evidence last seen | 2026-10-19 |
-| Reviewed | 2026-12-06 by claude-agent, drafted by the `npm-deprecated` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.types.sequelize.deprecated` |
 
 ## Sources
 
-- [@types/sequelize on npm](https://www.npmjs.com/package/@types/sequelize) (accessed 2026-12-06)
-- [@types/sequelize version metadata](https://registry.npmjs.org/@types%2fsequelize) (accessed 2026-12-06)
+- [@types/sequelize official npm registry metadata](https://registry.npmjs.org/@types%2fsequelize) (accessed 2026-12-09)
 
 ## Migration
 
@@ -68,13 +67,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -93,7 +92,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@types/sequelize is deprecated — dates, impact, migration",
       "description": "npm marks @types/sequelize as deprecated: \"This is a stub types definition. sequelize provides its own type definitions, so you do not need this installed.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -107,12 +106,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "@types/sequelize on npm",
-          "url": "https://www.npmjs.com/package/@types/sequelize"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "@types/sequelize version metadata",
+          "name": "@types/sequelize official npm registry metadata",
           "url": "https://registry.npmjs.org/@types%2fsequelize"
         }
       ],
@@ -133,7 +127,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40types/sequelize?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/6.12.0. Source: @types/sequelize on npm (https://www.npmjs.com/package/@types/sequelize)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/6.12.0. Source: @types/sequelize official npm registry metadata (https://registry.npmjs.org/@types%2fsequelize)."
           }
         },
         {

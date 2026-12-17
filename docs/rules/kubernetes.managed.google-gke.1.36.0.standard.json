@@ -14,12 +14,14 @@
     {
       "title": "Google Kubernetes Engine calendar, 1.36: standard support",
       "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-11",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "gemini-agent"
+    "reviewedAt": "2026-12-11",
+    "reviewer": "ebb-gates@9"
   }
 }

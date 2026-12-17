@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-dataprotection-azurekeyvault.59354c5d8615.deprecated-2-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-dataprotection-azurekeyvault.59354c5d8615.deprecated-2-1-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-dataprotection-azurekeyvault.59354c5d8615.deprecated-2-1-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-dataprotection-azurekeyvault.59354c5d8615.deprecated-2-1-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 3 listed stable version(s) of Microsoft.AspNetCore.DataProtection.Az
 | Date from the source | The source gives no day |
 | Replacement | Azure.Extensions.AspNetCore.DataProtection.Keys |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-dataprotection-azurekeyvault.59354c5d8615.deprecated-2-1-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.DataProtection.AzureKeyVault NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.dataprotection.azurekeyvault/index.json) (accessed 2026-12-05)
+- [Microsoft.AspNetCore.DataProtection.AzureKeyVault NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.dataprotection.azurekeyvault/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -83,7 +83,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.AspNetCore.DataProtection.AzureKeyVault is deprecated on NuGet (>=2.1.0|\u003c=2.1.24) — dates, impact, migration",
       "description": "NuGet marks 3 listed stable version(s) of Microsoft.AspNetCore.DataProtection.AzureKeyVault as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

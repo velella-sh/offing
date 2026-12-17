@@ -3,30 +3,23 @@
   "id": "npm.package.jose.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/jose",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.1.0|0.2.0|0.3.1|0.3.2|1.9.2|1.10.0|1.10.1|1.10.2|1.11.0|1.12.0|1.12.1|1.13.0|1.14.0|1.15.0|1.15.1|1.16.0|1.16.1|1.16.2|1.17.0|1.17.1|1.17.2|1.18.0|1.18.1|1.18.2|1.19.0|1.20.0|1.21.0|1.21.1|1.22.0|1.22.1|1.22.2|1.23.0|1.24.0|1.24.1|1.25.0|1.25.1|1.25.2|1.26.0|1.26.1|1.27.0|1.27.1|1.27.2|1.27.3|1.28.0|1.28.1|1.28.2",
   "event": "deprecated",
   "severity": "medium",
   "title": "jose majors 0–1 are deprecated",
   "summary": "this version is no longer supported",
   "sources": [
     {
-      "title": "jose on npm",
-      "url": "https://www.npmjs.com/package/jose",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250920193110/https://www.npmjs.com/package/jose",
-      "archivedAt": "2025-09-20"
-    },
-    {
-      "title": "jose registry metadata",
+      "title": "jose official npm registry metadata",
       "url": "https://registry.npmjs.org/jose",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20251209204127/https://registry.npmjs.org/jose",
-      "archivedAt": "2025-12-09"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/e401961bd9f2aacb6ef5331acc66acc91ffb1e591014268ebfc115231e2d2fe0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

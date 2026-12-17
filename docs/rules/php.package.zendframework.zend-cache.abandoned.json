@@ -11,21 +11,16 @@
   "replacement": "laminas/laminas-cache",
   "sources": [
     {
-      "title": "zendframework/zend-cache on Packagist",
-      "url": "https://packagist.org/packages/zendframework/zend-cache",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260719155332/https://packagist.org/packages/zendframework/zend-cache",
-      "archivedAt": "2026-07-19"
-    },
-    {
-      "title": "zendframework/zend-cache Composer metadata",
-      "url": "https://repo.packagist.org/p2/zendframework/zend-cache.json",
-      "accessedAt": "2026-12-06"
+      "title": "zendframework/zend-cache official Packagist package metadata",
+      "url": "https://packagist.org/packages/zendframework/zend-cache.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/276494e813f1c246d23a3629d33dbd1af92a949afec0cd042504fad96e104c75.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

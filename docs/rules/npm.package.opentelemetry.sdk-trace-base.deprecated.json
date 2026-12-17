@@ -10,21 +10,16 @@
   "summary": "Use @opentelemetry/sdk-trace package",
   "sources": [
     {
-      "title": "@opentelemetry/sdk-trace-base on npm",
-      "url": "https://www.npmjs.com/package/@opentelemetry/sdk-trace-base",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423123659/https://www.npmjs.com/package/@opentelemetry/sdk-trace-base",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@opentelemetry/sdk-trace-base registry metadata",
+      "title": "@opentelemetry/sdk-trace-base official npm registry metadata",
       "url": "https://registry.npmjs.org/@opentelemetry%2fsdk-trace-base",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7193ca1aac0f046d531837102d6f2839a731e9be8764b541b56fb1181d6da2f0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

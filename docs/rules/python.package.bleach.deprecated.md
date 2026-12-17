@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.bleach.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.bleach.deprecated.html"
 image: "/assets/og/python.package.bleach.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.bleach.deprecated.json"
 ---
 
@@ -33,14 +33,14 @@ PyPI lists bleach 6.4.0 as Development Status :: 7 - Inactive.
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-inactive` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `pypi-inactive` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.bleach.deprecated` |
 
 ## Sources
 
-- [bleach on PyPI](https://pypi.org/project/bleach/) (accessed 2026-12-05)
-- [bleach latest release metadata](https://pypi.org/pypi/bleach/json) (accessed 2026-12-05)
+- [bleach on PyPI](https://pypi.org/project/bleach/) (accessed 2026-12-09)
+- [bleach latest release metadata](https://pypi.org/pypi/bleach/json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "bleach is deprecated on PyPI — dates, impact, migration",
       "description": "PyPI lists bleach 6.4.0 as Development Status :: 7 - Inactive.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "python",

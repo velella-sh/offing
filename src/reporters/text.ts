@@ -113,11 +113,23 @@ function policyReportLines(result: ScanResult): string[] {
   return (result.policy?.violations ?? []).flatMap((violation) => ["", policyViolationText(violation)]);
 }
 
+function scanSubject(result: ScanResult): string[] {
+  if (!result.image) return [`Repository: ${result.root}`];
+  const { target, components } = result.image;
+  const systems = components.filter(({ kind }) => kind !== "package");
+  const unknown = components.filter(({ status }) => status === "no-data").length;
+  return [
+    `Image: ${JSON.stringify(target)}`,
+    ...systems.map(({ kind, purl, version }) => `${kind === "os" ? "OS" : "Runtime"}: ${purl}@${version}`),
+    `Components checked: ${components.length} (${unknown} without lifecycle data; use JSON for details)`,
+  ];
+}
+
 export function renderText(result: ScanResult, options: TextOptions = {}): string {
   const lines = [
     ...(options.firstRun ? renderFirstRunSummary(result) : []),
     "Offing scan",
-    `Repository: ${result.root}`,
+    ...scanSubject(result),
     `Findings: ${result.findings.length}`,
     ...(result.selection?.only?.length ? [`Only: ${result.selection.only.join(", ")}`] : []),
     ...(result.selection?.exclude?.length ? [`Excluded: ${result.selection.exclude.join(", ")}`] : []),
@@ -131,7 +143,11 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
   }
 
   if (result.findings.length === 0) {
-    lines.push(...renderEmptyScanHelp(result, options.coverage));
+    lines.push(
+      ...(result.image
+        ? ["No lifecycle findings for the observed image components."]
+        : renderEmptyScanHelp(result, options.coverage)),
+    );
   }
 
   for (const finding of result.findings) lines.push(...findingTextLines(finding));

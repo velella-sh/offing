@@ -1,3 +1,4 @@
+import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
 import { stat, writeFile } from "node:fs/promises";
 import process from "node:process";
@@ -25,14 +26,14 @@ import { DataPinError } from "@velella/ebb/data-source";
 import { scanDemo } from "../demo.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
-import type { ScanSelection, ScanResult, Severity } from "../domain.js";
+import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
 import { invalidConfig, renderActionable, unreadablePath, type ActionableMessage } from "../errors.js";
 import { buildForecast } from "@velella/ebb/forecast";
 import { hasPersonalConfig } from "../init-personal.js";
 import { parseMinSupportDays } from "@velella/ebb/min-support";
-import { applyRepositoryPolicy, policyViolationText, supportWarning } from "../policy.js";
+import { applyRepositoryPolicy, policySuppressedFindings, policyViolationText, supportWarning } from "../policy.js";
 import { createMigrationPacket } from "../migration-packet.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";
 import { isIsoDate } from "@velella/ebb/registry";
@@ -54,12 +55,14 @@ import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
 import { classifyError, DEFAULT_REASONS, type ErrorCode } from "../offing-error.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
+import { artifactFlag, artifactScanProblem } from "../cli-artifact-scan.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import {
   checkLookahead,
   failOnSeverity,
   multiScanPhase,
-  requestedLookahead,
+  scanGateRules,
+  checkFailWithin,
   resolveScanLifecyclePolicy,
   checkPolicyReference,
   scanIgnorePatterns,
@@ -72,6 +75,7 @@ export { EXIT_CODES };
 const valueOptions = new Set([
   "--baseline",
   "--sbom",
+  "--image",
   "--output",
   "--format",
   "--fail-on",
@@ -80,6 +84,7 @@ const valueOptions = new Set([
   "--as-of",
   "--min-support-days",
   "--lookahead",
+  "--fail-within",
   "--policy",
   "--baseline-warn-days",
   "--on-expired",
@@ -331,6 +336,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--lookahead is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--fail-on-eol") || state.args.includes("--fail-within"),
+    rejection: "--fail-on-eol and --fail-within are only available for the scan command.",
+  },
+  {
     taken: (state) => state.args.includes("--write-status"),
     rejection: "--write-status is only available for the scan command.",
   },
@@ -488,10 +497,11 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   if (typeof gated === "number") return gated;
   const takesFindingId = command === "explain" || command === "context" || command === "report-issue";
   if (takesFindingId && !gated.findingId) return ctx.fail("usage", "Missing finding ID.", `\n${ctx.help}`);
-  const lookaheadError = checkLookahead(gated, ctx) ?? checkPolicyReference(gated, ctx);
+  const lookaheadError = checkLookahead(gated, ctx) ?? checkFailWithin(gated, ctx) ?? checkPolicyReference(gated, ctx);
   if (lookaheadError !== undefined) return lookaheadError;
-  if (gated.args.includes("--sbom")) {
-    return preScanPhase(gated, ctx) ?? runSbomScan(gated, ctx);
+  const artifact = artifactFlag(gated);
+  if (artifact || gated.args.includes("--image-pull")) {
+    return preScanPhase(gated, ctx) ?? runArtifactScan(gated, artifact, ctx);
   }
   const early = await repositoryPhase(gated, ctx);
   if (early !== undefined) return early;
@@ -500,17 +510,12 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   return runScanFamily(gated, ctx);
 }
 
-/** Read one SBOM, then apply the same scan reporting and severity policy as a repository scan. */
-async function runSbomScan(state: Gated, ctx: CommandContext): Promise<number> {
-  const input = state.optionValue("--sbom");
-  if (state.command !== "scan" || !input || input.startsWith("--") || state.optionValues("--sbom").length !== 1) {
-    return ctx.fail("usage", "Use offing scan --sbom <file|-> with exactly one SBOM.");
+function runArtifactScan(state: Gated, artifact: ReturnType<typeof artifactFlag>, ctx: CommandContext) {
+  if (artifact !== "--image" && state.args.includes("--image-pull")) {
+    return ctx.fail("usage", "--image-pull requires --image image:<ref>.");
   }
-  const unsupported = ["--demo", "--all", "--by-owner", "--write-status", "--interactive"];
-  if (state.positional.length > 0 || unsupported.some((flag) => state.args.includes(flag))) {
-    return ctx.fail("usage", "--sbom cannot be combined with repository operands, " + unsupported.join(", ") + ".");
-  }
-  return runScanFamily(state, ctx);
+  const problem = artifact && artifactScanProblem(state, artifact);
+  return problem ? ctx.fail("usage", problem) : runScanFamily(state, ctx);
 }
 
 async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number> {
@@ -520,19 +525,30 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
   if (state.command === "baseline") return writeBaselineFile(state, result);
   const suppressed = await suppressFromBaselines(state, result, asOfValue, ctx);
   if (typeof suppressed === "number") return suppressed;
+  const policy =
+    state.command === "scan" ? await resolveScanLifecyclePolicy(state, result.root, state.config) : undefined;
+  const today = scanPolicyDay(state);
+  const rules = scanGateRules(state);
   const reviewed =
     state.command === "scan"
       ? await applyRepositoryPolicy(
           suppressed.result,
-          await resolveScanLifecyclePolicy(state, result.root, state.config),
-          scanPolicyDay(state),
-          requestedLookahead(state),
-          state.demo || state.optionValue("--sbom") !== undefined
+          policy,
+          today,
+          rules,
+          state.demo || artifactFlag(state) !== undefined
             ? undefined
             : { ignore: scanIgnorePatterns(state, state.config) },
         )
       : suppressed.result;
-  const early = await printFindings(state, reviewed, asOfValue, ctx);
+  const sarifSuppressions =
+    state.format === "sarif"
+      ? {
+          baseline: suppressed.suppressed,
+          policy: policySuppressedFindings(reviewed.findings, policy, today, rules),
+        }
+      : undefined;
+  const early = await printFindings(state, reviewed, asOfValue, ctx, sarifSuppressions);
   if (early !== undefined) return early;
   if (suppressed.expiredFailure) {
     return ctx.fail("policy", "Failing because a baseline suppression has expired (--on-expired fail).");
@@ -561,7 +577,12 @@ async function scanWithFilters(
   return { result, asOfValue };
 }
 
-function scanInput(state: Gated): Promise<ScanResult> {
+async function scanInput(state: Gated): Promise<ScanResult> {
+  const image = state.optionValue("--image");
+  if (image !== undefined) {
+    const { scanImage } = await import("../image-scan/index.js");
+    return scanImage({ target: image, pull: state.args.includes("--image-pull") });
+  }
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
@@ -595,9 +616,9 @@ async function suppressFromBaselines(
   result: ScanResult,
   asOfValue: string | undefined,
   ctx: CommandContext,
-): Promise<{ result: ScanResult; expiredFailure: boolean } | number> {
+): Promise<{ result: ScanResult; expiredFailure: boolean; suppressed: Finding[] } | number> {
   const paths = state.args.includes("--baseline") ? state.optionValues("--baseline") : (state.config?.baseline ?? []);
-  if (paths.length === 0) return { result, expiredFailure: false };
+  if (paths.length === 0) return { result, expiredFailure: false, suppressed: [] };
   const today = asOfValue ?? new Date().toISOString().slice(0, 10);
   const warnValue = state.optionValue("--baseline-warn-days");
   const warnWithinDays = warnValue === undefined ? DEFAULT_WARN_DAYS : Number(warnValue);
@@ -622,7 +643,11 @@ async function suppressFromBaselines(
     return ctx.failActionable("parse", invalidConfig(detail));
   }
   const evaluated = evaluateBaseline(result, baseline, { today, warnWithinDays, onExpired });
-  return { result: evaluated.result, expiredFailure: expiredSuppressionsFail(onExpired, evaluated.expired) };
+  return {
+    result: evaluated.result,
+    suppressed: evaluated.suppressed,
+    expiredFailure: expiredSuppressionsFail(onExpired, evaluated.expired),
+  };
 }
 
 /** What the command prints. A number is the exit code for the whole run; `undefined` means the gates still apply. */
@@ -631,6 +656,7 @@ async function printFindings(
   result: ScanResult,
   asOfValue: string | undefined,
   ctx: CommandContext,
+  sarifSuppressions: ReporterOptions["sarifSuppressions"],
 ): Promise<number | undefined> {
   if (state.command === "context") return printContextPacket(state, result, ctx);
   if (state.command === "report-issue") return printIssueReport(state, result, ctx);
@@ -641,7 +667,7 @@ async function printFindings(
     return undefined;
   }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
-  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue);
+  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue, sarifSuppressions);
   process.stdout.write(`${output}\n`);
   if (!args.includes("--write-status")) return undefined;
   const statusRoot = resolve(state.pathArgument);
@@ -714,10 +740,16 @@ async function identifyJsonScan(state: Gated, result: ScanResult): Promise<ScanR
 }
 
 /** The scan report in the format asked for; text and JSON are the fallback. */
-async function renderScanReport(state: Gated, result: ScanResult, asOfValue: string | undefined): Promise<string> {
+async function renderScanReport(
+  state: Gated,
+  result: ScanResult,
+  asOfValue: string | undefined,
+  sarifSuppressions: ReporterOptions["sarifSuppressions"],
+): Promise<string> {
   const { format, json, command } = state;
   const asOf = asOfValue ?? new Date().toISOString().slice(0, 10);
-  const firstRun = command === "scan" && !state.args.includes("--sbom") && !(await hasPersonalConfig());
+  const artifact = artifactFlag(state);
+  const firstRun = command === "scan" && !artifact && !(await hasPersonalConfig());
   if (format !== undefined) {
     const reporter = getScanReporter(format);
     if (reporter) {
@@ -727,8 +759,13 @@ async function renderScanReport(state: Gated, result: ScanResult, asOfValue: str
           forecast: command === "scan" ? buildForecast(result, await bundledRules(), asOf) : undefined,
         });
       }
-      if (format === "sarif" && !state.demo && !state.args.includes("--sbom")) {
-        return reporter.render(result, { predictions: await repositoryPredictions(result.root, asOf) });
+      if (format === "sarif") {
+        const sarifCategory = artifact ? `offing-${artifact.slice(2)}` : state.demo ? "offing-demo" : undefined;
+        return reporter.render(result, {
+          sarifCategory,
+          sarifSuppressions,
+          predictions: sarifCategory === undefined ? await repositoryPredictions(result.root, asOf) : undefined,
+        });
       }
       if (format === "mermaid") return reporter.render(result, { asOf });
       if (format === "text") return reporter.render(result, { firstRun });

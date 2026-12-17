@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
   "affectedVersions": "vers:semver/5.5.18",
   "event": "deprecated",

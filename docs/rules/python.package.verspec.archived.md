@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.verspec.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.verspec.archived.html"
 image: "/assets/og/python.package.verspec.archived.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.verspec.archived.json"
 ---
 
@@ -33,14 +33,14 @@ PyPI marks verspec as archived: the project does not expect to be updated in the
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-status` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `pypi-status` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.verspec.archived` |
 
 ## Sources
 
-- [verspec project status (PyPI Simple API)](https://pypi.org/simple/verspec/) (accessed 2026-12-05)
-- [verspec publisher metadata on PyPI](https://pypi.org/pypi/verspec/json) (accessed 2026-12-05)
+- [verspec project status (PyPI Simple API)](https://pypi.org/simple/verspec/) (accessed 2026-12-09)
+- [verspec publisher metadata on PyPI](https://pypi.org/pypi/verspec/json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "verspec is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks verspec as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",

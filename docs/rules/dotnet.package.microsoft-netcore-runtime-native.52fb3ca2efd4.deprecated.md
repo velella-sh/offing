@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as de
 | Affected versions | `vers:nuget/>=1.0.0\|<=1.0.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated` |
 
 ## Sources
 
-- [Microsoft.NETCore.Runtime.Native NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.runtime.native/index.json) (accessed 2026-12-05)
+- [Microsoft.NETCore.Runtime.Native NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.runtime.native/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.NETCore.Runtime.Native is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

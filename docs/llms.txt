@@ -49,6 +49,8 @@ Three commands cover most agent use: `npx @velella/offing check pkg:npm/left-pad
 - [Ecosystem corpora](https://velella.sh/offing/validation/ecosystems/): the pinned repository sets and blind selection rules for each ecosystem.
 - [Running the corpus](https://velella.sh/offing/validation/running-the-corpus/): fetching, caching, filtering, recording, and reading a validation run.
 - [Differential testing](https://velella.sh/offing/validation/differential-testing/): how Offing's findings compare with Renovate, xeol, and Pluto.
+- [Migrate from xeol](https://velella.sh/offing/guides/from-xeol/): translate SBOM inputs, output and lifecycle gates.
+- [Migrate the Ebb Action gate](https://velella.sh/offing/guides/from-ebb-action/): configure date-based blocking in GitHub Actions and pre-commit.
 - [State of EOL benchmark corpus](https://velella.sh/offing/reports/state-of-eol-corpus/): corpus findings aggregated by product and release line.
 - [Privacy](https://velella.sh/offing/PRIVACY/): what stays on your machine and the one command that uses the network.
 - [Threat model](https://velella.sh/offing/THREAT_MODEL/): trust boundaries, STRIDE threats, mitigations, and residual risks for untrusted repositories, data bundles, the MCP server, and hooks.

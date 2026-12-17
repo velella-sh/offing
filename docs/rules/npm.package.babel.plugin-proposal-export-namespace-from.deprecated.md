@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.babel.plugin-proposal-export-namespace-from.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.babel.plugin-proposal-export-namespace-from.deprecated.html"
 image: "/assets/og/npm.package.babel.plugin-proposal-export-namespace-from.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.babel.plugin-proposal-export-namespace-from.deprecated.json"
 ---
 
 # @babel/plugin-proposal-export-namespace-from is deprecated
 
-**Deprecated.** The source gives no day. Replacement: @babel/plugin-transform-export-namespace-from. Source: [@babel/plugin-proposal-export-namespace-from on npm](https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from).
+**Deprecated.** The source gives no day. Replacement: @babel/plugin-transform-export-namespace-from. Source: [@babel/plugin-proposal-export-namespace-from official npm registry metadata](https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from).
 
 Check a version:
 
@@ -30,18 +30,17 @@ This proposal has been merged to the ECMAScript standard and thus this plugin is
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/%40babel/plugin-proposal-export-namespace-from` |
-| Affected versions | `vers:npm/*` |
+| Affected versions | `vers:npm/7.0.0-beta.33\|7.0.0-beta.34\|7.0.0-beta.35\|7.0.0-beta.36\|7.0.0-beta.37\|7.0.0-beta.38\|7.0.0-beta.39\|7.0.0-beta.40\|7.0.0-beta.41\|7.0.0-beta.42\|7.0.0-beta.43\|7.0.0-beta.44\|7.0.0-beta.45\|7.0.0-beta.46\|7.0.0-beta.47\|7.0.0-beta.48\|7.0.0-beta.49\|7.0.0-beta.50\|7.0.0-beta.51\|7.0.0-beta.52\|7.0.0-beta.53\|7.0.0-beta.54\|7.0.0-beta.55\|7.0.0-beta.56\|7.0.0-rc.0\|7.0.0-rc.1\|7.0.0-rc.2\|7.0.0-rc.3\|7.0.0-rc.4\|7.0.0\|7.2.0\|7.5.2\|7.7.4\|7.8.0\|7.8.3\|7.10.1\|7.10.4\|7.12.0\|7.12.1\|7.12.13\|7.14.2\|7.14.5\|7.16.0\|7.16.5\|7.16.7\|7.17.12\|7.18.6\|7.18.9\|7.21.4-esm\|7.21.4-esm.1\|7.21.4-esm.2\|7.21.4-esm.3\|7.21.4-esm.4` |
 | Date from the source | The source gives no day |
 | Replacement | @babel/plugin-transform-export-namespace-from |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.babel.plugin-proposal-export-namespace-from.deprecated` |
 
 ## Sources
 
-- [@babel/plugin-proposal-export-namespace-from on npm](https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from) (accessed 2026-12-06)
-- [@babel/plugin-proposal-export-namespace-from registry metadata](https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from) (accessed 2026-12-06)
+- [@babel/plugin-proposal-export-namespace-from official npm registry metadata](https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -52,13 +51,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -77,7 +76,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "@babel/plugin-proposal-export-namespace-from is deprecated — dates, impact, migration",
       "description": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -91,12 +90,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "@babel/plugin-proposal-export-namespace-from on npm",
-          "url": "https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "@babel/plugin-proposal-export-namespace-from registry metadata",
+          "name": "@babel/plugin-proposal-export-namespace-from official npm registry metadata",
           "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from"
         }
       ],
@@ -117,7 +111,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40babel/plugin-proposal-export-namespace-from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/*. Source: @babel/plugin-proposal-export-namespace-from on npm (https://www.npmjs.com/package/@babel/plugin-proposal-export-namespace-from)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/7.0.0-beta.33|7.0.0-beta.34|7.0.0-beta.35|7.0.0-beta.36|7.0.0-beta.37|7.0.0-beta.38|7.0.0-beta.39|7.0.0-beta.40|7.0.0-beta.41|7.0.0-beta.42|7.0.0-beta.43|7.0.0-beta.44|7.0.0-beta.45|7.0.0-beta.46|7.0.0-beta.47|7.0.0-beta.48|7.0.0-beta.49|7.0.0-beta.50|7.0.0-beta.51|7.0.0-beta.52|7.0.0-beta.53|7.0.0-beta.54|7.0.0-beta.55|7.0.0-beta.56|7.0.0-rc.0|7.0.0-rc.1|7.0.0-rc.2|7.0.0-rc.3|7.0.0-rc.4|7.0.0|7.2.0|7.5.2|7.7.4|7.8.0|7.8.3|7.10.1|7.10.4|7.12.0|7.12.1|7.12.13|7.14.2|7.14.5|7.16.0|7.16.5|7.16.7|7.17.12|7.18.6|7.18.9|7.21.4-esm|7.21.4-esm.1|7.21.4-esm.2|7.21.4-esm.3|7.21.4-esm.4. Source: @babel/plugin-proposal-export-namespace-from official npm registry metadata (https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from)."
           }
         },
         {

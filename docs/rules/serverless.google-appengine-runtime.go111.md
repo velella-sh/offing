@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/serverless.google-appengine-runtime.go111.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-appengine-runtime.go111.html"
 image: "/assets/og/serverless.google-appengine-runtime.go111.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-11"
+last_modified_at: "2026-12-11"
 json_twin: "/rules/serverless.google-appengine-runtime.go111.json"
 ---
 
@@ -34,14 +34,14 @@ The App Engine standard environment runtime support schedule lists Go 1.11 (runt
 | Date from the source | 2024-01-30 |
 | Replacement | go124 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-05 by codex-agent |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-11 by ebb-gates@9 |
+| Review due | 2027-03-11 (90 days after the last review) |
 | Rule ID | `serverless.google-appengine-runtime.go111` |
 
 ## Sources
 
-- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-12-05)
-- [App Engine upgrade guide: Go 1.11 end of support](https://docs.cloud.google.com/appengine/docs/standard/go/upgrade-go-runtime) (accessed 2026-12-05)
+- [App Engine standard environment runtime support schedule](https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) (accessed 2026-12-11)
+- [App Engine upgrade guide: Go 1.11 end of support](https://docs.cloud.google.com/appengine/docs/standard/go/upgrade-go-runtime) (accessed 2026-12-11)
 
 ## Migration
 
@@ -94,7 +94,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "headline": "App Engine Go 1.11 runtime is past end of support — dates, impact, migration",
       "description": "The App Engine standard environment runtime support schedule lists Go 1.11 (runtime ID go111) with end of support on 2024-01-30, deprecation on 2026-01-31, and decommission on 2027-01-31.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-11",
       "keywords": [
         "end-of-support",
         "serverless",

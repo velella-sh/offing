@@ -12,14 +12,14 @@
     {
       "title": "github.com/knadh/koanf/v2 v2.4.1 go.mod",
       "url": "https://proxy.golang.org/github.com/knadh/koanf/v2/@v/v2.4.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/knadh/koanf/05e9d6b1830700d173444422c50cdd83ec8b66ef/go.mod",
       "archivedAt": "2026-10-18"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

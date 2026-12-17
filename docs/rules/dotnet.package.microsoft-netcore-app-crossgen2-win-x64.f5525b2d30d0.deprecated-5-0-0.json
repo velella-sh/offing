@@ -12,14 +12,14 @@
     {
       "title": "Microsoft.NETCore.App.Crossgen2.win-x64 NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.crossgen2.win-x64/page/5.0.0-preview.1.20120.5/6.0.25.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.netcore.app.crossgen2.win-x64.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

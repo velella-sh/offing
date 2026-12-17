@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.azure-database-mysql.8.0.0.extended.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.azure-database-mysql.8.0.0.extended.html"
 image: "/assets/og/database.managed.azure-database-mysql.8.0.0.extended.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/database.managed.azure-database-mysql.8.0.0.extended.json"
 ---
 
@@ -33,13 +33,13 @@ Azure Database for MySQL flexible server lists 2029-05-31 as the extended suppor
 | Affected versions | `vers:semver/>=8.0.0\|<8.1.0` |
 | Date from the source | 2029-05-31 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-06 by gemini-agent, drafted by the `managed-azure-database` importer |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `managed-azure-database` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.managed.azure-database-mysql.8.0.0.extended` |
 
 ## Sources
 
-- [Azure Database for MySQL flexible server calendar, 8.0: extended support](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions) (accessed 2026-12-06)
+- [Azure Database for MySQL flexible server calendar, 8.0: extended support](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Azure Database for MySQL flexible server 8.0 reaches the end of extended support — dates, impact, migration",
       "description": "Azure Database for MySQL flexible server lists 2029-05-31 as the extended support boundary for 8.0.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-extended-support",
         "database",

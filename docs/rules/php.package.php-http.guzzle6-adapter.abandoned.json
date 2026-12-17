@@ -11,23 +11,16 @@
   "replacement": "guzzlehttp/guzzle or php-http/guzzle7-adapter",
   "sources": [
     {
-      "title": "php-http/guzzle6-adapter on Packagist",
-      "url": "https://packagist.org/packages/php-http/guzzle6-adapter",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206011009/https://packagist.org/packages/php-http/guzzle6-adapter",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "php-http/guzzle6-adapter Composer metadata",
-      "url": "https://repo.packagist.org/p2/php-http/guzzle6-adapter.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206011032/https://repo.packagist.org/p2/php-http/guzzle6-adapter.json",
-      "archivedAt": "2026-12-06"
+      "title": "php-http/guzzle6-adapter official Packagist package metadata",
+      "url": "https://packagist.org/packages/php-http/guzzle6-adapter.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/628366cfd69d32531439f5a7239fbfdf21d3f2d94cc2580d49c5f860f1e14468.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

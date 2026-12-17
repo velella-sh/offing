@@ -10,21 +10,16 @@
   "summary": "Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077",
   "sources": [
     {
-      "title": "@opentelemetry/propagator-jaeger on npm",
-      "url": "https://www.npmjs.com/package/@opentelemetry/propagator-jaeger",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260424030338/https://www.npmjs.com/package/@opentelemetry/propagator-jaeger",
-      "archivedAt": "2026-04-24"
-    },
-    {
-      "title": "@opentelemetry/propagator-jaeger registry metadata",
+      "title": "@opentelemetry/propagator-jaeger official npm registry metadata",
       "url": "https://registry.npmjs.org/@opentelemetry%2fpropagator-jaeger",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/626afc4467c34280c5a95b55332992c89762c70abca953cfed4a607d393774a7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

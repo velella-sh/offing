@@ -14,15 +14,15 @@
     {
       "title": "App Engine standard environment runtime support schedule",
       "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
-      "accessedAt": "2026-12-06",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
       "archivedAt": "2025-10-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

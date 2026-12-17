@@ -12,21 +12,21 @@
     {
       "title": "runtime.win-x86.Microsoft.NETCore.DotNetAppHost NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnetapphost/page/2.0.0-preview1-002111-00/3.0.0-preview9-19423-09.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnetapphost.json"
     },
     {
       "title": "runtime.win-x86.Microsoft.NETCore.DotNetAppHost NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/runtime.win-x86.microsoft.netcore.dotnetapphost/page/3.0.0-rc1-19456-20/5.0.12.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/runtime.win-x86.microsoft.netcore.dotnetapphost.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -3,30 +3,23 @@
   "id": "npm.package.cron-parser.major-3.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/cron-parser",
-  "affectedVersions": "vers:npm/>=3.0.0|<5.0.0-0",
+  "affectedVersions": "vers:npm/3.0.0|3.1.0|3.2.0|3.3.0|3.4.0|3.5.0|4.0.0|4.1.0|4.2.0|4.2.1|4.3.0|4.4.0|4.5.0|4.6.0|4.7.0|4.7.1|4.8.0|4.8.1|4.9.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "cron-parser majors 3–4 are deprecated",
   "summary": "v4 is no longer maintained, upgrade to v5",
   "sources": [
     {
-      "title": "cron-parser on npm",
-      "url": "https://www.npmjs.com/package/cron-parser",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250918200115/https://www.npmjs.com/package/cron-parser",
-      "archivedAt": "2025-09-18"
-    },
-    {
-      "title": "cron-parser registry metadata",
+      "title": "cron-parser official npm registry metadata",
       "url": "https://registry.npmjs.org/cron-parser",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250411190813/https://registry.npmjs.org/cron-parser",
-      "archivedAt": "2025-04-11"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/166deb2dfd77e00c8ab8cf2153d673a3f9723cf9152bd48ae305101379e69149.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

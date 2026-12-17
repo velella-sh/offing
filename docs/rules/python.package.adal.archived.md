@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.adal.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.adal.archived.html"
 image: "/assets/og/python.package.adal.archived.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.adal.archived.json"
 ---
 
@@ -33,14 +33,14 @@ PyPI marks adal as archived: the project does not expect to be updated in the fu
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-status` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `pypi-status` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.adal.archived` |
 
 ## Sources
 
-- [adal project status (PyPI Simple API)](https://pypi.org/simple/adal/) (accessed 2026-12-05)
-- [adal publisher metadata on PyPI](https://pypi.org/pypi/adal/json) (accessed 2026-12-05)
+- [adal project status (PyPI Simple API)](https://pypi.org/simple/adal/) (accessed 2026-12-09)
+- [adal publisher metadata on PyPI](https://pypi.org/pypi/adal/json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "adal is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks adal as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",

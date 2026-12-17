@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "npm.package.alwaysmeticulous.cli.major-1.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/%40alwaysmeticulous/cli",
+  "affectedVersions": "vers:npm/>=1.0.0|<=1.9.1",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "@alwaysmeticulous/cli majors 1 are deprecated",
+  "summary": "1.x is no longer supported",
+  "sources": [
+    {
+      "title": "@alwaysmeticulous/cli registry metadata",
+      "url": "https://registry.npmjs.org/@alwaysmeticulous%2fcli",
+      "accessedAt": "2026-12-11",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e295d0b215a82d9fb8c71a67ae064f31b25485e8/importer-evidence/npm-full/2026-12-11/9d1a9967a71d34fe320c719d4d6c41e4ac225410c375b7c8755d2ca9d0b2a082.json",
+      "archivedAt": "2026-12-11"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-11",
+    "reviewedAt": "2026-12-11",
+    "reviewer": "ebb-gates@9"
+  }
+}

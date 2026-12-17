@@ -12,14 +12,14 @@
     {
       "title": "go.temporal.io/api v1.64.4 go.mod",
       "url": "https://proxy.golang.org/go.temporal.io/api/@v/v1.64.4.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/temporalio/api-go/10b0a097e4deb1d19a017a045cea38e4e57c0c97/go.mod",
       "archivedAt": "2026-11-30"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

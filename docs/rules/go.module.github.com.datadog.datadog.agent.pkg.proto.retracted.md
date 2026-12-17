@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.datadog.datadog.agent.pkg.proto.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.datadog.datadog.agent.pkg.proto.retracted.html"
 image: "/assets/og/go.module.github.com.datadog.datadog.agent.pkg.proto.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.datadog.datadog.agent.pkg.proto.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v0.46.0-devel: no rationale in go.mod.
 | Affected versions | `vers:golang/v0.46.0-devel` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.datadog.datadog.agent.pkg.proto.retracted` |
 
 ## Sources
 
-- [github.com/DataDog/datadog-agent/pkg/proto v0.86.0 go.mod](https://proxy.golang.org/github.com/!data!dog/datadog-agent/pkg/proto/@v/v0.86.0.mod) (accessed 2026-12-05)
+- [github.com/DataDog/datadog-agent/pkg/proto v0.86.0 go.mod](https://proxy.golang.org/github.com/!data!dog/datadog-agent/pkg/proto/@v/v0.86.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/DataDog/datadog-agent/pkg/proto versions retracted by its author — dates, impact, migration",
       "description": "v0.46.0-devel: no rationale in go.mod.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

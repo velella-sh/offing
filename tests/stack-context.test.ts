@@ -25,7 +25,7 @@ test("stack reports reviewed evidence and preserves unknown runtime support", as
   await writeFile(join(root, ".tool-versions"), "golang 1.25\n");
   await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { request: "2.88.2" } }));
   await writeFile(join(root, "index.cjs"), 'const util = require("node:util");\nutil.isArray([]);\n');
-  const day = "2026-12-07";
+  const day = "2026-12-14";
   const scan = await scanWithBuiltIns(root, { noCache: true, scannedAt: `${day}T00:00:00.000Z` });
   const rules = await bundledRules();
   const pins = await readRuntimePins(root);
@@ -107,7 +107,7 @@ test("current cache input digests invalidate a same-size, same-mtime edit withou
 test("stack context labels a released Ebb estimate without supplying an announced date", async (t) => {
   const root = await fixture(t);
   await writeFile(join(root, ".tool-versions"), "golang 1.26\nnodejs 22\n");
-  const report = await readStackContext(root, "scan", "2026-12-05T00:00:00.000Z");
+  const report = await readStackContext(root, "scan", "2026-12-14T00:00:00.000Z");
   const go = report.components.find(({ component }) => component === "go");
   assert.deepEqual(go?.predicted, {
     date: "2027-02-15",

@@ -10,21 +10,16 @@
   "summary": "Packagist marks simplesamlphp/simplesamlphp-module-riak as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "simplesamlphp/simplesamlphp-module-riak on Packagist",
-      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-riak",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260510044410/https://packagist.org/packages/simplesamlphp/simplesamlphp-module-riak",
-      "archivedAt": "2026-05-10"
-    },
-    {
-      "title": "simplesamlphp/simplesamlphp-module-riak Composer metadata",
-      "url": "https://repo.packagist.org/p2/simplesamlphp/simplesamlphp-module-riak.json",
-      "accessedAt": "2026-12-06"
+      "title": "simplesamlphp/simplesamlphp-module-riak official Packagist package metadata",
+      "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-riak.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/1214ddcebc03ef0ae3f0bedd97f2fd4d178cb657ccd71f22fcc6ffa0ba2239cb.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

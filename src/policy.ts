@@ -34,6 +34,19 @@ export function parseLookahead(input: string): number | undefined {
   return parseMinSupportDays(String(days));
 }
 
+export function parseFailWithin(input: string): number | undefined {
+  return parseMinSupportDays(input);
+}
+
+export function lifecycleGateRules(failOnEol: boolean, failWithin?: number): PolicyRule[] {
+  const rules: PolicyRule[] = [];
+  if (failOnEol) rules.push({ id: "--fail-on-eol", "after-eol": true });
+  if (failWithin !== undefined) {
+    rules.push({ id: "--fail-within", "after-eol": false, "days-left": failWithin });
+  }
+  return rules;
+}
+
 function matchesScope(scope: PolicyScope, finding: Finding): boolean {
   return (
     (scope.ecosystem === undefined || scanSelectorMatches(scope.ecosystem, finding.detector, finding.ruleId)) &&
@@ -140,16 +153,39 @@ function predictionViolation(
   );
 }
 
+/** Findings excepted from a rule that would otherwise apply to them. */
+export function policySuppressedFindings(
+  findings: readonly Finding[],
+  policy: LifecyclePolicy | undefined,
+  today: string,
+  extraRules: readonly PolicyRule[] = [],
+): Finding[] {
+  const exceptions = policy?.exceptions;
+  if (!exceptions?.length) return [];
+  const rules = [...(policy?.rules ?? []), ...extraRules];
+  return findings.filter((finding) => {
+    const exception = matchingPolicyException(
+      exceptions,
+      finding.detector,
+      finding.ruleId,
+      finding.location.path,
+      today,
+    );
+    return (
+      exception !== undefined && exception.expires >= today && rules.some((rule) => matchesRule(rule, finding, today))
+    );
+  });
+}
+
 function applyPolicy(
   result: ScanResult,
   policy: LifecyclePolicy | undefined,
   today: string,
-  lookahead?: number,
+  extraRules: readonly PolicyRule[],
   predictions: readonly RuntimePrediction[] = [],
 ): ScanResult {
-  if (policy === undefined && lookahead === undefined) return result;
-  const rules = [...(policy?.rules ?? [])];
-  if (lookahead !== undefined) rules.push({ id: "--lookahead", "days-left": lookahead });
+  if (policy === undefined && extraRules.length === 0) return result;
+  const rules = [...(policy?.rules ?? []), ...extraRules];
   const exceptions = policy?.exceptions ?? [];
   const violations = rules.flatMap((rule) => [
     ...result.findings.flatMap((finding) => policyViolation(rule, finding, exceptions, today)),
@@ -173,13 +209,13 @@ export async function applyRepositoryPolicy(
   result: ScanResult,
   policy: LifecyclePolicy | undefined,
   today: string,
-  lookahead?: number,
+  extraRules: readonly PolicyRule[] = [],
   repository?: { ignore?: readonly string[] | undefined },
 ): Promise<ScanResult> {
   const requiresEstimates = policy?.rules.some(
     (rule) => rule["minimum-prediction-confidence"] !== undefined && rule.severity === undefined,
   );
-  if (repository === undefined || !requiresEstimates) return applyPolicy(result, policy, today, lookahead);
+  if (repository === undefined || !requiresEstimates) return applyPolicy(result, policy, today, extraRules);
 
   const { repositoryPredictionEvidence } = await import("./predicted/forecast.js");
   const matches = (await repositoryPredictionEvidence(result.root, today)).filter((prediction) =>
@@ -193,7 +229,7 @@ export async function applyRepositoryPolicy(
       ]),
     ).values(),
   ].sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line || a.estimate.purl.localeCompare(b.estimate.purl));
-  return applyPolicy(result, policy, today, lookahead, unique);
+  return applyPolicy(result, policy, today, extraRules, unique);
 }
 
 export function policyViolationText(violation: PolicyViolation): string {

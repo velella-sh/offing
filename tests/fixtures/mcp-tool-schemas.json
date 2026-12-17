@@ -113,6 +113,62 @@
         "schemaVersion": {
           "const": "offing.scan.v1"
         },
+        "image": {
+          "type": "object",
+          "description": "Image input and the directly observed components checked against Ebb.",
+          "required": [
+            "target",
+            "components"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "purl",
+                  "version",
+                  "location",
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "os",
+                      "runtime",
+                      "package"
+                    ]
+                  },
+                  "purl": {
+                    "type": "string",
+                    "pattern": "^pkg:"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "location": {
+                    "$ref": "#/properties/findings/items/properties/location"
+                  },
+                  "status": {
+                    "enum": [
+                      "affected",
+                      "not-affected",
+                      "no-data"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
         "root": {
           "type": "string"
         },
@@ -5603,6 +5659,62 @@
         },
         "schemaVersion": {
           "const": "offing.scan.v1"
+        },
+        "image": {
+          "type": "object",
+          "description": "Image input and the directly observed components checked against Ebb.",
+          "required": [
+            "target",
+            "components"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "purl",
+                  "version",
+                  "location",
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "os",
+                      "runtime",
+                      "package"
+                    ]
+                  },
+                  "purl": {
+                    "type": "string",
+                    "pattern": "^pkg:"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "location": {
+                    "$ref": "#/properties/findings/items/properties/location"
+                  },
+                  "status": {
+                    "enum": [
+                      "affected",
+                      "not-affected",
+                      "no-data"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         },
         "root": {
           "type": "string"

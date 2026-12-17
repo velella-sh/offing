@@ -11,21 +11,16 @@
   "replacement": "tomasvotruba/type-coverage",
   "sources": [
     {
-      "title": "rector/type-perfect on Packagist",
-      "url": "https://packagist.org/packages/rector/type-perfect",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260808015514/https://packagist.org/packages/rector/type-perfect",
-      "archivedAt": "2026-08-08"
-    },
-    {
-      "title": "rector/type-perfect Composer metadata",
-      "url": "https://repo.packagist.org/p2/rector/type-perfect.json",
-      "accessedAt": "2026-12-06"
+      "title": "rector/type-perfect official Packagist package metadata",
+      "url": "https://packagist.org/packages/rector/type-perfect.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/b4c1f865d9990d3e6530aebbeff304daea2579a784b32ec577f1f3b14c158356.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

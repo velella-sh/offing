@@ -3,26 +3,23 @@
   "id": "npm.package.eslint-react.shared.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40eslint-react/shared",
-  "affectedVersions": "vers:npm/<1.0.0-0",
+  "affectedVersions": "vers:npm/0.9.0-beta.0|0.9.0-beta.1|0.9.0-beta.2|0.9.0-beta.3|0.9.0-beta.5|0.9.0|0.9.1-beta.0|0.9.1-beta.1|0.9.1-beta.2|0.9.1-beta.3|0.9.1|0.9.2-beta.0|0.9.2-beta.1|0.9.2-beta.2|0.9.2|0.9.3-beta.0|0.9.3-beta.1|0.9.3-beta.2|0.9.3-beta.4|0.9.3|0.9.4|0.9.5-beta.0|0.9.5-beta.1|0.9.5-beta.2|0.9.5-beta.3|0.9.5|0.9.6-beta.0|0.9.6-beta.1|0.9.6-beta.2|0.9.6-beta.3|0.9.6-beta.4|0.9.6-beta.5|0.9.6|0.9.7-beta.0|0.9.7-beta.1|0.9.7-beta.2|0.9.7|0.9.8-beta.0|0.9.8-beta.1|0.9.8-beta.2|0.9.8|0.10.0-beta.0|0.10.0|0.10.1-beta.0|0.10.1-beta.1|0.10.1|0.10.2-beta.0|0.10.2|0.10.3-beta.0|0.10.3|0.10.4-beta.0|0.10.4-beta.1|0.10.4|0.10.5-beta.0|0.10.5|0.10.6-beta.0|0.10.6|0.10.7|0.10.8|0.10.9|0.10.10-beta.0|0.10.10|0.10.11-beta.0|0.10.11-beta.1|0.10.11-beta.2|0.10.11|0.10.12-beta.0|0.10.12",
   "event": "deprecated",
   "severity": "medium",
   "title": "@eslint-react/shared majors 0 are deprecated",
   "summary": "0.x.x is no longer supported",
   "sources": [
     {
-      "title": "@eslint-react/shared on npm",
-      "url": "https://www.npmjs.com/package/@eslint-react/shared",
-      "accessedAt": "2026-12-06"
-    },
-    {
-      "title": "@eslint-react/shared registry metadata",
+      "title": "@eslint-react/shared official npm registry metadata",
       "url": "https://registry.npmjs.org/@eslint-react%2fshared",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0ff5b552058d05ccf40af53400bd0fb21038f174307e18e492cbd5820f895880.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

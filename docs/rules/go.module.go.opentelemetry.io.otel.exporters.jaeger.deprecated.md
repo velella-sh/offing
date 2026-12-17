@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated.html"
 image: "/assets/og/go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest go.opentelemetry.io/otel/exporters/jaeger module declares: "This modu
 | Date from the source | The source gives no day |
 | Replacement | go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp or go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated` |
 
 ## Sources
 
-- [go.opentelemetry.io/otel/exporters/jaeger v1.17.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod) (accessed 2026-12-05)
+- [go.opentelemetry.io/otel/exporters/jaeger v1.17.0 go.mod](https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.opentelemetry.io/otel/exporters/jaeger is deprecated — dates, impact, migration",
       "description": "The latest go.opentelemetry.io/otel/exporters/jaeger module declares: \"This module is no longer supported. OpenTelemetry dropped support for Jaeger exporter in July 2023.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

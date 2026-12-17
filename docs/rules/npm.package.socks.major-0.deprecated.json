@@ -3,30 +3,23 @@
   "id": "npm.package.socks.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/socks",
-  "affectedVersions": "vers:npm/<2.0.0-0",
+  "affectedVersions": "vers:npm/0.0.1|1.0.0|1.1.5|1.1.6|1.1.7|1.1.8|1.1.9|1.1.10",
   "event": "deprecated",
   "severity": "medium",
   "title": "socks majors 0–1 are deprecated",
   "summary": "If using 2.x branch, please upgrade to at least 2.1.6 to avoid a serious bug with socket data flow and an import issue introduced in 2.1.0",
   "sources": [
     {
-      "title": "socks on npm",
-      "url": "https://www.npmjs.com/package/socks",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250830074233/https://www.npmjs.com/package/socks",
-      "archivedAt": "2025-08-30"
-    },
-    {
-      "title": "socks registry metadata",
+      "title": "socks official npm registry metadata",
       "url": "https://registry.npmjs.org/socks",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260612054445/https://registry.npmjs.org/socks",
-      "archivedAt": "2026-06-12"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/bc985a4204ffbd0a1676b5e1dcfa2485899d553bdc528f5fa547e8879ebd955e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

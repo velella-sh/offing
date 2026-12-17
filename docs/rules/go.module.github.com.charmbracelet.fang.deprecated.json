@@ -13,14 +13,14 @@
     {
       "title": "github.com/charmbracelet/fang v1.0.1 go.mod",
       "url": "https://proxy.golang.org/github.com/charmbracelet/fang/@v/v1.0.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/fang/9fd61d2ad142910fe2aa06027e090d8df89527b9/go.mod",
       "archivedAt": "2026-11-30"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

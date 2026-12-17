@@ -12,14 +12,14 @@
     {
       "title": "github.com/MicahParks/keyfunc/v3 v3.9.2 go.mod",
       "url": "https://proxy.golang.org/github.com/!micah!parks/keyfunc/v3/@v/v3.9.2.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/MicahParks/keyfunc/23955c1115302a3dac32814c0611f6ac13ac63d2/go.mod",
       "archivedAt": "2026-11-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

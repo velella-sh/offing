@@ -11,6 +11,14 @@ const SARIF_LEVEL: Record<Severity, "error" | "warning" | "note"> = {
   info: "note",
 };
 
+const SECURITY_SEVERITY: Record<Severity, string> = {
+  critical: "9.0",
+  high: "7.0",
+  medium: "4.0",
+  low: "1.0",
+  info: "0.0",
+};
+
 /** Help for a rule in code scanning: what to move to, by when, how, and the evidence behind the claim. */
 function sarifHelp(finding: Finding): { text: string; markdown: string } {
   const text: string[] = [finding.title];
@@ -63,14 +71,18 @@ function sarifRules(findings: readonly Finding[], ruleIds: readonly string[]) {
         help: sarifHelp(finding),
         ...(finding.sources[0] ? { helpUri: finding.sources[0].url } : {}),
         defaultConfiguration: { level: SARIF_LEVEL[finding.severity] },
-        properties: { tags: ["lifecycle", finding.detector], offingLifecycle: lifecycleProperties(finding) },
+        properties: {
+          tags: ["lifecycle", finding.detector],
+          "security-severity": SECURITY_SEVERITY[finding.severity],
+          offingLifecycle: lifecycleProperties(finding),
+        },
       },
     ];
   });
 }
 
 /** One SARIF result for a finding. */
-function sarifResult(finding: Finding, ruleIds: readonly string[]) {
+function sarifResult(finding: Finding, ruleIds: readonly string[], justification: string | undefined) {
   return {
     ruleId: finding.ruleId,
     ruleIndex: ruleIds.indexOf(finding.ruleId),
@@ -88,7 +100,12 @@ function sarifResult(finding: Finding, ruleIds: readonly string[]) {
       },
     ],
     partialFingerprints: { "offingFindingId/v1": finding.id },
-    properties: { confidence: finding.confidence, offingLifecycle: lifecycleProperties(finding) },
+    ...(justification ? { suppressions: [{ kind: "external", status: "accepted", justification }] } : {}),
+    properties: {
+      confidence: finding.confidence,
+      "security-severity": SECURITY_SEVERITY[finding.severity],
+      offingLifecycle: lifecycleProperties(finding),
+    },
   };
 }
 
@@ -110,7 +127,13 @@ function reportProperties(result: ScanResult, options?: ReporterOptions) {
  * locations and Offing's own rule text are written; no source content is uploaded.
  */
 export function renderSarif(result: ScanResult, options?: ReporterOptions): string {
-  const findings = [...result.findings].sort(findingOrder);
+  const baseline = options?.sarifSuppressions?.baseline ?? [];
+  const policy = options?.sarifSuppressions?.policy ?? [];
+  const justifications = new Map([
+    ...policy.map(({ id }) => [id, "Offing policy exception"] as const),
+    ...baseline.map(({ id }) => [id, "Offing baseline"] as const),
+  ]);
+  const findings = [...result.findings, ...baseline].sort(findingOrder);
   const ruleIds = [...new Set(findings.map((finding) => finding.ruleId))].sort(compare);
   const rules = sarifRules(findings, ruleIds);
 
@@ -127,8 +150,9 @@ export function renderSarif(result: ScanResult, options?: ReporterOptions): stri
             rules,
           },
         },
-        ...(result.data || options?.predictions?.length ? { properties: reportProperties(result, options) } : {}),
-        results: findings.map((finding) => sarifResult(finding, ruleIds)),
+        automationDetails: { id: `${options?.sarifCategory ?? "offing"}/` },
+        properties: { offingSarifProfile: "offing.sarif.v1", ...reportProperties(result, options) },
+        results: findings.map((finding) => sarifResult(finding, ruleIds, justifications.get(finding.id))),
       },
     ],
   };

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.supertest.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.supertest.major-0.deprecated.html"
 image: "/assets/og/npm.package.supertest.major-0.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.supertest.major-0.deprecated.json"
 ---
 
 # supertest majors 0–6 are deprecated
 
-**Deprecated.** The source gives no day. Source: [supertest on npm](https://www.npmjs.com/package/supertest).
+**Deprecated.** The source gives no day. Source: [supertest official npm registry metadata](https://registry.npmjs.org/supertest).
 
 Check a version:
 
@@ -30,17 +30,16 @@ Please upgrade to supertest v7.1.3+, see release notes at https://github.com/for
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/supertest` |
-| Affected versions | `vers:npm/<7.0.0-0` |
+| Affected versions | `vers:npm/0.0.1\|0.1.0\|0.1.1\|0.1.2\|0.2.0\|0.3.0\|0.3.1\|0.4.0\|0.4.1\|0.4.2\|0.5.0\|0.5.1\|0.6.0\|0.6.1\|0.7.0\|0.7.1\|0.8.0\|0.8.1\|0.8.2\|0.8.3\|0.9.0\|0.9.1\|0.9.2\|0.10.0\|0.11.0\|0.12.0\|0.12.1\|0.13.0\|0.14.0\|0.15.0\|1.0.0\|1.0.1\|1.1.0\|1.2.0\|2.0.0\|2.0.1\|3.0.0\|3.1.0\|3.2.0\|3.3.0\|3.4.0\|3.4.1\|3.4.2\|4.0.0\|4.0.1\|4.0.2\|5.0.0-0\|5.0.0-1\|5.0.0\|6.0.0\|6.0.1\|6.1.0\|6.1.1\|6.1.2\|6.1.3\|6.1.4\|6.1.5\|6.1.6\|6.2.0\|6.2.1\|6.2.2\|6.2.3\|6.2.4\|6.3.0\|6.3.1\|6.3.2\|6.3.3\|6.3.4` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.supertest.major-0.deprecated` |
 
 ## Sources
 
-- [supertest on npm](https://www.npmjs.com/package/supertest) (accessed 2026-12-06)
-- [supertest registry metadata](https://registry.npmjs.org/supertest) (accessed 2026-12-06)
+- [supertest official npm registry metadata](https://registry.npmjs.org/supertest) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "supertest majors 0–6 are deprecated — dates, impact, migration",
       "description": "Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "supertest on npm",
-          "url": "https://www.npmjs.com/package/supertest"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "supertest registry metadata",
+          "name": "supertest official npm registry metadata",
           "url": "https://registry.npmjs.org/supertest"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/supertest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/\u003c7.0.0-0. Source: supertest on npm (https://www.npmjs.com/package/supertest)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.0.1|0.1.0|0.1.1|0.1.2|0.2.0|0.3.0|0.3.1|0.4.0|0.4.1|0.4.2|0.5.0|0.5.1|0.6.0|0.6.1|0.7.0|0.7.1|0.8.0|0.8.1|0.8.2|0.8.3|0.9.0|0.9.1|0.9.2|0.10.0|0.11.0|0.12.0|0.12.1|0.13.0|0.14.0|0.15.0|1.0.0|1.0.1|1.1.0|1.2.0|2.0.0|2.0.1|3.0.0|3.1.0|3.2.0|3.3.0|3.4.0|3.4.1|3.4.2|4.0.0|4.0.1|4.0.2|5.0.0-0|5.0.0-1|5.0.0|6.0.0|6.0.1|6.1.0|6.1.1|6.1.2|6.1.3|6.1.4|6.1.5|6.1.6|6.2.0|6.2.1|6.2.2|6.2.3|6.2.4|6.3.0|6.3.1|6.3.2|6.3.3|6.3.4. Source: supertest official npm registry metadata (https://registry.npmjs.org/supertest)."
           }
         },
         {

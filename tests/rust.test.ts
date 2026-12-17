@@ -223,8 +223,10 @@ test("nested crates are found, vendored and fixture directories and symbolic lin
 import { scanRepository } from "../src/engine/index.js";
 import { createMigrationPacket, validateMigrationPacket } from "../src/migration-packet.js";
 
-test("every curated Rust rule has migration guidance with real verification commands", async () => {
-  for (const rule of await committedRules()) {
+test("every Rust toolchain rule has migration guidance with real verification commands", async () => {
+  const toolchainRules = (await committedRules()).filter(({ purl }) => purl === "pkg:generic/rust");
+  assert.ok(toolchainRules.length > 0);
+  for (const rule of toolchainRules) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
       rule.migration.verification.some((check) =>

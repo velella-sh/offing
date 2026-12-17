@@ -14,22 +14,22 @@
     {
       "title": "App Engine standard environment runtime support schedule",
       "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-11",
       "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
       "archivedAt": "2025-10-13"
     },
     {
       "title": "App Engine Python 3.7 end-of-support announcement",
       "url": "https://docs.cloud.google.com/appengine/docs/standard/python3/release-notes",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260812093346/https://docs.cloud.google.com/appengine/docs/standard/python3/release-notes",
-      "archivedAt": "2026-08-12"
+      "accessedAt": "2026-12-11",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/0b45c17c3e90f1c6390bf046a0dfcd9db2ef2ab6265dc9e08629f7497c304305.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-30",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-11",
+    "reviewer": "ebb-gates@9"
   },
   "migration": {
     "constraints": [

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.sqlitepclraw-lib-e-sqlite3.2e7145a7e3bb.deprecated-2-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sqlitepclraw-lib-e-sqlite3.2e7145a7e3bb.deprecated-2-0-0.html"
 image: "/assets/og/dotnet.package.sqlitepclraw-lib-e-sqlite3.2e7145a7e3bb.deprecated-2-0-0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.sqlitepclraw-lib-e-sqlite3.2e7145a7e3bb.deprecated-2-0-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 19 listed stable version(s) of SQLitePCLRaw.lib.e_sqlite3 as depreca
 | Date from the source | The source gives no day |
 | Replacement | SourceGear.sqlite3 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.sqlitepclraw-lib-e-sqlite3.2e7145a7e3bb.deprecated-2-0-0` |
 
 ## Sources
 
-- [SQLitePCLRaw.lib.e_sqlite3 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sqlitepclraw.lib.e_sqlite3/index.json) (accessed 2026-12-05)
+- [SQLitePCLRaw.lib.e_sqlite3 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sqlitepclraw.lib.e_sqlite3/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "SQLitePCLRaw.lib.e_sqlite3 is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 19 listed stable version(s) of SQLitePCLRaw.lib.e_sqlite3 as deprecated (reasons: Legacy). The publisher's message: \"The ID of this package has changed to SourceGear.sqlite3.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

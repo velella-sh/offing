@@ -3,28 +3,23 @@
   "id": "npm.package.otplib.major-0.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/otplib",
-  "affectedVersions": "vers:npm/<11.0.0-0",
+  "affectedVersions": "vers:npm/0.0.3|1.0.0|1.1.0|1.1.1|1.1.2|2.0.0|3.0.0|3.0.1|4.0.1|4.0.2|4.0.3|4.0.4|4.0.5|4.0.6|5.0.0|5.1.0|5.1.1|6.0.0|6.0.1|6.0.2|6.0.3|7.0.0-0|7.0.0-1|7.0.0|7.1.0|8.0.0-1|8.0.0|8.0.1|9.0.0-0|9.0.0|10.0.0-0|10.0.0-1|10.0.0-2|10.0.0-3|10.0.0-4|10.0.0-6|10.0.0-7|10.0.0|10.0.1|10.1.0-0|10.2.0-0|10.2.2|10.2.3-1|10.2.3",
   "event": "deprecated",
   "severity": "medium",
   "title": "otplib majors 0–10 are deprecated",
   "summary": "This version is no longer supported. Please upgrade to the latest version of otplib",
   "sources": [
     {
-      "title": "otplib on npm",
-      "url": "https://www.npmjs.com/package/otplib",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250801170951/https://www.npmjs.com/package/otplib",
-      "archivedAt": "2025-08-01"
-    },
-    {
-      "title": "otplib registry metadata",
+      "title": "otplib official npm registry metadata",
       "url": "https://registry.npmjs.org/otplib",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0cd9cd22d63efcfe7db929cdeb175ff946483d730c4d485d3ebaf69b5249ce48.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

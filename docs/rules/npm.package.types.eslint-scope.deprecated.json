@@ -11,23 +11,16 @@
   "replacement": "eslint-scope",
   "sources": [
     {
-      "title": "@types/eslint-scope on npm",
-      "url": "https://www.npmjs.com/package/@types/eslint-scope",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260424042609/https://www.npmjs.com/package/@types/eslint-scope",
-      "archivedAt": "2026-04-24"
-    },
-    {
-      "title": "@types/eslint-scope registry metadata",
+      "title": "@types/eslint-scope official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2feslint-scope",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260107053917/https://registry.npmjs.org/@types%2feslint-scope",
-      "archivedAt": "2026-01-07"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fc86e8daa56711aa559f32742e9c0a1c618a40d2948b20d4151a9185797d90fd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -10,23 +10,16 @@
   "summary": "Packagist marks beluga-php/docker-php as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "beluga-php/docker-php on Packagist",
-      "url": "https://packagist.org/packages/beluga-php/docker-php",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260617162556/https://packagist.org/packages/beluga-php/docker-php",
-      "archivedAt": "2026-06-17"
-    },
-    {
-      "title": "beluga-php/docker-php Composer metadata",
-      "url": "https://repo.packagist.org/p2/beluga-php/docker-php.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205233904/https://repo.packagist.org/p2/beluga-php/docker-php.json",
-      "archivedAt": "2026-12-05"
+      "title": "beluga-php/docker-php official Packagist package metadata",
+      "url": "https://packagist.org/packages/beluga-php/docker-php.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6e858373ab037acd6bf2c57f3af4f36072bc0018ebc192fc5561c7df16f4802f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -11,23 +11,16 @@
   "replacement": "litesaml/lightsaml",
   "sources": [
     {
-      "title": "lightsaml/lightsaml on Packagist",
-      "url": "https://packagist.org/packages/lightsaml/lightsaml",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206004504/https://packagist.org/packages/lightsaml/lightsaml",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "lightsaml/lightsaml Composer metadata",
-      "url": "https://repo.packagist.org/p2/lightsaml/lightsaml.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206004527/https://repo.packagist.org/p2/lightsaml/lightsaml.json",
-      "archivedAt": "2026-12-06"
+      "title": "lightsaml/lightsaml official Packagist package metadata",
+      "url": "https://packagist.org/packages/lightsaml/lightsaml.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/33f7c9255d49d9c17ccdf281f19b7f0ee8b02ec11f69ce7fe3aa3472a850cc35.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

@@ -11,15 +11,15 @@
   "sources": [
     {
       "title": "NuGet.Versioning NuGet registration page",
-      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.3-rc.1.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.versioning.json"
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.0.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/d60347f12d8c5af03c42c31ccb5c8c3faa8de535cf9fd336419fc4848e69a2d5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

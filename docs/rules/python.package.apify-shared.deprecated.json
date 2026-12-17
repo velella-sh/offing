@@ -12,14 +12,14 @@
     {
       "title": "apify-shared latest release metadata",
       "url": "https://pypi.org/pypi/apify-shared/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260702202543/https://pypi.org/pypi/apify-shared/json",
-      "archivedAt": "2026-07-02"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/facdf94e61bee777fb820212f4dcb404a687222733acc118fc013c6b9fee3776.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

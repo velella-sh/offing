@@ -12,14 +12,14 @@
     {
       "title": "github.com/pion/dtls/v3 v3.1.16 go.mod",
       "url": "https://proxy.golang.org/github.com/pion/dtls/v3/@v/v3.1.16.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/pion/dtls/83eed8638b5bd09fb566dd7c7b6c81fe06410713/go.mod",
       "archivedAt": "2026-11-14"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

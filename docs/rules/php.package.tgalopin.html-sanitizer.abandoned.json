@@ -11,21 +11,16 @@
   "replacement": "symfony/html-sanitizer",
   "sources": [
     {
-      "title": "tgalopin/html-sanitizer on Packagist",
-      "url": "https://packagist.org/packages/tgalopin/html-sanitizer",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260813220744/https://packagist.org/packages/tgalopin/html-sanitizer",
-      "archivedAt": "2026-08-13"
-    },
-    {
-      "title": "tgalopin/html-sanitizer Composer metadata",
-      "url": "https://repo.packagist.org/p2/tgalopin/html-sanitizer.json",
-      "accessedAt": "2026-12-06"
+      "title": "tgalopin/html-sanitizer official Packagist package metadata",
+      "url": "https://packagist.org/packages/tgalopin/html-sanitizer.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fb3d48ea441a088e1f7f3eb0ddbefb95f4caf096ea82526fe02a9dd6109e2b9f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

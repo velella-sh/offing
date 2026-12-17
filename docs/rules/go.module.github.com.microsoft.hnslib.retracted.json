@@ -12,14 +12,14 @@
     {
       "title": "github.com/Microsoft/hnslib v0.1.3 go.mod",
       "url": "https://proxy.golang.org/github.com/!microsoft/hnslib/@v/v0.1.3.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/Microsoft/hnslib/e115dd146a54d9478263f9a41388fd71c4fedc61/go.mod",
       "archivedAt": "2026-03-13"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

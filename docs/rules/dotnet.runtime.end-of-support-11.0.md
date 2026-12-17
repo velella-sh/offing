@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/dotnet.runtime.end-of-support-11.0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.runtime.end-of-support-11.0.html"
 image: "/assets/og/dotnet.runtime.end-of-support-11.0.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.runtime.end-of-support-11.0.json"
 ---
 
 # .NET 11 reaches end of support on 2028-11-14
 
-**Scheduled end of life** as of 2028-11-14. Replacement: .NET 10 (LTS), or the newest supported LTS release. Source: [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
+**Scheduled end of life** as of 2028-11-14. Source: [Microsoft .NET release metadata](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json).
 
 Check a version:
 
@@ -32,16 +32,15 @@ offing check pkg:generic/dotnet
 | Component | `pkg:generic/dotnet` |
 | Affected versions | `vers:semver/>=11.0.0\|<11.1.0` |
 | Date from the source | 2028-11-14 |
-| Replacement | .NET 10 (LTS), or the newest supported LTS release |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-12-06 by unreviewed |
-| Review due | 2027-03-06 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.runtime.end-of-support-11.0` |
 
 ## Sources
 
-- [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) (accessed 2026-12-06)
-- [.NET Core releases index](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json) (accessed 2026-12-06)
+- [Microsoft .NET release metadata](https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json) (accessed 2026-12-09)
+- [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) (accessed 2026-12-09)
 
 ## Migration
 
@@ -111,7 +110,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": ".NET 11 reaches end of support on 2028-11-14 — dates, impact, migration",
       "description": ".NET 11 (Standard Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "scheduled-end-of-life",
         "dotnet",
@@ -125,13 +124,13 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": ".NET and .NET Core official support policy",
-          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+          "name": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json"
         },
         {
           "@type": "CreativeWork",
-          "name": ".NET Core releases index",
-          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json"
+          "name": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",
@@ -151,15 +150,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/dotnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2028-11-14. Affected versions: vers:semver/>=11.0.0|\u003c11.1.0. Source: .NET and .NET Core official support policy (https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What replaces pkg:generic/dotnet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": ".NET 10 (LTS), or the newest supported LTS release"
+            "text": "Scheduled end of life as of 2028-11-14. Affected versions: vers:semver/>=11.0.0|\u003c11.1.0. Source: Microsoft .NET release metadata (https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json)."
           }
         },
         {

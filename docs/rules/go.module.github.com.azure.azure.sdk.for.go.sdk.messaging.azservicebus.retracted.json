@@ -12,14 +12,14 @@
     {
       "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus v1.11.0 go.mod",
       "url": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azservicebus/@v/v1.11.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-go/7792debc7e87e22baca89191fde85d1f334fb532/sdk/messaging/azservicebus/go.mod",
       "archivedAt": "2026-10-07"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

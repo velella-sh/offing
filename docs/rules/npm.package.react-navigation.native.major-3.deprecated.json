@@ -3,28 +3,23 @@
   "id": "npm.package.react-navigation.native.major-3.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40react-navigation/native",
-  "affectedVersions": "vers:npm/>=3.0.0|<4.0.0-0",
+  "affectedVersions": "vers:npm/3.0.0|3.0.1|3.0.2|3.0.3|3.1.0|3.1.1|3.1.3|3.1.4|3.1.5|3.2.0|3.3.0|3.4.0|3.4.1|3.4.2|3.5.0|3.6.0-alpha.0|3.6.0-alpha.1|3.6.0-alpha.2|3.6.0-alpha.3|3.6.0-alpha.4|3.6.0-alpha.5|3.6.0-alpha.6|3.6.0|3.6.1|3.6.2|3.6.3|3.6.4|3.6.5|3.7.0|3.7.1|3.7.2|3.7.3|3.7.4|3.7.5|3.7.6|3.7.7|3.7.8|3.7.9|3.7.10|3.7.11|3.7.12|3.7.13|3.8.0|3.8.1|3.8.2|3.8.3|3.8.4",
   "event": "deprecated",
   "severity": "medium",
   "title": "@react-navigation/native majors 3 are deprecated",
   "summary": "This version is no longer supported",
   "sources": [
     {
-      "title": "@react-navigation/native on npm",
-      "url": "https://www.npmjs.com/package/@react-navigation/native",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423214550/https://www.npmjs.com/package/@react-navigation/native",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@react-navigation/native registry metadata",
+      "title": "@react-navigation/native official npm registry metadata",
       "url": "https://registry.npmjs.org/@react-navigation%2fnative",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/1b7a0ce2bea52b1d77a3ba7933a19dae99bc9c35587cf6b2ae41daae1790cfd6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

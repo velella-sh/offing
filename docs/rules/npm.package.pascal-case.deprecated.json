@@ -10,23 +10,16 @@
   "summary": "Use `change-case`",
   "sources": [
     {
-      "title": "pascal-case on npm",
-      "url": "https://www.npmjs.com/package/pascal-case",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250814215009/https://www.npmjs.com/package/pascal-case",
-      "archivedAt": "2025-08-14"
-    },
-    {
-      "title": "pascal-case registry metadata",
+      "title": "pascal-case official npm registry metadata",
       "url": "https://registry.npmjs.org/pascal-case",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260716173724/https://registry.npmjs.org/pascal-case",
-      "archivedAt": "2026-07-16"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/033c8c934f443bf0bdd814fdece806a67e756d9833db0fc68ccd53c53506de3b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

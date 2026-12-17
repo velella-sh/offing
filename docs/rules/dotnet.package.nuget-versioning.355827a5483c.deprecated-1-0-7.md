@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7.html"
 image: "/assets/og/dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7.json"
 ---
 
@@ -33,14 +33,14 @@ NuGet marks 15 listed stable version(s) of NuGet.Versioning as deprecated (reaso
 | Affected versions | `vers:nuget/>=1.0.7\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-versioning.355827a5483c.deprecated-1-0-7` |
 
 ## Sources
 
-- [NuGet.Versioning NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/0.1.0-alpha/4.8.0-rtm.5362.json) (accessed 2026-12-05)
-- [NuGet.Versioning NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.3-rc.1.json) (accessed 2026-12-05)
+- [NuGet.Versioning NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/0.1.0-alpha/4.8.0-rtm.5362.json) (accessed 2026-12-09)
+- [NuGet.Versioning NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.0.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "NuGet.Versioning is deprecated on NuGet (>=1.0.7|\u003c=4.9.6%2Ba32bce39889f724fbd11cf… 61dab464 — dates, impact, migration",
       "description": "NuGet marks 15 listed stable version(s) of NuGet.Versioning as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",
@@ -100,7 +100,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "NuGet.Versioning NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.3-rc.1.json"
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.0.json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/dotnet.json",

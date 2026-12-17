@@ -10,23 +10,16 @@
   "summary": "Packagist marks laravel/vet as abandoned and no longer maintained.",
   "sources": [
     {
-      "title": "laravel/vet on Packagist",
-      "url": "https://packagist.org/packages/laravel/vet",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206004010/https://packagist.org/packages/laravel/vet",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "laravel/vet Composer metadata",
-      "url": "https://repo.packagist.org/p2/laravel/vet.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206003949/https://repo.packagist.org/p2/laravel/vet.json",
-      "archivedAt": "2026-12-06"
+      "title": "laravel/vet official Packagist package metadata",
+      "url": "https://packagist.org/packages/laravel/vet.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/00f6300b1ad1855b10fff9fd6ea8bef4f4639f277da892de6d01e19f0a7dfdc5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

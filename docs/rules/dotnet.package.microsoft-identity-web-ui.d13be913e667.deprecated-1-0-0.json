@@ -13,21 +13,21 @@
     {
       "title": "Microsoft.Identity.Web.UI NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/0.1.0-preview/1.25.6.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4192b1412015355de334d06554eef56d7f73b439a389793fa0a57dcf068196c3.snapshot"
     },
     {
       "title": "Microsoft.Identity.Web.UI NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/1.25.7/3.6.0.json",
-      "accessedAt": "2026-12-05",
-      "archivedAt": "2026-12-05",
-      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/eede0b7ac104b8f589bd90a468b9691851748a5296af2ff859533d413df6d371.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

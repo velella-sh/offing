@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-2.0.0.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-2.0.0.html"
 image: "/assets/og/ruby.runtime.eol-2.0.0.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/ruby.runtime.eol-2.0.0.json"
 ---
 
@@ -34,14 +34,14 @@ The Ruby maintenance branches page marks Ruby 2.0.0 as eol: normal maintenance e
 | Date from the source | 2016-02-24 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-12-05 by codex-agent |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@12 |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-2.0.0` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-05)
-- [Ruby core notice for Ruby 2.0.0 end of support](https://www.ruby-lang.org/en/news/2016/02/24/support-plan-of-ruby-2-0-0-and-2-1/) (accessed 2026-12-05)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-12)
+- [Ruby core notice for Ruby 2.0.0 end of support](https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/en/news/_posts/2016-02-24-support-plan-of-ruby-2-0-0-and-2-1.md) (accessed 2026-12-12)
 
 ## Migration
 
@@ -108,7 +108,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 2.0.0 is end-of-life — dates, impact, migration",
       "description": "The Ruby maintenance branches page marks Ruby 2.0.0 as eol: normal maintenance ended on 2016-02-24 and the branch reached end-of-life on 2016-02-24.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-12",
       "keywords": [
         "end-of-life",
         "ruby",
@@ -128,7 +128,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         {
           "@type": "CreativeWork",
           "name": "Ruby core notice for Ruby 2.0.0 end of support",
-          "url": "https://www.ruby-lang.org/en/news/2016/02/24/support-plan-of-ruby-2-0-0-and-2-1/"
+          "url": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/en/news/_posts/2016-02-24-support-plan-of-ruby-2-0-0-and-2-1.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ruby.json",

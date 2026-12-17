@@ -11,23 +11,16 @@
   "replacement": "symfony/filesystem",
   "sources": [
     {
-      "title": "webmozart/path-util on Packagist",
-      "url": "https://packagist.org/packages/webmozart/path-util",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260712025643/https://packagist.org/packages/webmozart/path-util",
-      "archivedAt": "2026-07-12"
-    },
-    {
-      "title": "webmozart/path-util Composer metadata",
-      "url": "https://repo.packagist.org/p2/webmozart/path-util.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261018060721/https://repo.packagist.org/p2/webmozart/path-util.json",
-      "archivedAt": "2026-10-18"
+      "title": "webmozart/path-util official Packagist package metadata",
+      "url": "https://packagist.org/packages/webmozart/path-util.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/1708780e0cd0f1190673f25bc593b298b3a222e850173392797d56dd3c78f5ef.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

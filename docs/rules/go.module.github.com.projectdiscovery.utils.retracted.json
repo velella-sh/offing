@@ -12,14 +12,14 @@
     {
       "title": "github.com/projectdiscovery/utils v0.11.17 go.mod",
       "url": "https://proxy.golang.org/github.com/projectdiscovery/utils/@v/v0.11.17.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/projectdiscovery/utils/d65c7d3637d246a7711feb54e7d03069e82c40bd/go.mod",
       "archivedAt": "2026-11-23"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -3,30 +3,23 @@
   "id": "npm.package.mqtt-packet.major-1.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/mqtt-packet",
-  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "affectedVersions": "vers:npm/1.0.0|1.0.1|1.0.2|1.0.3|2.0.0|2.0.1",
   "event": "deprecated",
   "severity": "medium",
   "title": "mqtt-packet majors 1–2 are deprecated",
   "summary": "critical bug fixed in version 3.4.6",
   "sources": [
     {
-      "title": "mqtt-packet on npm",
-      "url": "https://www.npmjs.com/package/mqtt-packet",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250907205450/https://www.npmjs.com/package/mqtt-packet",
-      "archivedAt": "2025-09-07"
-    },
-    {
-      "title": "mqtt-packet registry metadata",
+      "title": "mqtt-packet official npm registry metadata",
       "url": "https://registry.npmjs.org/mqtt-packet",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20240121072809/https://registry.npmjs.org/mqtt-packet",
-      "archivedAt": "2024-01-21"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/da1ca0f5463ad118d1e00c9d166dc6ed6f0e643342c521325425c438dd1dcefb.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

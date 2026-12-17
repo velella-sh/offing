@@ -3,30 +3,23 @@
   "id": "npm.package.please-upgrade-node.major-1.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/please-upgrade-node",
-  "affectedVersions": "vers:npm/>=1.0.0|<3.0.0-0",
+  "affectedVersions": "vers:npm/1.0.0|1.0.1|2.0.0",
   "event": "deprecated",
   "severity": "medium",
   "title": "please-upgrade-node majors 1–2 are deprecated",
   "summary": "critical bug with Node 10+ fixed in v3.0.2, please upgrade",
   "sources": [
     {
-      "title": "please-upgrade-node on npm",
-      "url": "https://www.npmjs.com/package/please-upgrade-node",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250704015732/https://www.npmjs.com/package/please-upgrade-node",
-      "archivedAt": "2025-07-04"
-    },
-    {
-      "title": "please-upgrade-node registry metadata",
+      "title": "please-upgrade-node official npm registry metadata",
       "url": "https://registry.npmjs.org/please-upgrade-node",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230401061826/https://registry.npmjs.org/please-upgrade-node",
-      "archivedAt": "2023-04-01"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/565e0fa5ab8068ba84c1fe964d73148d2a169494341fbfc1c2844b48bc362e64.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

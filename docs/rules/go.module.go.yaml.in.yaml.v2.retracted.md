@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.yaml.in.yaml.v2.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.yaml.in.yaml.v2.retracted.html"
 image: "/assets/og/go.module.go.yaml.in.yaml.v2.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.yaml.in.yaml.v2.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v2.0.0 through v2.4.0: these tags come from gopkg.in/yaml.v2 they cannot be inst
 | Affected versions | `vers:golang/>=v2.0.0\|<=v2.4.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.yaml.in.yaml.v2.retracted` |
 
 ## Sources
 
-- [go.yaml.in/yaml/v2 v2.4.5 go.mod](https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod) (accessed 2026-12-05)
+- [go.yaml.in/yaml/v2 v2.4.5 go.mod](https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.yaml.in/yaml/v2 versions retracted by its author — dates, impact, migration",
       "description": "v2.0.0 through v2.4.0: these tags come from gopkg.in/yaml.v2 they cannot be installed from go.yaml.in/yaml/v2 as it doesn't match so they are invalid and are retracted.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

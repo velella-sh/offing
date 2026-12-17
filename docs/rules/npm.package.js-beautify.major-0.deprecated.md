@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.js-beautify.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.js-beautify.major-0.deprecated.html"
 image: "/assets/og/npm.package.js-beautify.major-0.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.js-beautify.major-0.deprecated.json"
 ---
 
 # js-beautify majors 0 are deprecated
 
-**Deprecated.** The source gives no day. Source: [js-beautify on npm](https://www.npmjs.com/package/js-beautify).
+**Deprecated.** The source gives no day. Source: [js-beautify official npm registry metadata](https://registry.npmjs.org/js-beautify).
 
 Check a version:
 
@@ -30,17 +30,16 @@ major indenting and html bug fixes in 1.4.0.
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/js-beautify` |
-| Affected versions | `vers:npm/<1.0.0-0` |
+| Affected versions | `vers:npm/0.1.8\|0.2.0\|0.2.1\|0.2.2\|0.2.3\|0.2.4\|0.3.0\|0.3.1\|0.3.2\|0.3.3\|0.3.4\|0.3.5\|0.3.6\|0.3.7\|0.3.8\|0.3.9\|0.4.0\|0.4.1\|0.4.2` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.js-beautify.major-0.deprecated` |
 
 ## Sources
 
-- [js-beautify on npm](https://www.npmjs.com/package/js-beautify) (accessed 2026-12-06)
-- [js-beautify registry metadata](https://registry.npmjs.org/js-beautify) (accessed 2026-12-06)
+- [js-beautify official npm registry metadata](https://registry.npmjs.org/js-beautify) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "js-beautify majors 0 are deprecated — dates, impact, migration",
       "description": "major indenting and html bug fixes in 1.4.0.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "js-beautify on npm",
-          "url": "https://www.npmjs.com/package/js-beautify"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "js-beautify registry metadata",
+          "name": "js-beautify official npm registry metadata",
           "url": "https://registry.npmjs.org/js-beautify"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/js-beautify?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/\u003c1.0.0-0. Source: js-beautify on npm (https://www.npmjs.com/package/js-beautify)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.1.8|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.3.7|0.3.8|0.3.9|0.4.0|0.4.1|0.4.2. Source: js-beautify official npm registry metadata (https://registry.npmjs.org/js-beautify)."
           }
         },
         {

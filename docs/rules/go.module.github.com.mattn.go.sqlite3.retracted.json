@@ -12,14 +12,14 @@
     {
       "title": "github.com/mattn/go-sqlite3 v1.14.53 go.mod",
       "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/mattn/go-sqlite3/93c7e0a2ec6762a38ab371755d49a2b3f4a12e67/go.mod",
       "archivedAt": "2026-11-05"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

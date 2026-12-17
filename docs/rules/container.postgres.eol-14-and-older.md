@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/container.postgres.eol-14-and-older.html"
 canonical_url: "https://velella.sh/offing/rules/container.postgres.eol-14-and-older.html"
 image: "/assets/og/container.postgres.eol-14-and-older.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/container.postgres.eol-14-and-older.json"
 ---
 
 # PostgreSQL image release line 14 reaches end-of-life on 2026-11-12
 
-**Scheduled end of life** as of 2026-11-12. Replacement: A postgres image on a later supported major version (the upgrade needs a dump/restore or pg_upgrade). Source: [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/).
+**End of life** as of 2026-11-12. Replacement: A postgres image on a later supported major version (the upgrade needs a dump/restore or pg_upgrade). Source: [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/).
 
 Check a version:
 
@@ -26,7 +26,7 @@ The PostgreSQL 14 release line is scheduled to stop receiving fixes from the ven
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | End of life |
 | Severity | low |
 | Ecosystem | `container` |
 | Component | `pkg:docker/library/postgres` |
@@ -34,14 +34,14 @@ The PostgreSQL 14 release line is scheduled to stop receiving fixes from the ven
 | Date from the source | 2026-11-12 |
 | Replacement | A postgres image on a later supported major version (the upgrade needs a dump/restore or pg_upgrade) |
 | Evidence last seen | 2026-10-24 |
-| Reviewed | 2026-11-28 by codex-agent, drafted by the `endoflife-date` importer |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@4, drafted by the `endoflife-date` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `container.postgres.eol-14-and-older` |
 
 ## Sources
 
-- [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/) (accessed 2026-11-28)
-- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-11-28)
+- [PostgreSQL release policy (vendor)](https://www.postgresql.org/support/versioning/) (accessed 2026-12-09)
+- [Docker Official Image tags for PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) (accessed 2026-12-09)
 
 ## Migration
 
@@ -103,9 +103,9 @@ This page is generated from [`registry/container.json`](https://github.com/velel
       "headline": "PostgreSQL image release line 14 reaches end-of-life on 2026-11-12 — dates, impact, migration",
       "description": "The PostgreSQL 14 release line is scheduled to stop receiving fixes from the vendor on 2026-11-12.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-life",
         "container",
         "low"
       ],
@@ -143,7 +143,7 @@ This page is generated from [`registry/container.json`](https://github.com/velel
           "name": "What is the lifecycle status of pkg:docker/library/postgres?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-12. Affected versions: vers:semver/>=14.0.0|\u003c15.0.0. Source: PostgreSQL release policy (vendor) (https://www.postgresql.org/support/versioning/)."
+            "text": "End of life as of 2026-11-12. Affected versions: vers:semver/>=14.0.0|\u003c15.0.0. Source: PostgreSQL release policy (vendor) (https://www.postgresql.org/support/versioning/)."
           }
         },
         {

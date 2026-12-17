@@ -11,23 +11,16 @@
   "replacement": "symfony/var-exporter",
   "sources": [
     {
-      "title": "dragon-code/pretty-array on Packagist",
-      "url": "https://packagist.org/packages/dragon-code/pretty-array",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260615113253/https://packagist.org/packages/dragon-code/pretty-array",
-      "archivedAt": "2026-06-15"
-    },
-    {
-      "title": "dragon-code/pretty-array Composer metadata",
-      "url": "https://repo.packagist.org/p2/dragon-code/pretty-array.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261205235405/https://repo.packagist.org/p2/dragon-code/pretty-array.json",
-      "archivedAt": "2026-12-05"
+      "title": "dragon-code/pretty-array official Packagist package metadata",
+      "url": "https://packagist.org/packages/dragon-code/pretty-array.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/df6636a3d2856bafb8ce8a78644773aa80ffb7b9f09a190425e19d57844b9272.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

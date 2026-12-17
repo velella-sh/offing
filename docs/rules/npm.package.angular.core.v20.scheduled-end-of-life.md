@@ -1,18 +1,18 @@
 ---
-title: "@angular/core v20 reaches end of life on 2026-11-28 — dates, impact, migration"
-description: "Angular's release schedule lists v20 as LTS with \"LTS ends 2026-11-28\". LTS receives only critical fixes and security patches until that date."
+title: "Angular 20 long-term support ended on 2026-11-28 — dates, impact, migration"
+description: "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases."
 layout: doc
 permalink: "/rules/npm.package.angular.core.v20.scheduled-end-of-life.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.angular.core.v20.scheduled-end-of-life.html"
 image: "/assets/og/npm.package.angular.core.v20.scheduled-end-of-life.svg"
-review_date: "2026-11-28"
-last_modified_at: "2026-11-28"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.angular.core.v20.scheduled-end-of-life.json"
 ---
 
-# @angular/core v20 reaches end of life on 2026-11-28
+# Angular 20 long-term support ended on 2026-11-28
 
-**Scheduled end of life** as of 2026-11-28. Replacement: @angular/core@22. Source: [Angular release and support schedule](https://angular.dev/reference/releases).
+**End of support** as of 2026-11-28. Replacement: @angular/core@22. Source: [Angular v21 release policy and historical Angular v20 schedule](https://v21.angular.dev/reference/releases).
 
 Check a version:
 
@@ -20,13 +20,13 @@ Check a version:
 offing check pkg:npm/%40angular/core
 ```
 
-Angular's release schedule lists v20 as LTS with "LTS ends 2026-11-28". LTS receives only critical fixes and security patches until that date.
+Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.
 
 [Look up another package or runtime](../lookup/)
 
 | | |
 | --- | --- |
-| Status | Scheduled end of life |
+| Status | End of support |
 | Severity | low |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/%40angular/core` |
@@ -35,15 +35,16 @@ Angular's release schedule lists v20 as LTS with "LTS ends 2026-11-28". LTS rece
 | Replacement | @angular/core@22 |
 | Replacement requires | Node.js 22.22.3 or newer |
 | Evidence last seen | 2026-10-21 |
-| Reviewed | 2026-11-28 by codex-agent |
-| Review due | 2027-11-28 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.angular.core.v20.scheduled-end-of-life` |
 
 ## Sources
 
-- [Angular release and support schedule](https://angular.dev/reference/releases) (accessed 2026-11-28)
-- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-11-28)
-- [Angular supported Node.js versions](https://angular.dev/reference/versions) (accessed 2026-11-28)
+- [Angular v21 release policy and historical Angular v20 schedule](https://v21.angular.dev/reference/releases) (accessed 2026-12-09)
+- [Angular release policy and current support status](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md) (accessed 2026-12-09)
+- [Angular Update Guide](https://angular.dev/update-guide) (accessed 2026-12-09)
+- [Angular supported Node.js versions](https://angular.dev/reference/versions) (accessed 2026-12-09)
 
 ## Migration
 
@@ -80,13 +81,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
 - [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 - [@apollo/server majors 4 are deprecated](npm.package.apollo.server.major-4.deprecated.html)
 - [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
 - [attr-accept majors 3 are deprecated](npm.package.attr-accept.major-3.deprecated.html)
-- [auth0 majors 6 are deprecated](npm.package.auth0.major-6.deprecated.html)
-- [aws-cdk majors 3 are deprecated](npm.package.aws-cdk.major-3.deprecated.html)
 
 
 ## Data
@@ -102,25 +103,30 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "@id": "https://velella.sh/offing/rules/npm.package.angular.core.v20.scheduled-end-of-life.html",
       "url": "https://velella.sh/offing/rules/npm.package.angular.core.v20.scheduled-end-of-life.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/npm.package.angular.core.v20.scheduled-end-of-life.html",
-      "headline": "@angular/core v20 reaches end of life on 2026-11-28 — dates, impact, migration",
-      "description": "Angular's release schedule lists v20 as LTS with \"LTS ends 2026-11-28\". LTS receives only critical fixes and security patches until that date.",
+      "headline": "Angular 20 long-term support ended on 2026-11-28 — dates, impact, migration",
+      "description": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-09",
       "keywords": [
-        "scheduled-end-of-life",
+        "end-of-support",
         "npm",
         "low"
       ],
       "about": {
         "@type": "Thing",
-        "name": "@angular/core v20 reaches end of life on 2026-11-28",
+        "name": "Angular 20 long-term support ended on 2026-11-28",
         "identifier": "pkg:npm/%40angular/core"
       },
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "Angular release and support schedule",
-          "url": "https://angular.dev/reference/releases"
+          "name": "Angular v21 release policy and historical Angular v20 schedule",
+          "url": "https://v21.angular.dev/reference/releases"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Angular release policy and current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md"
         },
         {
           "@type": "CreativeWork",
@@ -150,7 +156,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40angular/core?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2026-11-28. Affected versions: vers:npm/>=20.0.0-0|\u003c21.0.0-0. Source: Angular release and support schedule (https://angular.dev/reference/releases)."
+            "text": "End of support as of 2026-11-28. Affected versions: vers:npm/>=20.0.0-0|\u003c21.0.0-0. Source: Angular v21 release policy and historical Angular v20 schedule (https://v21.angular.dev/reference/releases)."
           }
         },
         {

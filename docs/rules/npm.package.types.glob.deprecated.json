@@ -11,24 +11,17 @@
   "replacement": "glob",
   "sources": [
     {
-      "title": "@types/glob on npm",
-      "url": "https://www.npmjs.com/package/@types/glob",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260423195143/https://www.npmjs.com/package/@types/glob",
-      "archivedAt": "2026-04-23"
-    },
-    {
-      "title": "@types/glob version metadata",
+      "title": "@types/glob official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fglob",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20230403185440/https://registry.npmjs.org/@types%2fglob",
-      "archivedAt": "2023-04-03"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0a62aee2163f3ca5b8b7fcf7d0eb97a6a8dae0a5e5630d3aa8ca10ffb9c87a90.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   },
   "migration": {
     "constraints": [

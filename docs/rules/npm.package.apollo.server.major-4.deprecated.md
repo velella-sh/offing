@@ -1,18 +1,18 @@
 ---
 title: "@apollo/server majors 4 are deprecated — dates, impact, migration"
-description: "Apollo Server v4 is end-of-life since January 26, 2026. As long as you are already using a non-EOL version of Node.js, upgrading to v5 should take only a few minutes."
+description: "Apollo Server v4 is end-of-life since January 26, 2026. See https://www.apollographql.com/docs/apollo-server/previous-versions for details."
 layout: doc
 permalink: "/rules/npm.package.apollo.server.major-4.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.apollo.server.major-4.deprecated.html"
 image: "/assets/og/npm.package.apollo.server.major-4.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-11"
+last_modified_at: "2026-12-11"
 json_twin: "/rules/npm.package.apollo.server.major-4.deprecated.json"
 ---
 
 # @apollo/server majors 4 are deprecated
 
-**Deprecated.** The source gives no day. Source: [@apollo/server on npm](https://www.npmjs.com/package/@apollo/server).
+**Deprecated.** The source gives no day. Source: [@apollo/server registry metadata](https://registry.npmjs.org/@apollo%2fserver).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:npm/%40apollo/server
 ```
 
-Apollo Server v4 is end-of-life since January 26, 2026. As long as you are already using a non-EOL version of Node.js, upgrading to v5 should take only a few minutes. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.
+Apollo Server v4 is end-of-life since January 26, 2026. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.
 
 [Look up another package or runtime](../lookup/)
 
@@ -30,17 +30,16 @@ Apollo Server v4 is end-of-life since January 26, 2026. As long as you are alrea
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/%40apollo/server` |
-| Affected versions | `vers:npm/>=4.0.0\|<5.0.0-0` |
+| Affected versions | `vers:npm/>=4.0.0\|<=4.13.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-11 by ebb-gates@9, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-11 (365 days after the last review) |
 | Rule ID | `npm.package.apollo.server.major-4.deprecated` |
 
 ## Sources
 
-- [@apollo/server on npm](https://www.npmjs.com/package/@apollo/server) (accessed 2026-12-06)
-- [@apollo/server registry metadata](https://registry.npmjs.org/@apollo%2fserver) (accessed 2026-12-06)
+- [@apollo/server registry metadata](https://registry.npmjs.org/@apollo%2fserver) (accessed 2026-12-11)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -74,9 +73,9 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "url": "https://velella.sh/offing/rules/npm.package.apollo.server.major-4.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/npm.package.apollo.server.major-4.deprecated.html",
       "headline": "@apollo/server majors 4 are deprecated — dates, impact, migration",
-      "description": "Apollo Server v4 is end-of-life since January 26, 2026. As long as you are already using a non-EOL version of Node.js, upgrading to v5 should take only a few minutes.",
+      "description": "Apollo Server v4 is end-of-life since January 26, 2026. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-11",
       "keywords": [
         "deprecated",
         "npm",
@@ -88,11 +87,6 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
         "identifier": "pkg:npm/%40apollo/server"
       },
       "citation": [
-        {
-          "@type": "CreativeWork",
-          "name": "@apollo/server on npm",
-          "url": "https://www.npmjs.com/package/@apollo/server"
-        },
         {
           "@type": "CreativeWork",
           "name": "@apollo/server registry metadata",
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/%40apollo/server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/>=4.0.0|\u003c5.0.0-0. Source: @apollo/server on npm (https://www.npmjs.com/package/@apollo/server)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/>=4.0.0|\u003c=4.13.0. Source: @apollo/server registry metadata (https://registry.npmjs.org/@apollo%2fserver)."
           }
         },
         {

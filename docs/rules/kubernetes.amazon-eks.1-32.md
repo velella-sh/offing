@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.amazon-eks.1-32.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.amazon-eks.1-32.html"
 image: "/assets/og/kubernetes.amazon-eks.1-32.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/kubernetes.amazon-eks.1-32.json"
 ---
 
@@ -34,14 +34,14 @@ The Amazon EKS release calendar gives 1.32 end of standard support on 2026-03-23
 | Date from the source | 2026-03-23 |
 | Replacement | Amazon EKS 1.35 or later |
 | Evidence last seen | 2026-11-03 |
-| Reviewed | 2026-12-05 by codex-agent |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `kubernetes.amazon-eks.1-32` |
 
 ## Sources
 
-- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-12-05)
-- [AWS Security Hub CSPM: EKS standard support changes](https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html) (accessed 2026-12-05)
+- [Amazon EKS: Understand the Kubernetes version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) (accessed 2026-12-09)
+- [AWS Security Hub CSPM: EKS standard support changes](https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html) (accessed 2026-12-09)
 
 ## Migration
 
@@ -107,7 +107,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "EKS 1.32 cluster is past end of standard support — dates, impact, migration",
       "description": "The Amazon EKS release calendar gives 1.32 end of standard support on 2026-03-23 and end of extended support on 2027-03-23.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-support",
         "kubernetes",

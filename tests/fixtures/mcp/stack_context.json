@@ -8,7 +8,7 @@
   "response": {
     "schemaVersion": "offing.stack-context.v1",
     "asOf": "<current day>",
-    "dataDate": "2026-12-07",
+    "dataDate": "2026-12-13",
     "status": "known",
     "components": [
       {
@@ -30,7 +30,7 @@
             "version": "24",
             "endOfLife": "2028-04-30",
             "ruleId": "nodejs.runtime.eol-24",
-            "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
           },
           {
             "version": "26",

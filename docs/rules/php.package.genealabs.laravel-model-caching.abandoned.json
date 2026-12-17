@@ -11,23 +11,16 @@
   "replacement": "mike-bronner/laravel-model-caching",
   "sources": [
     {
-      "title": "genealabs/laravel-model-caching on Packagist",
-      "url": "https://packagist.org/packages/genealabs/laravel-model-caching",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000556/https://packagist.org/packages/genealabs/laravel-model-caching",
-      "archivedAt": "2026-12-06"
-    },
-    {
-      "title": "genealabs/laravel-model-caching Composer metadata",
-      "url": "https://repo.packagist.org/p2/genealabs/laravel-model-caching.json",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261206000618/https://repo.packagist.org/p2/genealabs/laravel-model-caching.json",
-      "archivedAt": "2026-12-06"
+      "title": "genealabs/laravel-model-caching official Packagist package metadata",
+      "url": "https://packagist.org/packages/genealabs/laravel-model-caching.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6f23bf4610ceb4910a93051118f88d85ff51521d154deae4e029523f44fbfc57.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

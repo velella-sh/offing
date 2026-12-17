@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4.html"
 image: "/assets/og/dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of XDoc.Converter as deprecated (reasons:
 | Affected versions | `vers:nuget/12.1.7.4` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.xdoc-converter.756ec3cf0e93.deprecated-12-1-7-4` |
 
 ## Sources
 
-- [XDoc.Converter NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/xdoc.converter/index.json) (accessed 2026-12-05)
+- [XDoc.Converter NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/xdoc.converter/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "XDoc.Converter is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of XDoc.Converter as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

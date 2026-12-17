@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated.html"
 image: "/assets/og/dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 9 listed stable version(s) of OpenTelemetry.Exporter.Jaeger as depre
 | Date from the source | The source gives no day |
 | Replacement | OpenTelemetry.Exporter.OpenTelemetryProtocol |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.opentelemetry-exporter-jaeger.6ed947ff12b1.deprecated` |
 
 ## Sources
 
-- [OpenTelemetry.Exporter.Jaeger NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.jaeger/index.json) (accessed 2026-12-05)
-- [OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json) (accessed 2026-12-05)
+- [OpenTelemetry.Exporter.Jaeger NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.jaeger/index.json) (accessed 2026-12-09)
+- [OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "OpenTelemetry.Exporter.Jaeger is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 9 listed stable version(s) of OpenTelemetry.Exporter.Jaeger as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

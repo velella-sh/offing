@@ -12,14 +12,14 @@
     {
       "title": "python-chess latest release metadata",
       "url": "https://pypi.org/pypi/python-chess/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260716030222/https://pypi.org/pypi/python-chess/json",
-      "archivedAt": "2026-07-16"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7af6b69bf95d9926c35cd77c453d36ab4d7d2a4db4bb5b3403885eab14f4c1ec.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

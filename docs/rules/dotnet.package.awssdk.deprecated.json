@@ -13,35 +13,35 @@
     {
       "title": "AWSSDK NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.3.4.1/1.5.12.1.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/awssdk.json"
     },
     {
       "title": "AWSSDK NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.5.13/2.0.0.2-beta.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/awssdk.json"
     },
     {
       "title": "AWSSDK NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.0.0.3-beta/2.3.8.1.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/awssdk.json"
     },
     {
       "title": "AWSSDK NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.3.9/2.3.55.2.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/awssdk.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 17 listed stable version(s) of Microsoft.Rest.ClientRuntime.Azure.Au
 | Date from the source | The source gives no day |
 | Replacement | Azure.Identity |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated` |
 
 ## Sources
 
-- [Microsoft.Rest.ClientRuntime.Azure.Authentication NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.rest.clientruntime.azure.authentication/index.json) (accessed 2026-12-05)
-- [Azure.Identity NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json) (accessed 2026-12-05)
+- [Microsoft.Rest.ClientRuntime.Azure.Authentication NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.rest.clientruntime.azure.authentication/index.json) (accessed 2026-12-09)
+- [Azure.Identity NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.Rest.ClientRuntime.Azure.Authentication is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 17 listed stable version(s) of Microsoft.Rest.ClientRuntime.Azure.Authentication as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

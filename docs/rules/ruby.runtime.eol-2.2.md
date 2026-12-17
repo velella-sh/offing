@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/ruby.runtime.eol-2.2.html"
 canonical_url: "https://velella.sh/offing/rules/ruby.runtime.eol-2.2.html"
 image: "/assets/og/ruby.runtime.eol-2.2.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-12"
+last_modified_at: "2026-12-12"
 json_twin: "/rules/ruby.runtime.eol-2.2.json"
 ---
 
@@ -34,14 +34,14 @@ The Ruby maintenance branches page marks Ruby 2.2 as eol: normal maintenance end
 | Date from the source | 2018-03-31 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-20 |
-| Reviewed | 2026-12-05 by codex-agent |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-12 by ebb-gates@12 |
+| Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-2.2` |
 
 ## Sources
 
-- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-05)
-- [Ruby core notice for Ruby 2.2 end of support](https://www.ruby-lang.org/en/news/2018/06/20/support-of-ruby-2-2-has-ended/) (accessed 2026-12-05)
+- [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/) (accessed 2026-12-12)
+- [Ruby core notice for Ruby 2.2 end of support](https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/en/news/_posts/2018-06-20-support-of-ruby-2-2-has-ended.md) (accessed 2026-12-12)
 
 ## Migration
 
@@ -108,7 +108,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "headline": "Ruby 2.2 is end-of-life — dates, impact, migration",
       "description": "The Ruby maintenance branches page marks Ruby 2.2 as eol: normal maintenance ended on 2017-03-28 and the branch reached end-of-life on 2018-03-31.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-12",
       "keywords": [
         "end-of-life",
         "ruby",
@@ -128,7 +128,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         {
           "@type": "CreativeWork",
           "name": "Ruby core notice for Ruby 2.2 end of support",
-          "url": "https://www.ruby-lang.org/en/news/2018/06/20/support-of-ruby-2-2-has-ended/"
+          "url": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/en/news/_posts/2018-06-20-support-of-ruby-2-2-has-ended.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/ruby.json",

@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.feature-gate.dynamickubeletconfig.removed.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.feature-gate.dynamickubeletconfig.removed.html"
 image: "/assets/og/kubernetes.feature-gate.dynamickubeletconfig.removed.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/kubernetes.feature-gate.dynamickubeletconfig.removed.json"
 ---
 
@@ -33,15 +33,15 @@ Kubernetes 1.26 no longer recognizes the DynamicKubeletConfig feature gate. Pass
 | Affected versions | `vers:semver/>=1.26.0` |
 | Date from the source | 2022-12-09 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `kubernetes-gates` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@4, drafted by the `kubernetes-gates` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `kubernetes.feature-gate.dynamickubeletconfig.removed` |
 
 ## Sources
 
-- [Removed Kubernetes feature gates](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/) (accessed 2026-12-05)
-- [DynamicKubeletConfig pinned website front matter](https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/DynamicKubeletConfig.md) (accessed 2026-12-05)
-- [Kubernetes 1.26 release announcement](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-12-05)
+- [Removed Kubernetes feature gates](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/) (accessed 2026-12-09)
+- [DynamicKubeletConfig pinned website front matter](https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/DynamicKubeletConfig.md) (accessed 2026-12-09)
+- [Kubernetes 1.26 release announcement](https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "DynamicKubeletConfig feature gate was removed — dates, impact, migration",
       "description": "Kubernetes 1.26 no longer recognizes the DynamicKubeletConfig feature gate. Passing it to a component's feature-gates option fails startup.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "removed",
         "kubernetes",

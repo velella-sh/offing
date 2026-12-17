@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/npm.package.mongodb.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.mongodb.major-0.deprecated.html"
 image: "/assets/og/npm.package.mongodb.major-0.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/npm.package.mongodb.major-0.deprecated.json"
 ---
 
 # mongodb majors 0–1 are deprecated
 
-**Deprecated.** The source gives no day. Source: [mongodb on npm](https://www.npmjs.com/package/mongodb).
+**Deprecated.** The source gives no day. Source: [mongodb official npm registry metadata](https://registry.npmjs.org/mongodb).
 
 Check a version:
 
@@ -30,17 +30,16 @@ Please upgrade to 2.2.19 or higher
 | Severity | medium |
 | Ecosystem | `npm` |
 | Component | `pkg:npm/mongodb` |
-| Affected versions | `vers:npm/!=0.9.4-4\|!=0.9.6-7\|!=0.9.6-8\|!=0.9.6-9\|!=0.9.6-10\|!=0.9.6-11\|!=0.9.6-12\|!=0.9.6-13\|!=0.9.6-14\|!=0.9.6-15\|!=0.9.6-16\|!=0.9.6-17\|!=0.9.6-18\|!=0.9.6-19\|!=0.9.6-20\|!=0.9.6-21\|!=0.9.6-22\|!=0.9.6-23\|!=0.9.7-0\|!=0.9.7-1\|!=0.9.7-1.1\|!=0.9.7-1.2\|!=0.9.7-1.3\|!=0.9.7-1.4\|!=0.9.7-2\|!=0.9.7-3\|!=0.9.7-2-1\|!=0.9.7-2-2\|!=0.9.7-2-3\|!=0.9.7-2-4\|!=0.9.7-2-5\|!=0.9.7-3-1\|!=0.9.7-3-2\|!=0.9.7-3-3\|!=0.9.7-3-4\|!=0.9.7-3-5\|!=0.9.8-1\|!=0.9.8-2\|!=0.9.8-3\|!=0.9.8-4\|!=0.9.8-5\|!=0.9.8-6\|!=0.9.8-7\|!=0.9.9-1\|!=0.9.9-2\|!=0.9.9-3\|!=0.9.9-4\|!=0.9.9-5\|!=0.9.9-6\|!=0.9.9-7\|!=0.9.9-8\|!=1.1.0-beta\|!=1.4.0-rc10\|!=1.4.0-rc2\|!=1.4.0-rc3\|!=1.4.0-rc4\|!=1.4.0-rc5\|!=1.4.0-rc6\|!=1.4.0-rc7\|!=1.4.0-rc8\|!=1.4.0-rc9\|<2.0.0-0` |
+| Affected versions | `vers:npm/0.9.1\|0.9.2\|0.9.3\|0.9.4\|0.9.7\|0.9.8\|0.9.9\|1.0.0\|1.0.1\|1.0.2\|1.1.0\|1.1.1\|1.1.2\|1.1.3\|1.1.4\|1.1.5\|1.1.6\|1.1.7\|1.1.8\|1.1.9\|1.1.10\|1.1.11\|1.2.0\|1.2.1\|1.2.2\|1.2.3\|1.2.4\|1.2.5\|1.2.6\|1.2.7\|1.2.8\|1.2.9\|1.2.10\|1.2.11\|1.2.12\|1.2.13\|1.2.14\|1.3.0\|1.3.1\|1.3.2\|1.3.3\|1.3.4\|1.3.5\|1.3.6\|1.3.7\|1.3.8\|1.3.9\|1.3.10\|1.3.11\|1.3.12\|1.3.14\|1.3.15\|1.3.17\|1.3.18\|1.3.19\|1.3.20\|1.3.21\|1.3.22\|1.3.23\|1.4.0\|1.4.1\|1.4.2\|1.4.3\|1.4.4\|1.4.5\|1.4.6\|1.4.7\|1.4.8\|1.4.9\|1.4.10\|1.4.11\|1.4.12\|1.4.14\|1.4.15\|1.4.16\|1.4.17\|1.4.18\|1.4.19\|1.4.20\|1.4.22\|1.4.23\|1.4.24\|1.4.25\|1.4.26\|1.4.27\|1.4.28\|1.4.29\|1.4.30\|1.4.31\|1.4.32\|1.4.33\|1.4.34\|1.4.35\|1.4.36\|1.4.37\|1.4.38\|1.4.39\|1.4.40` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-06 by antigravity-agent, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `npm.package.mongodb.major-0.deprecated` |
 
 ## Sources
 
-- [mongodb on npm](https://www.npmjs.com/package/mongodb) (accessed 2026-12-06)
-- [mongodb registry metadata](https://registry.npmjs.org/mongodb) (accessed 2026-12-06)
+- [mongodb official npm registry metadata](https://registry.npmjs.org/mongodb) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -51,13 +50,13 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 ### Same ecosystem
 
 - [abab is deprecated](npm.package.abab.deprecated.html)
+- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
+- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
 - [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
 - [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [@angular/core v20 reaches end of life on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
+- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
 - [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
 - [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
 
 
 ## Data
@@ -76,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "mongodb majors 0–1 are deprecated — dates, impact, migration",
       "description": "Please upgrade to 2.2.19 or higher",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "npm",
@@ -90,12 +89,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "mongodb on npm",
-          "url": "https://www.npmjs.com/package/mongodb"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "mongodb registry metadata",
+          "name": "mongodb official npm registry metadata",
           "url": "https://registry.npmjs.org/mongodb"
         }
       ],
@@ -116,7 +110,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
           "name": "What is the lifecycle status of pkg:npm/mongodb?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/!=0.9.4-4|!=0.9.6-7|!=0.9.6-8|!=0.9.6-9|!=0.9.6-10|!=0.9.6-11|!=0.9.6-12|!=0.9.6-13|!=0.9.6-14|!=0.9.6-15|!=0.9.6-16|!=0.9.6-17|!=0.9.6-18|!=0.9.6-19|!=0.9.6-20|!=0.9.6-21|!=0.9.6-22|!=0.9.6-23|!=0.9.7-0|!=0.9.7-1|!=0.9.7-1.1|!=0.9.7-1.2|!=0.9.7-1.3|!=0.9.7-1.4|!=0.9.7-2|!=0.9.7-3|!=0.9.7-2-1|!=0.9.7-2-2|!=0.9.7-2-3|!=0.9.7-2-4|!=0.9.7-2-5|!=0.9.7-3-1|!=0.9.7-3-2|!=0.9.7-3-3|!=0.9.7-3-4|!=0.9.7-3-5|!=0.9.8-1|!=0.9.8-2|!=0.9.8-3|!=0.9.8-4|!=0.9.8-5|!=0.9.8-6|!=0.9.8-7|!=0.9.9-1|!=0.9.9-2|!=0.9.9-3|!=0.9.9-4|!=0.9.9-5|!=0.9.9-6|!=0.9.9-7|!=0.9.9-8|!=1.1.0-beta|!=1.4.0-rc10|!=1.4.0-rc2|!=1.4.0-rc3|!=1.4.0-rc4|!=1.4.0-rc5|!=1.4.0-rc6|!=1.4.0-rc7|!=1.4.0-rc8|!=1.4.0-rc9|\u003c2.0.0-0. Source: mongodb on npm (https://www.npmjs.com/package/mongodb)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:npm/0.9.1|0.9.2|0.9.3|0.9.4|0.9.7|0.9.8|0.9.9|1.0.0|1.0.1|1.0.2|1.1.0|1.1.1|1.1.2|1.1.3|1.1.4|1.1.5|1.1.6|1.1.7|1.1.8|1.1.9|1.1.10|1.1.11|1.2.0|1.2.1|1.2.2|1.2.3|1.2.4|1.2.5|1.2.6|1.2.7|1.2.8|1.2.9|1.2.10|1.2.11|1.2.12|1.2.13|1.2.14|1.3.0|1.3.1|1.3.2|1.3.3|1.3.4|1.3.5|1.3.6|1.3.7|1.3.8|1.3.9|1.3.10|1.3.11|1.3.12|1.3.14|1.3.15|1.3.17|1.3.18|1.3.19|1.3.20|1.3.21|1.3.22|1.3.23|1.4.0|1.4.1|1.4.2|1.4.3|1.4.4|1.4.5|1.4.6|1.4.7|1.4.8|1.4.9|1.4.10|1.4.11|1.4.12|1.4.14|1.4.15|1.4.16|1.4.17|1.4.18|1.4.19|1.4.20|1.4.22|1.4.23|1.4.24|1.4.25|1.4.26|1.4.27|1.4.28|1.4.29|1.4.30|1.4.31|1.4.32|1.4.33|1.4.34|1.4.35|1.4.36|1.4.37|1.4.38|1.4.39|1.4.40. Source: mongodb official npm registry metadata (https://registry.npmjs.org/mongodb)."
           }
         },
         {

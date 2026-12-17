@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.azure-applicationinsights.archived.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.azure-applicationinsights.archived.html"
 image: "/assets/og/python.package.azure-applicationinsights.archived.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.azure-applicationinsights.archived.json"
 ---
 
 # azure-applicationinsights is archived on PyPI
 
-**End of life.** The source gives no day. Source: [azure-applicationinsights project status (PyPI Simple API)](https://pypi.org/simple/azure-applicationinsights/).
+**End of life.** The source gives no day. Source: [azure-applicationinsights official PyPI project status](https://pypi.org/simple/azure-applicationinsights/).
 
 Check a version:
 
@@ -33,14 +33,13 @@ PyPI marks azure-applicationinsights as archived: the project does not expect to
 | Affected versions | `vers:pypi/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `pypi-status` importer |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `pypi-status` importer |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.azure-applicationinsights.archived` |
 
 ## Sources
 
-- [azure-applicationinsights project status (PyPI Simple API)](https://pypi.org/simple/azure-applicationinsights/) (accessed 2026-12-05)
-- [azure-applicationinsights publisher metadata on PyPI](https://pypi.org/pypi/azure-applicationinsights/json) (accessed 2026-12-05)
+- [azure-applicationinsights official PyPI project status](https://pypi.org/simple/azure-applicationinsights/) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +75,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "azure-applicationinsights is archived on PyPI — dates, impact, migration",
       "description": "PyPI marks azure-applicationinsights as archived: the project does not expect to be updated in the future.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "end-of-life",
         "python",
@@ -90,13 +89,8 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "azure-applicationinsights project status (PyPI Simple API)",
+          "name": "azure-applicationinsights official PyPI project status",
           "url": "https://pypi.org/simple/azure-applicationinsights/"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "azure-applicationinsights publisher metadata on PyPI",
-          "url": "https://pypi.org/pypi/azure-applicationinsights/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -116,7 +110,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/azure-applicationinsights?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: azure-applicationinsights project status (PyPI Simple API) (https://pypi.org/simple/azure-applicationinsights/)."
+            "text": "End of life. The source gives no day. Affected versions: vers:pypi/*. Source: azure-applicationinsights official PyPI project status (https://pypi.org/simple/azure-applicationinsights/)."
           }
         },
         {

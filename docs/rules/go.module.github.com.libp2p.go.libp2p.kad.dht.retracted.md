@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.libp2p.go.libp2p.kad.dht.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.libp2p.go.libp2p.kad.dht.retracted.html"
 image: "/assets/og/go.module.github.com.libp2p.go.libp2p.kad.dht.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.github.com.libp2p.go.libp2p.kad.dht.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v0.29.2: this includes a breaking change and should have been released as v0.30.
 | Affected versions | `vers:golang/v0.24.3\|v0.29.2` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.github.com.libp2p.go.libp2p.kad.dht.retracted` |
 
 ## Sources
 
-- [github.com/libp2p/go-libp2p-kad-dht v0.43.1 go.mod](https://proxy.golang.org/github.com/libp2p/go-libp2p-kad-dht/@v/v0.43.1.mod) (accessed 2026-12-05)
+- [github.com/libp2p/go-libp2p-kad-dht v0.43.1 go.mod](https://proxy.golang.org/github.com/libp2p/go-libp2p-kad-dht/@v/v0.43.1.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/libp2p/go-libp2p-kad-dht versions retracted by its author — dates, impact, migration",
       "description": "v0.29.2: this includes a breaking change and should have been released as v0.30.0. v0.24.3: this includes a breaking change and should have been released as v0.25.0.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

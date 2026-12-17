@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.nest.deprecated-7-17-5.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nest.deprecated-7-17-5.html"
 image: "/assets/og/dotnet.package.nest.deprecated-7-17-5.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.nest.deprecated-7-17-5.json"
 ---
 
@@ -34,15 +34,15 @@ NuGet marks 1 listed stable version(s) of NEST as deprecated (reasons: Legacy). 
 | Date from the source | The source gives no day |
 | Replacement | Elastic.Clients.Elasticsearch |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.nest.deprecated-7-17-5` |
 
 ## Sources
 
-- [NEST on NuGet (deprecation metadata)](https://www.nuget.org/packages/NEST/7.17.5) (accessed 2026-12-05)
-- [NEST NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/nest/index.json) (accessed 2026-12-05)
-- [NEST NuGet registration page containing 7.17.5](https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json) (accessed 2026-12-05)
+- [NEST on NuGet (deprecation metadata)](https://www.nuget.org/packages/NEST/7.17.5) (accessed 2026-12-09)
+- [NEST NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/nest/index.json) (accessed 2026-12-09)
+- [NEST NuGet registration page containing 7.17.5](https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -78,7 +78,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "NEST is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of NEST as deprecated (reasons: Legacy). The publisher's message: \"NEST goes end of life at the end of the year and will no longer be maintained after this…",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

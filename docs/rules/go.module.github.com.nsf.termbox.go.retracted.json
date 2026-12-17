@@ -12,14 +12,14 @@
     {
       "title": "github.com/nsf/termbox-go v1.1.2 go.mod",
       "url": "https://proxy.golang.org/github.com/nsf/termbox-go/@v/v1.1.2.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/nsf/termbox-go/bc970d5a0a6f908dccb146e7b8b364dd227de016/go.mod",
       "archivedAt": "2026-06-23"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

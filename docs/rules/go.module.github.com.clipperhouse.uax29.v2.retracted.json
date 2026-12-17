@@ -12,14 +12,14 @@
     {
       "title": "github.com/clipperhouse/uax29/v2 v2.7.0 go.mod",
       "url": "https://proxy.golang.org/github.com/clipperhouse/uax29/v2/@v/v2.7.0.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/clipperhouse/uax29/b03477d1fbba89df95a6b55da0a222b2e2228610/go.mod",
       "archivedAt": "2026-02-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

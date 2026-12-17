@@ -3,7 +3,7 @@
   "id": "npm.package.babel.plugin-proposal-class-static-block.deprecated",
   "ecosystem": "npm",
   "purl": "pkg:npm/%40babel/plugin-proposal-class-static-block",
-  "affectedVersions": "vers:npm/*",
+  "affectedVersions": "vers:npm/7.12.0|7.12.1|7.12.13|7.13.11|7.14.3|7.14.5|7.15.4|7.16.0|7.16.5|7.16.7|7.17.6|7.17.12|7.18.0|7.18.6|7.20.7|7.21.0|7.21.4-esm|7.21.4-esm.1|7.21.4-esm.2|7.21.4-esm.3|7.21.4-esm.4",
   "event": "deprecated",
   "severity": "medium",
   "title": "@babel/plugin-proposal-class-static-block is deprecated",
@@ -11,21 +11,16 @@
   "replacement": "@babel/plugin-transform-class-static-block",
   "sources": [
     {
-      "title": "@babel/plugin-proposal-class-static-block on npm",
-      "url": "https://www.npmjs.com/package/@babel/plugin-proposal-class-static-block",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250810175417/https://www.npmjs.com/package/@babel/plugin-proposal-class-static-block",
-      "archivedAt": "2025-08-10"
-    },
-    {
-      "title": "@babel/plugin-proposal-class-static-block registry metadata",
+      "title": "@babel/plugin-proposal-class-static-block official npm registry metadata",
       "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-class-static-block",
-      "accessedAt": "2026-12-06"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/a7e8c9b99006806a7a4fd445c8aa4b9aa3e99718442720a59ad4e1741bd9ca50.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

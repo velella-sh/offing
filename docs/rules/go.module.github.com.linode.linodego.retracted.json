@@ -12,14 +12,14 @@
     {
       "title": "github.com/linode/linodego v1.69.1 go.mod",
       "url": "https://proxy.golang.org/github.com/linode/linodego/@v/v1.69.1.mod",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/linode/linodego/b20147eaf70edbff82bf29a0a1a4c28e357a0bec/go.mod",
       "archivedAt": "2026-05-12"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

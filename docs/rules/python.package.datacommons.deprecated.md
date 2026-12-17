@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/python.package.datacommons.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.datacommons.deprecated.html"
 image: "/assets/og/python.package.datacommons.deprecated.svg"
-review_date: "2026-12-06"
-last_modified_at: "2026-12-06"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/python.package.datacommons.deprecated.json"
 ---
 
 # datacommons is deprecated
 
-**Deprecated.** The source gives no day. Replacement: datacommons-client. Source: [datacommons deprecation notice](https://pypi.org/project/datacommons/).
+**Deprecated.** The source gives no day. Replacement: datacommons-client. Source: [datacommons official PyPI package metadata](https://pypi.org/pypi/datacommons/json).
 
 Check a version:
 
@@ -34,13 +34,13 @@ The maintainers state that datacommons is no longer maintained or functional and
 | Date from the source | The source gives no day |
 | Replacement | datacommons-client |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-06 by claude-agent |
-| Review due | 2027-12-06 (365 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@8 |
+| Review due | 2027-12-09 (365 days after the last review) |
 | Rule ID | `python.package.datacommons.deprecated` |
 
 ## Sources
 
-- [datacommons deprecation notice](https://pypi.org/project/datacommons/) (accessed 2026-12-06)
+- [datacommons official PyPI package metadata](https://pypi.org/pypi/datacommons/json) (accessed 2026-12-09)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "datacommons is deprecated — dates, impact, migration",
       "description": "The maintainers state that datacommons is no longer maintained or functional and direct users to datacommons-client.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "python",
@@ -105,8 +105,8 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "citation": [
         {
           "@type": "CreativeWork",
-          "name": "datacommons deprecation notice",
-          "url": "https://pypi.org/project/datacommons/"
+          "name": "datacommons official PyPI package metadata",
+          "url": "https://pypi.org/pypi/datacommons/json"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/python.json",
@@ -126,7 +126,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:pypi/datacommons?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: datacommons deprecation notice (https://pypi.org/project/datacommons/)."
+            "text": "Deprecated. The source gives no day. Affected versions: vers:pypi/*. Source: datacommons official PyPI package metadata (https://pypi.org/pypi/datacommons/json)."
           }
         },
         {

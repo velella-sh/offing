@@ -12,14 +12,14 @@
     {
       "title": "supafunc latest release metadata",
       "url": "https://pypi.org/pypi/supafunc/json",
-      "accessedAt": "2026-12-05",
-      "archiveUrl": "https://web.archive.org/web/20260717184830/https://pypi.org/pypi/supafunc/json",
-      "archivedAt": "2026-07-17"
+      "accessedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/114cdfe211dfaf9cd22f0615f939fdcea3c07ba32359dc5b1725e7880dd96a42.snapshot",
+      "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

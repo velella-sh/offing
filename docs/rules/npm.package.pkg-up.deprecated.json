@@ -11,23 +11,16 @@
   "replacement": "package-up",
   "sources": [
     {
-      "title": "pkg-up on npm",
-      "url": "https://www.npmjs.com/package/pkg-up",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250918000057/https://www.npmjs.com/package/pkg-up",
-      "archivedAt": "2025-09-18"
-    },
-    {
-      "title": "pkg-up registry metadata",
+      "title": "pkg-up official npm registry metadata",
       "url": "https://registry.npmjs.org/pkg-up",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260815004645/https://registry.npmjs.org/pkg-up",
-      "archivedAt": "2026-08-15"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02a37f88a1d19e3a0245076a6e61dc4c969b3b70112ae233ecfe025eeef60ca3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

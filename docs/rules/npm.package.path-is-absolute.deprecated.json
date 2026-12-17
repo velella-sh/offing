@@ -10,23 +10,16 @@
   "summary": "This package is no longer relevant as Node.js 0.12 is unmaintained.",
   "sources": [
     {
-      "title": "path-is-absolute on npm",
-      "url": "https://www.npmjs.com/package/path-is-absolute",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20250328114815/https://www.npmjs.com/package/path-is-absolute",
-      "archivedAt": "2025-03-28"
-    },
-    {
-      "title": "path-is-absolute registry metadata",
+      "title": "path-is-absolute official npm registry metadata",
       "url": "https://registry.npmjs.org/path-is-absolute",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260823204149/https://registry.npmjs.org/path-is-absolute",
-      "archivedAt": "2026-08-23"
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fc13b110868b78512398485a9ba31e7f798e6982aed51bb668a8f73625572797.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "antigravity-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@6"
   }
 }

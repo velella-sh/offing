@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.go.mongodb.org.mongo.driver.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.go.mongodb.org.mongo.driver.retracted.html"
 image: "/assets/og/go.module.go.mongodb.org.mongo.driver.retracted.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/go.module.go.mongodb.org.mongo.driver.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.13.0: GODRIVER-3059: The v1.13.0 Git tag changed, causing security errors whe
 | Affected versions | `vers:golang/>=v1.6.0\|<=v1.6.1\|>=v1.7.0\|<=v1.7.1\|v1.10.0\|>=v1.11.0\|<=v1.11.2\|v1.11.5\|v1.11.8\|v1.13.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `go-2` importer |
-| Review due | 2027-06-03 (180 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
+| Review due | 2027-06-07 (180 days after the last review) |
 | Rule ID | `go.module.go.mongodb.org.mongo.driver.retracted` |
 
 ## Sources
 
-- [go.mongodb.org/mongo-driver v1.17.10 go.mod](https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod) (accessed 2026-12-05)
+- [go.mongodb.org/mongo-driver v1.17.10 go.mod](https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -79,7 +79,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "go.mongodb.org/mongo-driver versions retracted by its author — dates, impact, migration",
       "description": "v1.13.0: GODRIVER-3059: The v1.13.0 Git tag changed, causing security errors when users downloaded the Go driver module.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "go",

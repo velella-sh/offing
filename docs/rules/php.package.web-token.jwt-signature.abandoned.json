@@ -11,21 +11,16 @@
   "replacement": "web-token/jwt-library",
   "sources": [
     {
-      "title": "web-token/jwt-signature on Packagist",
-      "url": "https://packagist.org/packages/web-token/jwt-signature",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20260710225336/https://packagist.org/packages/web-token/jwt-signature",
-      "archivedAt": "2026-07-10"
-    },
-    {
-      "title": "web-token/jwt-signature Composer metadata",
-      "url": "https://repo.packagist.org/p2/web-token/jwt-signature.json",
-      "accessedAt": "2026-12-06"
+      "title": "web-token/jwt-signature official Packagist package metadata",
+      "url": "https://packagist.org/packages/web-token/jwt-signature.json",
+      "accessedAt": "2026-12-09",
+      "archivedAt": "2026-12-09",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/337a2e68ca80a8501639a2ebe4a2af6e6284e858a0acbc84a7a76d84050b9f4c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@8"
   }
 }

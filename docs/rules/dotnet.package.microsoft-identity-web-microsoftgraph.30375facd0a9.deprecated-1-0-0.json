@@ -13,21 +13,21 @@
     {
       "title": "Microsoft.Identity.Web.MicrosoftGraph NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.microsoftgraph/page/0.4.0-preview/2.0.7-preview.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.microsoftgraph.json"
     },
     {
       "title": "Microsoft.Identity.Web.MicrosoftGraph NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.microsoftgraph/page/2.0.8-preview/3.9.2.json",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-09",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.microsoftgraph.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent"
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@5"
   }
 }

@@ -24,7 +24,7 @@ _offing() {
     drivers) compadd list test ;;
     policy) compadd validate explain pull ;;
     proof) compadd verify ;;
-        scan) _arguments '--demo' '--sbom' '--json' '--format' '--baseline' '--baseline-warn-days' '--on-expired' '--today' '--write-status' '--interactive' '--fail-on' '--lookahead' '--policy' '--policy-online' '--all' '--by-owner' '--data-version' '--only' '--exclude' '*:path:_files' ;;
+        scan) _arguments '--demo' '--sbom' '--image' '--image-pull' '--json' '--format' '--baseline' '--baseline-warn-days' '--on-expired' '--today' '--write-status' '--interactive' '--fail-on' '--lookahead' '--fail-on-eol' '--fail-within' '--policy' '--policy-online' '--all' '--by-owner' '--data-version' '--only' '--exclude' '*:path:_files' ;;
         baseline) _arguments '--output' '--data-version' '*:path:_files' ;;
         forecast) _arguments '--months' '--as-of' '--today' '--svg' '--animate' '--timeline' '--json' '--format' '--data-version' '--ics' '--force' '--target' '--effort' '--no-predicted' '--min-confidence' '--fleet' '--by' '--card' '--theme' '--digest' '--previous' '--owners' '--gitlab' '--gitlab-url' '*:path:_files' ;;
         forecast) _arguments '--months' '--as-of' '--today' '--timeline' '--json' '--format' '--data-version' '*:path:_files' ;;

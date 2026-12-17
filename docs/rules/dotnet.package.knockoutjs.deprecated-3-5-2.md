@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.knockoutjs.deprecated-3-5-2.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.knockoutjs.deprecated-3-5-2.html"
 image: "/assets/og/dotnet.package.knockoutjs.deprecated-3-5-2.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-09"
+last_modified_at: "2026-12-09"
 json_twin: "/rules/dotnet.package.knockoutjs.deprecated-3-5-2.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of knockoutjs as deprecated (reasons: Oth
 | Date from the source | The source gives no day |
 | Replacement | knockoutjs |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-05 by codex-agent, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-05 (90 days after the last review) |
+| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `dotnet.package.knockoutjs.deprecated-3-5-2` |
 
 ## Sources
 
-- [knockoutjs NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/knockoutjs/index.json) (accessed 2026-12-05)
+- [knockoutjs NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/knockoutjs/index.json) (accessed 2026-12-09)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "knockoutjs is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of knockoutjs as deprecated (reasons: Other). The publisher's message: \"Version 3.5.2 contains breaking changes that are fixed in 3.5.3\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-09",
       "keywords": [
         "deprecated",
         "dotnet",

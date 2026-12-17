@@ -28,7 +28,7 @@ The publisher marks the newest chart version (22.0.5) deprecated.
 | --- | --- |
 | Status | Deprecated |
 | Severity | medium |
-| Ecosystem | `kubernetes` |
+| Ecosystem | `helm-charts` |
 | Component | `pkg:generic/helm-chart/bitnami/prestashop` |
 | Affected versions | `vers:semver/*` |
 | Date from the source | The source gives no day |
@@ -44,25 +44,25 @@ The publisher marks the newest chart version (22.0.5) deprecated.
 
 ## Detected by
 
-The [`kubernetes`](../detectors/kubernetes.md) detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMPATIBILITY.md).
+No built-in detector reads `helm-charts` declarations yet; the rule is data in the [lifecycle registry](https://github.com/velella-sh/offing/blob/main/registry/helm-charts.json).
 
 ## Related
 
 ### Same ecosystem
 
-- [MutatingWebhookConfiguration admissionregistration.k8s.io/v1beta1 is no longer served](kubernetes.admissionregistration-k8s-io.mutatingwebhookconfiguration.v1beta1.removed.html)
-- [ValidatingWebhookConfiguration admissionregistration.k8s.io/v1beta1 is no longer served](kubernetes.admissionregistration-k8s-io.validatingwebhookconfiguration.v1beta1.removed.html)
-- [EKS 1.30 and earlier clusters are past end of extended support](kubernetes.amazon-eks.1-30-and-older.html)
-- [EKS 1.31 cluster is past end of standard support](kubernetes.amazon-eks.1-31.html)
-- [EKS 1.32 cluster is past end of standard support](kubernetes.amazon-eks.1-32.html)
-- [EKS 1.33 cluster is past end of standard support](kubernetes.amazon-eks.1-33.html)
-- [EKS 1.34 cluster is scheduled to leave standard support](kubernetes.amazon-eks.1-34.html)
-- [EKS 1.35 cluster is scheduled to leave standard support](kubernetes.amazon-eks.1-35.html)
+- [airbyte/airbyte Helm chart is deprecated](kubernetes.helm-chart.airbyte.airbyte.deprecated.html)
+- [argo/argo Helm chart is deprecated](kubernetes.helm-chart.argo.argo.deprecated.html)
+- [argo/argocd-applicationset Helm chart is deprecated](kubernetes.helm-chart.argo.argocd-applicationset.deprecated.html)
+- [argo/argocd-notifications Helm chart is deprecated](kubernetes.helm-chart.argo.argocd-notifications.deprecated.html)
+- [aws/csi-secrets-store-provider-aws Helm chart is deprecated](kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated.html)
+- [bitnami/dokuwiki Helm chart is deprecated](kubernetes.helm-chart.bitnami.dokuwiki.deprecated.html)
+- [bitnami/joomla Helm chart is deprecated](kubernetes.helm-chart.bitnami.joomla.deprecated.html)
+- [bitnami/kubeapps Helm chart is deprecated](kubernetes.helm-chart.bitnami.kubeapps.deprecated.html)
 
 
 ## Data
 
-This page is generated from [`registry/kubernetes.json`](https://github.com/velella-sh/offing/blob/main/registry/kubernetes.json), rule `kubernetes.helm-chart.bitnami.prestashop.deprecated`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
+This page is generated from [`registry/helm-charts.json`](https://github.com/velella-sh/offing/blob/main/registry/helm-charts.json), rule `kubernetes.helm-chart.bitnami.prestashop.deprecated`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
 
 <script type="application/ld+json">
 {
@@ -79,7 +79,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "dateModified": "2026-12-05",
       "keywords": [
         "deprecated",
-        "kubernetes",
+        "helm-charts",
         "medium"
       ],
       "about": {
@@ -99,7 +99,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
           "url": "https://artifacthub.io/packages/helm/bitnami/prestashop"
         }
       ],
-      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/kubernetes.json",
+      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/helm-charts.json",
       "publisher": {
         "@type": "Organization",
         "name": "Offing",

@@ -5,14 +5,14 @@ layout: doc
 permalink: "/rules/nodejs.runtime.eol-24.html"
 canonical_url: "https://velella.sh/offing/rules/nodejs.runtime.eol-24.html"
 image: "/assets/og/nodejs.runtime.eol-24.svg"
-review_date: "2026-12-05"
-last_modified_at: "2026-12-05"
+review_date: "2026-12-13"
+last_modified_at: "2026-12-13"
 json_twin: "/rules/nodejs.runtime.eol-24.json"
 ---
 
 # Node.js 24 reaches end-of-life on 2028-04-30
 
-**Scheduled end of life** as of 2028-04-30. Replacement: Node.js 24 LTS or later. Source: [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json).
+**Scheduled end of life** as of 2028-04-30. Replacement: Node.js 26 LTS or later. Source: [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json).
 
 Check a version:
 
@@ -32,16 +32,16 @@ Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, 
 | Component | `pkg:generic/nodejs` |
 | Affected versions | `vers:semver/>=24.0.0\|<25.0.0` |
 | Date from the source | 2028-04-30 |
-| Replacement | Node.js 24 LTS or later |
+| Replacement | Node.js 26 LTS or later |
 | Evidence last seen | 2026-11-15 |
-| Reviewed | 2026-12-05 by unreviewed |
-| Review due | 2027-12-05 (365 days after the last review) |
+| Reviewed | 2026-12-13 by ebb-gates@15 |
+| Review due | 2027-12-13 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-24` |
 
 ## Sources
 
-- [Node.js Release Working Group schedule](https://github.com/nodejs/Release/blob/main/schedule.json) (accessed 2026-12-05)
-- [Node.js 24.11.0 LTS announcement and support schedule](https://nodejs.org/en/blog/release/v24.11.0) (accessed 2026-12-05)
+- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) (accessed 2026-12-13)
+- [Node.js 24.11.0 LTS announcement and support schedule](https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/pages/en/blog/release/v24.11.0.md) (accessed 2026-12-13)
 
 ## Migration
 
@@ -52,7 +52,7 @@ Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, 
 
 **Steps**
 
-1. **Update the Node.js declaration.** Raise the reported engines or pinned runtime declaration to Node.js 24 LTS or later.
+1. **Update the Node.js declaration.** Raise the reported engines or pinned runtime declaration to Node.js 26 LTS or later.
 2. **Align runtime surfaces.** Update matching local version files, CI matrices, container images, and deployment configuration.
 
 **Verification**
@@ -108,7 +108,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "headline": "Node.js 24 reaches end-of-life on 2028-04-30 — dates, impact, migration",
       "description": "Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, according to the Node.js Release Working Group schedule.",
       "inLanguage": "en",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-13",
       "keywords": [
         "scheduled-end-of-life",
         "nodejs",
@@ -123,12 +123,12 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         {
           "@type": "CreativeWork",
           "name": "Node.js Release Working Group schedule",
-          "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
+          "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
         },
         {
           "@type": "CreativeWork",
           "name": "Node.js 24.11.0 LTS announcement and support schedule",
-          "url": "https://nodejs.org/en/blog/release/v24.11.0"
+          "url": "https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/pages/en/blog/release/v24.11.0.md"
         }
       ],
       "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/nodejs.json",
@@ -148,7 +148,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What is the lifecycle status of pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scheduled end of life as of 2028-04-30. Affected versions: vers:semver/>=24.0.0|\u003c25.0.0. Source: Node.js Release Working Group schedule (https://github.com/nodejs/Release/blob/main/schedule.json)."
+            "text": "Scheduled end of life as of 2028-04-30. Affected versions: vers:semver/>=24.0.0|\u003c25.0.0. Source: Node.js Release Working Group schedule (https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)."
           }
         },
         {
@@ -156,7 +156,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
           "name": "What replaces pkg:generic/nodejs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Node.js 24 LTS or later"
+            "text": "Node.js 26 LTS or later"
           }
         },
         {
