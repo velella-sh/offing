@@ -70,6 +70,6 @@ test("index rejects partial, failed, inconsistent and unsafe corpus records", ()
           { ...row, findings: [{ ...row.findings[0], ruleId: "sample", path: "package.json", severity: "invalid" }] },
         ],
       }),
-    /Missing severity/,
+    /severity/,
   );
 });

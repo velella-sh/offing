@@ -4,19 +4,38 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { dataInfoFrom } from "@velella/ebb/data-status";
-import { PUBLIC_VALIDATION_SCHEMA_VERSION, type CorpusReport } from "../benchmarks/corpus-result.js";
+import { z } from "zod";
+import { PUBLIC_VALIDATION_SCHEMA_VERSION } from "../benchmarks/corpus-result.js";
 import { renderBadgeSvg } from "../src/badge.js";
 import { severityValues } from "../src/domain.js";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
 
-interface RunPin {
-  scannedAt: string;
-  offingCommit: string;
-  ebbVersion: string;
-  stale: boolean;
-  runId: string;
-  attempt: string;
-}
+const runPinSchema = z.object({
+  scannedAt: z.string(),
+  offingCommit: z.string(),
+  ebbVersion: z.string(),
+  stale: z.boolean(),
+  runId: z.string(),
+  attempt: z.string(),
+});
+type RunPin = z.infer<typeof runPinSchema>;
+
+const corpusReportSchema = z.object({
+  schemaVersion: z.string(),
+  mode: z.string(),
+  fullRun: z.boolean(),
+  shard: z.unknown().optional(),
+  filter: z.unknown().optional(),
+  summary: z.object({ repositoryCount: z.number(), findingCount: z.number(), scanErrors: z.number() }),
+  repositories: z.array(
+    z.object({
+      repository: z.string(),
+      commit: z.string(),
+      error: z.string().optional(),
+      findings: z.array(z.object({ severity: z.enum(severityValues).optional() })),
+    }),
+  ),
+});
 
 const route = "/offing/eol-index/";
 const sha = /^[a-f0-9]{40}$/;
@@ -33,7 +52,7 @@ export function buildIndex(bytes: string, pin: RunPin) {
     typeof pin.stale !== "boolean"
   )
     throw new Error("Invalid EOL index run pin.");
-  const report = JSON.parse(bytes) as CorpusReport;
+  const report = corpusReportSchema.parse(JSON.parse(bytes));
   if (
     report.schemaVersion !== PUBLIC_VALIDATION_SCHEMA_VERSION ||
     report.mode !== "verify" ||
@@ -52,7 +71,7 @@ export function buildIndex(bytes: string, pin: RunPin) {
     }
     seen.add(id);
     const findings = row.findings.map(({ severity }) => {
-      if (severity === undefined || !severityValues.includes(severity)) throw new Error(`Missing severity for ${id}`);
+      if (severity === undefined) throw new Error(`Missing severity for ${id}`);
       return { severity };
     });
     return { repository: row.repository, id, commit: row.commit, findings };
@@ -180,7 +199,7 @@ async function main([command, reportPath, pinPath, root]: string[]) {
       `EOL index: ${index.repositoryCount} repositories, ${index.findingCount} findings, Ebb ${pin.ebbVersion}, report SHA-256 ${index.reportSha256}`,
     );
   } else if (command === "build" && root) {
-    await writeIndex(root, bytes, JSON.parse(await readFile(pinPath, "utf8")) as RunPin);
+    await writeIndex(root, bytes, runPinSchema.parse(JSON.parse(await readFile(pinPath, "utf8"))));
   } else {
     throw new Error("Expected record or build (with a docs-root).");
   }
