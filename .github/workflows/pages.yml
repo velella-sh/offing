@@ -24,7 +24,7 @@ jobs:
   tip:
     if: >-
       github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      ((github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
        (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
     name: batch tip
@@ -81,7 +81,7 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
-      - name: Build the EOL index from the latest successful main corpus artifact
+      - name: Build the EOL index from the latest complete main corpus artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/build-eol-index.sh

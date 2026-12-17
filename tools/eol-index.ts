@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { dataInfoFrom } from "@velella/ebb/data-status";
-import { PUBLIC_VALIDATION_SCHEMA_VERSION, reportFailed, type CorpusReport } from "../benchmarks/corpus-result.js";
+import { PUBLIC_VALIDATION_SCHEMA_VERSION, type CorpusReport } from "../benchmarks/corpus-result.js";
 import { renderBadgeSvg } from "../src/badge.js";
 import { severityValues } from "../src/domain.js";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
@@ -40,7 +40,7 @@ export function buildIndex(bytes: string, pin: RunPin) {
     !report.fullRun ||
     report.shard !== undefined ||
     report.filter !== undefined ||
-    reportFailed(report)
+    report.summary.scanErrors !== 0
   ) {
     throw new Error("The EOL index requires a complete, successful corpus verification.");
   }
@@ -139,19 +139,17 @@ export async function writeIndex(root: string, bytes: string, pin: RunPin) {
   await mkdir(join(root, "eol-index"), { recursive: true });
   await writeFile(join(root, "eol-index/snapshot.json"), json(index));
   await writeFile(
-    join(root, "_data/eol-index.md"),
+    join(root, "_data/eol-index.html"),
     [
-      `Scanned **${index.repositoryCount}** pinned repositories. Reported lifecycle findings: **${index.findingCount}**.`,
-      "",
-      metadata(index),
-      "",
-      `[Download the snapshot](${route}snapshot.json)`,
-      "",
-      "## Repositories",
-      "",
-      "| Repository | Findings |",
-      "| --- | ---: |",
-      ...index.repositories.map((row) => `| [${row.repository}](${row.page}) | ${row.findingCount} |`),
+      `<p>Scanned <strong>${index.repositoryCount}</strong> pinned repositories. Reported lifecycle findings: <strong>${index.findingCount}</strong>.</p>`,
+      `<p>Scan date (UTC): ${index.scannedAt.slice(0, 10)}. <a href="${index.evidence}">Corpus CI run and artifacts</a> · <a href="${route}snapshot.json">Download the snapshot</a>.</p>`,
+      '<h2 id="repositories">Repositories</h2>',
+      '<table><caption>Pinned public repositories</caption><thead><tr><th scope="col">Repository</th><th scope="col">Findings</th></tr></thead><tbody>',
+      ...index.repositories.map(
+        (row) =>
+          `<tr><th scope="row"><a href="${row.page}">${row.repository}</a></th><td>${row.findingCount}</td></tr>`,
+      ),
+      "</tbody></table>",
       "",
     ].join("\n"),
   );

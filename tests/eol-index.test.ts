@@ -41,8 +41,8 @@ test("public index replays the corpus counts and writes a versioned repository p
     assert.equal(index.findingCount, 1);
     assert.match(index.reportSha256, /^[a-f0-9]{64}$/);
     assert.match(
-      await read("_data/eol-index.md"),
-      /\[Owner\/Repo\]\(\/offing\/eol-index\/repositories\/owner\/repo\/\) \| 1/,
+      await read("_data/eol-index.html"),
+      /<a href="\/offing\/eol-index\/repositories\/owner\/repo\/">Owner\/Repo<\/a><\/th><td>1<\/td>/,
     );
     const page = await read("eol-index/repositories/owner/repo/index.md");
     assert.match(page, /2026-12-14/);
@@ -58,6 +58,7 @@ test("index rejects partial, failed, inconsistent and unsafe corpus records", ()
   const build = (value: typeof report) => buildIndex(JSON.stringify(value), pin);
   assert.throws(() => build({ ...report, fullRun: false }), /complete, successful/);
   assert.throws(() => build({ ...report, summary: { ...report.summary, scanErrors: 1 } }), /complete, successful/);
+  assert.equal(build({ ...report, summary: { ...report.summary, falsePositives: 1 } }).index.findingCount, 1);
   assert.throws(() => build({ ...report, summary: { ...report.summary, findingCount: 9 } }), /counts do not match/);
   assert.throws(() => build({ ...report, repositories: [{ ...row, repository: "owner/.." }] }), /Invalid or duplicate/);
   assert.throws(() => build({ ...report, repositories: [row, row] }), /Invalid or duplicate/);

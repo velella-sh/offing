@@ -19,7 +19,7 @@ docs/_data/fix-evals.json
 docs/_data/fix-evals-*.json
 docs/_data/state-of-eol-2027*.json
 docs/_data/campaign-demo-*.json
-docs/_data/eol-index.md
+docs/_data/eol-index.html
 docs/eol-index/repositories/
 docs/eol-index/snapshot.json
 docs/api/v1/

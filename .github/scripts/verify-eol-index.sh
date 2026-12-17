@@ -22,10 +22,15 @@ grep -Fq '<title>offing:' "$site/${relative}badge.svg"
 
 if [ -n "$host" ]; then
   public=$(mktemp -d)
+  digest=$(jq -er .reportSha256 "$snapshot")
   for file in eol-index/snapshot.json eol-index/index.html "${relative}index.html" "${relative}badge.svg"; do
     curl --fail --silent --show-error --max-time 20 --retry 5 --retry-all-errors \
-      "$host/offing/${file%index.html}" -o "$public/response"
-    cmp "$public/response" "$site/$file"
+      "$host/offing/${file%index.html}?snapshot=$digest" -o "$public/response"
+    case "$file" in
+      eol-index/index.html) grep -Fq "Reported lifecycle findings: <strong>$total</strong>" "$public/response" ;;
+      */index.html) grep -Fq "Reported lifecycle findings: <strong>$count</strong>" "$public/response" ;;
+      *) cmp "$public/response" "$site/$file" ;;
+    esac
   done
 fi
 jq -r --arg page "$page" '"EOL index: \(.repositoryCount) repositories, \(.findingCount) findings, Ebb \(.ebbVersion); \(.evidence); SHA-256 \(.reportSha256); checked \($page)badge.svg"' "$snapshot" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"

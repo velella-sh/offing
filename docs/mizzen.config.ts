@@ -174,14 +174,14 @@ export default {
     leaderboard,
     {
       name: "offing-eol-index",
-      inputs: ["_data/eol-index.md"],
-      async markdown({ path, markdown }: { path: string; markdown: string }) {
-        if (path !== "eol-index/index.md") return markdown;
-        const snapshot = await readFile(new URL("_data/eol-index.md", import.meta.url), "utf8").catch((error: NodeJS.ErrnoException) => {
+      inputs: ["_data/eol-index.html"],
+      async content<T extends { readonly url: string; readonly html: string }>(page: T): Promise<T> {
+        if (!page.url.endsWith("/eol-index/")) return page;
+        const snapshot = await readFile(new URL("_data/eol-index.html", import.meta.url), "utf8").catch((error: NodeJS.ErrnoException) => {
           if (error.code !== "ENOENT") throw error;
-          return "No verified corpus snapshot has been published yet.";
+          return "<p>No verified corpus snapshot has been published yet.</p>";
         });
-        return `${markdown}\n${snapshot}\n`;
+        return { ...page, html: `${page.html}\n${snapshot}\n` };
       },
     },
     {

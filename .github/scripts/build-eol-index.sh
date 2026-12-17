@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Only consume artifacts belonging to completed, successful Corpus runs on this repository's main.
+# Only consume artifacts from completed Corpus runs on this repository's main. A complete
+# scan may publish index evidence even when its reviewed accuracy expectations drifted.
 # Scheduled record-only and manually dispatched affected runs do not upload index evidence.
-for run in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow corpus.yml --branch main --status success --limit 30 \
-  --json databaseId,event --jq '.[] | select(.event == "schedule" or .event == "workflow_dispatch") | .databaseId'); do
+recent_runs() {
+  gh run list --repo "$GITHUB_REPOSITORY" --workflow corpus.yml --branch main --status completed --event "$1" --limit 30 \
+    --json databaseId,createdAt,conclusion --jq '.[] | select(.conclusion == "success" or .conclusion == "failure") | [.createdAt, .databaseId] | @tsv'
+}
+scheduled=$(recent_runs schedule)
+dispatched=$(recent_runs workflow_dispatch)
+runs=$(printf '%s\n' "$scheduled" "$dispatched" | sort -r | cut -f2)
+for run in $runs; do
   artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=eol-index-evidence" \
     --jq '.artifacts[] | select(.expired == false) | .id')
   if [ -z "$artifact" ]; then continue; fi

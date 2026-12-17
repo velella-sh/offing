@@ -198,7 +198,7 @@ jobs:
     name: corpus (merge shards)
     needs: full
     if: >-
-      always() && needs.full.result == 'success' &&
+      !cancelled() && (needs.full.result == 'success' || needs.full.result == 'failure') &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -235,12 +235,21 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Record reproducible EOL index evidence
+        id: index
+        # Accuracy mismatches still fail Corpus. The index reports observed counts from a complete scan.
+        if: ${{ !cancelled() && hashFiles('corpus-result.json') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if ! jq -e '.summary.scanErrors == 0' corpus-result.json >/dev/null; then
+            echo 'Skipping EOL index evidence: some corpus repositories could not be scanned.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           scanned_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           OFFING_CORPUS_SCANNED_AT="$scanned_at" node dist/tools/eol-index.js record corpus-result.json eol-index-pin.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
       - name: Upload EOL index evidence
+        if: ${{ !cancelled() && steps.index.outputs.ready == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: eol-index-evidence
