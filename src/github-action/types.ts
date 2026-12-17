@@ -94,6 +94,8 @@ export interface GitHubActionOptions {
   /** Block when unexcepted lifecycle deadlines fall in this inclusive day window. */
   releaseGateDays?: number;
   failOnSeverity?: SeverityGate;
+  failOnEol?: boolean;
+  failWithin?: number;
   /** `"diff"` scans the pull request `base..head` refs and judges only what the PR introduces; `"scan"` (default) scans the checked-out tree. */
   mode?: "scan" | "diff";
   /** The `<base>..<head>` refs compared when `mode` is `"diff"`; the pull request event's base and head SHAs. */

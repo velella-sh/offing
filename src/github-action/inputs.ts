@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { severityValues } from "../domain.js";
 import type { ImageInput } from "../image-scan/input.js";
 import { relativePosix } from "../paths.js";
+import { parseFailWithin } from "../policy.js";
 import { MAXIMUM_WORKSPACE_DEPTH, SKIPPED_DIRECTORIES, globToRegExp } from "../workspaces.js";
 import type { AnnotationScope, GitHubActionOptions, SeverityGate } from "./types.js";
 
@@ -27,6 +28,17 @@ export function parsePathsInput(value: string): string[] {
 
 export function parseFleetPolicyInput(value: string | undefined): string | undefined {
   return value?.trim() || undefined;
+}
+
+export function parseLifecycleGateInputs(endedInput?: string, daysInput?: string) {
+  const ended = endedInput?.trim() || "false";
+  if (ended !== "true" && ended !== "false") throw new Error("fail-on-eol must be true or false.");
+  const failOnEol = ended === "true";
+  const days = daysInput?.trim();
+  if (!days) return { failOnEol };
+  const failWithin = parseFailWithin(days);
+  if (failWithin === undefined) throw new Error("fail-within must be a whole number of days from 0 through 3650.");
+  return { failOnEol, failWithin };
 }
 
 export function parseSbomInput(

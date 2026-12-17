@@ -123,6 +123,11 @@ Keep the scope narrow and apply the gate to undated findings as well.
 
 ## Move from xeol
 
+Use `offing scan --fail-on-eol --fail-within 90` to block ended deadlines and
+deadlines in the next 90 days. The date-based gates ignore undated findings and
+respect policy exceptions. See [Migrate from xeol](https://velella.sh/offing/guides/from-xeol/) and
+[Migrate the Ebb Action gate](https://velella.sh/offing/guides/from-ebb-action/).
+
 For xeol's `--lookahead 90d --fail-on-eol-found`, use `offing scan --lookahead 90d`.
 It adds a blocking `days-left` rule alongside configured rules and accepts whole days,
 weeks of 7 days, and years of 365 days. Use `--lookahead 0d` to gate dated findings already

@@ -4,11 +4,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 import { renderBadgeSvg } from "../badge.js";
-import type { Finding, LifecyclePolicy, ScanResult } from "../domain.js";
+import type { Finding, LifecyclePolicy, PolicyRule, ScanResult } from "../domain.js";
 import { renderJson, renderSarif } from "../reporters.js";
 import { loadConfig } from "../config.js";
 import { resolveLifecyclePolicy } from "../fleet-policy/load.js";
-import { applyRepositoryPolicy, findingsAtSeverity, policySuppressedFindings } from "../policy.js";
+import { applyRepositoryPolicy, findingsAtSeverity, lifecycleGateRules, policySuppressedFindings } from "../policy.js";
 import { changedLines, planFixSuggestions, selectChangedAnnotations } from "./diff.js";
 import { parseAnnotations, parseGate } from "./inputs.js";
 import { annotationFor, renderBadge } from "./render.js";
@@ -36,6 +36,7 @@ async function writeReports(
   scanned: ScanOutcome,
   policy: LifecyclePolicy | undefined,
   today: string,
+  rules: readonly PolicyRule[],
 ): Promise<{ reportPath: string; sarifPath?: string; sarifUploadPath?: string }> {
   const reportPath = resolve(options.reportPath);
   await mkdir(dirname(reportPath), { recursive: true });
@@ -48,7 +49,7 @@ async function writeReports(
     : undefined;
   const sarifSuppressions = {
     baseline: scanned.suppressed,
-    policy: policySuppressedFindings(result.findings, policy, today),
+    policy: policySuppressedFindings(result.findings, policy, today, rules),
   };
   const sarifOptions = { predictions, sarifCategory: sarifCategory(options, result.root) };
   const sarif = renderSarif(result, { ...sarifOptions, sarifSuppressions });
@@ -127,14 +128,15 @@ export async function runGitHubAction(options: GitHubActionOptions): Promise<Git
   const { expiredFailure, diff, packages, agent } = scanned;
   const today = options.today ?? scanned.result.scannedAt.slice(0, 10);
   const releaseGate = await runReleaseGate(root, options, policy, today);
+  const rules = lifecycleGateRules(options.failOnEol ?? false, options.failWithin);
   const result = await applyRepositoryPolicy(
     scanned.result,
     policy,
     today,
-    undefined,
+    rules,
     scansWholeRepository(options) ? { ignore: config?.ignore } : undefined,
   );
-  const reports = await writeReports(options, result, scanned, policy, today);
+  const reports = await writeReports(options, result, scanned, policy, today, rules);
 
   const gateFailed = findingsAtSeverity(result.findings, gate).length > 0;
   const policyFailed = (result.policy?.violations.length ?? 0) > 0;
