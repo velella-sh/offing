@@ -6,12 +6,14 @@ import type { Finding, ScanResult } from "./domain.js";
 import type { ScanOptions } from "./engine/index.js";
 import { supportWarning } from "./policy.js";
 import { scanSbomFile } from "./sbom-scan.js";
+import type { ImageInput } from "./image-scan/input.js";
 import { scanWithBuiltIns } from "./scan-builtins.js";
 
 /** One scan as an interface asks for it: the repository and the policies applied to what the engine finds. */
 export interface ScanRequest {
   root: string;
   sbom?: string;
+  image?: ImageInput;
   /** A baseline file, relative to `root`, whose suppressions are applied. */
   baselinePath?: string;
   /** The reference day (YYYY-MM-DD) for baseline expiry and minimum support. Defaults to today in UTC. */
@@ -37,9 +39,7 @@ export interface ScanRequestOutcome {
  * outcome into their output.
  */
 export async function runScanRequest(request: ScanRequest): Promise<ScanRequestOutcome> {
-  let result = request.sbom
-    ? await scanSbomFile(request.sbom, request.root, true)
-    : await scanWithBuiltIns(request.root, request.engine);
+  let result = await scanRequestInput(request);
   const today = request.today ?? new Date().toISOString().slice(0, 10);
   result = supportWarning(result, request.minSupportDays, today);
   if (!request.baselinePath) return { result, expiredFailure: false, suppressed: [] };
@@ -53,4 +53,13 @@ export async function runScanRequest(request: ScanRequest): Promise<ScanRequestO
     suppressed: evaluated.suppressed,
     expiredFailure: expiredSuppressionsFail(request.onExpired, evaluated.expired),
   };
+}
+
+async function scanRequestInput(request: ScanRequest): Promise<ScanResult> {
+  if (request.image) {
+    const { scanImage } = await import("./image-scan/index.js");
+    return scanImage(request.image, request.root, true);
+  }
+  if (request.sbom) return scanSbomFile(request.sbom, request.root, true);
+  return scanWithBuiltIns(request.root, request.engine);
 }

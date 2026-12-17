@@ -18,7 +18,6 @@ import {
   highestSeverity,
   nextEndOfLife,
   parsePathsInput,
-  parseSbomInput,
   PR_COMMENT_MARKER,
   renderFindingsJson,
   renderComment,
@@ -30,7 +29,8 @@ import {
   suggestionComment,
 } from "./github-action.js";
 import { readReleaseGateDays, releaseGateSummary } from "./github-action/release-gate.js";
-import { parseFleetPolicyInput } from "./github-action/inputs.js";
+import { actionArtifacts, parseFleetPolicyInput } from "./github-action/inputs.js";
+import type { ImageInput } from "./image-scan/input.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
 import { preparePullRequestCountdown } from "./github-action/pr-context.js";
@@ -422,6 +422,7 @@ interface RunContext {
   root: string;
   scanPaths: string[] | undefined;
   sbom: string | undefined;
+  image: ImageInput | undefined;
   event: PullRequestEvent;
   diff: DiffScope | undefined;
   fork: boolean;
@@ -540,6 +541,7 @@ function scanOptionsFor(ctx: RunContext): Partial<RunOptions> {
   return {
     ...(scanPaths ? { paths: scanPaths } : {}),
     ...(ctx.sbom ? { sbom: ctx.sbom } : {}),
+    ...(ctx.image ? { image: ctx.image } : {}),
     ...(reportPaths.sarifPath ? { sarifPath: reportPaths.sarifPath } : {}),
     uploadSarif: env["INPUT_UPLOAD-SARIF"] === "true",
     ...(reportPaths.badgePath ? { badgePath: reportPaths.badgePath } : {}),
@@ -668,7 +670,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   if (env["INPUT_RELEASE-GATE-DAYS"]?.trim() && (inputMode === "diff" || pathPatterns.length > 0)) {
     throw new Error("release-gate-days requires one root or SBOM in scan mode.");
   }
-  const sbom = parseSbomInput(env.INPUT_SBOM, inputMode, pathPatterns);
+  const artifacts = actionArtifacts(env, inputMode, pathPatterns);
   const event = await readEvent(env.GITHUB_EVENT_PATH);
   const diff = inputMode === "diff" ? resolveDiffMode(event) : undefined;
   const suggestFixes = env["INPUT_SUGGEST-FIXES"] === "true";
@@ -698,7 +700,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
     workspace,
     root,
     scanPaths,
-    sbom,
+    ...artifacts,
     event,
     diff,
     fork,

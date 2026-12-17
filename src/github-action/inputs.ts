@@ -2,9 +2,10 @@ import { readdir, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 import { severityValues } from "../domain.js";
+import type { ImageInput } from "../image-scan/input.js";
 import { relativePosix } from "../paths.js";
 import { MAXIMUM_WORKSPACE_DEPTH, SKIPPED_DIRECTORIES, globToRegExp } from "../workspaces.js";
-import type { AnnotationScope, SeverityGate } from "./types.js";
+import type { AnnotationScope, GitHubActionOptions, SeverityGate } from "./types.js";
 
 export const severityRank = new Map(severityValues.map((severity, index) => [severity, index]));
 
@@ -38,6 +39,41 @@ export function parseSbomInput(
   if (mode === "diff" || paths.length > 0)
     throw new Error("sbom requires scan mode and cannot be combined with paths.");
   return path;
+}
+
+export function parseImageInput(value: string | undefined, pull: string | undefined): ImageInput | undefined {
+  const target = value?.trim();
+  if (pull === "true") {
+    if (!target?.startsWith("image:")) throw new Error("image-pull requires an image:<ref> target.");
+    return { target, pull: true };
+  }
+  if (pull && pull !== "false") throw new Error("image-pull must be true or false.");
+  return target ? { target } : undefined;
+}
+
+export function validateImageScanMode(
+  options: Pick<GitHubActionOptions, "image" | "sbom" | "mode" | "paths"> & {
+    releaseGateDays?: number | string;
+  },
+): void {
+  if (!options.image) return;
+  if (options.sbom || options.mode === "diff" || options.paths?.length || options.releaseGateDays !== undefined) {
+    throw new Error("image requires scan mode and cannot be combined with sbom, paths or release-gate-days.");
+  }
+}
+
+export function actionArtifacts(env: Record<string, string | undefined>, mode: "scan" | "diff", paths: string[]) {
+  const sbom = parseSbomInput(env.INPUT_SBOM, mode, paths);
+  const image = parseImageInput(env.INPUT_IMAGE, env["INPUT_IMAGE-PULL"]);
+  const releaseGateDays = env["INPUT_RELEASE-GATE-DAYS"]?.trim();
+  validateImageScanMode({
+    paths,
+    mode,
+    ...(sbom ? { sbom } : {}),
+    ...(image ? { image } : {}),
+    ...(releaseGateDays ? { releaseGateDays } : {}),
+  });
+  return { sbom, image };
 }
 
 function isGlobPattern(pattern: string): boolean {

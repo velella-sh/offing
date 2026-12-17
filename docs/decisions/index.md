@@ -131,3 +131,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0109](0109-ebb-sbom-enrichment.md) | Use the Ebb Lifecycle Format for SBOM enrichment | Keep the Offing command and data pins while delegating SBOM output to Ebb. |
 | [0110](0110-sarif-code-scanning.md) | Version the SARIF lifecycle consumer contract | Add code scanning severity, stable categories, and external suppressions to SARIF v1. |
 | [0111](0111-ebb-input-readers.md) | Read SBOMs and installed lifecycle declarations with Ebb | Add SPDX 3.0 and local OpenEoX inputs, preserve CLE findings and migrate SBOM predictions. |
+| [0112](0112-image-scan.md) | Use the scan result for image inventory and lifecycle findings | Add image observations to the existing scan format and keep registry acquisition explicit. |

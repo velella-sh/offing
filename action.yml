@@ -22,6 +22,14 @@ inputs:
     description: CycloneDX, SPDX or Syft JSON SBOM file under path. Use with scan mode and leave paths empty.
     required: false
     default: ""
+  image:
+    description: A docker save archive under path, or image:<ref> from the runner's Docker store. Requires scan mode.
+    required: false
+    default: ""
+  image-pull:
+    description: Explicitly pull image:<ref> from its registry before scanning. Requires registry access on the runner.
+    required: false
+    default: "false"
   baseline:
     description: >-
       Optional baseline path relative to path. Leave empty to report every finding. On the first run of an
@@ -284,6 +292,8 @@ runs:
         INPUT_PATHS: ${{ inputs.paths }}
         INPUT_POLICY: ${{ inputs.policy }}
         INPUT_SBOM: ${{ inputs.sbom }}
+        INPUT_IMAGE: ${{ inputs.image }}
+        INPUT_IMAGE-PULL: ${{ inputs.image-pull }}
         INPUT_RELEASE-GATE-DAYS: ${{ inputs.release-gate-days }}
         INPUT_BASELINE: ${{ inputs.baseline }}
         INPUT_BASELINE-WARN-DAYS: ${{ inputs.baseline-warn-days }}

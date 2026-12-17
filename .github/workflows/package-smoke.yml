@@ -905,6 +905,13 @@ jobs:
             console.log(`docker scan: ${scan.findings.length} findings`);
           ' "$out/docker-scan.json"
 
+      - name: acc-image-scan
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/package-smoke"
+          node .github/scripts/acc-image-scan.ts "$out"/*.tgz \
+            "$out/npm-install/node_modules/.bin/offing" dist/action/index.js offing-package-smoke
+
       - name: acc-fix-pr
         env:
           OFFING_FIX_PR_ACTION: ${{ github.workspace }}/dist/action/index.js

@@ -10,6 +10,7 @@ import { required } from "../required.js";
 import { diffWithBuiltIns } from "../scan-builtins.js";
 import { runScanRequest, type ScanRequestOutcome } from "../scan-request.js";
 import { agentAttribution } from "./agent-authors.js";
+import { validateImageScanMode } from "./inputs.js";
 import { reviewFindings, reviewRange } from "./review.js";
 import type { GitHubActionOptions, PackageScanSummary } from "./types.js";
 
@@ -67,12 +68,13 @@ async function scanOneRoot(
   root: string,
   options: Pick<
     GitHubActionOptions,
-    "sbom" | "baselinePath" | "today" | "baselineWarnDays" | "onExpired" | "minSupportDays"
+    "sbom" | "image" | "baselinePath" | "today" | "baselineWarnDays" | "onExpired" | "minSupportDays"
   >,
 ): Promise<ScanRequestOutcome> {
   return runScanRequest({
     root,
     ...(options.sbom === undefined ? {} : { sbom: options.sbom }),
+    ...(options.image === undefined ? {} : { image: options.image }),
     ...(options.baselinePath === undefined ? {} : { baselinePath: options.baselinePath }),
     ...(options.today === undefined ? {} : { today: options.today }),
     ...(options.baselineWarnDays === undefined ? {} : { baselineWarnDays: options.baselineWarnDays }),
@@ -183,6 +185,7 @@ export async function scanInMode(
   options: GitHubActionOptions,
   compare: typeof diffWithBuiltIns = diffWithBuiltIns,
 ): Promise<ScanOutcome> {
+  validateImageScanMode(options);
   if (options.sbom && (options.mode === "diff" || options.paths?.length)) {
     throw new Error("sbom requires scan mode and cannot be combined with paths.");
   }

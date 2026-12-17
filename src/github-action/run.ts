@@ -18,12 +18,13 @@ import { scanInMode, type ScanOutcome } from "./scan.js";
 import type { AnnotationScope, GitHubActionOptions, GitHubActionOutcome, LineRange } from "./types.js";
 
 function scansWholeRepository(options: GitHubActionOptions): boolean {
-  return options.mode !== "diff" && !options.sbom && !options.paths?.length;
+  return options.mode !== "diff" && !options.sbom && !options.image && !options.paths?.length;
 }
 
 function sarifCategory(options: GitHubActionOptions, root: string): string {
   if (options.mode === "diff") return "offing-diff";
   if (options.sbom) return "offing-sbom";
+  if (options.image) return "offing-image";
   if (!options.paths?.length) return "offing";
   const paths = [...new Set(options.paths.map((path) => relativePosix(root, resolve(path))))].sort();
   return `offing-paths-${createHash("sha256").update(JSON.stringify(paths)).digest("hex").slice(0, 16)}`;
@@ -98,6 +99,7 @@ async function planAnnotations(
   unannotated: number;
   suggestions: GitHubActionOutcome["suggestions"];
 }> {
+  if (options.image) return { annotations: [], unannotated: result.findings.length, suggestions: [] };
   const scope = parseAnnotations(options.annotations, options.mode === "diff" ? "diff" : "scan");
   const diffRange = options.mode === "diff" ? options.diffRange : undefined;
   const changed =

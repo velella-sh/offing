@@ -3,6 +3,7 @@ import type { ExpiredPolicy } from "../baseline.js";
 import type { DiffResult } from "../diff.js";
 import type { GateDecision } from "../release-gate/decision.js";
 import type { Finding, ScanResult, Severity, SourceLocation } from "../domain.js";
+import type { ImageInput } from "../image-scan/input.js";
 
 /** The severity threshold that fails an Action run; `none` never fails on a finding. */
 export type SeverityGate = Severity | "none";
@@ -72,6 +73,7 @@ export interface GitHubActionOptions {
   paths?: readonly string[];
   /** A JSON SBOM under root. Applies to scan mode only. */
   sbom?: string;
+  image?: ImageInput;
   /** Local or already pinned organization policy selected for the scan. */
   policy?: string;
   /** When set, write the complete SARIF 2.1.0 report. */

@@ -218,12 +218,21 @@ export interface PolicyViolation {
   expiredException?: Pick<PolicyException, "expires" | "reason">;
 }
 
-/** The complete result of scanning one repository. */
+export interface ImageComponent {
+  kind: "os" | "runtime" | "package";
+  purl: string;
+  version: string;
+  location: SourceLocation;
+  status: "affected" | "not-affected" | "no-data";
+}
+
+/** The complete result of a scan. */
 export interface ScanResult {
   schemaVersion: "offing.scan.v1";
   root: string;
   scannedAt: string;
   identity?: ScanIdentity;
+  image?: { target: string; components: ImageComponent[] };
   policy?: { violations: PolicyViolation[] };
   findings: Finding[];
   unclassified?: UnclassifiedSummary;

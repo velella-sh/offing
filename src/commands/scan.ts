@@ -6,6 +6,8 @@ export const command: CliCommand = {
   flags: [
     "--demo",
     "--sbom",
+    "--image",
+    "--image-pull",
     "--json",
     "--format",
     "--baseline",
@@ -43,9 +45,12 @@ export const command: CliCommand = {
     "  offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM",
     "  offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead",
     "  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy",
+    "  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image",
   ],
-  usageSlots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.3],
+  usageSlots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.3, 30.4],
   run(args, ctx) {
+    const target = args[0];
+    if (target?.startsWith("image:")) return runScanPipeline("scan", ["--image", target, ...args.slice(1)], ctx);
     return runScanPipeline("scan", args, ctx);
   },
 };

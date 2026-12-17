@@ -55,6 +55,7 @@ import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
 import { classifyError, DEFAULT_REASONS, type ErrorCode } from "../offing-error.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
+import { artifactFlag, artifactScanProblem } from "../cli-artifact-scan.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import {
   checkLookahead,
@@ -73,6 +74,7 @@ export { EXIT_CODES };
 const valueOptions = new Set([
   "--baseline",
   "--sbom",
+  "--image",
   "--output",
   "--format",
   "--fail-on",
@@ -491,8 +493,9 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   if (takesFindingId && !gated.findingId) return ctx.fail("usage", "Missing finding ID.", `\n${ctx.help}`);
   const lookaheadError = checkLookahead(gated, ctx) ?? checkPolicyReference(gated, ctx);
   if (lookaheadError !== undefined) return lookaheadError;
-  if (gated.args.includes("--sbom")) {
-    return preScanPhase(gated, ctx) ?? runSbomScan(gated, ctx);
+  const artifact = artifactFlag(gated);
+  if (artifact || gated.args.includes("--image-pull")) {
+    return preScanPhase(gated, ctx) ?? runArtifactScan(gated, artifact, ctx);
   }
   const early = await repositoryPhase(gated, ctx);
   if (early !== undefined) return early;
@@ -501,17 +504,12 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   return runScanFamily(gated, ctx);
 }
 
-/** Read one SBOM, then apply the same scan reporting and severity policy as a repository scan. */
-async function runSbomScan(state: Gated, ctx: CommandContext): Promise<number> {
-  const input = state.optionValue("--sbom");
-  if (state.command !== "scan" || !input || input.startsWith("--") || state.optionValues("--sbom").length !== 1) {
-    return ctx.fail("usage", "Use offing scan --sbom <file|-> with exactly one SBOM.");
+function runArtifactScan(state: Gated, artifact: ReturnType<typeof artifactFlag>, ctx: CommandContext) {
+  if (artifact !== "--image" && state.args.includes("--image-pull")) {
+    return ctx.fail("usage", "--image-pull requires --image image:<ref>.");
   }
-  const unsupported = ["--demo", "--all", "--by-owner", "--write-status", "--interactive"];
-  if (state.positional.length > 0 || unsupported.some((flag) => state.args.includes(flag))) {
-    return ctx.fail("usage", "--sbom cannot be combined with repository operands, " + unsupported.join(", ") + ".");
-  }
-  return runScanFamily(state, ctx);
+  const problem = artifact && artifactScanProblem(state, artifact);
+  return problem ? ctx.fail("usage", problem) : runScanFamily(state, ctx);
 }
 
 async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number> {
@@ -532,7 +530,7 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
           policy,
           today,
           lookahead,
-          state.demo || state.optionValue("--sbom") !== undefined
+          state.demo || artifactFlag(state) !== undefined
             ? undefined
             : { ignore: scanIgnorePatterns(state, state.config) },
         )
@@ -573,7 +571,12 @@ async function scanWithFilters(
   return { result, asOfValue };
 }
 
-function scanInput(state: Gated): Promise<ScanResult> {
+async function scanInput(state: Gated): Promise<ScanResult> {
+  const image = state.optionValue("--image");
+  if (image !== undefined) {
+    const { scanImage } = await import("../image-scan/index.js");
+    return scanImage({ target: image, pull: state.args.includes("--image-pull") });
+  }
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
@@ -739,8 +742,8 @@ async function renderScanReport(
 ): Promise<string> {
   const { format, json, command } = state;
   const asOf = asOfValue ?? new Date().toISOString().slice(0, 10);
-  const sbom = state.args.includes("--sbom");
-  const firstRun = command === "scan" && !sbom && !(await hasPersonalConfig());
+  const artifact = artifactFlag(state);
+  const firstRun = command === "scan" && !artifact && !(await hasPersonalConfig());
   if (format !== undefined) {
     const reporter = getScanReporter(format);
     if (reporter) {
@@ -751,7 +754,7 @@ async function renderScanReport(
         });
       }
       if (format === "sarif") {
-        const sarifCategory = sbom ? "offing-sbom" : state.demo ? "offing-demo" : undefined;
+        const sarifCategory = artifact ? `offing-${artifact.slice(2)}` : state.demo ? "offing-demo" : undefined;
         return reporter.render(result, {
           sarifCategory,
           sarifSuppressions,

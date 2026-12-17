@@ -7,6 +7,8 @@ description: "A reusable Action that scans the checked-out repository locally, a
 
 Offing's reusable Action scans the checked-out repository locally, emits GitHub annotations for findings, compares against an optional baseline, enforces a severity gate, and writes the versioned JSON result.
 
+Use `image` in scan mode to apply the same severity gate and reports to a Linux image. See [Scan a container image](IMAGE_SCAN.md) for tarball and Docker runner examples.
+
 ## What it looks like
 
 One comment per pull request, updated in place on every re-run, with the severity counts, the top findings, and their exact location. Each row links to the source the rule cites, so a reviewer can check the claim before changing code.
