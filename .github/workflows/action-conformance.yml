@@ -45,6 +45,11 @@ jobs:
           repository: ${{ inputs.action_repository || github.repository }}
           ref: ${{ inputs.action_ref || github.sha }}
           persist-credentials: false
+      - name: Verify the packaged Action ref
+        if: inputs.expected_sha != ''
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - name: Check out the contract and runner
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -66,11 +71,7 @@ jobs:
       - name: Replay numeric exit statuses
         if: inputs.build || inputs.expected_sha != ''
         shell: bash
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
-        run: |
-          if [[ -n "$EXPECTED_SHA" ]]; then test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"; fi
-          node .offing-contract/.github/scripts/acc-ci-contract.mjs action "$GITHUB_WORKSPACE/dist/action/index.js" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node .offing-contract/.github/scripts/acc-ci-contract.mjs action "$GITHUB_WORKSPACE/dist/action/index.js" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: acc-ai-pr-review
         working-directory: .offing-contract
         env:

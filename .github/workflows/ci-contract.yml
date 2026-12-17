@@ -98,6 +98,7 @@ jobs:
           fi
           {
             printf 'Commit: %s\n\nPackage: %s\n\n' "${RELEASE_SHA:-$GITHUB_SHA}" "$package"
+            jq -er '.packages["node_modules/@velella/offing"].integrity' "$work/package-lock.json"
             docker image inspect --format 'Image: {{.Id}} {{join .RepoDigests " "}}' "$image"
             node .github/scripts/acc-ci-contract.mjs cli "$work/node_modules/.bin/offing"
             node .github/scripts/acc-ci-contract.mjs docker "$image"
