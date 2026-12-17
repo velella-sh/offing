@@ -33,17 +33,21 @@ with deadlines on or before today. The Action's independent severity gate is
 | `purls` or `file` with a PURL list | No direct Action input; supply a JSON SBOM with PURLs, or keep Ebb for PURL queries. |
 | `sbom-output`, `as-of`, or `report` output | No direct mapping. Offing scans the SBOM and writes its own report (`report-path`); use CLI `--as-of` for a dated replay. |
 
-For a repository-wide gate in pre-commit, add the flags to Offing's hook. An
-`entry` override replaces the built-in `--fail-on high` severity gate here:
+For a repository-wide gate in pre-commit, install the published npm package in
+a local hook's Node environment and use the equivalent CLI flags:
 
 ```yaml
 repos:
-  - repo: https://github.com/velella-sh/offing
-    rev: v0.1.3
+  - repo: local
     hooks:
       - id: offing
+        name: Offing lifecycle gate
+        language: node
+        additional_dependencies: ['@velella/offing@0.1.3']
         entry: offing scan . --fail-on none --fail-on-eol --fail-within 30 --format compact
+        pass_filenames: false
+        always_run: true
 ```
 
 To gate an SBOM instead, replace `.` with `--sbom image.cdx.json` in `entry`.
-See the [Action inputs](../GITHUB_ACTION.md#inputs) and the [xeol migration](from-xeol.md).
+See the [Action inputs](../GITHUB_ACTION.md#inputs-and-outputs) and the [xeol migration](from-xeol.md).
