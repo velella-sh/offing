@@ -5,6 +5,8 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import type { DataInfo, Finding, ScanResult, Severity } from "../src/domain.js";
+import { createBaseline } from "../src/baseline.js";
+import { runGitHubAction } from "../src/github-action/run.js";
 import { renderSarif } from "../src/reporters.js";
 import { runCli } from "./cli-runner.js";
 
@@ -129,9 +131,92 @@ test("severity maps to SARIF levels", () => {
     const sarif = JSON.parse(
       renderSarif(scan([finding("npm.package.request.deprecated", "package.json", 1, severity)])),
     );
-    return sarif.runs[0].results[0].level;
+    const { tool, results } = sarif.runs[0];
+    assert.equal(tool.driver.rules[0].properties["security-severity"], results[0].properties["security-severity"]);
+    return [results[0].level, results[0].properties["security-severity"]];
   });
-  assert.deepEqual(levels, ["error", "error", "warning", "note", "note"]);
+  assert.deepEqual(levels, [
+    ["error", "9.0"],
+    ["error", "7.0"],
+    ["warning", "4.0"],
+    ["note", "1.0"],
+    ["note", "0.0"],
+  ]);
+});
+
+test("scan and Action SARIF preserve accepted findings while leaving gates and JSON unchanged", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-sarif-suppressions-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, "package.json"), '{"dependencies":{"request":"2.88.2"}}');
+  await writeFile(join(root, ".nvmrc"), "18\n");
+  const today = "2026-12-16";
+  const args = ["scan", root, "--today", today];
+  const original = JSON.parse((await runCli([...args, "--json"])).stdout) as ScanResult;
+  const accepted = original.findings.filter(({ location }) => location.path === "package.json");
+  assert.ok(accepted.length);
+  const baselinePath = join(root, "baseline.json");
+  await writeFile(baselinePath, JSON.stringify(createBaseline({ ...original, findings: accepted })));
+  await writeFile(
+    join(root, ".offing.json"),
+    JSON.stringify({
+      policy: {
+        rules: [{ id: "node", path: ".nvmrc" }],
+        exceptions: [{ path: ".nvmrc", reason: "Synthetic policy exception", expires: today }],
+      },
+    }),
+  );
+  const result = await runCli([...args, "--baseline", baselinePath, "--format", "sarif"]);
+  assert.equal(result.code, 0, result.stderr);
+  const run = JSON.parse(result.stdout).runs[0];
+  assert.equal(run.automationDetails.id, "offing/");
+  assert.equal(run.properties.offingSarifProfile, "offing.sarif.v1");
+  const suppressions = (log: typeof run) =>
+    Object.fromEntries(
+      log.results.map(
+        (item: {
+          locations: { physicalLocation: { artifactLocation: { uri: string } } }[];
+          suppressions: { kind: string; status: string; justification: string }[];
+        }) => [item.locations[0]?.physicalLocation.artifactLocation.uri, item.suppressions],
+      ),
+    );
+  const expected = {
+    ".nvmrc": [{ kind: "external", status: "accepted", justification: "Offing policy exception" }],
+    "package.json": [{ kind: "external", status: "accepted", justification: "Offing baseline" }],
+  };
+  assert.deepEqual(suppressions(run), expected);
+  const sarifPath = join(root, "action.sarif");
+  const options = {
+    root,
+    reportPath: join(root, "action.json"),
+    sarifPath,
+    baselinePath,
+    today,
+    failOnSeverity: "none" as const,
+    uploadSarif: true,
+  };
+  const action = await runGitHubAction(options);
+  const actionRun = JSON.parse(await readFile(sarifPath, "utf8")).runs[0];
+  assert.deepEqual(suppressions(actionRun), expected);
+  assert.ok(action.sarifUploadPath);
+  const uploadRun = JSON.parse(await readFile(action.sarifUploadPath, "utf8")).runs[0];
+  assert.deepEqual(uploadRun.results, []);
+  assert.equal(uploadRun.automationDetails.id, actionRun.automationDetails.id);
+  assert.equal(action.failed, false);
+  assert.deepEqual(
+    action.result.findings.map(({ location }) => location.path),
+    [".nvmrc"],
+  );
+  assert.deepEqual(action.result.policy?.violations, []);
+  await runGitHubAction({ ...options, paths: [root] });
+  const pathsRun = JSON.parse(await readFile(sarifPath, "utf8")).runs[0];
+  assert.match(pathsRun.automationDetails.id, /^offing-paths-[a-f0-9]{16}\/$/);
+  assert.deepEqual(suppressions(pathsRun), expected);
+  const expired = await runGitHubAction({ ...options, today: "2026-12-17" });
+  assert.equal(expired.failed, true);
+  const expiredRun = JSON.parse(await readFile(sarifPath, "utf8")).runs[0];
+  assert.equal(suppressions(expiredRun)[".nvmrc"], undefined);
+  const expiredUpload = JSON.parse(await readFile(action.sarifUploadPath, "utf8")).runs[0];
+  assert.deepEqual(suppressions(expiredUpload), { ".nvmrc": undefined });
 });
 
 test("a finding without a line has no region", () => {

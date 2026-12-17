@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { after, test } from "node:test";
 
 import { restoreFixtureNames } from "../src/fixture-names.js";
-import { CLE_FILE_NAME, cleDetector, ingestCle, parseCleDocument } from "../src/cle-ingest.js";
+import { CLE_FILE_NAME, cleDetector, ingestCle } from "../src/cle-ingest.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { CLE_SCHEMA } from "@velella/ebb/export/cle";
@@ -87,7 +87,7 @@ test("fixture package with CLE produces a finding with provenance", async () => 
 test("CLE detector is registered and reports the fixture through a repository scan", async () => {
   assert.ok(builtInDetectors.some((detector) => detector.id === "cle"));
   assert.equal(cleDetector.id, "cle");
-  assert.deepEqual(cleDetector.inputs?.fileNames, [CLE_FILE_NAME, "package.json"]);
+  assert.deepEqual(cleDetector.inputs?.fileNames, [CLE_FILE_NAME, "openeox.json", "package.json"]);
   const root = await installedFixture();
   const result = await scanRepository(root, [cleDetector]);
   assert.equal(result.findings.length, 1);
@@ -171,28 +171,19 @@ test("mismatched identifier, unsupported schema, and non-matching versions produ
     }),
   );
   assert.deepEqual(await ingestCle(directory, { scannedAt: SCAN_AT }), []);
-  assert.equal(parseCleDocument(JSON.parse(await readFile(join(pkg, CLE_FILE_NAME), "utf8"))), undefined);
 });
 
-test("parseCleDocument accepts valid CLE and rejects incomplete documents", () => {
-  const valid = {
-    $schema: CLE_SCHEMA,
-    identifier: "pkg:npm/example",
-    updatedAt: "2024-01-01T00:00:00Z",
-    events: [
-      {
-        id: 1,
-        type: "endOfSupport",
-        effective: "2024-01-01T00:00:00Z",
-        published: "2024-01-01T00:00:00Z",
-        versions: [{ range: "vers:npm/<2" }],
-      },
-    ],
-  };
-  assert.deepEqual(parseCleDocument(valid)?.identifier, "pkg:npm/example");
-  assert.equal(parseCleDocument(null), undefined);
-  assert.equal(parseCleDocument({ ...valid, events: "nope" }), undefined);
-  assert.equal(parseCleDocument({ ...valid, identifier: "" }), undefined);
+test("CLE preserves scheduled support findings and honors publisher withdrawals", async () => {
+  const root = await packageWithCle({ type: "endOfSupport", effective: "2026-01-01T00:00:00Z" });
+  const options = { scannedAt: SCAN_AT };
+  const [scheduled] = await ingestCle(root, options);
+  assert.equal(scheduled?.ruleId, "cle.endOfSupport.npm-dated-widget.1");
+  assert.equal(scheduled.severity, "low");
+  const path = join(root, "node_modules", "dated-widget", CLE_FILE_NAME);
+  const document = JSON.parse(await readFile(path, "utf8"));
+  document.events.unshift({ id: 2, type: "withdrawn", effective: SCAN_AT, published: SCAN_AT, eventId: 1 });
+  await writeFile(path, JSON.stringify(document));
+  assert.deepEqual(await ingestCle(root, options), []);
 });
 
 test("the installed-package walk reads pnpm stores and scoped packages and skips symbolic links", async () => {
@@ -245,4 +236,35 @@ test("forecast replays installed-package events against the requested day", asyn
   assert.match(historical.stdout, /scheduled \(maintainer CLE\) \[low\] \(cle\.endOfLife\.npm-dated-widget\.1\)/);
   assert.match(historical.stdout, /node_modules\/dated-widget\/cle\.json:1/);
   assert.deepEqual(await runCli(args), historical);
+});
+
+test("installed OpenEoX uses Ebb matching and local evidence independently of CLE", async () => {
+  const root = await packageWithCle({ effective: "2024-01-01T00:00:00Z", version: "2.0.0" });
+  const directory = join(root, "node_modules", "dated-widget");
+  await writeFile(join(directory, CLE_FILE_NAME), "{}");
+  const file = join(directory, "openeox.json");
+  const core = {
+    $schema: "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+    end_of_life: "2024-01-01T00:00:00Z",
+    end_of_security_support: "tba",
+    last_updated: "2023-01-01T00:00:00Z",
+  };
+  await writeFile(
+    file,
+    JSON.stringify({
+      identifier: "pkg:npm/dated-widget",
+      records: [
+        { vers: "vers:npm/<2.0.0", core },
+        { vers: "vers:npm/>=2.0.0", core },
+      ],
+    }),
+  );
+  const [finding, ...other] = await ingestCle(root, { scannedAt: SCAN_AT });
+  assert.deepEqual(other, []);
+  assert.equal(finding?.deadline, "2024-01-01");
+  assert.equal(finding.location.path, "node_modules/dated-widget/openeox.json");
+  assert.equal(finding.sources[0]?.url, pathToFileURL(file).href);
+  assert.equal(finding.sources[0]?.pointer, "/records/1/core/end_of_life");
+  await writeFile(file, "{}");
+  assert.deepEqual(await ingestCle(root, { scannedAt: SCAN_AT }), []);
 });

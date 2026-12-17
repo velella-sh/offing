@@ -77,6 +77,8 @@ complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -
 complete -c offing -n '__fish_seen_subcommand_from scan' -l on-expired -x -a 'resurface fail'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l demo
 complete -c offing -n '__fish_seen_subcommand_from scan' -l sbom
+complete -c offing -n '__fish_seen_subcommand_from scan' -l image
+complete -c offing -n '__fish_seen_subcommand_from scan' -l image-pull
 complete -c offing -n '__fish_seen_subcommand_from scan' -l json
 complete -c offing -n '__fish_seen_subcommand_from scan' -l baseline
 complete -c offing -n '__fish_seen_subcommand_from scan' -l baseline-warn-days
@@ -84,6 +86,8 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l today
 complete -c offing -n '__fish_seen_subcommand_from scan' -l write-status
 complete -c offing -n '__fish_seen_subcommand_from scan' -l interactive
 complete -c offing -n '__fish_seen_subcommand_from scan' -l lookahead
+complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-on-eol
+complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-within
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy-online
 complete -c offing -n '__fish_seen_subcommand_from scan' -l all

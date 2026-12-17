@@ -128,7 +128,7 @@ test("SARIF records which data was used without anything that changes with the c
   const later = { ...result, data: { ...result.data!, ageDays: result.data!.ageDays + 400, stale: true } };
   assert.equal(renderSarif(later), renderSarif(result), "the SARIF file does not depend on the data's age");
   const { data: _data, ...withoutData } = result;
-  assert.equal("properties" in JSON.parse(renderSarif(withoutData)).runs[0], false);
+  assert.deepEqual(JSON.parse(renderSarif(withoutData)).runs[0].properties, { offingSarifProfile: "offing.sarif.v1" });
 });
 
 test("the CLI and the Action carry the data information too", async () => {

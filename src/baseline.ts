@@ -338,9 +338,10 @@ export function evaluateBaseline(
   result: ScanResult,
   baseline: Baseline,
   options: ApplyBaselineOptions = {},
-): { result: ScanResult; expired: ExpiredSuppression[] } {
+): { result: ScanResult; expired: ExpiredSuppression[]; suppressed: Finding[] } {
   const byFingerprint = indexByFingerprint(baseline);
   const matched: BaselineEntry[] = [];
+  const suppressed: Finding[] = [];
   const expired: ExpiredSuppression[] = [];
   const findings = result.findings.filter((finding) => {
     const entries = byFingerprint.get(findingFingerprint(finding));
@@ -354,6 +355,7 @@ export function evaluateBaseline(
       return true;
     }
     matched.push(...live);
+    suppressed.push(finding);
     return false;
   });
   const hidden = result.findings.length - findings.length;
@@ -366,7 +368,6 @@ export function evaluateBaseline(
           options.today,
           options.warnWithinDays ?? DEFAULT_WARN_DAYS,
         );
-  const suppressions = suppressionState(hidden, expiredSorted, expiringEntries, options);
   return {
     result: {
       ...result,
@@ -377,9 +378,10 @@ export function evaluateBaseline(
         ...expiredSorted.map(expiredLine),
         ...expiringEntries.map(expiryLine),
       ],
-      suppressions,
+      suppressions: suppressionState(hidden, expiredSorted, expiringEntries, options),
     },
     expired: expiredSorted,
+    suppressed,
   };
 }
 

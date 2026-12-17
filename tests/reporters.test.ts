@@ -26,6 +26,34 @@ const emptyScan = (overrides: Partial<ScanResult> = {}): ScanResult => ({
   ...overrides,
 });
 
+test("image text reports observed systems, data gaps, and image-specific next steps", () => {
+  const location = { path: "etc/os-release", line: 1 };
+  const report = renderText(
+    emptyScan({
+      image: {
+        target: "image:alpine:3.18",
+        components: [
+          { kind: "os", purl: "pkg:generic/alpine", version: "3.18", status: "affected", location },
+          { kind: "runtime", purl: "pkg:generic/nodejs", version: "24.0.0", status: "affected", location },
+          { kind: "package", purl: "pkg:apk/alpine/busybox", version: "1.36", status: "no-data", location },
+        ],
+      },
+    }),
+  );
+  assert.equal(
+    report.split("\n").slice(0, 6).join("\n"),
+    [
+      "Offing scan",
+      'Image: "image:alpine:3.18"',
+      "OS: pkg:generic/alpine@3.18",
+      "Runtime: pkg:generic/nodejs@24.0.0",
+      "Components checked: 3 (1 without lifecycle data; use JSON for details)",
+      "Findings: 0",
+    ].join("\n"),
+  );
+  assert.match(report, /^No lifecycle findings for the observed image components\.$/m);
+});
+
 test("golden text output for an empty scan names coverage, data version, and next steps", () => {
   assert.equal(
     renderText(emptyScan()),

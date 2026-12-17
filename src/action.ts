@@ -18,7 +18,6 @@ import {
   highestSeverity,
   nextEndOfLife,
   parsePathsInput,
-  parseSbomInput,
   PR_COMMENT_MARKER,
   renderFindingsJson,
   renderComment,
@@ -30,7 +29,8 @@ import {
   suggestionComment,
 } from "./github-action.js";
 import { readReleaseGateDays, releaseGateSummary } from "./github-action/release-gate.js";
-import { parseFleetPolicyInput } from "./github-action/inputs.js";
+import { actionArtifacts, parseFleetPolicyInput, parseLifecycleGateInputs } from "./github-action/inputs.js";
+import type { ImageInput } from "./image-scan/input.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
 import { preparePullRequestCountdown } from "./github-action/pr-context.js";
@@ -422,6 +422,7 @@ interface RunContext {
   root: string;
   scanPaths: string[] | undefined;
   sbom: string | undefined;
+  image: ImageInput | undefined;
   event: PullRequestEvent;
   diff: DiffScope | undefined;
   fork: boolean;
@@ -540,7 +541,9 @@ function scanOptionsFor(ctx: RunContext): Partial<RunOptions> {
   return {
     ...(scanPaths ? { paths: scanPaths } : {}),
     ...(ctx.sbom ? { sbom: ctx.sbom } : {}),
+    ...(ctx.image ? { image: ctx.image } : {}),
     ...(reportPaths.sarifPath ? { sarifPath: reportPaths.sarifPath } : {}),
+    uploadSarif: env["INPUT_UPLOAD-SARIF"] === "true",
     ...(reportPaths.badgePath ? { badgePath: reportPaths.badgePath } : {}),
     ...(diff ? { mode: "diff" as const } : {}),
     ...(diff?.diffRange ? { diffRange: diff.diffRange } : {}),
@@ -564,6 +567,7 @@ function policyOptionsFor(ctx: RunContext): Pick<RunOptions, "failOnSeverity"> &
   const releaseGateDays = readReleaseGateDays(env["INPUT_RELEASE-GATE-DAYS"]);
   return {
     ...(policy ? { policy } : {}),
+    ...(ctx.proposeBaseline ? {} : parseLifecycleGateInputs(env["INPUT_FAIL-ON-EOL"], env["INPUT_FAIL-WITHIN"])),
     ...(releaseGateDays === undefined ? {} : { releaseGateDays }),
     ...(env["INPUT_BASELINE-WARN-DAYS"] ? { baselineWarnDays: Number(env["INPUT_BASELINE-WARN-DAYS"]) } : {}),
     ...(env["INPUT_ON-EXPIRED"] ? { onExpired: env["INPUT_ON-EXPIRED"] as ExpiredPolicy } : {}),
@@ -588,6 +592,7 @@ async function publishOutputs(outcome: RunOutcome): Promise<void> {
   const { findings } = outcome.result;
   await setOutput("report-path", outcome.reportPath);
   if (outcome.sarifPath) await setOutput("sarif-path", outcome.sarifPath);
+  if (outcome.sarifUploadPath) await setOutput("sarif-upload-path", outcome.sarifUploadPath);
   if (outcome.badgePath) await setOutput("badge-path", outcome.badgePath);
   if (outcome.badgeSvgPath) await setOutput("badge-svg-path", outcome.badgeSvgPath);
   await setOutput("finding-count", String(findings.length));
@@ -666,7 +671,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   if (env["INPUT_RELEASE-GATE-DAYS"]?.trim() && (inputMode === "diff" || pathPatterns.length > 0)) {
     throw new Error("release-gate-days requires one root or SBOM in scan mode.");
   }
-  const sbom = parseSbomInput(env.INPUT_SBOM, inputMode, pathPatterns);
+  const artifacts = actionArtifacts(env, inputMode, pathPatterns);
   const event = await readEvent(env.GITHUB_EVENT_PATH);
   const diff = inputMode === "diff" ? resolveDiffMode(event) : undefined;
   const suggestFixes = env["INPUT_SUGGEST-FIXES"] === "true";
@@ -696,7 +701,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
     workspace,
     root,
     scanPaths,
-    sbom,
+    ...artifacts,
     event,
     diff,
     fork,

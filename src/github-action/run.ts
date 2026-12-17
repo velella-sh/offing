@@ -1,28 +1,43 @@
+import { createHash } from "node:crypto";
+import { relativePosix } from "../paths.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 import { renderBadgeSvg } from "../badge.js";
-import type { Finding, ScanResult } from "../domain.js";
+import type { Finding, LifecyclePolicy, PolicyRule, ScanResult } from "../domain.js";
 import { renderJson, renderSarif } from "../reporters.js";
 import { loadConfig } from "../config.js";
 import { resolveLifecyclePolicy } from "../fleet-policy/load.js";
-import { applyRepositoryPolicy, findingsAtSeverity } from "../policy.js";
+import { applyRepositoryPolicy, findingsAtSeverity, lifecycleGateRules, policySuppressedFindings } from "../policy.js";
 import { changedLines, planFixSuggestions, selectChangedAnnotations } from "./diff.js";
 import { parseAnnotations, parseGate } from "./inputs.js";
 import { annotationFor, renderBadge } from "./render.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import { runReleaseGate } from "./release-gate.js";
-import { scanInMode } from "./scan.js";
+import { scanInMode, type ScanOutcome } from "./scan.js";
 import type { AnnotationScope, GitHubActionOptions, GitHubActionOutcome, LineRange } from "./types.js";
 
 function scansWholeRepository(options: GitHubActionOptions): boolean {
-  return options.mode !== "diff" && !options.sbom && !options.paths?.length;
+  return options.mode !== "diff" && !options.sbom && !options.image && !options.paths?.length;
+}
+
+function sarifCategory(options: GitHubActionOptions, root: string): string {
+  if (options.mode === "diff") return "offing-diff";
+  if (options.sbom) return "offing-sbom";
+  if (options.image) return "offing-image";
+  if (!options.paths?.length) return "offing";
+  const paths = [...new Set(options.paths.map((path) => relativePosix(root, resolve(path))))].sort();
+  return `offing-paths-${createHash("sha256").update(JSON.stringify(paths)).digest("hex").slice(0, 16)}`;
 }
 
 async function writeReports(
   options: GitHubActionOptions,
   result: ScanResult,
-): Promise<{ reportPath: string; sarifPath?: string }> {
+  scanned: ScanOutcome,
+  policy: LifecyclePolicy | undefined,
+  today: string,
+  rules: readonly PolicyRule[],
+): Promise<{ reportPath: string; sarifPath?: string; sarifUploadPath?: string }> {
   const reportPath = resolve(options.reportPath);
   await mkdir(dirname(reportPath), { recursive: true });
   await writeFile(reportPath, `${renderJson(result)}\n`, "utf8");
@@ -32,8 +47,21 @@ async function writeReports(
   const predictions = scansWholeRepository(options)
     ? await repositoryPredictions(result.root, options.today ?? result.scannedAt.slice(0, 10))
     : undefined;
-  await writeFile(sarifPath, `${renderSarif(result, { predictions })}\n`, "utf8");
-  return { reportPath, sarifPath };
+  const sarifSuppressions = {
+    baseline: scanned.suppressed,
+    policy: policySuppressedFindings(result.findings, policy, today, rules),
+  };
+  const sarifOptions = { predictions, sarifCategory: sarifCategory(options, result.root) };
+  const sarif = renderSarif(result, { ...sarifOptions, sarifSuppressions });
+  await writeFile(sarifPath, `${sarif}\n`, "utf8");
+  if (!options.uploadSarif) return { reportPath, sarifPath };
+
+  // GitHub ingests accepted SARIF suppressions as open alerts. Keep the full report and upload active results only.
+  const accepted = new Set(sarifSuppressions.policy.map(({ id }) => id));
+  const findings = result.findings.filter(({ id }) => !accepted.has(id));
+  const sarifUploadPath = `${sarifPath}.github.sarif`;
+  await writeFile(sarifUploadPath, `${renderSarif({ ...result, findings }, sarifOptions)}\n`, "utf8");
+  return { reportPath, sarifPath, sarifUploadPath };
 }
 
 async function writeBadge(
@@ -72,6 +100,7 @@ async function planAnnotations(
   unannotated: number;
   suggestions: GitHubActionOutcome["suggestions"];
 }> {
+  if (options.image) return { annotations: [], unannotated: result.findings.length, suggestions: [] };
   const scope = parseAnnotations(options.annotations, options.mode === "diff" ? "diff" : "scan");
   const diffRange = options.mode === "diff" ? options.diffRange : undefined;
   const changed =
@@ -99,14 +128,15 @@ export async function runGitHubAction(options: GitHubActionOptions): Promise<Git
   const { expiredFailure, diff, packages, agent } = scanned;
   const today = options.today ?? scanned.result.scannedAt.slice(0, 10);
   const releaseGate = await runReleaseGate(root, options, policy, today);
+  const rules = lifecycleGateRules(options.failOnEol ?? false, options.failWithin);
   const result = await applyRepositoryPolicy(
     scanned.result,
     policy,
     today,
-    undefined,
+    rules,
     scansWholeRepository(options) ? { ignore: config?.ignore } : undefined,
   );
-  const { reportPath, sarifPath } = await writeReports(options, result);
+  const reports = await writeReports(options, result, scanned, policy, today, rules);
 
   const gateFailed = findingsAtSeverity(result.findings, gate).length > 0;
   const policyFailed = (result.policy?.violations.length ?? 0) > 0;
@@ -115,10 +145,9 @@ export async function runGitHubAction(options: GitHubActionOptions): Promise<Git
 
   return {
     result,
-    reportPath,
+    ...reports,
     ...(badge.badgePath ? { badgePath: badge.badgePath } : {}),
     ...(badge.badgeSvgPath ? { badgeSvgPath: badge.badgeSvgPath } : {}),
-    ...(sarifPath ? { sarifPath } : {}),
     annotations: planned.annotations,
     unannotated: planned.unannotated,
     suggestions: planned.suggestions,

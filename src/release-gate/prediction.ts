@@ -1,6 +1,10 @@
-import { formatPurl, parsePurl } from "@velella/ebb/purl";
+import type { EolPrediction } from "@velella/ebb/predict";
+import { formatPurl, parsePurl, purlIdentity } from "@velella/ebb/purl";
 import { isIsoDate } from "@velella/ebb/registry";
+import type { SbomFamily } from "@velella/ebb/sbom";
+import { versContains } from "@velella/ebb/vers/index";
 import { z } from "zod";
+import { reportPrediction } from "../predicted/presentation.js";
 
 const date = z.string().refine(isIsoDate);
 const text = z.string().regex(/\S/);
@@ -30,14 +34,14 @@ function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function payloads(owner: Readonly<Record<string, unknown>>, format: "cyclonedx" | "spdx"): string[] {
+function payloads(owner: Readonly<Record<string, unknown>>, format: SbomFamily): string[] {
   if (format === "cyclonedx" && Array.isArray(owner.properties)) {
     return owner.properties.flatMap((entry: unknown) =>
       object(entry) && entry.name === CDX_PREDICTION && typeof entry.value === "string" ? [entry.value] : [],
     );
   }
   const prefix = `${SPDX_PREDICTION}:`;
-  if (format !== "spdx" || !Array.isArray(owner.annotations)) return [];
+  if (format !== "spdx2" || !Array.isArray(owner.annotations)) return [];
   return owner.annotations.flatMap((entry: unknown) =>
     object(entry) &&
     entry.annotator === "Tool: offing" &&
@@ -49,31 +53,44 @@ function payloads(owner: Readonly<Record<string, unknown>>, format: "cyclonedx" 
   );
 }
 
+function fromEbb(prediction: EolPrediction, component: string, version: string): GatePrediction[] {
+  try {
+    if (purlIdentity(prediction.purl) !== purlIdentity(component) || !versContains(prediction.lineVers, version))
+      return [];
+    const result = predictionSchema.safeParse(reportPrediction(prediction, component));
+    return result.success && withinInterval(result.data) ? [result.data] : [];
+  } catch {
+    return [];
+  }
+}
+
+function withinInterval({ date, interval }: GatePrediction): boolean {
+  return interval.earliest <= date && date <= interval.latest;
+}
+
 export function componentPredictions(
   purl: string,
   version: string,
   owner: Readonly<Record<string, unknown>>,
-  format: "cyclonedx" | "spdx",
+  format: SbomFamily,
+  predictions: readonly EolPrediction[],
 ): GatePrediction[] {
-  const labelled = payloads(owner, format);
-  if (labelled.length === 0) return [];
+  const legacy = payloads(owner, format);
+  if (legacy.length === 0 && predictions.length === 0) return [];
   let component: string;
   try {
     component = formatPurl({ ...parsePurl(purl), version });
   } catch {
     return [];
   }
-  return labelled.flatMap((payload) => {
+  const current = predictions.flatMap((prediction) => fromEbb(prediction, component, version));
+  if (current.length > 0) return current;
+  return legacy.flatMap((payload) => {
     try {
       const result = predictionSchema.safeParse(JSON.parse(payload));
       if (!result.success) return [];
       const prediction = result.data;
-      if (
-        prediction.purl !== component ||
-        prediction.interval.earliest > prediction.date ||
-        prediction.interval.latest < prediction.date
-      )
-        return [];
+      if (prediction.purl !== component || !withinInterval(prediction)) return [];
       return [prediction];
     } catch {
       return [];

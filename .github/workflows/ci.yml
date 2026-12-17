@@ -711,6 +711,15 @@ jobs:
         run: node dist/benchmarks/startup.js --check
       - name: Enforce the memory budget on a 100k-file monorepo
         run: node dist/benchmarks/monorepo.js --check
+      - name: Verify both monorepo budget violations fail the check
+        run: |
+          status=0
+          node dist/benchmarks/monorepo.js --files 1000 --min-files 1000 --runs 1 --warmup 0 \
+            --max-wall-ms 0 --max-rss-mb 1 --check > "$RUNNER_TEMP/perf-failure.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/perf-failure.log"
+          test "$status" -eq 1
+          grep -F 'exceeded the 0 ms budget' "$RUNNER_TEMP/perf-failure.log"
+          grep -F 'exceeded the 1 MB budget' "$RUNNER_TEMP/perf-failure.log"
       - name: Check out a real monorepo pinned by commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

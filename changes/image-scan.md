@@ -1,0 +1,1 @@
+- Scan local, registry, and saved Linux container images for Ebb lifecycle findings in the CLI, Docker image, and GitHub Action.

@@ -7,6 +7,10 @@ description: "A reusable Action that scans the checked-out repository locally, a
 
 Offing's reusable Action scans the checked-out repository locally, emits GitHub annotations for findings, compares against an optional baseline, enforces a severity gate, and writes the versioned JSON result.
 
+Use `image` in scan mode to apply the same severity gate and reports to a Linux image. See [Scan a container image](IMAGE_SCAN.md) for tarball and Docker runner examples.
+
+Coming from Ebb's deprecated `fail-on` input? See [Migrate the Ebb Action gate](https://velella.sh/offing/guides/from-ebb-action/).
+
 ## What it looks like
 
 One comment per pull request, updated in place on every re-run, with the severity counts, the top findings, and their exact location. Each row links to the source the rule cites, so a reviewer can check the claim before changing code.
@@ -75,6 +79,8 @@ Every workflow input is optional. The wrapper preserves the defaults shown below
 | `on-expired` | `resurface` | `resurface` or `fail` after a suppression's `expires` day. |
 | `min-support-days` | empty | Warn on lines whose support ends within this many days. |
 | `fail-on-severity` | `high` | Lowest failing level: `none`, `info`, `low`, `medium`, `high`, or `critical`. |
+| `fail-on-eol` | `false` | Fail on known deadlines on or before the current UTC date. |
+| `fail-within` | empty | Fail on known future deadlines within this many whole days (0–3650, inclusive). |
 | `mode` | `scan` | `scan` or `diff` (diff fetches full history for the base and head SHAs). |
 | `annotations` | empty | `changed`, `all`, or `none`; empty keeps the Action default. |
 | `report-name` | `offing-report` | Artifact name when `upload-report` is true. |
@@ -491,7 +497,7 @@ can keep the artifact private or deliberately publish only this aggregate file.
 
 ## Code scanning
 
-Set `upload-sarif: true` to show findings in the repository's **Security → Code scanning** tab. The Action writes the same findings as SARIF 2.1.0 and hands the file to `github/codeql-action/upload-sarif` under the category `offing`. The job needs one more permission:
+Set `upload-sarif: true` to show findings in the repository's **Security → Code scanning** tab. The Action writes the full SARIF 2.1.0 report to `sarif-path` and hands a separate copy containing only active results to `github/codeql-action/upload-sarif`. Repository scans use the category `offing`; other scan scopes have [separate categories](spec/sarif/v1.md#code-scanning-consumers). The job needs one more permission:
 
 ![GitHub code scanning alert opened from Offing SARIF for a deprecated package, with replacement and verification steps](assets/screenshots/sarif-alert.webp)
 

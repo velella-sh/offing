@@ -2,9 +2,11 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { readSbom } from "@velella/ebb/sbom";
+import { checkStatement } from "../../lifecycle-attestation/conformance/check.mjs";
 
 const [cliPath, ...attestation] = process.argv.slice(2);
 assert(cliPath, "Usage: node check-cli.mjs <path to installed cli.js> [bundle artifact tampered-artifact trusted-root repository workflow]");
@@ -109,7 +111,7 @@ async function sbomFixtures(root) {
     properties: [{ ...property, value: JSON.stringify({ ...prediction, purl: alpine }) }],
   }])));
   const confirmed = verify(root, ["release-gate", "--sbom", "confirmed.cdx.json", "--today", "2026-04-01", "--within-days", "0"], [["sbom", "confirmed.cdx.json", "block"]], 1);
-  assert.equal(confirmed.decisions[0].reasons[0].deadline, "2026-04-01");
+  assert(confirmed.decisions[0].reasons.some(({ deadline }) => deadline === "2025-05-09"));
   assert(!confirmed.decisions[0].reasons.some(({ prediction }) => prediction));
 }
 
@@ -118,6 +120,7 @@ async function checkLocal() {
   try {
     await gitFixture(root);
     await sbomFixtures(root);
+    await checkEbbIngest(root);
     for (const format of formats) {
       invoke(root, ["release-gate", "missing-ref"], format, 2);
       invoke(root, ["release-gate", "--sbom", "prediction.cdx.json"], format, 3, {
@@ -132,17 +135,76 @@ async function checkLocal() {
   console.log("acc-release-gate: packed path, ref, CycloneDX, SPDX and rollback decisions agree in text, JSON and SARIF (exits 0–4)");
 }
 
+function ebbInventories() {
+  const versions = ["pkg:npm/request@2.88.2", "pkg:generic/golang@1.26.0", "pkg:docker/library/alpine@3.18"];
+  const names = ["request", "golang", "alpine"];
+  return [
+    ["cyclonedx", "/components/0", {
+      bomFormat: "CycloneDX", specVersion: "1.6", version: 1,
+      components: versions.map((purl, i) => ({ type: "application", name: names[i], purl })),
+    }],
+    ["spdx2", "/packages/0", {
+      spdxVersion: "SPDX-2.3",
+      packages: versions.map((purl, i) => ({
+        SPDXID: `SPDXRef-${names[i]}`, name: names[i],
+        externalRefs: [{ referenceCategory: "PACKAGE-MANAGER", referenceType: "purl", referenceLocator: purl }],
+      })),
+    }],
+    ["spdx3", "/@graph/0", {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": versions.map((purl, i) => ({
+        spdxId: `https://example.com/${names[i]}`, type: "software_Package", name: names[i], software_packageUrl: purl,
+      })),
+    }],
+  ];
+}
+
+async function checkEbbIngest(root) {
+  for (const [format, pointer, document] of ebbInventories()) {
+    await writeFile(join(root, "input.json"), JSON.stringify(document));
+    const output = execFileSync(process.execPath, [cli, "sbom", "enrich", "input.json"], { cwd: root, env: bundled, encoding: "utf8" });
+    assert.doesNotMatch(output, /offing:lifecycle:|offing:predicted-eol:v1/);
+    assert.match(output, /ebb:lifecycle:/);
+    assert.equal(readSbom(output).components[1].predictions.length, 1);
+    await writeFile(join(root, "ebb.json"), output);
+    const scan = JSON.parse(invoke(root, ["scan", "--sbom", "ebb.json"], "json", 0));
+    const finding = scan.findings.find(({ ruleId }) => ruleId === "npm.package.request.deprecated");
+    assert.equal(finding?.location.jsonPointer, pointer);
+    const statement = JSON.parse(execFileSync(process.execPath,
+      [cli, "attest", "--subject", `sha256:${"0".repeat(64)}`, "--sbom", "ebb.json"], { cwd: root, env: bundled, encoding: "utf8" }));
+    checkStatement(statement);
+    assert(statement.predicate.components.some(({ purl, rules }) => purl === "pkg:npm/request" && rules.some(({ ruleId }) => ruleId === finding.ruleId)));
+    assert.equal(statement.predicate.ebb.version, scan.data.version);
+    const report = verify(root, ["release-gate", "--sbom", "ebb.json", "--today", "2026-03-31", "--support-until", "2027-03-15", "--no-data", "ignore"],
+      [["sbom", "ebb.json", "block"]], 1);
+    assert(report.decisions[0].reasons.some(({ prediction, deadline }) => prediction?.purl === "pkg:generic/golang@1.26.0" && !deadline));
+    assert(report.decisions[0].reasons.some(({ deadline }) => deadline === "2025-05-09"));
+    console.log(`acc-ebb-ingest: ${format} scan, Ebb enrichment, attestation and gate (Ebb data ${statement.predicate.ebb.version})`);
+  }
+  const pkg = join(root, "node_modules", "ebb-ingest-example");
+  await mkdir(pkg, { recursive: true });
+  await writeFile(join(pkg, "package.json"), JSON.stringify({ name: "ebb-ingest-example", version: "1.0.0" }));
+  await writeFile(join(pkg, "cle.json"), JSON.stringify({
+    $schema: "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+    identifier: "pkg:npm/ebb-ingest-example", updatedAt: "2024-01-01T00:00:00Z",
+    events: [{ id: 1, type: "endOfLife", effective: "2024-01-01T00:00:00Z", published: "2023-01-01T00:00:00Z", versions: [{ range: "vers:npm/<2.0.0" }] }],
+  }));
+  const scan = JSON.parse(invoke(root, ["scan", "."], "json", 0));
+  assert(scan.findings.some(({ detector, deadline, location }) => detector === "cle" && deadline === "2024-01-01" && location.path === "node_modules/ebb-ingest-example/cle.json"));
+  console.log("acc-ebb-ingest: installed CLE scan preserves maintainer evidence");
+}
+
 function checkSigned([bundle, artifact, tampered, trustedRoot, repository, workflow]) {
   assert(workflow && attestation.length === 6, "Expected six signed-fixture arguments");
   const root = process.cwd();
   const args = (subject, today) => ["release-gate", "--attestation", bundle, "--subject", subject,
     "--repo", repository, "--signer-workflow", workflow, "--trusted-root", trustedRoot, "--today", today,
     "--within-days", "0", "--no-data", "ignore"];
-  verify(root, args(artifact, "2026-03-31"), [["attestation", bundle, "pass"]], 0);
-  const blocked = verify(root, args(artifact, "2026-04-01"), [["attestation", bundle, "block"]], 1);
-  assert(blocked.decisions[0].reasons.some(({ deadline, daysLeft, component }) => deadline === "2026-04-01" && daysLeft === 0 && component === "pkg:docker/library/alpine@3.18"));
+  verify(root, args(artifact, "2025-05-08"), [["attestation", bundle, "pass"]], 0);
+  const blocked = verify(root, args(artifact, "2025-05-09"), [["attestation", bundle, "block"]], 1);
+  assert(blocked.decisions[0].reasons.some(({ deadline, daysLeft, component }) => deadline === "2025-05-09" && daysLeft === 0 && component === "pkg:docker/library/alpine@3.18"));
   for (const format of formats) {
-    const output = invoke(root, args(tampered, "2026-04-01"), format, 4);
+    const output = invoke(root, args(tampered, "2025-05-09"), format, 4);
     if (format === "json") {
       const rejected = JSON.parse(output);
       assert.equal(rejected.schemaVersion, "offing.error.v1");

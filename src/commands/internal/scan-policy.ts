@@ -5,7 +5,14 @@ import { builtInDetectors } from "../../detectors/index.js";
 import { applyScanSelection, findRepositories, renderMultiScanText, scanProjects } from "../../engine/index.js";
 import { resolveLifecyclePolicy } from "../../fleet-policy/load.js";
 import { fetchRemotePolicy } from "../../fleet-policy/remote.js";
-import { applyRepositoryPolicy, findingsAtSeverity, parseLookahead, policyViolationText } from "../../policy.js";
+import {
+  applyRepositoryPolicy,
+  findingsAtSeverity,
+  lifecycleGateRules,
+  parseFailWithin,
+  parseLookahead,
+  policyViolationText,
+} from "../../policy.js";
 import type { CommandContext, Gated } from "../types.js";
 
 export function scanIgnorePatterns(state: Gated, config: OffingConfig | undefined): readonly string[] {
@@ -16,9 +23,28 @@ export function scanPolicyDay(state: Gated): string {
   return state.optionValue("--as-of") ?? state.optionValue("--today") ?? new Date().toISOString().slice(0, 10);
 }
 
-export function requestedLookahead(state: Gated): number | undefined {
+function requestedLookahead(state: Gated): number | undefined {
   const option = state.optionValue("--lookahead");
   return option === undefined ? undefined : parseLookahead(option);
+}
+
+export function scanGateRules(state: Gated) {
+  const lookahead = requestedLookahead(state);
+  const rules = lifecycleGateRules(
+    state.args.includes("--fail-on-eol"),
+    parseFailWithin(state.optionValue("--fail-within") ?? ""),
+  );
+  if (lookahead !== undefined) rules.push({ id: "--lookahead", "days-left": lookahead });
+  return rules;
+}
+
+export function checkFailWithin(state: Gated, ctx: CommandContext): number | undefined {
+  const first = state.args.indexOf("--fail-within");
+  if (first === -1) return undefined;
+  if (first !== state.args.lastIndexOf("--fail-within") || parseFailWithin(state.args[first + 1] ?? "") === undefined) {
+    return ctx.fail("usage", "--fail-within requires one whole number of days from 0 through 3650.");
+  }
+  return undefined;
 }
 
 export function checkLookahead(state: Gated, ctx: CommandContext): number | undefined {
@@ -93,7 +119,7 @@ export async function multiScanPhase(
   if (paths.length === 0) return ctx.fail("usage", `No Git repositories found in ${allDirectory}.`);
   const multi = await scanProjects(paths, builtInDetectors, { noCache: state.noCache });
   const today = scanPolicyDay(state);
-  const lookahead = requestedLookahead(state);
+  const rules = scanGateRules(state);
   multi.projects = await Promise.all(
     multi.projects.map(async (project) => {
       const selected = state.selection ? applyScanSelection(project.result, state.selection) : project.result;
@@ -102,7 +128,7 @@ export async function multiScanPhase(
         selected,
         await resolveScanLifecyclePolicy(state, project.result.root, config),
         today,
-        lookahead,
+        rules,
         { ignore: scanIgnorePatterns(state, config) },
       );
       return { ...project, findings: result.findings.length, result };

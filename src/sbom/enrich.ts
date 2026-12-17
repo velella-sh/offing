@@ -20,7 +20,7 @@ export async function enrichSbomFile(path: string) {
   // Historical pins have already been verified and normalized by Offing's data reader.
   const options = usesLegacyRegistry(active) ? { ebb: createEbb({ ecosystems: [await lifecycleRules(active)] }) } : {};
   try {
-    return enrichSbom(input, undefined, undefined, options).document;
+    return enrichSbom(input, undefined, undefined, { ...options, predictions: true }).document;
   } catch (error) {
     if (error instanceof EbbError && error.code === "data-unavailable") {
       throw new OffingError("invalid-sbom", error.message);

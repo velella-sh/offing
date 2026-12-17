@@ -3,6 +3,7 @@ import type { ExpiredPolicy } from "../baseline.js";
 import type { DiffResult } from "../diff.js";
 import type { GateDecision } from "../release-gate/decision.js";
 import type { Finding, ScanResult, Severity, SourceLocation } from "../domain.js";
+import type { ImageInput } from "../image-scan/input.js";
 
 /** The severity threshold that fails an Action run; `none` never fails on a finding. */
 export type SeverityGate = Severity | "none";
@@ -72,10 +73,13 @@ export interface GitHubActionOptions {
   paths?: readonly string[];
   /** A JSON SBOM under root. Applies to scan mode only. */
   sbom?: string;
+  image?: ImageInput;
   /** Local or already pinned organization policy selected for the scan. */
   policy?: string;
-  /** When set, also write the findings as SARIF 2.1.0 to this path, for upload to code scanning. */
+  /** When set, write the complete SARIF 2.1.0 report. */
   sarifPath?: string;
+  /** Also write a copy for GitHub code scanning without accepted results. */
+  uploadSarif?: boolean;
   /** When set, write a Shields.io endpoint JSON file for optional publication. */
   badgePath?: string;
   baselinePath?: string;
@@ -90,6 +94,8 @@ export interface GitHubActionOptions {
   /** Block when unexcepted lifecycle deadlines fall in this inclusive day window. */
   releaseGateDays?: number;
   failOnSeverity?: SeverityGate;
+  failOnEol?: boolean;
+  failWithin?: number;
   /** `"diff"` scans the pull request `base..head` refs and judges only what the PR introduces; `"scan"` (default) scans the checked-out tree. */
   mode?: "scan" | "diff";
   /** The `<base>..<head>` refs compared when `mode` is `"diff"`; the pull request event's base and head SHAs. */
@@ -117,6 +123,7 @@ export interface GitHubActionOutcome {
   result: ScanResult;
   reportPath: string;
   sarifPath?: string;
+  sarifUploadPath?: string;
   badgePath?: string;
   /** The same badge as an SVG in the Offing brand colors, written next to `badgePath`. */
   badgeSvgPath?: string;

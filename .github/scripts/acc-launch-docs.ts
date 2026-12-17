@@ -39,6 +39,8 @@ const skip = new Map([
   ["npm run build", "screenshot reproduction builds the source checkout"],
   ['demo="$(node dist/tools/examples.js demo)"', "screenshot reproduction uses the source checkout helper"],
   ['node dist/src/cli.js scan "$demo" --format html > report.html', "screenshot reproduction uses the unbundled source executable"],
+  ["syft <image> -o cyclonedx-json > image.cdx.json", "inventory generation requires Syft and a user-selected image"],
+  ['docker run --rm -v "$PWD:/workspace:ro" ghcr.io/velella-sh/offing:0.1.3 scan --sbom image.cdx.json --fail-on-eol --fail-within 30 --format json > lifecycle.json', "the package smoke workflow replays this gate with its candidate Docker image before the public tag exists"],
 ]);
 
 const [installed] = process.argv.slice(2);
@@ -299,6 +301,13 @@ try {
   checkUnsignedAttestation();
   checkRecordedFleet();
   checkAgentsGuide();
+  writeFileSync(join(root, "image.cdx.json"), JSON.stringify({
+    bomFormat: "CycloneDX",
+    specVersion: "1.5",
+    components: [{ name: "checkout", purl: "pkg:github/actions/checkout@v4" }],
+  }));
+  const xeol = runGuide(root, "offing scan --sbom image.cdx.json --fail-on-eol --fail-within 30 --format json > lifecycle.json", 1);
+  assert.match(xeol.stderr, /Policy rule --fail-on-eol failed/);
   reportLaunchCommands();
   console.log("acc-launch-docs: packed Autopilot preview and unsigned lifecycle attestation examples passed");
   console.log("acc-launch-docs: installed forecast, dependency refusal, data status, and three host setup/replay/removal flows passed");

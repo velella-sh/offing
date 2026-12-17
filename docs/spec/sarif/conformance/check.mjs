@@ -100,6 +100,29 @@ function checkResult(result, path, rules, errors) {
   checkLifecycle(result, path, result.level, errors);
 }
 
+const scores = new Map([
+  ["critical", "9.0"], ["high", "7.0"], ["medium", "4.0"], ["low", "1.0"], ["info", "0.0"],
+]);
+
+function checkConsumerFields(run, path, errors) {
+  const profile = run?.properties?.offingSarifProfile;
+  if (profile === undefined) return;
+  if (profile !== "offing.sarif.v1") errors.push(path + ".properties.offingSarifProfile: expected offing.sarif.v1");
+  if (!/^[^/]+\/$/.test(run.automationDetails?.id ?? "")) {
+    errors.push(path + ".automationDetails.id: expected a category followed by /");
+  }
+  for (const [items, key] of [[run.tool?.driver?.rules, "tool.driver.rules"], [run.results, "results"]]) {
+    if (!Array.isArray(items)) continue;
+    items.forEach((item, index) => {
+      const properties = item?.properties;
+      const score = scores.get(properties?.offingLifecycle?.severity);
+      if (score !== undefined && properties?.["security-severity"] !== score) {
+        errors.push(`${path}.${key}[${index}].properties.security-severity: expected ${score}`);
+      }
+    });
+  }
+}
+
 /** Report violations of the Offing v1 lifecycle profile. Use the SARIF schema for base-format validation. */
 export function validateLifecycleSarif(log) {
   if (!isObject(log) || log.version !== "2.1.0" || !Array.isArray(log.runs)) {
@@ -115,6 +138,7 @@ export function validateLifecycleSarif(log) {
     if (!nonBlank(driver?.name)) errors.push(at + ".tool.driver.name: expected a non-blank string");
     if (!Array.isArray(rules)) errors.push(at + ".tool.driver.rules: expected an array");
     if (!Array.isArray(results)) errors.push(at + ".results: expected an array");
+    checkConsumerFields(run, at, errors);
     const ids = new Set();
     if (Array.isArray(rules)) rules.forEach((rule, i) => checkRule(rule, at + ".tool.driver.rules[" + i + "]", ids, errors));
     if (Array.isArray(results)) results.forEach((result, i) => checkResult(result, at + ".results[" + i + "]", rules ?? [], errors));
