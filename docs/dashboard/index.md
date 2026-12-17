@@ -8,6 +8,8 @@ permalink: /dashboard/
 
 # Accuracy and performance dashboard
 
+See the [end-of-life index](../eol-index/index.md) for scan counts and badges by repository.
+
 Every number on this page comes from committed files built by [`tools/build-dashboard-data.ts`](https://github.com/velella-sh/offing/blob/main/tools/build-dashboard-data.ts) into `docs/_data/dashboard.json` and its collection tables from [`benchmarks/thresholds.json`](https://github.com/velella-sh/offing/blob/main/benchmarks/thresholds.json), [`benchmarks/corpus-targets.json`](https://github.com/velella-sh/offing/blob/main/benchmarks/corpus-targets.json), and [`benchmarks/public-repositories/`](https://github.com/velella-sh/offing/blob/main/benchmarks/public-repositories). Nothing on this page is typed by hand.
 
 To regenerate locally for preview:

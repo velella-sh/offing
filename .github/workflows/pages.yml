@@ -13,11 +13,20 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run: # zizmor: ignore[dangerous-triggers] -- only same-repository main runs; checkout stays on main and only verified corpus data is consumed
+    workflows: [Corpus]
+    branches: [main]
+    types: [completed]
 
 permissions: {}
 
 jobs:
   tip:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
     name: batch tip
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -62,6 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -71,6 +81,10 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
+      - name: Build the EOL index from the latest successful main corpus artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/build-eol-index.sh
       - name: Build the State of EOL tables for the site
         # Not committed: the page keeps a placeholder so corpus changes never conflict on its counts.
         run: node dist/tools/coverage-matrix.js --site
@@ -102,6 +116,8 @@ jobs:
       - name: Build the documentation site
         # Keep the deployed base path (/offing, set in docs/mizzen.yml) so internal links match production.
         run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out docs/_site --workers auto'
+      - name: Check the rendered EOL index and a repository badge
+        run: bash .github/scripts/verify-eol-index.sh docs/_site
       - name: Check the site policy and the built pages
         # Presets and theme options only (checkSitePolicy), then the home and comparison pages at three widths in both themes.
         run: |
@@ -175,3 +191,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify-eol-index:
+    name: Verify the public EOL index and badge
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: docs/_site
+      - run: bash .github/scripts/verify-eol-index.sh docs/_site https://velella.sh

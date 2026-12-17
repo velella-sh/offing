@@ -173,6 +173,18 @@ export default {
   plugins: [
     leaderboard,
     {
+      name: "offing-eol-index",
+      inputs: ["_data/eol-index.md"],
+      async markdown({ path, markdown }: { path: string; markdown: string }) {
+        if (path !== "eol-index/index.md") return markdown;
+        const snapshot = await readFile(new URL("_data/eol-index.md", import.meta.url), "utf8").catch((error: NodeJS.ErrnoException) => {
+          if (error.code !== "ENOENT") throw error;
+          return "No verified corpus snapshot has been published yet.";
+        });
+        return `${markdown}\n${snapshot}\n`;
+      },
+    },
+    {
       name: "offing-public-schemas",
       // The package schemas live outside docs/. Mizzen rebuilds so it always reads their current contents.
       async model(site: { readonly data: Record<string, unknown> }) {

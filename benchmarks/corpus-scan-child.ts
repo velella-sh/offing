@@ -4,6 +4,7 @@
 // process (Windows). The parent is benchmarks/corpus-scan.ts.
 
 import { builtInDetectors } from "../src/detectors/index.js";
+import { configureActiveData } from "../src/ebb-data.js";
 import { scanRepository } from "../src/engine/index.js";
 import type { CorpusScannedFinding } from "./corpus-harness.js";
 import type { ScanMessage } from "./corpus-scan.js";
@@ -14,13 +15,16 @@ if (process.send === undefined) throw new Error("corpus-scan-child must be start
 const send = process.send.bind(process);
 
 try {
-  const scan = await scanRepository(path, builtInDetectors);
+  const scannedAt = process.env.OFFING_CORPUS_SCANNED_AT;
+  if (scannedAt !== undefined) configureActiveData({ pinnedVersion: "bundled" });
+  const scan = await scanRepository(path, builtInDetectors, scannedAt === undefined ? {} : { scannedAt });
   // Transitive findings (those with a dependency path) have no reviewed ground truth, so the corpus
   // scores only declared dependencies. Send the two fields the harness uses, not the whole finding.
   const findings: CorpusScannedFinding[] = scan.findings
     .filter((finding) => finding.dependencyPath === undefined)
     .map((finding) => ({
       ruleId: finding.ruleId,
+      ...(scannedAt === undefined ? {} : { severity: finding.severity }),
       location: {
         path: finding.location.path,
         ...(finding.location.line === undefined ? {} : { line: finding.location.line }),
