@@ -12,6 +12,10 @@ on:
         default: '0.1.2'
         required: true
         type: string
+      public_image:
+        description: Measure the public GHCR image (enable after anonymous pulls work)
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -76,7 +80,7 @@ jobs:
         run: |
           node benchmarks/cold-start.mjs binary "./candidate/offing-$BINARY" reports/binary-candidate.json 8000
           node benchmarks/cold-start.mjs binary "https://github.com/velella-sh/offing/releases/download/v$PUBLIC_VERSION/offing-$PUBLIC_VERSION-$BINARY" reports/binary-public.json 8000
-      - name: Measure candidate and published Linux image
+      - name: Measure candidate Linux image
         if: runner.os == 'Linux'
         run: |
           export DOCKER_CONFIG
@@ -87,6 +91,12 @@ jobs:
           docker save -o candidate/image.tar offing-performance:candidate
           docker image rm offing-performance:candidate
           node benchmarks/cold-start.mjs docker ./candidate/image.tar reports/docker-candidate.json 5000
+      - name: Measure published Linux image
+        if: runner.os == 'Linux' && inputs.public_image
+        run: |
+          export DOCKER_CONFIG
+          DOCKER_CONFIG="$(mktemp -d)"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
           node benchmarks/cold-start.mjs docker "ghcr.io/velella-sh/offing:$PUBLIC_VERSION" reports/docker-public.json 5000
       - name: Publish benchmark results
         if: always()

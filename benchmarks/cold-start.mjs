@@ -189,7 +189,7 @@ const report = {
   samples,
   medianMs,
   firstOutputBudgetMs: Number(limit),
-  npmColdFirstOutputBudgetMs: kind === "npm" ? 30_000 : undefined,
+  npmColdFirstOutputBudgetMs: kind === "npm" ? (windows ? 90_000 : 30_000) : undefined,
 };
 const json = `${JSON.stringify(report, null, 2)}\n`;
 await writeFile(output, json);

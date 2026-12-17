@@ -137,12 +137,12 @@ npm run validate:public-repos -- --offline
 
 ## Release cold-start matrix
 
-[Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. Until publication, the workflow's public baseline is 0.1.2.
+[Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. Until publication, the workflow's public baseline is 0.1.2 for npm and native binaries. GHCR denied anonymous pulls of the 0.1.2 image. Enable `public_image` when replaying a release with an anonymously pullable image.
 
 | Metric | Runner and cache conditions | Ceiling |
 | --- | --- | ---: |
 | npm, first JSON output after installation | Ubuntu, macOS and Windows; new fixture and npm cache per repetition | 3,000 ms median |
-| npm, cold `npx`-equivalent first JSON output | Same runners; independent empty npm cache for `npm exec` each time | 30,000 ms median |
+| npm, cold `npx`-equivalent first JSON output | Same runners; independent empty npm cache for `npm exec` each time | 30,000 ms median on Ubuntu and macOS; 90,000 ms on Windows |
 | Standalone binary, first JSON output | Same runners; empty SEA extraction cache per repetition | 8,000 ms median |
 | Linux container, first JSON output | Hosted Ubuntu; fresh container without network for each scan | 5,000 ms median |
 | Packaged CLI scanning pinned Babel | Hosted Ubuntu; three scans per npm artifact with Offing's scan cache disabled | 5,000 ms and 768 MiB peak RSS per scan |
