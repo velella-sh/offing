@@ -58,7 +58,7 @@ These correspond to the input, reporting and gating options in the
 | `cat sbom.json \| xeol` | `offing scan --sbom - < sbom.json` |
 | `xeol <image>` or `xeol path/to/image.tar` | Generate a JSON SBOM with Syft and pipe it to `offing scan --sbom -`. |
 | `-o json` or `-o sarif` | `--format json` or `--format sarif`. Use shell redirection to write a report to a file. |
-| `--fail-on-eol-found` | `--fail-on-eol --fail-within 30` gates ended and upcoming deadlines. See the [xeol migration guide](guides/from-xeol.md). |
+| `--fail-on-eol-found` | `--fail-on-eol --fail-within 30` gates ended and upcoming deadlines. See the [xeol migration guide](https://velella.sh/offing/guides/from-xeol/). |
 | `--lookahead 30d` | `--min-support-days 30` applies Offing's own support-window policy. The flags use different lifecycle data and may report different findings. |
 | `--scope all-layers` | Set the layer scope in Syft before scanning. Offing checks the components already present in the SBOM. |
 | `att:` sources and `--key` | Offing accepts JSON SBOMs. Verify attestations with your existing tool and pass the extracted JSON to Offing. |

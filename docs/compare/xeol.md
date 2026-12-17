@@ -36,5 +36,5 @@ not resolve. The archived results are still available and carry their original s
 | `xeol <image>` | Generate an SBOM with Syft, then run `offing scan --sbom ./sbom.json`. |
 | `xeol db status` | `offing data status` |
 
-See [Migrate from xeol](../guides/from-xeol.md) for the input formats, exit codes, database
+See [Migrate from xeol](https://velella.sh/offing/guides/from-xeol/) for the input formats, exit codes, database
 updates, and container layer options.

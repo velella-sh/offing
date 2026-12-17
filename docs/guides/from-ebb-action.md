@@ -29,7 +29,7 @@ with deadlines on or before today. The Action's independent severity gate is
 | --- | --- |
 | `fail-on: end-of-life` | `fail-on-eol: true` gates known deadlines on or before today. This is a date gate, so it does not promise identical coverage of Ebb statuses without dates. |
 | `fail-on: scheduled` | `fail-within: <days>` gates future deadlines in an explicit window. Add `fail-on-eol: true` to include ended deadlines. |
-| Default `deprecated`, or another status threshold | No direct status-threshold mapping. Use `fail-on-severity` or a [lifecycle policy](../POLICY.md) if it matches the intended enforcement. |
+| Default `deprecated`, or another status threshold | No direct status-threshold mapping. Use `fail-on-severity` or a [lifecycle policy](https://velella.sh/offing/POLICY/) if it matches the intended enforcement. |
 | `purls` or `file` with a PURL list | No direct Action input; supply a JSON SBOM with PURLs, or keep Ebb for PURL queries. |
 | `sbom-output`, `as-of`, or `report` output | No direct mapping. Offing scans the SBOM and writes its own report (`report-path`); use CLI `--as-of` for a dated replay. |
 
@@ -50,4 +50,4 @@ repos:
 ```
 
 To gate an SBOM instead, replace `.` with `--sbom image.cdx.json` in `entry`.
-See the [Action inputs](../GITHUB_ACTION.md#inputs-and-outputs) and the [xeol migration](from-xeol.md).
+See the [Action inputs](https://velella.sh/offing/GITHUB_ACTION/#inputs-and-outputs) and the [xeol migration](https://velella.sh/offing/guides/from-xeol/).

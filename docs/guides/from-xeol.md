@@ -40,5 +40,5 @@ docker run --rm -v "$PWD:/workspace:ro" ghcr.io/velella-sh/offing:0.1.3 \
   scan --sbom image.cdx.json --fail-on-eol --fail-within 30 --format json > lifecycle.json
 ```
 
-See [Scan an SBOM](../SBOM_SCAN.md) for supported formats and [the Ebb Action
-migration](from-ebb-action.md) for GitHub Actions and pre-commit examples.
+See [Scan an SBOM](https://velella.sh/offing/SBOM_SCAN/) for supported formats and [the Ebb Action
+migration](https://velella.sh/offing/guides/from-ebb-action/) for GitHub Actions and pre-commit examples.

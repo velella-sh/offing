@@ -7,7 +7,7 @@ description: "A reusable Action that scans the checked-out repository locally, a
 
 Offing's reusable Action scans the checked-out repository locally, emits GitHub annotations for findings, compares against an optional baseline, enforces a severity gate, and writes the versioned JSON result.
 
-Coming from Ebb's deprecated `fail-on` input? See [Migrate the Ebb Action gate](guides/from-ebb-action.md).
+Coming from Ebb's deprecated `fail-on` input? See [Migrate the Ebb Action gate](https://velella.sh/offing/guides/from-ebb-action/).
 
 ## What it looks like
 
