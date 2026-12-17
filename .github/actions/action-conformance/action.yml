@@ -27,6 +27,7 @@ runs:
       uses: ./ # zizmor: ignore[self-repository] -- the checked-out Action is the subject of the test
       with:
         path: ${{ runner.temp }}/gate
+        fail-on-severity: high
         sarif: "true"
         upload-report: "false"
     - name: Check the gate and SARIF outputs

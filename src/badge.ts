@@ -25,11 +25,16 @@ export interface BadgeState {
   color: string;
 }
 
+interface BadgeScan {
+  findings: readonly Pick<ScanResult["findings"][number], "severity">[];
+  data?: Pick<NonNullable<ScanResult["data"]>, "stale">;
+}
+
 /**
  * What the README badge says. Counts findings after baseline comparison and names the highest
  * remaining severity; `expired` and `stale` only ever add to that, they never hide a finding.
  */
-export function badgeState(result: Pick<ScanResult, "findings" | "data">, expiredFailure = false): BadgeState {
+export function badgeState(result: BadgeScan, expiredFailure = false): BadgeState {
   const count = result.findings.length;
   const highest = [...severityValues]
     .reverse()
@@ -200,11 +205,7 @@ function mark(x: number, y: number, size = ICON): string {
  * A self-contained SVG badge in the Offing brand colors. Text widths are fixed with
  * `textLength`, so the layout does not depend on which font the viewer has.
  */
-export function renderBadgeSvg(
-  result: Pick<ScanResult, "findings" | "data">,
-  expiredFailure = false,
-  style: BadgeStyle = "flat",
-): string {
+export function renderBadgeSvg(result: BadgeScan, expiredFailure = false, style: BadgeStyle = "flat"): string {
   return renderStatusBadge(LABEL, badgeState(result, expiredFailure), style);
 }
 

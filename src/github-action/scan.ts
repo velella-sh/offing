@@ -3,9 +3,11 @@ import { resolve } from "node:path";
 import { parseAgentAuthors } from "../agent-pr.js";
 import type { AgentIntroducedFindings } from "../agent-pr.js";
 import type { DiffResult } from "../diff.js";
+import { BaselineInputError } from "../baseline.js";
 import { parseRange } from "../diff.js";
 import type { DataInfo, Finding, ScanResult, SuppressionRef, SuppressionState } from "../domain.js";
 import { relativePosix } from "../paths.js";
+import { OffingError } from "../offing-error.js";
 import { required } from "../required.js";
 import { diffWithBuiltIns } from "../scan-builtins.js";
 import { runScanRequest, type ScanRequestOutcome } from "../scan-request.js";
@@ -80,6 +82,9 @@ async function scanOneRoot(
     ...(options.baselineWarnDays === undefined ? {} : { baselineWarnDays: options.baselineWarnDays }),
     ...(options.onExpired === undefined ? {} : { onExpired: options.onExpired }),
     ...(options.minSupportDays === undefined ? {} : { minSupportDays: options.minSupportDays }),
+  }).catch((error: unknown) => {
+    if (error instanceof BaselineInputError) throw new OffingError("invalid-input", error.message);
+    throw error;
   });
 }
 

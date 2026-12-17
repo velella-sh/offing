@@ -5,7 +5,7 @@ A start-to-finish guide for running Offing in a GitLab pipeline: add the compone
 ## Before you start
 
 - Find the GitLab version of your instance. CI/CD components and `$[[ inputs.* ]]` interpolation need a release that supports them. On GitLab.com they are available.
-- The component is not in the CI/CD Catalog yet. Host a copy of `templates/offing.yml` in a GitLab project of your own, on GitLab.com or on a self-managed instance, and reference it as `$CI_SERVER_FQDN/<group>/<project>/offing@<version>`. Section 5 covers the self-managed details.
+- Use the [published Catalog component](../GITLAB.md#add-the-job) on GitLab.com, or host a copy of `templates/offing.yml` on your own instance. Section 5 covers self-managed installations.
 - Confirm the runner can pull a Node.js 22 or newer image and reach an npm registry that serves `offing`. The job needs both before the scan starts.
 - Run the scan once from a workstation before you gate on it, so you see the findings you are about to inherit. `npx @velella/offing scan . --json` is the same scan the job runs.
 

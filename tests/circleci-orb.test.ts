@@ -34,14 +34,14 @@ test("the CircleCI Orb is version 2.1 and defines a scan command and a scan job"
   assert.ok(orb.jobs.scan, "the Orb defines jobs.scan");
 });
 
-test("the CircleCI Orb mirrors the gate and baseline inputs of the Action, with the same defaults", async () => {
+test("the CircleCI Orb mirrors the baseline inputs and explicitly gates at high", async () => {
   const { orb, action } = await load();
   for (const name of ["path", "baseline", "baseline-warn-days", "on-expired", "min-support-days", "fail-on-severity"]) {
     const job = orb.jobs.scan!.parameters![name]!;
     assert.equal(
       String(job.default),
-      String(action.inputs[name]!.default),
-      `default of "${name}" differs from action.yml`,
+      name === "fail-on-severity" ? "high" : String(action.inputs[name]!.default),
+      `unexpected default for "${name}"`,
     );
     assert.equal(
       String(orb.commands.scan!.parameters![name]!.default),

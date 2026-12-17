@@ -83,6 +83,17 @@ async function runActionFixture(
   return { code, stdout, outputs: await readFile(output, "utf8"), summary: await readFile(summary, "utf8") };
 }
 
+test("Action scan shares the CLI severity default and allows an explicit override", async () => {
+  const root = await fixtureRepository();
+  await writeFile(join(root, "package.json"), '{"engines":{"node":"18"}}');
+  const defaultRun = await runActionFixture(root);
+  assert.equal(defaultRun.code, 0);
+  assert.match(defaultRun.outputs, /highest-severity=medium/);
+  await writeFile(join(root, ".offing.json"), '{"failOn":"medium"}');
+  assert.equal((await runActionFixture(root)).code, 1);
+  assert.equal((await runActionFixture(root, { "INPUT_FAIL-ON-SEVERITY": "none" })).code, 0);
+});
+
 test("Action entry point translates lifecycle gate inputs and rejects malformed input", async () => {
   const root = await fixtureRepository();
   await writeFile(join(root, "package.json"), '{"engines":{"node":"18"}}');
@@ -97,7 +108,7 @@ test("Action entry point translates lifecycle gate inputs and rejects malformed 
     [{ "INPUT_FAIL-ON-EOL": "maybe" }, /fail-on-eol must be true or false/],
   ] as const) {
     const invalid = await runActionFixture(root, { ...inputs, ...input });
-    assert.equal(invalid.code, 1);
+    assert.equal(invalid.code, 2);
     assert.match(invalid.stdout, message);
   }
 });
@@ -107,7 +118,7 @@ test("the standalone v1 conformance runner verifies the failure gate, dated outp
   const workflows = join(root, ".github", "workflows");
   await mkdir(workflows, { recursive: true });
   await writeFile(join(workflows, "ci.yml"), "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n");
-  const gate = await runActionFixture(root, { "INPUT_UPLOAD-SARIF": "true" });
+  const gate = await runActionFixture(root, { "INPUT_UPLOAD-SARIF": "true", "INPUT_FAIL-ON-SEVERITY": "high" });
   assert.equal(gate.code, 1);
   const outputs = Object.fromEntries(
     gate.outputs
@@ -726,7 +737,11 @@ test("mode: diff reads the pull request base and head from the event payload", a
     join(root, "event.json"),
     JSON.stringify({ pull_request: { base: { sha: base }, head: { sha: head } } }),
   );
-  const run = await runActionFixture(root, { INPUT_MODE: "diff", GITHUB_EVENT_PATH: join(root, "event.json") });
+  const run = await runActionFixture(root, {
+    INPUT_MODE: "diff",
+    GITHUB_EVENT_PATH: join(root, "event.json"),
+    "INPUT_FAIL-ON-SEVERITY": "high",
+  });
   assert.equal(run.code, 1);
   assert.match(run.summary, /introduced by this pull request/);
   assert.match(run.summary, /Fixed by this pull request: \*\*0\*\* findings \(0 unchanged\)\./);
@@ -1075,7 +1090,7 @@ test("acc-ai-pr-review verifies bot committers and posts opt-in head-pinned revi
   await writeEvent({ full_name: "fork/project" }, "Copilot");
   await execute({ "INPUT_AGENT-REVIEW": "true", "INPUT_REVIEW-EVENT": "request-changes" });
   const invalid = await execute({ "INPUT_AGENT-REVIEW": "true", "INPUT_REVIEW-EVENT": "approve" });
-  assert.equal(invalid.code, 1);
+  assert.equal(invalid.code, 2);
   assert.match(invalid.stdout, /review-event must be comment or request-changes/u);
   assert.deepEqual(requests, []);
   assert.equal(reviews.length, 2);
@@ -1612,7 +1627,7 @@ test("acc-ai-pr-review replays the fork signal and separate read/write jobs with
   graphSawCurrent = false;
   refetchChangesHead = true;
   const rejected = await execute("publish", plan);
-  assert.equal(rejected.code, 1);
+  assert.equal(rejected.code, 5);
   assert.match(rejected.stdout, /Fork review provenance changed/u);
   assert.equal(reviews.length, 1);
 });
@@ -1634,7 +1649,7 @@ test("mode: diff falls back to a scan outside pull request events", async () => 
 test("an invalid mode fails the run before any scan", async () => {
   const root = await fixtureRepository();
   const run = await runActionFixture(root, { INPUT_MODE: "fast", "INPUT_FAIL-ON-SEVERITY": "none" });
-  assert.equal(run.code, 1);
+  assert.equal(run.code, 2);
   assert.match(run.stdout, /Invalid mode: fast/);
 });
 
@@ -1664,6 +1679,6 @@ test("acc-sbom-scan: Action sbom input reports component findings and uses its s
   assert.match(outcome.outputs, /^sarif-path=/m);
 
   const conflict = await runActionFixture(root, { INPUT_SBOM: "consumer.sbom.json", INPUT_PATHS: "." });
-  assert.equal(conflict.code, 1);
+  assert.equal(conflict.code, 2);
   assert.match(conflict.stdout, /cannot be combined with paths/);
 });

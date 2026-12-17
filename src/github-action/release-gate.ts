@@ -1,4 +1,5 @@
 import type { LifecyclePolicy } from "../domain.js";
+import { OffingError } from "../offing-error.js";
 import { decideRelease, gateWindow, parseGateDays, type GateDecision } from "../release-gate/decision.js";
 import { repositoryObservations, sbomObservations } from "../release-gate/inputs.js";
 import { renderDecision } from "../release-gate/render.js";
@@ -11,7 +12,7 @@ export function readReleaseGateDays(value: string | undefined): number | undefin
   try {
     return parseGateDays(input);
   } catch {
-    throw new Error("release-gate-days must be a non-negative safe integer.");
+    throw new OffingError("invalid-argument", "release-gate-days must be a non-negative safe integer.");
   }
 }
 
@@ -23,7 +24,7 @@ export async function runReleaseGate(
 ): Promise<GateDecision | undefined> {
   if (options.releaseGateDays === undefined) return undefined;
   if (options.mode === "diff" || options.paths?.length) {
-    throw new Error("release-gate-days requires one root or SBOM in scan mode.");
+    throw new OffingError("invalid-argument", "release-gate-days requires one root or SBOM in scan mode.");
   }
   const window = gateWindow(today, options.releaseGateDays);
   const observations = options.sbom

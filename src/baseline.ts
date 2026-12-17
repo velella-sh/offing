@@ -157,8 +157,19 @@ export async function writeBaseline(path: string, baseline: Baseline): Promise<v
   await writeFile(path, `${JSON.stringify(baseline, null, 2)}\n`, "utf8");
 }
 
+/** Lets adapters distinguish an unreadable baseline from an unrelated runtime failure. */
+export class BaselineInputError extends Error {}
+
 export async function readBaseline(path: string): Promise<Baseline> {
-  const baseline = JSON.parse(await readFile(path, "utf8")) as Baseline;
+  try {
+    return parseBaseline(await readFile(path, "utf8"), path);
+  } catch (error) {
+    throw new BaselineInputError(error instanceof Error ? error.message : String(error), { cause: error });
+  }
+}
+
+function parseBaseline(text: string, path: string): Baseline {
+  const baseline = JSON.parse(text) as Baseline;
   if (baseline.schemaVersion !== "offing.baseline.v1" || !Array.isArray(baseline.findings)) {
     throw new Error(`Unsupported Offing baseline: ${path}`);
   }

@@ -1,5 +1,6 @@
 import { performance } from "node:perf_hooks";
 
+import type { Severity } from "../src/domain.js";
 import { findingKey } from "./thresholds.js";
 
 // 16 halved a cold run in the measurements of decision 0015; 32 gained nothing more.
@@ -9,6 +10,7 @@ export interface CorpusExpectedFinding {
   ruleId: string;
   path: string;
   line?: number;
+  severity?: Severity;
 }
 
 export type CorpusEcosystem =
@@ -40,6 +42,7 @@ export interface CorpusRepositoryEntry {
 
 export interface CorpusScannedFinding {
   ruleId: string;
+  severity?: Severity;
   location: { path: string; line?: number };
 }
 
@@ -155,6 +158,7 @@ export async function runCorpusRepositories(input: {
       ruleId: finding.ruleId,
       path: finding.location.path,
       ...(finding.location.line === undefined ? {} : { line: finding.location.line }),
+      ...(finding.severity === undefined ? {} : { severity: finding.severity }),
     }));
     const expected = new Set(entry.expected.map(findingKey));
     const actual = new Set(findings.map(findingKey));

@@ -16,6 +16,7 @@ import { scanSelectorMatches } from "./engine/resolve.js";
 import type { RuntimePrediction } from "./predicted/forecast.js";
 
 export type SeverityGate = Severity | "none";
+export const DEFAULT_SCAN_SEVERITY: SeverityGate = "none";
 
 export function findingsAtSeverity(findings: readonly Finding[], gate: SeverityGate): Finding[] {
   if (gate === "none") return [];
