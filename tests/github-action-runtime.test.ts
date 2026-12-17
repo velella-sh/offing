@@ -88,8 +88,8 @@ test("Action scan shares the CLI severity default and allows an explicit overrid
   await writeFile(join(root, "package.json"), '{"engines":{"node":"18"}}');
   const defaultRun = await runActionFixture(root);
   assert.equal(defaultRun.code, 0);
-  assert.match(defaultRun.outputs, /highest-severity=high/);
-  await writeFile(join(root, ".offing.json"), '{"failOn":"high"}');
+  assert.match(defaultRun.outputs, /highest-severity=medium/);
+  await writeFile(join(root, ".offing.json"), '{"failOn":"medium"}');
   assert.equal((await runActionFixture(root)).code, 1);
   assert.equal((await runActionFixture(root, { "INPUT_FAIL-ON-SEVERITY": "none" })).code, 0);
 });

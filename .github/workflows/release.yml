@@ -1,6 +1,5 @@
 name: Release
 # A version tag publishes; `dry_run` builds and checks the candidate without publishing. npm trusted publishing matches this filename.
-# Every channel's provenance is checked with slsa-verifier, so a missing or mismatched attestation fails the run. See docs/RELEASING.md for the full chain and the dry_run/release_tag manual runs.
 on:
   push:
     branches: [main]
