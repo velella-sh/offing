@@ -40,6 +40,8 @@ import { upsertFixSuggestionsReview, upsertPullRequestComment } from "./pr-comme
 import type { GitHubActionOutcome, GitHubAnnotation, SeverityGate, UnannotatedFindings } from "./github-action.js";
 import { createBaseline, daysBetween } from "./baseline.js";
 import type { Baseline, ExpiredPolicy } from "./baseline.js";
+import { configureActiveData } from "./ebb-data.js";
+import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
 
 /** The branch the onboarding app opens its pull request from. */
 const ONBOARDING_BRANCH = "offing/onboarding";
@@ -462,10 +464,13 @@ async function answerCommentRun(env: Env, root: string): Promise<boolean> {
 function readModeInputs(env: Env): { inputMode: "scan" | "diff"; inputAnnotations: AnnotationMode | undefined } {
   const inputMode = env.INPUT_MODE || "scan";
   if (inputMode !== "scan" && inputMode !== "diff")
-    throw new Error(`Invalid mode: ${inputMode}. Use "scan" or "diff".`);
+    throw new OffingError("invalid-argument", `Invalid mode: ${inputMode}. Use "scan" or "diff".`);
   const inputAnnotations = env.INPUT_ANNOTATIONS || undefined;
   if (inputAnnotations !== undefined && !isAnnotationMode(inputAnnotations)) {
-    throw new Error(`Invalid annotations: ${inputAnnotations}. Use "changed", "all", or "none".`);
+    throw new OffingError(
+      "invalid-argument",
+      `Invalid annotations: ${inputAnnotations}. Use "changed", "all", or "none".`,
+    );
   }
   return { inputMode, inputAnnotations };
 }
@@ -560,11 +565,11 @@ function sameRepositoryPullRequestBranch(event: PullRequestEvent): string | unde
   return base !== undefined && head?.repo?.full_name === base ? head.ref : undefined;
 }
 
-/** The severity gate, the expiry policy, and how findings are annotated. */
-function policyOptionsFor(ctx: RunContext): Pick<RunOptions, "failOnSeverity"> & Partial<RunOptions> {
+function policyOptionsFor(ctx: RunContext): Partial<RunOptions> {
   const { env } = ctx;
   const policy = parseFleetPolicyInput(env.INPUT_POLICY);
   const releaseGateDays = readReleaseGateDays(env["INPUT_RELEASE-GATE-DAYS"]);
+  const severity = ctx.proposeBaseline ? "none" : env["INPUT_FAIL-ON-SEVERITY"];
   return {
     ...(policy ? { policy } : {}),
     ...(ctx.proposeBaseline ? {} : parseLifecycleGateInputs(env["INPUT_FAIL-ON-EOL"], env["INPUT_FAIL-WITHIN"])),
@@ -574,7 +579,7 @@ function policyOptionsFor(ctx: RunContext): Pick<RunOptions, "failOnSeverity"> &
     ...(env["INPUT_MIN-SUPPORT-DAYS"] ? { minSupportDays: Number(env["INPUT_MIN-SUPPORT-DAYS"]) } : {}),
     ...(ctx.inputAnnotations ? { annotations: ctx.inputAnnotations } : {}),
     ...(ctx.suggestFixes && ctx.diff && !ctx.fork ? { suggestFixes: true } : {}),
-    failOnSeverity: (ctx.proposeBaseline ? "none" : env["INPUT_FAIL-ON-SEVERITY"] || "high") as SeverityGate,
+    ...(severity ? { failOnSeverity: severity as SeverityGate } : {}),
   };
 }
 
@@ -651,12 +656,11 @@ function warnAboutStaleData(outcome: RunOutcome): void {
     );
 }
 
-/** Fails the run, with the reason, when the policy gate says so. */
 function reportGateFailure(outcome: RunOutcome): void {
   const failure = renderFailure(outcome);
   if (!failure) return;
   console.log(`::error title=Offing policy gate failed::${commandValue(failure)}`);
-  process.exitCode = 1;
+  process.exitCode = EXIT_CODES.policy;
 }
 
 interface PreparedRun {
@@ -669,7 +673,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   const { inputMode, inputAnnotations } = readModeInputs(env);
   const pathPatterns = parsePathsInput(env.INPUT_PATHS ?? "");
   if (env["INPUT_RELEASE-GATE-DAYS"]?.trim() && (inputMode === "diff" || pathPatterns.length > 0)) {
-    throw new Error("release-gate-days requires one root or SBOM in scan mode.");
+    throw new OffingError("invalid-argument", "release-gate-days requires one root or SBOM in scan mode.");
   }
   const artifacts = actionArtifacts(env, inputMode, pathPatterns);
   const event = await readEvent(env.GITHUB_EVENT_PATH);
@@ -776,6 +780,7 @@ async function main(): Promise<void> {
     const reviewEvent = readAgentReviewEvent(env);
     const months = env.INPUT_FORECAST === "true" ? readForecastMonths(env["INPUT_FORECAST-MONTHS"]) : undefined;
     const { ctx, proposeBaselinePath } = await prepareRun(env, root, workspace);
+    if (env.OFFING_DATA_VERSION) configureActiveData({ pinnedVersion: env.OFFING_DATA_VERSION });
     const outcome = await runGitHubAction({
       root: ctx.scanPaths ? resolve(workspace, root) : root,
       reportPath: ctx.reportPaths.reportPath,
@@ -787,7 +792,7 @@ async function main(): Promise<void> {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.log(`::error title=Offing failed::${commandValue(message)}`);
-    process.exitCode = 1;
+    process.exitCode = EXIT_CODES[classifyError(error).kind];
   }
 }
 

@@ -172,7 +172,7 @@ test("disabled forecast preserves the default and ignores the forecast horizon",
   assert.doesNotMatch(result.output, /forecast-calendar-path/);
   assert.deepEqual(requests, []);
   await assert.rejects(recordAction(t, root, env, event), {
-    code: 1,
+    code: 2,
     stdout: /forecast-months must be a whole number/,
   });
 });

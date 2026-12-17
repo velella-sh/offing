@@ -14,6 +14,7 @@ import type { Finding } from "./domain.js";
 import { isRecord } from "./github-api-values.js";
 import { changedLines, selectChangedAnnotations } from "./github-action/diff.js";
 import type { GitHubActionOutcome } from "./github-action/types.js";
+import { OffingError } from "./offing-error.js";
 import { githubRequest, type PullRequestCommentTarget } from "./pr-comment.js";
 import { required } from "./required.js";
 import { escapeMarkdown } from "./reporters/shared.js";
@@ -49,7 +50,7 @@ export function readAgentReviewEvent(env: Env): ReviewEvent | undefined {
   const choice = env["INPUT_REVIEW-EVENT"] || "comment";
   if (choice === "comment") return "COMMENT";
   if (choice === "request-changes") return "REQUEST_CHANGES";
-  throw new Error("review-event must be comment or request-changes.");
+  throw new OffingError("invalid-argument", "review-event must be comment or request-changes.");
 }
 
 function verifiedBot(row: unknown, commits: ReadonlySet<string>, authors: ReadonlySet<string>): string | undefined {

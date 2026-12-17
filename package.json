@@ -172,6 +172,7 @@
     "observe:public-repos": "npm run build --silent && node dist/benchmarks/public-repositories.js --observe",
     "prepack": "npm run check && npm run build:release-manifest",
     "release:notes": "npm run build --silent && node dist/tools/changelog.js",
+    "release:pins": "node tools/release-pins.mjs --write",
     "metrics:adoption": "npm run build --silent && node dist/tools/adoption-metrics.js",
     "launch-readiness": "npm run build --silent && node dist/tools/launch-readiness.js",
     "state-of-eol": "npm run build --silent && node dist/tools/state-of-eol/report.js",

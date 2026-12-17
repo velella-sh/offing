@@ -61,6 +61,17 @@ Replace `RELEASE_TAG` with the tag to test.
 gh workflow run action-conformance.yml -f action_ref="refs/tags/RELEASE_TAG"
 ```
 
+## Compare all pins and distribution channels
+
+Run `gh workflow run ci-contract.yml` to test a source candidate and its packed
+npm package and Docker build. After publication, run
+`gh workflow run ci-contract.yml -f release_tag=vX.Y.Z`. The published run tests
+the moving major tag, the full release tag, and the peeled release SHA in
+separate clean jobs. Each must resolve to the same release commit. The npm
+and Docker jobs use the exact release version and replay the same `0`–`5`
+exit-status cases as the Action. Link the run in the release tracker; its
+summary records the tested ref, artifact identifiers, and bundled Ebb version.
+
 ## Run the verifier directly
 
 Download [run.mjs](run.mjs). It needs Node.js and reads the JSON object of Action

@@ -62,9 +62,9 @@ inputs:
     required: false
     default: ""
   fail-on-severity:
-    description: Lowest severity that fails the job (none, info, low, medium, high, or critical).
+    description: Lowest severity that fails the job (none, info, low, medium, high, or critical). Empty uses repository config, then none.
     required: false
-    default: high
+    default: ""
   fail-on-eol:
     description: Fail on findings with a known deadline on or before today (true or false).
     required: false

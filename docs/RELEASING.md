@@ -163,7 +163,7 @@ Trusted publishing needs the package to name its publisher. On npmjs.com, open t
    ```
 
    This updates the plugin manifests and `.mcp.json` pins under `plugins/` and `.claude-plugin/marketplace.json`, and the plugin packages. Never edit those generated files by hand. The Action bundle is not committed here: the Release workflow builds it onto the release branch after this pull request merges (see [Action bundles on release tags](#action-bundles-on-release-tags)).
-3. **Update the version in the docs and examples.** The README and `docs/GITHUB_ACTION.md` show `velella-sh/offing@vX.Y.Z`; update them to the new tag. The host setups under `examples/agents/` pin `offing@X.Y.Z` (and the Gemini extension its `version`); a test fails until they match `package.json`. `server.json` (the MCP Registry description) carries the version twice; bump it with `package.json`, and a test fails until they agree.
+3. **Update the version in the docs and examples.** Run `npm run release:pins` to refresh the Action, distribution and GitLab pins from `package.json`. CI checks those pins for drift. The host setups under `examples/agents/` pin `offing@X.Y.Z` (and the Gemini extension its `version`); a test fails until they match `package.json`. `server.json` (the MCP Registry description) carries the version twice; bump it with `package.json`, and a test fails until they agree.
 4. **Run the gates** above on the result, then commit as `chore: release X.Y.Z` through a pull request. Merge it once CI is green.
 5. **Tag the release branch.** Merging the release pull request starts the *Release* workflow's `action-bundle` job, which commits the compiled bundle on `release/vX.Y.Z` and prints the commands below in its job summary. When it has finished, tag that branch tip:
 
@@ -195,14 +195,14 @@ Trusted publishing needs the package to name its publisher. On npmjs.com, open t
    mcp-publisher publish
    ```
 8. **Check the GitHub release body.** After the binaries create the release, the Release workflow writes the matching section of `CHANGELOG.md` at the tag, an install line, binary verification instructions, and a tagged changelog link. No copy-and-paste is needed. A pre-release without its own section gets a short pre-release note. Edit by hand only to add a release-specific note: reruns preserve every non-placeholder body. To preview notes, run *Release notes body* with `release_tag` and leave `dry_run` on. To explicitly replace an existing body, turn `dry_run` off and set `force` to true; with `force` false a hand-written body is preserved.
-9. **Move the signed major Action tag.** Consumers use full release tags for 0.x. After conformance and npm publish pass for a stable release from `v1.0.0` onward, the release workflow signs an annotated major tag, verifies the signature and moves the tag forward with a lease. Pre-releases leave moving tags unchanged. Before the first stable major release, provision a dedicated passphrase-free SSH signing key in the `ACTION_TAG_SIGNING_KEY` Actions secret and publish its public key for consumers. With the reviewed public key saved as `offing-release.pub`, verify the tag after fetching it:
+9. **Move the signed major Action tag.** After conformance and npm publish pass for a stable release, the release workflow signs an annotated major tag, verifies the signature and moves the tag forward with a lease. This includes `v0` starting with 0.1.3. Pre-releases leave moving tags unchanged. Before the first stable major release, provision a dedicated passphrase-free SSH signing key in the `ACTION_TAG_SIGNING_KEY` Actions secret and publish its public key for consumers. With the reviewed public key saved as `offing-release.pub`, verify the tag after fetching it:
 
    ```sh
    printf 'release@velella.sh %s\n' "$(cat offing-release.pub)" > offing-allowed-signers
    git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$PWD/offing-allowed-signers" verify-tag v1
    ```
 
-   Dispatch `Release` with `release_tag` to test the tag decision without moving any ref. Set `dry_run` to exercise the release stages without publishing.
+   Dispatch `Release` with `release_tag` to test the tag decision without moving any ref. Set `dry_run` to exercise the release stages without publishing. After npm, Docker and the Action refs are public, run `gh workflow run ci-contract.yml -f release_tag=vX.Y.Z` and link the passing run in the release tracker. Omit `release_tag` to replay a candidate instead.
 10. **Package the plugins.** For Codex, `npm run package:codex-plugin` writes `artifacts/offing-codex-plugin-<version>.zip`; follow [Codex submission](CODEX_SUBMISSION.md) to submit it. The Claude plugin is served from the repository marketplace, so the merged change in step 4 is its release; see [Claude plugin](CLAUDE_PLUGIN.md).
 11. **Announce** only after the npm package, tag, and release are live.
 

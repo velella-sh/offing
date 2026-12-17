@@ -5,7 +5,7 @@ description: "Run Offing in GitLab pipelines with the CI/CD component published 
 
 # GitLab
 
-Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/offing.yml). It is published in the [CI/CD Catalog](https://gitlab.com/explore/catalog/velella-sh/offing). It adds one job that scans the checked-out repository, keeps the JSON report as a job artifact, and fails the pipeline at a severity gate. Its inputs mirror the [GitHub Action](GITHUB_ACTION.md): `path`, `baseline`, `baseline_warn_days`, `on_expired`, `min_support_days`, and `fail_on_severity` have the same meanings and defaults.
+Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/offing.yml). It is published in the [CI/CD Catalog](https://gitlab.com/explore/catalog/velella-sh/offing). It adds one job that scans the checked-out repository, keeps the JSON report as a job artifact, and fails the pipeline at a severity gate. The component explicitly defaults `fail_on_severity` to `high`; set it to `none` for report-only scans. Its other scan inputs mirror the [GitHub Action](GITHUB_ACTION.md).
 
 ## Add the job
 
@@ -18,7 +18,7 @@ include:
       fail_on_severity: high
 ```
 
-That include was verified from a clean public project: the job pulled `node:24-trixie-slim`, installed `@velella/offing@0.1.0` with `npx`, wrote `offing-report.json` and `gl-code-quality-report.json`, and passed at the default `high` gate with no findings. Set `baseline` only when you already have a baseline file committed (path relative to `path`).
+The 0.1.0 component was verified from a clean public project: the job wrote `offing-report.json` and `gl-code-quality-report.json` and passed at the `high` gate with no findings. Set `baseline` only when you already have a baseline file committed (path relative to `path`).
 
 On a self-managed instance, host a copy of the component and replace the project path:
 

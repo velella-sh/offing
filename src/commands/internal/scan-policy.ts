@@ -7,6 +7,7 @@ import { resolveLifecyclePolicy } from "../../fleet-policy/load.js";
 import { fetchRemotePolicy } from "../../fleet-policy/remote.js";
 import {
   applyRepositoryPolicy,
+  DEFAULT_SCAN_SEVERITY,
   findingsAtSeverity,
   lifecycleGateRules,
   parseFailWithin,
@@ -81,7 +82,7 @@ export async function resolveScanLifecyclePolicy(state: Gated, root: string, con
 /** `--fail-on`: the policy gate on the scan's own severity floor. */
 export function failOnSeverity(state: Gated, result: ScanResult, ctx: CommandContext): number {
   if (state.command !== "scan") return 0;
-  const scanGate = state.optionValue("--fail-on") ?? state.config?.failOn ?? "none";
+  const scanGate = state.optionValue("--fail-on") ?? state.config?.failOn ?? DEFAULT_SCAN_SEVERITY;
   const severity = severityValues.find((value) => value === scanGate);
   if (severity === undefined) return 0;
   const blocking = findingsAtSeverity(result.findings, severity);

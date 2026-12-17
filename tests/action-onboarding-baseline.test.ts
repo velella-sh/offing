@@ -210,7 +210,7 @@ test("an ordinary pull request with a missing baseline still fails and posts not
       "INPUT_FAIL-ON-SEVERITY": "high",
     });
 
-    assert.equal(run.code, 1);
+    assert.equal(run.code, 4);
     assert.match(run.stdout, /Offing failed/);
     assert.equal(run.stdout.includes("Offing proposed a baseline"), false);
     assert.equal(api.bodies.length, 0);
@@ -233,7 +233,7 @@ test("a fork that names its branch offing/onboarding does not skip the gate", as
       "INPUT_FAIL-ON-SEVERITY": "high",
     });
 
-    assert.equal(run.code, 1);
+    assert.equal(run.code, 4);
     assert.match(run.stdout, /Offing failed/);
     assert.equal(run.stdout.includes("Offing proposed a baseline"), false);
     assert.equal(api.bodies.length, 0);

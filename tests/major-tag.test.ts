@@ -18,10 +18,22 @@ const script = (await import(pathToFileURL(scriptPath).href)) as {
   checkDirection(major: string, release: string, current: string): { newest: string };
 };
 
-test("only stable tags from 1.0.0 on are release tags", () => {
+test("only stable semver tags are release tags, including 0.x", () => {
+  assert.deepEqual(script.parseStableTag("v0.1.3"), { major: 0, minor: 1, patch: 3 });
   assert.deepEqual(script.parseStableTag("v1.4.2"), { major: 1, minor: 4, patch: 2 });
   assert.deepEqual(script.parseStableTag("v10.0.0"), { major: 10, minor: 0, patch: 0 });
-  for (const tag of ["v0.2.0", "v1.0.0-rc.1", "v1.2", "v01.2.3", "1.2.3", "v1.2.3+build", "latest", "v1", ""]) {
+  for (const tag of [
+    "v0.2.0-rc.1",
+    "v1.0.0-rc.1",
+    "v1.2",
+    "v01.2.3",
+    "v0.01.3",
+    "1.2.3",
+    "v1.2.3+build",
+    "latest",
+    "v1",
+    "",
+  ]) {
     assert.equal(script.parseStableTag(tag), null, tag);
   }
 });
@@ -34,8 +46,8 @@ test("versions compare numerically, so v10 is after v9 and v1.10.0 after v1.9.0"
   assert.throws(() => script.compareStableTags("v1.0.0-rc.1", "v1.0.0"), /stable release tags/);
 });
 
-test("no tag, a pre-release tag, or a 0.x tag leaves every major tag alone", () => {
-  for (const tags of ["", "\n", "v1.0.0-rc.1", "v0.2.0", "v0.2.0\nv1.0.0-beta.2", "some-other-tag"]) {
+test("no release tag or a pre-release tag leaves every major tag alone", () => {
+  for (const tags of ["", "\n", "v1.0.0-rc.1", "v0.2.0-rc.1", "v0.2.0-rc.1\nv1.0.0-beta.2", "some-other-tag"]) {
     const result = script.selectRelease(tags, "1.0.0");
     assert.equal(result.move, false, JSON.stringify(tags));
     assert.match(result.reason ?? "", /leaving major tags unchanged/);
@@ -58,6 +70,9 @@ test("two stable tags on one commit, or a tag that differs from package.json, is
 });
 
 test("a major tag moves forward, is created when it does not exist, and never moves backward", () => {
+  assert.deepEqual(script.checkDirection("v0", "v0.1.3", ""), { newest: "" });
+  assert.deepEqual(script.checkDirection("v0", "v0.1.3", "v0\nv0.1.2"), { newest: "v0.1.2" });
+  assert.throws(() => script.checkDirection("v0", "v0.1.2", "v0.1.3"), /backward/);
   assert.deepEqual(script.checkDirection("v1", "v1.4.2", "v1.4.1\nv1.4.1-rc.1"), { newest: "v1.4.1" });
   assert.deepEqual(script.checkDirection("v1", "v1.0.0", ""), { newest: "" }, "first creation of the major tag");
   assert.deepEqual(
@@ -82,10 +97,10 @@ function run(...args: string[]) {
 }
 
 test("the command line prints GITHUB_OUTPUT lines, exits 0 when nothing moves, and exits 1 when a move is refused", () => {
-  const move = run("select", "--tags", "v1.4.2", "--package-version", "1.4.2");
+  const move = run("select", "--tags", "v0.1.3", "--package-version", "0.1.3");
   assert.equal(move.status, 0);
-  assert.equal(move.stdout, "move=true\nrelease-tag=v1.4.2\nmajor-tag=v1\n");
-  const none = run("select", "--tags", "v0.2.0", "--package-version", "0.2.0");
+  assert.equal(move.stdout, "move=true\nrelease-tag=v0.1.3\nmajor-tag=v0\n");
+  const none = run("select", "--tags", "v0.2.0-rc.1", "--package-version", "0.2.0-rc.1");
   assert.equal(none.status, 0);
   assert.equal(none.stdout, "move=false\n");
   const backward = run("direction", "--major", "v1", "--release", "v1.4.1", "--current-tags", "v1.4.2");

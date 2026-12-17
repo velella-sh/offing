@@ -32,6 +32,7 @@ jobs:
     with:
       action_ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}
       build: ${{ github.event_name == 'workflow_dispatch' }}
+      expected_sha: ${{ github.event_name == 'push' && github.sha || '' }}
   npm-candidate:
     needs: [action-conformance]
     if: >-

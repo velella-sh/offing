@@ -9,13 +9,17 @@ import type { Forecast } from "@velella/ebb/forecast";
 import { exportRef } from "../diff.js";
 import type { Finding } from "../domain.js";
 import { renderForecastIcs } from "../forecast-ics.js";
+import { OffingError } from "../offing-error.js";
 import { escapeMarkdown } from "../reporters/shared.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
 
 export function readForecastMonths(input = "6"): number {
   const months = Number(input);
   if (!/^\d+$/u.test(input.trim()) || months < 1 || months > MAX_FORECAST_MONTHS)
-    throw new Error(`forecast-months must be a whole number from 1 to ${MAX_FORECAST_MONTHS}.`);
+    throw new OffingError(
+      "invalid-argument",
+      `forecast-months must be a whole number from 1 to ${MAX_FORECAST_MONTHS}.`,
+    );
   return months;
 }
 
