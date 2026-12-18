@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { matchesSpecifier } from "../src/upgrade/pep440.js";
 
 /**
- * Every clause shape `parseClause` reads: the PEP 440 operators, the `.*` prefix form, Poetry's `^` and `~`,
+ * Covers the PEP 440 operators, the `.*` prefix form, Poetry's `^` and `~`,
  * the compatible-release `~=`, comma-joined AND sets, `||` alternatives, and the forms it must refuse.
  */
 const clauseCases: ReadonlyArray<readonly [string, string, boolean | undefined]> = [
@@ -19,6 +19,8 @@ const clauseCases: ReadonlyArray<readonly [string, string, boolean | undefined]>
   [">1.4", "1.4.1", true],
   [">=1.4", "1.4", true],
   ["<1.4", "1.3", true],
+  ["<1.4", "1.4rc1", false],
+  [">1.4", "1.4.post1", false],
   ["<=1.4", "1.4", true],
   // An operator that names no version, and text that is not a version at all.
   [">=", "1.4", undefined],

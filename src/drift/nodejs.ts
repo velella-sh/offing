@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
+import { codename as ebbCodename } from "@velella/ebb/image-variants";
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
@@ -54,24 +55,6 @@ const SOURCE_SETUP_NODE_MATRIX = "setup-node matrix";
 const SOURCE_GITLAB = "GitLab CI image";
 const SOURCE_CIRCLECI = "CircleCI image";
 const SOURCE_AZURE = "Azure Pipelines container";
-
-/**
- * Node.js LTS codenames and the major release each one names, from the Node.js release schedule:
- * https://github.com/nodejs/Release#release-schedule
- */
-const LTS_CODENAMES = new Map<string, string>([
-  ["argon", "4"],
-  ["boron", "6"],
-  ["carbon", "8"],
-  ["dubnium", "10"],
-  ["erbium", "12"],
-  ["fermium", "14"],
-  ["gallium", "16"],
-  ["hydrogen", "18"],
-  ["iron", "20"],
-  ["jod", "22"],
-  ["krypton", "24"],
-]);
 
 const NODE_IMAGES = new Set(["library/node", "cimg/node", "circleci/node"]);
 const DEVCONTAINER_NODE_IMAGES = new Set(["devcontainers/javascript-node", "devcontainers/typescript-node"]);
@@ -148,7 +131,7 @@ function resolveVersion(value: string): Resolved {
     const name = rawName.trim().toLowerCase();
     if (name === "*" || name === "")
       return { unresolved: `"${trimmed}" selects the current LTS line, which Offing does not resolve offline` };
-    const major = LTS_CODENAMES.get(name);
+    const major = ebbCodename("nodejs-lts", name)?.version;
     return major === undefined
       ? { unresolved: `"${trimmed}" names no Node.js LTS codename Offing knows` }
       : { release: major };
@@ -170,7 +153,7 @@ function resolveTag(tag: string): Resolved & { variant?: string } {
   const codename = /^lts[-/]([a-z]+)((?:[-.][0-9A-Za-z_.-]+)?)$/i.exec(tag);
   if (codename) {
     const [, codeName = "", suffix = ""] = codename;
-    const major = LTS_CODENAMES.get(codeName.toLowerCase());
+    const major = ebbCodename("nodejs-lts", codeName.toLowerCase())?.version;
     const variant = suffix;
     return major === undefined
       ? { unresolved: `"${tag}" names no Node.js LTS codename Offing knows` }

@@ -159,10 +159,16 @@ test("an LTS image tag resolves in linear time and keeps separator runs", async 
   assert.ok(elapsed < 1000, `a 121-character tag took ${elapsed.toFixed(1)}ms`);
 });
 
-test("lts/hydrogen resolves through the release schedule and lts/* does not", async () => {
+test("named LTS releases resolve through Ebb and lts/* does not", async () => {
   const drifted = await report("drifted");
   const hydrogen = find(drifted, ".nvmrc", ".nvmrc");
   assert.deepEqual([hydrogen?.raw, hydrogen?.release], ["lts/hydrogen", "18"]);
+
+  const root = await mkdtemp(join(tmpdir(), "offing-nodejs-lithium-"));
+  temporaryRoots.push(root);
+  await writeFile(join(root, ".nvmrc"), "lts/Lithium\n");
+  const lithium = find(await report(root), ".nvmrc", ".nvmrc");
+  assert.deepEqual([lithium?.raw, lithium?.release], ["lts/Lithium", "26"]);
 
   const unresolved = await report("unresolved");
   const wildcard = find(unresolved, ".nvmrc", ".nvmrc");
