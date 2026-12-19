@@ -3,7 +3,7 @@
  * Zero-dependency sample that loads the portal export and renders one lifecycle-risk
  * card per sample catalog Component — the same data the Backstage plugin card shows.
  *
- *   node integrations/backstage/sample-app/serve.mjs
+ *   node integrations/backstage/sample-app/serve.ts
  *   open http://127.0.0.1:4173/
  *
  * Also writes sample-app/out/preview.html so the cards can be inspected without a server.
@@ -14,14 +14,15 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { loadPortalCatalog } from "../common/load-portal.mjs";
+import { loadPortalCatalog } from "../common/load-portal.ts";
 import {
+  type PortalService,
   SERVICE_PATH_ANNOTATION,
   SEVERITIES,
   findService,
   highestSeverity,
   totalFindings,
-} from "../common/portal.mjs";
+} from "../common/portal.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -32,9 +33,8 @@ const port = Number(process.env.PORT ?? 4173);
 
 /**
  * Minimal parser for the flat sample Component YAML in catalog/entities.yaml.
- * @param {string} text
  */
-function parseSampleEntities(text) {
+function parseSampleEntities(text: string) {
   const docs = text
     .split(/^---\s*$/m)
     .map((d) => d.trim())
@@ -46,32 +46,21 @@ function parseSampleEntities(text) {
       throw new Error(`sample catalog Component is missing metadata.name:\n${doc.slice(0, 200)}`);
     }
     const description = matchMetadataField(doc, "description") ?? "";
-    /** @type {Record<string, string>} */
-    const annotations = {};
+    const annotations: Record<string, string> = {};
     const path = doc.match(/offing\.io\/service-path:\s*(\S+)/);
-    if (path) annotations[SERVICE_PATH_ANNOTATION] = path[1];
+    if (path?.[1]) annotations[SERVICE_PATH_ANNOTATION] = path[1];
     return { name, description, annotations };
   });
 }
 
-/**
- * @param {string} doc
- * @param {string} field
- */
-function matchMetadataField(doc, field) {
+function matchMetadataField(doc: string, field: string) {
   const metadata = doc.match(/metadata:\n([\s\S]*?)(?:\nspec:|\s*$)/);
-  if (!metadata) return undefined;
+  if (!metadata?.[1]) return undefined;
   const m = metadata[1].match(new RegExp(`(?:^|\\n)\\s*${field}:\\s*(.+)\\s*(?=\\n|$)`));
-  return m ? m[1].trim() : undefined;
+  return m?.[1]?.trim();
 }
 
-/**
- * @param {string} value
- */
-/**
- * @param {unknown} value
- */
-function escapeHtml(value) {
+function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -79,11 +68,7 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-/**
- * @param {{ name: string, description: string, annotations: Record<string, string> }} entity
- * @param {import('../common/portal.mjs').PortalService | undefined} service
- */
-function renderCard(entity, service) {
+function renderCard(entity: ReturnType<typeof parseSampleEntities>[number], service: PortalService | undefined) {
   const path = entity.annotations[SERVICE_PATH_ANNOTATION];
   if (!path) {
     return `<article class="card missing"><h2>${escapeHtml(entity.name)}</h2><p>Missing ${escapeHtml(SERVICE_PATH_ANNOTATION)} annotation.</p></article>`;
@@ -92,8 +77,7 @@ function renderCard(entity, service) {
     return `<article class="card missing"><h2>${escapeHtml(entity.name)}</h2><p>No portal service matches <code>${escapeHtml(path)}</code>.</p></article>`;
   }
   const rows = SEVERITIES.map(
-    (severity) =>
-      `<tr><th>${severity}</th><td>${service.severities[severity]}</td></tr>`,
+    (severity) => `<tr><th>${severity}</th><td>${service.severities[severity]}</td></tr>`,
   ).join("");
   return `<article class="card severity-${escapeHtml(highestSeverity(service))}" data-component="${escapeHtml(entity.name)}" data-path="${escapeHtml(service.path)}">
   <h2>${escapeHtml(entity.name)}</h2>
@@ -109,10 +93,7 @@ function renderCard(entity, service) {
 </article>`;
 }
 
-/**
- * @param {string} body
- */
-function page(body) {
+function page(body: string) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -194,7 +175,7 @@ code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85em;
 `;
 
 const writeOnly = process.argv.includes("--write-only");
-const { html, entities, catalog } = await build();
+const { entities, catalog } = await build();
 
 console.log(
   `Rendered ${entities.length} component cards from ${catalog.services.length} portal services → ${resolve(outDir, "preview.html")}`,

@@ -95,8 +95,8 @@ import { EntityOffingLifecycleCard } from '@offing-dev/backstage-plugin';
 To try the cards without a Backstage install, from this repository:
 
 ```bash
-node integrations/backstage/sample-app/verify.mjs
-node integrations/backstage/sample-app/serve.mjs
+node integrations/backstage/sample-app/verify.ts
+node integrations/backstage/sample-app/serve.ts
 # open http://127.0.0.1:4173/
 ```
 

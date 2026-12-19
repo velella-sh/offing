@@ -5,6 +5,7 @@
     "src/fix/kit/worker.ts",
     "src/migrate/replay.ts",
     "src/agent-hooks/hosts/*.ts",
+    "*.config.ts",
     "tools/**/*.ts",
     "benchmarks/**/*.ts",
     "tests/**/*.test.ts",
@@ -14,6 +15,7 @@
   ],
   "project": [
     "src/**/*.ts",
+    "*.config.ts",
     "tools/**/*.ts",
     "benchmarks/**/*.ts",
     "tests/**/*.ts",

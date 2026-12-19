@@ -20,6 +20,7 @@
     "directory": "integrations/backstage/common"
   },
   "license": "Apache-2.0",
+  "type": "module",
   "main": "portal.ts",
   "types": "portal.ts",
   "backstage": {

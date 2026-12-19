@@ -1,6 +1,6 @@
 /**
  * Shared portal-export types and helpers for the Backstage plugin packages.
- * Mirrors `portal.mjs` so the TypeScript plugins stay typed without a build step in this repo.
+ * The sample app imports these helpers directly using Node’s built-in TypeScript support.
  *
  * Contract: schemas/portal.v1.schema.json (`offing.portal.v1`).
  */
@@ -44,7 +44,7 @@ export function parsePortalCatalog(value: unknown): PortalCatalog {
   for (const [index, service] of catalog.services.entries()) {
     assertService(service, index);
   }
-  return catalog as unknown as PortalCatalog;
+  return value as PortalCatalog;
 }
 
 function assertService(service: unknown, index: number): void {

@@ -172,8 +172,8 @@ export interface RunAgentLoopEvalOptions {
 }
 
 async function loadHooks(): Promise<AgentLoopEvalHooks> {
-  const claudePath = resolve("integrations/claude-code/pre-install-guard.mjs");
-  const codexPath = resolve("integrations/dependency-guard/guard.mjs");
+  const claudePath = resolve("integrations/claude-code/pre-install-guard.mts");
+  const codexPath = resolve("integrations/dependency-guard/guard.ts");
   const [claudeGuard, codexGuard] = await Promise.all([
     import(pathToFileURL(claudePath).href) as Promise<ClaudeGuard>,
     import(pathToFileURL(codexPath).href) as Promise<CodexGuard>,

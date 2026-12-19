@@ -1,4 +1,4 @@
-# Wire this into a Backstage app (or use sample-app/serve.mjs for the zero-dep demo).
+# Wire this into a Backstage app (or use sample-app/serve.ts for the zero-dep demo).
 app:
   title: Offing Backstage sample
   baseUrl: http://localhost:3000

@@ -44,7 +44,7 @@ export const FULL_RUN_FILES: readonly string[] = [
   "action.yml",
   "biome.json",
   "eslint-suppressions.json",
-  "eslint.config.js",
+  "eslint.config.ts",
   "dead-code.json",
   "lighthouserc.json",
   "package-lock.json",

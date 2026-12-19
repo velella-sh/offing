@@ -12,11 +12,18 @@ const windows = process.platform === "win32";
 const npm = windows ? [process.execPath, join(process.execPath, "../node_modules/npm/bin/npm-cli.js")] : ["npm"];
 const scan = ["scan", ".", "--json", "--no-cache"];
 
-function measure([program, ...args], cwd, env = process.env) {
+interface Measurement {
+  elapsedMs: number;
+  firstOutputMs: number | undefined;
+  stdout: string;
+}
+
+function measure([program, ...args]: string[], cwd: string, env = process.env) {
+  if (!program) throw new Error("Missing benchmark command");
   const start = performance.now();
-  return new Promise((resolveRun, reject) => {
+  return new Promise<Measurement>((resolveRun, reject) => {
     const child = spawn(program, args, { cwd, env, timeout: 120_000 });
-    let firstOutputMs;
+    let firstOutputMs: number | undefined;
     let stdout = "";
     let stderr = "";
     child.stdout.setEncoding("utf8").on("data", (chunk) => {
@@ -34,18 +41,19 @@ function measure([program, ...args], cwd, env = process.env) {
   });
 }
 
-function findingTime(result) {
+function findingTime(result: Measurement) {
   const { findings, schemaVersion } = JSON.parse(result.stdout);
   if (
+    result.firstOutputMs === undefined ||
     schemaVersion !== "offing.scan.v1" ||
-    !findings.some(({ ruleId }) => ruleId === "npm.package.request.deprecated")
+    !findings.some(({ ruleId }: { ruleId: string }) => ruleId === "npm.package.request.deprecated")
   ) {
     throw new Error("Smoke scan did not report the expected npm finding");
   }
   return result.firstOutputMs;
 }
 
-async function npmSample(spec, cwd, workspace) {
+async function npmSample(spec: string, cwd: string, workspace: string) {
   const env = {
     ...process.env,
     npm_config_cache: join(workspace, "cache"),
@@ -86,7 +94,7 @@ async function npmSample(spec, cwd, workspace) {
   };
 }
 
-async function measureRepository(command, repository, cwd) {
+async function measureRepository(command: string[], repository: string, cwd: string) {
   const rss = join(cwd, "peak-rss-kib");
   const result = await measure(
     ["/usr/bin/time", "-f", "%M", "-o", rss, ...command, "scan", repository, "--json", "--no-cache"],
@@ -99,7 +107,7 @@ async function measureRepository(command, repository, cwd) {
   return { wallMs: result.elapsedMs, peakRssMiB, findings: findings.length };
 }
 
-async function binarySample(source, cwd, workspace) {
+async function binarySample(source: string, cwd: string, workspace: string) {
   const executable = join(workspace, windows ? "offing.exe" : "offing");
   const start = performance.now();
   let downloadMs = null;
@@ -126,7 +134,7 @@ async function binarySample(source, cwd, workspace) {
   };
 }
 
-async function dockerSample(source, cwd) {
+async function dockerSample(source: string, cwd: string) {
   const local = source.endsWith(".tar");
   const prep = await measure(local ? ["docker", "load", "-i", source] : ["docker", "pull", source], cwd);
   const image = local ? "offing-performance:candidate" : source;
@@ -153,13 +161,19 @@ async function dockerSample(source, cwd) {
 
 const methods = { npm: npmSample, binary: binarySample, docker: dockerSample };
 const [kind, input, output, limit = "3000"] = process.argv.slice(2);
-if (!Object.hasOwn(methods, kind) || !input || !output || !(Number(limit) > 0) || !Number.isFinite(Number(limit))) {
+if (
+  (kind !== "npm" && kind !== "binary" && kind !== "docker") ||
+  !input ||
+  !output ||
+  !(Number(limit) > 0) ||
+  !Number.isFinite(Number(limit))
+) {
   throw new Error(
-    "Usage: node benchmarks/cold-start.mjs <npm|binary|docker> <source> <report.json> [first-output budget ms]",
+    "Usage: node benchmarks/cold-start.ts <npm|binary|docker> <source> <report.json> [first-output budget ms]",
   );
 }
 const source = /^\.{0,2}[/\\]|^[a-z]:[/\\]/i.test(input) ? resolve(input) : input;
-const samples = [];
+const samples: Awaited<ReturnType<(typeof methods)[keyof typeof methods]>>[] = [];
 for (let index = 0; index < 3; index++) {
   const workspace = await mkdtemp(join(tmpdir(), "offing-cold-"));
   const cwd = join(workspace, "fixture");
@@ -171,11 +185,25 @@ for (let index = 0; index < 3; index++) {
     await rm(workspace, { recursive: true, force: true });
   }
 }
-const metrics = Object.keys(samples[0]).filter((key) => typeof samples[0][key] === "number");
-const medianMs = Object.fromEntries(
-  metrics.map((key) => [key, samples.map((sample) => sample[key]).sort((a, b) => a - b)[1]]),
+const timings = new Map<string, number[]>();
+for (const sample of samples) {
+  for (const [key, value] of Object.entries(sample)) {
+    if (typeof value !== "number") continue;
+    const values = timings.get(key) ?? [];
+    values.push(value);
+    timings.set(key, values);
+  }
+}
+const medianMs: Record<string, number> = {};
+for (const [key, values] of timings) {
+  const median = values.sort((a, b) => a - b)[1];
+  if (median === undefined) throw new Error(`Missing samples for ${key}`);
+  medianMs[key] = median;
+}
+if (medianMs.firstOutputMs === undefined) throw new Error("Missing first output timing");
+const repoSamples = samples.flatMap((sample) =>
+  "repositoryScan" in sample && sample.repositoryScan ? [sample.repositoryScan] : [],
 );
-const repoSamples = samples.flatMap(({ repositoryScan }) => (repositoryScan ? [repositoryScan] : []));
 const repositoryBudget = { wallMs: 5000, peakRssMiB: 768 };
 const report = {
   kind,
@@ -206,7 +234,11 @@ if (
   console.error("Pinned repository exceeded the wall time or peak RSS budget");
   process.exitCode = 1;
 }
-if (medianMs.coldFirstOutputMs > report.npmColdFirstOutputBudgetMs) {
+if (
+  report.npmColdFirstOutputBudgetMs !== undefined &&
+  medianMs.coldFirstOutputMs !== undefined &&
+  medianMs.coldFirstOutputMs > report.npmColdFirstOutputBudgetMs
+) {
   console.error(
     `Median cold npm first output ${medianMs.coldFirstOutputMs.toFixed(1)} ms exceeded ${report.npmColdFirstOutputBudgetMs} ms`,
   );

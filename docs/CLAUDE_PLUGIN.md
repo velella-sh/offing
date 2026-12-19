@@ -78,7 +78,7 @@ Behavior you can rely on:
 - A package with no rule produces no output. That is absence of evidence, not a safety claim.
 - If the check cannot run (for example, offline on the first use), the hook says so instead of staying silent, and the edit is unaffected. An unreadable payload exits quietly.
 
-The hook script is generated from `integrations/dependency-guard/guard.mjs`, which the Codex integration shares. It uses the same pinned package as the MCP server (`offing@<version>`). Set `OFFING_CHECK_COMMAND` to use another Offing command, for example a local build.
+The hook script is generated from `integrations/dependency-guard/guard.ts`, which the Codex integration shares. It uses the same pinned package as the MCP server (`offing@<version>`). Set `OFFING_CHECK_COMMAND` to use another Offing command, for example a local build.
 
 ## Update
 

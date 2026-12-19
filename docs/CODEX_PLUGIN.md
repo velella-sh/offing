@@ -31,7 +31,7 @@ Evidence: https://www.npmjs.com/package/request
 - **It is local.** It runs `offing check` from the same pinned release as the MCP server; no repository content leaves your machine. A package with no rule produces no output, which is absence of evidence, not a safety claim.
 - **If hooks are off** (`[features] hooks = false`) or you do not trust the hook, the Skill still tells Codex to call the `check_dependency` tool before adding a dependency.
 
-The script is generated from `integrations/dependency-guard/guard.mjs`, shared with the Claude plugin. Set `OFFING_CHECK_COMMAND` to use another Offing command, for example a local build.
+The script is generated from `integrations/dependency-guard/guard.ts`, shared with the Claude plugin. Set `OFFING_CHECK_COMMAND` to use another Offing command, for example a local build.
 
 ## Install from this repository
 

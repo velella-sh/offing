@@ -216,7 +216,7 @@ export const LINT_PATTERNS: readonly string[] = ["src/**/*.ts", "tools/**/*.ts"]
 
 /** One lint run. A warning fails like an error, so nothing new can land without a suppression. */
 export function lintArgs(eslintCli: string): string[] {
-  return [eslintCli, ...LINT_PATTERNS, "--max-warnings=0"];
+  return [eslintCli, "--flag", "unstable_native_nodejs_ts_config", ...LINT_PATTERNS, "--max-warnings=0"];
 }
 
 /** The compiled tests both test commands run. */

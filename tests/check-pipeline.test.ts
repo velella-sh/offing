@@ -50,8 +50,11 @@ test("npm test builds first, and npm run check builds only once", () => {
     /^node tools\/build-action\.ts dist\/action && node tools\/copy-ebb-data\.ts dist\/action$/,
   );
   const lintTargets = LINT_PATTERNS.map((pattern) => `"${pattern}"`).join(" ");
-  assert.equal(scripts.lint!, `eslint ${lintTargets} --max-warnings=0`);
-  assert.equal(scripts["lint:baseline"]!, `eslint ${lintTargets} --max-warnings=0 --suppress-all`);
+  assert.equal(scripts.lint!, `eslint --flag unstable_native_nodejs_ts_config ${lintTargets} --max-warnings=0`);
+  assert.equal(
+    scripts["lint:baseline"]!,
+    `eslint --flag unstable_native_nodejs_ts_config ${lintTargets} --max-warnings=0 --suppress-all`,
+  );
 });
 
 test("the TypeScript build uses build mode, so an unchanged tree is skipped", () => {
@@ -190,7 +193,13 @@ test("a lint violation fails check", async () => {
 });
 
 test("lint reads the same paths as the npm script and lets no warning through", () => {
-  assert.deepEqual(lintArgs("eslint.js"), ["eslint.js", ...LINT_PATTERNS, "--max-warnings=0"]);
+  assert.deepEqual(lintArgs("eslint.js"), [
+    "eslint.js",
+    "--flag",
+    "unstable_native_nodejs_ts_config",
+    ...LINT_PATTERNS,
+    "--max-warnings=0",
+  ]);
 });
 
 test("plugin drift fails check", async () => {

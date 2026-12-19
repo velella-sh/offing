@@ -5,7 +5,7 @@
 // new violation fails the check, and a suppression that no longer matches fails too, so the baseline
 // can only shrink. Regenerate it with `npm run lint:baseline` when a rule is added to the config.
 
-import { readFileSync } from "node:fs";
+import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 import { builtinModules } from "node:module";
 import { basename, relative, resolve, sep } from "node:path";
 
@@ -19,8 +19,10 @@ const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const GENERATED_SUFFIX = ".generated";
 const CAPABILITY_MODULE_DIRECTORIES = ["src/capabilities/capabilities/", "src/capabilities/surfaces/"];
 
-function followsKebabCase(filename) {
-  const path = relative(import.meta.dirname, filename).split(sep).join("/");
+function followsKebabCase(filename: string) {
+  const path = relative(import.meta.dirname, filename)
+    .split(sep)
+    .join("/");
   const stem = basename(path, ".ts");
   const segments = CAPABILITY_MODULE_DIRECTORIES.some((directory) => path.startsWith(directory))
     ? stem.split(".")
@@ -32,21 +34,21 @@ const NODE_BUILTINS = new Set(builtinModules.map((name) => name.replace(/^node:/
 
 // The package surface is the entry points in `package.json` (`exports`). A symbol is public when an
 // entry point exports it, directly or through a re-export; its doc comment belongs on the declaration.
-const PACKAGE_JSON = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+import PACKAGE_JSON from "./package.json" with { type: "json" };
 const PUBLIC_ENTRY_POINTS = Object.values(PACKAGE_JSON.exports).flatMap((entry) =>
-  typeof entry === "object" && typeof entry.import === "string"
+  typeof entry === "object" && "import" in entry && typeof entry.import === "string"
     ? [entry.import.replace(/^\.\/dist\//, "./").replace(/\.js$/, ".ts")]
     : [],
 );
 
 /** Public declaration names by source file, computed once per TypeScript program. */
-const publicDeclarationsByProgram = new WeakMap();
+const publicDeclarationsByProgram = new WeakMap<ts.Program, Map<string, Set<string>>>();
 
-function publicDeclarations(program) {
+function publicDeclarations(program: ts.Program) {
   const cached = publicDeclarationsByProgram.get(program);
   if (cached) return cached;
   const checker = program.getTypeChecker();
-  const byFile = new Map();
+  const byFile = new Map<string, Set<string>>();
   for (const entry of PUBLIC_ENTRY_POINTS) {
     const sourceFile = program.getSourceFile(resolve(import.meta.dirname, entry));
     const moduleSymbol = sourceFile && checker.getSymbolAtLocation(sourceFile);
@@ -55,7 +57,8 @@ function publicDeclarations(program) {
       let symbol = exported;
       if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
       for (const declaration of symbol.getDeclarations() ?? []) {
-        const name = declaration.name?.text;
+        const node = ts.getNameOfDeclaration(declaration);
+        const name = node && (ts.isIdentifier(node) || ts.isStringLiteral(node)) ? node.text : undefined;
         if (typeof name !== "string") continue;
         const file = resolve(import.meta.dirname, declaration.getSourceFile().fileName);
         const names = byFile.get(file) ?? new Set();
@@ -69,7 +72,7 @@ function publicDeclarations(program) {
 }
 
 /** The text of a doc comment without its delimiters and leading asterisks. */
-function docText(comment) {
+function docText(comment: TSESTree.Comment) {
   return comment.value
     .split("\n")
     .map((line) => line.replace(/^\s*\*?\s?/, ""))
@@ -78,11 +81,11 @@ function docText(comment) {
 }
 
 /** Letters and digits only, so name and description compare regardless of case or punctuation. */
-function comparable(value) {
+function comparable(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-const localPlugin = {
+const localPlugin: TSESLint.FlatConfig.Plugin = {
   meta: { name: "offing-local" },
   rules: {
     "kebab-case-filename": {
@@ -94,7 +97,7 @@ const localPlugin = {
       },
       create(context) {
         return {
-          Program(node) {
+          Program(node: TSESTree.Program) {
             if (followsKebabCase(context.filename)) return;
             context.report({
               node,
@@ -113,8 +116,8 @@ const localPlugin = {
         messages: { missingPrefix: 'Import "{{name}}" as "node:{{name}}".' },
       },
       create(context) {
-        const checkSource = (node) => {
-          const specifier = node.source?.value;
+        const checkSource = (node: TSESTree.ImportDeclaration | TSESTree.ImportExpression) => {
+          const specifier = node.source.type === "Literal" ? node.source.value : undefined;
           if (typeof specifier !== "string" || !NODE_BUILTINS.has(specifier)) return;
           context.report({ node, messageId: "missingPrefix", data: { name: specifier } });
         };
@@ -137,17 +140,19 @@ const localPlugin = {
         const names = publicDeclarations(program).get(resolve(import.meta.dirname, context.filename));
         if (!names) return {};
         return {
-          Program(node) {
+          Program(node: TSESTree.Program) {
             for (const statement of node.body) {
               if (statement.type !== "ExportNamedDeclaration" || statement.declaration === null) continue;
               const declaration = statement.declaration;
               const identifiers =
                 declaration.type === "VariableDeclaration"
                   ? declaration.declarations.map((declarator) => declarator.id)
-                  : [declaration.id];
+                  : "id" in declaration
+                    ? [declaration.id]
+                    : [];
               const doc = context.sourceCode
                 .getCommentsBefore(statement)
-                .find((comment) => comment.type === "Block" && comment.value.startsWith("*"));
+                .find((comment: TSESTree.Comment) => comment.type === "Block" && comment.value.startsWith("*"));
               for (const identifier of identifiers) {
                 if (identifier?.type !== "Identifier" || !names.has(identifier.name)) continue;
                 if (!doc) {

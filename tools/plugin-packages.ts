@@ -2,6 +2,8 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { transformSync } from "esbuild";
+
 import { relativePosix } from "../src/paths.js";
 
 const generatedRoots = [
@@ -231,7 +233,9 @@ export async function expectedPluginFiles(root = process.cwd()): Promise<Map<str
     ],
   });
   const license = await readFile(resolve(root, "LICENSE"), "utf8");
-  const guard = (await readFile(resolve(root, "integrations/dependency-guard/guard.mjs"), "utf8")).replace(
+  // Both hosts load a standalone ESM file without a TypeScript loader.
+  const source = await readFile(resolve(root, "integrations/dependency-guard/guard.ts"), "utf8");
+  const guard = transformSync(source, { loader: "ts", target: "node22" }).code.replace(
     "__OFFING_PACKAGE__",
     `offing@${packageMetadata.version}`,
   );

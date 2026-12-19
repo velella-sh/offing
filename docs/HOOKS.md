@@ -136,11 +136,13 @@ This is a best-effort guardrail, not a security boundary. The hook inspects the 
 
 ### Install
 
+Use Node.js 22.18+ or 24+ to run the standalone TypeScript hook directly.
+
 1. Copy the hook script into the project:
 
 ```bash
 mkdir -p .claude/hooks
-cp integrations/claude-code/pre-install-guard.mjs .claude/hooks/
+cp integrations/claude-code/pre-install-guard.mts .claude/hooks/
 ```
 
 From a clone of this repository the path above works as written. From a release checkout, take the same file from the tree at that tag.
@@ -156,7 +158,7 @@ From a clone of this repository the path above works as written. From a release 
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-install-guard.mjs\"",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-install-guard.mts\"",
             "timeout": 60
           }
         ]

@@ -3,7 +3,7 @@ name: Release performance
 on:
   push:
     paths:
-      - benchmarks/cold-start.mjs
+      - benchmarks/cold-start.ts
       - .github/workflows/release-performance.yml
   workflow_dispatch:
     inputs:
@@ -72,14 +72,14 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then export OFFING_PERF_REPOSITORY="$PWD/perf-repository"; fi
           tarballs=(candidate/*.tgz)
-          node benchmarks/cold-start.mjs npm "./${tarballs[0]}" reports/npm-candidate.json
-          node benchmarks/cold-start.mjs npm "@velella/offing@$PUBLIC_VERSION" reports/npm-public.json
+          node benchmarks/cold-start.ts npm "./${tarballs[0]}" reports/npm-candidate.json
+          node benchmarks/cold-start.ts npm "@velella/offing@$PUBLIC_VERSION" reports/npm-public.json
       - name: Measure candidate and published standalone binaries
         env:
           BINARY: ${{ matrix.binary }}
         run: |
-          node benchmarks/cold-start.mjs binary "./candidate/offing-$BINARY" reports/binary-candidate.json 8000
-          node benchmarks/cold-start.mjs binary "https://github.com/velella-sh/offing/releases/download/v$PUBLIC_VERSION/offing-$PUBLIC_VERSION-$BINARY" reports/binary-public.json 8000
+          node benchmarks/cold-start.ts binary "./candidate/offing-$BINARY" reports/binary-candidate.json 8000
+          node benchmarks/cold-start.ts binary "https://github.com/velella-sh/offing/releases/download/v$PUBLIC_VERSION/offing-$PUBLIC_VERSION-$BINARY" reports/binary-public.json 8000
       - name: Measure candidate Linux image
         if: runner.os == 'Linux'
         run: |
@@ -90,14 +90,14 @@ jobs:
             docker build --tag offing-performance:candidate -
           docker save -o candidate/image.tar offing-performance:candidate
           docker image rm offing-performance:candidate
-          node benchmarks/cold-start.mjs docker ./candidate/image.tar reports/docker-candidate.json 5000
+          node benchmarks/cold-start.ts docker ./candidate/image.tar reports/docker-candidate.json 5000
       - name: Measure published Linux image
         if: runner.os == 'Linux' && inputs.public_image
         run: |
           export DOCKER_CONFIG
           DOCKER_CONFIG="$(mktemp -d)"
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
-          node benchmarks/cold-start.mjs docker "ghcr.io/velella-sh/offing:$PUBLIC_VERSION" reports/docker-public.json 5000
+          node benchmarks/cold-start.ts docker "ghcr.io/velella-sh/offing:$PUBLIC_VERSION" reports/docker-public.json 5000
       - name: Publish benchmark results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

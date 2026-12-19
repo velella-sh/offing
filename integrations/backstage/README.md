@@ -83,12 +83,12 @@ Peer dependencies are the Backstage packages your app already has (`@backstage/b
 From the Offing repository root:
 
 ```bash
-node integrations/backstage/sample-app/verify.mjs
-node integrations/backstage/sample-app/serve.mjs
+node integrations/backstage/sample-app/verify.ts
+node integrations/backstage/sample-app/serve.ts
 # open http://127.0.0.1:4173/
 ```
 
-`verify.mjs` checks the sample export against `schemas/portal.v1.schema.json`, matches every sample Component, and writes [`sample-app/out/preview.html`](sample-app/out/preview.html). `serve.mjs` serves those cards and the same `/api/offing/*` routes the backend plugin exposes.
+`verify.ts` checks the sample export against `schemas/portal.v1.schema.json`, matches every sample Component, and writes [`sample-app/out/preview.html`](sample-app/out/preview.html). `serve.ts` serves those cards and the same `/api/offing/*` routes the backend plugin exposes.
 
 Sample Components are in [`sample-app/catalog/entities.yaml`](sample-app/catalog/entities.yaml). To wire them into a full Backstage instance, point `catalog.locations` at that file and set `offing.portalExportSource` as in [`sample-app/app-config.yaml`](sample-app/app-config.yaml).
 
@@ -107,8 +107,8 @@ Sample Components are in [`sample-app/catalog/entities.yaml`](sample-app/catalog
 Checked (2026-10-30):
 
 - `npm ci` and `npm run check` — pass (root package unchanged; this integration is not part of the published tarball).
-- `node integrations/backstage/sample-app/verify.mjs` — sample export validates against `schemas/portal.v1.schema.json`; four sample Components resolve to portal rows; `out/preview.html` contains cards for `api`, `legacy-batch`, `checkout`, and `payments` with severity counts and report links.
-- `node integrations/backstage/sample-app/serve.mjs` — page at `http://127.0.0.1:4173/` rendered the four cards; `/api/offing/catalog` returned nine services; `/api/offing/services?path=/repos/api` returned the api row with `nextEndOfLife=2026-12-31`.
+- `node integrations/backstage/sample-app/verify.ts` — sample export validates against `schemas/portal.v1.schema.json`; four sample Components resolve to portal rows; `out/preview.html` contains cards for `api`, `legacy-batch`, `checkout`, and `payments` with severity counts and report links.
+- `node integrations/backstage/sample-app/serve.ts` — page at `http://127.0.0.1:4173/` rendered the four cards; `/api/offing/catalog` returned nine services; `/api/offing/services?path=/repos/api` returned the api row with `nextEndOfLife=2026-12-31`.
 - Severity totals across the sample export: `info 5, low 6, medium 11, high 8, critical 4` (same fixture as Grafana).
 
 Not checked: installing the TypeScript packages into a full `npx @backstage/create-app` workspace (peer APIs match Backstage 1.26+ new backend system and classic entity pages; confirm against your app's Backstage version before production). Directory listing is #1651.

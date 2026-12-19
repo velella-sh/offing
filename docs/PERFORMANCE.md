@@ -152,12 +152,12 @@ npm run validate:public-repos -- --offline
 The download and install samples include network variance. Compare the raw samples along with the median; do not compare local candidate acquisition times to public network download times as though they represented the same phase. Scan budgets reuse the fixture, synthetic monorepo and pinned Babel checks from `ci.yml` and apply on merge-queue runs and pushes to `main`. CI also forces both budget violations on the synthetic fixture and checks that both are reported with a failing exit status.
 
 ```bash
-node benchmarks/cold-start.mjs npm @velella/offing@0.1.2 npm-public.json
-node benchmarks/cold-start.mjs npm ./candidate.tgz npm-candidate.json
-node benchmarks/cold-start.mjs binary ./offing-binary binary-candidate.json
-node benchmarks/cold-start.mjs docker ghcr.io/velella-sh/offing:0.1.2 docker-public.json 5000
+node benchmarks/cold-start.ts npm @velella/offing@0.1.2 npm-public.json
+node benchmarks/cold-start.ts npm ./candidate.tgz npm-candidate.json
+node benchmarks/cold-start.ts binary ./offing-binary binary-candidate.json
+node benchmarks/cold-start.ts docker ghcr.io/velella-sh/offing:0.1.2 docker-public.json 5000
 # Deliberately fail the gate after recording the samples.
-node benchmarks/cold-start.mjs npm @velella/offing@0.1.2 budget-failure.json 0.001
+node benchmarks/cold-start.ts npm @velella/offing@0.1.2 budget-failure.json 0.001
 ```
 
 Comparable-tool observation: [Renovate #12736](https://github.com/renovatebot/renovate/issues/12736) reports a self-hosted performance regression and requests investigation (0 GitHub reactions when checked). This is one report, with no inference about wider demand.

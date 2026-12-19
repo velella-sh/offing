@@ -1,6 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+const manifest: unknown = JSON.parse(readFileSync("package.json", "utf8"));
+if (!manifest || typeof manifest !== "object" || !("version" in manifest) || typeof manifest.version !== "string") {
+  throw new Error("Missing package version");
+}
+const { version } = manifest;
 const semver = String.raw`\d+\.\d+\.\d+(?:-[\w.]+)?`;
 const action = new RegExp(`(velella-sh/offing@v)${semver}`, "g");
 const packagePin = new RegExp(`(@velella/offing@)${semver}`, "g");
@@ -16,13 +20,13 @@ const pins = {
 };
 
 const mode = process.argv[2];
-if (mode !== "--write" && mode !== "--check") throw new Error("Usage: node tools/release-pins.mjs --write|--check");
+if (mode !== "--write" && mode !== "--check") throw new Error("Usage: node tools/release-pins.ts --write|--check");
 for (const [file, patterns] of Object.entries(pins)) {
   const original = readFileSync(file, "utf8");
   let updated = original;
   for (const pattern of patterns) {
     if (!updated.match(pattern)) throw new Error(`Expected a release pin in ${file}: ${pattern}`);
-    updated = updated.replace(pattern, (_, prefix) => `${prefix}${version}`);
+    updated = updated.replace(pattern, (_, prefix: string) => `${prefix}${version}`);
   }
   if (original === updated) continue;
   if (mode === "--write") {

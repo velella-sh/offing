@@ -153,7 +153,7 @@ test("plugin drift check rejects a changed generated package", async () => {
     for (const path of [
       "brand/mark-day.svg",
       "brand/mark-night.svg",
-      "integrations/dependency-guard/guard.mjs",
+      "integrations/dependency-guard/guard.ts",
       "examples/demo/package.json.fixture",
       "examples/demo/.github/workflows/ci.yml",
       "examples/demo/src/client.js",

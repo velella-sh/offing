@@ -6,11 +6,22 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [adapter, target] = process.argv.slice(2);
-assert.ok(["action", "cli", "docker"].includes(adapter) && target, "Usage: acc-ci-contract.mjs <action|cli|docker> <bundle|bin|image>");
+assert.ok(
+  ["action", "cli", "docker"].includes(adapter ?? "") && target,
+  "Usage: acc-ci-contract.ts <action|cli|docker> <bundle|bin|image>",
+);
 const scratch = mkdtempSync(join(realpathSync(tmpdir()), "offing-ci-contract-"));
 const fixture = join(scratch, "fixture");
 
-function runScenario(scenario, output) {
+interface Scenario {
+  name: string;
+  status: number;
+  cli: string[];
+  action: Record<string, string>;
+  pin?: string;
+}
+
+function runScenario(scenario: Scenario, output: string, target: string) {
   const pin = scenario.pin ?? "bundled";
   const cliArgs = ["scan", "--json", ...scenario.cli];
   if (adapter === "action") {
@@ -29,13 +40,23 @@ function runScenario(scenario, output) {
     });
   }
   if (adapter === "docker") {
+    assert.ok(process.getuid && process.getgid);
     const options = [
-      "run", "--rm", "--network", "none", "--read-only",
-      "--user", `${process.getuid()}:${process.getgid()}`,
-      "--volume", `${scratch}:${scratch}`,
-      "--workdir", fixture,
-      "--env", `OFFING_DATA_VERSION=${pin}`,
-      "--env", `HOME=${scratch}`,
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--user",
+      `${process.getuid()}:${process.getgid()}`,
+      "--volume",
+      `${scratch}:${scratch}`,
+      "--workdir",
+      fixture,
+      "--env",
+      `OFFING_DATA_VERSION=${pin}`,
+      "--env",
+      `HOME=${scratch}`,
     ];
     return spawnSync("docker", [...options, target, ...cliArgs], { encoding: "utf8" });
   }
@@ -48,12 +69,15 @@ function runScenario(scenario, output) {
 
 try {
   mkdirSync(join(fixture, ".github/workflows"), { recursive: true });
-  writeFileSync(join(fixture, ".github/workflows/ci.yml"), "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n");
+  writeFileSync(
+    join(fixture, ".github/workflows/ci.yml"),
+    "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n",
+  );
   writeFileSync(join(fixture, "bad.json"), "{");
   mkdirSync(join(fixture, "OFFING_STATUS.md"));
   const blockedOutput = join(scratch, "blocked");
   writeFileSync(blockedOutput, "not a directory");
-  const cases = [
+  const cases: Scenario[] = [
     { name: "report-only default", status: 0, cli: [], action: {} },
     { name: "severity gate", status: 1, cli: ["--fail-on", "high"], action: { "INPUT_FAIL-ON-SEVERITY": "high" } },
     { name: "invalid gate", status: 2, cli: ["--fail-within", "invalid"], action: { "INPUT_FAIL-WITHIN": "invalid" } },
@@ -64,12 +88,17 @@ try {
 
   for (const [index, scenario] of cases.entries()) {
     const output = join(scratch, `output-${index}`);
-    const result = runScenario(scenario, output);
+    const result = runScenario(scenario, output, target);
     assert.ifError(result.error);
     assert.equal(result.status, scenario.status, `${scenario.name}: ${result.stdout}\n${result.stderr}`);
     if (scenario.status <= 1) {
-      const report = JSON.parse(adapter === "action" ? readFileSync(join(output, "offing-report.json"), "utf8") : result.stdout);
-      assert.ok(report.findings.some(({ ruleId }) => ruleId === "github-actions.checkout.node20"), JSON.stringify(report.findings));
+      const report = JSON.parse(
+        adapter === "action" ? readFileSync(join(output, "offing-report.json"), "utf8") : result.stdout,
+      );
+      assert.ok(
+        report.findings.some(({ ruleId }: { ruleId: string }) => ruleId === "github-actions.checkout.node20"),
+        JSON.stringify(report.findings),
+      );
       console.log(`${adapter}: ${scenario.name} → ${result.status}; Ebb data ${report.data.version}`);
     } else {
       console.log(`${adapter}: ${scenario.name} → ${result.status}`);

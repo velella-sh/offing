@@ -918,7 +918,7 @@ jobs:
           OFFING_DATA_VERSION: bundled
         run: |
           set -euo pipefail
-          script="$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-gates.mjs"
+          script="$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-gates.ts"
           bin="$RUNNER_TEMP/package-smoke/npm-install/node_modules/.bin/offing"
           {
             printf "### Lifecycle gates\n\nCandidate ref: \`%s\`\n\n\`\`\`text\n" "$GITHUB_SHA"

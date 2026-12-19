@@ -3,9 +3,16 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "dist",
+    "resolveJsonModule": true,
     "incremental": true
   },
   "include": [
+    "eslint.config.ts",
+    "stryker.shard.config.ts",
+    "integrations/claude-code/*.mts",
+    "integrations/dependency-guard/*.ts",
+    "integrations/backstage/common/*.ts",
+    "integrations/backstage/sample-app/*.ts",
     "src/**/*.ts",
     "tests/**/*.ts",
     "examples/**/*.ts",

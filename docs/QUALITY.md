@@ -173,7 +173,7 @@ no mutants is stale and fails until it is removed. Pull requests cannot lower th
 with `--against origin/main` and fails when a score falls or a live file's entry is removed. A maintainer records an
 improvement with `node dist/tools/mutation-baseline.js --update` from a complete report; it refuses to lower a
 score. The overall `thresholds.break` is 60. A shard covers only one slice of the scope, so the nightly shard jobs
-run with `stryker.shard.config.mjs`, which disables the break, and the `report` job applies the break to the merged
+run with `stryker.shard.config.ts`, which disables the break, and the `report` job applies the break to the merged
 report with `--break`. A full mutation run is not part of `npm run check`.
 
 **On pull requests.** `mutation-pr.yml` runs Stryker on the lines a pull request changes, not on whole files:

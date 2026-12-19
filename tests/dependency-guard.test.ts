@@ -5,23 +5,10 @@ import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
-import { pathToFileURL } from "node:url";
 
-interface Guard {
-  patchFiles(command: string): Array<{ path: string; before: string; after: string }>;
-  addedDependencies(path: string, before: string, after: string): Array<{ purl: string; version?: string }>;
-  changesFrom(
-    payload: object,
-    readPrevious?: (path: string) => string,
-  ): { added: Array<{ purl: string; version?: string }> };
-  run(
-    payload: object,
-    runner?: (purl: string, version?: string) => { check?: unknown; error?: string },
-  ): { systemMessage: string; hookSpecificOutput: { additionalContext: string } } | undefined;
-}
+import * as guard from "../integrations/dependency-guard/guard.js";
 
-const guardPath = resolve("integrations/dependency-guard/guard.mjs");
-const guard = (await import(pathToFileURL(guardPath).href)) as Guard;
+const guardPath = resolve("integrations/dependency-guard/guard.ts");
 const purls = (added: Array<{ purl: string }>) => added.map((item) => item.purl).sort();
 
 test("an npm edit reports only the dependencies it adds, with the lower bound of the range", () => {
@@ -178,7 +165,7 @@ test("only affected dependencies produce a warning, and a failing check is repor
       ? { check: affected }
       : purl.endsWith("/left-pad")
         ? { error: "offline" }
-        : { check: { status: "no-data", findings: [] } },
+        : { check: { status: "no-data", purl: "pkg:npm/express", findings: [] } },
   );
   assert.ok(output);
   assert.match(output.systemMessage, /1 deprecated dependency/);
@@ -193,7 +180,7 @@ test("only affected dependencies produce a warning, and a failing check is repor
         tool_name: "Edit",
         tool_input: { file_path: "package.json", old_string: "", new_string: '"express": "^4.0.0"' },
       },
-      () => ({ check: { status: "no-data", findings: [] } }),
+      () => ({ check: { status: "no-data", purl: "pkg:npm/express", findings: [] } }),
     ),
     undefined,
   );
@@ -202,8 +189,9 @@ test("only affected dependencies produce a warning, and a failing check is repor
 function runHook(
   payload: object,
   checkCommand = `"${process.execPath}" "${resolve("dist/src/cli.js")}"`,
+  script = guardPath,
 ): { status: number | null; stdout: string } {
-  const result = spawnSync(process.execPath, [guardPath], {
+  const result = spawnSync(process.execPath, [script], {
     input: JSON.stringify(payload),
     encoding: "utf8",
     env: { ...process.env, OFFING_CHECK_COMMAND: checkCommand },
@@ -234,6 +222,11 @@ test("OFFING_CHECK_COMMAND accepts quoted, JSON-array, and space-separated forms
       JSON.stringify([process.execPath, fakeWithSpace]),
       `${process.execPath} ${fakePlain}`,
     ];
+    for (const host of ["claude", "codex"]) {
+      const shipped = runHook(payload, forms[0], resolve(`plugins/${host}/hooks/dependency-guard.mjs`));
+      assert.equal(shipped.status, 0);
+      assert.match(JSON.parse(shipped.stdout).hookSpecificOutput.additionalContext, /request is deprecated/);
+    }
     for (const form of forms) {
       const result = runHook(payload, form);
       assert.equal(result.status, 0, form);

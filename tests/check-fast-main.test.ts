@@ -95,7 +95,7 @@ test("check:fast formats, type-checks, lints, and runs only the affected tests",
     assert.deepEqual(await readLog(box.log), [
       "biome format tests/widget.test.ts tools/widget.ts",
       "tsc -b tsconfig.json",
-      "eslint --max-warnings=0 tools/widget.ts",
+      "eslint --flag unstable_native_nodejs_ts_config --max-warnings=0 tools/widget.ts",
     ]);
     assert.equal(await readFile(marker, "utf8"), "ok", "the affected compiled test ran");
     assert.match(result.stdout, /check:fast: no matching test for settings\.yml\./);

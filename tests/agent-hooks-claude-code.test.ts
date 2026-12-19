@@ -137,7 +137,7 @@ test("the settings merge keeps the install guard and user hooks, then appends th
   assert.deepEqual(settings.permissions, { allow: ["Bash(npm test)"] });
   const hooks = settings.hooks as Record<string, unknown[]>;
   assert.equal(hooks.PreToolUse!.length, 1, "the pre-install guard is untouched");
-  assert.match(JSON.stringify(hooks.PreToolUse), /pre-install-guard\.mjs/);
+  assert.match(JSON.stringify(hooks.PreToolUse), /pre-install-guard\.mts/);
   assert.equal(hooks.PostToolUse!.length, 2, "the user hook stays first");
   const entry = hooks.PostToolUse![1] as { matcher: string; hooks: Array<{ command: string }> };
   assert.equal(entry.matcher, CLAUDE_CODE_HOOK_MATCHER);

@@ -7,41 +7,9 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
-interface PreInstallGuard {
-  shellSegments(command: string): string[];
-  packagesFromSegment(segment: string): Array<{ purl: string; version?: string; spec: string }>;
-  installPackages(command: string): Array<{ purl: string; version?: string; spec: string }>;
-  isEntryPoint(entry?: string, metaUrl?: string): boolean;
-  denialFor(check: {
-    purl: string;
-    version?: string;
-    findings: Array<{
-      title: string;
-      severity: string;
-      event: string;
-      summary: string;
-      replacement?: string;
-      deadline?: string;
-      sources: Array<{ url: string }>;
-    }>;
-  }): string;
-  run(
-    payload: object,
-    runner?: (
-      purl: string,
-      version?: string,
-    ) => { check?: unknown; error?: string } | Promise<{ check?: unknown; error?: string }>,
-  ): Promise<
-    | {
-        systemMessage: string;
-        hookSpecificOutput: { hookEventName: string; permissionDecision: string; permissionDecisionReason: string };
-      }
-    | undefined
-  >;
-}
+import * as guard from "../integrations/claude-code/pre-install-guard.mjs";
 
-const guardPath = resolve("integrations/claude-code/pre-install-guard.mjs");
-const guard = (await import(pathToFileURL(guardPath).href)) as PreInstallGuard;
+const guardPath = resolve("integrations/claude-code/pre-install-guard.mts");
 const purls = (entries: Array<{ purl: string }>) => entries.map((entry) => entry.purl).sort();
 
 const affectedRequest = {
@@ -109,7 +77,10 @@ test("install packages are collected across chained shell segments", () => {
 test("an affected package produces a PreToolUse deny with reason and replacement", async () => {
   const output = await guard.run(
     { tool_name: "Bash", tool_input: { command: "npm install request@2.88.2" } },
-    (purl) => (purl.endsWith("/request") ? { check: affectedRequest } : { check: { status: "no-data", findings: [] } }),
+    (purl) =>
+      purl.endsWith("/request")
+        ? { check: affectedRequest }
+        : { check: { status: "no-data", purl: "pkg:npm/express", findings: [] } },
   );
   assert.ok(output);
   assert.equal(output.hookSpecificOutput.hookEventName, "PreToolUse");
@@ -125,7 +96,7 @@ test("an affected package produces a PreToolUse deny with reason and replacement
 test("safe installs, missing rules, check errors, and timeouts do not block", async () => {
   assert.equal(
     await guard.run({ tool_name: "Bash", tool_input: { command: "npm install express@4.18.0" } }, () => ({
-      check: { status: "no-data", findings: [] },
+      check: { status: "no-data", purl: "pkg:npm/express", findings: [] },
     })),
     undefined,
   );
@@ -223,7 +194,7 @@ test("the hook script blocks a real deprecated package install and stays quiet o
 
 test("the hook still runs when argv points at a symlink to the script", () => {
   const dir = mkdtempSync(join(tmpdir(), "offing-pre-install-"));
-  const link = join(dir, "pre-install-guard.mjs");
+  const link = join(dir, "pre-install-guard.mts");
   symlinkSync(guardPath, link);
   try {
     assert.equal(guard.isEntryPoint(link, pathToFileURL(realpathSync(guardPath)).href), true);
@@ -245,9 +216,9 @@ test("hooks.json matches Bash PreToolUse and docs cover install, opt-out, and li
   };
   const [entry] = hooks.hooks.PreToolUse;
   assert.equal(entry!.matcher, "Bash");
-  assert.match(entry!.hooks[0]!.command, /pre-install-guard\.mjs/);
+  assert.match(entry!.hooks[0]!.command, /pre-install-guard\.mts/);
 
-  const script = await readFile(resolve("integrations/claude-code/pre-install-guard.mjs"), "utf8");
+  const script = await readFile(resolve("integrations/claude-code/pre-install-guard.mts"), "utf8");
   const { version } = JSON.parse(await readFile(resolve("package.json"), "utf8")) as { version: string };
   assert.match(script, new RegExp(`offing@${version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
 
@@ -256,7 +227,7 @@ test("hooks.json matches Bash PreToolUse and docs cover install, opt-out, and li
   assert.match(docs, /PreToolUse/);
   assert.match(docs, /OFFING_SKIP=1/);
   assert.match(docs, /disableAllHooks/);
-  assert.match(docs, /pre-install-guard\.mjs/);
+  assert.match(docs, /pre-install-guard\.mts/);
   assert.match(docs, /first run may download/);
   assert.match(docs, /scan itself stay offline/);
   assert.match(docs, /timeout fails open/);

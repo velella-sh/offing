@@ -86,9 +86,9 @@ jobs:
           start=$(date +%s)
           set +e
           # A shard covers one slice of the scope, so its partial score is not the overall score.
-          # stryker.shard.config.mjs reads the shared config and disables the break threshold; the
+          # stryker.shard.config.ts reads the shared config and disables the break threshold; the
           # report job enforces the overall break on the merged report.
-          npm run test:mutation -- stryker.shard.config.mjs \
+          npm run test:mutation -- stryker.shard.config.ts \
             --mutate "$MUTATE" \
             --incrementalFile "reports/stryker-incremental-${SHARD}.json" \
             --commandRunner.command "$TEST_COMMAND"

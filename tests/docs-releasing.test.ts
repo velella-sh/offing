@@ -7,7 +7,7 @@ import { test } from "node:test";
 const read = (path: string) => readFile(resolve(path), "utf8");
 
 test("CI documentation and component pins match the release version", () => {
-  execFileSync(process.execPath, ["tools/release-pins.mjs", "--check"], { stdio: "pipe" });
+  execFileSync(process.execPath, ["tools/release-pins.ts", "--check"], { stdio: "pipe" });
 });
 
 test("docs/RELEASING.md only names npm scripts that exist", async () => {
@@ -139,7 +139,7 @@ test("every place that carries the release version agrees with package.json", as
     "examples/agents/cursor/.cursor/mcp.json",
     "examples/agents/copilot/coding-agent-mcp.json",
     "integrations/cline/cline_mcp_settings.json",
-    "integrations/claude-code/pre-install-guard.mjs",
+    "integrations/claude-code/pre-install-guard.mts",
   ];
   for (const path of pins)
     assert.match(await read(path), new RegExp(`offing@${version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), path);

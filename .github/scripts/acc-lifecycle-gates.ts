@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 
 const [command, ...prefix] = process.argv.slice(2);
-if (!command) throw new Error("Usage: node acc-lifecycle-gates.mjs <offing command> [command prefix args...]");
+if (!command) throw new Error("Usage: node acc-lifecycle-gates.ts <offing command> [command prefix args...]");
 
 const input = JSON.stringify({
   bomFormat: "CycloneDX",
@@ -18,12 +18,19 @@ const cases = [
 
 for (const { label, date, flags, rule } of cases) {
   const args = [...prefix, "scan", "--sbom", "-", "--as-of", date, "--format", "json", ...flags];
-  const run = spawnSync(command, args, { encoding: "utf8", input, timeout: 30_000 });
+  const run: import("node:child_process").SpawnSyncReturns<string> = spawnSync(command, args, {
+    encoding: "utf8",
+    input,
+    timeout: 30_000,
+  });
   if (run.error) throw run.error;
   assert.equal(run.status, rule ? 1 : 0, `${label}: ${run.stderr}`);
   const report = JSON.parse(run.stdout);
   assert.equal(report.schemaVersion, "offing.scan.v1");
   assert.equal(report.findings.length, 1, "date gates must preserve the complete report");
-  assert.deepEqual(report.policy.violations.map((violation) => violation.rule), rule ? [rule] : []);
+  assert.deepEqual(
+    report.policy.violations.map((violation: { rule: string }) => violation.rule),
+    rule ? [rule] : [],
+  );
   console.log(`${label}: exit ${run.status}, Ebb data ${report.data.version}`);
 }

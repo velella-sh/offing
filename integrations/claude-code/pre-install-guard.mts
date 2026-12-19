@@ -17,6 +17,22 @@ const PACKAGE_SPEC = "@velella/offing@0.1.2";
 /** Per-package check budget. Checks run in parallel so wall time stays under the 60s hook timeout. */
 const CHECK_TIMEOUT_MS = 20_000;
 
+interface Check {
+  status: string;
+  purl: string;
+  version?: string;
+  findings?: Array<{
+    title: string;
+    severity: string;
+    event: string;
+    summary: string;
+    replacement?: string;
+    deadline?: string;
+    sources: Array<{ url: string }>;
+  }>;
+}
+type CheckResult = { check: Check; error?: never } | { error: string; check?: never };
+
 const NPM_INSTALL = new Set(["install", "i", "add", "in", "ins"]);
 const PNPM_INSTALL = new Set(["add", "install", "i"]);
 const VALUE_FLAGS = new Set([
@@ -58,7 +74,7 @@ const VALUE_FLAGS = new Set([
  * Splits a Bash command into top-level segments on `&&`, `||`, `;`, newlines, `|`, and `&`
  * (quotes kept intact). Best-effort: nested shells such as `bash -c "…"` are not inspected.
  */
-export function shellSegments(command) {
+export function shellSegments(command: string) {
   const segments = [];
   let current = "";
   let quote;
@@ -97,7 +113,7 @@ export function shellSegments(command) {
   return segments;
 }
 
-function tokenize(segment) {
+function tokenize(segment: string) {
   const tokens = [];
   let current = "";
   let quote;
@@ -122,13 +138,13 @@ function tokenize(segment) {
   return tokens;
 }
 
-function lowerBound(spec) {
+function lowerBound(spec: string | undefined) {
   const match = /(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(spec ?? "");
   if (!match) return undefined;
   return `${match[1]}.${match[2] ?? "0"}.${match[3] ?? "0"}`;
 }
 
-function npmPackage(spec) {
+function npmPackage(spec: string) {
   if (!spec || spec.startsWith(".") || spec.startsWith("/") || spec.startsWith("~")) return undefined;
   if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(spec)) return undefined;
   let name;
@@ -149,30 +165,31 @@ function npmPackage(spec) {
   return { purl: `pkg:npm/${encoded.toLowerCase()}`, version: lowerBound(version), spec };
 }
 
-function pypiPackage(spec) {
-  const match = /^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^\s;#,]*))?/.exec(spec);
+function pypiPackage(spec: string) {
+  const match =
+    /^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^\s;#,]*))?/.exec(spec);
   if (!match) return undefined;
   const exact = match[2] === "==" || match[2] === "===" || match[2] === "~=" || match[2] === ">=";
   return {
-    purl: `pkg:pypi/${match[1].toLowerCase().replace(/_/g, "-")}`,
+    purl: `pkg:pypi/${(match[1] ?? "").toLowerCase().replace(/_/g, "-")}`,
     version: exact ? lowerBound(match[3]) : undefined,
     spec,
   };
 }
 
-function skipLeading(tokens) {
+function skipLeading(tokens: string[]) {
   let index = 0;
-  while (index < tokens.length && /^[A-Za-z_][\w]*=/.test(tokens[index])) index += 1;
+  while (index < tokens.length && /^[A-Za-z_][\w]*=/.test(tokens[index] ?? "")) index += 1;
   if (tokens[index] === "sudo") index += 1;
   return index;
 }
 
-function collectArgs(tokens, start) {
+function collectArgs(tokens: string[], start: number) {
   const packages = [];
   let afterTerminator = false;
   for (let index = start; index < tokens.length; index += 1) {
     const argument = tokens[index];
-    if (afterTerminator) continue;
+    if (argument === undefined || afterTerminator) continue;
     if (argument === "--") {
       afterTerminator = true;
       continue;
@@ -190,12 +207,16 @@ function collectArgs(tokens, start) {
  * Registry packages named by one shell segment that is an install command.
  * Returns an empty list for non-install commands and for installs with no package arguments.
  */
-export function packagesFromSegment(segment) {
+export function packagesFromSegment(segment: string) {
   const tokens = tokenize(segment);
   let index = skipLeading(tokens);
   if (index >= tokens.length) return [];
 
-  if ((tokens[index] === "python" || tokens[index] === "python3" || tokens[index] === "py") && tokens[index + 1] === "-m" && tokens[index + 2] === "pip") {
+  if (
+    (tokens[index] === "python" || tokens[index] === "python3" || tokens[index] === "py") &&
+    tokens[index + 1] === "-m" &&
+    tokens[index + 2] === "pip"
+  ) {
     index += 3;
     if (tokens[index] !== "install") return [];
     return collectArgs(tokens, index + 1).flatMap((spec) => {
@@ -207,14 +228,14 @@ export function packagesFromSegment(segment) {
   const manager = tokens[index];
   index += 1;
   if (manager === "npm") {
-    if (!NPM_INSTALL.has(tokens[index])) return [];
+    if (!NPM_INSTALL.has(tokens[index] ?? "")) return [];
     return collectArgs(tokens, index + 1).flatMap((spec) => {
       const entry = npmPackage(spec);
       return entry ? [entry] : [];
     });
   }
   if (manager === "pnpm") {
-    if (!PNPM_INSTALL.has(tokens[index])) return [];
+    if (!PNPM_INSTALL.has(tokens[index] ?? "")) return [];
     return collectArgs(tokens, index + 1).flatMap((spec) => {
       const entry = npmPackage(spec);
       return entry ? [entry] : [];
@@ -253,8 +274,8 @@ export function packagesFromSegment(segment) {
 }
 
 /** Every registry package an install command in this Bash line would add. */
-export function installPackages(command) {
-  const found = new Map();
+export function installPackages(command: string) {
+  const found = new Map<string, ReturnType<typeof packagesFromSegment>[number]>();
   for (const segment of shellSegments(String(command ?? ""))) {
     for (const entry of packagesFromSegment(segment)) {
       const key = `${entry.purl}@${entry.version ?? ""}`;
@@ -264,7 +285,7 @@ export function installPackages(command) {
   return [...found.values()];
 }
 
-function parseCheckCommand(value) {
+function parseCheckCommand(value: string): string[] {
   const trimmed = value.trim();
   if (trimmed.startsWith("[")) {
     try {
@@ -299,7 +320,7 @@ function checkCommand() {
   return ["npx", "--yes", "--package", PACKAGE_SPEC, "offing"];
 }
 
-function shellWord(word) {
+function shellWord(word: string) {
   return process.platform === "win32" && /\s/.test(word) ? `"${word}"` : word;
 }
 
@@ -309,18 +330,17 @@ function shouldSkip() {
 }
 
 /** Runs one `offing check`; the CLI accepts a single PURL, so callers run these in parallel. */
-function runCheck(purl, version) {
+function runCheck(purl: string, version?: string): Promise<CheckResult> {
   return new Promise((resolve) => {
-    const [command, ...args] = checkCommand().map(shellWord);
+    const [command = "npx", ...args] = checkCommand().map(shellWord);
     const target = version ? `${purl}@${version}` : purl;
     const child = spawn(command, [...args, "check", target, "--json", "--fail-on", "none"], {
-      encoding: "utf8",
       shell: process.platform === "win32",
     });
     let stdout = "";
     let stderr = "";
     let settled = false;
-    const finish = (result) => {
+    const finish = (result: CheckResult) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
@@ -341,7 +361,7 @@ function runCheck(purl, version) {
     });
     child.on("close", (status) => {
       if (status !== 0) {
-        finish({ error: (stderr || "offing check failed").trim().split("\n")[0] });
+        finish({ error: (stderr || "offing check failed").trim().split("\n")[0] ?? "offing check failed" });
         return;
       }
       try {
@@ -353,10 +373,14 @@ function runCheck(purl, version) {
   });
 }
 
-export function denialFor(check) {
-  const top = check.findings[0];
+export function denialFor(check: Check) {
+  const top = check.findings?.[0];
+  if (!top) throw new Error("Missing finding");
   const subject = check.version ? `${check.purl}@${check.version}` : check.purl;
-  const lines = [`Offing blocked this install: ${subject} — ${top.title} (${top.severity}, ${top.event}).`, top.summary];
+  const lines = [
+    `Offing blocked this install: ${subject} — ${top.title} (${top.severity}, ${top.event}).`,
+    top.summary,
+  ];
   if (top.replacement) lines.push(`Replacement: ${top.replacement}.`);
   if (top.deadline) lines.push(`Deadline: ${top.deadline}.`);
   for (const source of top.sources.slice(0, 2)) lines.push(`Evidence: ${source.url}`);
@@ -364,7 +388,10 @@ export function denialFor(check) {
 }
 
 /** Denies a Bash install when any named package is affected; otherwise returns undefined. */
-export async function run(payload, runner = runCheck) {
+export async function run(
+  payload: { tool_name?: string; tool_input?: { command?: string } },
+  runner: (purl: string, version?: string) => CheckResult | Promise<CheckResult> = runCheck,
+) {
   if (shouldSkip()) return undefined;
   const command = payload?.tool_input?.command;
   if (typeof command !== "string") return undefined;

@@ -14,27 +14,78 @@ import { pathToFileURL } from "node:url";
 // Replaced with the exact release when the plugin package is generated.
 const PACKAGE_SPEC = "__OFFING_PACKAGE__";
 
-const NON_DEPENDENCY_KEYS = new Set(["name", "version", "description", "main", "module", "types", "type", "license", "author", "homepage", "repository", "bugs", "packageManager", "node", "npm", "engines"]);
+interface Check {
+  status: string;
+  purl: string;
+  version?: string;
+  findings?: Array<{
+    title: string;
+    severity: string;
+    event: string;
+    summary: string;
+    replacement?: string;
+    deadline?: string;
+    sources: Array<{ url: string }>;
+  }>;
+}
+type CheckResult = { check: Check; error?: never } | { error: string; check?: never };
 
-function manifestKind(path) {
+const NON_DEPENDENCY_KEYS = new Set([
+  "name",
+  "version",
+  "description",
+  "main",
+  "module",
+  "types",
+  "type",
+  "license",
+  "author",
+  "homepage",
+  "repository",
+  "bugs",
+  "packageManager",
+  "node",
+  "npm",
+  "engines",
+]);
+
+interface Edit {
+  old_string?: string;
+  new_string?: string;
+}
+interface Payload {
+  cwd?: string;
+  tool_name?: string;
+  tool_input?: Edit & { command?: string; file_path?: string; edits?: Edit[]; content?: string };
+}
+interface PatchFile {
+  path: string;
+  added: string[];
+  removed: string[];
+  kind: string;
+}
+
+function manifestKind(path: string) {
   const name = basename(path);
   if (name === "package.json") return "npm";
-  if (/^(requirements|constraints)[\w.-]*\.txt$/i.test(name) || name === "pyproject.toml") return name === "pyproject.toml" ? "pyproject" : "requirements";
-  if (/(^|\/)\.github\/workflows\/[^/]+\.ya?ml$/i.test(path.replaceAll("\\", "/")) || /^action\.ya?ml$/i.test(name)) return "workflow";
+  if (/^(requirements|constraints)[\w.-]*\.txt$/i.test(name) || name === "pyproject.toml")
+    return name === "pyproject.toml" ? "pyproject" : "requirements";
+  if (/(^|\/)\.github\/workflows\/[^/]+\.ya?ml$/i.test(path.replaceAll("\\", "/")) || /^action\.ya?ml$/i.test(name))
+    return "workflow";
   return undefined;
 }
 
 /** "^2.88.2" -> "2.88.2", ">=1.4" -> "1.4.0", "latest" -> undefined: the lower bound a range names. */
-function lowerBound(spec) {
+function lowerBound(spec: string | undefined) {
   const match = /(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(spec ?? "");
   if (!match) return undefined;
   return `${match[1]}.${match[2] ?? "0"}.${match[3] ?? "0"}`;
 }
 
-function npmDependencies(text) {
-  const found = new Map();
+function npmDependencies(text: string) {
+  const found = new Map<string, string | undefined>();
   for (const match of text.matchAll(/"((?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*)"\s*:\s*"([^"]*)"/gi)) {
-    const [, name, spec] = match;
+    const [, name = "", spec = ""] = match;
     if (NON_DEPENDENCY_KEYS.has(name)) continue;
     if (!/^[~^<>=*vV]*\s*\d|^latest$|^\*$|^npm:|^workspace:|^x$/.test(spec)) continue;
     const scoped = name.startsWith("@") ? `%40${name.slice(1)}` : name;
@@ -43,51 +94,67 @@ function npmDependencies(text) {
   return found;
 }
 
-const REQUIREMENT = /^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^\s;#,]*))?/;
+const REQUIREMENT =
+  /^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^\s;#,]*))?/;
 
-function requirementDependencies(text) {
-  const found = new Map();
+function requirementDependencies(text: string) {
+  const found = new Map<string, string | undefined>();
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("-") || /^[a-z]+:\/\//i.test(trimmed)) continue;
     const match = REQUIREMENT.exec(trimmed);
     if (!match) continue;
     const exact = match[2] === "==" || match[2] === "===" || match[2] === "~=" || match[2] === ">=";
-    found.set(`pkg:pypi/${match[1].toLowerCase().replace(/_/g, "-")}`, exact ? lowerBound(match[3]) : undefined);
+    found.set(
+      `pkg:pypi/${(match[1] ?? "").toLowerCase().replace(/_/g, "-")}`,
+      exact ? lowerBound(match[3]) : undefined,
+    );
   }
   return found;
 }
 
-function pyprojectDependencies(text) {
-  const found = new Map();
-  for (const match of text.matchAll(/["']([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^"',;\s]*))?[^"']*["']/g)) {
+function pyprojectDependencies(text: string) {
+  const found = new Map<string, string | undefined>();
+  for (const match of text.matchAll(
+    /["']([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:(===|==|~=|>=|<=|!=|>|<)\s*([0-9][^"',;\s]*))?[^"']*["']/g,
+  )) {
     const exact = match[2] === "==" || match[2] === "===" || match[2] === "~=" || match[2] === ">=";
-    found.set(`pkg:pypi/${match[1].toLowerCase().replace(/_/g, "-")}`, exact ? lowerBound(match[3]) : undefined);
+    found.set(
+      `pkg:pypi/${(match[1] ?? "").toLowerCase().replace(/_/g, "-")}`,
+      exact ? lowerBound(match[3]) : undefined,
+    );
   }
   return found;
 }
 
-function workflowDependencies(text) {
-  const found = new Map();
-  for (const match of text.matchAll(/uses:\s*["']?([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/[^@\s"']*)?@(v?\d+(?:\.\d+){0,2})\b/g)) {
-    found.set(`pkg:github/${match[1].toLowerCase()}/${match[2].toLowerCase()}`, match[3]);
+function workflowDependencies(text: string) {
+  const found = new Map<string, string | undefined>();
+  for (const match of text.matchAll(
+    /uses:\s*["']?([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/[^@\s"']*)?@(v?\d+(?:\.\d+){0,2})\b/g,
+  )) {
+    found.set(`pkg:github/${(match[1] ?? "").toLowerCase()}/${(match[2] ?? "").toLowerCase()}`, match[3]);
   }
   return found;
 }
 
 /** The dependencies named in a piece of manifest text, as a map of PURL -> version (or undefined). */
-export function dependenciesIn(path, text) {
+export function dependenciesIn(path: string, text: string) {
   switch (manifestKind(path)) {
-    case "npm": return npmDependencies(text);
-    case "requirements": return requirementDependencies(text);
-    case "pyproject": return pyprojectDependencies(text);
-    case "workflow": return workflowDependencies(text);
-    default: return new Map();
+    case "npm":
+      return npmDependencies(text);
+    case "requirements":
+      return requirementDependencies(text);
+    case "pyproject":
+      return pyprojectDependencies(text);
+    case "workflow":
+      return workflowDependencies(text);
+    default:
+      return new Map<string, string | undefined>();
   }
 }
 
 /** Dependencies present after an edit that were not present before it, so unchanged ones are never re-checked. */
-export function addedDependencies(path, before, after) {
+export function addedDependencies(path: string, before?: string, after?: string) {
   const previous = dependenciesIn(path, before ?? "");
   const added = [];
   for (const [purl, version] of dependenciesIn(path, after ?? "")) {
@@ -101,12 +168,12 @@ export function addedDependencies(path, before, after) {
  * "*** Begin Patch", then "*** Add File: path", "*** Update File: path" (with "@@" hunks of " ", "-" and "+"
  * lines), or "*** Delete File: path", then "*** End Patch".
  */
-export function patchFiles(command) {
+export function patchFiles(command?: string) {
   const files = [];
-  let current;
+  let current: PatchFile | undefined;
   for (const line of String(command ?? "").split(/\r?\n/)) {
     const header = /^\*\*\* (Add|Update|Delete) File: (.+)$/.exec(line);
-    if (header) {
+    if (header?.[1] && header[2]) {
       current = { path: header[2].trim(), removed: [], added: [], kind: header[1] };
       files.push(current);
     } else if (/^\*\*\* (Begin|End) Patch/.test(line) || line.startsWith("*** Move to:") || line.startsWith("@@")) {
@@ -120,11 +187,16 @@ export function patchFiles(command) {
 }
 
 /** What a hook payload added: the file, and the dependencies its edit introduced. */
-export function changesFrom(payload, readPrevious = () => "") {
+export function changesFrom(payload: Payload, readPrevious: (path: string) => string = () => "") {
   const input = payload?.tool_input ?? {};
   if (payload?.tool_name === "apply_patch") {
     const files = patchFiles(input.command);
-    return { path: files.map((file) => file.path).join(", "), added: files.flatMap((file) => (manifestKind(file.path) ? addedDependencies(file.path, file.before, file.after) : [])) };
+    return {
+      path: files.map((file) => file.path).join(", "),
+      added: files.flatMap((file) =>
+        manifestKind(file.path) ? addedDependencies(file.path, file.before, file.after) : [],
+      ),
+    };
   }
   const path = input.file_path;
   if (typeof path !== "string" || !manifestKind(path)) return { path, added: [] };
@@ -132,7 +204,10 @@ export function changesFrom(payload, readPrevious = () => "") {
     case "Edit":
       return { path, added: addedDependencies(path, input.old_string, input.new_string) };
     case "MultiEdit":
-      return { path, added: (input.edits ?? []).flatMap((edit) => addedDependencies(path, edit.old_string, edit.new_string)) };
+      return {
+        path,
+        added: (input.edits ?? []).flatMap((edit) => addedDependencies(path, edit.old_string, edit.new_string)),
+      };
     case "Write":
       return { path, added: addedDependencies(path, readPrevious(path), input.content) };
     default:
@@ -144,7 +219,7 @@ export function changesFrom(payload, readPrevious = () => "") {
  * Splits OFFING_CHECK_COMMAND into argv. It is either a JSON array of strings, or words separated by
  * whitespace, where double quotes keep spaces inside one word (and are removed).
  */
-function parseCheckCommand(value) {
+function parseCheckCommand(value: string): string[] {
   const trimmed = value.trim();
   if (trimmed.startsWith("[")) {
     try {
@@ -180,15 +255,24 @@ function checkCommand() {
 }
 
 /** On Windows the command runs through the shell, which splits an unquoted word at its spaces. */
-function shellWord(word) {
+function shellWord(word: string) {
   return process.platform === "win32" && /\s/.test(word) ? `"${word}"` : word;
 }
 
-function runCheck(purl, version) {
-  const [command, ...args] = checkCommand().map(shellWord);
+function runCheck(purl: string, version?: string): CheckResult {
+  const [command = "npx", ...args] = checkCommand().map(shellWord);
   const target = version ? `${purl}@${version}` : purl;
-  const result = spawnSync(command, [...args, "check", target, "--json", "--fail-on", "none"], { encoding: "utf8", timeout: 45_000, shell: process.platform === "win32" });
-  if (result.status !== 0) return { error: (result.stderr || result.error?.message || "offing check failed").trim().split("\n")[0] };
+  const result = spawnSync(command, [...args, "check", target, "--json", "--fail-on", "none"], {
+    encoding: "utf8",
+    timeout: 45_000,
+    shell: process.platform === "win32",
+  });
+  if (result.status !== 0)
+    return {
+      error:
+        (result.stderr || result.error?.message || "offing check failed").trim().split("\n")[0] ??
+        "offing check failed",
+    };
   try {
     return { check: JSON.parse(result.stdout) };
   } catch {
@@ -196,8 +280,9 @@ function runCheck(purl, version) {
   }
 }
 
-export function warningFor(check) {
-  const top = check.findings[0];
+export function warningFor(check: Check) {
+  const top = check.findings?.[0];
+  if (!top) throw new Error("Missing finding");
   const subject = check.version ? `${check.purl}@${check.version}` : check.purl;
   const lines = [`Offing: ${subject} — ${top.title} (${top.severity}, ${top.event}).`, top.summary];
   if (top.replacement) lines.push(`Replacement: ${top.replacement}.`);
@@ -206,18 +291,22 @@ export function warningFor(check) {
   return lines.join("\n");
 }
 
-function gitPrevious(cwd) {
-  return (path) => {
+function gitPrevious(cwd: string) {
+  return (path: string) => {
     try {
       const relativePath = isAbsolute(path) ? relative(cwd, path) : path;
-      return execFileSync("git", ["show", `HEAD:${relativePath.replaceAll("\\", "/")}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+      return execFileSync("git", ["show", `HEAD:${relativePath.replaceAll("\\", "/")}`], {
+        cwd,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      });
     } catch {
       return "";
     }
   };
 }
 
-export function run(payload, runner = runCheck) {
+export function run(payload: Payload, runner = runCheck) {
   const cwd = resolve(payload?.cwd ?? process.cwd());
   const { added } = changesFrom(payload, gitPrevious(cwd));
   const warnings = [];
@@ -225,13 +314,16 @@ export function run(payload, runner = runCheck) {
   for (const { purl, version } of added) {
     const { check, error } = runner(purl, version);
     if (error) problems.push(`${purl}: ${error}`);
-    else if (check.status === "affected") warnings.push(warningFor(check));
+    else if (check?.status === "affected") warnings.push(warningFor(check));
   }
   if (warnings.length === 0 && problems.length === 0) return undefined;
   const note = problems.length > 0 ? [`Offing could not check: ${problems.join("; ")}.`] : [];
   const body = [...warnings, ...note].join("\n\n");
   return {
-    systemMessage: warnings.length > 0 ? `Offing found ${warnings.length} deprecated dependenc${warnings.length === 1 ? "y" : "ies"} in this edit.` : "Offing could not check this edit.",
+    systemMessage:
+      warnings.length > 0
+        ? `Offing found ${warnings.length} deprecated dependenc${warnings.length === 1 ? "y" : "ies"} in this edit.`
+        : "Offing could not check this edit.",
     hookSpecificOutput: {
       hookEventName: "PostToolUse",
       additionalContext: `${body}\n\nTell the user about this and prefer the replacement unless they have a reason to keep the dependency.`,

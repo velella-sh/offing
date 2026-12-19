@@ -114,7 +114,8 @@ async function main(): Promise<void> {
 
   if (formattable.length > 0) await run("npx", ["biome", "format", ...formattable]);
   await run("npx", ["tsc", "-b", "tsconfig.json"]);
-  if (lintable.length > 0) await run("npx", ["eslint", "--max-warnings=0", ...lintable]);
+  if (lintable.length > 0)
+    await run("npx", ["eslint", "--flag", "unstable_native_nodejs_ts_config", "--max-warnings=0", ...lintable]);
 
   const allTests = (await readdir("tests")).filter((name) => name.endsWith(".test.ts")).map((name) => `tests/${name}`);
   const { tests, unmapped } = selectAffectedTests(files, allTests);

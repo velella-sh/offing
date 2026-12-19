@@ -6,7 +6,7 @@ description: The naming and module layout conventions Offing follows, the check 
 # Code style
 
 This page records the naming and module layout conventions the code already follows. Each convention is either
-enforced by `npm run check` (a lint rule in [`eslint.config.js`](../eslint.config.js) or the quality checker in
+enforced by `npm run check` (a lint rule in [`eslint.config.ts`](../eslint.config.ts) or the quality checker in
 [`tools/check-quality.ts`](../tools/check-quality.ts)) or marked **review** for the pull request reviewer.
 
 Formatting is not listed here. Biome decides whitespace, quotes, line width, and import layout in

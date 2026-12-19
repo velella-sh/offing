@@ -6,14 +6,9 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-import { parsePortalCatalog } from "./portal.mjs";
+import { parsePortalCatalog } from "./portal.ts";
 
-/**
- * @param {string} source Absolute file path, `file:` URL, or `http(s):` URL of the portal export.
- * @param {{ fetchImpl?: typeof fetch }} [options]
- * @returns {Promise<import('./portal.mjs').PortalCatalog>}
- */
-export async function loadPortalCatalog(source, options = {}) {
+export async function loadPortalCatalog(source: string, options: { fetchImpl?: typeof fetch } = {}) {
   const trimmed = source.trim();
   if (!trimmed) {
     throw new Error("portal export source must be a non-empty string");

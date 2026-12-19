@@ -11,7 +11,7 @@ on:
       - "src/**"
       - "tools/mutation-changed.ts"
       - "stryker.config.json"
-      - "stryker.shard.config.mjs"
+      - "stryker.shard.config.ts"
       - ".github/workflows/mutation-pr.yml"
 
 permissions:
@@ -65,7 +65,7 @@ jobs:
           # takes no value). The shard config has no break threshold; the check step below applies it
           # to the score of the changed lines.
           timeout --signal=INT --kill-after=60s "$TIME_LIMIT" \
-            npm run test:mutation -- stryker.shard.config.mjs \
+            npm run test:mutation -- stryker.shard.config.ts \
               --mutate "$MUTATE" \
               --force
           status=$?

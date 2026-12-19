@@ -3,7 +3,7 @@
  * Asserts the sample app can load the portal export, match every sample Component,
  * and render cards. Run from the repository root:
  *
- *   node integrations/backstage/sample-app/verify.mjs
+ *   node integrations/backstage/sample-app/verify.ts
  */
 
 import assert from "node:assert/strict";
@@ -13,12 +13,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
-import { loadPortalCatalog } from "../common/load-portal.mjs";
-import {
-  findService,
-  parsePortalCatalog,
-  totalFindings,
-} from "../common/portal.mjs";
+import { loadPortalCatalog } from "../common/load-portal.ts";
+import { findService, parsePortalCatalog, totalFindings } from "../common/portal.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -55,22 +51,20 @@ const entitiesText = await readFile(resolve(here, "catalog/entities.yaml"), "utf
 const paths = [...entitiesText.matchAll(/offing\.io\/service-path:\s*(\S+)/g)].map((m) => m[1]);
 assert.equal(paths.length, 4);
 for (const path of paths) {
+  assert.ok(path);
   assert.ok(findService(catalog, path), `sample entity path ${path} must exist in the portal export`);
 }
 
-assert.throws(
-  () => parsePortalCatalog({ schemaVersion: "nope", services: [] }),
-  /unsupported portal schemaVersion/,
-);
+assert.throws(() => parsePortalCatalog({ schemaVersion: "nope", services: [] }), /unsupported portal schemaVersion/);
 
 await new Promise((resolvePromise, reject) => {
-  const child = spawn(process.execPath, [resolve(here, "serve.mjs"), "--write-only"], {
+  const child = spawn(process.execPath, [resolve(here, "serve.ts"), "--write-only"], {
     stdio: "inherit",
   });
   child.on("error", reject);
   child.on("exit", (code) => {
     if (code === 0) resolvePromise(undefined);
-    else reject(new Error(`serve.mjs --write-only exited ${code}`));
+    else reject(new Error(`serve.ts --write-only exited ${code}`));
   });
 });
 
