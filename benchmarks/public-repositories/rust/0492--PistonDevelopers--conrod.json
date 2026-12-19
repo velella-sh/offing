@@ -264,6 +264,16 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 8b4e0d3dfbe5cab76858562df4dc1bd65c7ad67b, .github/workflows/conrod.yml:95 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "rust.crate.instant.unmaintained",
+      "path": "conrod_core/Cargo.toml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0384.html",
+        "note": "At 8b4e0d3dfbe5cab76858562df4dc1bd65c7ad67b, conrod_core/Cargo.toml:30 declares `instant = \"0.1\"` under `[dependencies]`. RustSec RUSTSEC-2024-0384 lists instant as unmaintained."
+      }
     }
   ]
 }

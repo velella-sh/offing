@@ -217,6 +217,16 @@
         "url": "https://github.com/8398a7/action-slack",
         "note": "At 52673942c1c7364f36f2e05da972436f761243cd, .github/workflows/weekly.yml:47 reads \"uses: 8398a7/action-slack@v3\". Ebb 0.2.2: 8398a7/action-slack is archived."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "crates/fluvio-sc-schema/Cargo.toml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 52673942c1c7364f36f2e05da972436f761243cd, crates/fluvio-sc-schema/Cargo.toml:24 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

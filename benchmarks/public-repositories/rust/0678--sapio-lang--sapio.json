@@ -41,6 +41,16 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 4b4ace2efce0b67763c853c33cb9691d8600b65b, .github/workflows/rust.yml:156 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "sapio/Cargo.toml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 4b4ace2efce0b67763c853c33cb9691d8600b65b, sapio/Cargo.toml:19 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

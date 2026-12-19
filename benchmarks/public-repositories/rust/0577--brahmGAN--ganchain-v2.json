@@ -21,6 +21,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 10 of scripts/dockerfiles/selendra/selendra_builder.Dockerfile reads `FROM docker.io/library/ubuntu:20.04`. Ubuntu image release lines 20.04 and older are past standard support end-of-life. These Ubuntu releases no longer receive standard security updates from the vendor. Source: https://ubuntu.com/about/release-cycle. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "pallets/precompiles/batch/Cargo.toml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At b2964caca7ac4a51ade6763236b751f4cb388f63, pallets/precompiles/batch/Cargo.toml:13 declares `paste = \"1.0.6\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "utils/staking-miner/Cargo.toml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At b2964caca7ac4a51ade6763236b751f4cb388f63, utils/staking-miner/Cargo.toml:13 declares `paste = \"1.0.7\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

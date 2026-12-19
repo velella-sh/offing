@@ -78,6 +78,26 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, .github/workflows/base_release.yml:18 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "crates/datafusion/Cargo.toml",
+      "line": 58,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, crates/datafusion/Cargo.toml:58 declares `paste = \"^1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "crates/tests_integ/Cargo.toml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, crates/tests_integ/Cargo.toml:20 declares `paste = \"1.0.1\"` under `[dev-dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

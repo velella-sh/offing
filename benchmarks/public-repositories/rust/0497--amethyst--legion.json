@@ -41,6 +41,16 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 32df916517fa3b3bb5d827d824053bbb128a43be, .github/workflows/ci.yml:44 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "Cargo.toml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 32df916517fa3b3bb5d827d824053bbb128a43be, Cargo.toml:30 declares `paste = \"1.0.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

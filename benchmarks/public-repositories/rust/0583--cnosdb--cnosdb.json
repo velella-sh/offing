@@ -336,6 +336,16 @@
         "kind": "maintainer-review",
         "note": "Read docker/Dockerfile_meta:8 at this commit: `ENV RUST_BACKTRACE 1`: legacy `ENV key value` form (no `=`)."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "Cargo.toml",
+      "line": 112,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 14c13e32660d44f347462caa56a919d9a8259fc7, Cargo.toml:112 declares `paste = \"1.0\"` under `[workspace.dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

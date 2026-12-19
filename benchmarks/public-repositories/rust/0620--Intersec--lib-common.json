@@ -22,6 +22,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 51a7ea365014c06c4fbbb74fee6d036fdfac24e6, pyproject.toml:29 reads `requires-python = \">=3.11, <4.0\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "Cargo.toml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 51a7ea365014c06c4fbbb74fee6d036fdfac24e6, Cargo.toml:66 declares `paste = \"1.0.15\"` under `[workspace.dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

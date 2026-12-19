@@ -74,8 +74,8 @@
       "repositories": 81
     },
     "rust": {
-      "findings": 138,
-      "repositories": 102
+      "findings": 159,
+      "repositories": 110
     },
     "scala": {
       "findings": 78,

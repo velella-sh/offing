@@ -533,6 +533,26 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, .github/workflows/release_asset.yml:84 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "vm2/framework/gas-algebra/Cargo.toml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, vm2/framework/gas-algebra/Cargo.toml:10 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "vm2/framework/gas-schedule/Cargo.toml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, vm2/framework/gas-schedule/Cargo.toml:9 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }

@@ -93,6 +93,46 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 40 of tools/Cargo.toml reads `tempdir = \"0.3.7\"`. tempdir is no longer maintained. The tempdir crate has been deprecated and its functionality merged into tempfile. Source: https://rustsec.org/advisories/RUSTSEC-2018-0017.html. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "rust.crate.instant.unmaintained",
+      "path": "frontend/analyzer_worker/Cargo.toml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0384.html",
+        "note": "At 05a0528dfc185838b3186ccd8d1a9d92b241d16e, frontend/analyzer_worker/Cargo.toml:11 declares `instant = { version = \"0.1\", features = [\"wasm-bindgen\"] }` under `[dependencies]`. RustSec RUSTSEC-2024-0384 lists instant as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.instant.unmaintained",
+      "path": "frontend/app/Cargo.toml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0384.html",
+        "note": "At 05a0528dfc185838b3186ccd8d1a9d92b241d16e, frontend/app/Cargo.toml:24 declares `instant = { version = \"0.1.12\", features = [\"wasm-bindgen\"] }` under `[dependencies]`. RustSec RUSTSEC-2024-0384 lists instant as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.instant.unmaintained",
+      "path": "frontend/renderer/Cargo.toml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0384.html",
+        "note": "At 05a0528dfc185838b3186ccd8d1a9d92b241d16e, frontend/renderer/Cargo.toml:13 declares `instant = { version = \"0.1.12\", features = [\"wasm-bindgen\"] }` under `[dependencies]`. RustSec RUSTSEC-2024-0384 lists instant as unmaintained."
+      }
+    },
+    {
+      "ruleId": "rust.crate.instant.unmaintained",
+      "path": "shared/simulator/Cargo.toml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0384.html",
+        "note": "At 05a0528dfc185838b3186ccd8d1a9d92b241d16e, shared/simulator/Cargo.toml:27 declares `instant = \"0.1.12\"` under `[dependencies]`. RustSec RUSTSEC-2024-0384 lists instant as unmaintained."
+      }
     }
   ]
 }

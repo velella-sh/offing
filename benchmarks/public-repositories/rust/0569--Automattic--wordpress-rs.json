@@ -23,6 +23,16 @@
         "url": "https://www.rust-lang.org/policies/security",
         "note": "At 7ee25d1aafe8c20b4f3be2aedf0f442bac9dbcab, rust-toolchain.toml:10 reads `channel = \"1.99.1\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
       }
+    },
+    {
+      "ruleId": "rust.crate.paste.unmaintained",
+      "path": "Cargo.toml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
+        "note": "At 7ee25d1aafe8c20b4f3be2aedf0f442bac9dbcab, Cargo.toml:70 declares `paste = \"1.0\"` under `[workspace.dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
+      }
     }
   ]
 }
