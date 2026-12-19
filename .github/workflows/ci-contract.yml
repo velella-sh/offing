@@ -59,9 +59,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: $/.github/actions/setup
         with:
-          node-version: 24
+          install: false
           package-manager-cache: false
       - name: Pack and build the candidate
         if: inputs.release_tag == ''
@@ -75,7 +75,7 @@ jobs:
           sha256sum "$tarball" >> "$GITHUB_STEP_SUMMARY"
           printf 'package=%s\n' "$tarball" >> "$GITHUB_OUTPUT"
           docker build -t offing-ci-contract .
-      - name: Compare installed npm and Docker exit statuses # zizmor: ignore[adhoc-packages] -- installs only the candidate tarball or exact published release, without scripts
+      - name: Compare installed npm and Docker exit statuses
         shell: bash
         env:
           TARBALL: ${{ steps.candidate.outputs.package }}
@@ -94,7 +94,7 @@ jobs:
             node dist/tools/prepare-package-smoke.js "$TARBALL" "$work"
             npm ci --prefix "$work" --ignore-scripts --omit=dev --no-audit --no-fund
           else
-            npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --save-exact "$package"
+            node .github/scripts/install-published.ts "$VERSION" "$work"
           fi
           {
             printf 'Commit: %s\n\nPackage: %s\n\n' "${RELEASE_SHA:-$GITHUB_SHA}" "$package"

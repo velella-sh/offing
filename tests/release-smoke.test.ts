@@ -70,8 +70,25 @@ test("the release workflow compares the published package with the build after a
   const job = smoke.jobs["published-scan"]!;
   assert.match(job.if!, /!inputs\.dry_run/);
   const commands = job.steps.map((step) => step.run ?? "").join("\n");
-  assert.match(commands, /npx --yes "@velella\/offing@\$VERSION" scan/);
+  assert.match(commands, /install-published\.ts "\$VERSION" "\$dir"/);
+  assert.match(commands, /offing-local-first-fix\/node_modules\/@velella\/offing\/dist\/src\/cli\.js" scan/);
   assert.match(commands, /dist\/src\/cli\.js scan/);
   assert.match(commands, /release-smoke\.ts/);
   assert.equal(job.permissions, undefined, "inherits the read-only workflow permissions");
+});
+
+test("published installs require the requested version, registry integrity and pinned downloads", async () => {
+  const { verifyRelease } = await import("../.github/scripts/install-published.js");
+  const version = "0.1.2";
+  const integrity = "sha512-release";
+  const packages = {
+    "": {},
+    "node_modules/@velella/offing": { version, integrity },
+    "node_modules/@velella/offing/node_modules/cross-spawn": { inBundle: true },
+    "node_modules/other": { integrity: "sha512-other" },
+  };
+  verifyRelease(packages, version, integrity);
+  assert.throws(() => verifyRelease(packages, "0.1.1", integrity), /requested npm release/);
+  assert.throws(() => verifyRelease(packages, version, "sha512-stale"), /requested npm release/);
+  assert.throws(() => verifyRelease({ ...packages, "node_modules/other": {} }, version, integrity), /Missing SHA-512/);
 });

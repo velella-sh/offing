@@ -20,8 +20,7 @@ prepare_cli() {
       echo 'Set OFFING_VERSION to an exact published version, for example 0.1.2.' >&2
       return 2
     fi
-    npm install --prefix "$build_dir/installed" --registry https://registry.npmjs.org \
-      --ignore-scripts --no-audit --no-fund --no-save "@velella/offing@$version"
+    node .github/scripts/install-published.ts "$version" "$build_dir/installed"
     export OFFING_CLI="$build_dir/installed/node_modules/.bin/offing"
     [[ $(node "$OFFING_CLI" --version) == "$version" ]] || {
       echo "Installed Offing did not report version $version." >&2

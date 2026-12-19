@@ -48,27 +48,13 @@ jobs:
       - run: npm run build --silent
       - name: Scan with the build that passed CI
         run: node dist/src/cli.js scan . --json > "$RUNNER_TEMP/built.json"
-      - name: Scan with the published package
-        # Run from a temporary directory: inside the checkout, npx would resolve this repository's own bin.
-        working-directory: ${{ runner.temp }}
-        env:
-          VERSION: ${{ steps.release.outputs.version }}
-        run: npx --yes "@velella/offing@$VERSION" scan "$GITHUB_WORKSPACE" --json > "$RUNNER_TEMP/published.json"
-      - name: Compare the summaries
-        run: node .github/scripts/release-smoke.ts "$RUNNER_TEMP/built.json" "$RUNNER_TEMP/published.json"
-
-      - name: Install the exact published package for first-fix replay # zizmor: ignore[adhoc-packages] -- Consumer install tests the version from the checked release tag with scripts disabled.
+      - name: Install the exact published package for the scan and first-fix replay
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/offing-local-first-fix"
-          mkdir "$dir"
-          (
-            cd "$dir"
-            npm init -y > /dev/null
-            npm install --ignore-scripts --no-audit --no-fund --save-exact "@velella/offing@$VERSION"
-          )
+          node .github/scripts/install-published.ts "$VERSION" "$dir"
           cli="$dir/node_modules/@velella/offing/dist/src/cli.js"
           test "$(node "$cli" --version)" = "$VERSION"
           # shellcheck disable=SC2016
@@ -79,6 +65,11 @@ jobs:
             printf -- '- npm package @velella/offing@%s at %s\n' "$VERSION" "$GITHUB_SHA"
             printf -- '- npm package integrity %s\n' "$integrity"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Scan with the published package
+        run: node "$RUNNER_TEMP/offing-local-first-fix/node_modules/@velella/offing/dist/src/cli.js" scan "$GITHUB_WORKSPACE" --json > "$RUNNER_TEMP/published.json"
+      - name: Compare the summaries
+        run: node .github/scripts/release-smoke.ts "$RUNNER_TEMP/built.json" "$RUNNER_TEMP/published.json"
 
       - name: acc-local-first-fix-cli (published)
         env:
