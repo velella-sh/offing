@@ -6,6 +6,10 @@ COPY tsconfig.base.json tsconfig.json ./
 COPY src ./src
 COPY tools ./tools
 COPY examples ./examples
+# Test imports compiled by the shared TypeScript project.
+COPY .github/scripts/install-published.ts ./.github/scripts/
+COPY integrations/claude-code/pre-install-guard.mts ./integrations/claude-code/
+COPY integrations/dependency-guard/guard.ts ./integrations/dependency-guard/
 COPY tests ./tests
 COPY benchmarks ./benchmarks
 RUN npm run build

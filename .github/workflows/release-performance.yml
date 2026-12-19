@@ -86,7 +86,8 @@ jobs:
           export DOCKER_CONFIG
           DOCKER_CONFIG="$(mktemp -d)"
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
-          git archive HEAD Dockerfile package.json package-lock.json tsconfig.base.json tsconfig.json src tools examples tests benchmarks schemas |
+          git archive HEAD Dockerfile package.json package-lock.json tsconfig.base.json tsconfig.json src tools examples tests benchmarks schemas \
+            .github/scripts/install-published.ts integrations/claude-code/pre-install-guard.mts integrations/dependency-guard/guard.ts |
             docker build --tag offing-performance:candidate -
           docker save -o candidate/image.tar offing-performance:candidate
           docker image rm offing-performance:candidate
