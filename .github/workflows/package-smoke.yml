@@ -921,7 +921,7 @@ jobs:
           script="$GITHUB_WORKSPACE/.github/scripts/acc-lifecycle-gates.mjs"
           bin="$RUNNER_TEMP/package-smoke/npm-install/node_modules/.bin/offing"
           {
-            printf '### Lifecycle gates\n\nCandidate ref: `%s`\n\n```text\n' "$GITHUB_SHA"
+            printf "### Lifecycle gates\n\nCandidate ref: \`%s\`\n\n\`\`\`text\n" "$GITHUB_SHA"
             node "$script" "$bin"
             node "$script" docker run --rm -i --network none --read-only offing-package-smoke
             printf '```\n'
