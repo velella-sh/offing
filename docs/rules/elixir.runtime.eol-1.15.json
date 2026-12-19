@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "elixir.runtime.eol-1.15",
   "ecosystem": "elixir",
-  "purl": "pkg:generic/elixir",
+  "purl": "pkg:github/elixir-lang/elixir",
   "affectedVersions": "vers:semver/>=1.15.0|<1.16.0",
   "event": "end-of-life",
   "severity": "high",

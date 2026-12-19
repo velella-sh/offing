@@ -10,6 +10,7 @@
 // timestamps are in neither input, so the report publishes the first-review target from
 // CONTRIBUTING.md ("Review expectations") without a measured value.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve, dirname } from "node:path";
@@ -142,7 +143,7 @@ export async function collectRuleMetrics(
   const entries = await readdir(registryDir).catch(() => [] as string[]);
   for (const name of entries.filter((file) => file.endsWith(".json")).sort()) {
     try {
-      const content = JSON.parse(await readFile(join(registryDir, name), "utf8")) as RegistryV2;
+      const content = parseRegistry(await readFile(join(registryDir, name), "utf8")) as RegistryV2;
       if (content.schemaVersion === REGISTRY_V2_SCHEMA_VERSION && Array.isArray(content.rules)) {
         for (const rule of content.rules) {
           total++;

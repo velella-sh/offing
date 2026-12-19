@@ -11,6 +11,7 @@
 // With --check nothing is written: the command exits 1 and names every committed file that differs from
 // what the registry would produce. It reads registry/*.json only and never uses the network.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -520,7 +521,7 @@ export function renderSitemap(registries: readonly RegistryV2[]): string {
 export async function loadRegistries(directory = "node_modules/@velella/ebb/registry"): Promise<RegistryV2[]> {
   const registries: RegistryV2[] = [];
   for (const name of (await readdir(directory)).filter((file) => file.endsWith(".json")).sort()) {
-    const value = JSON.parse(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
+    const value = parseRegistry(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
     if (value.schemaVersion === REGISTRY_V2_SCHEMA_VERSION) registries.push(validateRegistryV2(value));
   }
   return registries.sort((left, right) => left.ecosystem.localeCompare(right.ecosystem));

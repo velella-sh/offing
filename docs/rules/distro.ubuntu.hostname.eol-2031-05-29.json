@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.ubuntu.hostname.eol-2031-05-29",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/ubuntu/hostname",
+  "affectedVersions": "vers:deb/3.25|3.25build1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "hostname packages for Ubuntu 26.04 end of life on 2031-05-29",
+  "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. This rule covers 2 hostname package versions recorded for that release.",
+  "deadline": "2031-05-29",
+  "sources": [
+    {
+      "title": "distro-info-data Ubuntu releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/24771d1b57582971a344571b09f29ecef1a43e18806307b49213c4b2456b6306-4d885d8ebe21b26874eb20b54e484f4a0842f5537233952a151ba5300b560358",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu hostname package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/772809ab13046d77ce993d8d9243ea6c8874027af2dd3bacd378d0413add3cde-8f1aed77a43e0d6c429fc416119273df233b219ad98c1725fbc7e1b129fd65db",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu hostname package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/f1479edd087fc4024ab30cebb8f885413af8174c03fec5ada811fe75ea4d761b-9d3182356e2d83955a49c164b0f0696944590f0d502821d7f4a9dd1d48baa7d3",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu hostname package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/c1a707faaaccbf4fb7d18ea09fd712f5abe1c6d6d433257dbdcca5bdb57a5e93-17cfd77eb0024ea695e60db031cf8bde3798cf2ad75d9209e23f1a3c26509563",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@20"
+  }
+}

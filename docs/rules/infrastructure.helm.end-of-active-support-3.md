@@ -17,7 +17,7 @@ json_twin: "/rules/infrastructure.helm.end-of-active-support-3.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/helm
+offing check pkg:github/helm/helm
 ```
 
 The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Security fixes continued on a separate schedule.
@@ -29,7 +29,7 @@ The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Securit
 | Status | End of active support |
 | Severity | medium |
 | Ecosystem | `infrastructure` |
-| Component | `pkg:generic/helm` |
+| Component | `pkg:github/helm/helm` |
 | Affected versions | `vers:semver/>=3.0.0\|<4.0.0-0` |
 | Date from the source | 2026-09-09 |
 | Replacement | Follow the Helm upgrade documentation to move to a maintained release. |
@@ -91,7 +91,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "about": {
         "@type": "Thing",
         "name": "Helm 3 regular bug fixes ended",
-        "identifier": "pkg:generic/helm"
+        "identifier": "pkg:github/helm/helm"
       },
       "citation": [
         {
@@ -114,7 +114,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/helm?",
+          "name": "What is the lifecycle status of pkg:github/helm/helm?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of active support as of 2026-09-09. Affected versions: vers:semver/>=3.0.0|\u003c4.0.0-0. Source: Helm 3 End of Life (https://docs.helm.sh/blog/helm-v3-end-of-life/)."
@@ -122,7 +122,7 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/helm?",
+          "name": "What replaces pkg:github/helm/helm?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Follow the Helm upgrade documentation to move to a maintained release."
@@ -130,10 +130,10 @@ This page is generated from [`registry/infrastructure.json`](https://github.com/
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/helm?",
+          "name": "How do I check pkg:github/helm/helm?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/helm."
+            "text": "Run offing check pkg:github/helm/helm."
           }
         }
       ]

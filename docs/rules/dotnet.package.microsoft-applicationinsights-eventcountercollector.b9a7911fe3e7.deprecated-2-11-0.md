@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0.html"
 image: "/assets/og/dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 17 listed stable version(s) of Microsoft.ApplicationInsights.EventCo
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.ApplicationInsights.EventCounterCollector |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0` |
 
 ## Sources
 
-- [Microsoft.ApplicationInsights.EventCounterCollector NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.eventcountercollector/index.json) (accessed 2026-12-09)
+- [Microsoft.ApplicationInsights.EventCounterCollector NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.eventcountercollector/index.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.ApplicationInsights.EventCounterCollector is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 17 listed stable version(s) of Microsoft.ApplicationInsights.EventCounterCollector as deprecated (reasons: Other). The publisher's message: \"This version is deprecated.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

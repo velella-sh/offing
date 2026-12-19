@@ -66,13 +66,13 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 ### Same ecosystem
 
 - [adler is unmaintained](rust.crate.adler.unmaintained.html)
+- [aes-ctr is unmaintained](rust.crate.aes-ctr.unmaintained.html)
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
 - [instant is unmaintained](rust.crate.instant.unmaintained.html)
 - [paste is unmaintained](rust.crate.paste.unmaintained.html)
 - [Rust 1.100.0 is no longer supported](rust.toolchain.end-of-support-1.100.0.html)
-- [Rust 1.98 and older are no longer supported](rust.toolchain.end-of-support-1.98-and-older.html)
 
 
 ## Data

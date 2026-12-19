@@ -17,7 +17,7 @@ json_twin: "/rules/database.redis.end-of-life-8.8.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/redis
+offing check pkg:github/redis/redis
 ```
 
 The Redis Open Source version management page lists January 29, 2027 as the EOL date for Redis 8.8.
@@ -29,11 +29,11 @@ The Redis Open Source version management page lists January 29, 2027 as the EOL 
 | Status | Scheduled end of life |
 | Severity | low |
 | Ecosystem | `database` |
-| Component | `pkg:generic/redis` |
+| Component | `pkg:github/redis/redis` |
 | Affected versions | `vers:semver/>=8.8.0\|<8.9.0` |
 | Date from the source | 2027-01-29 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6 |
+| Reviewed | 2026-12-09 by ebb-gates@16 |
 | Review due | 2027-03-09 (90 days after the last review) |
 | Rule ID | `database.redis.end-of-life-8.8` |
 
@@ -97,7 +97,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "about": {
         "@type": "Thing",
         "name": "Redis 8.8 reaches end of life on 2027-01-29",
-        "identifier": "pkg:generic/redis"
+        "identifier": "pkg:github/redis/redis"
       },
       "citation": [
         {
@@ -120,7 +120,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/redis?",
+          "name": "What is the lifecycle status of pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Scheduled end of life as of 2027-01-29. Affected versions: vers:semver/>=8.8.0|\u003c8.9.0. Source: Redis Open Source supported versions (https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/)."
@@ -128,10 +128,10 @@ This page is generated from [`registry/database.json`](https://github.com/velell
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/redis?",
+          "name": "How do I check pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/redis."
+            "text": "Run offing check pkg:github/redis/redis."
           }
         }
       ]

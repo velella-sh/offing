@@ -12,14 +12,14 @@
     {
       "title": "github.com/andybalholm/brotli v1.3.0 go.mod",
       "url": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
-      "accessedAt": "2026-12-09",
-      "archiveUrl": "https://raw.githubusercontent.com/andybalholm/brotli/2318d8ea58d8bb5b9c46ca727cc3cbd5c59e1ff2/go.mod",
-      "archivedAt": "2026-11-09"
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/9836ed7059e6b6be9d42e666c866deea8646d5815216fcf6216966074744cb1f",
+      "archivedAt": "2026-12-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@17"
   }
 }

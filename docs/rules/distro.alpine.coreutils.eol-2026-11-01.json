@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.coreutils.eol-2026-11-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/coreutils",
+  "affectedVersions": "vers:apk/9.5-r2",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "coreutils packages for Alpine Linux 3.21 main end of life on 2026-11-01",
+  "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21 main. This rule covers 1 coreutils package version recorded for that release.",
+  "deadline": "2026-11-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux coreutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux coreutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux coreutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux coreutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux coreutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

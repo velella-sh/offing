@@ -17,7 +17,7 @@ json_twin: "/rules/python.runtime.eol-3.9-and-older.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 These Python release lines no longer receive security or bug fixes from the Python core team.
@@ -29,7 +29,7 @@ These Python release lines no longer receive security or bug fixes from the Pyth
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/<3.10` |
 | Date from the source | 2025-10-31 |
 | Replacement | A supported Python release |
@@ -114,7 +114,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Python 3.9 and older are end-of-life",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -142,7 +142,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2025-10-31. Affected versions: vers:pypi/\u003c3.10. Source: Status of Python versions (https://devguide.python.org/versions/)."
@@ -150,7 +150,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "A supported Python release"
@@ -158,10 +158,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

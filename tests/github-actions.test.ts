@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -324,7 +325,7 @@ test("two pinned refs in one file get their own lines", async () => {
 test("bundled action rules use the registry range around each supported-major hint", async () => {
   const { readFile } = await import("node:fs/promises");
   const { resolve } = await import("node:path");
-  const registry = JSON.parse(
+  const registry = parseRegistry(
     await readFile(resolve("node_modules/@velella/ebb/registry/github-actions.json"), "utf8"),
   ) as {
     rules: Array<{ id: string; vers: string; "x-github-actions"?: { action: string; supportedFromMajor: number } }>;

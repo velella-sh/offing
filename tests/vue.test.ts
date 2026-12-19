@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -38,7 +39,7 @@ async function repository(files: Record<string, string>): Promise<string> {
 
 async function vueRules(): Promise<RegistryV2Rule[]> {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/npm.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/npm.json", "utf8")),
   );
   return registry.rules.filter((rule) => rule.purl === "pkg:npm/vue" && rule.event === "end-of-life");
 }

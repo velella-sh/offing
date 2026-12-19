@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -110,7 +111,7 @@ test("each ecosystem in the README rows has a registry with rules", async () => 
   for (const registry of ["go", "github-actions", "nodejs", "npm", "python", "rust"]) {
     assert.ok(described.includes(registry), `${registry} is listed in the README`);
     const rules = (
-      JSON.parse(await read(`node_modules/@velella/ebb/registry/${registry}.json`)) as { rules: unknown[] }
+      parseRegistry(await read(`node_modules/@velella/ebb/registry/${registry}.json`)) as { rules: unknown[] }
     ).rules;
     assert.ok(rules.length > 0, registry);
   }

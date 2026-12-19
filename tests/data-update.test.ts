@@ -1,3 +1,4 @@
+import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -54,7 +55,7 @@ async function bundleAt(
   mutate: (npm: { rules: Array<Record<string, unknown>> }) => void = () => undefined,
 ): Promise<DataBundle> {
   const root = await scratch("registry");
-  await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await copyRegistry(root);
   await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {

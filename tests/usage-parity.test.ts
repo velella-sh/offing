@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -61,7 +62,7 @@ async function registryContracts(): Promise<SourceUsageContract[]> {
   const contracts: SourceUsageContract[] = [];
   for (const name of await readdir(join(repositoryRoot, "node_modules/@velella/ebb/registry"))) {
     if (!name.endsWith(".json") || name === "sources.lock.json") continue;
-    const registry = JSON.parse(
+    const registry = parseRegistry(
       await readFile(join(repositoryRoot, "node_modules/@velella/ebb/registry", name), "utf8"),
     ) as {
       rules?: { id: string; usage?: UsageMatcher[] }[];

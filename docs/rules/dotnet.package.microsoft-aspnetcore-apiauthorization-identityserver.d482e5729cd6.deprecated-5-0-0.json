@@ -12,21 +12,21 @@
     {
       "title": "Microsoft.AspNetCore.ApiAuthorization.IdentityServer NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.apiauthorization.identityserver/page/3.0.0-preview3-19153-02/5.0.6.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-16",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.apiauthorization.identityserver.json"
     },
     {
       "title": "Microsoft.AspNetCore.ApiAuthorization.IdentityServer NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.apiauthorization.identityserver/page/5.0.7/7.0.0-rc.2.22476.2.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-16",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.apiauthorization.identityserver.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@18"
   }
 }

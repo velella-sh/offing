@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.sed.eol-2028-06-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/sed",
+  "affectedVersions": "vers:apk/4.9-r2",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "sed packages for Alpine Linux 3.24 main end of life on 2028-06-01",
+  "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24 main. This rule covers 1 sed package version recorded for that release.",
+  "deadline": "2028-06-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux sed package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/sed/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/c99e62152de1fa5a4721b973c6200b65493ee8bbd9f83ce952f05106d916cb84-0c86adc15b63f1041f4df47d01a85ccc8e493b071561d775ccfc420a599ac8d6",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux sed package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/sed/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/383fd01317b6ca93e4e3910690d48843e65b36f6651c84cbb53f83f0d83560b8-ae299d47ac6b72ba44950c826e256c9ed431c24bcfea6e8c4044ea5a11797215",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux sed package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/sed/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/73429219c4fcdb0a268aab0c8983fabfddc3062482484295bffe2f62e06de91c-ae299d47ac6b72ba44950c826e256c9ed431c24bcfea6e8c4044ea5a11797215",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux sed package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/sed/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/5c854ae19e4c9c34fb8b9f5c32feab2ca1569cd5ca59e3f098719146c2160c47-ae299d47ac6b72ba44950c826e256c9ed431c24bcfea6e8c4044ea5a11797215",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux sed package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/sed/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/b93b24813f69ce048d9c1e5bb1586ab0c63c1d66eb355f4aa15b6b774888801c-ae299d47ac6b72ba44950c826e256c9ed431c24bcfea6e8c4044ea5a11797215",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

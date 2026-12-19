@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.repl.builtinlibs.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js deprecates repl._builtinLibs (DEP0142: documentation-only since v14.3.0).
@@ -29,7 +29,7 @@ Node.js deprecates repl._builtinLibs (DEP0142: documentation-only since v14.3.0)
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=14.3.0` |
 | Date from the source | 2020-05-19 |
 | Replacement | require('node\:module').builtinModules |
@@ -115,7 +115,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Repl._builtinLibs is deprecated",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -143,7 +143,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2020-05-19. Affected versions: vers:semver/>=14.3.0. Source: Node.js deprecations: DEP0142 (https://nodejs.org/api/deprecations.html)."
@@ -151,7 +151,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "require('node:module').builtinModules"
@@ -159,10 +159,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

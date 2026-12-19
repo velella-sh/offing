@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -59,7 +60,8 @@ async function fixtureRepository(name: string): Promise<string> {
 }
 
 async function committedRules(): Promise<RegistryV2Rule[]> {
-  return validateRegistryV2(JSON.parse(await readFile("node_modules/@velella/ebb/registry/shell.json", "utf8"))).rules;
+  return validateRegistryV2(parseRegistry(await readFile("node_modules/@velella/ebb/registry/shell.json", "utf8")))
+    .rules;
 }
 
 function expected(rule: RegistryV2Rule, path: string, line: number, summary: string): DetectorFinding {

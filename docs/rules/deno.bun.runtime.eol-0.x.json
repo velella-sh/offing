@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "deno.bun.runtime.eol-0.x",
   "ecosystem": "deno",
-  "purl": "pkg:generic/bun",
+  "purl": "pkg:github/oven-sh/bun",
   "affectedVersions": "vers:semver/>=0.1.0|<1.0.0",
   "event": "end-of-life",
   "severity": "high",

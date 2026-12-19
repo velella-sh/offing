@@ -17,7 +17,7 @@ json_twin: "/rules/python.symbol.glob.glob0.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.13 deprecates glob.glob0 and glob.glob1.
@@ -29,7 +29,7 @@ Python 3.13 deprecates glob.glob0 and glob.glob1.
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.13` |
 | Date from the source | 2024-10-07 |
 | Replacement | glob.glob() with a path-like root_dir |
@@ -116,7 +116,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Glob.glob0 and glob.glob1 are deprecated",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: What's New in Python 3.13 (https://docs.python.org/3/whatsnew/3.13.html)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "glob.glob() with a path-like root_dir"
@@ -165,10 +165,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

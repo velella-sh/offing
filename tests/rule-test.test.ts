@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -126,7 +127,7 @@ test("an unknown rule is a clear error", async () => {
 
 test("the command exits 0 on a pass, 1 on a failure, and 2 on an unknown rule", async () => {
   const rule = (
-    JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
+    parseRegistry(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
       rules: Array<{ id: string }>;
     }
   ).rules.find((candidate) => candidate.id === requestRule);

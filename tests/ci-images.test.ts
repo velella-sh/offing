@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -52,7 +53,7 @@ function expected(rule: RegistryV2Rule, path: string, line: number, summary: str
 
 test("ci-images passes detector conformance on every fixture", async () => {
   const rules = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
   ).rules;
   const ubuntu2004 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.ubuntu-20.04")!;
   const windows2019 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.windows-2019")!;
@@ -160,7 +161,7 @@ test("Azure vmImage matching is case-insensitive and rejects suffixes", async ()
 
 test("GitLab and CircleCI references stay unclassified while retired Azure labels are findings", async () => {
   const rules = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
   ).rules;
   const ubuntu2004 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.ubuntu-20.04")!;
   const windows2019 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.windows-2019")!;
@@ -183,7 +184,7 @@ test("GitLab and CircleCI references stay unclassified while retired Azure label
 
 test("every curated ci-images rule has migration guidance with real verification commands", async () => {
   const rules = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
   ).rules;
   assert.equal(rules.length, 5);
   for (const rule of rules) {

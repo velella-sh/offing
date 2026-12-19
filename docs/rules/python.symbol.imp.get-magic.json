@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "python.symbol.imp.get-magic",
   "ecosystem": "python",
-  "purl": "pkg:generic/python",
+  "purl": "pkg:github/python/cpython",
   "affectedVersions": "vers:pypi/>=3.12",
   "event": "removed",
   "severity": "high",

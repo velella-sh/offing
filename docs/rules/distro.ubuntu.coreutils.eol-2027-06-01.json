@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.ubuntu.coreutils.eol-2027-06-01",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/ubuntu/coreutils",
+  "affectedVersions": "vers:deb/8.32-4ubuntu2|8.32-4ubuntu3|8.32-4.1ubuntu1|8.32-4.1ubuntu1.1|8.32-4.1ubuntu1.2|8.32-4.1ubuntu1.3|8.32-4.1ubuntu1.4",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "coreutils packages for Ubuntu 22.04 end of life on 2027-06-01",
+  "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. This rule covers 7 coreutils package versions recorded for that release.",
+  "deadline": "2027-06-01",
+  "sources": [
+    {
+      "title": "distro-info-data Ubuntu releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/24771d1b57582971a344571b09f29ecef1a43e18806307b49213c4b2456b6306-4d885d8ebe21b26874eb20b54e484f4a0842f5537233952a151ba5300b560358",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu coreutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/4c43427b79fad5bb7ef41e8ab0f7d6d4ed11fed02aa82e8666c0c9d7c608e16b-ad2affd4adb6d60c4aa861d8879797a5ec891b457fc0a8b3b13c47ba3b72f979",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu coreutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/bb64ad031c418e425236452249194e13a3f8be3807bda5377f7b6505552bb894-b3f222ba63aa11037e8ffbae3615ecca7a4ef2f4d5d431d20a38d98a0eac8c61",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu coreutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/fa19d67e706f79d5b2ac7f214100a6ff7c60b9b585c1126d7880cd236d45e180-a914e760244e3b8022b91a69166d193153844726b9202f5d714ac64cae85f3cb",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@20"
+  }
+}

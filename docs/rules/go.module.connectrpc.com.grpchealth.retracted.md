@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.connectrpc.com.grpchealth.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.connectrpc.com.grpchealth.retracted.html"
 image: "/assets/og/go.module.connectrpc.com.grpchealth.retracted.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/go.module.connectrpc.com.grpchealth.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.1.1: module cache poisoned, use v1.1.2.
 | Affected versions | `vers:golang/v1.1.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
-| Review due | 2027-06-07 (180 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@17, drafted by the `go-2` importer |
+| Review due | 2027-06-14 (180 days after the last review) |
 | Rule ID | `go.module.connectrpc.com.grpchealth.retracted` |
 
 ## Sources
 
-- [connectrpc.com/grpchealth v1.5.0 go.mod](https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod) (accessed 2026-12-09)
+- [connectrpc.com/grpchealth v1.5.0 go.mod](https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "connectrpc.com/grpchealth versions retracted by its author — dates, impact, migration",
       "description": "v1.1.1: module cache poisoned, use v1.1.2.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "go",

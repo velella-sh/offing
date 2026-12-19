@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0.html"
 image: "/assets/og/dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 24 listed stable version(s) of dd-trace as deprecated (reasons: Lega
 | Date from the source | The source gives no day |
 | Replacement | dd-trace |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0` |
 
 ## Sources
 
-- [dd-trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/dd-trace/page/1.20.0/2.26.0.json) (accessed 2026-12-09)
+- [dd-trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/dd-trace/page/1.20.0/2.26.0.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "dd-trace is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 24 listed stable version(s) of dd-trace as deprecated (reasons: Legacy). The publisher's message: \"This major version of the package is no longer receiving updates.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",

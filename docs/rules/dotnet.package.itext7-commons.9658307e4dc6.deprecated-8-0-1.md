@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1.html"
 image: "/assets/og/dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 8 listed stable version(s) of itext7.commons as deprecated (reasons:
 | Date from the source | The source gives no day |
 | Replacement | itext.commons |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1` |
 
 ## Sources
 
-- [itext7.commons NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/itext7.commons/index.json) (accessed 2026-12-09)
+- [itext7.commons NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/itext7.commons/index.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "itext7.commons is deprecated on NuGet (>=8.0.1|\u003c=9.2.0) — dates, impact, migration",
       "description": "NuGet marks 8 listed stable version(s) of itext7.commons as deprecated (reasons: Other). The publisher's message: \"We have renamed the package itext7.commons to itext.commons\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",

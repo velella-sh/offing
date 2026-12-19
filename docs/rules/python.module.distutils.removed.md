@@ -17,7 +17,7 @@ json_twin: "/rules/python.module.distutils.removed.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.12 removed distutils (PEP 632), so importing it raises ModuleNotFoundError; use setuptools or another build backend.
@@ -29,7 +29,7 @@ Python 3.12 removed distutils (PEP 632), so importing it raises ModuleNotFoundEr
 | Status | Removed |
 | Severity | high |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.12` |
 | Date from the source | 2023-10-02 |
 | Replacement | setuptools |
@@ -116,7 +116,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "The distutils module was removed in Python 3.12",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Removed as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: PEP 632 — Deprecate distutils module (https://peps.python.org/pep-0632/)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "setuptools"
@@ -165,10 +165,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

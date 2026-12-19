@@ -1,3 +1,4 @@
+import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -49,7 +50,7 @@ async function project(): Promise<string> {
 /** A cache with one old, "verified" bundle, pinned so that it is used whatever its age. */
 async function pinOldData(createdAt: string): Promise<string> {
   const root = await scratch("registry");
-  await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await copyRegistry(root);
   await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt, minimumEbbVersion: VERSION });

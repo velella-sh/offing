@@ -17,7 +17,7 @@ json_twin: "/rules/python.symbol.sysconfig.expand-makefile-vars.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.14 deprecates sysconfig.expand_makefile_vars, to be removed in Python 3.16.
@@ -29,7 +29,7 @@ Python 3.14 deprecates sysconfig.expand_makefile_vars, to be removed in Python 3
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.14` |
 | Date from the source | 2025-10-07 |
 | Replacement | the vars argument of sysconfig.get_paths() |
@@ -116,7 +116,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Sysconfig.expand_makefile_vars is deprecated",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2025-10-07. Affected versions: vers:pypi/>=3.14. Source: Python deprecations: pending removal in 3.16 (https://docs.python.org/3/deprecations/pending-removal-in-3.16.html)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "the vars argument of sysconfig.get_paths()"
@@ -165,10 +165,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

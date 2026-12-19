@@ -17,7 +17,7 @@ json_twin: "/rules/python.symbol.pkgutil.find-loader.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.12 deprecates pkgutil.find_loader() and pkgutil.get_loader(), to be removed in Python 3.14.
@@ -29,7 +29,7 @@ Python 3.12 deprecates pkgutil.find_loader() and pkgutil.get_loader(), to be rem
 | Status | Deprecated |
 | Severity | medium |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.12` |
 | Date from the source | 2023-10-02 |
 | Replacement | importlib.util.find_spec() |
@@ -116,7 +116,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "pkgutil.find_loader and get_loader are deprecated",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2023-10-02. Affected versions: vers:pypi/>=3.12. Source: What's New in Python 3.12 (https://docs.python.org/3/whatsnew/3.12.html)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "importlib.util.find_spec()"
@@ -165,10 +165,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

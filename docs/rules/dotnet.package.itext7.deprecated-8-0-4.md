@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.itext7.deprecated-8-0-4.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.itext7.deprecated-8-0-4.html"
 image: "/assets/og/dotnet.package.itext7.deprecated-8-0-4.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.itext7.deprecated-8-0-4.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 5 listed stable version(s) of itext7 as deprecated (reasons: Other).
 | Date from the source | The source gives no day |
 | Replacement | itext |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.itext7.deprecated-8-0-4` |
 
 ## Sources
 
-- [itext7 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/itext7/index.json) (accessed 2026-12-09)
+- [itext7 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/itext7/index.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -81,7 +81,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "itext7 is deprecated on NuGet (>=8.0.4|\u003c=9.2.0) — dates, impact, migration",
       "description": "NuGet marks 5 listed stable version(s) of itext7 as deprecated (reasons: Other). The publisher's message: \"We have renamed the package itext7 to itext\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

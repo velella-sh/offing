@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "shell.powershell.end-of-life-7.2",
   "ecosystem": "shell",
-  "purl": "pkg:generic/powershell",
+  "purl": "pkg:github/powershell/powershell",
   "affectedVersions": "vers:semver/>=7.2.0|<7.3.0",
   "event": "end-of-life",
   "severity": "high",

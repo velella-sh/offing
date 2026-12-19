@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "rust.toolchain.end-of-support-1.100.0",
   "ecosystem": "rust",
-  "purl": "pkg:generic/rust",
+  "purl": "pkg:github/rust-lang/rust",
   "affectedVersions": "vers:semver/1.100.0",
   "event": "end-of-support",
   "severity": "medium",

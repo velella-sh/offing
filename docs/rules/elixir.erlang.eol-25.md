@@ -17,7 +17,7 @@ json_twin: "/rules/elixir.erlang.eol-25.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/erlang
+offing check pkg:github/erlang/otp
 ```
 
 Erlang/OTP supports the last three major releases with security updates. OTP 25 left that window when OTP 28 shipped on 2025-05-21, so the release no longer receives security updates from the Erlang/OTP project.
@@ -29,7 +29,7 @@ Erlang/OTP supports the last three major releases with security updates. OTP 25 
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `elixir` |
-| Component | `pkg:generic/erlang` |
+| Component | `pkg:github/erlang/otp` |
 | Affected versions | `vers:semver/>=25.0.0\|<26.0.0` |
 | Date from the source | 2025-05-21 |
 | Replacement | Erlang/OTP 27 or later |
@@ -106,7 +106,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Erlang/OTP 25 no longer receives security updates",
-        "identifier": "pkg:generic/erlang"
+        "identifier": "pkg:github/erlang/otp"
       },
       "citation": [
         {
@@ -139,7 +139,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/erlang?",
+          "name": "What is the lifecycle status of pkg:github/erlang/otp?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2025-05-21. Affected versions: vers:semver/>=25.0.0|\u003c26.0.0. Source: Erlang/OTP security policy (https://github.com/erlang/otp/security/policy)."
@@ -147,7 +147,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/erlang?",
+          "name": "What replaces pkg:github/erlang/otp?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Erlang/OTP 27 or later"
@@ -155,10 +155,10 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/erlang?",
+          "name": "How do I check pkg:github/erlang/otp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/erlang."
+            "text": "Run offing check pkg:github/erlang/otp."
           }
         }
       ]

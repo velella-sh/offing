@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.redhat.gzip.eos-2029-05-31",
+  "ecosystem": "distro",
+  "purl": "pkg:rpm/redhat/gzip",
+  "affectedVersions": "vers:rpm/1.9-10.el8_1|1.9-10.el8_2|1.9-13.el8_4|1.9-13.el8_5|1.9-15.el8_10",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "gzip packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+  "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. This rule covers 5 gzip package versions recorded for that release.",
+  "deadline": "2029-05-31",
+  "sources": [
+    {
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Red Hat Enterprise Linux gzip package records",
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=gzip&per_page=1000&page=1",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/2b0ab6dd64d5aa553fc8ff569a852c63a96b5b21968ba6ccb50d914305c70a46-1689274f931e4503403e37833f308fb5bbea4e078939154983d68737c8787f39",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@17"
+  }
+}

@@ -17,7 +17,7 @@ json_twin: "/rules/elixir.runtime.eol-1.14.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/elixir
+offing check pkg:github/elixir-lang/elixir
 ```
 
 Elixir's security policy provides security patches only for the five most recent minor branches. Elixir 1.14 left that window when Elixir 1.19 shipped on 2025-10-16, so the branch no longer receives security patches from the Elixir project.
@@ -29,7 +29,7 @@ Elixir's security policy provides security patches only for the five most recent
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `elixir` |
-| Component | `pkg:generic/elixir` |
+| Component | `pkg:github/elixir-lang/elixir` |
 | Affected versions | `vers:semver/>=1.14.0\|<1.15.0` |
 | Date from the source | 2025-10-16 |
 | Replacement | Elixir 1.16 or later |
@@ -105,7 +105,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Elixir 1.14 no longer receives security updates",
-        "identifier": "pkg:generic/elixir"
+        "identifier": "pkg:github/elixir-lang/elixir"
       },
       "citation": [
         {
@@ -133,7 +133,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/elixir?",
+          "name": "What is the lifecycle status of pkg:github/elixir-lang/elixir?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2025-10-16. Affected versions: vers:semver/>=1.14.0|\u003c1.15.0. Source: Elixir security policy (https://github.com/elixir-lang/elixir/security/policy)."
@@ -141,7 +141,7 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/elixir?",
+          "name": "What replaces pkg:github/elixir-lang/elixir?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Elixir 1.16 or later"
@@ -149,10 +149,10 @@ This page is generated from [`registry/elixir.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/elixir?",
+          "name": "How do I check pkg:github/elixir-lang/elixir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/elixir."
+            "text": "Run offing check pkg:github/elixir-lang/elixir."
           }
         }
       ]

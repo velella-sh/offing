@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "nodejs.runtime.eol-27",
   "ecosystem": "nodejs",
-  "purl": "pkg:generic/nodejs",
+  "purl": "pkg:github/nodejs/node",
   "affectedVersions": "vers:semver/>=27.0.0|<28.0.0",
   "event": "scheduled-end-of-life",
   "severity": "low",

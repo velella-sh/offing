@@ -17,7 +17,7 @@ json_twin: "/rules/kubernetes.release.1.28-and-older.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/kubernetes
+offing check pkg:github/kubernetes/kubernetes
 ```
 
 Every Kubernetes minor before 1.29 has passed its published end-of-life date; the release history page archives these lines, and the kubernetes-2 importer drafts only the five newest ended ones, so this reviewed rule covers the rest. Managed providers retire minors on their own calendars; the EKS, GKE, and AKS rules cover those schedules.
@@ -29,7 +29,7 @@ Every Kubernetes minor before 1.29 has passed its published end-of-life date; th
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `kubernetes` |
-| Component | `pkg:generic/kubernetes` |
+| Component | `pkg:github/kubernetes/kubernetes` |
 | Affected versions | `vers:semver/<1.29.0` |
 | Date from the source | 2024-10-22 |
 | Replacement | Kubernetes 1.34 or later |
@@ -115,7 +115,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "about": {
         "@type": "Thing",
         "name": "Kubernetes 1.28 and older are end-of-life",
-        "identifier": "pkg:generic/kubernetes"
+        "identifier": "pkg:github/kubernetes/kubernetes"
       },
       "citation": [
         {
@@ -138,7 +138,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/kubernetes?",
+          "name": "What is the lifecycle status of pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2024-10-22. Affected versions: vers:semver/\u003c1.29.0. Source: Kubernetes release history (https://kubernetes.io/releases/)."
@@ -146,7 +146,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/kubernetes?",
+          "name": "What replaces pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kubernetes 1.34 or later"
@@ -154,10 +154,10 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/kubernetes?",
+          "name": "How do I check pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/kubernetes."
+            "text": "Run offing check pkg:github/kubernetes/kubernetes."
           }
         }
       ]

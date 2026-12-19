@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated.html"
 image: "/assets/og/dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 14 listed stable version(s) of FluentValidation.ValidatorAttribute a
 | Affected versions | `vers:nuget/>=8.0.0\|<=8.6.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated` |
 
 ## Sources
 
-- [FluentValidation.ValidatorAttribute NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.validatorattribute/index.json) (accessed 2026-12-09)
+- [FluentValidation.ValidatorAttribute NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.validatorattribute/index.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "FluentValidation.ValidatorAttribute is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 14 listed stable version(s) of FluentValidation.ValidatorAttribute as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",

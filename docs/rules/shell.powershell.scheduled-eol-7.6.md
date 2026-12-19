@@ -17,7 +17,7 @@ json_twin: "/rules/shell.powershell.scheduled-eol-7.6.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/powershell
+offing check pkg:github/powershell/powershell
 ```
 
 Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.
@@ -29,7 +29,7 @@ Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is suppo
 | Status | Scheduled end of life |
 | Severity | low |
 | Ecosystem | `shell` |
-| Component | `pkg:generic/powershell` |
+| Component | `pkg:github/powershell/powershell` |
 | Affected versions | `vers:semver/>=7.6.0\|<7.7.0-0` |
 | Date from the source | 2028-11-14 |
 | Replacement | A newer supported PowerShell release when available |
@@ -99,7 +99,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
       "about": {
         "@type": "Thing",
         "name": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
-        "identifier": "pkg:generic/powershell"
+        "identifier": "pkg:github/powershell/powershell"
       },
       "citation": [
         {
@@ -127,7 +127,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/powershell?",
+          "name": "What is the lifecycle status of pkg:github/powershell/powershell?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Scheduled end of life as of 2028-11-14. Affected versions: vers:semver/>=7.6.0|\u003c7.7.0-0. Source: PowerShell support lifecycle (https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle)."
@@ -135,7 +135,7 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/powershell?",
+          "name": "What replaces pkg:github/powershell/powershell?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "A newer supported PowerShell release when available"
@@ -143,10 +143,10 @@ This page is generated from [`registry/shell.json`](https://github.com/velella-s
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/powershell?",
+          "name": "How do I check pkg:github/powershell/powershell?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/powershell."
+            "text": "Run offing check pkg:github/powershell/powershell."
           }
         }
       ]

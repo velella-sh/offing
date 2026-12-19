@@ -17,7 +17,7 @@ json_twin: "/rules/rust.toolchain.end-of-support-1.100.0.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/rust
+offing check pkg:github/rust-lang/rust
 ```
 
 The Rust project only provides support and security updates for the most recent stable release. Rust 1.100.1 was published on 2026-11-27, superseding 1.100.0.
@@ -29,7 +29,7 @@ The Rust project only provides support and security updates for the most recent 
 | Status | End of support |
 | Severity | medium |
 | Ecosystem | `rust` |
-| Component | `pkg:generic/rust` |
+| Component | `pkg:github/rust-lang/rust` |
 | Affected versions | `vers:semver/1.100.0` |
 | Date from the source | 2026-11-27 |
 | Replacement | Rust 1.100.1 or later |
@@ -71,6 +71,7 @@ The `rust` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 ### Same ecosystem
 
 - [adler is unmaintained](rust.crate.adler.unmaintained.html)
+- [aes-ctr is unmaintained](rust.crate.aes-ctr.unmaintained.html)
 - [ansi_term is no longer maintained](rust.crate.ansi-term.unmaintained.html)
 - [atty is no longer maintained](rust.crate.atty.unmaintained.html)
 - [failure is no longer maintained](rust.crate.failure.unmaintained.html)
@@ -104,7 +105,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Rust 1.100.0 is no longer supported",
-        "identifier": "pkg:generic/rust"
+        "identifier": "pkg:github/rust-lang/rust"
       },
       "citation": [
         {
@@ -132,7 +133,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/rust?",
+          "name": "What is the lifecycle status of pkg:github/rust-lang/rust?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of support as of 2026-11-27. Affected versions: vers:semver/1.100.0. Source: Rust security policy (https://www.rust-lang.org/policies/security)."
@@ -140,7 +141,7 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/rust?",
+          "name": "What replaces pkg:github/rust-lang/rust?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Rust 1.100.1 or later"
@@ -148,10 +149,10 @@ This page is generated from [`registry/rust.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/rust?",
+          "name": "How do I check pkg:github/rust-lang/rust?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/rust."
+            "text": "Run offing check pkg:github/rust-lang/rust."
           }
         }
       ]

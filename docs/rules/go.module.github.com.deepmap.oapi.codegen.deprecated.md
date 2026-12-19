@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.deepmap.oapi.codegen.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.deepmap.oapi.codegen.deprecated.html"
 image: "/assets/og/go.module.github.com.deepmap.oapi.codegen.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/go.module.github.com.deepmap.oapi.codegen.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ The latest github.com/deepmap/oapi-codegen module declares: "use github.com/deep
 | Date from the source | The source gives no day |
 | Replacement | github.com/oapi-codegen/oapi-codegen/v2 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
-| Review due | 2027-06-07 (180 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `go-2` importer |
+| Review due | 2027-06-17 (180 days after the last review) |
 | Rule ID | `go.module.github.com.deepmap.oapi.codegen.deprecated` |
 
 ## Sources
 
-- [github.com/deepmap/oapi-codegen v1.16.3 go.mod](https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod) (accessed 2026-12-09)
+- [github.com/deepmap/oapi-codegen v1.16.3 go.mod](https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/deepmap/oapi-codegen is deprecated — dates, impact, migration",
       "description": "The latest github.com/deepmap/oapi-codegen module declares: \"use github.com/deepmap/oapi-codegen/v2 as major version v1 is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "go",

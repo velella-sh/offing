@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.bash.eol-2027-11-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/bash",
+  "affectedVersions": "vers:apk/5.3.3-r1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "bash packages for Alpine Linux 3.23 main end of life on 2027-11-01",
+  "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23 main. This rule covers 1 bash package version recorded for that release.",
+  "deadline": "2027-11-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux bash package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/bash/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/07a1147ddea71710f8fdb68a2ad1fc171d245c80c8f239b9127642e8cef4265b-12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux bash package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/bash/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/8d43bafac222256a4d6d99fac90c9beb0747b27dc68b2816198bfc860d2ac2bb-4dbeb2dcbde454870383a81c79d04a63aed951bc9ec7c3ecdc7e9f251d7a55bb",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux bash package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/bash/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/b2eed57feebf48189bb97bdaca9c2468a724ab755dc8f80d49db1cef00b50acb-a6561f0900b22cb7892010e44ee419a312fea3633d01174bc9b984bc50ca04d4",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux bash package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/bash/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ad56b5c09a0744b4dceaa6af6e7de4e825d5de68d2dc1f972aa2af9a003e8971-f07a20e4f88013cd47547a6340fc429c2d0c903c580b13d854dee5ed2f550ff2",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux bash package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/bash/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/723331ea58d637bb5edb88b50f17da1478dae5a60a86bcc7cc8507e2e6511ee7-f07a20e4f88013cd47547a6340fc429c2d0c903c580b13d854dee5ed2f550ff2",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

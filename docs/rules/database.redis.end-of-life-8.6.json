@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "database.redis.end-of-life-8.6",
   "ecosystem": "database",
-  "purl": "pkg:generic/redis",
+  "purl": "pkg:github/redis/redis",
   "affectedVersions": "vers:semver/>=8.6.0|<8.7.0",
   "event": "end-of-life",
   "severity": "high",

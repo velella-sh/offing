@@ -12,14 +12,14 @@
     {
       "title": "connectrpc.com/grpchealth v1.5.0 go.mod",
       "url": "https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod",
-      "accessedAt": "2026-12-09",
-      "archiveUrl": "https://raw.githubusercontent.com/connectrpc/grpchealth-go/371aedad91aa7575d1d48e0e1439fb241be90b70/go.mod",
-      "archivedAt": "2026-04-20"
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/cc5ba36c901ddceb1b5e99cb377b1375f00a3d58e180e341d01ab99c10a6d05b",
+      "archivedAt": "2026-12-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@17"
   }
 }

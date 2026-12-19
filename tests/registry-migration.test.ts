@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -21,7 +22,7 @@ test("curated migration guidance is retained and valid in the bundled data", asy
     const legacy = new Set(
       (await legacyRegistry(ecosystem)).rules.filter((rule) => rule.migration).map(({ id }) => id),
     );
-    const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb", registryPath), "utf8")) as {
+    const registry = parseRegistry(await readFile(resolve("node_modules/@velella/ebb", registryPath), "utf8")) as {
       rules: unknown[];
     };
 

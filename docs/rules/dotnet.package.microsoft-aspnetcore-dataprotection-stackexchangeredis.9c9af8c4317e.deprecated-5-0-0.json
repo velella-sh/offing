@@ -12,21 +12,21 @@
     {
       "title": "Microsoft.AspNetCore.DataProtection.StackExchangeRedis NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.dataprotection.stackexchangeredis/page/2.2.0-preview3-35497/5.0.1.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-18",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.dataprotection.stackexchangeredis.json"
     },
     {
       "title": "Microsoft.AspNetCore.DataProtection.StackExchangeRedis NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.dataprotection.stackexchangeredis/page/5.0.2/7.0.0-preview.4.22251.1.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-18",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.dataprotection.stackexchangeredis.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-18",
+    "reviewer": "ebb-gates@20"
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "scala.sbt.eol-0.13",
   "ecosystem": "scala",
-  "purl": "pkg:generic/sbt",
+  "purl": "pkg:github/sbt/sbt",
   "affectedVersions": "vers:semver/>=0.13.0|<1.0.0",
   "event": "end-of-life",
   "severity": "high",

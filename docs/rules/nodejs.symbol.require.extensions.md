@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.require.extensions.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js deprecates require.extensions (DEP0039: documentation-only since v0.10.6).
@@ -29,7 +29,7 @@ Node.js deprecates require.extensions (DEP0039: documentation-only since v0.10.6
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=0.10.6` |
 | Date from the source | 2013-05-14 |
 | Evidence last seen | 2026-10-21 |
@@ -114,7 +114,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Require.extensions is deprecated",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -142,7 +142,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2013-05-14. Affected versions: vers:semver/>=0.10.6. Source: Node.js deprecations: DEP0039 (https://nodejs.org/api/deprecations.html)."
@@ -150,10 +150,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.util.extend.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js deprecates util._extend() (DEP0060): documentation-only since v6.0.0, runtime warning since v22.0.0.
@@ -29,7 +29,7 @@ Node.js deprecates util._extend() (DEP0060): documentation-only since v6.0.0, ru
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=6.0.0` |
 | Date from the source | 2016-04-26 |
 | Replacement | Object.assign(target, source) |
@@ -115,7 +115,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "util._extend is deprecated",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -143,7 +143,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2016-04-26. Affected versions: vers:semver/>=6.0.0. Source: Node.js deprecations: DEP0060 util._extend (https://nodejs.org/api/deprecations.html)."
@@ -151,7 +151,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Object.assign(target, source)"
@@ -159,10 +159,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

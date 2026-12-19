@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-18"
+last_modified_at: "2026-12-18"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0.json"
 ---
 
@@ -33,14 +33,14 @@ NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.Authentication.C
 | Affected versions | `vers:nuget/>=5.0.0\|<=5.0.17` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-18 by ebb-gates@20, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-18 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-authentication-certificate.38ef1654fa78.deprecated-5-0-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.Authentication.Certificate NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/3.0.0-preview6.19307.2/5.0.9.json) (accessed 2026-12-09)
-- [Microsoft.AspNetCore.Authentication.Certificate NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/5.0.10/7.0.2.json) (accessed 2026-12-09)
+- [Microsoft.AspNetCore.Authentication.Certificate NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/3.0.0-preview6.19307.2/5.0.9.json) (accessed 2026-12-18)
+- [Microsoft.AspNetCore.Authentication.Certificate NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.certificate/page/5.0.10/7.0.2.json) (accessed 2026-12-18)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.AspNetCore.Authentication.Certificate is deprecated on NuGet (>=5.0.0|\u003c=5.0.17) — dates, impact, migration",
       "description": "NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.Authentication.Certificate as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-18",
       "keywords": [
         "deprecated",
         "dotnet",

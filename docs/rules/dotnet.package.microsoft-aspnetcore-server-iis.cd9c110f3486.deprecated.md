@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-server-iis.cd9c110f3486.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-server-iis.cd9c110f3486.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-server-iis.cd9c110f3486.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-18"
+last_modified_at: "2026-12-18"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-server-iis.cd9c110f3486.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Server.IIS as dep
 | Affected versions | `vers:nuget/>=2.2.0\|<=2.2.6` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-18 by ebb-gates@20, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-18 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-server-iis.cd9c110f3486.deprecated` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.Server.IIS NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.server.iis/index.json) (accessed 2026-12-09)
+- [Microsoft.AspNetCore.Server.IIS NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.server.iis/index.json) (accessed 2026-12-18)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.AspNetCore.Server.IIS is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Server.IIS as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-18",
       "keywords": [
         "deprecated",
         "dotnet",

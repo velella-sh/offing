@@ -17,7 +17,7 @@ json_twin: "/rules/deno.runtime.eol-1.x.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/deno
+offing check pkg:github/denoland/deno
 ```
 
 Deno 1.x was superseded by Deno 2.0 (released October 2024). Deno 1.x is end-of-life and no longer receives feature updates or bug fixes.
@@ -29,7 +29,7 @@ Deno 1.x was superseded by Deno 2.0 (released October 2024). Deno 1.x is end-of-
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `deno` |
-| Component | `pkg:generic/deno` |
+| Component | `pkg:github/denoland/deno` |
 | Affected versions | `vers:semver/>=1.0.0\|<2.0.0` |
 | Date from the source | 2024-10-09 |
 | Replacement | Deno 2.0 or later |
@@ -102,7 +102,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Deno 1.x is end-of-life",
-        "identifier": "pkg:generic/deno"
+        "identifier": "pkg:github/denoland/deno"
       },
       "citation": [
         {
@@ -130,7 +130,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/deno?",
+          "name": "What is the lifecycle status of pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2024-10-09. Affected versions: vers:semver/>=1.0.0|\u003c2.0.0. Source: Deno 2.0.0 Release (https://github.com/denoland/deno/releases/tag/v2.0.0)."
@@ -138,7 +138,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/deno?",
+          "name": "What replaces pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deno 2.0 or later"
@@ -146,10 +146,10 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/deno?",
+          "name": "How do I check pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/deno."
+            "text": "Run offing check pkg:github/denoland/deno."
           }
         }
       ]

@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "infrastructure.helm.end-of-active-support-3",
   "ecosystem": "infrastructure",
-  "purl": "pkg:generic/helm",
+  "purl": "pkg:github/helm/helm",
   "affectedVersions": "vers:semver/>=3.0.0|<4.0.0-0",
   "event": "end-of-support",
   "severity": "medium",

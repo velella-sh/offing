@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841.html"
 image: "/assets/og/dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks 4 listed stable version(s) of Mail.dll as deprecated (reasons: Other
 | Date from the source | The source gives no day |
 | Replacement | Mail.dll |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841` |
 
 ## Sources
 
-- [Mail.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/mail.dll/index.json) (accessed 2026-12-09)
+- [Mail.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/mail.dll/index.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -76,7 +76,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Mail.dll is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 4 listed stable version(s) of Mail.dll as deprecated (reasons: Other). The publisher's message: \"Please update to the latest version\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

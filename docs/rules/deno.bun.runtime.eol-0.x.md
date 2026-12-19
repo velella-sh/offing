@@ -17,7 +17,7 @@ json_twin: "/rules/deno.bun.runtime.eol-0.x.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/bun
+offing check pkg:github/oven-sh/bun
 ```
 
 Bun 0.x pre-release versions are obsolete and end-of-life following the Bun 1.0.0 release.
@@ -29,7 +29,7 @@ Bun 0.x pre-release versions are obsolete and end-of-life following the Bun 1.0.
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `deno` |
-| Component | `pkg:generic/bun` |
+| Component | `pkg:github/oven-sh/bun` |
 | Affected versions | `vers:semver/>=0.1.0\|<1.0.0` |
 | Date from the source | 2023-09-08 |
 | Replacement | Bun 1.4.5 or the current stable release |
@@ -102,7 +102,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Bun 0.x pre-release is end-of-life",
-        "identifier": "pkg:generic/bun"
+        "identifier": "pkg:github/oven-sh/bun"
       },
       "citation": [
         {
@@ -130,7 +130,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/bun?",
+          "name": "What is the lifecycle status of pkg:github/oven-sh/bun?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2023-09-08. Affected versions: vers:semver/>=0.1.0|\u003c1.0.0. Source: Bun 1.0.0 Release (https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0)."
@@ -138,7 +138,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/bun?",
+          "name": "What replaces pkg:github/oven-sh/bun?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Bun 1.4.5 or the current stable release"
@@ -146,10 +146,10 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/bun?",
+          "name": "How do I check pkg:github/oven-sh/bun?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/bun."
+            "text": "Run offing check pkg:github/oven-sh/bun."
           }
         }
       ]

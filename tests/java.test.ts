@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
@@ -46,7 +47,7 @@ async function expected(
   severity?: DetectorFinding["severity"],
 ): Promise<DetectorFinding> {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/java.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/java.json", "utf8")),
   );
   const rule = registry.rules.find((item) => item.id === ruleId)!;
   return {
@@ -225,7 +226,7 @@ test("a repository with no JVM files scans to nothing without reading the regist
 
 test("every curated java rule has migration guidance with real verification commands", async () => {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/java.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/java.json", "utf8")),
   );
   for (const rule of await curatedRules(registry.rules, "java")) {
     assert.ok(rule.migration, rule.id);

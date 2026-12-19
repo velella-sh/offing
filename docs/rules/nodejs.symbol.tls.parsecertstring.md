@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.tls.parsecertstring.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js removed tls.parseCertString (DEP0076: documentation-only since v8.6.0, runtime deprecation since v9.0.0, end-of-life since v18.0.0).
@@ -29,7 +29,7 @@ Node.js removed tls.parseCertString (DEP0076: documentation-only since v8.6.0, r
 | Status | Removed |
 | Severity | high |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=18.0.0` |
 | Date from the source | 2022-04-18 |
 | Evidence last seen | 2026-10-21 |
@@ -114,7 +114,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Tls.parseCertString has been removed",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -142,7 +142,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Removed as of 2022-04-18. Affected versions: vers:semver/>=18.0.0. Source: Node.js deprecations: DEP0076 (https://nodejs.org/api/deprecations.html)."
@@ -150,10 +150,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

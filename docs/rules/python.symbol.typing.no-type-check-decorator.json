@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "python.symbol.typing.no-type-check-decorator",
   "ecosystem": "python",
-  "purl": "pkg:generic/python",
+  "purl": "pkg:github/python/cpython",
   "affectedVersions": "vers:pypi/>=3.13",
   "event": "deprecated",
   "severity": "low",

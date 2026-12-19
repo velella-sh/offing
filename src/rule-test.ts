@@ -1,3 +1,4 @@
+import { parseRegistry } from "./parse-registry.js";
 // Runs one lifecycle rule against its positive and negative fixtures, without writing test code.
 //
 //   offing rules test <rule-id>
@@ -101,7 +102,7 @@ async function findRule(root: string, ruleId: string): Promise<FoundRule> {
     const file = join(directory, entry.name);
     let value: unknown;
     try {
-      value = JSON.parse(await readFile(file, "utf8"));
+      value = parseRegistry(await readFile(file, "utf8"));
     } catch {
       continue;
     }

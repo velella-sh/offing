@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -296,7 +297,7 @@ test("php matchers are valid, and an abandoned package finding lists source file
     true,
   );
   const rules = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/php.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/php.json", "utf8")),
   ).rules;
   assert.equal(rules.find((rule) => rule.id === "php.runtime.eol-7.4")!.usage, undefined);
   assert.deepEqual(rules.find((rule) => rule.id === "php.package.swiftmailer.swiftmailer.abandoned")!.usage, [

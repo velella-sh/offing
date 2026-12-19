@@ -12,6 +12,7 @@
 // against the schema and exits 1 when the registry would not produce a well-formed API. The pages site
 // serves docs/, so the output is published at https://velella.sh/offing/api/v1/.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -163,7 +164,7 @@ function idFor(purl: PackageUrl): string {
 export async function loadRegistries(directory = "node_modules/@velella/ebb/registry"): Promise<RegistryV2[]> {
   const registries: RegistryV2[] = [];
   for (const name of (await readdir(directory)).filter((file) => file.endsWith(".json")).sort()) {
-    const value = JSON.parse(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
+    const value = parseRegistry(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
     if (value.schemaVersion === REGISTRY_V2_SCHEMA_VERSION) registries.push(validateRegistryV2(value));
   }
   return registries.sort((left, right) => compare(left.ecosystem, right.ecosystem));

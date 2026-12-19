@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "nodejs.runtime.eol-24",
   "ecosystem": "nodejs",
-  "purl": "pkg:generic/nodejs",
+  "purl": "pkg:github/nodejs/node",
   "affectedVersions": "vers:semver/>=24.0.0|<25.0.0",
   "event": "scheduled-end-of-life",
   "severity": "low",
@@ -30,7 +30,7 @@
   "provenance": {
     "observedAt": "2026-11-15",
     "reviewedAt": "2026-12-13",
-    "reviewer": "ebb-gates@15"
+    "reviewer": "ebb-gates@16"
   },
   "migration": {
     "constraints": [

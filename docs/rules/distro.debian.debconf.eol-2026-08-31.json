@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.debian.debconf.eol-2026-08-31",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/debian/debconf",
+  "affectedVersions": "vers:deb/1.5.77",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "debconf packages for Debian 11 end of life on 2026-08-31",
+  "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 debconf package version recorded for that release.",
+  "deadline": "2026-08-31",
+  "sources": [
+    {
+      "title": "distro-info-data Debian releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Debian debconf package records",
+      "url": "https://sources.debian.org/api/src/debconf/",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/ff252439eda35b1601baa7a87f0f1df7414fb40b2cf26d6bbe761d5b3614501c-3f650c4b05c88878467eaf17c42876cacdfa8176bdab3a114839c680f773993b",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@19"
+  }
+}

@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -38,7 +39,7 @@ async function repository(files: Record<string, string>): Promise<string> {
 }
 
 async function committedRules(): Promise<RegistryV2Rule[]> {
-  return validateRegistryV2(JSON.parse(await readFile("node_modules/@velella/ebb/registry/database.json", "utf8")))
+  return validateRegistryV2(parseRegistry(await readFile("node_modules/@velella/ebb/registry/database.json", "utf8")))
     .rules;
 }
 

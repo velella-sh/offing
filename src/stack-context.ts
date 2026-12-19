@@ -1,3 +1,4 @@
+import { detectorIdentity } from "./runtime-identity.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { parseVersLenient, versionScheme } from "@velella/ebb/vers";
 
@@ -138,7 +139,7 @@ export function stackApiContracts(
   asOf: string,
 ): SourceUsageContract[] {
   return rules.flatMap((rule) => {
-    const runtime = apiRuntime.get(rule.purl);
+    const runtime = apiRuntime.get(detectorIdentity(rule.purl));
     const matchers = rule.usage?.filter(({ kind }) => kind === "symbol") ?? [];
     if (runtime === undefined || matchers.length === 0 || !rule.replacement || rule.provenance.reviewedAt > asOf)
       return [];

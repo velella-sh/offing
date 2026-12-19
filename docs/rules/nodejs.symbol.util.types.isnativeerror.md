@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.util.types.isnativeerror.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js deprecates util.types.isNativeError (DEP0197: documentation-only since v24.2.0).
@@ -29,7 +29,7 @@ Node.js deprecates util.types.isNativeError (DEP0197: documentation-only since v
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=24.2.0` |
 | Date from the source | 2025-06-09 |
 | Replacement | Error.isError() |
@@ -115,7 +115,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Util.types.isNativeError is deprecated",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -143,7 +143,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2025-06-09. Affected versions: vers:semver/>=24.2.0. Source: Node.js deprecations: DEP0197 (https://nodejs.org/api/deprecations.html)."
@@ -151,7 +151,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Error.isError()"
@@ -159,10 +159,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

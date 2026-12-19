@@ -17,7 +17,7 @@ json_twin: "/rules/kubernetes.release.end-of-life-1.31.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/kubernetes
+offing check pkg:github/kubernetes/kubernetes
 ```
 
 The Kubernetes release history lists Kubernetes 1.31 as end-of-life on 2025-11-11; the release no longer receives security updates or bug fixes.
@@ -29,7 +29,7 @@ The Kubernetes release history lists Kubernetes 1.31 as end-of-life on 2025-11-1
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `kubernetes` |
-| Component | `pkg:generic/kubernetes` |
+| Component | `pkg:github/kubernetes/kubernetes` |
 | Affected versions | `vers:semver/>=1.31.0\|<1.32.0` |
 | Date from the source | 2025-11-11 |
 | Replacement | Kubernetes 1.34 or later |
@@ -115,7 +115,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "about": {
         "@type": "Thing",
         "name": "Kubernetes 1.31 is end-of-life",
-        "identifier": "pkg:generic/kubernetes"
+        "identifier": "pkg:github/kubernetes/kubernetes"
       },
       "citation": [
         {
@@ -138,7 +138,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/kubernetes?",
+          "name": "What is the lifecycle status of pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2025-11-11. Affected versions: vers:semver/>=1.31.0|\u003c1.32.0. Source: Kubernetes release history (https://kubernetes.io/releases/)."
@@ -146,7 +146,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/kubernetes?",
+          "name": "What replaces pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kubernetes 1.34 or later"
@@ -154,10 +154,10 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/kubernetes?",
+          "name": "How do I check pkg:github/kubernetes/kubernetes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/kubernetes."
+            "text": "Run offing check pkg:github/kubernetes/kubernetes."
           }
         }
       ]

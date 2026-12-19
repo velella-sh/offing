@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "elixir.erlang.eol-26",
   "ecosystem": "elixir",
-  "purl": "pkg:generic/erlang",
+  "purl": "pkg:github/erlang/otp",
   "affectedVersions": "vers:semver/>=26.0.0|<27.0.0",
   "event": "end-of-life",
   "severity": "high",

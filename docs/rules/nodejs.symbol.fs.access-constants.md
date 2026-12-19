@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.fs.access-constants.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js removed fs.F_OK, fs.R_OK, fs.W_OK and fs.X_OK (DEP0176: documentation-only since v20.8.0, runtime deprecation since v24.0.0, end-of-life since v25.0.0).
@@ -29,7 +29,7 @@ Node.js removed fs.F_OK, fs.R_OK, fs.W_OK and fs.X_OK (DEP0176: documentation-on
 | Status | Removed |
 | Severity | high |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=25.0.0` |
 | Date from the source | 2025-10-15 |
 | Replacement | fs.constants or fs.promises.constants |
@@ -115,7 +115,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Fs.F_OK, fs.R_OK, fs.W_OK and fs.X_OK have been removed",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -143,7 +143,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Removed as of 2025-10-15. Affected versions: vers:semver/>=25.0.0. Source: Node.js deprecations: DEP0176 (https://nodejs.org/api/deprecations.html)."
@@ -151,7 +151,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "fs.constants or fs.promises.constants"
@@ -159,10 +159,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

@@ -17,7 +17,7 @@ json_twin: "/rules/database.redis.end-of-life-5.0.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/redis
+offing check pkg:github/redis/redis
 ```
 
 Redis 5.0 reached end of life on 2022-04-27 and no longer receives fixes from the vendor.
@@ -29,7 +29,7 @@ Redis 5.0 reached end of life on 2022-04-27 and no longer receives fixes from th
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `database` |
-| Component | `pkg:generic/redis` |
+| Component | `pkg:github/redis/redis` |
 | Affected versions | `vers:semver/>=5.0.0\|<5.1.0` |
 | Date from the source | 2022-04-27 |
 | Evidence last seen | 2026-11-10 |
@@ -122,7 +122,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "about": {
         "@type": "Thing",
         "name": "Redis 5.0 is end-of-life",
-        "identifier": "pkg:generic/redis"
+        "identifier": "pkg:github/redis/redis"
       },
       "citation": [
         {
@@ -155,7 +155,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/redis?",
+          "name": "What is the lifecycle status of pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2022-04-27. Affected versions: vers:semver/>=5.0.0|\u003c5.1.0. Source: Redis support policy (vendor) (https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/)."
@@ -163,10 +163,10 @@ This page is generated from [`registry/database.json`](https://github.com/velell
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/redis?",
+          "name": "How do I check pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/redis."
+            "text": "Run offing check pkg:github/redis/redis."
           }
         }
       ]

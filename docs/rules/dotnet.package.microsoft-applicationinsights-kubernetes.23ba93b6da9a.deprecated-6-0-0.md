@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0.html"
 image: "/assets/og/dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of Microsoft.ApplicationInsights.Kubernet
 | Affected versions | `vers:nuget/>=6.0.0\|<=6.1.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0` |
 
 ## Sources
 
-- [Microsoft.ApplicationInsights.Kubernetes NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.kubernetes/index.json) (accessed 2026-12-09)
+- [Microsoft.ApplicationInsights.Kubernetes NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.kubernetes/index.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -82,7 +82,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.ApplicationInsights.Kubernetes is deprecated on NuGet (>=6.0.0|\u003c=6.1.0) — dates, impact, migration",
       "description": "NuGet marks 2 listed stable version(s) of Microsoft.ApplicationInsights.Kubernetes as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

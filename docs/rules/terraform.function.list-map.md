@@ -17,7 +17,7 @@ json_twin: "/rules/terraform.function.list-map.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/terraform
+offing check pkg:github/hashicorp/terraform
 ```
 
 Terraform v0.12 replaced the list() and map() functions with first-class [ ... ] and { ... } syntax, and the v0.15 upgrade guide states that the deprecated functions were removed in v0.15. Replace list(a, b) with tolist([a, b]) and map(k, v) with tomap({ k = v }); because Terraform can usually infer the type from context, the bare [ ... ] and { ... } forms often work without the conversion. The list(string) and map(string) type constraints are different and remain valid.
@@ -29,7 +29,7 @@ Terraform v0.12 replaced the list() and map() functions with first-class [ ... ]
 | Status | Removed |
 | Severity | high |
 | Ecosystem | `terraform` |
-| Component | `pkg:generic/terraform` |
+| Component | `pkg:github/hashicorp/terraform` |
 | Affected versions | `vers:semver/>=0.15.0` |
 | Date from the source | 2021-04-14 |
 | Replacement | tolist([ ... ]) for list(), tomap({ ... }) for map() |
@@ -106,7 +106,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "about": {
         "@type": "Thing",
         "name": "The list() and map() functions were removed in Terraform 0.15",
-        "identifier": "pkg:generic/terraform"
+        "identifier": "pkg:github/hashicorp/terraform"
       },
       "citation": [
         {
@@ -144,7 +144,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/terraform?",
+          "name": "What is the lifecycle status of pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Removed as of 2021-04-14. Affected versions: vers:semver/>=0.15.0. Source: Terraform 0.15 upgrade guide: legacy configuration language features (https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15)."
@@ -152,7 +152,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/terraform?",
+          "name": "What replaces pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "tolist([ ... ]) for list(), tomap({ ... }) for map()"
@@ -160,10 +160,10 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/terraform?",
+          "name": "How do I check pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/terraform."
+            "text": "Run offing check pkg:github/hashicorp/terraform."
           }
         }
       ]

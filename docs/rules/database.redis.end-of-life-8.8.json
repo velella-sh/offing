@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "database.redis.end-of-life-8.8",
   "ecosystem": "database",
-  "purl": "pkg:generic/redis",
+  "purl": "pkg:github/redis/redis",
   "affectedVersions": "vers:semver/>=8.8.0|<8.9.0",
   "event": "scheduled-end-of-life",
   "severity": "low",
@@ -21,6 +21,6 @@
   "provenance": {
     "observedAt": "2026-12-05",
     "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewer": "ebb-gates@16"
   }
 }

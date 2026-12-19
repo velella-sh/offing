@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "ruby.runtime.eol-3.2",
   "ecosystem": "ruby",
-  "purl": "pkg:generic/ruby",
+  "purl": "pkg:github/ruby/ruby",
   "affectedVersions": "vers:gem/>=3.2.0|<3.3.0",
   "event": "end-of-life",
   "severity": "high",
@@ -22,7 +22,7 @@
   "provenance": {
     "observedAt": "2026-10-18",
     "reviewedAt": "2026-12-12",
-    "reviewer": "ebb-gates@12"
+    "reviewer": "ebb-gates@16"
   },
   "migration": {
     "constraints": [

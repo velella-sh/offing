@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,7 +12,7 @@ const root = join(import.meta.dirname, "..", "..");
 const prefix = "nodejs.symbol.";
 
 async function symbolRules(): Promise<(RegistryV2Rule & { usage: SymbolUsageMatcher[] })[]> {
-  const registry = JSON.parse(
+  const registry = parseRegistry(
     await readFile(join(root, "node_modules/@velella/ebb/registry", "nodejs.json"), "utf8"),
   ) as {
     rules: (RegistryV2Rule & { usage?: SymbolUsageMatcher[] })[];

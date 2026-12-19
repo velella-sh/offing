@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -29,7 +30,7 @@ test("every bundled v2 registry validates", async () => {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
     const { name } = entry;
-    const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry", name), "utf8")) as {
+    const registry = parseRegistry(await readFile(resolve("node_modules/@velella/ebb/registry", name), "utf8")) as {
       schemaVersion?: string;
     };
     if (registry.schemaVersion !== "ebb.registry.v2") continue;

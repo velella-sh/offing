@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "ruby.runtime.eol-1.9.3",
   "ecosystem": "ruby",
-  "purl": "pkg:generic/ruby",
+  "purl": "pkg:github/ruby/ruby",
   "affectedVersions": "vers:gem/>=1.9.3|<2.0.0",
   "event": "end-of-life",
   "severity": "high",

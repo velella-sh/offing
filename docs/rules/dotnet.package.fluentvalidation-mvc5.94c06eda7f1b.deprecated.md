@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated.html"
 image: "/assets/og/dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 42 listed stable version(s) of FluentValidation.MVC5 as deprecated (
 | Affected versions | `vers:nuget/>=5.0.0.1\|<=8.6.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated` |
 
 ## Sources
 
-- [FluentValidation.MVC5 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.mvc5/index.json) (accessed 2026-12-09)
+- [FluentValidation.MVC5 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.mvc5/index.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "FluentValidation.MVC5 is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 42 listed stable version(s) of FluentValidation.MVC5 as deprecated (reasons: Legacy). The publisher's message: \"FluentValidation no longer supports ASP.NET MVC 5\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",

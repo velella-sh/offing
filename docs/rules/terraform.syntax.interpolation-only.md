@@ -17,7 +17,7 @@ json_twin: "/rules/terraform.syntax.interpolation-only.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/terraform
+offing check pkg:github/hashicorp/terraform
 ```
 
 Terraform v0.12.14 deprecated a string whose whole value is one interpolation, such as "${var.name}": the same value is written as the bare expression var.name. Terraform still accepts the quoted form but recommends the bare expression for readability, and terraform fmt repairs simple examples. A string that mixes text with an interpolation, such as "prefix-${var.name}", is not the deprecated form and still needs its quotes.
@@ -29,7 +29,7 @@ Terraform v0.12.14 deprecated a string whose whole value is one interpolation, s
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `terraform` |
-| Component | `pkg:generic/terraform` |
+| Component | `pkg:github/hashicorp/terraform` |
 | Affected versions | `vers:semver/>=0.12.14` |
 | Date from the source | 2019-11-13 |
 | Replacement | The same expression without the surrounding quotes, such as var.name |
@@ -105,7 +105,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "about": {
         "@type": "Thing",
         "name": "Interpolation-only strings are deprecated",
-        "identifier": "pkg:generic/terraform"
+        "identifier": "pkg:github/hashicorp/terraform"
       },
       "citation": [
         {
@@ -138,7 +138,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/terraform?",
+          "name": "What is the lifecycle status of pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2019-11-13. Affected versions: vers:semver/>=0.12.14. Source: hashicorp/terraform release v0.12.14 (https://github.com/hashicorp/terraform/releases/tag/v0.12.14)."
@@ -146,7 +146,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/terraform?",
+          "name": "What replaces pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The same expression without the surrounding quotes, such as var.name"
@@ -154,10 +154,10 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/terraform?",
+          "name": "How do I check pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/terraform."
+            "text": "Run offing check pkg:github/hashicorp/terraform."
           }
         }
       ]

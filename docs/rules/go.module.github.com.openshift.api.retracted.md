@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.github.com.openshift.api.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.github.com.openshift.api.retracted.html"
 image: "/assets/og/go.module.github.com.openshift.api.retracted.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/go.module.github.com.openshift.api.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v3.9.0+incompatible: v3.9.0 is the only tag in openshift/api and it was created 
 | Affected versions | `vers:golang/v0.0.1\|v3.9.0%2Bincompatible` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
-| Review due | 2027-06-07 (180 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `go-2` importer |
+| Review due | 2027-06-17 (180 days after the last review) |
 | Rule ID | `go.module.github.com.openshift.api.retracted` |
 
 ## Sources
 
-- [github.com/openshift/api v0.0.0-20261204184226-25a1772553f7 go.mod](https://proxy.golang.org/github.com/openshift/api/@v/v0.0.0-20261204184226-25a1772553f7.mod) (accessed 2026-12-09)
+- [github.com/openshift/api v0.0.0-20261204184226-25a1772553f7 go.mod](https://proxy.golang.org/github.com/openshift/api/@v/v0.0.0-20261204184226-25a1772553f7.mod) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "github.com/openshift/api versions retracted by its author — dates, impact, migration",
       "description": "v3.9.0+incompatible: v3.9.0 is the only tag in openshift/api and it was created before go.mod was introduced.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "go",

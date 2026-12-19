@@ -13,14 +13,14 @@
     {
       "title": "EntityFramework NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/entityframework/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-14",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/24453fe1e84a82ac395e49d9ea0d4f0afef7ac302133387732bb7f5b5056ba1b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@17"
   }
 }

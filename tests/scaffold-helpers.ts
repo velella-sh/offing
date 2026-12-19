@@ -1,3 +1,4 @@
+import { copyRegistry } from "./copy-registry.js";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -20,7 +21,7 @@ async function newRoot(roots: string[]): Promise<string> {
 export async function scaffoldCheckout(roots: string[]): Promise<string> {
   const root = await newRoot(roots);
   await cp(resolve("src", "detectors"), join(root, "src", "detectors"), { recursive: true });
-  await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await copyRegistry(root);
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   return root;
 }

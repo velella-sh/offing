@@ -14,14 +14,14 @@
     {
       "title": "Amazon RDS for MySQL calendar, 8.4: standard support",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-      "accessedAt": "2026-12-12",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
       "archivedAt": "2026-11-24"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-12",
-    "reviewer": "ebb-gates@14"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@20"
   }
 }

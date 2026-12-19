@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
@@ -38,7 +39,7 @@ async function repository(files: Record<string, string>): Promise<string> {
 
 async function expected(ruleId: string, path: string, line: number, value: string): Promise<DetectorFinding> {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
   const rule = registry.rules.find((item) => item.id === ruleId)!;
   return {
@@ -258,7 +259,7 @@ import { createMigrationPacket, validateMigrationPacket } from "../src/migration
 
 test("every curated container image rule has migration guidance with real verification commands", async () => {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
   for (const rule of (await curatedRules(registry.rules, "container")).filter((item) =>
     item.purl.startsWith("pkg:docker/library/"),
@@ -273,7 +274,7 @@ test("every curated container image rule has migration guidance with real verifi
 
 test("every host operating system rule has migration guidance with distribution commands", async () => {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
   const hosts = (await curatedRules(registry.rules, "container")).filter(
     (item) => item.purl.startsWith("pkg:generic/") && item.purl !== "pkg:generic/dockerfile",

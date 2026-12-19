@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -98,7 +99,7 @@ async function bundledData(): Promise<ForecastData> {
     await Promise.all(
       ["npm", "nodejs", "python", "github-actions", "dotnet"].map(async (name) => {
         const body = await readFile(`node_modules/@velella/ebb/registry/${name}.json`, "utf8");
-        return validateRegistryV2(body).rules;
+        return validateRegistryV2(parseRegistry(body)).rules;
       }),
     )
   ).flat();

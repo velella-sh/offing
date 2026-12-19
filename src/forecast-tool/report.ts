@@ -1,3 +1,4 @@
+import { detectorIdentity } from "../runtime-identity.js";
 import type { LifecycleFinding } from "@velella/ebb/domain";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/vers";
@@ -68,9 +69,10 @@ function indexRules(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rul
   const indexed = new Map<string, RegistryV2Rule[]>();
   for (const rule of rules) {
     if (rule.usage?.length) continue;
-    const entries = indexed.get(rule.purl) ?? [];
+    const identity = detectorIdentity(rule.purl);
+    const entries = indexed.get(identity) ?? [];
     entries.push(rule);
-    indexed.set(rule.purl, entries);
+    indexed.set(identity, entries);
   }
   return indexed;
 }

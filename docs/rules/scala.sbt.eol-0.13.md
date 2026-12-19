@@ -17,7 +17,7 @@ json_twin: "/rules/scala.sbt.eol-0.13.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/sbt
+offing check pkg:github/sbt/sbt
 ```
 
 The sbt download page lists the 0.13.x series as end of life on 2018-11-30 after five years. The final release in that line is 0.13.18.
@@ -29,7 +29,7 @@ The sbt download page lists the 0.13.x series as end of life on 2018-11-30 after
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `scala` |
-| Component | `pkg:generic/sbt` |
+| Component | `pkg:github/sbt/sbt` |
 | Affected versions | `vers:semver/>=0.13.0\|<1.0.0` |
 | Date from the source | 2018-11-30 |
 | Replacement | sbt 1.x or sbt 2.x |
@@ -104,7 +104,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
       "about": {
         "@type": "Thing",
         "name": "sbt 0.13 reached end of life",
-        "identifier": "pkg:generic/sbt"
+        "identifier": "pkg:github/sbt/sbt"
       },
       "citation": [
         {
@@ -132,7 +132,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/sbt?",
+          "name": "What is the lifecycle status of pkg:github/sbt/sbt?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2018-11-30. Affected versions: vers:semver/>=0.13.0|\u003c1.0.0. Source: sbt download — release timeline (https://www.scala-sbt.org/download/)."
@@ -140,7 +140,7 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/sbt?",
+          "name": "What replaces pkg:github/sbt/sbt?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "sbt 1.x or sbt 2.x"
@@ -148,10 +148,10 @@ This page is generated from [`registry/scala.json`](https://github.com/velella-s
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/sbt?",
+          "name": "How do I check pkg:github/sbt/sbt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/sbt."
+            "text": "Run offing check pkg:github/sbt/sbt."
           }
         }
       ]

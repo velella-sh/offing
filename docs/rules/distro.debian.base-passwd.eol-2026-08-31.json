@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.debian.base-passwd.eol-2026-08-31",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/debian/base-passwd",
+  "affectedVersions": "vers:deb/3.5.51",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "base-passwd packages for Debian 11 end of life on 2026-08-31",
+  "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 base-passwd package version recorded for that release.",
+  "deadline": "2026-08-31",
+  "sources": [
+    {
+      "title": "distro-info-data Debian releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Debian base-passwd package records",
+      "url": "https://sources.debian.org/api/src/base-passwd/",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/3a20d25eadac4b90cb3bbfe813c4d46870a55fb337676853a0d4ed4afe0fb027-0133453fd5afb0cd6814252cc105ac4d8a6910e4dd44586254fa899750abb738",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@19"
+  }
+}

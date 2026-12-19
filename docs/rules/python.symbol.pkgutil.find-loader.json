@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "python.symbol.pkgutil.find-loader",
   "ecosystem": "python",
-  "purl": "pkg:generic/python",
+  "purl": "pkg:github/python/cpython",
   "affectedVersions": "vers:pypi/>=3.12",
   "event": "deprecated",
   "severity": "medium",

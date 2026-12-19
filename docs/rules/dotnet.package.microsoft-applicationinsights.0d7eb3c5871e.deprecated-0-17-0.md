@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0.html"
 image: "/assets/og/dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 37 listed stable version(s) of Microsoft.ApplicationInsights as depr
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.ApplicationInsights |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0` |
 
 ## Sources
 
-- [Microsoft.ApplicationInsights NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights/page/0.7.1/2.6.4.json) (accessed 2026-12-09)
-- [Microsoft.ApplicationInsights NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights/page/2.7.0-beta1/2.23.0.json) (accessed 2026-12-09)
+- [Microsoft.ApplicationInsights NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights/page/0.7.1/2.6.4.json) (accessed 2026-12-16)
+- [Microsoft.ApplicationInsights NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights/page/2.7.0-beta1/2.23.0.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.ApplicationInsights is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 37 listed stable version(s) of Microsoft.ApplicationInsights as deprecated (reasons: Other). The publisher's message: \"This version is deprecated. Please use the most recent version.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

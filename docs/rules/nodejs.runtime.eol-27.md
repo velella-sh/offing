@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.runtime.eol-27.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js 27 is scheduled to stop receiving security and bug fixes on 2030-04-30, according to the Node.js Release Working Group schedule.
@@ -29,7 +29,7 @@ Node.js 27 is scheduled to stop receiving security and bug fixes on 2030-04-30, 
 | Status | Scheduled end of life |
 | Severity | low |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=27.0.0\|<28.0.0` |
 | Date from the source | 2030-04-30 |
 | Replacement | Node.js 26 LTS or later |
@@ -116,7 +116,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Node.js 27 reaches end-of-life on 2030-04-30",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -139,7 +139,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Scheduled end of life as of 2030-04-30. Affected versions: vers:semver/>=27.0.0|\u003c28.0.0. Source: Node.js Release Working Group schedule (https://github.com/nodejs/Release/blob/main/schedule.json)."
@@ -147,7 +147,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Node.js 26 LTS or later"
@@ -155,10 +155,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

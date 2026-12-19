@@ -17,7 +17,7 @@ json_twin: "/rules/python.symbol.locale.getdefaultlocale.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.11 deprecates locale.getdefaultlocale(), to be removed in Python 3.15.
@@ -29,7 +29,7 @@ Python 3.11 deprecates locale.getdefaultlocale(), to be removed in Python 3.15.
 | Status | Deprecated |
 | Severity | low |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.11` |
 | Date from the source | 2022-10-24 |
 | Replacement | locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale() |
@@ -115,7 +115,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "locale.getdefaultlocale is deprecated",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -143,7 +143,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2022-10-24. Affected versions: vers:pypi/>=3.11. Source: What's New in Python 3.11 (https://docs.python.org/3/whatsnew/3.11.html)."
@@ -151,7 +151,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/python?",
+          "name": "What replaces pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "locale.setlocale(), locale.getpreferredencoding(False), or locale.getlocale()"
@@ -159,10 +159,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

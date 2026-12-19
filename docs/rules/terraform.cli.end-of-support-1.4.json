@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "terraform.cli.end-of-support-1.4",
   "ecosystem": "terraform",
-  "purl": "pkg:generic/terraform",
+  "purl": "pkg:github/hashicorp/terraform",
   "affectedVersions": "vers:semver/>=1.4.0|<1.5.0",
   "event": "end-of-support",
   "severity": "medium",

@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "nodejs.symbol.util.isarray",
   "ecosystem": "nodejs",
-  "purl": "pkg:generic/nodejs",
+  "purl": "pkg:github/nodejs/node",
   "affectedVersions": "vers:semver/>=4.0.0",
   "event": "deprecated",
   "severity": "low",

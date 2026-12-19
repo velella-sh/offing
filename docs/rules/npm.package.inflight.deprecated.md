@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.inflight.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.inflight.deprecated.html"
 image: "/assets/og/npm.package.inflight.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/npm.package.inflight.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ npm states that inflight is unsupported, leaks memory, and recommends lru-cache 
 | Date from the source | The source gives no day |
 | Replacement | lru-cache |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated` importer |
-| Review due | 2027-12-09 (365 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-19 (365 days after the last review) |
 | Rule ID | `npm.package.inflight.deprecated` |
 
 ## Sources
 
-- [inflight official npm registry metadata](https://registry.npmjs.org/inflight) (accessed 2026-12-09)
+- [inflight official npm registry metadata](https://registry.npmjs.org/inflight) (accessed 2026-12-19)
 
 ## Migration
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "inflight is deprecated — dates, impact, migration",
       "description": "npm states that inflight is unsupported, leaks memory, and recommends lru-cache for keyed request coalescing.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "npm",

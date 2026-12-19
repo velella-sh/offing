@@ -17,7 +17,7 @@ json_twin: "/rules/deno.runtime.lts-2-9.scheduled-end-of-support.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/deno
+offing check pkg:github/denoland/deno
 ```
 
 The Deno LTS table schedules maintenance for the 2.9 LTS line, starting at 2.9.3, through 2027-01-31. After that date the LTS channel moves on and 2.9 no longer receives LTS backports.
@@ -29,7 +29,7 @@ The Deno LTS table schedules maintenance for the 2.9 LTS line, starting at 2.9.3
 | Status | Scheduled end of life |
 | Severity | low |
 | Ecosystem | `deno` |
-| Component | `pkg:generic/deno` |
+| Component | `pkg:github/denoland/deno` |
 | Affected versions | `vers:semver/>=2.9.3\|<2.10.0` |
 | Date from the source | 2027-01-31 |
 | Replacement | The next Deno LTS line or current stable |
@@ -101,7 +101,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Deno LTS 2.9 maintenance ends on 2027-01-31",
-        "identifier": "pkg:generic/deno"
+        "identifier": "pkg:github/denoland/deno"
       },
       "citation": [
         {
@@ -124,7 +124,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/deno?",
+          "name": "What is the lifecycle status of pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Scheduled end of life as of 2027-01-31. Affected versions: vers:semver/>=2.9.3|\u003c2.10.0. Source: Deno stability and releases (LTS) (https://docs.deno.com/runtime/fundamentals/stability_and_releases/)."
@@ -132,7 +132,7 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/deno?",
+          "name": "What replaces pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The next Deno LTS line or current stable"
@@ -140,10 +140,10 @@ This page is generated from [`registry/deno.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/deno?",
+          "name": "How do I check pkg:github/denoland/deno?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/deno."
+            "text": "Run offing check pkg:github/denoland/deno."
           }
         }
       ]

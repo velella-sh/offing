@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.aws-rds.postgres.17.standard.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.aws-rds.postgres.17.standard.html"
 image: "/assets/og/database.managed.aws-rds.postgres.17.standard.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/database.managed.aws-rds.postgres.17.standard.json"
 ---
 
@@ -34,13 +34,13 @@ Amazon RDS for PostgreSQL lists 2030-02-28 as the standard support boundary for 
 | Date from the source | 2030-02-28 |
 | Replacement | Plan an upgrade to Amazon RDS for PostgreSQL 18. |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `managed-aws-database` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `managed-aws-database` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `database.managed.aws-rds.postgres.17.standard` |
 
 ## Sources
 
-- [Amazon RDS for PostgreSQL calendar, 17: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-09)
+- [Amazon RDS for PostgreSQL calendar, 17: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Amazon RDS for PostgreSQL 17 reaches the end of standard support — dates, impact, migration",
       "description": "Amazon RDS for PostgreSQL lists 2030-02-28 as the standard support boundary for 17.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "scheduled-end-of-life",
         "database",

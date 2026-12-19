@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.debian.dpkg.eol-2028-06-30",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/debian/dpkg",
+  "affectedVersions": "vers:deb/1.21.23",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "dpkg packages for Debian 12 end of life on 2028-06-30",
+  "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 dpkg package version recorded for that release.",
+  "deadline": "2028-06-30",
+  "sources": [
+    {
+      "title": "distro-info-data Debian releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Debian dpkg package records",
+      "url": "https://sources.debian.org/api/src/dpkg/",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/cd68c8baa14a7dfcf814fa7cd22413442072212e47f2b2e267858372d31c2e7d-1c265578913c5df285c9492d68570570342b0b55d691b6288519609e0827bf80",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@19"
+  }
+}

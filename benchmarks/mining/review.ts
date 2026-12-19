@@ -8,6 +8,7 @@
 // decision with the reasons. Every decision comes from checks on evidence fetched from GitHub, so a
 // reader can see why a candidate was kept or dropped. GitHub Actions, npm package, Python package, and Node.js/Python runtime rules are supported.
 
+import { parseRegistry } from "../../src/parse-registry.js";
 import { execFile } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -279,7 +280,7 @@ async function hints(): Promise<Map<string, Hint>> {
   const map = new Map<string, Hint>();
   const registry = async (name: string) =>
     (
-      JSON.parse(await readFile(resolve(`node_modules/@velella/ebb/registry/${name}.json`), "utf8")) as {
+      parseRegistry(await readFile(resolve(`node_modules/@velella/ebb/registry/${name}.json`), "utf8")) as {
         rules: Record<string, unknown>[];
       }
     ).rules;

@@ -5,6 +5,7 @@
 // It reads registry/*.json or a data release bundle; it never uses the network. Dates come from each rule's `deadline`.
 // `--post-days N` also writes `weekly-post.md`, an unpublished draft for a maintainer to review.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -289,7 +290,7 @@ export async function loadRules(source = "node_modules/@velella/ebb/registry"): 
     const rules: RegistryV2Rule[] = [];
     for (const name of (await readdir(source)).sort()) {
       if (!name.endsWith(".json")) continue;
-      const value = JSON.parse(await readFile(join(source, name), "utf8")) as { schemaVersion?: string };
+      const value = parseRegistry(await readFile(join(source, name), "utf8")) as { schemaVersion?: string };
       if (value.schemaVersion === "ebb.registry.v2") rules.push(...validateRegistryV2(value).rules);
     }
     return rules;

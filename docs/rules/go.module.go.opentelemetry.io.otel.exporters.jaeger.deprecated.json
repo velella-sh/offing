@@ -13,14 +13,14 @@
     {
       "title": "go.opentelemetry.io/otel/exporters/jaeger v1.17.0 go.mod",
       "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/3c476ce1816ae6f38758e90cc36d8b77ebcc223b/exporters/jaeger/go.mod",
       "archivedAt": "2023-08-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@20"
   }
 }

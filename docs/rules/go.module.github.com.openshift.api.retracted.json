@@ -12,14 +12,14 @@
     {
       "title": "github.com/openshift/api v0.0.0-20261204184226-25a1772553f7 go.mod",
       "url": "https://proxy.golang.org/github.com/openshift/api/@v/v0.0.0-20261204184226-25a1772553f7.mod",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/openshift/api/25a1772553f7122cea5fc55dbb177bf5148d8155/go.mod",
       "archivedAt": "2026-12-04"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@20"
   }
 }

@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import { curatedRules } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
@@ -35,7 +36,7 @@ async function repository(files: Record<string, string>): Promise<string> {
 
 async function expected(ruleId: string, path: string, line: number, declaration: string): Promise<DetectorFinding> {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
   );
   const rule = registry.rules.find((item) => item.id === ruleId)!;
   return {
@@ -59,7 +60,7 @@ async function expectedHelmDep(
   dependency: string,
 ): Promise<DetectorFinding> {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
   );
   const rule = registry.rules.find((item) => item.id === ruleId)!;
   return {
@@ -414,7 +415,7 @@ test("retired Helm chart repository dependencies are findings; templated and ali
 
 test("every curated kubernetes rule has migration guidance with real verification commands", async () => {
   const registry = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
   );
   for (const rule of await curatedRules(registry.rules, "kubernetes")) {
     assert.ok(rule.migration, rule.id);

@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -32,7 +33,7 @@ after(async () => {
 
 async function rule(id: string): Promise<RegistryV2Rule> {
   const { rules } = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/go.json", "utf8")) as object,
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/go.json", "utf8")) as object,
   );
   const found = rules.find((item) => item.id === id);
   assert.ok(found, `${id} must exist in registry/go.json`);

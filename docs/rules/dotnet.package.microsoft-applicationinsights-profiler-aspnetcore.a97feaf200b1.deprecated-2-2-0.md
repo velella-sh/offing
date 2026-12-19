@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0.html"
 image: "/assets/og/dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 12 listed stable version(s) of Microsoft.ApplicationInsights.Profile
 | Affected versions | `vers:nuget/>=2.2.0\|<=2.7.2` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@18, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-16 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0` |
 
 ## Sources
 
-- [Microsoft.ApplicationInsights.Profiler.AspNetCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.profiler.aspnetcore/index.json) (accessed 2026-12-09)
+- [Microsoft.ApplicationInsights.Profiler.AspNetCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.applicationinsights.profiler.aspnetcore/index.json) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Microsoft.ApplicationInsights.Profiler.AspNetCore is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 12 listed stable version(s) of Microsoft.ApplicationInsights.Profiler.AspNetCore as deprecated (reasons: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "dotnet",

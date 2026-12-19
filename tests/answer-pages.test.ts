@@ -1,3 +1,4 @@
+import { detectorIdentity } from "../src/runtime-identity.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -149,7 +150,7 @@ test("the registry yields exactly 50 curated products, and each page answers fro
 
   for (const product of products) {
     assert.ok(product.rules.length > 0, product.purl);
-    for (const entry of product.rules) assert.equal(purlIdentity(entry.purl), product.purl);
+    for (const entry of product.rules) assert.equal(detectorIdentity(purlIdentity(entry.purl)), product.purl);
     const page = files.find((file) => file.path === `docs/eol/${product.slug}.md`);
     assert.ok(page, product.slug);
     const frontMatter = parse(page.contents.slice(4, page.contents.indexOf("\n---\n", 4))) as {

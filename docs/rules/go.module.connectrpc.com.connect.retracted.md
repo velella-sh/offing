@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/go.module.connectrpc.com.connect.retracted.html"
 canonical_url: "https://velella.sh/offing/rules/go.module.connectrpc.com.connect.retracted.html"
 image: "/assets/og/go.module.connectrpc.com.connect.retracted.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
 json_twin: "/rules/go.module.connectrpc.com.connect.retracted.json"
 ---
 
@@ -33,13 +33,13 @@ v1.10.0: module cache poisoned, use v1.10.1. v1.9.0: module cache poisoned, use 
 | Affected versions | `vers:golang/v1.9.0\|v1.10.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `go-2` importer |
-| Review due | 2027-06-07 (180 days after the last review) |
+| Reviewed | 2026-12-16 by ebb-gates@17, drafted by the `go-2` importer |
+| Review due | 2027-06-14 (180 days after the last review) |
 | Rule ID | `go.module.connectrpc.com.connect.retracted` |
 
 ## Sources
 
-- [connectrpc.com/connect v1.21.1 go.mod](https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod) (accessed 2026-12-09)
+- [connectrpc.com/connect v1.21.1 go.mod](https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod) (accessed 2026-12-16)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/go.json`](https://github.com/velella-sh/o
       "headline": "connectrpc.com/connect versions retracted by its author — dates, impact, migration",
       "description": "v1.10.0: module cache poisoned, use v1.10.1. v1.9.0: module cache poisoned, use v1.9.1.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "keywords": [
         "deprecated",
         "go",

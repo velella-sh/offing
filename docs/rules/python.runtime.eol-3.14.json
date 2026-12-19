@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "python.runtime.eol-3.14",
   "ecosystem": "python",
-  "purl": "pkg:generic/python",
+  "purl": "pkg:github/python/cpython",
   "affectedVersions": "vers:pypi/>=3.14|<3.15",
   "event": "scheduled-end-of-life",
   "severity": "low",

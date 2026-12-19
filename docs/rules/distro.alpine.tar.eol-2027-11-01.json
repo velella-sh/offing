@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.tar.eol-2027-11-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/tar",
+  "affectedVersions": "vers:apk/1.35-r4",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "tar packages for Alpine Linux 3.23 main end of life on 2027-11-01",
+  "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23 main. This rule covers 1 tar package version recorded for that release.",
+  "deadline": "2027-11-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux tar package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/tar/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/9738c86f1c0f418a04eeccc560f542d25236ea38ebb3095bb9aa06d393c6caff-4924d230ff96bc519e9cd8d6b6b9b327dd355041146d088b44d71e4a44c440ef",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux tar package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/tar/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/f3193042a79a914091c058475a41bc7f1ec15f29c9bc96069a0f1f1930d17918-4924d230ff96bc519e9cd8d6b6b9b327dd355041146d088b44d71e4a44c440ef",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux tar package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/tar/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/38b990274fb691b5cf150b885dc273ca20d143f60c3778f5220797bccb4e6d8d-0a7975c17306ea14589377f466391960d8b8a4ca392b0b02b7797637abb674f4",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux tar package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/tar/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/669888fea6a1e87ed6d2f3708b76207bc049baf6a721a64f1cd9bde5906ed232-9fcd4863fc05646a53e09e2fca3416926dd081b2fb132693ada439630147e87d",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux tar package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/tar/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/221fcf43dfff46e86095f93099ca17b7c88d4b4166ff1cb7144de74755101d38-966c671a438f5446fa689742ddc79bece8a84eb20ff2d03752ce44ad67b498ad",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

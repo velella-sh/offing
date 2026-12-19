@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -212,7 +213,7 @@ test("a malformed Django version matches no rule and does not stop the scan", as
 });
 
 test("bundled Django rules cover each end-of-life series once and no supported series", async () => {
-  const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry/python.json"), "utf8")) as {
+  const registry = parseRegistry(await readFile(resolve("node_modules/@velella/ebb/registry/python.json"), "utf8")) as {
     rules: Array<{ id: string; purl: string; vers: string; event: string; deadline?: string }>;
   };
   const djangoRules = registry.rules.filter((rule) => rule.purl === "pkg:pypi/django" && rule.event === "end-of-life");

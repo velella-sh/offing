@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.debian.hostname.eol-2030-06-30",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/debian/hostname",
+  "affectedVersions": "vers:deb/3.25",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "hostname packages for Debian 13 end of life on 2030-06-30",
+  "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 hostname package version recorded for that release.",
+  "deadline": "2030-06-30",
+  "sources": [
+    {
+      "title": "distro-info-data Debian releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Debian hostname package records",
+      "url": "https://sources.debian.org/api/src/hostname/",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12bf559daa3aa7ddb50b15af3f703aef7471c0f67e4ee945e4ffba97f336c5d0-ab4e7128ff5907db198847b471a40ea1ae5151a06d46aca4ea66af4899d86b46",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@19"
+  }
+}

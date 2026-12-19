@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -31,7 +32,7 @@ function lockfile(ebb: string | undefined): string {
 
 /** The request rule as the installed @velella/ebb has it, so the throwaway repository's registry matches a scan. */
 async function registryText(): Promise<string> {
-  const installed = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
+  const installed = parseRegistry(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
     rules: Array<{ id: string }>;
   };
   const rule = installed.rules.find((candidate) => candidate.id === RULE_ID);

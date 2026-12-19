@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -40,7 +41,8 @@ async function repository(files: Record<string, string>): Promise<string> {
 }
 
 async function committedRules() {
-  return validateRegistryV2(JSON.parse(await readFile("node_modules/@velella/ebb/registry/rust.json", "utf8"))).rules;
+  return validateRegistryV2(parseRegistry(await readFile("node_modules/@velella/ebb/registry/rust.json", "utf8")))
+    .rules;
 }
 
 async function expected(
@@ -224,7 +226,7 @@ import { scanRepository } from "../src/engine/index.js";
 import { createMigrationPacket, validateMigrationPacket } from "../src/migration-packet.js";
 
 test("every Rust toolchain rule has migration guidance with real verification commands", async () => {
-  const toolchainRules = (await committedRules()).filter(({ purl }) => purl === "pkg:generic/rust");
+  const toolchainRules = (await committedRules()).filter(({ purl }) => purl === "pkg:github/rust-lang/rust");
   assert.ok(toolchainRules.length > 0);
   for (const rule of toolchainRules) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);

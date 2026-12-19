@@ -6,6 +6,7 @@
 // The snapshot is refreshed by a maintainer with network access; this command reads only committed files,
 // so the result is reproducible in CI and never runs repository code.
 
+import { parseRegistry } from "../../src/parse-registry.js";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -31,7 +32,7 @@ export async function loadRegistryRules(root: string): Promise<RegistryRule[]> {
   const directory = resolve(root, REGISTRY_DIRECTORY);
   const rules: RegistryRule[] = [];
   for (const name of (await readdir(directory)).filter((file) => file.endsWith(".json")).sort()) {
-    const value: unknown = JSON.parse(await readFile(join(directory, name), "utf8"));
+    const value: unknown = parseRegistry(await readFile(join(directory, name), "utf8"));
     if (!isRecord(value) || value.schemaVersion !== REGISTRY_V2_SCHEMA_VERSION) continue;
     for (const rule of validateRegistryV2(value).rules) {
       rules.push({

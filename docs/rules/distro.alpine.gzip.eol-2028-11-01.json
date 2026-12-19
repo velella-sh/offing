@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.gzip.eol-2028-11-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/gzip",
+  "affectedVersions": "vers:apk/1.15-r0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "gzip packages for Alpine Linux 3.25 main end of life on 2028-11-01",
+  "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25 main. This rule covers 1 gzip package version recorded for that release.",
+  "deadline": "2028-11-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux gzip package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/gzip/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/bf268cca8ab2f5a6fe9998b00bd21375d7d6c1fce2b59464f5e62f9f73498616-6093290f97a5f7bd627a58cc4cbe6f1abd1d1cc4b73143eee1306bb7aea3b434",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux gzip package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/gzip/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/65c696776a0d80c0506d514644534b1338ee81dcae2740143b97dd73202195dd-6093290f97a5f7bd627a58cc4cbe6f1abd1d1cc4b73143eee1306bb7aea3b434",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux gzip package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/gzip/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/c50988a3fa11f59657280efab02fd8602c2080487bfb737352503fefb95430d5-a24e2ec77829fb7d0dd21521d68bd58c8aa9ae0e63706aafa9162cbb519a44f4",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux gzip package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/gzip/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d420eaa8edbae32dcf8fb4dd86392453c8d74dcc40c7e38332b619d4d9514a2c-4750c29adb30076565059bee2e45685e7ba961b4e558fd5452253e57a4c4faac",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux gzip package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/gzip/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2060d6d016525414e9dc79db9acc7af5bc2c347fec9a5866c81e5ce947b40a43-1aef2f661efb0a7a83d7f46dc14be309db10dc2f9cfd27a62165e4044a4a34a1",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

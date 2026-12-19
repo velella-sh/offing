@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.findutils.eol-2028-06-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/findutils",
+  "affectedVersions": "vers:apk/4.10.0-r1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "findutils packages for Alpine Linux 3.24 main end of life on 2028-06-01",
+  "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24 main. This rule covers 1 findutils package version recorded for that release.",
+  "deadline": "2028-06-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux findutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/findutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d2eb19e5bd5b50cc6c67686e0d9252facb06f64451b8fce94e1adfd4b450d285-cb231f96009503f54731b957f104843afd8a8d9f82d3f509fa3d761e3bcace79",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux findutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/findutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ff3bdf0a9100b091260a53da14f3f2dcc1ba0978c0ff64d3a33bdc0621638ca4-f4f195ad95435eda64caa7f040c7b3fa0ab5e5f96e99dc9829e8634e09162b97",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux findutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/findutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/c336588b4e6a2a0eb649487012afef3e242990589629a52f54f881305324d300-4234f14a87bd1b88e8d33a4e2d2e5fa1229d43726b69d58c3ba185b6a7e4f262",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux findutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/findutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/052f3023aff77e6daae8c2287a60a8f03851dec6f988a0ec231fb3bbcd9e2327-4234f14a87bd1b88e8d33a4e2d2e5fa1229d43726b69d58c3ba185b6a7e4f262",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux findutils package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/findutils/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/cfd90af941429e528ff8e09b677391050c805a18cb0bcf369b7ae052ad22d7d6-4234f14a87bd1b88e8d33a4e2d2e5fa1229d43726b69d58c3ba185b6a7e4f262",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

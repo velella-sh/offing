@@ -6,6 +6,7 @@ import {
   type ActiveData,
   type DataSourceOptions,
 } from "@velella/ebb/data-source";
+import { detectorIdentity } from "./runtime-identity.js";
 import { dataStatusFrom } from "@velella/ebb/data-status";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 
@@ -88,8 +89,21 @@ export async function getActiveData(): Promise<ActiveData> {
   return current;
 }
 
+const detectorRegistries = new WeakMap<object, unknown>();
+
 export async function loadDataFile(path: string): Promise<unknown> {
-  return (await getActiveData()).readSync(path);
+  const value = (await getActiveData()).readSync(path);
+  if (!value || typeof value !== "object" || !("schemaVersion" in value) || value.schemaVersion !== "ebb.registry.v2")
+    return value;
+  const cached = detectorRegistries.get(value);
+  if (cached) return cached;
+  const registry = validateRegistryV2(value);
+  const rules = registry.rules.map((rule) =>
+    detectorIdentity(rule.purl) !== rule.purl ? { ...rule, purl: detectorIdentity(rule.purl) } : rule,
+  );
+  const result = rules.some((rule, index) => rule !== registry.rules[index]) ? { ...registry, rules } : registry;
+  detectorRegistries.set(value, result);
+  return result;
 }
 
 export async function getDataStatus(now?: Date) {
@@ -116,7 +130,14 @@ export function usesLegacyRegistry(data: ActiveData): boolean {
 export async function lookupProduct(name: string, version?: string) {
   const data = await getActiveData();
   const current = await import("@velella/ebb/lookup");
-  if (!usesLegacyRegistry(data)) return current.lookupProduct(name, version);
+  if (!usesLegacyRegistry(data)) {
+    const result = await current.lookupProduct(name, version);
+    const purl = detectorIdentity(result.product.purl);
+    if (purl === result.product.purl) return result;
+    // Keep the product identity stable for CLI output and release schedule selection.
+    const productName = purl.slice("pkg:generic/".length);
+    return { ...result, product: { ...result.product, purl, id: `generic-${productName}`, name: productName } };
+  }
   const legacy = await import("ebb-legacy/lookup");
   try {
     return await legacy.lookupProduct(name, version);

@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "terraform.syntax.interpolation-only",
   "ecosystem": "terraform",
-  "purl": "pkg:generic/terraform",
+  "purl": "pkg:github/hashicorp/terraform",
   "affectedVersions": "vers:semver/>=0.12.14",
   "event": "deprecated",
   "severity": "low",

@@ -6,6 +6,7 @@
 // by the GitHub Actions SHA map for github-actions findings). A change nothing explains fails the run: data
 // updates must not cause surprises. Scans stay offline; only fetching the pinned checkouts uses the network.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -266,7 +267,7 @@ async function workingTreeRelease(): Promise<Release> {
   for (const name of (await readdir(resolve("node_modules/@velella/ebb/registry")))
     .map((entry) => `registry/${entry}`)
     .filter(isDataFile)) {
-    const value = JSON.parse(await readFile(resolve("node_modules/@velella/ebb", name), "utf8")) as unknown;
+    const value = parseRegistry(await readFile(resolve("node_modules/@velella/ebb", name), "utf8")) as unknown;
     if (isRegistryOrShaMap(value)) files[name] = value;
   }
   return { label: "working-tree", createdAt: await utc("HEAD"), files: normalizeRelease(files) };

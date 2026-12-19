@@ -1,0 +1,151 @@
+---
+title: "apt packages for Ubuntu 26.04 end of life on 2031-05-29 — dates, impact, migration"
+description: "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. This rule covers 11 apt package versions recorded for that release."
+layout: doc
+permalink: "/rules/distro.ubuntu.apt.eol-2031-05-29.html"
+canonical_url: "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html"
+image: "/assets/og/distro.ubuntu.apt.eol-2031-05-29.svg"
+review_date: "2026-12-16"
+last_modified_at: "2026-12-16"
+json_twin: "/rules/distro.ubuntu.apt.eol-2031-05-29.json"
+---
+
+# apt packages for Ubuntu 26.04 end of life on 2031-05-29
+
+**Scheduled end of life** as of 2031-05-29. Source: [distro-info-data Ubuntu releases](https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv).
+
+Check a version:
+
+```bash
+offing check pkg:deb/ubuntu/apt
+```
+
+distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. This rule covers 11 apt package versions recorded for that release.
+
+[Look up another package or runtime](../lookup/)
+
+| | |
+| --- | --- |
+| Status | Scheduled end of life |
+| Severity | low |
+| Ecosystem | `distro` |
+| Component | `pkg:deb/ubuntu/apt` |
+| Affected versions | `vers:deb/3.1.6ubuntu2\|3.1.8ubuntu1\|3.1.11\|3.1.12\|3.1.13\|3.1.14\|3.1.15\|3.1.16\|3.2.0\|3.2.1ubuntu0.1\|3.2.2ubuntu0.1` |
+| Date from the source | 2031-05-29 |
+| Evidence last seen | 2026-12-14 |
+| Reviewed | 2026-12-16 by ebb-gates@20, drafted by the `distro-packages` importer |
+| Review due | 2027-12-16 (365 days after the last review) |
+| Rule ID | `distro.ubuntu.apt.eol-2031-05-29` |
+
+## Sources
+
+- [distro-info-data Ubuntu releases](https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv) (accessed 2026-12-16)
+- [Ubuntu apt package records](https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy) (accessed 2026-12-16)
+- [Ubuntu apt package records](https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble) (accessed 2026-12-16)
+- [Ubuntu apt package records](https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute) (accessed 2026-12-16)
+
+## Detected by
+
+No built-in detector reads `distro` declarations yet; the rule is data in the [lifecycle registry](https://github.com/velella-sh/offing/blob/main/registry/distro.json).
+
+## Related
+
+### Other versions of this product
+
+- [apt packages for Ubuntu 22.04 end of life on 2027-06-01](distro.ubuntu.apt.eol-2027-06-01.html)
+- [apt packages for Ubuntu 24.04 end of life on 2029-05-31](distro.ubuntu.apt.eol-2029-05-31.html)
+
+### Same ecosystem
+
+- [apt packages for Alpine Linux 3.21 community end of life on 2025-05-01](distro.alpine.apt.eol-2025-05-01.html)
+- [apt packages for Alpine Linux 3.22 community end of life on 2025-11-01](distro.alpine.apt.eol-2025-11-01.html)
+- [apt packages for Alpine Linux 3.23 community end of life on 2026-05-01](distro.alpine.apt.eol-2026-05-01.html)
+- [apt packages for Alpine Linux 3.25 community end of life on 2027-05-01](distro.alpine.apt.eol-2027-05-01.html)
+- [bash packages for Alpine Linux 3.22 main end of life on 2027-05-01](distro.alpine.bash.eol-2027-05-01.html)
+- [bash packages for Alpine Linux 3.23 main end of life on 2027-11-01](distro.alpine.bash.eol-2027-11-01.html)
+- [bash packages for Alpine Linux 3.24 main end of life on 2028-06-01](distro.alpine.bash.eol-2028-06-01.html)
+- [bash packages for Alpine Linux 3.25 main end of life on 2028-11-01](distro.alpine.bash.eol-2028-11-01.html)
+
+
+## Data
+
+This page is generated from [`registry/distro.json`](https://github.com/velella-sh/offing/blob/main/registry/distro.json), rule `distro.ubuntu.apt.eol-2031-05-29`, in the `ebb.registry.v2` format ([how rules are written](../RULES.md)). A CLE (ECMA-428) export is not published yet. The same facts are embedded in this page as schema.org structured data.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html",
+      "url": "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html",
+      "mainEntityOfPage": "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html",
+      "headline": "apt packages for Ubuntu 26.04 end of life on 2031-05-29 — dates, impact, migration",
+      "description": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. This rule covers 11 apt package versions recorded for that release.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-16",
+      "keywords": [
+        "scheduled-end-of-life",
+        "distro",
+        "low"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "apt packages for Ubuntu 26.04 end of life on 2031-05-29",
+        "identifier": "pkg:deb/ubuntu/apt"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute"
+        }
+      ],
+      "isBasedOn": "https://github.com/velella-sh/offing/blob/main/registry/distro.json",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offing",
+        "url": "https://velella.sh/offing"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html#faq",
+      "url": "https://velella.sh/offing/rules/distro.ubuntu.apt.eol-2031-05-29.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the lifecycle status of pkg:deb/ubuntu/apt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scheduled end of life as of 2031-05-29. Affected versions: vers:deb/3.1.6ubuntu2|3.1.8ubuntu1|3.1.11|3.1.12|3.1.13|3.1.14|3.1.15|3.1.16|3.2.0|3.2.1ubuntu0.1|3.2.2ubuntu0.1. Source: distro-info-data Ubuntu releases (https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check pkg:deb/ubuntu/apt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run offing check pkg:deb/ubuntu/apt."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

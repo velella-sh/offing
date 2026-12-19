@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -111,7 +112,7 @@ test("the analyzer does not apply to a repository without Python source", async 
 });
 
 test("every removed standard-library module has a sourced removal rule and a module import matcher", async () => {
-  const registry = JSON.parse(
+  const registry = parseRegistry(
     await readFile(join(root, "node_modules/@velella/ebb/registry", "python.json"), "utf8"),
   ) as {
     rules: RegistryV2Rule[];

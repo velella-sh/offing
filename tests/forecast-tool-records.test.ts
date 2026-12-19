@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -38,7 +39,7 @@ const [schema, installed] = await Promise.all([
   Promise.all(
     ["npm", "nodejs", "python", "github-actions", "dotnet"].map(async (name) => {
       const file = `registry/${name}.json`;
-      return [file, await readJson(`node_modules/@velella/ebb/${file}`)] as const;
+      return [file, parseRegistry(await readFile(`node_modules/@velella/ebb/${file}`, "utf8"))] as const;
     }),
   ),
 ]);
@@ -162,7 +163,7 @@ test("acc-predicted-eol emits schema-valid advisory page data and preserves the 
   const expected = withData.records.flatMap((entry) => (entry.kind === "time-bucket" ? (entry.predictions ?? []) : []));
   assert.deepEqual(
     expected.map(({ purl }) => purl),
-    ["pkg:generic/rust@1.100", "pkg:generic/golang@1.26"],
+    ["pkg:github/rust-lang/rust@1.100", "pkg:generic/golang@1.26"],
   );
   assert.ok(matchesSchema(withData), JSON.stringify(matchesSchema.errors));
   assert.match(withData.records.find((entry) => entry.kind === "downloadable-file")?.content ?? "", /STATUS:TENTATIVE/);

@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "shell.powershell.scheduled-eol-7.6",
   "ecosystem": "shell",
-  "purl": "pkg:generic/powershell",
+  "purl": "pkg:github/powershell/powershell",
   "affectedVersions": "vers:semver/>=7.6.0|<7.7.0-0",
   "event": "scheduled-end-of-life",
   "severity": "low",

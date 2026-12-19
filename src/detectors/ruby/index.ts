@@ -1,3 +1,4 @@
+import { detectorIdentity } from "../../runtime-identity.js";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { MISE_FILE_NAMES, MISE_FILES, miseDeclarations } from "../../version-files/mise.js";
 import { PINNED_RUBY_VERSION } from "./parse-ruby-runtime.js";
@@ -149,7 +150,7 @@ function indexRules(rules: RuleList): {
     else gemRules.set(name, [rule]);
   }
   return {
-    runtimeRules: rules.filter((rule) => rule.purl === RUNTIME_PURL),
+    runtimeRules: rules.filter((rule) => detectorIdentity(rule.purl) === RUNTIME_PURL),
     gemRules,
   };
 }

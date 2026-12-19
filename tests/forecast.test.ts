@@ -217,7 +217,7 @@ test("acc-predicted-eol preserves released Ebb estimates and groups them without
   const predictions = output.predictions ?? [];
   assert.deepEqual(
     predictions.map(({ purl }) => purl),
-    ["pkg:generic/rust@1.100", "pkg:generic/golang@1.26", "pkg:generic/ruby@3.4"],
+    ["pkg:github/rust-lang/rust@1.100", "pkg:generic/golang@1.26", "pkg:github/ruby/ruby@3.4"],
   );
   assert.deepEqual(
     output.buckets.flatMap((bucket) => bucket.predictions ?? []),

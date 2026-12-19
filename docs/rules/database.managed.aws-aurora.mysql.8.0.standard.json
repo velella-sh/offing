@@ -13,14 +13,14 @@
     {
       "title": "Amazon Aurora MySQL calendar, 8.0: standard support",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
-      "accessedAt": "2026-12-12",
+      "accessedAt": "2026-12-16",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/5c11d7e92dbabcd1749fa636790a1537ccbaf4ceaccbf88a4e4db48cc4276361.snapshot",
       "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-12",
-    "reviewer": "ebb-gates@14"
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@20"
   }
 }

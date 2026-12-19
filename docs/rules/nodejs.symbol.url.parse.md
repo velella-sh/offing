@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.symbol.url.parse.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on October 17, 2022 and backported it to v18.13.0 on January 5, 2023. Node.js v24.0.0 added a runtime warning for application code. The function is not standardized and can parse URLs inconsistently.
@@ -29,7 +29,7 @@ Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on Oct
 | Status | Deprecated |
 | Severity | medium |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=18.13.0` |
 | Date from the source | 2022-10-17 |
 | Replacement | The WHATWG URL API, new URL() |
@@ -116,7 +116,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "url.parse is deprecated",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Deprecated as of 2022-10-17. Affected versions: vers:semver/>=18.13.0. Source: Node.js deprecations: DEP0169 url.parse (https://nodejs.org/api/deprecations.html)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The WHATWG URL API, new URL()"
@@ -165,10 +165,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import { legacyRegistry } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -39,7 +40,7 @@ async function repository(files: Record<string, string>): Promise<string> {
 }
 
 async function committedRules(): Promise<RegistryV2Rule[]> {
-  return validateRegistryV2(JSON.parse(await readFile("node_modules/@velella/ebb/registry/terraform.json", "utf8")))
+  return validateRegistryV2(parseRegistry(await readFile("node_modules/@velella/ebb/registry/terraform.json", "utf8")))
     .rules;
 }
 
@@ -339,7 +340,7 @@ test("matches a patch release and a GKE version suffix in its minor line", async
 
 test("the Kubernetes registry judges EKS, GKE, and AKS control-plane versions in Terraform", async () => {
   const { rules } = validateRegistryV2(
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
   );
   for (const purl of ["pkg:generic/amazon-eks", "pkg:generic/google-gke", "pkg:generic/azure-aks"]) {
     const matching = rules.filter((item) => item.purl === purl);

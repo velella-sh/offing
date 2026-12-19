@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "terraform.function.list-map",
   "ecosystem": "terraform",
-  "purl": "pkg:generic/terraform",
+  "purl": "pkg:github/hashicorp/terraform",
   "affectedVersions": "vers:semver/>=0.15.0",
   "event": "removed",
   "severity": "high",

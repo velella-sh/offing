@@ -17,7 +17,7 @@ json_twin: "/rules/python.module.msilib.removed.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/python
+offing check pkg:github/python/cpython
 ```
 
 Python 3.13 removed the msilib module (PEP 594), so importing it raises ModuleNotFoundError.
@@ -29,7 +29,7 @@ Python 3.13 removed the msilib module (PEP 594), so importing it raises ModuleNo
 | Status | Removed |
 | Severity | high |
 | Ecosystem | `python` |
-| Component | `pkg:generic/python` |
+| Component | `pkg:github/python/cpython` |
 | Affected versions | `vers:pypi/>=3.13` |
 | Date from the source | 2024-10-07 |
 | Evidence last seen | 2026-10-30 |
@@ -115,7 +115,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "The msilib module was removed in Python 3.13",
-        "identifier": "pkg:generic/python"
+        "identifier": "pkg:github/python/cpython"
       },
       "citation": [
         {
@@ -148,7 +148,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/python?",
+          "name": "What is the lifecycle status of pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Removed as of 2024-10-07. Affected versions: vers:pypi/>=3.13. Source: PEP 594 — Removing dead batteries from the standard library (https://peps.python.org/pep-0594/)."
@@ -156,10 +156,10 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/python?",
+          "name": "How do I check pkg:github/python/cpython?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/python."
+            "text": "Run offing check pkg:github/python/cpython."
           }
         }
       ]

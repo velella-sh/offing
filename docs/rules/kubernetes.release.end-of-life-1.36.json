@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.rule.v1",
   "id": "kubernetes.release.end-of-life-1.36",
   "ecosystem": "kubernetes",
-  "purl": "pkg:generic/kubernetes",
+  "purl": "pkg:github/kubernetes/kubernetes",
   "affectedVersions": "vers:semver/>=1.36.0|<1.37.0",
   "event": "scheduled-end-of-life",
   "severity": "low",

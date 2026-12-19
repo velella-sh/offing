@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.alpine.util-linux.eol-2027-11-01",
+  "ecosystem": "distro",
+  "purl": "pkg:apk/alpine/util-linux",
+  "affectedVersions": "vers:apk/2.41.6-r1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "util-linux packages for Alpine Linux 3.23 main end of life on 2027-11-01",
+  "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23 main. This rule covers 1 util-linux package version recorded for that release.",
+  "deadline": "2027-11-01",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux util-linux package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/util-linux/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ab3c861e366a46f6a3323b1596a61c4cfedb7b431035297547c608738751d8b2-6ebbc22778fbd7945fc6bf9fd04f381fe2a2557e9a2bc1bab0262c7589559ed4",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux util-linux package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/util-linux/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/0ccb9c4e80f4d20f002aca7246b1734f9e657f902ede9cca951183aecefb8850-5347f9d386c8684e7f5cc160ae8595c5c3d3cfedcfdc758f5e022a46e560b944",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux util-linux package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/util-linux/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/5c0118570747173c5a01da7932cfcbd4353330fdb72eb7150f277ac293334e7e-5203997fd034f9517c203011f686793ae91fc89b77798343067578863a1b3f01",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux util-linux package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/util-linux/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/6fd8e1ba603ee0f04454311a5fbf4c5b26247a86614bb226bdc314846af44cf3-3eeded801c50298402ebf99548f6824bb01090f5b32d33cd3caebd2a7a702598",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Alpine Linux util-linux package records",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/util-linux/APKBUILD",
+      "accessedAt": "2026-12-14",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d0b3d81747340b81bcdb729336929553874b445a111feda6a87112e11c572401-66ee0d01fb76c3aa8edb70b694b3c7c8c283322ba5356c29089e6009db7716da",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@18"
+  }
+}

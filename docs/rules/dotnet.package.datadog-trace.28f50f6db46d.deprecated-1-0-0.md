@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0.html"
 image: "/assets/og/dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0.json"
 ---
 
@@ -34,14 +34,14 @@ NuGet marks 54 listed stable version(s) of Datadog.Trace as deprecated (reasons:
 | Date from the source | The source gives no day |
 | Replacement | Datadog.Trace |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0` |
 
 ## Sources
 
-- [Datadog.Trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/0.1.0/1.19.4.json) (accessed 2026-12-09)
-- [Datadog.Trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/1.19.5/2.21.0.json) (accessed 2026-12-09)
+- [Datadog.Trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/0.1.0/1.19.4.json) (accessed 2026-12-14)
+- [Datadog.Trace NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/datadog.trace/page/1.19.5/2.21.0.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -77,7 +77,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Datadog.Trace is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 54 listed stable version(s) of Datadog.Trace as deprecated (reasons: Legacy). The publisher's message: \"This major version of the package is no longer receiving updates.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",

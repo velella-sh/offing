@@ -12,14 +12,14 @@
     {
       "title": "github.com/anchore/syft v1.57.2 go.mod",
       "url": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
-      "accessedAt": "2026-12-09",
-      "archiveUrl": "https://raw.githubusercontent.com/anchore/syft/1a72047fd46c72e0a12ee77e24b23d2316753d08/go.mod",
-      "archivedAt": "2026-11-16"
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/ffd5565927383401d5f79a9c5f4d77795706d3116b38ff13e7c77447b5434d3a",
+      "archivedAt": "2026-12-16"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@17"
   }
 }

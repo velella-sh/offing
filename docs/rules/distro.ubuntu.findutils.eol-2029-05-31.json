@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.ubuntu.findutils.eol-2029-05-31",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/ubuntu/findutils",
+  "affectedVersions": "vers:deb/4.9.0-5|4.9.0-5build1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "findutils packages for Ubuntu 24.04 end of life on 2029-05-31",
+  "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. This rule covers 2 findutils package versions recorded for that release.",
+  "deadline": "2029-05-31",
+  "sources": [
+    {
+      "title": "distro-info-data Ubuntu releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/24771d1b57582971a344571b09f29ecef1a43e18806307b49213c4b2456b6306-4d885d8ebe21b26874eb20b54e484f4a0842f5537233952a151ba5300b560358",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu findutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/a84460ff2972047fdd71cb802497992edd895f132a681c43282c2e27d74a3d8a-505fb93bfd1e8d3f90c84355f1369b831d8f30d05ce66b52f6cda192cb8cc98a",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu findutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/d51bed95558491b4e5953275967f9dd0e6506b88bafc6b0ddfb417e1d7957a73-977c5512f66e5d82b895351a15b2d5ee174639a98f90d8012ff0afe93f245419",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu findutils package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/c428661c5fe3c1da23b615e302ecd1a4d73ce6c34ca863b91da30aee744e9144-97c3d3094fa1773191f8bab0e1cd372b3265758d5ed87b58b8f2f0c3ed2640d3",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@20"
+  }
+}

@@ -8,6 +8,7 @@
 // Dependabot itself is not run: docs/COMPARISON_METHOD.md section 7 records why that is not possible
 // against a pinned commit.
 
+import { parseRegistry } from "../../../src/parse-registry.js";
 import { execFile } from "node:child_process";
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -88,7 +89,7 @@ async function registryRules(root: string): Promise<RegistryV2Rule[]> {
   const rules: RegistryV2Rule[] = [];
   const dir = join(root, "node_modules/@velella/ebb/registry");
   for (const name of (await readdir(dir)).filter((file) => file.endsWith(".json")).sort()) {
-    const parsed: unknown = JSON.parse(await readFile(join(dir, name), "utf8"));
+    const parsed: unknown = parseRegistry(await readFile(join(dir, name), "utf8"));
     if (!isRegistry(parsed)) continue;
     rules.push(...validateRegistryV2(parsed).rules);
   }

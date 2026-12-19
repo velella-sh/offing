@@ -13,14 +13,14 @@
     {
       "title": "dd-trace NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/dd-trace/page/1.20.0/2.26.0.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-14",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/dd-trace.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-14",
+    "reviewer": "ebb-gates@17"
   }
 }

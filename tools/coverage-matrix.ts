@@ -17,6 +17,7 @@
 // so both render as-is on GitHub and on the npm package page.
 // It reads local files only, uses no clock, and never uses the network.
 
+import { parseRegistry } from "../src/parse-registry.js";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -341,7 +342,7 @@ export async function loadRegistryRulesById(root = "."): Promise<Map<string, Reg
   const directory = resolve(root, REGISTRY_DIRECTORY);
   const rules = new Map<string, RegistryV2Rule>();
   for (const name of (await readdir(directory)).filter((file) => file.endsWith(".json")).sort()) {
-    const value = JSON.parse(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
+    const value = parseRegistry(await readFile(join(directory, name), "utf8")) as { schemaVersion?: string };
     if (value.schemaVersion !== REGISTRY_V2_SCHEMA_VERSION) continue;
     for (const rule of validateRegistryV2(value).rules) {
       if (rules.has(rule.id)) throw new Error(`Rule id "${rule.id}" appears in more than one registry.`);

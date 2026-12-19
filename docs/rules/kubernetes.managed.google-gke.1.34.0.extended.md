@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/kubernetes.managed.google-gke.1.34.0.extended.html"
 canonical_url: "https://velella.sh/offing/rules/kubernetes.managed.google-gke.1.34.0.extended.html"
 image: "/assets/og/kubernetes.managed.google-gke.1.34.0.extended.svg"
-review_date: "2026-12-11"
-last_modified_at: "2026-12-11"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/kubernetes.managed.google-gke.1.34.0.extended.json"
 ---
 
@@ -33,13 +33,13 @@ Google Kubernetes Engine lists 2027-11-25 as the extended support boundary for 1
 | Affected versions | `vers:semver/>=1.34.0\|<1.35.0` |
 | Date from the source | 2027-11-25 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-11 by ebb-gates@9, drafted by the `managed-google-kubernetes` importer |
-| Review due | 2027-12-11 (365 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `managed-google-kubernetes` importer |
+| Review due | 2027-12-19 (365 days after the last review) |
 | Rule ID | `kubernetes.managed.google-gke.1.34.0.extended` |
 
 ## Sources
 
-- [Google Kubernetes Engine calendar, 1.34: extended support](https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-12-11)
+- [Google Kubernetes Engine calendar, 1.34: extended support](https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -89,7 +89,7 @@ This page is generated from [`registry/kubernetes.json`](https://github.com/vele
       "headline": "Google Kubernetes Engine 1.34 reaches the end of extended support — dates, impact, migration",
       "description": "Google Kubernetes Engine lists 2027-11-25 as the extended support boundary for 1.34.",
       "inLanguage": "en",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-19",
       "keywords": [
         "end-of-extended-support",
         "kubernetes",

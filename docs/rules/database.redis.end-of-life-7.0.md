@@ -17,7 +17,7 @@ json_twin: "/rules/database.redis.end-of-life-7.0.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/redis
+offing check pkg:github/redis/redis
 ```
 
 Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from the vendor: the Redis Open Source supported-versions table drops it, and 7.0.15 from 2024-01-09 is the last patch for the line.
@@ -29,7 +29,7 @@ Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from th
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `database` |
-| Component | `pkg:generic/redis` |
+| Component | `pkg:github/redis/redis` |
 | Affected versions | `vers:semver/>=7.0.0\|<7.1.0` |
 | Date from the source | 2024-07-29 |
 | Replacement | Redis 7.4 or later |
@@ -121,7 +121,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "about": {
         "@type": "Thing",
         "name": "Redis 7.0 is end-of-life",
-        "identifier": "pkg:generic/redis"
+        "identifier": "pkg:github/redis/redis"
       },
       "citation": [
         {
@@ -149,7 +149,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/redis?",
+          "name": "What is the lifecycle status of pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2024-07-29. Affected versions: vers:semver/>=7.0.0|\u003c7.1.0. Source: Redis Open Source version management (https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/)."
@@ -157,7 +157,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/redis?",
+          "name": "What replaces pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Redis 7.4 or later"
@@ -165,10 +165,10 @@ This page is generated from [`registry/database.json`](https://github.com/velell
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/redis?",
+          "name": "How do I check pkg:github/redis/redis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/redis."
+            "text": "Run offing check pkg:github/redis/redis."
           }
         }
       ]

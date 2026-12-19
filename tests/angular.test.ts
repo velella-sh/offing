@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -36,7 +37,7 @@ type Rule = {
 };
 
 async function angularRules(): Promise<Rule[]> {
-  const registry = JSON.parse(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
+  const registry = parseRegistry(await readFile(resolve("node_modules/@velella/ebb/registry/npm.json"), "utf8")) as {
     rules: Rule[];
   };
   return registry.rules.filter((rule) => rule.purl === ANGULAR_PURL);

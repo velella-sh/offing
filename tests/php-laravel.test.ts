@@ -1,3 +1,4 @@
+import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
 import { readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -21,7 +22,7 @@ after(async () => {
 
 async function committedRules(): Promise<RegistryV2Rule[]> {
   return (
-    JSON.parse(await readFile("node_modules/@velella/ebb/registry/php.json", "utf8")) as { rules: RegistryV2Rule[] }
+    parseRegistry(await readFile("node_modules/@velella/ebb/registry/php.json", "utf8")) as { rules: RegistryV2Rule[] }
   ).rules;
 }
 

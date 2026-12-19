@@ -17,7 +17,7 @@ json_twin: "/rules/ruby.runtime.eol-1.9.3.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/ruby
+offing check pkg:github/ruby/ruby
 ```
 
 The Ruby maintenance branches page marks Ruby 1.9.3 as eol: normal maintenance ended on 2014-02-24 and the branch reached end-of-life on 2015-02-23.
@@ -29,7 +29,7 @@ The Ruby maintenance branches page marks Ruby 1.9.3 as eol: normal maintenance e
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `ruby` |
-| Component | `pkg:generic/ruby` |
+| Component | `pkg:github/ruby/ruby` |
 | Affected versions | `vers:gem/>=1.9.3\|<2.0.0` |
 | Date from the source | 2015-02-23 |
 | Replacement | Ruby 3.4 or later |
@@ -117,7 +117,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Ruby 1.9.3 is end-of-life",
-        "identifier": "pkg:generic/ruby"
+        "identifier": "pkg:github/ruby/ruby"
       },
       "citation": [
         {
@@ -145,7 +145,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/ruby?",
+          "name": "What is the lifecycle status of pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2015-02-23. Affected versions: vers:gem/>=1.9.3|\u003c2.0.0. Source: Ruby maintenance branches (https://www.ruby-lang.org/en/downloads/branches/)."
@@ -153,7 +153,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/ruby?",
+          "name": "What replaces pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ruby 3.4 or later"
@@ -161,10 +161,10 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/ruby?",
+          "name": "How do I check pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/ruby."
+            "text": "Run offing check pkg:github/ruby/ruby."
           }
         }
       ]

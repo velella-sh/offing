@@ -17,7 +17,7 @@ json_twin: "/rules/ruby.runtime.eol-3.2.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/ruby
+offing check pkg:github/ruby/ruby
 ```
 
 The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.
@@ -29,12 +29,12 @@ The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance end
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `ruby` |
-| Component | `pkg:generic/ruby` |
+| Component | `pkg:github/ruby/ruby` |
 | Affected versions | `vers:gem/>=3.2.0\|<3.3.0` |
 | Date from the source | 2026-04-01 |
 | Replacement | Ruby 3.4 or later |
 | Evidence last seen | 2026-10-18 |
-| Reviewed | 2026-12-12 by ebb-gates@12 |
+| Reviewed | 2026-12-12 by ebb-gates@16 |
 | Review due | 2027-03-12 (90 days after the last review) |
 | Rule ID | `ruby.runtime.eol-3.2` |
 
@@ -116,7 +116,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "about": {
         "@type": "Thing",
         "name": "Ruby 3.2 is end-of-life",
-        "identifier": "pkg:generic/ruby"
+        "identifier": "pkg:github/ruby/ruby"
       },
       "citation": [
         {
@@ -139,7 +139,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/ruby?",
+          "name": "What is the lifecycle status of pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2026-04-01. Affected versions: vers:gem/>=3.2.0|\u003c3.3.0. Source: Ruby maintenance branches (https://www.ruby-lang.org/en/downloads/branches/)."
@@ -147,7 +147,7 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/ruby?",
+          "name": "What replaces pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ruby 3.4 or later"
@@ -155,10 +155,10 @@ This page is generated from [`registry/ruby.json`](https://github.com/velella-sh
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/ruby?",
+          "name": "How do I check pkg:github/ruby/ruby?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/ruby."
+            "text": "Run offing check pkg:github/ruby/ruby."
           }
         }
       ]

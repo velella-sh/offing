@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "distro.ubuntu.debconf.eol-2027-06-01",
+  "ecosystem": "distro",
+  "purl": "pkg:deb/ubuntu/debconf",
+  "affectedVersions": "vers:deb/1.5.77|1.5.79|1.5.79ubuntu1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "debconf packages for Ubuntu 22.04 end of life on 2027-06-01",
+  "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. This rule covers 3 debconf package versions recorded for that release.",
+  "deadline": "2027-06-01",
+  "sources": [
+    {
+      "title": "distro-info-data Ubuntu releases",
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/24771d1b57582971a344571b09f29ecef1a43e18806307b49213c4b2456b6306-4d885d8ebe21b26874eb20b54e484f4a0842f5537233952a151ba5300b560358",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu debconf package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/1e8feb059df8a72c6b337cc1e2a51491d2919bd2ef8f42e5e8bc3fa9ed27e7c0-be0672db71bbbf13c016234aa9cee0c933936830d6995b2426beb6f5b4558a55",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu debconf package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/2e0bb7b911ccd84bcc07863f9beb432b8451f8feb657678b8fd86ec781ab1e2b-b951eb97f05c83fdbb2a02af8ae5a9ec2e4ca46efef3a73d9a5fd82b9bcd6415",
+      "archivedAt": "2026-12-14"
+    },
+    {
+      "title": "Ubuntu debconf package records",
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-16",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b707df5ff6332ccd07c4ce217d778ca3a040a0be/importer-evidence/vendor-feeds/2026-12-14/6a3ac23fe8229843d0415b06145664016e7eba3622e6d46c24cbb10a1aa36304-70d861bf62964b0e6b910156d5ca8da6d2c33eca80609999fc7d88414905845a",
+      "archivedAt": "2026-12-14"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "reviewer": "ebb-gates@20"
+  }
+}

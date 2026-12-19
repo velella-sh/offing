@@ -17,7 +17,7 @@ json_twin: "/rules/terraform.cli.end-of-support-1.13.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/terraform
+offing check pkg:github/hashicorp/terraform
 ```
 
 HashiCorp supports the two most recent Terraform release lines. Terraform 1.13 (first released 2025-08-20) stopped being one of them when Terraform 1.15 was released on 2026-04-29. endoflife.date records 2026-04-29 as the end-of-life date for the 1.13 line. The HashiCorp support policy page could not be read when this rule was reviewed, so the support window is taken from the endoflife.date record and the dates of the hashicorp/terraform GitHub releases.
@@ -29,7 +29,7 @@ HashiCorp supports the two most recent Terraform release lines. Terraform 1.13 (
 | Status | End of support |
 | Severity | high |
 | Ecosystem | `terraform` |
-| Component | `pkg:generic/terraform` |
+| Component | `pkg:github/hashicorp/terraform` |
 | Affected versions | `vers:semver/>=1.13.0\|<1.14.0` |
 | Date from the source | 2026-04-29 |
 | Replacement | Terraform 1.15 or later |
@@ -123,7 +123,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "about": {
         "@type": "Thing",
         "name": "Terraform CLI 1.13 is no longer a supported release line",
-        "identifier": "pkg:generic/terraform"
+        "identifier": "pkg:github/hashicorp/terraform"
       },
       "citation": [
         {
@@ -161,7 +161,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/terraform?",
+          "name": "What is the lifecycle status of pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of support as of 2026-04-29. Affected versions: vers:semver/>=1.13.0|\u003c1.14.0. Source: endoflife.date: Terraform (https://endoflife.date/terraform)."
@@ -169,7 +169,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/terraform?",
+          "name": "What replaces pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Terraform 1.15 or later"
@@ -177,10 +177,10 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/terraform?",
+          "name": "How do I check pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/terraform."
+            "text": "Run offing check pkg:github/hashicorp/terraform."
           }
         }
       ]

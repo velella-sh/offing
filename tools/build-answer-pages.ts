@@ -29,6 +29,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import type { RegistryV2, RegistryV2Rule } from "@velella/ebb/registry";
+import { detectorIdentity } from "../src/runtime-identity.js";
 import { purlIdentity, parsePurl } from "@velella/ebb/purl";
 import { SITE_URL, loadRegistries } from "./build-reference-pages.js";
 import type { GeneratedFile } from "./build-reference-pages.js";
@@ -227,7 +228,7 @@ function groupByPurl(registries: readonly RegistryV2[]): Map<string, RegistryV2R
   const groups = new Map<string, RegistryV2Rule[]>();
   for (const registry of registries) {
     for (const rule of registry.rules) {
-      const purl = canonicalPurl(rule.purl);
+      const purl = detectorIdentity(canonicalPurl(rule.purl));
       const existing = groups.get(purl);
       if (existing) existing.push(rule);
       else groups.set(purl, [rule]);

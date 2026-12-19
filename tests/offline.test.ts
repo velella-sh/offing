@@ -1,3 +1,4 @@
+import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import dns from "node:dns";
@@ -131,7 +132,7 @@ async function projectWithEverything(): Promise<string> {
 /** A cache holding a bundle that cannot verify (a placeholder signature), so loading it exercises verification too. */
 async function cacheWithUnverifiableBundle(): Promise<string> {
   const root = await scratch("registry");
-  await cp(resolve("node_modules/@velella/ebb/registry"), join(root, "registry"), { recursive: true });
+  await copyRegistry(root);
   await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt: "2999-01-01T00:00:00Z", minimumEbbVersion: "0.1.0" });

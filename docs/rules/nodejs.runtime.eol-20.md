@@ -17,7 +17,7 @@ json_twin: "/rules/nodejs.runtime.eol-20.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/nodejs
+offing check pkg:github/nodejs/node
 ```
 
 Node.js 20 no longer receives security or bug fixes.
@@ -29,12 +29,12 @@ Node.js 20 no longer receives security or bug fixes.
 | Status | End of life |
 | Severity | high |
 | Ecosystem | `nodejs` |
-| Component | `pkg:generic/nodejs` |
+| Component | `pkg:github/nodejs/node` |
 | Affected versions | `vers:semver/>=20.0.0\|<21.0.0` |
 | Date from the source | 2026-04-30 |
 | Replacement | Node.js 22 LTS or later |
 | Evidence last seen | 2026-10-17 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `nodejs-schedule` importer |
+| Reviewed | 2026-12-13 by ebb-gates@16, drafted by the `nodejs-schedule` importer |
 | Review due | 2027-12-13 (365 days after the last review) |
 | Rule ID | `nodejs.runtime.eol-20` |
 
@@ -116,7 +116,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "about": {
         "@type": "Thing",
         "name": "Node.js 20 is end-of-life",
-        "identifier": "pkg:generic/nodejs"
+        "identifier": "pkg:github/nodejs/node"
       },
       "citation": [
         {
@@ -139,7 +139,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/nodejs?",
+          "name": "What is the lifecycle status of pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of life as of 2026-04-30. Affected versions: vers:semver/>=20.0.0|\u003c21.0.0. Source: Node.js Release Working Group schedule (https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)."
@@ -147,7 +147,7 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/nodejs?",
+          "name": "What replaces pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Node.js 22 LTS or later"
@@ -155,10 +155,10 @@ This page is generated from [`registry/nodejs.json`](https://github.com/velella-
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/nodejs?",
+          "name": "How do I check pkg:github/nodejs/node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/nodejs."
+            "text": "Run offing check pkg:github/nodejs/node."
           }
         }
       ]

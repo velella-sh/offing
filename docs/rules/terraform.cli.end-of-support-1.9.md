@@ -17,7 +17,7 @@ json_twin: "/rules/terraform.cli.end-of-support-1.9.json"
 Check a version:
 
 ```bash
-offing check pkg:generic/terraform
+offing check pkg:github/hashicorp/terraform
 ```
 
 HashiCorp supports the two most recent Terraform release lines. Terraform 1.9 (first released 2024-06-26) stopped being one of them when Terraform 1.11 was released on 2025-02-27.
@@ -29,7 +29,7 @@ HashiCorp supports the two most recent Terraform release lines. Terraform 1.9 (f
 | Status | End of support |
 | Severity | medium |
 | Ecosystem | `terraform` |
-| Component | `pkg:generic/terraform` |
+| Component | `pkg:github/hashicorp/terraform` |
 | Affected versions | `vers:semver/>=1.9.0\|<1.10.0` |
 | Date from the source | 2025-02-27 |
 | Replacement | Terraform 1.16 or later |
@@ -127,7 +127,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "about": {
         "@type": "Thing",
         "name": "Terraform CLI 1.9 is no longer a supported release line",
-        "identifier": "pkg:generic/terraform"
+        "identifier": "pkg:github/hashicorp/terraform"
       },
       "citation": [
         {
@@ -175,7 +175,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the lifecycle status of pkg:generic/terraform?",
+          "name": "What is the lifecycle status of pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "End of support as of 2025-02-27. Affected versions: vers:semver/>=1.9.0|\u003c1.10.0. Source: hashicorp/terraform release v1.11.0 (https://github.com/hashicorp/terraform/releases/tag/v1.11.0)."
@@ -183,7 +183,7 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "What replaces pkg:generic/terraform?",
+          "name": "What replaces pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Terraform 1.16 or later"
@@ -191,10 +191,10 @@ This page is generated from [`registry/terraform.json`](https://github.com/velel
         },
         {
           "@type": "Question",
-          "name": "How do I check pkg:generic/terraform?",
+          "name": "How do I check pkg:github/hashicorp/terraform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run offing check pkg:generic/terraform."
+            "text": "Run offing check pkg:github/hashicorp/terraform."
           }
         }
       ]

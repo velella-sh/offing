@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94.html"
 image: "/assets/og/dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-14"
+last_modified_at: "2026-12-14"
 json_twin: "/rules/dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94.json"
 ---
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of Haukcode.WkHtmlToPdfDotNet as deprecat
 | Affected versions | `vers:nuget/1.5.94` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-14 by ebb-gates@17, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-14 (90 days after the last review) |
 | Rule ID | `dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94` |
 
 ## Sources
 
-- [Haukcode.WkHtmlToPdfDotNet NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/haukcode.wkhtmltopdfdotnet/index.json) (accessed 2026-12-09)
+- [Haukcode.WkHtmlToPdfDotNet NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/haukcode.wkhtmltopdfdotnet/index.json) (accessed 2026-12-14)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "Haukcode.WkHtmlToPdfDotNet is deprecated on NuGet — dates, impact, migration",
       "description": "NuGet marks 1 listed stable version(s) of Haukcode.WkHtmlToPdfDotNet as deprecated (reasons: Other). The publisher's message: \"Only Readme file updated\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "keywords": [
         "deprecated",
         "dotnet",
