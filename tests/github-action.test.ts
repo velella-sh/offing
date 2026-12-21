@@ -115,7 +115,10 @@ test("a clean run writes the zero-findings summary, no annotations, and exits 0"
     normalizeDataLine(run.summary),
     `## Offing\n\nFound **0** new lifecycle findings; passed the severity gate.\n\nData: <data>\n`,
   );
-  assert.match(run.summary, /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\)$/m);
+  assert.match(
+    run.summary,
+    /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\) — Ebb: https:\/\/github\.com\/velella-sh\/ebb$/m,
+  );
 });
 
 test("a run whose findings meet the severity gate fails with the finding and gate annotations", async () => {
@@ -151,7 +154,10 @@ test("a run whose findings meet the severity gate fails with the finding and gat
       "",
     ].join("\n"),
   );
-  assert.match(run.summary, /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\)$/m);
+  assert.match(
+    run.summary,
+    /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\) — Ebb: https:\/\/github\.com\/velella-sh\/ebb$/m,
+  );
 });
 
 test("the outputs name the most severe finding and the earliest deadline", async () => {

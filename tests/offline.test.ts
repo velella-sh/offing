@@ -2,7 +2,7 @@ import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import dns from "node:dns";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
@@ -133,7 +133,6 @@ async function projectWithEverything(): Promise<string> {
 async function cacheWithUnverifiableBundle(): Promise<string> {
   const root = await scratch("registry");
   await copyRegistry(root);
-  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt: "2999-01-01T00:00:00Z", minimumEbbVersion: "0.1.0" });
   const cache = await scratch("cache");

@@ -26,11 +26,11 @@ Replacement: Google Play Billing Library 9.x or later.
 2. **Align other Play Billing declarations.** Update every other Gradle module, `libs.versions.toml` entry, and dependency-management block that still pins the 8.x major.
 3. **Read the migration guide for the jump.** A major upgrade of `com.android.billingclient:billing` can require BillingClient API changes; work through the Play Billing Library migration guide for the jump from the reported major to the replacement before shipping.
 
-Then verify with `./gradlew assembleDebug` and `./gradlew dependencies`, which confirms the resolved Play Billing Library major matches the intended replacement. Full constraints and verification commands are on the [rule page](../rules/android.play-billing.version-8.md).
+Then verify with `./gradlew assembleDebug` and `./gradlew dependencies`, which confirms the resolved Play Billing Library major matches the intended replacement. Full constraints and verification commands are on the [rule page](https://velella.sh/ebb/rules/android-play-billing-version-8/).
 
 ## Sources
 
 - [Google Play Billing Library version deprecation — support timeline](https://developer.android.com/google/play/billing/deprecation-faq)
-- Rules: [`android.play-billing.version-8`](../rules/android.play-billing.version-8.md)
+- Rules: [`android.play-billing.version-8`](https://velella.sh/ebb/rules/android-play-billing-version-8/)
 
 Every claim above comes from the linked source and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

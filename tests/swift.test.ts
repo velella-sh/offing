@@ -1,5 +1,5 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { curatedRules } from "./ebb-legacy-fixtures.js";
+import { curatedRules } from "./ebb-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -279,10 +279,10 @@ test("the engine attributes a Swift finding to the detector", async () => {
 });
 
 test("every curated Swift rule has migration guidance with real verification commands", async () => {
-  for (const rule of await curatedRules(await committedRules(), "swift")) {
+  for (const rule of await curatedRules(await committedRules())) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
-      rule.migration.verification.some((check) => check.command.startsWith("xcodebuild")),
+      rule.migration.verification.some((check) => /^(?:xcodebuild|xcrun)\b/.test(check.command)),
       rule.id,
     );
     // The Xcode release rules also verify the SwiftPM package; an app target's deployment target is verified with Xcode alone.

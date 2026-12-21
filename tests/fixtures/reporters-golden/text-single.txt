@@ -1,7 +1,7 @@
 Offing scan
 Repository: /repository
 Findings: 1
-Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (today)
+Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (today) — Ebb: https://github.com/velella-sh/ebb
 Unclassified: 1 pinned reference (use JSON output for details)
 
 MEDIUM Title only

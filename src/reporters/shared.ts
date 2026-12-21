@@ -1,3 +1,4 @@
+import { EBB_DATA_URL } from "../data-text.js";
 import type { DataInfo, Finding, SourceLocation, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import type { Forecast } from "@velella/ebb/forecast";
@@ -70,7 +71,7 @@ export function findingOrder(left: Finding, right: Finding): number {
 /** One line saying which lifecycle data a result used and how fresh its evidence is. */
 export function describeData(data: DataInfo): string {
   const age = data.ageDays === 0 ? "today" : `${data.ageDays} day${data.ageDays === 1 ? "" : "s"} ago`;
-  return `Data: ${data.source} ${data.version}, evidence reviewed through ${data.reviewedThrough} (${age})${data.stale ? ", stale" : ""}`;
+  return `Data: ${data.source} ${data.version}, evidence reviewed through ${data.reviewedThrough} (${age})${data.stale ? ", stale" : ""} — Ebb: ${EBB_DATA_URL}`;
 }
 
 export const severityRank = (severity: Severity) => severityValues.indexOf(severity);

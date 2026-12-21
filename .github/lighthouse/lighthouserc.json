@@ -4,7 +4,7 @@
       "staticDistDir": "./_serve",
       "url": [
         "http://localhost/offing/",
-        "http://localhost/offing/rules/nodejs.runtime.eol-18.html",
+        "http://localhost/offing/DATA/",
         "http://localhost/offing/campaigns/demo/"
       ],
       "numberOfRuns": 3

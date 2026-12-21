@@ -38,6 +38,9 @@ export const command: CliCommand = {
         ...(days.value === undefined ? {} : { minimumSupportDays: Number(days.value) }),
         ...(asOf.value === undefined ? {} : { asOf: asOf.value }),
       });
+      process.stderr.write(
+        "Deprecated: offing recommend is a compatibility wrapper for Ebb data; use Ebb (https://velella.sh/ebb/). Kept for one release.\n",
+      );
       process.stdout.write(`${ctx.jsonErrors ? JSON.stringify(result, null, 2) : renderRecommendText(result)}\n`);
       return 0;
     } catch (error) {

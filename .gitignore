@@ -4,7 +4,6 @@ docs/_site/
 docs/.bundle/
 docs/llms-full.txt
 docs/sitemap.xml
-docs/rules/index.md
 docs/_data/dashboard.json
 docs/_data/dashboard-detectors.json
 docs/_data/dashboard-ecosystems.json

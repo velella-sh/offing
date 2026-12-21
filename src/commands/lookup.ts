@@ -25,6 +25,9 @@ export const command: CliCommand = {
     const name = (dated ? operands.slice(0, -1) : operands).join(" ");
     try {
       const result = await lookupProduct(name, version);
+      process.stderr.write(
+        "Deprecated: offing lookup is a compatibility wrapper for Ebb data; use Ebb (https://velella.sh/ebb/). Kept for one release.\n",
+      );
       process.stdout.write(`${ctx.jsonErrors ? JSON.stringify(result, null, 2) : renderLookupText(result)}\n`);
       return 0;
     } catch (error) {

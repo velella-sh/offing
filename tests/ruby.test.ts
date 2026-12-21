@@ -1,5 +1,5 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { curatedRules } from "./ebb-legacy-fixtures.js";
+import { curatedRules } from "./ebb-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -203,7 +203,7 @@ test("a repository without Ruby files scans to nothing", async () => {
 });
 
 test("every curated Ruby rule has migration guidance", async () => {
-  for (const rule of await curatedRules(await committedRules(), "ruby")) {
+  for (const rule of await curatedRules(await committedRules())) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(rule.migration.verification.length >= 1, rule.id);
   }

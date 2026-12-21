@@ -9,18 +9,15 @@
 // The current inventory is generated on demand, so a new page never edits a shared fixture: only a page
 // that disappears needs a redirect (or a deliberate baseline refresh at release time).
 //
-// Sources: docs/sitemap.xml (or the registry render when it is gitignored) plus every page file under
+// Sources: docs/sitemap.xml (or the rendered docs pages when it is gitignored) plus every page file under
 // docs/ that Mizzen publishes. A page is served at its pretty URL (`MCP.md` is `/MCP/`) unless its front matter sets
-// a `permalink` (rule and answer pages keep their `.html` addresses). Retired addresses live in the `redirects` map
-// of docs/mizzen.yml. No network.
+// a `permalink`. Retired addresses live in the `redirects` map of docs/mizzen.yml. No network.
 
 import { access, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { parse } from "yaml";
-
-import { loadRegistries, renderSitemap } from "./build-reference-pages.js";
 
 export const SITE_URL = "https://velella.sh/offing";
 /** Snapshot of the URLs the published site serves, captured from the last release. */
@@ -38,7 +35,7 @@ export const SITE_CONFIG_PATH = "docs/mizzen.yml";
  * Docs-relative paths the Pages workflow generates before Mizzen builds. They are gitignored, so a
  * fresh checkout has no on-disk copy, but the public URL stays in the inventory and baseline.
  */
-export const BUILD_TIME_DOCS_FILES = ["llms-full.txt", "sitemap.xml", "rules/index.md"] as const;
+export const BUILD_TIME_DOCS_FILES = ["llms-full.txt", "sitemap.xml"] as const;
 /** Machine files at the site root that Pages generates (subset of BUILD_TIME_DOCS_FILES). */
 export const BUILD_TIME_MACHINE_FILES = ["llms-full.txt", "sitemap.xml"] as const;
 
@@ -46,13 +43,42 @@ export function parseSitemapUrls(sitemap: string): string[] {
   return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!);
 }
 
-/** Sitemap text from disk, or rendered from the registry when the file is gitignored. */
+/** Sitemap XML for the published docs pages and machine files. */
+export function renderSitemap(urls: readonly string[]): string {
+  const locations = [...new Set(urls)]
+    .sort((left, right) => left.localeCompare(right))
+    .map((url) => `  <url><loc>${url}</loc></url>`);
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...locations,
+    "</urlset>",
+    "",
+  ].join("\n");
+}
+
+/** Public URLs of every page and build-time machine file under docs/. */
+export async function docsPageUrls(root = "."): Promise<string[]> {
+  const docsRoot = resolve(root, "docs");
+  const urls = new Set<string>();
+  for (const file of await listPageFiles(docsRoot)) {
+    const url = urlForDocsPath(file, file.endsWith(".md") ? await readPermalink(join(docsRoot, file)) : undefined);
+    if (url !== undefined) urls.add(url);
+  }
+  for (const file of BUILD_TIME_DOCS_FILES) {
+    const url = urlForDocsPath(file);
+    if (url !== undefined) urls.add(url);
+  }
+  return [...urls].sort((left, right) => left.localeCompare(right));
+}
+
+/** Sitemap text from disk, or rendered from docs pages when the file is gitignored. */
 export async function readSitemapText(root = "."): Promise<string> {
   const path = join(resolve(root, "docs"), "sitemap.xml");
   try {
     return await readFile(path, "utf8");
   } catch {
-    return renderSitemap(await loadRegistries(join(resolve(root), "node_modules/@velella/ebb/registry")));
+    return renderSitemap(await docsPageUrls(root));
   }
 }
 

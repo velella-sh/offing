@@ -41,7 +41,7 @@ on the detector’s implementation.
   The rule for `pkg:github/actions/checkout` covers versions below 5.0.0.
   Explain how parsing retains the location so the forecast can show the
   September 23, 2026 deadline and rule ID beside the declaration.
-  [Runnable example](forecast-in-30-seconds.md) · [Exact rule reference](https://velella.sh/offing/rules/github-actions.checkout.node20.html)
+  [Runnable example](forecast-in-30-seconds.md) · [Exact rule reference](https://velella.sh/ebb/rules/github-actions-checkout-node20/)
 - Explain the limits of static evidence, including declarations whose version
   cannot be resolved and ecosystems with incomplete lifecycle coverage.
   [Compatibility and coverage](../COMPATIBILITY.md)

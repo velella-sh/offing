@@ -128,7 +128,7 @@ This repository adds the part only a scanner can prove: fixtures that show a det
 
    It looks the rule up in the installed `@velella/ebb` and creates both fixtures under `tests/fixtures/<rule-id>/`. The whole path, with one real rule: [From a source to a merged pull request](docs/RULES.md#from-a-source-to-a-merged-pull-request).
 4. **Write both fixtures.** `tests/fixtures/<rule-id>/match/` holds the smallest repository that must report the rule; `clean/` holds a lookalike that must not. Both are scanned as untrusted input and never executed. If the rule depends on detector behavior rather than usage matching, such as a manifest field or a lockfile form, add a case to [`tests/npm.test.ts`](tests/npm.test.ts) too.
-5. **Check.** Run `node dist/src/cli.js rules test <rule-id>`, `npm run build:reference`, then `npm run check`. The last one is the gate CI uses.
+5. **Check.** Run `node dist/src/cli.js rules test <rule-id>`, then `npm run check`. The last one is the gate CI uses.
 6. **Open a pull request** with `Closes #<issue>` (if there is one). The template asks for the commands you ran and the evidence link.
 
 ## Add a new detector

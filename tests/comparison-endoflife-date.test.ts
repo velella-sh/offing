@@ -274,6 +274,6 @@ test("the committed result counts add up and its disagreements carry both source
     assert.match(disagreement.offingDate, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(disagreement.endoflifeDate, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(disagreement.sources.endoflife, /^https:\/\/endoflife\.date\//);
-    assert.match(disagreement.sources.offing, /^https:\/\/github\.com\/velella-sh\/offing\//);
+    assert.match(disagreement.sources.offing, /^https:\/\/velella\.sh\/ebb\/rules\//);
   }
 });

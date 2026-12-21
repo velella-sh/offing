@@ -1,5 +1,4 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { legacyRegistry } from "./ebb-legacy-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -487,9 +486,7 @@ test("a rule file with an unreadable Package URL is skipped", async () => {
 });
 
 test("curated Terraform rules still in the Terraform registry retain their migration guidance", async () => {
-  const previous = await legacyRegistry("terraform");
-  const curated = new Set(previous.rules.filter((rule) => rule.migration).map((rule) => rule.id));
-  const current = (await committedRules()).filter((item) => curated.has(item.id));
+  const current = (await committedRules()).filter((item) => item.migration);
   assert.ok(current.some(({ id }) => id === "terraform.cli.end-of-support-1.12"));
   for (const item of current) {
     assert.ok(item.migration && item.migration.constraints.length >= 1 && item.migration.steps.length >= 1, item.id);

@@ -3,7 +3,7 @@
 - **Repository:** /repository
 - **Scanned:** 2026\-11\-01T00:00:00\.000Z
 - **Findings:** 4
-- Data: bundled 2026\.11\.01, evidence reviewed through 2026\-10\-31 \(1 day ago\), stale
+- Data: bundled 2026\.11\.01, evidence reviewed through 2026\-10\-31 \(1 day ago\), stale — Ebb: https://github\.com/velella\-sh/ebb
 
 ## Findings
 

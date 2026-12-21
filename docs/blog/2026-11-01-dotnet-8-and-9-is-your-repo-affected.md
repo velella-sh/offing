@@ -26,12 +26,12 @@ Replacement: .NET 10 (LTS), or the newest supported .NET release.
 2. **Raise the SDK pin.** Update the `sdk.version` in `global.json` to an SDK of the same supported line, or remove the pin if the repository does not need one.
 3. **Align CI and container images.** Update `setup-dotnet` versions in CI and the `mcr.microsoft.com/dotnet` images in Dockerfiles to the new line.
 
-Then verify with `dotnet --list-sdks && dotnet --list-runtimes` and `dotnet build && dotnet test`. Full constraints and verification commands are on the [.NET 9 rule page](../rules/dotnet.runtime.end-of-support-9.0.md) and the [.NET 8 rule page](../rules/dotnet.runtime.end-of-support-8.0.md).
+Then verify with `dotnet --list-sdks && dotnet --list-runtimes` and `dotnet build && dotnet test`. Full constraints and verification commands are on the [.NET 9 rule page](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-9-0/) and the [.NET 8 rule page](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-8-0/).
 
 ## Sources
 
 - [.NET and .NET Core official support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 - [.NET releases index (channel, support phase, end-of-life date)](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json)
-- Rules: [`dotnet.runtime.end-of-support-8.0`](../rules/dotnet.runtime.end-of-support-8.0.md), [`dotnet.runtime.end-of-support-9.0`](../rules/dotnet.runtime.end-of-support-9.0.md)
+- Rules: [`dotnet.runtime.end-of-support-8.0`](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-8-0/), [`dotnet.runtime.end-of-support-9.0`](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-9-0/)
 
 Every claim above comes from the linked sources and the reviewed rules. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

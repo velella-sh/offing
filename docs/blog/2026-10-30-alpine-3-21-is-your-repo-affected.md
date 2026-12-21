@@ -31,11 +31,11 @@ Replacement: an Alpine image on a later supported release line.
 1. **Update the base image.** Change the reported `FROM` line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.
 2. **Align other image references.** Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.
 
-Then verify with `docker build .` and a short `docker run` smoke check. Full constraints and verification commands are on the [rule page](../rules/container.alpine.eol-3.21.md).
+Then verify with `docker build .` and a short `docker run` smoke check. Full constraints and verification commands are on the [rule page](https://velella.sh/ebb/rules/container-alpine-eol-3-21/).
 
 ## Sources
 
 - [Alpine Linux releases](https://alpinelinux.org/releases/)
-- Rule: [`container.alpine.eol-3.21`](../rules/container.alpine.eol-3.21.md)
+- Rule: [`container.alpine.eol-3.21`](https://velella.sh/ebb/rules/container-alpine-eol-3-21/)
 
 Every claim above comes from the linked source and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

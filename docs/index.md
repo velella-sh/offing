@@ -56,3 +56,5 @@ features:
   }
 }
 </script>
+
+Lifecycle data: [Ebb 0.2.10](https://github.com/velella-sh/ebb/releases/tag/v0.2.10) — [browse lifecycle rules and dates on Ebb](https://velella.sh/ebb/rules/).

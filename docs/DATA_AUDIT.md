@@ -29,7 +29,7 @@ Every rule must carry at least one authoritative `sources[]` entry (`title`, `ht
 
 The comparison pin is the reviewed snapshot used by
 [`npm run comparison:reproduce`](../benchmarks/comparison/reproduce.json); a later data release
-may ship more rules. Rule pages under [`docs/rules/`](rules/) cite the same sources a finding
+may ship more rules. [Ebb rule pages](https://velella.sh/ebb/rules/) cite the same sources a finding
 prints.
 
 ## Freshness

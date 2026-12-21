@@ -1,7 +1,7 @@
 import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import net from "node:net";
 import type { AddressInfo } from "node:net";
@@ -16,11 +16,6 @@ import { configureActiveData, resolveActiveData } from "@velella/ebb/data-source
 import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
 import { renderDataUpdateText } from "../src/data-text.js";
 import { VERSION } from "@velella/ebb/version";
-import {
-  buildDataBundle as buildLegacyBundle,
-  serializeDataBundle as serializeLegacyBundle,
-} from "ebb-legacy/data-bundle";
-import type { DataBundle as LegacyDataBundle } from "ebb-legacy/data-bundle";
 import { updatePinnedData } from "../src/commands/data.js";
 import { runCli } from "./cli-runner.js";
 
@@ -60,7 +55,6 @@ async function bundleAt(
 ): Promise<DataBundle> {
   const root = await scratch("registry");
   await copyRegistry(root);
-  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {
     rules: Array<Record<string, unknown>>;
@@ -85,7 +79,7 @@ const extraRule = (npm: { rules: Array<Record<string, unknown>> }) =>
 
 interface Published {
   version: string;
-  bundle: DataBundle | LegacyDataBundle;
+  bundle: DataBundle;
   bytes?: string;
   signature?: string;
   withoutSignature?: boolean;
@@ -101,10 +95,6 @@ interface Fixture {
 }
 
 /** A local stand-in for the GitHub release list and asset downloads. */
-const isLegacyBundle = (bundle: DataBundle | LegacyDataBundle): bundle is LegacyDataBundle =>
-  !("sequence" in bundle.manifest);
-const serializePublished = (bundle: DataBundle | LegacyDataBundle) =>
-  isLegacyBundle(bundle) ? serializeLegacyBundle(bundle) : serializeDataBundle(bundle);
 
 async function fixtureServer(): Promise<Fixture> {
   let releases: Published[] = [];
@@ -149,7 +139,9 @@ async function fixtureServer(): Promise<Fixture> {
     }
     response
       .writeHead(200)
-      .end(match[2] === "bundle" ? (release.bytes ?? serializePublished(release.bundle)) : (release.signature ?? "{}"));
+      .end(
+        match[2] === "bundle" ? (release.bytes ?? serializeDataBundle(release.bundle)) : (release.signature ?? "{}"),
+      );
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   servers.push(server);
@@ -205,16 +197,12 @@ test("an update downloads, verifies, stores, and activates the newest bundle", a
   );
 });
 
-test("exact updates verify historical bundles and report a failed historical download", async () => {
-  const bundle = await buildLegacyBundle({
-    root: resolve("node_modules/ebb-legacy"),
-    createdAt: "2026-11-11T00:00:00Z",
-    minimumEbbVersion: "0.2.0",
-  });
+test("exact updates verify the requested bundle and report a failed download", async () => {
+  const bundle = await bundleAt("2999-11-11T00:00:00Z");
   const { version, contentDigest } = bundle.manifest;
   const fixture = await fixtureServer();
   fixture.publish({ version, bundle });
-  const cacheDirectory = await scratch("legacy-update");
+  const cacheDirectory = await scratch("pinned-update");
   const options = { cacheDirectory, releasesUrl: fixture.url, ...accepting };
   const result = await updatePinnedData(version, options);
   assert.deepEqual(result.to, { source: "pinned", version });
@@ -224,7 +212,7 @@ test("exact updates verify historical bundles and report a failed historical dow
   await assert.rejects(
     updatePinnedData(version, {
       ...options,
-      cacheDirectory: await scratch("legacy-update-failure"),
+      cacheDirectory: await scratch("pinned-update-failure"),
     }),
     DataUpdateError,
   );

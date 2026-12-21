@@ -46,7 +46,7 @@ const emptyCounts = (): Record<Outcome, number> => ({
   inconclusive: 0,
 });
 
-/** Links for one comparison: the file at the pinned commit, the Offing rule page, and Renovate's side. */
+/** Links for one comparison: the file at the pinned commit, the Ebb rule page, and Renovate's side. */
 export function evidenceFor(repository: string, commit: string | null, item: Comparison): Disagreement["evidence"] {
   const links: Disagreement["evidence"] = [];
   if (commit)
@@ -56,8 +56,11 @@ export function evidenceFor(repository: string, commit: string | null, item: Com
     });
   for (const ruleId of item.offing)
     links.push({
-      label: `Offing rule ${ruleId}`,
-      url: `https://github.com/velella-sh/offing/blob/main/docs/rules/${ruleId}.md`,
+      label: `Ebb rule ${ruleId}`,
+      url: `https://velella.sh/ebb/rules/${ruleId
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")}/`,
     });
   if (item.renovate === "deprecated" && item.family === "deprecated-package") {
     links.push({ label: `npm deprecation notice for ${item.name}`, url: `https://www.npmjs.com/package/${item.name}` });

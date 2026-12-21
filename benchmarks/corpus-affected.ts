@@ -241,11 +241,6 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       reason: "workflow and composite action discovery",
     },
     {
-      pattern: /^src\/ebb-action-shas\.(?:ts|json)$/,
-      ecosystems: ["node-actions"],
-      reason: "bundled GitHub Actions SHA resolution",
-    },
-    {
       pattern: /^src\/jsonc\.ts$/,
       ecosystems: ["node"],
       reason: "bun.lock comment and trailing-comma stripping",

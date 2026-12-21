@@ -1,7 +1,7 @@
 import { copyRegistry } from "./copy-registry.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, afterEach, test } from "node:test";
@@ -51,7 +51,6 @@ async function project(): Promise<string> {
 async function pinOldData(createdAt: string): Promise<string> {
   const root = await scratch("registry");
   await copyRegistry(root);
-  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const bundle = await buildDataBundle({ root, createdAt, minimumEbbVersion: VERSION });
   const cache = await scratch("cache");
@@ -81,7 +80,10 @@ test("a scan says which data it used and how old it is, in JSON and text", async
   assert.equal(result.data!.source, "bundled");
   assert.equal(result.data!.stale, false);
   assert.ok(Number.isInteger(result.data!.ageDays));
-  assert.match(renderText(result), /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\)$/m);
+  assert.match(
+    renderText(result),
+    /^Data: bundled .+, evidence reviewed through \d{4}-\d{2}-\d{2} \(.+\) — Ebb: https:\/\/github\.com\/velella-sh\/ebb$/m,
+  );
   assert.doesNotMatch(renderText(result), /stale/);
   assert.deepEqual(result.diagnostics, []);
 });
@@ -97,12 +99,12 @@ test("data older than 30 days is flagged everywhere a result is shown", async ()
   const warning = `The lifecycle data is ${result.data!.ageDays} days old (stale after 30). Findings may be missing recent changes; run "offing data update".`;
   assert.deepEqual(result.diagnostics, [warning], "JSON consumers see the warning in diagnostics");
   const text = renderText(result);
-  assert.match(text, /Data: pinned .+, stale$/m);
+  assert.match(text, /Data: pinned .+, stale(?: — Ebb: https:\/\/github\.com\/velella-sh\/ebb)?$/m);
   assert.ok(text.includes(`Note: ${warning}`));
 
   const check = await checkDependency("pkg:npm/request@2.88.2");
   assert.equal(check.data!.stale, true);
-  assert.match(renderCheckText(check), /Data: pinned .+, stale\n/);
+  assert.match(renderCheckText(check), /Data: pinned .+, stale(?: — Ebb: https:\/\/github\.com\/velella-sh\/ebb)?\n/);
   assert.match(
     renderCheckText(check),
     /Warning: The lifecycle data is \d+ days old \(stale after 30\), so this answer may miss recent changes\. Run "offing data update"\./,

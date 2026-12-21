@@ -11,7 +11,7 @@ export function registerRecommendVersion(server: McpServer, tools: OffingAgentTo
     name: "recommend_version",
     title: "Recommend version",
     description:
-      "Call before you write a version into a Dockerfile, CI workflow, or manifest and want a line that stays supported. Returns offing.recommend.v1: the recommended line with its end date, alternatives, lines to avoid, and sources, from bundled lifecycle data only; it never says 'latest'. no-data means no data for the product, not that a version is safe.",
+      "Call before writing a version into a Dockerfile, CI workflow, or manifest. Returns offing.recommend.v1: the recommended line with its end date, alternatives, lines to avoid, and sources, from bundled lifecycle data only; never 'latest'. no-data means no data for the product, not safety. Deprecated: prefer Ebb; kept one release.",
     inputSchema: z.object({
       product: z
         .string()

@@ -11,7 +11,7 @@ export function registerCheckDependency(server: McpServer, tools: OffingAgentToo
     name: "check_dependency",
     title: "Check dependency",
     description:
-      "Call before you install, add, or pick a package or GitHub Action. Pass a Package URL such as pkg:npm/request@2.88.2 or pkg:github/actions/checkout@v4. Returns offing.check.v1 with replacement first when one is known, then status: affected, version-dependent, not-affected, or no-data. no-data means Offing has no rule for the package, not that it is safe. Reads no repository and no network.",
+      "Call before you install or pick a package or GitHub Action. Pass a Package URL such as pkg:npm/request@2.88.2. Returns offing.check.v1 with replacement first, then status: affected, version-dependent, not-affected, or no-data. no-data means no rule, not safety. Deprecated: prefer Ebb; kept one release. Reads no repository or network.",
     inputSchema: z.object({
       purl: z
         .string()

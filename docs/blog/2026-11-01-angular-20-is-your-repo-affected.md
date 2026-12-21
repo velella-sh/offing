@@ -30,12 +30,12 @@ Replacement: `@angular/core@22`.
 2. **Update to Angular v22.** After the v21 build and tests pass, run `ng update @angular/core@22 @angular/cli@22` and apply the v22 steps in the Angular Update Guide.
 3. **Review changed Angular APIs.** Check each reported `@angular/core` import against the Angular Update Guide for removed, renamed, or changed APIs.
 
-Then verify with `npm ls @angular/core`, `npm run build --if-present`, and `npm run test --if-present`. Full constraints and verification commands are on the [rule page](../rules/npm.package.angular.core.v20.scheduled-end-of-life.md).
+Then verify with `npm ls @angular/core`, `npm run build --if-present`, and `npm run test --if-present`. Full constraints and verification commands are on the [rule page](https://velella.sh/ebb/rules/npm-package-angular-core-v20-scheduled-end-of-life/).
 
 ## Sources
 
 - [Angular release and support schedule](https://angular.dev/reference/releases)
 - [Angular Update Guide](https://angular.dev/update-guide)
-- Rule: [`npm.package.angular.core.v20.scheduled-end-of-life`](../rules/npm.package.angular.core.v20.scheduled-end-of-life.md)
+- Rule: [`npm.package.angular.core.v20.scheduled-end-of-life`](https://velella.sh/ebb/rules/npm-package-angular-core-v20-scheduled-end-of-life/)
 
 Every claim above comes from the linked sources and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

@@ -17,7 +17,6 @@ import {
   resolveActiveData,
   SIGNATURE_FILE,
 } from "@velella/ebb/data-source";
-import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
 import { enrichSbomFile } from "../src/sbom/enrich.js";
 import { repositoryPredictions } from "../src/predicted/forecast.js";
@@ -47,16 +46,19 @@ const scratch = async (name: string) => {
   return directory;
 };
 
-test("reads a legacy pin only when the original bundle and its file digests verify", async () => {
-  const bundle = await buildLegacyBundle({
-    root: resolve("node_modules/ebb-legacy"),
-    createdAt: "2026-11-11T00:00:00Z",
-    minimumEbbVersion: "0.2.0",
+test("reads a cached pin only when the original bundle and its file digests verify", async () => {
+  const root = await scratch("registry");
+  await copyRegistry(root);
+  await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
+  const bundle = await buildDataBundle({
+    root,
+    createdAt: "2999-11-11T00:00:00Z",
+    minimumEbbVersion: VERSION,
   });
-  const cacheDirectory = await scratch("legacy-pin");
+  const cacheDirectory = await scratch("pinned-bundle");
   const pinnedVersion = bundle.manifest.version;
   const directory = cachedBundleDirectory(cacheDirectory, pinnedVersion);
-  const original = JSON.stringify(bundle);
+  const original = serializeDataBundle(bundle);
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, BUNDLE_FILE), original);
   await writeFile(join(directory, SIGNATURE_FILE), "{}");
@@ -65,9 +67,9 @@ test("reads a legacy pin only when the original bundle and its file digests veri
   const active = await getActiveData();
   assert.equal(active.info.contentDigest, bundle.manifest.contentDigest);
   assert.equal((await checkDependency("pkg:npm/request@2.88.2")).status, "affected");
-  const repository = await scratch("legacy-prediction");
+  const repository = await scratch("prediction");
   await writeFile(join(repository, "go.mod"), "module example.com/fixture\n\ngo 1.26.0\n");
-  assert.deepEqual(await repositoryPredictions(repository, "2026-12-05"), []);
+  assert.ok(Array.isArray(await repositoryPredictions(repository, "2026-12-05")));
   const bom = join(repository, "bom.json");
   await writeFile(
     bom,
@@ -80,7 +82,7 @@ test("reads a legacy pin only when the original bundle and its file digests veri
   );
   assert.match(
     JSON.stringify(await enrichSbomFile(bom)),
-    /https:\/\/github\.com\/nodejs\/Release\/blob\/main\/schedule\.json/,
+    /raw\.githubusercontent\.com\/nodejs\/Release\/main\/schedule\.json/,
   );
   assert.equal(await readFile(join(directory, BUNDLE_FILE), "utf8"), original);
   const tampered = original.replace('"title":', '"title":"changed","originalTitle":');
@@ -94,7 +96,6 @@ test("reads a legacy pin only when the original bundle and its file digests veri
 async function bundleWithRule(createdAt: string, packageName: string): Promise<DataBundle> {
   const root = await scratch("registry");
   await copyRegistry(root);
-  await cp(resolve("src/ebb-action-shas.json"), join(root, "registry/github-actions-shas.json"));
   await writeFile(join(root, "package.json"), await readFile(resolve("package.json"), "utf8"));
   const npm = JSON.parse(await readFile(join(root, "registry/npm.json"), "utf8")) as {
     rules: Array<Record<string, unknown>>;

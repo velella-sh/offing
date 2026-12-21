@@ -35,8 +35,7 @@ const HEAD_BYTES = 8 * 1024;
  */
 export const GENERATED_PATHS = Object.freeze([
   { path: "docs/llms-full.txt", directory: false, target: "Build time", generator: "npm run build:llms" },
-  { path: "docs/sitemap.xml", directory: false, target: "Build time", generator: "npm run build:reference" },
-  { path: "docs/rules/index.md", directory: false, target: "Build time", generator: "npm run build:reference" },
+  { path: "docs/sitemap.xml", directory: false, target: "Build time", generator: "npm run build:sitemap" },
   { path: "docs/_data/dashboard.json", directory: false, target: "Build time", generator: "npm run build:dashboard" },
   {
     path: "docs/_data/dashboard-detectors.json",
@@ -97,7 +96,6 @@ export const GENERATED_PATHS = Object.freeze([
     target: "Build time",
     generator: "node dist/tools/eol-index.js build",
   })),
-  { path: "docs/api/v1", directory: true, target: "Build time", generator: "npm run build:data-api" },
   {
     path: "src/commands/index.generated.ts",
     directory: false,

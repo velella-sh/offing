@@ -14,11 +14,11 @@
     "cycles": 835
   },
   "offing": {
-    "registryRules": 922,
-    "productFamilies": 445,
-    "groundTruthRepositories": 1652,
-    "groundTruthRecords": 12434,
-    "groundTruthRules": 291
+    "registryRules": 4387,
+    "productFamilies": 3031,
+    "groundTruthRepositories": 1657,
+    "groundTruthRecords": 13723,
+    "groundTruthRules": 515
   },
   "coverage": {
     "endoflifeProducts": 489,
@@ -91,6 +91,7 @@
       "blender",
       "bootstrap",
       "boundary",
+      "bun",
       "cachet",
       "cakephp",
       "calico",
@@ -134,6 +135,7 @@
       "dapr",
       "dbt-core",
       "dce",
+      "deno",
       "dependency-track",
       "devuan",
       "discourse",
@@ -148,8 +150,10 @@
       "eclipse-temurin",
       "elasticsearch",
       "electron",
+      "elixir",
       "emberjs",
       "envoy",
+      "erlang",
       "eslint",
       "esxi",
       "etcd",
@@ -247,6 +251,7 @@
       "knative",
       "kong-gateway",
       "kotlin",
+      "kubernetes",
       "kubernetes-csi-node-driver-registrar",
       "kubernetes-node-feature-discovery",
       "kuma",
@@ -351,6 +356,7 @@
       "pop-os",
       "postfix",
       "postmarketos",
+      "powershell",
       "privatebin",
       "proftpd",
       "prometheus",
@@ -384,6 +390,7 @@
       "roundcube",
       "routeros",
       "rtpengine",
+      "rust",
       "salt",
       "samba",
       "samsung-galaxy-tab",
@@ -424,6 +431,7 @@
       "tarteaucitron",
       "telegraf",
       "teleport",
+      "terraform",
       "thumbor",
       "tls",
       "tomcat",
@@ -470,8 +478,8 @@
       "zentyal",
       "zerto"
     ],
-    "offingRules": 922,
-    "offingProductFamilies": 445,
+    "offingRules": 4387,
+    "offingProductFamilies": 3031,
     "sharedProducts": [
       "alpine-linux",
       "amazon-aurora-postgresql",
@@ -484,19 +492,14 @@
       "aws-lambda",
       "azure-database-for-mysql",
       "azure-database-for-postgresql",
-      "bun",
       "caddy",
       "centos",
       "clickhouse",
       "couchbase-server",
       "debian",
-      "deno",
       "dotnet",
       "drupal",
-      "elixir",
-      "erlang",
       "go",
-      "kubernetes",
       "mariadb",
       "mongodb",
       "mysql",
@@ -504,32 +507,68 @@
       "php",
       "phpmyadmin",
       "postgresql",
-      "powershell",
       "python",
       "redis",
       "rhel",
       "ruby",
-      "rust",
       "scala",
       "sles",
-      "terraform",
       "traefik",
       "ubuntu",
       "zookeeper"
     ],
-    "mappedProductFamilies": 104,
+    "mappedProductFamilies": 94,
     "notComparableFamilies": [
       {
         "code": "package-level",
         "description": "The rule is a per-package deprecation or support claim. endoflife.date publishes some framework cycles, but not a per-package deprecation date, so this comparison scores release-cycle products only.",
-        "families": 153,
-        "rules": 212,
+        "families": 1621,
+        "rules": 1950,
         "examples": [
+          "pkg:cargo/adler",
+          "pkg:cargo/aes-ctr",
           "pkg:cargo/ansi_term",
           "pkg:cargo/atty",
-          "pkg:cargo/failure",
-          "pkg:cargo/tempdir",
-          "pkg:composer/doctrine/cache"
+          "pkg:cargo/failure"
+        ]
+      },
+      {
+        "code": "no-product",
+        "description": "endoflife.date publishes no product with a release cycle for this purl.",
+        "families": 917,
+        "rules": 1354,
+        "examples": [
+          "pkg:apk/alpine/apt",
+          "pkg:apk/alpine/bash",
+          "pkg:apk/alpine/coreutils",
+          "pkg:apk/alpine/dpkg",
+          "pkg:apk/alpine/findutils"
+        ]
+      },
+      {
+        "code": "github-actions",
+        "description": "endoflife.date publishes no GitHub Actions product; the rule is about an action's runtime.",
+        "families": 108,
+        "rules": 368,
+        "examples": [
+          "pkg:generic/github-actions/add-path",
+          "pkg:generic/github-actions/save-state",
+          "pkg:generic/github-actions/set-env",
+          "pkg:generic/github-actions/set-output",
+          "pkg:github/8398a7/action-slack"
+        ]
+      },
+      {
+        "code": "api-retirement",
+        "description": "The rule retires a Kubernetes API version or a Helm repository, not a release cycle of a product.",
+        "families": 198,
+        "rules": 206,
+        "examples": [
+          "pkg:generic/helm-repository/incubator",
+          "pkg:generic/helm-repository/stable",
+          "pkg:generic/kubernetes/admissionregistration.k8s.io/MutatingWebhookConfiguration",
+          "pkg:generic/kubernetes/admissionregistration.k8s.io/ValidatingWebhookConfiguration",
+          "pkg:generic/kubernetes/apiextensions.k8s.io/CustomResourceDefinition"
         ]
       },
       {
@@ -546,64 +585,47 @@
         ]
       },
       {
-        "code": "github-actions",
-        "description": "endoflife.date publishes no GitHub Actions product; the rule is about an action's runtime.",
-        "families": 40,
-        "rules": 54,
-        "examples": [
-          "pkg:generic/github-actions/add-path",
-          "pkg:generic/github-actions/save-state",
-          "pkg:generic/github-actions/set-env",
-          "pkg:generic/github-actions/set-output",
-          "pkg:github/actions/add-to-project"
-        ]
-      },
-      {
-        "code": "api-retirement",
-        "description": "The rule retires a Kubernetes API version or a Helm repository, not a release cycle of a product.",
-        "families": 44,
-        "rules": 52,
-        "examples": [
-          "pkg:generic/helm-repository/incubator",
-          "pkg:generic/helm-repository/stable",
-          "pkg:generic/kubernetes/admissionregistration.k8s.io/MutatingWebhookConfiguration",
-          "pkg:generic/kubernetes/admissionregistration.k8s.io/ValidatingWebhookConfiguration",
-          "pkg:generic/kubernetes/apiextensions.k8s.io/CustomResourceDefinition"
-        ]
-      },
-      {
-        "code": "no-product",
-        "description": "endoflife.date publishes no product with a release cycle for this purl.",
-        "families": 12,
-        "rules": 47,
-        "examples": [
-          "pkg:generic/dart",
-          "pkg:generic/google-cloud-sql-mysql",
-          "pkg:generic/google-cloud-sql-postgresql",
-          "pkg:generic/helm",
-          "pkg:generic/java"
-        ]
-      },
-      {
         "code": "different-support-model",
         "description": "Offing records the end of extended or LTS support for this managed service; endoflife.date publishes the standard-support boundary, so the dates describe different events.",
-        "families": 4,
-        "rules": 23,
+        "families": 2,
+        "rules": 25,
         "examples": [
           "pkg:generic/azure-aks",
-          "pkg:generic/azure-kubernetes-service",
-          "pkg:generic/google-gke",
-          "pkg:generic/google-kubernetes-engine"
+          "pkg:generic/google-gke"
+        ]
+      },
+      {
+        "code": "toolchain-policy",
+        "description": "The rule is a CMake policy or generator deprecation, not a CMake release cycle.",
+        "families": 6,
+        "rules": 8,
+        "examples": [
+          "pkg:generic/cmake",
+          "pkg:generic/cmake-generator/visual-studio-12-2013",
+          "pkg:generic/cmake-generator/visual-studio-14-2015",
+          "pkg:generic/cmake-module/cmake-find-frameworks",
+          "pkg:generic/cmake-module/find-gdal"
         ]
       },
       {
         "code": "store-policy",
         "description": "The rule is a mobile store or billing policy with no endoflife.date release cycle.",
         "families": 2,
-        "rules": 6,
+        "rules": 7,
         "examples": [
           "pkg:generic/android/targetSdk",
           "pkg:maven/com.android.billingclient/billing"
+        ]
+      },
+      {
+        "code": "app-store-policy",
+        "description": "The rule is an App Store submission policy for Xcode or an iOS deployment target.",
+        "families": 3,
+        "rules": 6,
+        "examples": [
+          "pkg:generic/ios",
+          "pkg:generic/ios-sdk",
+          "pkg:generic/xcode"
         ]
       },
       {
@@ -618,32 +640,10 @@
         ]
       },
       {
-        "code": "toolchain-policy",
-        "description": "The rule is a CMake policy or generator deprecation, not a CMake release cycle.",
-        "families": 4,
-        "rules": 5,
-        "examples": [
-          "pkg:generic/cmake",
-          "pkg:generic/cmake-generator/visual-studio-12-2013",
-          "pkg:generic/cmake-module/cmake-find-frameworks",
-          "pkg:generic/cmake-module/find-gdal"
-        ]
-      },
-      {
-        "code": "app-store-policy",
-        "description": "The rule is an App Store submission policy for Xcode or an iOS deployment target.",
-        "families": 2,
-        "rules": 3,
-        "examples": [
-          "pkg:generic/ios",
-          "pkg:generic/xcode"
-        ]
-      },
-      {
         "code": "different-cycle-model",
         "description": "endoflife.date publishes Aurora engine versions where Offing records MySQL compatibility versions, so the two cannot be compared cycle by cycle.",
         "families": 1,
-        "rules": 2,
+        "rules": 3,
         "examples": [
           "pkg:generic/aws-aurora/mysql"
         ]
@@ -661,34 +661,34 @@
   },
   "agreement": {
     "all": {
-      "rules": 922,
-      "measured": 239,
-      "agree": 230,
-      "disagree": 9,
-      "notComparable": 497,
-      "notLifecycleEvent": 166,
+      "rules": 4387,
+      "measured": 227,
+      "agree": 214,
+      "disagree": 13,
+      "notComparable": 4020,
+      "notLifecycleEvent": 51,
       "noSnapshot": 0,
-      "noCycle": 6,
-      "noRuleDate": 9,
-      "noEndoflifeDate": 5
+      "noCycle": 79,
+      "noRuleDate": 4,
+      "noEndoflifeDate": 6
     },
     "groundTruth": {
-      "rules": 291,
-      "measured": 118,
-      "agree": 111,
+      "rules": 515,
+      "measured": 85,
+      "agree": 78,
       "disagree": 7,
-      "notComparable": 161,
-      "notLifecycleEvent": 2,
+      "notComparable": 425,
+      "notLifecycleEvent": 0,
       "noSnapshot": 0,
-      "noCycle": 2,
-      "noRuleDate": 3,
-      "noEndoflifeDate": 5
+      "noCycle": 0,
+      "noRuleDate": 2,
+      "noEndoflifeDate": 3
     }
   },
   "correctness": {
-    "sample": 11,
-    "offingMatches": 11,
-    "endoflifeMatches": 11,
+    "sample": 5,
+    "offingMatches": 5,
+    "endoflifeMatches": 5,
     "rows": [
       {
         "ruleId": "database.postgresql.end-of-life-13",
@@ -718,15 +718,6 @@
         "endoflifeMatches": true
       },
       {
-        "ruleId": "nodejs.runtime.eol-18",
-        "product": "nodejs",
-        "offingDate": "2025-04-30",
-        "endoflifeDate": "2025-04-30",
-        "vendorDate": "2025-04-30",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
         "ruleId": "php.runtime.eol-7.4",
         "product": "php",
         "offingDate": "2022-11-28",
@@ -736,56 +727,11 @@
         "endoflifeMatches": true
       },
       {
-        "ruleId": "python.runtime.eol-3.10-and-older",
-        "product": "python",
-        "offingDate": "2026-10-01",
-        "endoflifeDate": "2026-10-01",
-        "vendorDate": "2026-10-01",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
-        "ruleId": "python.runtime.eol-3.9-and-older",
-        "product": "python",
-        "offingDate": "2025-10-31",
-        "endoflifeDate": "2025-10-31",
-        "vendorDate": "2025-10-31",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
-        "ruleId": "ruby.runtime.eol-3.0",
-        "product": "ruby",
-        "offingDate": "2024-04-23",
-        "endoflifeDate": "2024-04-23",
-        "vendorDate": "2024-04-23",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
         "ruleId": "serverless.aws-lambda.python3.8",
         "product": "aws-lambda",
         "offingDate": "2024-10-14",
         "endoflifeDate": "2024-10-14",
         "vendorDate": "2024-10-14",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
-        "ruleId": "shell.powershell.end-of-life-7.1",
-        "product": "powershell",
-        "offingDate": "2022-05-08",
-        "endoflifeDate": "2022-05-08",
-        "vendorDate": "2022-05-08",
-        "offingMatches": true,
-        "endoflifeMatches": true
-      },
-      {
-        "ruleId": "terraform.cli.end-of-support-1.13",
-        "product": "terraform",
-        "offingDate": "2026-04-29",
-        "endoflifeDate": "2026-04-29",
-        "vendorDate": "2026-04-29",
         "offingMatches": true,
         "endoflifeMatches": true
       }
@@ -803,20 +749,20 @@
     },
     {
       "product": "amazon-aurora-postgresql",
-      "offingRules": 4,
+      "offingRules": 49,
       "offingFamilies": 1,
       "endoflifeCycles": 8,
-      "measured": 4,
-      "agree": 4,
+      "measured": 8,
+      "agree": 8,
       "disagree": 0
     },
     {
       "product": "amazon-eks",
-      "offingRules": 11,
+      "offingRules": 14,
       "offingFamilies": 1,
       "endoflifeCycles": 20,
-      "measured": 9,
-      "agree": 9,
+      "measured": 7,
+      "agree": 7,
       "disagree": 0
     },
     {
@@ -839,21 +785,21 @@
     },
     {
       "product": "amazon-rds-mysql",
-      "offingRules": 2,
+      "offingRules": 18,
       "offingFamilies": 1,
       "endoflifeCycles": 18,
-      "measured": 2,
-      "agree": 2,
+      "measured": 3,
+      "agree": 3,
       "disagree": 0
     },
     {
       "product": "amazon-rds-postgresql",
-      "offingRules": 8,
+      "offingRules": 33,
       "offingFamilies": 1,
       "endoflifeCycles": 10,
-      "measured": 6,
-      "agree": 6,
-      "disagree": 0
+      "measured": 10,
+      "agree": 9,
+      "disagree": 1
     },
     {
       "product": "apache-couchdb",
@@ -869,35 +815,26 @@
       "offingRules": 52,
       "offingFamilies": 52,
       "endoflifeCycles": 52,
-      "measured": 52,
-      "agree": 52,
-      "disagree": 0
+      "measured": 50,
+      "agree": 49,
+      "disagree": 1
     },
     {
       "product": "azure-database-for-mysql",
-      "offingRules": 1,
+      "offingRules": 4,
       "offingFamilies": 1,
       "endoflifeCycles": 3,
-      "measured": 1,
-      "agree": 1,
+      "measured": 2,
+      "agree": 2,
       "disagree": 0
     },
     {
       "product": "azure-database-for-postgresql",
-      "offingRules": 1,
+      "offingRules": 13,
       "offingFamilies": 1,
       "endoflifeCycles": 8,
-      "measured": 1,
-      "agree": 1,
-      "disagree": 0
-    },
-    {
-      "product": "bun",
-      "offingRules": 2,
-      "offingFamilies": 1,
-      "endoflifeCycles": 1,
-      "measured": 0,
-      "agree": 0,
+      "measured": 9,
+      "agree": 9,
       "disagree": 0
     },
     {
@@ -933,25 +870,16 @@
       "offingFamilies": 1,
       "endoflifeCycles": 22,
       "measured": 1,
-      "agree": 1,
-      "disagree": 0
+      "agree": 0,
+      "disagree": 1
     },
     {
       "product": "debian",
-      "offingRules": 9,
+      "offingRules": 12,
       "offingFamilies": 2,
       "endoflifeCycles": 18,
-      "measured": 4,
-      "agree": 4,
-      "disagree": 0
-    },
-    {
-      "product": "deno",
-      "offingRules": 6,
-      "offingFamilies": 1,
-      "endoflifeCycles": 11,
-      "measured": 4,
-      "agree": 4,
+      "measured": 6,
+      "agree": 6,
       "disagree": 0
     },
     {
@@ -973,24 +901,6 @@
       "disagree": 0
     },
     {
-      "product": "elixir",
-      "offingRules": 2,
-      "offingFamilies": 1,
-      "endoflifeCycles": 17,
-      "measured": 2,
-      "agree": 2,
-      "disagree": 0
-    },
-    {
-      "product": "erlang",
-      "offingRules": 2,
-      "offingFamilies": 1,
-      "endoflifeCycles": 13,
-      "measured": 2,
-      "agree": 0,
-      "disagree": 2
-    },
-    {
       "product": "go",
       "offingRules": 9,
       "offingFamilies": 2,
@@ -1000,54 +910,45 @@
       "disagree": 0
     },
     {
-      "product": "kubernetes",
+      "product": "mariadb",
       "offingRules": 9,
-      "offingFamilies": 1,
-      "endoflifeCycles": 22,
-      "measured": 8,
-      "agree": 8,
+      "offingFamilies": 2,
+      "endoflifeCycles": 30,
+      "measured": 9,
+      "agree": 9,
       "disagree": 0
     },
     {
-      "product": "mariadb",
-      "offingRules": 1,
+      "product": "mongodb",
+      "offingRules": 24,
       "offingFamilies": 1,
-      "endoflifeCycles": 30,
+      "endoflifeCycles": 33,
+      "measured": 24,
+      "agree": 24,
+      "disagree": 0
+    },
+    {
+      "product": "mysql",
+      "offingRules": 6,
+      "offingFamilies": 2,
+      "endoflifeCycles": 23,
+      "measured": 6,
+      "agree": 4,
+      "disagree": 2
+    },
+    {
+      "product": "nodejs",
+      "offingRules": 2,
+      "offingFamilies": 1,
+      "endoflifeCycles": 26,
       "measured": 1,
       "agree": 1,
       "disagree": 0
     },
     {
-      "product": "mongodb",
-      "offingRules": 16,
-      "offingFamilies": 1,
-      "endoflifeCycles": 33,
-      "measured": 16,
-      "agree": 16,
-      "disagree": 0
-    },
-    {
-      "product": "mysql",
-      "offingRules": 3,
-      "offingFamilies": 2,
-      "endoflifeCycles": 23,
-      "measured": 3,
-      "agree": 2,
-      "disagree": 1
-    },
-    {
-      "product": "nodejs",
-      "offingRules": 85,
-      "offingFamilies": 2,
-      "endoflifeCycles": 26,
-      "measured": 10,
-      "agree": 10,
-      "disagree": 0
-    },
-    {
       "product": "php",
-      "offingRules": 15,
-      "offingFamilies": 1,
+      "offingRules": 18,
+      "offingFamilies": 2,
       "endoflifeCycles": 23,
       "measured": 11,
       "agree": 11,
@@ -1058,49 +959,40 @@
       "offingRules": 1,
       "offingFamilies": 1,
       "endoflifeCycles": 13,
-      "measured": 0,
-      "agree": 0,
+      "measured": 1,
+      "agree": 1,
       "disagree": 0
     },
     {
       "product": "postgresql",
-      "offingRules": 8,
+      "offingRules": 18,
       "offingFamilies": 2,
       "endoflifeCycles": 32,
-      "measured": 7,
-      "agree": 7,
-      "disagree": 0
-    },
-    {
-      "product": "powershell",
-      "offingRules": 7,
-      "offingFamilies": 1,
-      "endoflifeCycles": 10,
-      "measured": 7,
-      "agree": 7,
+      "measured": 15,
+      "agree": 15,
       "disagree": 0
     },
     {
       "product": "python",
-      "offingRules": 78,
-      "offingFamilies": 2,
+      "offingRules": 2,
+      "offingFamilies": 1,
       "endoflifeCycles": 18,
-      "measured": 9,
-      "agree": 9,
+      "measured": 2,
+      "agree": 2,
       "disagree": 0
     },
     {
       "product": "redis",
-      "offingRules": 5,
-      "offingFamilies": 2,
+      "offingRules": 9,
+      "offingFamilies": 1,
       "endoflifeCycles": 12,
-      "measured": 5,
-      "agree": 5,
+      "measured": 6,
+      "agree": 6,
       "disagree": 0
     },
     {
       "product": "rhel",
-      "offingRules": 2,
+      "offingRules": 8,
       "offingFamilies": 1,
       "endoflifeCycles": 7,
       "measured": 1,
@@ -1109,48 +1001,30 @@
     },
     {
       "product": "ruby",
-      "offingRules": 15,
-      "offingFamilies": 2,
-      "endoflifeCycles": 15,
-      "measured": 15,
-      "agree": 11,
-      "disagree": 4
-    },
-    {
-      "product": "rust",
       "offingRules": 2,
       "offingFamilies": 1,
-      "endoflifeCycles": 71,
-      "measured": 1,
+      "endoflifeCycles": 15,
+      "measured": 2,
       "agree": 1,
-      "disagree": 0
+      "disagree": 1
     },
     {
       "product": "scala",
-      "offingRules": 2,
+      "offingRules": 8,
       "offingFamilies": 1,
       "endoflifeCycles": 15,
-      "measured": 0,
-      "agree": 0,
-      "disagree": 0
+      "measured": 6,
+      "agree": 5,
+      "disagree": 1
     },
     {
       "product": "sles",
-      "offingRules": 1,
+      "offingRules": 4,
       "offingFamilies": 1,
       "endoflifeCycles": 25,
-      "measured": 1,
-      "agree": 1,
+      "measured": 3,
+      "agree": 3,
       "disagree": 0
-    },
-    {
-      "product": "terraform",
-      "offingRules": 18,
-      "offingFamilies": 1,
-      "endoflifeCycles": 18,
-      "measured": 16,
-      "agree": 15,
-      "disagree": 1
     },
     {
       "product": "traefik",
@@ -1158,17 +1032,17 @@
       "offingFamilies": 1,
       "endoflifeCycles": 21,
       "measured": 1,
-      "agree": 0,
-      "disagree": 1
+      "agree": 1,
+      "disagree": 0
     },
     {
       "product": "ubuntu",
-      "offingRules": 11,
+      "offingRules": 15,
       "offingFamilies": 2,
       "endoflifeCycles": 45,
-      "measured": 3,
-      "agree": 3,
-      "disagree": 0
+      "measured": 7,
+      "agree": 2,
+      "disagree": 5
     },
     {
       "product": "zookeeper",
@@ -1176,11 +1050,149 @@
       "offingFamilies": 1,
       "endoflifeCycles": 6,
       "measured": 1,
-      "agree": 1,
-      "disagree": 0
+      "agree": 0,
+      "disagree": 1
     }
   ],
   "disagreements": [
+    {
+      "ruleId": "container.couchbase.eol-7.2-and-older",
+      "ecosystem": "container",
+      "product": "couchbase-server",
+      "cycles": [
+        "1.8",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.5",
+        "3.0",
+        "3.1",
+        "4.0",
+        "4.1",
+        "4.5",
+        "4.6",
+        "5.0",
+        "5.1",
+        "5.5",
+        "6.0",
+        "6.5",
+        "6.6",
+        "7.0",
+        "7.1",
+        "7.2"
+      ],
+      "offingDate": "2026-08-01",
+      "endoflifeDate": "2026-07-31",
+      "differenceDays": 1,
+      "inGroundTruth": false,
+      "references": [],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/container-couchbase-eol-7-2-and-older/",
+        "endoflife": "https://endoflife.date/couchbase-server"
+      }
+    },
+    {
+      "ruleId": "container.host-ubuntu.eol-22.04",
+      "ecosystem": "container",
+      "product": "ubuntu",
+      "cycles": [
+        "22.04"
+      ],
+      "offingDate": "2027-05-31",
+      "endoflifeDate": "2027-06-01",
+      "differenceDays": -1,
+      "inGroundTruth": false,
+      "references": [],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/container-host-ubuntu-eol-22-04/",
+        "endoflife": "https://endoflife.date/ubuntu"
+      }
+    },
+    {
+      "ruleId": "container.host-ubuntu.eol-22.04-and-older",
+      "ecosystem": "container",
+      "product": "ubuntu",
+      "cycles": [
+        "10.04",
+        "10.10",
+        "11.04",
+        "11.10",
+        "12.04",
+        "12.10",
+        "13.04",
+        "13.10",
+        "14.04",
+        "14.10",
+        "15.04",
+        "15.10",
+        "16.04",
+        "16.10",
+        "17.04",
+        "17.10",
+        "18.04",
+        "18.10",
+        "19.04",
+        "19.10",
+        "20.04",
+        "20.10",
+        "21.04",
+        "21.10",
+        "4.10",
+        "5.04",
+        "5.10",
+        "6.06",
+        "6.10",
+        "7.04",
+        "7.10",
+        "8.04",
+        "8.10",
+        "9.04",
+        "9.10"
+      ],
+      "offingDate": "2025-05-29",
+      "endoflifeDate": "2025-05-31",
+      "differenceDays": -2,
+      "inGroundTruth": false,
+      "references": [],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/container-host-ubuntu-eol-22-04-and-older/",
+        "endoflife": "https://endoflife.date/ubuntu"
+      }
+    },
+    {
+      "ruleId": "container.host-ubuntu.eol-26.04",
+      "ecosystem": "container",
+      "product": "ubuntu",
+      "cycles": [
+        "26.04"
+      ],
+      "offingDate": "2031-05-31",
+      "endoflifeDate": "2031-05-29",
+      "differenceDays": 2,
+      "inGroundTruth": false,
+      "references": [],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/container-host-ubuntu-eol-26-04/",
+        "endoflife": "https://endoflife.date/ubuntu"
+      }
+    },
+    {
+      "ruleId": "container.host-ubuntu.eol-26.10",
+      "ecosystem": "container",
+      "product": "ubuntu",
+      "cycles": [
+        "26.10"
+      ],
+      "offingDate": "2027-07-31",
+      "endoflifeDate": "2027-07-01",
+      "differenceDays": 30,
+      "inGroundTruth": false,
+      "references": [],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/container-host-ubuntu-eol-26-10/",
+        "endoflife": "https://endoflife.date/ubuntu"
+      }
+    },
     {
       "ruleId": "container.mysql.eol-8.0-and-older",
       "ecosystem": "container",
@@ -1245,7 +1257,7 @@
         }
       ],
       "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/container.mysql.eol-8.0-and-older.md",
+        "offing": "https://velella.sh/ebb/rules/container-mysql-eol-8-0-and-older/",
         "endoflife": "https://endoflife.date/mysql"
       }
     },
@@ -1393,1306 +1405,753 @@
         }
       ],
       "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/container.ruby.eol-3.2-and-older.md",
+        "offing": "https://velella.sh/ebb/rules/container-ruby-eol-3-2-and-older/",
         "endoflife": "https://endoflife.date/ruby"
       }
     },
     {
-      "ruleId": "container.traefik.eol-3.6-and-older",
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
       "ecosystem": "container",
-      "product": "traefik",
+      "product": "ubuntu",
       "cycles": [
-        "1.7",
-        "2.0",
-        "2.1",
-        "2.10",
-        "2.11",
-        "2.2",
-        "2.3",
-        "2.4",
-        "2.5",
-        "2.6",
-        "2.7",
-        "2.8",
-        "2.9",
-        "3.0",
-        "3.1",
-        "3.2",
-        "3.3",
-        "3.4",
-        "3.5",
-        "3.6"
+        "10.04",
+        "10.10",
+        "11.04",
+        "11.10",
+        "12.04",
+        "12.10",
+        "13.04",
+        "13.10",
+        "14.04",
+        "14.10",
+        "15.04",
+        "15.10",
+        "16.04",
+        "16.10",
+        "17.04",
+        "17.10",
+        "18.04",
+        "18.10",
+        "19.04",
+        "19.10",
+        "20.04",
+        "4.10",
+        "5.04",
+        "5.10",
+        "6.06",
+        "6.10",
+        "7.04",
+        "7.10",
+        "8.04",
+        "8.10",
+        "9.04",
+        "9.10"
       ],
-      "offingDate": "2026-08-16",
-      "endoflifeDate": "2026-09-07",
-      "differenceDays": -22,
-      "inGroundTruth": false,
-      "references": [],
-      "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/container.traefik.eol-3.6-and-older.md",
-        "endoflife": "https://endoflife.date/traefik"
-      }
-    },
-    {
-      "ruleId": "elixir.erlang.eol-25",
-      "ecosystem": "elixir",
-      "product": "erlang",
-      "cycles": [
-        "25"
-      ],
-      "offingDate": "2025-05-21",
-      "endoflifeDate": "2025-05-17",
-      "differenceDays": 4,
+      "offingDate": "2025-05-29",
+      "endoflifeDate": "2025-05-31",
+      "differenceDays": -2,
       "inGroundTruth": true,
       "references": [
         {
-          "repository": "collegeimprovements/dotfiles_old",
-          "commit": "32b95bf94089418c980349a6f9aa5a5bcc9b76d5",
-          "path": ".config/nvim/.tool-versions",
+          "repository": "BabitMF/bmf",
+          "commit": "5c8d302a468085b853613f026876c39d920ee20e",
+          "path": "docker/Dockerfile",
           "line": 1,
-          "url": "https://github.com/collegeimprovements/dotfiles_old/blob/32b95bf94089418c980349a6f9aa5a5bcc9b76d5/.config/nvim/.tool-versions#L1"
+          "url": "https://github.com/BabitMF/bmf/blob/5c8d302a468085b853613f026876c39d920ee20e/docker/Dockerfile#L1"
         },
         {
-          "repository": "smpallen99/coherence",
-          "commit": "ede75598de6b01ce896d6ec67f0aeac6047ddbd9",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/smpallen99/coherence/blob/ede75598de6b01ce896d6ec67f0aeac6047ddbd9/.tool-versions#L2"
-        },
-        {
-          "repository": "emqx/MQTT-Client-Examples",
-          "commit": "b9378547037bdb851f6e5648976573398546dcb5",
-          "path": "mqtt-client-Elixir/.tool-versions",
+          "repository": "BabitMF/bmf",
+          "commit": "5c8d302a468085b853613f026876c39d920ee20e",
+          "path": "docker/Dockerfile.cpu",
           "line": 1,
-          "url": "https://github.com/emqx/MQTT-Client-Examples/blob/b9378547037bdb851f6e5648976573398546dcb5/mqtt-client-Elixir/.tool-versions#L1"
+          "url": "https://github.com/BabitMF/bmf/blob/5c8d302a468085b853613f026876c39d920ee20e/docker/Dockerfile.cpu#L1"
         },
         {
-          "repository": "emqx/MQTT-Client-Examples",
-          "commit": "b9378547037bdb851f6e5648976573398546dcb5",
-          "path": "mqtt-client-Elixir/.tool-versions",
-          "line": 2,
-          "url": "https://github.com/emqx/MQTT-Client-Examples/blob/b9378547037bdb851f6e5648976573398546dcb5/mqtt-client-Elixir/.tool-versions#L2"
+          "repository": "HariSekhon/Dockerfiles",
+          "commit": "b38ac95de8be22e481385ae220ea2949fe24ba51",
+          "path": "appveyor-ubuntu/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/HariSekhon/Dockerfiles/blob/b38ac95de8be22e481385ae220ea2949fe24ba51/appveyor-ubuntu/Dockerfile#L15"
         },
         {
-          "repository": "bitcrowd/chromic_pdf",
-          "commit": "0e87984bc07b9e32fb20bf42eedc864d36d30b4c",
-          "path": ".tool-versions",
-          "line": 3,
-          "url": "https://github.com/bitcrowd/chromic_pdf/blob/0e87984bc07b9e32fb20bf42eedc864d36d30b4c/.tool-versions#L3"
+          "repository": "HariSekhon/Dockerfiles",
+          "commit": "b38ac95de8be22e481385ae220ea2949fe24ba51",
+          "path": "devops-perl-tools-ubuntu/Dockerfile",
+          "line": 16,
+          "url": "https://github.com/HariSekhon/Dockerfiles/blob/b38ac95de8be22e481385ae220ea2949fe24ba51/devops-perl-tools-ubuntu/Dockerfile#L16"
         },
         {
-          "repository": "peek-travel/cocktail",
-          "commit": "80b7c9372e30d97ca6bee3f036fc0d9cf8b81ffc",
-          "path": ".tool-versions",
+          "repository": "HariSekhon/Dockerfiles",
+          "commit": "b38ac95de8be22e481385ae220ea2949fe24ba51",
+          "path": "github-actions-runner/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/HariSekhon/Dockerfiles/blob/b38ac95de8be22e481385ae220ea2949fe24ba51/github-actions-runner/Dockerfile#L15"
+        },
+        {
+          "repository": "HariSekhon/Dockerfiles",
+          "commit": "b38ac95de8be22e481385ae220ea2949fe24ba51",
+          "path": "nagios-plugins-ubuntu/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/HariSekhon/Dockerfiles/blob/b38ac95de8be22e481385ae220ea2949fe24ba51/nagios-plugins-ubuntu/Dockerfile#L15"
+        },
+        {
+          "repository": "HariSekhon/Dockerfiles",
+          "commit": "b38ac95de8be22e481385ae220ea2949fe24ba51",
+          "path": "ubuntu-java/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/HariSekhon/Dockerfiles/blob/b38ac95de8be22e481385ae220ea2949fe24ba51/ubuntu-java/Dockerfile#L15"
+        },
+        {
+          "repository": "vector-of-bool/pmm",
+          "commit": "3750c8e0b84c93669f9c7054b091788715c4dc10",
+          "path": "tests/u18.docker/Dockerfile",
           "line": 1,
-          "url": "https://github.com/peek-travel/cocktail/blob/80b7c9372e30d97ca6bee3f036fc0d9cf8b81ffc/.tool-versions#L1"
+          "url": "https://github.com/vector-of-bool/pmm/blob/3750c8e0b84c93669f9c7054b091788715c4dc10/tests/u18.docker/Dockerfile#L1"
         },
         {
-          "repository": "peek-travel/cocktail",
-          "commit": "80b7c9372e30d97ca6bee3f036fc0d9cf8b81ffc",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/peek-travel/cocktail/blob/80b7c9372e30d97ca6bee3f036fc0d9cf8b81ffc/.tool-versions#L2"
-        },
-        {
-          "repository": "supabase/libcluster_postgres",
-          "commit": "01f0e03f7238f90713c55a8964f1cdea645f713e",
-          "path": ".tool-versions",
+          "repository": "vector-of-bool/pmm",
+          "commit": "3750c8e0b84c93669f9c7054b091788715c4dc10",
+          "path": "tests/u20-cm3_20.docker/Dockerfile",
           "line": 1,
-          "url": "https://github.com/supabase/libcluster_postgres/blob/01f0e03f7238f90713c55a8964f1cdea645f713e/.tool-versions#L1"
+          "url": "https://github.com/vector-of-bool/pmm/blob/3750c8e0b84c93669f9c7054b091788715c4dc10/tests/u20-cm3_20.docker/Dockerfile#L1"
         },
         {
-          "repository": "supabase/libcluster_postgres",
-          "commit": "01f0e03f7238f90713c55a8964f1cdea645f713e",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/supabase/libcluster_postgres/blob/01f0e03f7238f90713c55a8964f1cdea645f713e/.tool-versions#L2"
-        },
-        {
-          "repository": "TheAlgorithms/Elixir",
-          "commit": "6212e7e905ec2d2687e7f6e9e4b07b7fabb40f19",
-          "path": ".tool-versions",
+          "repository": "vector-of-bool/pmm",
+          "commit": "3750c8e0b84c93669f9c7054b091788715c4dc10",
+          "path": "tests/u20.docker/Dockerfile",
           "line": 1,
-          "url": "https://github.com/TheAlgorithms/Elixir/blob/6212e7e905ec2d2687e7f6e9e4b07b7fabb40f19/.tool-versions#L1"
+          "url": "https://github.com/vector-of-bool/pmm/blob/3750c8e0b84c93669f9c7054b091788715c4dc10/tests/u20.docker/Dockerfile#L1"
         },
         {
-          "repository": "TheAlgorithms/Elixir",
-          "commit": "6212e7e905ec2d2687e7f6e9e4b07b7fabb40f19",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/TheAlgorithms/Elixir/blob/6212e7e905ec2d2687e7f6e9e4b07b7fabb40f19/.tool-versions#L2"
-        },
-        {
-          "repository": "nimblehq/elixir-templates",
-          "commit": "3c3ac262c404f6d3ed4379914da19d04cdaf08b3",
-          "path": ".tool-versions",
+          "repository": "accelerated-text/accelerated-text",
+          "commit": "25fe892b54cce00579e17b01876558ca45fbbbe0",
+          "path": "core/gf/Dockerfile",
           "line": 1,
-          "url": "https://github.com/nimblehq/elixir-templates/blob/3c3ac262c404f6d3ed4379914da19d04cdaf08b3/.tool-versions#L1"
+          "url": "https://github.com/accelerated-text/accelerated-text/blob/25fe892b54cce00579e17b01876558ca45fbbbe0/core/gf/Dockerfile#L1"
         },
         {
-          "repository": "nimblehq/elixir-templates",
-          "commit": "3c3ac262c404f6d3ed4379914da19d04cdaf08b3",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/nimblehq/elixir-templates/blob/3c3ac262c404f6d3ed4379914da19d04cdaf08b3/.tool-versions#L2"
+          "repository": "Haufe-Lexware/docker-style-guide",
+          "commit": "0911cac0b91452741de4c2a72a0b6c857c3c88b0",
+          "path": "Dockerfile.md",
+          "line": 56,
+          "url": "https://github.com/Haufe-Lexware/docker-style-guide/blob/0911cac0b91452741de4c2a72a0b6c857c3c88b0/Dockerfile.md#L56"
         },
         {
-          "repository": "implicitly-awesome/exop",
-          "commit": "e4f16357f4aaf3b7cdd802836daba5c7bb56aaab",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/implicitly-awesome/exop/blob/e4f16357f4aaf3b7cdd802836daba5c7bb56aaab/.tool-versions#L2"
+          "repository": "Haufe-Lexware/docker-style-guide",
+          "commit": "0911cac0b91452741de4c2a72a0b6c857c3c88b0",
+          "path": "Dockerfile.md",
+          "line": 71,
+          "url": "https://github.com/Haufe-Lexware/docker-style-guide/blob/0911cac0b91452741de4c2a72a0b6c857c3c88b0/Dockerfile.md#L71"
         },
         {
-          "repository": "benvp/live_motion",
-          "commit": "a955c559555c0f86aa6e310d937676c98b1c8455",
-          "path": ".tool-versions",
+          "repository": "Haufe-Lexware/docker-style-guide",
+          "commit": "0911cac0b91452741de4c2a72a0b6c857c3c88b0",
+          "path": "Dockerfile.md",
+          "line": 203,
+          "url": "https://github.com/Haufe-Lexware/docker-style-guide/blob/0911cac0b91452741de4c2a72a0b6c857c3c88b0/Dockerfile.md#L203"
+        },
+        {
+          "repository": "botchagalupe/DockerDo",
+          "commit": "b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c",
+          "path": "Dockerfile.md",
+          "line": 11,
+          "url": "https://github.com/botchagalupe/DockerDo/blob/b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c/Dockerfile.md#L11"
+        },
+        {
+          "repository": "botchagalupe/DockerDo",
+          "commit": "b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c",
+          "path": "Dockerfile.md",
+          "line": 47,
+          "url": "https://github.com/botchagalupe/DockerDo/blob/b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c/Dockerfile.md#L47"
+        },
+        {
+          "repository": "botchagalupe/DockerDo",
+          "commit": "b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c",
+          "path": "Dockerfile.md",
+          "line": 67,
+          "url": "https://github.com/botchagalupe/DockerDo/blob/b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c/Dockerfile.md#L67"
+        },
+        {
+          "repository": "botchagalupe/DockerDo",
+          "commit": "b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c",
+          "path": "Dockerfile.md",
+          "line": 113,
+          "url": "https://github.com/botchagalupe/DockerDo/blob/b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c/Dockerfile.md#L113"
+        },
+        {
+          "repository": "botchagalupe/DockerDo",
+          "commit": "b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c",
+          "path": "Dockerfile.md",
+          "line": 149,
+          "url": "https://github.com/botchagalupe/DockerDo/blob/b3cfe2e4f49c9557589e3639c3c2a8a11b42d34c/Dockerfile.md#L149"
+        },
+        {
+          "repository": "edyan/php-fpm",
+          "commit": "b1178dce5dcd00ceb91e5fecfa1534ec59083751",
+          "path": "Dockerfile-7.2",
           "line": 1,
-          "url": "https://github.com/benvp/live_motion/blob/a955c559555c0f86aa6e310d937676c98b1c8455/.tool-versions#L1"
+          "url": "https://github.com/edyan/php-fpm/blob/b1178dce5dcd00ceb91e5fecfa1534ec59083751/Dockerfile-7.2#L1"
         },
         {
-          "repository": "benvp/live_motion",
-          "commit": "a955c559555c0f86aa6e310d937676c98b1c8455",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/benvp/live_motion/blob/a955c559555c0f86aa6e310d937676c98b1c8455/.tool-versions#L2"
-        },
-        {
-          "repository": "davydog187/timescale",
-          "commit": "b06c008258db189db266de6bc38378502678a342",
-          "path": ".tool-versions",
+          "repository": "edyan/php-fpm",
+          "commit": "b1178dce5dcd00ceb91e5fecfa1534ec59083751",
+          "path": "Dockerfile-7.4",
           "line": 1,
-          "url": "https://github.com/davydog187/timescale/blob/b06c008258db189db266de6bc38378502678a342/.tool-versions#L1"
+          "url": "https://github.com/edyan/php-fpm/blob/b1178dce5dcd00ceb91e5fecfa1534ec59083751/Dockerfile-7.4#L1"
         },
         {
-          "repository": "davydog187/timescale",
-          "commit": "b06c008258db189db266de6bc38378502678a342",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/davydog187/timescale/blob/b06c008258db189db266de6bc38378502678a342/.tool-versions#L2"
-        },
-        {
-          "repository": "revelrylabs/text_chunker_ex",
-          "commit": "e1781097d47a1dc741f441f3b89f7f12705995c0",
-          "path": ".tool-versions",
+          "repository": "edyan/php-fpm",
+          "commit": "b1178dce5dcd00ceb91e5fecfa1534ec59083751",
+          "path": "archive/Dockerfile-5.3",
           "line": 1,
-          "url": "https://github.com/revelrylabs/text_chunker_ex/blob/e1781097d47a1dc741f441f3b89f7f12705995c0/.tool-versions#L1"
+          "url": "https://github.com/edyan/php-fpm/blob/b1178dce5dcd00ceb91e5fecfa1534ec59083751/archive/Dockerfile-5.3#L1"
         },
         {
-          "repository": "revelrylabs/text_chunker_ex",
-          "commit": "e1781097d47a1dc741f441f3b89f7f12705995c0",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/revelrylabs/text_chunker_ex/blob/e1781097d47a1dc741f441f3b89f7f12705995c0/.tool-versions#L2"
-        },
-        {
-          "repository": "commanded/commanded-ecto-projections",
-          "commit": "34e7660e2f195f44bb6e1b1948fb9f09502f8355",
-          "path": ".tool-versions",
+          "repository": "edyan/php-fpm",
+          "commit": "b1178dce5dcd00ceb91e5fecfa1534ec59083751",
+          "path": "archive/Dockerfile-5.5",
           "line": 1,
-          "url": "https://github.com/commanded/commanded-ecto-projections/blob/34e7660e2f195f44bb6e1b1948fb9f09502f8355/.tool-versions#L1"
+          "url": "https://github.com/edyan/php-fpm/blob/b1178dce5dcd00ceb91e5fecfa1534ec59083751/archive/Dockerfile-5.5#L1"
         },
         {
-          "repository": "aviacommerce/avia",
-          "commit": "8eb0c6707886ef404194a1cef47600c020604967",
-          "path": ".tool-versions",
+          "repository": "PremiereGlobal/freeswitch-docker",
+          "commit": "f66146065355323687fdff0c44f4d01ccfac88aa",
+          "path": "Dockerfile-1.8-DTLS1_2",
           "line": 1,
-          "url": "https://github.com/aviacommerce/avia/blob/8eb0c6707886ef404194a1cef47600c020604967/.tool-versions#L1"
+          "url": "https://github.com/PremiereGlobal/freeswitch-docker/blob/f66146065355323687fdff0c44f4d01ccfac88aa/Dockerfile-1.8-DTLS1_2#L1"
         },
         {
-          "repository": "aviacommerce/avia",
-          "commit": "8eb0c6707886ef404194a1cef47600c020604967",
-          "path": ".tool-versions",
-          "line": 3,
-          "url": "https://github.com/aviacommerce/avia/blob/8eb0c6707886ef404194a1cef47600c020604967/.tool-versions#L3"
+          "repository": "PremiereGlobal/freeswitch-docker",
+          "commit": "f66146065355323687fdff0c44f4d01ccfac88aa",
+          "path": "Dockerfile-1.8-DTLS1_2",
+          "line": 39,
+          "url": "https://github.com/PremiereGlobal/freeswitch-docker/blob/f66146065355323687fdff0c44f4d01ccfac88aa/Dockerfile-1.8-DTLS1_2#L39"
         },
         {
-          "repository": "Hubs-Foundation/reticulum",
-          "commit": "10364b17b50a6801ebceaf760188182e753860ec",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/Hubs-Foundation/reticulum/blob/10364b17b50a6801ebceaf760188182e753860ec/.tool-versions#L1"
+          "repository": "whorusq/learning-docker",
+          "commit": "4f39aef4501bfc4f56406e8afcba885a29242b04",
+          "path": "Dockerfile.md",
+          "line": 112,
+          "url": "https://github.com/whorusq/learning-docker/blob/4f39aef4501bfc4f56406e8afcba885a29242b04/Dockerfile.md#L112"
         },
         {
-          "repository": "esl/gradient",
-          "commit": "33e13fbe1ff60a49abdc638d76b77effddf3cc45",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/esl/gradient/blob/33e13fbe1ff60a49abdc638d76b77effddf3cc45/.tool-versions#L1"
-        },
-        {
-          "repository": "esl/gradient",
-          "commit": "33e13fbe1ff60a49abdc638d76b77effddf3cc45",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/esl/gradient/blob/33e13fbe1ff60a49abdc638d76b77effddf3cc45/.tool-versions#L2"
-        },
-        {
-          "repository": "revelrylabs/ecto_soft_delete",
-          "commit": "03395d3f66b7844e12d1b4be5518fe868f0a868d",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/revelrylabs/ecto_soft_delete/blob/03395d3f66b7844e12d1b4be5518fe868f0a868d/.tool-versions#L1"
-        }
-      ],
-      "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/elixir.erlang.eol-25.md",
-        "endoflife": "https://endoflife.date/erlang"
-      }
-    },
-    {
-      "ruleId": "elixir.erlang.eol-26",
-      "ecosystem": "elixir",
-      "product": "erlang",
-      "cycles": [
-        "26"
-      ],
-      "offingDate": "2026-05-13",
-      "endoflifeDate": "2026-05-26",
-      "differenceDays": -13,
-      "inGroundTruth": true,
-      "references": [
-        {
-          "repository": "inoas/gleam-elixir-phoenix-liveview-counter",
-          "commit": "5dd4eed72ac0a7c39eccbc90884cbf6b830db427",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/inoas/gleam-elixir-phoenix-liveview-counter/blob/5dd4eed72ac0a7c39eccbc90884cbf6b830db427/.tool-versions#L1"
-        },
-        {
-          "repository": "inoas/gleam-elixir-phoenix-liveview-counter",
-          "commit": "5dd4eed72ac0a7c39eccbc90884cbf6b830db427",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/inoas/gleam-elixir-phoenix-liveview-counter/blob/5dd4eed72ac0a7c39eccbc90884cbf6b830db427/.tool-versions#L2"
-        },
-        {
-          "repository": "collegeimprovements/dotfiles_old",
-          "commit": "32b95bf94089418c980349a6f9aa5a5bcc9b76d5",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/collegeimprovements/dotfiles_old/blob/32b95bf94089418c980349a6f9aa5a5bcc9b76d5/.tool-versions#L1"
-        },
-        {
-          "repository": "collegeimprovements/dotfiles_old",
-          "commit": "32b95bf94089418c980349a6f9aa5a5bcc9b76d5",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/collegeimprovements/dotfiles_old/blob/32b95bf94089418c980349a6f9aa5a5bcc9b76d5/.tool-versions#L2"
-        },
-        {
-          "repository": "courier-new/dotfiles",
-          "commit": "bb2f95ac0147e53e00d67a485535d3ffd310ba5d",
-          "path": ".tool-versions",
-          "line": 10,
-          "url": "https://github.com/courier-new/dotfiles/blob/bb2f95ac0147e53e00d67a485535d3ffd310ba5d/.tool-versions#L10"
-        },
-        {
-          "repository": "courier-new/dotfiles",
-          "commit": "bb2f95ac0147e53e00d67a485535d3ffd310ba5d",
-          "path": ".tool-versions",
+          "repository": "whorusq/learning-docker",
+          "commit": "4f39aef4501bfc4f56406e8afcba885a29242b04",
+          "path": "lamp2/Dockerfile",
           "line": 9,
-          "url": "https://github.com/courier-new/dotfiles/blob/bb2f95ac0147e53e00d67a485535d3ffd310ba5d/.tool-versions#L9"
+          "url": "https://github.com/whorusq/learning-docker/blob/4f39aef4501bfc4f56406e8afcba885a29242b04/lamp2/Dockerfile#L9"
         },
         {
-          "repository": "nshafer/pax_demo.old",
-          "commit": "ce26798ddab340962284eb854cbc40f94f09ccfa",
-          "path": ".tool-versions",
+          "repository": "whorusq/learning-docker",
+          "commit": "4f39aef4501bfc4f56406e8afcba885a29242b04",
+          "path": "tools/Dockerfile",
+          "line": 7,
+          "url": "https://github.com/whorusq/learning-docker/blob/4f39aef4501bfc4f56406e8afcba885a29242b04/tools/Dockerfile#L7"
+        },
+        {
+          "repository": "yaml/libyaml",
+          "commit": "840b65c40675e2d06bf40405ad3f12dec7f35923",
+          "path": "pkg/docker/Dockerfile",
           "line": 1,
-          "url": "https://github.com/nshafer/pax_demo.old/blob/ce26798ddab340962284eb854cbc40f94f09ccfa/.tool-versions#L1"
+          "url": "https://github.com/yaml/libyaml/blob/840b65c40675e2d06bf40405ad3f12dec7f35923/pkg/docker/Dockerfile#L1"
         },
         {
-          "repository": "nshafer/pax_demo.old",
-          "commit": "ce26798ddab340962284eb854cbc40f94f09ccfa",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/nshafer/pax_demo.old/blob/ce26798ddab340962284eb854cbc40f94f09ccfa/.tool-versions#L2"
-        },
-        {
-          "repository": "sasa1977/elixir-in-action",
-          "commit": "4e9067ab5a98959bf5198b2b340a89af429e15c5",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/base/ubuntu/16/cpu/x64/Dockerfile",
           "line": 1,
-          "url": "https://github.com/sasa1977/elixir-in-action/blob/4e9067ab5a98959bf5198b2b340a89af429e15c5/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/base/ubuntu/16/cpu/x64/Dockerfile#L1"
         },
         {
-          "repository": "sasa1977/elixir-in-action",
-          "commit": "4e9067ab5a98959bf5198b2b340a89af429e15c5",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/sasa1977/elixir-in-action/blob/4e9067ab5a98959bf5198b2b340a89af429e15c5/.tool-versions#L2"
-        },
-        {
-          "repository": "sasa1977/boundary",
-          "commit": "f53ad7d88068a8019842974191c5c5039a0902f6",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/base/ubuntu/16/cpu/x86/Dockerfile",
           "line": 1,
-          "url": "https://github.com/sasa1977/boundary/blob/f53ad7d88068a8019842974191c5c5039a0902f6/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/base/ubuntu/16/cpu/x86/Dockerfile#L1"
         },
         {
-          "repository": "sasa1977/boundary",
-          "commit": "f53ad7d88068a8019842974191c5c5039a0902f6",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/sasa1977/boundary/blob/f53ad7d88068a8019842974191c5c5039a0902f6/.tool-versions#L2"
-        },
-        {
-          "repository": "standard-webhooks/standard-webhooks",
-          "commit": "ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554",
-          "path": "libraries/elixir/.tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/base/ubuntu/16/mkl/x64/Dockerfile",
           "line": 1,
-          "url": "https://github.com/standard-webhooks/standard-webhooks/blob/ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554/libraries/elixir/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/base/ubuntu/16/mkl/x64/Dockerfile#L1"
         },
         {
-          "repository": "standard-webhooks/standard-webhooks",
-          "commit": "ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554",
-          "path": "libraries/elixir/.tool-versions",
-          "line": 2,
-          "url": "https://github.com/standard-webhooks/standard-webhooks/blob/ab6844147ce9cdb0d2dbf2e60d1ea85001fd2554/libraries/elixir/.tool-versions#L2"
-        },
-        {
-          "repository": "coingaming/moon",
-          "commit": "7b2881ef1a4b8e0d0d297f92df7085e6461e4d77",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/base/ubuntu/16/mkl/x86/Dockerfile",
           "line": 1,
-          "url": "https://github.com/coingaming/moon/blob/7b2881ef1a4b8e0d0d297f92df7085e6461e4d77/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/base/ubuntu/16/mkl/x86/Dockerfile#L1"
         },
         {
-          "repository": "coingaming/moon",
-          "commit": "7b2881ef1a4b8e0d0d297f92df7085e6461e4d77",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/coingaming/moon/blob/7b2881ef1a4b8e0d0d297f92df7085e6461e4d77/.tool-versions#L2"
-        },
-        {
-          "repository": "danielberkompas/elasticsearch-elixir",
-          "commit": "fba3359904cf13a03a799f9a2e4efd2f7a5ee0e1",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/devel/ubuntu/16/android/28.0.3-r20-jdk8/Dockerfile",
           "line": 1,
-          "url": "https://github.com/danielberkompas/elasticsearch-elixir/blob/fba3359904cf13a03a799f9a2e4efd2f7a5ee0e1/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/devel/ubuntu/16/android/28.0.3-r20-jdk8/Dockerfile#L1"
         },
         {
-          "repository": "danielberkompas/elasticsearch-elixir",
-          "commit": "fba3359904cf13a03a799f9a2e4efd2f7a5ee0e1",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/danielberkompas/elasticsearch-elixir/blob/fba3359904cf13a03a799f9a2e4efd2f7a5ee0e1/.tool-versions#L2"
-        },
-        {
-          "repository": "fredwu/opq",
-          "commit": "86c8ad4376b962f288d72b9dacc21951838326a1",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/devel/ubuntu/16/cpu/x64/Dockerfile",
           "line": 1,
-          "url": "https://github.com/fredwu/opq/blob/86c8ad4376b962f288d72b9dacc21951838326a1/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/devel/ubuntu/16/cpu/x64/Dockerfile#L1"
         },
         {
-          "repository": "crertel/graphmath",
-          "commit": "c94613367bb963a2cdcff4299b31ff9f36476d53",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/devel/ubuntu/16/cpu/x86/Dockerfile",
           "line": 1,
-          "url": "https://github.com/crertel/graphmath/blob/c94613367bb963a2cdcff4299b31ff9f36476d53/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/devel/ubuntu/16/cpu/x86/Dockerfile#L1"
         },
         {
-          "repository": "crertel/graphmath",
-          "commit": "c94613367bb963a2cdcff4299b31ff9f36476d53",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/crertel/graphmath/blob/c94613367bb963a2cdcff4299b31ff9f36476d53/.tool-versions#L2"
-        },
-        {
-          "repository": "navinpeiris/geoip",
-          "commit": "444b82a2c88566348fc563a7b1c40087961c6e93",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/devel/ubuntu/16/mkl/x64/Dockerfile",
           "line": 1,
-          "url": "https://github.com/navinpeiris/geoip/blob/444b82a2c88566348fc563a7b1c40087961c6e93/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/devel/ubuntu/16/mkl/x64/Dockerfile#L1"
         },
         {
-          "repository": "navinpeiris/geoip",
-          "commit": "444b82a2c88566348fc563a7b1c40087961c6e93",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/navinpeiris/geoip/blob/444b82a2c88566348fc563a7b1c40087961c6e93/.tool-versions#L2"
-        },
-        {
-          "repository": "dvcrn/chatgpt-ui",
-          "commit": "8aaf0cd2e14395f44a95a1ab58f4d2339b9f7c44",
-          "path": ".tool-versions",
+          "repository": "takuya-takeuchi/DlibDotNet",
+          "commit": "19c1a91a7743eca966da5633e327875372e5ebe4",
+          "path": "docker/devel/ubuntu/16/mkl/x86/Dockerfile",
           "line": 1,
-          "url": "https://github.com/dvcrn/chatgpt-ui/blob/8aaf0cd2e14395f44a95a1ab58f4d2339b9f7c44/.tool-versions#L1"
+          "url": "https://github.com/takuya-takeuchi/DlibDotNet/blob/19c1a91a7743eca966da5633e327875372e5ebe4/docker/devel/ubuntu/16/mkl/x86/Dockerfile#L1"
         },
         {
-          "repository": "dvcrn/chatgpt-ui",
-          "commit": "8aaf0cd2e14395f44a95a1ab58f4d2339b9f7c44",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/dvcrn/chatgpt-ui/blob/8aaf0cd2e14395f44a95a1ab58f4d2339b9f7c44/.tool-versions#L2"
-        },
-        {
-          "repository": "elixir-desktop/desktop",
-          "commit": "f736ff479e415f1da0cc36de7d1e26e8e3b5b976",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/elixir-desktop/desktop/blob/f736ff479e415f1da0cc36de7d1e26e8e3b5b976/.tool-versions#L2"
-        },
-        {
-          "repository": "fredwu/crawler",
-          "commit": "4f44d337d7d7d056c12ef14915f770c149c69218",
-          "path": ".tool-versions",
+          "repository": "ICKelin/gtun",
+          "commit": "c16fb72d72c773362aad78bb36e695d9569959c6",
+          "path": "docker-build/gtun/Dockerfile",
           "line": 1,
-          "url": "https://github.com/fredwu/crawler/blob/4f44d337d7d7d056c12ef14915f770c149c69218/.tool-versions#L1"
+          "url": "https://github.com/ICKelin/gtun/blob/c16fb72d72c773362aad78bb36e695d9569959c6/docker-build/gtun/Dockerfile#L1"
         },
         {
-          "repository": "fredwu/crawler",
-          "commit": "4f44d337d7d7d056c12ef14915f770c149c69218",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/fredwu/crawler/blob/4f44d337d7d7d056c12ef14915f770c149c69218/.tool-versions#L2"
-        },
-        {
-          "repository": "petalframework/petal_components",
-          "commit": "9f61e26713e886a0564f50035bf3da1d4a175366",
-          "path": ".tool-versions",
+          "repository": "ICKelin/gtun",
+          "commit": "c16fb72d72c773362aad78bb36e695d9569959c6",
+          "path": "docker-build/gtund/Dockerfile",
           "line": 1,
-          "url": "https://github.com/petalframework/petal_components/blob/9f61e26713e886a0564f50035bf3da1d4a175366/.tool-versions#L1"
+          "url": "https://github.com/ICKelin/gtun/blob/c16fb72d72c773362aad78bb36e695d9569959c6/docker-build/gtund/Dockerfile#L1"
         },
         {
-          "repository": "sasa1977/con_cache",
-          "commit": "6cb17c945d0c12964df85531e9f30a5964c7c01f",
-          "path": ".tool-versions",
+          "repository": "sqshq/sampler",
+          "commit": "9bc7ba732d31f32a917ad4b5605f00b76ebe0891",
+          "path": "Dockerfile",
           "line": 1,
-          "url": "https://github.com/sasa1977/con_cache/blob/6cb17c945d0c12964df85531e9f30a5964c7c01f/.tool-versions#L1"
+          "url": "https://github.com/sqshq/sampler/blob/9bc7ba732d31f32a917ad4b5605f00b76ebe0891/Dockerfile#L1"
         },
         {
-          "repository": "sasa1977/con_cache",
-          "commit": "6cb17c945d0c12964df85531e9f30a5964c7c01f",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/sasa1977/con_cache/blob/6cb17c945d0c12964df85531e9f30a5964c7c01f/.tool-versions#L2"
-        }
-      ],
-      "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/elixir.erlang.eol-26.md",
-        "endoflife": "https://endoflife.date/erlang"
-      }
-    },
-    {
-      "ruleId": "ruby.runtime.eol-2.5",
-      "ecosystem": "ruby",
-      "product": "ruby",
-      "cycles": [
-        "2.5"
-      ],
-      "offingDate": "2021-04-05",
-      "endoflifeDate": "2021-03-31",
-      "differenceDays": 5,
-      "inGroundTruth": true,
-      "references": [
+          "repository": "hashicorp/vault",
+          "commit": "75b8e801d231a09f69547c0ad24011799c08a349",
+          "path": "Dockerfile",
+          "line": 24,
+          "url": "https://github.com/hashicorp/vault/blob/75b8e801d231a09f69547c0ad24011799c08a349/Dockerfile#L24"
+        },
         {
-          "repository": "ryanto/acts_as_votable",
-          "commit": "5ac261bac166bce37d046527f9b26425da4dc5b2",
-          "path": ".ruby-version",
+          "repository": "kubernetes/examples",
+          "commit": "d6b8cd27eacb51e651a1aa6f7c190a28713eff6e",
+          "path": "_archived/phabricator/php-phabricator/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/kubernetes/examples/blob/d6b8cd27eacb51e651a1aa6f7c190a28713eff6e/_archived/phabricator/php-phabricator/Dockerfile#L15"
+        },
+        {
+          "repository": "kubernetes/examples",
+          "commit": "d6b8cd27eacb51e651a1aa6f7c190a28713eff6e",
+          "path": "_archived/storage/mysql-galera/image/Dockerfile",
+          "line": 15,
+          "url": "https://github.com/kubernetes/examples/blob/d6b8cd27eacb51e651a1aa6f7c190a28713eff6e/_archived/storage/mysql-galera/image/Dockerfile#L15"
+        },
+        {
+          "repository": "motiv-labs/janus",
+          "commit": "ce8de8183c6751e5c07d39b4c582e71e95e0d637",
+          "path": "Dockerfile",
+          "line": 11,
+          "url": "https://github.com/motiv-labs/janus/blob/ce8de8183c6751e5c07d39b4c582e71e95e0d637/Dockerfile#L11"
+        },
+        {
+          "repository": "mattermost/mattermost-helm",
+          "commit": "07025cf61b2fd7f656d08723acdba53de238454e",
+          "path": "docker/app/Dockerfile",
           "line": 1,
-          "url": "https://github.com/ryanto/acts_as_votable/blob/5ac261bac166bce37d046527f9b26425da4dc5b2/.ruby-version#L1"
-        },
-        {
-          "repository": "RailsApps/rails_apps_composer",
-          "commit": "b4165ab87cebe5985bc7fa44bf4240fd1ad680f8",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/RailsApps/rails_apps_composer/blob/b4165ab87cebe5985bc7fa44bf4240fd1ad680f8/.ruby-version#L1"
-        },
-        {
-          "repository": "hyperstack-org/hyperstack",
-          "commit": "52a06b26d3ab81520bd9c5667367e880dbe90e99",
-          "path": "ruby/examples/tutorials/todos/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/hyperstack-org/hyperstack/blob/52a06b26d3ab81520bd9c5667367e880dbe90e99/ruby/examples/tutorials/todos/.ruby-version#L1"
-        },
-        {
-          "repository": "hyperstack-org/hyperstack",
-          "commit": "52a06b26d3ab81520bd9c5667367e880dbe90e99",
-          "path": "ruby/examples/tutorials/todos/Gemfile.lock",
-          "line": 338,
-          "url": "https://github.com/hyperstack-org/hyperstack/blob/52a06b26d3ab81520bd9c5667367e880dbe90e99/ruby/examples/tutorials/todos/Gemfile.lock#L338"
-        },
-        {
-          "repository": "hyperstack-org/hyperstack",
-          "commit": "52a06b26d3ab81520bd9c5667367e880dbe90e99",
-          "path": "ruby/examples/tutorials/todos/Gemfile",
-          "line": 4,
-          "url": "https://github.com/hyperstack-org/hyperstack/blob/52a06b26d3ab81520bd9c5667367e880dbe90e99/ruby/examples/tutorials/todos/Gemfile#L4"
-        },
-        {
-          "repository": "Terrastories/terrastories",
-          "commit": "f6f033a17bd4a4c600ffea8bc2e773d243f88f72",
-          "path": "e2e/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/Terrastories/terrastories/blob/f6f033a17bd4a4c600ffea8bc2e773d243f88f72/e2e/.ruby-version#L1"
-        },
-        {
-          "repository": "Terrastories/terrastories",
-          "commit": "f6f033a17bd4a4c600ffea8bc2e773d243f88f72",
-          "path": "e2e/Gemfile",
-          "line": 4,
-          "url": "https://github.com/Terrastories/terrastories/blob/f6f033a17bd4a4c600ffea8bc2e773d243f88f72/e2e/Gemfile#L4"
-        },
-        {
-          "repository": "n8chur/AdvancediOS",
-          "commit": "1bcf78bac211c5b29af699a8c98b9b190791cbd7",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/n8chur/AdvancediOS/blob/1bcf78bac211c5b29af699a8c98b9b190791cbd7/.ruby-version#L1"
-        },
-        {
-          "repository": "n8chur/AdvancediOS",
-          "commit": "1bcf78bac211c5b29af699a8c98b9b190791cbd7",
-          "path": "Gemfile.lock",
-          "line": 159,
-          "url": "https://github.com/n8chur/AdvancediOS/blob/1bcf78bac211c5b29af699a8c98b9b190791cbd7/Gemfile.lock#L159"
-        },
-        {
-          "repository": "crsantos/stravaapiclient-swift",
-          "commit": "2a9c8d7864c082f076d516f04588f9aa5a9fa6cb",
-          "path": "Gemfile.lock",
-          "line": 263,
-          "url": "https://github.com/crsantos/stravaapiclient-swift/blob/2a9c8d7864c082f076d516f04588f9aa5a9fa6cb/Gemfile.lock#L263"
-        }
-      ],
-      "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/ruby.runtime.eol-2.5.md",
-        "endoflife": "https://endoflife.date/ruby"
-      }
-    },
-    {
-      "ruleId": "ruby.runtime.eol-2.6",
-      "ecosystem": "ruby",
-      "product": "ruby",
-      "cycles": [
-        "2.6"
-      ],
-      "offingDate": "2022-04-12",
-      "endoflifeDate": "2022-03-31",
-      "differenceDays": 12,
-      "inGroundTruth": true,
-      "references": [
-        {
-          "repository": "alabsi91/reanimated-color-picker",
-          "commit": "bae423b0319422bc357f1f11f8188c1b8130b28c",
-          "path": "ExampleLatest/Gemfile.lock",
-          "line": 114,
-          "url": "https://github.com/alabsi91/reanimated-color-picker/blob/bae423b0319422bc357f1f11f8188c1b8130b28c/ExampleLatest/Gemfile.lock#L114"
-        },
-        {
-          "repository": "alabsi91/reanimated-color-picker",
-          "commit": "bae423b0319422bc357f1f11f8188c1b8130b28c",
-          "path": "ExampleOldArch/Gemfile.lock",
-          "line": 117,
-          "url": "https://github.com/alabsi91/reanimated-color-picker/blob/bae423b0319422bc357f1f11f8188c1b8130b28c/ExampleOldArch/Gemfile.lock#L117"
+          "url": "https://github.com/mattermost/mattermost-helm/blob/07025cf61b2fd7f656d08723acdba53de238454e/docker/app/Dockerfile#L1"
         },
         {
           "repository": "HomeBusProjects/HomeBus",
           "commit": "15681fbaf24f3c54b16c9526cdde983a34f96d21",
-          "path": "deploy/.ruby-version",
+          "path": "ansible/playbooks/roles/ANXS.postgresql/tests/docker/images/Dockerfile.ubuntu.16.04-builded",
           "line": 1,
-          "url": "https://github.com/HomeBusProjects/HomeBus/blob/15681fbaf24f3c54b16c9526cdde983a34f96d21/deploy/.ruby-version#L1"
+          "url": "https://github.com/HomeBusProjects/HomeBus/blob/15681fbaf24f3c54b16c9526cdde983a34f96d21/ansible/playbooks/roles/ANXS.postgresql/tests/docker/images/Dockerfile.ubuntu.16.04-builded#L1"
         },
         {
-          "repository": "snibox/snibox",
-          "commit": "c756dfffbf2cda8a33a66c2bc4d7da0584fcbcbe",
-          "path": "Gemfile.lock",
-          "line": 294,
-          "url": "https://github.com/snibox/snibox/blob/c756dfffbf2cda8a33a66c2bc4d7da0584fcbcbe/Gemfile.lock#L294"
-        },
-        {
-          "repository": "snibox/snibox",
-          "commit": "c756dfffbf2cda8a33a66c2bc4d7da0584fcbcbe",
-          "path": "Gemfile",
-          "line": 8,
-          "url": "https://github.com/snibox/snibox/blob/c756dfffbf2cda8a33a66c2bc4d7da0584fcbcbe/Gemfile#L8"
-        },
-        {
-          "repository": "hiteshchoudhary/React-native-projects",
-          "commit": "4fe66bbe38b135573d797298b1a8b038fe73df7c",
-          "path": "appwriteauth11/Gemfile.lock",
-          "line": 97,
-          "url": "https://github.com/hiteshchoudhary/React-native-projects/blob/4fe66bbe38b135573d797298b1a8b038fe73df7c/appwriteauth11/Gemfile.lock#L97"
-        },
-        {
-          "repository": "hiteshchoudhary/React-native-projects",
-          "commit": "4fe66bbe38b135573d797298b1a8b038fe73df7c",
-          "path": "natigationexplore09/Gemfile.lock",
-          "line": 97,
-          "url": "https://github.com/hiteshchoudhary/React-native-projects/blob/4fe66bbe38b135573d797298b1a8b038fe73df7c/natigationexplore09/Gemfile.lock#L97"
-        },
-        {
-          "repository": "hiteshchoudhary/React-native-projects",
-          "commit": "4fe66bbe38b135573d797298b1a8b038fe73df7c",
-          "path": "shopping10/Gemfile.lock",
-          "line": 97,
-          "url": "https://github.com/hiteshchoudhary/React-native-projects/blob/4fe66bbe38b135573d797298b1a8b038fe73df7c/shopping10/Gemfile.lock#L97"
-        },
-        {
-          "repository": "hiteshchoudhary/React-native-projects",
-          "commit": "4fe66bbe38b135573d797298b1a8b038fe73df7c",
-          "path": "spotifymusic08/Gemfile.lock",
-          "line": 97,
-          "url": "https://github.com/hiteshchoudhary/React-native-projects/blob/4fe66bbe38b135573d797298b1a8b038fe73df7c/spotifymusic08/Gemfile.lock#L97"
-        },
-        {
-          "repository": "hiteshchoudhary/React-native-projects",
-          "commit": "4fe66bbe38b135573d797298b1a8b038fe73df7c",
-          "path": "tictactoe07/Gemfile.lock",
-          "line": 97,
-          "url": "https://github.com/hiteshchoudhary/React-native-projects/blob/4fe66bbe38b135573d797298b1a8b038fe73df7c/tictactoe07/Gemfile.lock#L97"
-        },
-        {
-          "repository": "railwayapp/nixpacks",
-          "commit": "144b4f9ab1c3943af4dfe76d3c79d91263f5b465",
-          "path": "examples/ruby-2/.ruby-version",
+          "repository": "HomeBusProjects/HomeBus",
+          "commit": "15681fbaf24f3c54b16c9526cdde983a34f96d21",
+          "path": "ansible/playbooks/roles/ANXS.postgresql/tests/Dockerfile-ubuntu14.04",
           "line": 1,
-          "url": "https://github.com/railwayapp/nixpacks/blob/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/examples/ruby-2/.ruby-version#L1"
+          "url": "https://github.com/HomeBusProjects/HomeBus/blob/15681fbaf24f3c54b16c9526cdde983a34f96d21/ansible/playbooks/roles/ANXS.postgresql/tests/Dockerfile-ubuntu14.04#L1"
         },
         {
-          "repository": "crsantos/stravaapiclient-swift",
-          "commit": "2a9c8d7864c082f076d516f04588f9aa5a9fa6cb",
-          "path": ".ruby-version",
+          "repository": "trogdoro/xiki",
+          "commit": "be9b5eb87fb6eac11c70adbbb602bb71895834a8",
+          "path": "Dockerfile",
           "line": 1,
-          "url": "https://github.com/crsantos/stravaapiclient-swift/blob/2a9c8d7864c082f076d516f04588f9aa5a9fa6cb/.ruby-version#L1"
+          "url": "https://github.com/trogdoro/xiki/blob/be9b5eb87fb6eac11c70adbbb602bb71895834a8/Dockerfile#L1"
         },
         {
-          "repository": "crsantos/stravaapiclient-swift",
-          "commit": "2a9c8d7864c082f076d516f04588f9aa5a9fa6cb",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/crsantos/stravaapiclient-swift/blob/2a9c8d7864c082f076d516f04588f9aa5a9fa6cb/.tool-versions#L1"
+          "repository": "rajasekarv/vega",
+          "commit": "54d2b608cfcb0d457ed8741e6e6c235389b587bf",
+          "path": "docker/Dockerfile",
+          "line": 5,
+          "url": "https://github.com/rajasekarv/vega/blob/54d2b608cfcb0d457ed8741e6e6c235389b587bf/docker/Dockerfile#L5"
         },
         {
-          "repository": "Arime9/XCFramework-Sample",
-          "commit": "6784f12b1959bf95f688c6b24df20ede30854578",
-          "path": ".ruby-version",
+          "repository": "rajasekarv/vega",
+          "commit": "54d2b608cfcb0d457ed8741e6e6c235389b587bf",
+          "path": "docker/Dockerfile",
+          "line": 39,
+          "url": "https://github.com/rajasekarv/vega/blob/54d2b608cfcb0d457ed8741e6e6c235389b587bf/docker/Dockerfile#L39"
+        },
+        {
+          "repository": "tensorbase/tensorbase",
+          "commit": "7b071a88a175da64e5c8cca7f1710940fe9b75ab",
+          "path": "project/Dockerfile",
           "line": 1,
-          "url": "https://github.com/Arime9/XCFramework-Sample/blob/6784f12b1959bf95f688c6b24df20ede30854578/.ruby-version#L1"
+          "url": "https://github.com/tensorbase/tensorbase/blob/7b071a88a175da64e5c8cca7f1710940fe9b75ab/project/Dockerfile#L1"
+        },
+        {
+          "repository": "PumpkinDB/PumpkinDB",
+          "commit": "f37b0b586357cafd2fd0eba8bea9072665af0b00",
+          "path": "Dockerfile",
+          "line": 31,
+          "url": "https://github.com/PumpkinDB/PumpkinDB/blob/f37b0b586357cafd2fd0eba8bea9072665af0b00/Dockerfile#L31"
+        },
+        {
+          "repository": "imager-io/imager",
+          "commit": "244df6721db203ba04d28391318395e9f195bf6d",
+          "path": "imager/Dockerfile",
+          "line": 44,
+          "url": "https://github.com/imager-io/imager/blob/244df6721db203ba04d28391318395e9f195bf6d/imager/Dockerfile#L44"
+        },
+        {
+          "repository": "paritytech/parity-bitcoin",
+          "commit": "bf58a0d80ec196b99c9cf46b623b0a779af020f2",
+          "path": "docker/hub/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/paritytech/parity-bitcoin/blob/bf58a0d80ec196b99c9cf46b623b0a779af020f2/docker/hub/Dockerfile#L1"
+        },
+        {
+          "repository": "paritytech/parity-bitcoin",
+          "commit": "bf58a0d80ec196b99c9cf46b623b0a779af020f2",
+          "path": "docker/ubuntu/Dockerfile",
+          "line": 37,
+          "url": "https://github.com/paritytech/parity-bitcoin/blob/bf58a0d80ec196b99c9cf46b623b0a779af020f2/docker/ubuntu/Dockerfile#L37"
+        },
+        {
+          "repository": "starcoinorg/starcoin",
+          "commit": "57559ea1a32c3af5a81d84668c9d4a40511991ed",
+          "path": "docker/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/starcoinorg/starcoin/blob/57559ea1a32c3af5a81d84668c9d4a40511991ed/docker/Dockerfile#L1"
+        },
+        {
+          "repository": "starcoinorg/starcoin",
+          "commit": "57559ea1a32c3af5a81d84668c9d4a40511991ed",
+          "path": "docker/Dockerfile",
+          "line": 44,
+          "url": "https://github.com/starcoinorg/starcoin/blob/57559ea1a32c3af5a81d84668c9d4a40511991ed/docker/Dockerfile#L44"
+        },
+        {
+          "repository": "starcoinorg/starcoin",
+          "commit": "57559ea1a32c3af5a81d84668c9d4a40511991ed",
+          "path": "docker/Dockerfilefromlocal",
+          "line": 1,
+          "url": "https://github.com/starcoinorg/starcoin/blob/57559ea1a32c3af5a81d84668c9d4a40511991ed/docker/Dockerfilefromlocal#L1"
+        },
+        {
+          "repository": "koute/cargo-web",
+          "commit": "2ddd9bbb567b8d4893e923cba8ad03806d383d80",
+          "path": "build-scripts/Dockerfile.binaryen-i686",
+          "line": 1,
+          "url": "https://github.com/koute/cargo-web/blob/2ddd9bbb567b8d4893e923cba8ad03806d383d80/build-scripts/Dockerfile.binaryen-i686#L1"
+        },
+        {
+          "repository": "koute/cargo-web",
+          "commit": "2ddd9bbb567b8d4893e923cba8ad03806d383d80",
+          "path": "build-scripts/Dockerfile.binaryen-x86_64",
+          "line": 1,
+          "url": "https://github.com/koute/cargo-web/blob/2ddd9bbb567b8d4893e923cba8ad03806d383d80/build-scripts/Dockerfile.binaryen-x86_64#L1"
+        },
+        {
+          "repository": "koute/cargo-web",
+          "commit": "2ddd9bbb567b8d4893e923cba8ad03806d383d80",
+          "path": "build-scripts/Dockerfile.emscripten-i686",
+          "line": 1,
+          "url": "https://github.com/koute/cargo-web/blob/2ddd9bbb567b8d4893e923cba8ad03806d383d80/build-scripts/Dockerfile.emscripten-i686#L1"
+        },
+        {
+          "repository": "koute/cargo-web",
+          "commit": "2ddd9bbb567b8d4893e923cba8ad03806d383d80",
+          "path": "build-scripts/Dockerfile.emscripten-x86_64",
+          "line": 1,
+          "url": "https://github.com/koute/cargo-web/blob/2ddd9bbb567b8d4893e923cba8ad03806d383d80/build-scripts/Dockerfile.emscripten-x86_64#L1"
+        },
+        {
+          "repository": "brahmGAN/ganchain-v2",
+          "commit": "b2964caca7ac4a51ade6763236b751f4cb388f63",
+          "path": "scripts/dockerfiles/selendra/selendra_builder.Dockerfile",
+          "line": 10,
+          "url": "https://github.com/brahmGAN/ganchain-v2/blob/b2964caca7ac4a51ade6763236b751f4cb388f63/scripts/dockerfiles/selendra/selendra_builder.Dockerfile#L10"
+        },
+        {
+          "repository": "darwinia-network/darwinia",
+          "commit": "6719d526c59cc223152fd4de7bb891abb4e4073f",
+          "path": ".maintain/docker/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/darwinia-network/darwinia/blob/6719d526c59cc223152fd4de7bb891abb4e4073f/.maintain/docker/Dockerfile#L1"
+        },
+        {
+          "repository": "darwinia-network/darwinia",
+          "commit": "6719d526c59cc223152fd4de7bb891abb4e4073f",
+          "path": ".maintain/docker/ubuntu:20.04.Dockerfile",
+          "line": 1,
+          "url": "https://github.com/darwinia-network/darwinia/blob/6719d526c59cc223152fd4de7bb891abb4e4073f/.maintain/docker/ubuntu:20.04.Dockerfile#L1"
+        },
+        {
+          "repository": "fluvio-community/fluvio",
+          "commit": "52673942c1c7364f36f2e05da972436f761243cd",
+          "path": "examples/docker-compose/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/fluvio-community/fluvio/blob/52673942c1c7364f36f2e05da972436f761243cd/examples/docker-compose/Dockerfile#L1"
+        },
+        {
+          "repository": "logdna/logdna-agent-v2",
+          "commit": "742464b897fc7d7cb29f11dd55e0de2bfc4d6609",
+          "path": "common/test/mock-ingester/Dockerfile",
+          "line": 10,
+          "url": "https://github.com/logdna/logdna-agent-v2/blob/742464b897fc7d7cb29f11dd55e0de2bfc4d6609/common/test/mock-ingester/Dockerfile#L10"
+        },
+        {
+          "repository": "eBay/Neutrino",
+          "commit": "5e969ef70d61748bce0ed303a07cf1c12a2f2d5a",
+          "path": "Dockerfile",
+          "line": 3,
+          "url": "https://github.com/eBay/Neutrino/blob/5e969ef70d61748bce0ed303a07cf1c12a2f2d5a/Dockerfile#L3"
+        },
+        {
+          "repository": "GoogleCloudPlatform/cloud-builders-community",
+          "commit": "e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8",
+          "path": "docker-compose/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/GoogleCloudPlatform/cloud-builders-community/blob/e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8/docker-compose/Dockerfile#L1"
+        },
+        {
+          "repository": "GoogleCloudPlatform/cloud-builders-community",
+          "commit": "e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8",
+          "path": "earthly/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/GoogleCloudPlatform/cloud-builders-community/blob/e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8/earthly/Dockerfile#L1"
+        },
+        {
+          "repository": "GoogleCloudPlatform/cloud-builders-community",
+          "commit": "e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8",
+          "path": "jsonnet/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/GoogleCloudPlatform/cloud-builders-community/blob/e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8/jsonnet/Dockerfile#L1"
+        },
+        {
+          "repository": "GoogleCloudPlatform/cloud-builders-community",
+          "commit": "e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8",
+          "path": "replicated-cli/Dockerfile",
+          "line": 1,
+          "url": "https://github.com/GoogleCloudPlatform/cloud-builders-community/blob/e210dd2d9b8dd1c2a11b6bcb64e47922c0b016f8/replicated-cli/Dockerfile#L1"
+        },
+        {
+          "repository": "babylonhealth/Stevenson",
+          "commit": "e7f5aa102a37fa617fe534a6072f04fd3fb08df8",
+          "path": "web.Dockerfile",
+          "line": 17,
+          "url": "https://github.com/babylonhealth/Stevenson/blob/e7f5aa102a37fa617fe534a6072f04fd3fb08df8/web.Dockerfile#L17"
         }
       ],
       "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/ruby.runtime.eol-2.6.md",
-        "endoflife": "https://endoflife.date/ruby"
+        "offing": "https://velella.sh/ebb/rules/container-ubuntu-eol-20-04-and-older/",
+        "endoflife": "https://endoflife.date/ubuntu"
       }
     },
     {
-      "ruleId": "ruby.runtime.eol-3.2",
-      "ecosystem": "ruby",
-      "product": "ruby",
+      "ruleId": "container.zookeeper.eol-3.7-and-older",
+      "ecosystem": "container",
+      "product": "zookeeper",
       "cycles": [
-        "3.2"
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
       ],
-      "offingDate": "2026-04-01",
-      "endoflifeDate": "2026-03-31",
-      "differenceDays": 1,
+      "offingDate": "2024-02-02",
+      "endoflifeDate": "2024-01-19",
+      "differenceDays": 14,
       "inGroundTruth": true,
       "references": [
         {
-          "repository": "imaNNeo/fl_chart",
-          "commit": "ecada9478275e987dbac53c2d16b4fb3f2bcb78e",
-          "path": "example/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/imaNNeo/fl_chart/blob/ecada9478275e987dbac53c2d16b4fb3f2bcb78e/example/.ruby-version#L1"
-        },
-        {
-          "repository": "kidpollo/fullstack-kitchen-sink-2024",
-          "commit": "38dddf111e171af5c7126249aee48ce8edf06ba7",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/kidpollo/fullstack-kitchen-sink-2024/blob/38dddf111e171af5c7126249aee48ce8edf06ba7/.tool-versions#L2"
-        },
-        {
-          "repository": "stadacone/orenda",
-          "commit": "feaa6ce97ecebc1bde639624391c2d70e524c680",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/stadacone/orenda/blob/feaa6ce97ecebc1bde639624391c2d70e524c680/.ruby-version#L1"
-        },
-        {
-          "repository": "stadacone/orenda",
-          "commit": "feaa6ce97ecebc1bde639624391c2d70e524c680",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/stadacone/orenda/blob/feaa6ce97ecebc1bde639624391c2d70e524c680/.tool-versions#L1"
-        },
-        {
-          "repository": "stadacone/orenda",
-          "commit": "feaa6ce97ecebc1bde639624391c2d70e524c680",
-          "path": "Gemfile",
-          "line": 5,
-          "url": "https://github.com/stadacone/orenda/blob/feaa6ce97ecebc1bde639624391c2d70e524c680/Gemfile#L5"
-        },
-        {
-          "repository": "stadacone/orenda",
-          "commit": "feaa6ce97ecebc1bde639624391c2d70e524c680",
-          "path": "Gemfile.lock",
-          "line": 403,
-          "url": "https://github.com/stadacone/orenda/blob/feaa6ce97ecebc1bde639624391c2d70e524c680/Gemfile.lock#L403"
-        },
-        {
-          "repository": "bazuka5801/dotfiles-macos",
-          "commit": "b02409347d9b69bbc739602632d6f01539ac5dc1",
-          "path": ".tool-versions",
-          "line": 2,
-          "url": "https://github.com/bazuka5801/dotfiles-macos/blob/b02409347d9b69bbc739602632d6f01539ac5dc1/.tool-versions#L2"
-        },
-        {
-          "repository": "azirbel/npoint",
-          "commit": "f6c8c20f213a6f3e210ee935427e010d9d642cad",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/azirbel/npoint/blob/f6c8c20f213a6f3e210ee935427e010d9d642cad/.ruby-version#L1"
-        },
-        {
-          "repository": "azirbel/npoint",
-          "commit": "f6c8c20f213a6f3e210ee935427e010d9d642cad",
-          "path": "Gemfile",
-          "line": 3,
-          "url": "https://github.com/azirbel/npoint/blob/f6c8c20f213a6f3e210ee935427e010d9d642cad/Gemfile#L3"
-        },
-        {
-          "repository": "azirbel/npoint",
-          "commit": "f6c8c20f213a6f3e210ee935427e010d9d642cad",
-          "path": "Gemfile.lock",
-          "line": 438,
-          "url": "https://github.com/azirbel/npoint/blob/f6c8c20f213a6f3e210ee935427e010d9d642cad/Gemfile.lock#L438"
-        },
-        {
-          "repository": "thoughtbot/suspenders",
-          "commit": "484729486cc986af84ab43b1ffd20793ded7537a",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/thoughtbot/suspenders/blob/484729486cc986af84ab43b1ffd20793ded7537a/.ruby-version#L1"
-        },
-        {
-          "repository": "puma/puma",
-          "commit": "d53529399bc250915374eebe3ae54dd9fd9a6cb0",
-          "path": "benchmarks/local/sinatra/Gemfile",
-          "line": 4,
-          "url": "https://github.com/puma/puma/blob/d53529399bc250915374eebe3ae54dd9fd9a6cb0/benchmarks/local/sinatra/Gemfile#L4"
-        },
-        {
-          "repository": "bootstrap-ruby/bootstrap_form",
-          "commit": "bf07f588054378805f37381a40f55faf6f181c09",
-          "path": "demo/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/bootstrap-ruby/bootstrap_form/blob/bf07f588054378805f37381a40f55faf6f181c09/demo/.ruby-version#L1"
-        },
-        {
-          "repository": "objectbox/objectbox-swift",
-          "commit": "a6af20a3babc9fa5f4a48d552b296902412d44dd",
-          "path": "Source/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/objectbox/objectbox-swift/blob/a6af20a3babc9fa5f4a48d552b296902412d44dd/Source/.ruby-version#L1"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch01/Gemfile.lock",
-          "line": 416,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch01/Gemfile.lock#L416"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch01/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch01/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch02/Gemfile.lock",
-          "line": 416,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch02/Gemfile.lock#L416"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch02/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch02/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch03/Gemfile.lock",
-          "line": 416,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch03/Gemfile.lock#L416"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch03/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch03/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch04/Gemfile.lock",
-          "line": 416,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch04/Gemfile.lock#L416"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch04/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch04/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch05/Gemfile.lock",
-          "line": 423,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch05/Gemfile.lock#L423"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch05/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch05/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch06/Gemfile.lock",
-          "line": 425,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch06/Gemfile.lock#L425"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch06/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch06/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch07/Gemfile.lock",
-          "line": 425,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch07/Gemfile.lock#L425"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch07/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch07/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch08/Gemfile.lock",
-          "line": 425,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch08/Gemfile.lock#L425"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch08/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch08/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch09/Gemfile.lock",
-          "line": 425,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch09/Gemfile.lock#L425"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch09/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch09/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch10/Gemfile.lock",
-          "line": 433,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch10/Gemfile.lock#L433"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch10/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch10/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch11/Gemfile.lock",
-          "line": 433,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch11/Gemfile.lock#L433"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch11/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch11/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch12/Gemfile.lock",
-          "line": 433,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch12/Gemfile.lock#L433"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch12/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch12/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch13/Gemfile.lock",
-          "line": 467,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch13/Gemfile.lock#L467"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch13/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch13/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch14/Gemfile.lock",
-          "line": 467,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch14/Gemfile.lock#L467"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "7_0/ch14/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/7_0/ch14/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch01/Gemfile.lock",
-          "line": 454,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch01/Gemfile.lock#L454"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch01/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch01/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch02/Gemfile.lock",
-          "line": 454,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch02/Gemfile.lock#L454"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch02/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch02/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch03/Gemfile.lock",
-          "line": 454,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch03/Gemfile.lock#L454"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch03/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch03/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch04/Gemfile.lock",
-          "line": 454,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch04/Gemfile.lock#L454"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch04/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch04/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch05/Gemfile.lock",
-          "line": 461,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch05/Gemfile.lock#L461"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch05/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch05/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch06/Gemfile.lock",
-          "line": 463,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch06/Gemfile.lock#L463"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch06/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch06/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch07/Gemfile.lock",
-          "line": 463,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch07/Gemfile.lock#L463"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch07/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch07/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch08/Gemfile.lock",
-          "line": 463,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch08/Gemfile.lock#L463"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch08/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch08/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch09/Gemfile.lock",
-          "line": 463,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch09/Gemfile.lock#L463"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch09/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch09/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch10/Gemfile.lock",
-          "line": 471,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch10/Gemfile.lock#L471"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch10/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch10/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch11/Gemfile.lock",
-          "line": 487,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch11/Gemfile.lock#L487"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch11/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch11/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch12/Gemfile.lock",
-          "line": 487,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch12/Gemfile.lock#L487"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch12/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch12/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch13/Gemfile.lock",
-          "line": 502,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch13/Gemfile.lock#L502"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch13/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch13/Gemfile#L4"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch14/Gemfile.lock",
-          "line": 502,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch14/Gemfile.lock#L502"
-        },
-        {
-          "repository": "yasslab/sample_apps",
-          "commit": "857807bbcec4bf7dc3ae76c2b864800673a01d5f",
-          "path": "8_0/ch14/Gemfile",
-          "line": 4,
-          "url": "https://github.com/yasslab/sample_apps/blob/857807bbcec4bf7dc3ae76c2b864800673a01d5f/8_0/ch14/Gemfile#L4"
-        },
-        {
-          "repository": "railwayapp/nixpacks",
-          "commit": "144b4f9ab1c3943af4dfe76d3c79d91263f5b465",
-          "path": "examples/ruby-3/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/railwayapp/nixpacks/blob/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/examples/ruby-3/.ruby-version#L1"
-        },
-        {
-          "repository": "railwayapp/nixpacks",
-          "commit": "144b4f9ab1c3943af4dfe76d3c79d91263f5b465",
-          "path": "examples/ruby-rails-postgres/.ruby-version",
-          "line": 1,
-          "url": "https://github.com/railwayapp/nixpacks/blob/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/examples/ruby-rails-postgres/.ruby-version#L1"
-        },
-        {
-          "repository": "railwayapp/nixpacks",
-          "commit": "144b4f9ab1c3943af4dfe76d3c79d91263f5b465",
-          "path": "examples/ruby-rails-postgres/Gemfile",
-          "line": 4,
-          "url": "https://github.com/railwayapp/nixpacks/blob/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/examples/ruby-rails-postgres/Gemfile#L4"
-        },
-        {
-          "repository": "railwayapp/nixpacks",
-          "commit": "144b4f9ab1c3943af4dfe76d3c79d91263f5b465",
-          "path": "examples/ruby-rails-postgres/Gemfile.lock",
-          "line": 246,
-          "url": "https://github.com/railwayapp/nixpacks/blob/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/examples/ruby-rails-postgres/Gemfile.lock#L246"
-        },
-        {
-          "repository": "micahflee/TM-SGNL-iOS",
-          "commit": "dde0620dafe32c0a10d93aee2a19b406a5aeb015",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/micahflee/TM-SGNL-iOS/blob/dde0620dafe32c0a10d93aee2a19b406a5aeb015/.ruby-version#L1"
-        },
-        {
-          "repository": "sarthak-behl/Signal-iOS",
-          "commit": "daf9814c8a340fb603acb8137557e9458d1aa2c4",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/sarthak-behl/Signal-iOS/blob/daf9814c8a340fb603acb8137557e9458d1aa2c4/.ruby-version#L1"
-        },
-        {
-          "repository": "palak-ios-play/SecureChat-iOS",
-          "commit": "2e53db22e39f959744c68f5c425e8fc69e01cc02",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/palak-ios-play/SecureChat-iOS/blob/2e53db22e39f959744c68f5c425e8fc69e01cc02/.ruby-version#L1"
-        },
-        {
-          "repository": "tiktok/sparkling",
-          "commit": "0939eb4f04d391cd78a9e472788bdf876a15b802",
-          "path": "Gemfile.lock",
-          "line": 116,
-          "url": "https://github.com/tiktok/sparkling/blob/0939eb4f04d391cd78a9e472788bdf876a15b802/Gemfile.lock#L116"
-        },
-        {
-          "repository": "tiktok/sparkling",
-          "commit": "0939eb4f04d391cd78a9e472788bdf876a15b802",
-          "path": "packages/playground/ios/Gemfile.lock",
-          "line": 115,
-          "url": "https://github.com/tiktok/sparkling/blob/0939eb4f04d391cd78a9e472788bdf876a15b802/packages/playground/ios/Gemfile.lock#L115"
-        },
-        {
-          "repository": "tiktok/sparkling",
-          "commit": "0939eb4f04d391cd78a9e472788bdf876a15b802",
-          "path": "template/sparkling-app-template/ios/Gemfile.lock",
-          "line": 119,
-          "url": "https://github.com/tiktok/sparkling/blob/0939eb4f04d391cd78a9e472788bdf876a15b802/template/sparkling-app-template/ios/Gemfile.lock#L119"
-        },
-        {
-          "repository": "tuist/SwiftyRipgrep",
-          "commit": "80617b53a0eace7a5f46f651727c29fd2acc1d1b",
-          "path": ".tool-versions",
-          "line": 1,
-          "url": "https://github.com/tuist/SwiftyRipgrep/blob/80617b53a0eace7a5f46f651727c29fd2acc1d1b/.tool-versions#L1"
-        },
-        {
-          "repository": "jihoonahn/DaySquare",
-          "commit": "1fb51aafb5609693d1b21c105a5d75fa02001bd5",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/jihoonahn/DaySquare/blob/1fb51aafb5609693d1b21c105a5d75fa02001bd5/.ruby-version#L1"
-        },
-        {
-          "repository": "binishmaharjan/Hamro-Sahakarya",
-          "commit": "d51052e31cec01474c8b18fe7af14ba28a078de1",
-          "path": ".ruby-version",
-          "line": 1,
-          "url": "https://github.com/binishmaharjan/Hamro-Sahakarya/blob/d51052e31cec01474c8b18fe7af14ba28a078de1/.ruby-version#L1"
+          "repository": "spark-jobserver/spark-jobserver",
+          "commit": "f58280bbe4ecfef110bdf425f5aafccfbaa1bdba",
+          "path": "docker-setups/hdfs_with_zookeeper/docker-compose.yml",
+          "line": 26,
+          "url": "https://github.com/spark-jobserver/spark-jobserver/blob/f58280bbe4ecfef110bdf425f5aafccfbaa1bdba/docker-setups/hdfs_with_zookeeper/docker-compose.yml#L26"
         }
       ],
       "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/ruby.runtime.eol-3.2.md",
-        "endoflife": "https://endoflife.date/ruby"
+        "offing": "https://velella.sh/ebb/rules/container-zookeeper-eol-3-7-and-older/",
+        "endoflife": "https://endoflife.date/zookeeper"
       }
     },
     {
-      "ruleId": "terraform.cli.end-of-support-1.8",
-      "ecosystem": "terraform",
-      "product": "terraform",
+      "ruleId": "database.aws-rds-postgres.end-of-support-10",
+      "ecosystem": "database",
+      "product": "amazon-rds-postgresql",
       "cycles": [
-        "1.8"
+        "10"
       ],
-      "offingDate": "2024-11-27",
-      "endoflifeDate": "2024-11-26",
-      "differenceDays": 1,
+      "offingDate": "2023-04-17",
+      "endoflifeDate": "2023-04-30",
+      "differenceDays": -13,
       "inGroundTruth": false,
       "references": [],
       "sources": {
-        "offing": "https://github.com/velella-sh/offing/blob/main/docs/rules/terraform.cli.end-of-support-1.8.md",
-        "endoflife": "https://endoflife.date/terraform"
+        "offing": "https://velella.sh/ebb/rules/database-aws-rds-postgres-end-of-support-10/",
+        "endoflife": "https://endoflife.date/amazon-rds-postgresql"
+      }
+    },
+    {
+      "ruleId": "database.mysql.end-of-life-5.6",
+      "ecosystem": "database",
+      "product": "mysql",
+      "cycles": [
+        "5.6"
+      ],
+      "offingDate": "2021-02-01",
+      "endoflifeDate": "2021-02-28",
+      "differenceDays": -27,
+      "inGroundTruth": true,
+      "references": [
+        {
+          "repository": "ForestAdmin/forest-express-sequelize",
+          "commit": "2f254a4b2bc598719fc6a82b0af7de15e0dad5cb",
+          "path": "docker-compose.yml",
+          "line": 14,
+          "url": "https://github.com/ForestAdmin/forest-express-sequelize/blob/2f254a4b2bc598719fc6a82b0af7de15e0dad5cb/docker-compose.yml#L14"
+        },
+        {
+          "repository": "weltraumpirat/hexagonal_ddd",
+          "commit": "a1bbdc5da7406f047269d270969ed9750bb92fa8",
+          "path": "docker/docker-compose.yml",
+          "line": 4,
+          "url": "https://github.com/weltraumpirat/hexagonal_ddd/blob/a1bbdc5da7406f047269d270969ed9750bb92fa8/docker/docker-compose.yml#L4"
+        }
+      ],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/database-mysql-end-of-life-5-6/",
+        "endoflife": "https://endoflife.date/mysql"
+      }
+    },
+    {
+      "ruleId": "scala.runtime.eos-3.0-3.2",
+      "ecosystem": "scala",
+      "product": "scala",
+      "cycles": [
+        "3.0",
+        "3.1",
+        "3.2"
+      ],
+      "offingDate": "2023-05-30",
+      "endoflifeDate": "2023-05-23",
+      "differenceDays": 7,
+      "inGroundTruth": true,
+      "references": [
+        {
+          "repository": "kinsta/hello-world-scala",
+          "commit": "ad96512bdc0b7ece594267bba388ba45d5e5c367",
+          "path": "build.sbt",
+          "line": 1,
+          "url": "https://github.com/kinsta/hello-world-scala/blob/ad96512bdc0b7ece594267bba388ba45d5e5c367/build.sbt#L1"
+        },
+        {
+          "repository": "rockthejvm/udemy-scala-advanced",
+          "commit": "1f06e20443b8d211b78d7aae4abedee02cec3095",
+          "path": "build.sbt",
+          "line": 5,
+          "url": "https://github.com/rockthejvm/udemy-scala-advanced/blob/1f06e20443b8d211b78d7aae4abedee02cec3095/build.sbt#L5"
+        }
+      ],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/scala-runtime-eos-3-0-3-2/",
+        "endoflife": "https://endoflife.date/scala"
+      }
+    },
+    {
+      "ruleId": "serverless.aws-lambda.nodejs22.x",
+      "ecosystem": "serverless",
+      "product": "aws-lambda",
+      "cycles": [
+        "nodejs22.x"
+      ],
+      "offingDate": "2027-05-30",
+      "endoflifeDate": "2027-04-30",
+      "differenceDays": 30,
+      "inGroundTruth": true,
+      "references": [
+        {
+          "repository": "serverless/examples",
+          "commit": "71d6720f68e1f25ee02bbef7c3e843591870639a",
+          "path": "mcp/custom/express-web-adapter/serverless.yml",
+          "line": 10,
+          "url": "https://github.com/serverless/examples/blob/71d6720f68e1f25ee02bbef7c3e843591870639a/mcp/custom/express-web-adapter/serverless.yml#L10"
+        },
+        {
+          "repository": "serverless/examples",
+          "commit": "71d6720f68e1f25ee02bbef7c3e843591870639a",
+          "path": "mcp/custom/function-url/serverless.yml",
+          "line": 10,
+          "url": "https://github.com/serverless/examples/blob/71d6720f68e1f25ee02bbef7c3e843591870639a/mcp/custom/function-url/serverless.yml#L10"
+        },
+        {
+          "repository": "serverless/examples",
+          "commit": "71d6720f68e1f25ee02bbef7c3e843591870639a",
+          "path": "mcp/custom/hono/serverless.yml",
+          "line": 10,
+          "url": "https://github.com/serverless/examples/blob/71d6720f68e1f25ee02bbef7c3e843591870639a/mcp/custom/hono/serverless.yml#L10"
+        },
+        {
+          "repository": "serverless/examples",
+          "commit": "71d6720f68e1f25ee02bbef7c3e843591870639a",
+          "path": "mcp/custom/rest-api/serverless.yml",
+          "line": 10,
+          "url": "https://github.com/serverless/examples/blob/71d6720f68e1f25ee02bbef7c3e843591870639a/mcp/custom/rest-api/serverless.yml#L10"
+        },
+        {
+          "repository": "aws-samples/aws-lambda-extensions",
+          "commit": "cfed93e212d6415115d6a0a8a10885cded5a2b3b",
+          "path": "awsappconfig-extension-demo/template.yml",
+          "line": 27,
+          "url": "https://github.com/aws-samples/aws-lambda-extensions/blob/cfed93e212d6415115d6a0a8a10885cded5a2b3b/awsappconfig-extension-demo/template.yml#L27"
+        },
+        {
+          "repository": "aws-samples/aws-lambda-extensions",
+          "commit": "cfed93e212d6415115d6a0a8a10885cded5a2b3b",
+          "path": "awsappconfig-extension-demo/template.yml",
+          "line": 52,
+          "url": "https://github.com/aws-samples/aws-lambda-extensions/blob/cfed93e212d6415115d6a0a8a10885cded5a2b3b/awsappconfig-extension-demo/template.yml#L52"
+        },
+        {
+          "repository": "slackapi/bolt-js",
+          "commit": "af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2",
+          "path": "examples/deploy-aws-lambda/serverless.yml",
+          "line": 5,
+          "url": "https://github.com/slackapi/bolt-js/blob/af7900bb6c2f3fbaa23f79aec727f2aa3ee57fd2/examples/deploy-aws-lambda/serverless.yml#L5"
+        }
+      ],
+      "sources": {
+        "offing": "https://velella.sh/ebb/rules/serverless-aws-lambda-nodejs22-x/",
+        "endoflife": "https://endoflife.date/aws-lambda"
       }
     }
   ]

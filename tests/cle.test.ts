@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { Ajv2020 } from "ajv/dist/2020.js";
 
+import { readCle } from "@velella/ebb/cle";
 import { BUNDLED_ECOSYSTEMS } from "@velella/ebb/data-bundle";
 import type { ActiveData } from "@velella/ebb/data-source";
 import { CLE_SCHEMA, exportActiveCle, exportCle } from "@velella/ebb/export/cle";
@@ -29,28 +28,6 @@ const rule: RegistryV2Rule = {
   provenance: { observedAt: "2025-12-01", reviewedAt: "2026-02-01", reviewer: "test", method: "manual" },
 };
 
-const schemaPath = resolve("schemas/vendor/cle-1.0.0.schema.json");
-const schema = JSON.parse(await readFile(schemaPath, "utf8"));
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-ajv.addFormat(
-  "date-time",
-  (value: string) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(value) && Number.isFinite(Date.parse(value)),
-);
-for (const format of ["uri", "iri"]) ajv.addFormat(format, (value: string) => URL.canParse(value));
-const validate = ajv.compile(schema);
-
-test("the vendored CLE schema is the published file and carries its license notice", async () => {
-  const text = await readFile(schemaPath);
-  const readme = await readFile(resolve("schemas/vendor/README.md"), "utf8");
-  const notice = await readFile(resolve("schemas/vendor/cle-1.0.0.NOTICE"), "utf8");
-  assert.ok(
-    readme.includes(createHash("sha256").update(text).digest("hex")),
-    "schemas/vendor/README.md must record the file's SHA-256",
-  );
-  assert.match(notice, /© 2025 Ecma International/);
-  assert.match(notice, /https:\/\/tc54\.org\/schemas\/cle\/cle-1\.0\.0\.schema\.json/);
-});
-
 test("CLE snapshots group PURLs, preserve VERS, map supported events and validate against CLE 1.0", () => {
   const rules: RegistryV2Rule[] = [
     rule,
@@ -67,7 +44,8 @@ test("CLE snapshots group PURLs, preserve VERS, map supported events and validat
   assert.equal(result.skipped, 0);
   assert.equal(result.documents.length, 2);
   assert.deepEqual(result, exportCle([...rules].reverse()));
-  for (const document of result.documents) assert.ok(validate(document), JSON.stringify(validate.errors));
+  for (const document of result.documents)
+    readCle(document, { source: "https://example.com/cle.json", asOf: "2026-03-01" });
   const document = result.documents.find((entry) => entry.identifier === rule.purl)!;
   assert.equal(document.$schema, CLE_SCHEMA);
   assert.equal(document.updatedAt, "2026-02-01T00:00:00Z");
@@ -87,7 +65,10 @@ test("CLE snapshots group PURLs, preserve VERS, map supported events and validat
   assert.equal(rules[0], rule);
   const invalid = structuredClone(document);
   delete invalid.events[2]!.supportId;
-  assert.equal(validate(invalid), false, "the real schema requires supportId for endOfSupport");
+  assert.throws(
+    () => readCle(invalid, { source: "https://example.com/cle.json", asOf: "2026-03-01" }),
+    /supportId|required property/,
+  );
 });
 
 test("CLE omits unsupported claims and unknown dates instead of inventing lifecycle evidence", () => {
@@ -137,7 +118,7 @@ test("CLI exports only valid CLE documents, deterministically, with offline bund
     .split("\n")
     .map((line) => JSON.parse(line));
   assert.ok(documents.length > 0);
-  for (const document of documents) assert.ok(validate(document), JSON.stringify(validate.errors));
+  for (const document of documents) readCle(document, { source: "https://example.com/cle.json", asOf: "2026-03-01" });
   assert.equal(new Set(documents.map((document) => document.identifier)).size, documents.length);
 });
 
@@ -163,7 +144,7 @@ test("CLE export preserves the milestone and affected range through package inge
   await mkdir(pkg, { recursive: true });
   const { documents } = exportCle([rule]);
   assert.equal(documents.length, 1);
-  assert.ok(validate(documents[0]), JSON.stringify(validate.errors));
+  readCle(documents[0], { source: "https://example.com/cle.json", asOf: "2026-03-01" });
   await writeFile(join(pkg, CLE_FILE_NAME), JSON.stringify(documents[0]));
   const manifest = join(pkg, "package.json");
   await writeFile(manifest, JSON.stringify({ name: "example", version: "1.0.0" }));

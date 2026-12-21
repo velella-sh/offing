@@ -480,6 +480,10 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
         run: () => run(process.execPath, ["dist/tools/check-quality.js"]),
       },
       {
+        id: "check:ebb-duplication",
+        run: () => run(process.execPath, ["dist/tools/check-ebb-duplication.js"]),
+      },
+      {
         id: "check:binaries",
         run: () => run(process.execPath, ["dist/tools/check-binary-artifacts.js"]),
       },

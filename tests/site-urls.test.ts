@@ -8,7 +8,6 @@ import { after, test } from "node:test";
 import { promisify } from "node:util";
 import { parse } from "yaml";
 
-import { loadRegistries, renderSitemap } from "../tools/build-reference-pages.js";
 import { renderLlmsFull } from "../tools/build-llms-full.js";
 import {
   BASELINE_PATH,
@@ -16,6 +15,7 @@ import {
   BUILD_TIME_MACHINE_FILES,
   SITE_URL,
   collectSiteUrls,
+  docsPageUrls,
   docsPathsForUrl,
   lostUrls,
   missingFromSite,
@@ -24,6 +24,7 @@ import {
   readSitemapText,
   redirectedUrls,
   renderInventory,
+  renderSitemap,
   urlForDocsPath,
 } from "../tools/site-urls.js";
 
@@ -112,12 +113,7 @@ test("the inventory covers the sitemap and every docs page, and every URL exists
   assert.ok(sitemapUrls.length >= 100);
   for (const url of sitemapUrls) assert.ok(urls.includes(url), `inventory misses sitemap URL ${url}`);
 
-  const rulePages = urls.filter((url) => url.startsWith(`${SITE_URL}/rules/`) && url.endsWith(".html"));
-  assert.ok(rulePages.length >= 100);
-  assert.ok(urls.includes(`${SITE_URL}/rules/`));
-  for (const url of rulePages) {
-    assert.ok(sitemapUrls.includes(url), `rule page ${url} is not in the sitemap`);
-  }
+  assert.ok(!sitemapUrls.some((url) => url.startsWith(`${SITE_URL}/rules/`)));
 
   assert.deepEqual(await missingFromSite(urls), []);
   assert.ok(urls.includes(`${SITE_URL}/`));
@@ -140,7 +136,7 @@ test("the current inventory is generated into a temporary file, never a committe
   assert.equal(generated.code, 0, generated.stderr);
 
   const urls = await collectSiteUrls();
-  assert.ok(urls.length >= 900);
+  assert.ok(urls.length >= 100);
   assert.equal(await readFile(output, "utf8"), renderInventory(urls));
   assert.equal(
     await readFile(resolve(BASELINE_PATH), "utf8"),
@@ -154,7 +150,7 @@ test("the committed baseline is a published-site snapshot that is still served",
   const baseline = await readBaseline();
   const urls = await collectSiteUrls();
 
-  assert.ok(baseline.length >= 900);
+  assert.ok(baseline.length >= 100);
   assert.equal(new Set(baseline).size, baseline.length);
   assert.deepEqual(
     baseline,
@@ -236,22 +232,21 @@ test("removing a baseline URL without a redirect fails, and a redirect fixes it"
 
 test("--check fails when a sitemap URL has no file under docs/", async () => {
   const root = await temporaryRoot();
-  await mkdir(join(root, "docs", "rules"), { recursive: true });
+  await mkdir(join(root, "docs", "guides"), { recursive: true });
   await writeFile(join(root, "docs", "index.md"), "# Home\n");
-  await writeFile(join(root, "docs", "rules", "index.md"), "# Rules\n");
-  const listed = [`${SITE_URL}/`, `${SITE_URL}/rules/`, `${SITE_URL}/rules/demo.thing.eol-1.html`];
+  const listed = [`${SITE_URL}/`, `${SITE_URL}/guides/demo/`];
   await writeFile(join(root, "docs", "sitemap.xml"), sitemap(listed));
   await writeBaseline(root, await collectSiteUrls(root));
 
   const urls = await collectSiteUrls(root);
-  assert.ok(urls.includes(`${SITE_URL}/rules/demo.thing.eol-1.html`));
-  assert.deepEqual(await missingFromSite(urls, root), [`${SITE_URL}/rules/demo.thing.eol-1.html`]);
+  assert.ok(urls.includes(`${SITE_URL}/guides/demo/`));
+  assert.deepEqual(await missingFromSite(urls, root), [`${SITE_URL}/guides/demo/`]);
 
   const missing = await runTool(root, ["--check"]);
   assert.equal(missing.code, 1);
-  assert.match(missing.stderr, /missing from docs\/: .*\/rules\/demo\.thing\.eol-1\.html/);
+  assert.match(missing.stderr, /missing from docs\/: .*\/guides\/demo\//);
 
-  await writeFile(join(root, "docs", "rules", "demo.thing.eol-1.md"), "# Demo\n");
+  await writeFile(join(root, "docs", "guides", "demo.md"), "# Demo\n");
   assert.deepEqual(await missingFromSite(urls, root), []);
   assert.equal((await runTool(root, ["--check"])).code, 0);
 });
@@ -286,7 +281,7 @@ test("the machine files stay static and served at their old root URLs", async ()
       file === "llms-full.txt"
         ? await renderLlmsFull()
         : file === "sitemap.xml"
-          ? renderSitemap(await loadRegistries())
+          ? renderSitemap(await docsPageUrls())
           : await readFile(resolve("docs", file), "utf8");
     assert.doesNotMatch(
       text,
@@ -296,7 +291,7 @@ test("the machine files stay static and served at their old root URLs", async ()
     if (buildTime.has(file)) assert.ok(text.length > 0, `${file} must be buildable`);
   }
   assert.deepEqual([...BUILD_TIME_MACHINE_FILES], ["llms-full.txt", "sitemap.xml"]);
-  assert.deepEqual([...BUILD_TIME_DOCS_FILES], ["llms-full.txt", "sitemap.xml", "rules/index.md"]);
+  assert.deepEqual([...BUILD_TIME_DOCS_FILES], ["llms-full.txt", "sitemap.xml"]);
 
   const claimed = new Set(machineFiles.map((file) => `/${file}`));
   for (const entry of await readdir(resolve("docs"), { recursive: true })) {

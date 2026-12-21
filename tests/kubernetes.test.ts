@@ -1,5 +1,5 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { curatedRules } from "./ebb-legacy-fixtures.js";
+import { curatedRules } from "./ebb-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -417,7 +417,7 @@ test("every curated kubernetes rule has migration guidance with real verificatio
   const registry = validateRegistryV2(
     parseRegistry(await readFile("node_modules/@velella/ebb/registry/kubernetes.json", "utf8")),
   );
-  for (const rule of await curatedRules(registry.rules, "kubernetes")) {
+  for (const rule of await curatedRules(registry.rules)) {
     assert.ok(rule.migration, rule.id);
     assert.ok(rule.migration.constraints.length >= 1, rule.id);
     assert.ok(

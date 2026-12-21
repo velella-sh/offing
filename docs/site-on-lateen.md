@@ -16,7 +16,7 @@ Offing's documentation site (`docs/`) is built with `@velella/mizzen` (`0.2.13`)
 | Detector, ecosystem, minimum, and run tables | Lateen `::record-table{from="..." ...}` | Shipped in Lateen 0.2.5 |
 | Missing metrics (`null`) shown as `"not measured"` | Flattened `"not measured"` strings in collection records | Shipped via `tools/build-dashboard-data.ts` |
 | Run age and stale badge (`runAgeDays > 14`) from `_data` | Lateen `stale-notice` covers `PageStale` (changed files) only, not `_data` thresholds | **Recorded Lateen dependency**: data-driven run-age / stale-threshold badge component |
-| Lifecycle lookup (`/lookup/`) | Mizzen `rules` collection (`docs/_data/rules.json`) + Lateen `::data-explorer{from="rules" filters="ecosystem,event,status" ...}` | Shipped in Mizzen 0.2.7 + Lateen 0.2.5 |
+| Lifecycle lookup (`/lookup/`) | Static page linking to [Ebb lifecycle rules](https://velella.sh/ebb/rules/) | Replaces the local `rules` collection and data explorer |
 | Rule page search link | Plain link `[Look up another package or runtime](../lookup/)` | Shipped |
 | `/lookup.html?q=...` redirect | Mizzen `redirects` (`/lookup.html: /lookup/`) | **Recorded Mizzen dependency**: Mizzen 0.2.7 `redirects.js` writes `location.replace(target)` without `window.location.search`, so `?q=` is not preserved |
 

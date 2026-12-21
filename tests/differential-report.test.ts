@@ -48,7 +48,7 @@ test("agreements are counted but only disagreements are listed, each with eviden
   assert.match(summary.disagreements[0]!.evidence[1]!.url, /npmjs\.com\/package\/left-pad/);
 });
 
-test("evidence names the Offing rule page and omits the pinned file when the commit is unknown", () => {
+test("evidence names the Ebb rule page and omits the pinned file when the commit is unknown", () => {
   const links = evidenceFor(
     "x/y",
     null,
@@ -56,7 +56,7 @@ test("evidence names the Offing rule page and omits the pinned file when the com
   );
   assert.deepEqual(
     links.map((link) => link.label),
-    ["Offing rule container.node.eol-21-and-older"],
+    ["Ebb rule container.node.eol-21-and-older"],
   );
 });
 

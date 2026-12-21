@@ -3,7 +3,7 @@ Repository: /repository
 Findings: 4
 Only: npm, python
 Excluded: docker
-Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (1 day ago), stale
+Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (1 day ago), stale — Ebb: https://github.com/velella-sh/ebb
 Unclassified: 2 pinned references (use JSON output for details)
 
 LOW Title b

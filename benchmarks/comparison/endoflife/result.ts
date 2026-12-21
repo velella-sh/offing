@@ -215,7 +215,10 @@ function disagreement(score: RuleScore, groundTruth: GroundTruth): Disagreement 
       }`,
     })),
     sources: {
-      offing: `https://github.com/velella-sh/offing/blob/main/docs/rules/${score.ruleId}.md`,
+      offing: `https://velella.sh/ebb/rules/${score.ruleId
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")}/`,
       endoflife: `https://endoflife.date/${product}`,
     },
   };

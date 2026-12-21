@@ -40,7 +40,7 @@ Does each change sit in the layer that owns it? See [AGENTS.md](../AGENTS.md#arc
 | Layer ownership | Engine, SDK, detectors, registry, source-usage, and adapters stay inside their "Owns" / "Must not" rows | A detector makes a network call; an adapter owns rule or migration logic; the engine imports a built-in detector or grows ecosystem-specific branches |
 | Public contracts | Additive change only, or a numbered decision under `docs/decisions/` in the same pull request | A breaking change to `schemas/`, `src/sdk.ts`, MCP tool shapes, or `--json` output without a decision record |
 | Trust rules | Repository contents are parsed, never evaluated; scans stay offline | New code executes scanned input, or a scan path gains network access |
-| Shared / generated paths | Assembled registries are regenerated from per-item sources; generated trees are rebuilt with the commands in AGENTS.md | Hand-edited `plugins/`, `docs/rules/`, assembled thresholds, or other generated outputs |
+| Shared / generated paths | Assembled registries are regenerated from per-item sources; generated trees are rebuilt with the commands in AGENTS.md | Hand-edited `plugins/`, assembled thresholds, or other generated outputs |
 
 ### 3. Real tests
 

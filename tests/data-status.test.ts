@@ -85,6 +85,7 @@ test("data becomes stale after 30 days, not before", () => {
 test("the text output says where the data came from, how old it is, and what went wrong", () => {
   const fresh = renderDataStatusText(dataStatusFrom(data({}), at("2026-10-17"), "/cache"));
   assert.match(fresh, /Source: bundled \(shipped with this Offing release\)/);
+  assert.match(fresh, /Version: .* \(Ebb\) — https:\/\/github\.com\/velella-sh\/ebb/);
   assert.match(fresh, /Age: 1 day since the evidence was last reviewed$/m);
   assert.match(fresh, /Cache directory: \/cache/);
   assert.doesNotMatch(fresh, /stale|Update with/);

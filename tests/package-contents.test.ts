@@ -122,6 +122,17 @@ test("the npm tarball includes only the expected bundled dependency manifests", 
     false,
     "skill eval fixtures are not needed at runtime and must stay out of the tarball",
   );
+  assert.equal(
+    paths.some(
+      (path) =>
+        /(^|\/)(rules|registry)\//.test(path) ||
+        path.startsWith("docs/rules/") ||
+        path.startsWith("docs/eol/") ||
+        path.includes("ebb-action-shas"),
+    ),
+    false,
+    "copied lifecycle rule data and Action SHAs must stay out of the tarball",
+  );
 });
 
 test("runtime dependencies omit @vscode/tree-sitter-wasm and vendor only the grammars in use", async () => {
@@ -133,6 +144,7 @@ test("runtime dependencies omit @vscode/tree-sitter-wasm and vendor only the gra
     false,
     "the fat grammar pack must not be a runtime dependency",
   );
+  assert.equal(Object.hasOwn(packageJson.dependencies, "ebb-legacy"), false, "the legacy Ebb dependency must not ship");
   const vendor = await readdir("src/usage/vendor/tree-sitter");
   assert.deepEqual(new Set(vendor), TREE_SITTER_VENDOR_FILES);
 });

@@ -88,7 +88,7 @@ A rule's `provenance.reviewer` and `provenance.reviewedAt` record who last check
 
 ### If no one adopts it
 
-**A rule** stays while its evidence is valid. The next reviewer updates `provenance.reviewer` and `reviewedAt`. If the source has withdrawn the claim, the rule is wrong, or another rule supersedes it, remove it in a registry pull request that links the evidence, updates or deletes its fixtures, runs `npm run build:reference`, and passes `npm run check`. Removing a rule does not need a decision record; the evidence in the pull request is the record.
+**A rule** stays while its evidence is valid. The next reviewer updates `provenance.reviewer` and `reviewedAt`. If the source has withdrawn the claim, the rule is wrong, or another rule supersedes it, remove it in a registry pull request that links the evidence, updates or deletes its fixtures, and passes `npm run check`. Removing a rule does not need a decision record; the evidence in the pull request is the record.
 
 **A detector** is different: retiring it or narrowing what it claims is a public, expensive-to-reverse change. It needs a decision record, then one pull request that removes the detector and parser, its registry file and fixtures, its registration in `src/detectors/index.ts`, its `BUNDLED_ECOSYSTEMS` entry in `src/data-bundle.ts`, its threshold entry, and its documentation page; regenerates the generated references; and notes the change in the changelog. A detector is never removed only to make a failing corpus run or an inconvenient threshold disappear. When the detector still finds real, evidence-backed risks, keeping it shipped under an interim owner is preferred to dropping coverage.
 

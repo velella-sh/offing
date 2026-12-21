@@ -1,5 +1,5 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { curatedRules } from "./ebb-legacy-fixtures.js";
+import { curatedRules } from "./ebb-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -261,7 +261,7 @@ test("every curated container image rule has migration guidance with real verifi
   const registry = validateRegistryV2(
     parseRegistry(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
-  for (const rule of (await curatedRules(registry.rules, "container")).filter((item) =>
+  for (const rule of (await curatedRules(registry.rules)).filter((item) =>
     item.purl.startsWith("pkg:docker/library/"),
   )) {
     assert.ok(rule.migration, rule.id);
@@ -276,7 +276,7 @@ test("every host operating system rule has migration guidance with distribution 
   const registry = validateRegistryV2(
     parseRegistry(await readFile("node_modules/@velella/ebb/registry/container.json", "utf8")),
   );
-  const hosts = (await curatedRules(registry.rules, "container")).filter(
+  const hosts = (await curatedRules(registry.rules)).filter(
     (item) => item.purl.startsWith("pkg:generic/") && item.purl !== "pkg:generic/dockerfile",
   );
   assert.equal(hosts.length, 7);

@@ -353,7 +353,7 @@ test("the job summary snapshot: severity counts, top findings with evidence, dat
       "| high | High two | `.nvmrc` | [Vendor \\| notice](https://example.com/notice) |",
       "| low | Low one | `a/package.json:3` | [Vendor \\| notice](https://example.com/notice) |",
       "",
-      "Data: bundled 0.2.0, evidence reviewed through 2026-10-17 (3 days ago)",
+      "Data: bundled 0.2.0, evidence reviewed through 2026-10-17 (3 days ago) — Ebb: https://github.com/velella-sh/ebb",
       "",
       "<sub>Scanned by [Offing](https://github.com/velella-sh/offing)</sub>",
       "",

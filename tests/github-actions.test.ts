@@ -6,17 +6,11 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
 import { getActiveDataSync } from "@velella/ebb/data-source";
-import { EbbError } from "@velella/ebb/errors";
 import { versContains } from "@velella/ebb/vers/index";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
-import {
-  actionRuleIndex,
-  GitHubActionsDetector,
-  loadShaRegistry,
-  matchingActionRule,
-} from "../src/detectors/github-actions.js";
+import { actionRuleIndex, GitHubActionsDetector, matchingActionRule } from "../src/detectors/github-actions.js";
 
 const temporaryRoots: string[] = [];
 
@@ -41,19 +35,6 @@ test("matches artifact service and runtime ranges for the same action without co
   assert.equal(matchingActionRule(byAction, "v5.0.0")?.deadline, "2026-09-23");
   assert.equal(matchingActionRule(byAction, "v6"), undefined);
   assert.equal(matchingActionRule(byAction, "v1111111111111111111111"), undefined);
-});
-
-test("uses the tagged SHA table when an Ebb package omits it", async () => {
-  const missing = await loadShaRegistry(async () => {
-    throw new EbbError("package-file-not-found", "missing fixture");
-  });
-  assert.ok(missing.get("actions/checkout")?.size);
-  await assert.rejects(
-    loadShaRegistry(async () => {
-      throw new Error("corrupt data");
-    }),
-    /corrupt data/,
-  );
 });
 
 after(async () => {

@@ -16,21 +16,21 @@ Offing and Renovate answer different questions, so only the places where both ca
 ## Offing only (8)
 
 - **excalidraw/excalidraw** `examples/with-nextjs/package.json` — deprecated-package `next.14`: Renovate did not list this npm package at all.
-  Evidence: [examples/with-nextjs/package.json at 1caec99](https://github.com/excalidraw/excalidraw/blob/1caec99b290c75cda05385e637138998807a65ae/examples/with-nextjs/package.json); [Offing rule npm.package.next.14.support-end](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.next.14.support-end.md)
+  Evidence: [examples/with-nextjs/package.json at 1caec99](https://github.com/excalidraw/excalidraw/blob/1caec99b290c75cda05385e637138998807a65ae/examples/with-nextjs/package.json); [Ebb rule npm.package.next.14.support-end](https://velella.sh/ebb/rules/npm-package-next-14-support-end/)
 - **excalidraw/excalidraw** `package.json` — deprecated-package `types.socket.io-client`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 1caec99](https://github.com/excalidraw/excalidraw/blob/1caec99b290c75cda05385e637138998807a65ae/package.json); [Offing rule npm.package.types.socket.io-client.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.socket.io-client.deprecated.md)
+  Evidence: [package.json at 1caec99](https://github.com/excalidraw/excalidraw/blob/1caec99b290c75cda05385e637138998807a65ae/package.json); [Ebb rule npm.package.types.socket.io-client.deprecated](https://velella.sh/ebb/rules/npm-package-types-socket-io-client-deprecated/)
 - **outline/outline** `package.json` — deprecated-package `types.dotenv`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Offing rule npm.package.types.dotenv.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.dotenv.deprecated.md)
+  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Ebb rule npm.package.types.dotenv.deprecated](https://velella.sh/ebb/rules/npm-package-types-dotenv-deprecated/)
 - **outline/outline** `package.json` — deprecated-package `types.emoji-regex`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Offing rule npm.package.types.emoji-regex.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.emoji-regex.deprecated.md)
+  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Ebb rule npm.package.types.emoji-regex.deprecated](https://velella.sh/ebb/rules/npm-package-types-emoji-regex-deprecated/)
 - **outline/outline** `package.json` — deprecated-package `types.form-data`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Offing rule npm.package.types.form-data.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.form-data.deprecated.md)
+  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Ebb rule npm.package.types.form-data.deprecated](https://velella.sh/ebb/rules/npm-package-types-form-data-deprecated/)
 - **outline/outline** `package.json` — deprecated-package `types.koa-useragent`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Offing rule npm.package.types.koa-useragent.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.koa-useragent.deprecated.md)
+  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Ebb rule npm.package.types.koa-useragent.deprecated](https://velella.sh/ebb/rules/npm-package-types-koa-useragent-deprecated/)
 - **outline/outline** `package.json` — deprecated-package `types.sanitize-filename`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Offing rule npm.package.types.sanitize-filename.deprecated](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.types.sanitize-filename.deprecated.md)
+  Evidence: [package.json at 879c568](https://github.com/outline/outline/blob/879c568a2ce55b0462651fa580de7f65faae026c/package.json); [Ebb rule npm.package.types.sanitize-filename.deprecated](https://velella.sh/ebb/rules/npm-package-types-sanitize-filename-deprecated/)
 - **umami-software/umami** `package.json` — deprecated-package `next.13`: Renovate did not list this npm package at all.
-  Evidence: [package.json at 43499eb](https://github.com/umami-software/umami/blob/43499eb4fd0b1d617f6f052174f1da6f21653892/package.json); [Offing rule npm.package.next.13.support-end](https://github.com/velella-sh/offing/blob/main/docs/rules/npm.package.next.13.support-end.md)
+  Evidence: [package.json at 43499eb](https://github.com/umami-software/umami/blob/43499eb4fd0b1d617f6f052174f1da6f21653892/package.json); [Ebb rule npm.package.next.13.support-end](https://velella.sh/ebb/rules/npm-package-next-13-support-end/)
 
 ## Renovate only (19)
 

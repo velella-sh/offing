@@ -5,6 +5,8 @@ description: "Lifecycle rules ship with each release and can be updated between 
 
 # Lifecycle data: updates, signing, and trust
 
+The bundled lifecycle data is [Ebb 0.2.10](https://github.com/velella-sh/ebb/releases/tag/v0.2.10); browse [Ebb lifecycle rules](https://velella.sh/ebb/rules/) for affected versions, dates, and sources.
+
 Offing's findings come from lifecycle rules (`registry/`). The rules that ship inside each release are always available. Between releases you can fetch newer rules, which are signed so that Offing can tell they came from the project's release workflow. This page explains how that works, what is checked, and what Offing promises.
 
 ## What you can rely on

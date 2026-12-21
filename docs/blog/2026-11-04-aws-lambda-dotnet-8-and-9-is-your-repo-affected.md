@@ -26,11 +26,11 @@ Replacement: `dotnet10`.
 2. **Confirm the project targets the replacement first.** Raising the managed runtime can require .NET target framework and package updates; confirm the project targets the replacement before deploying.
 3. **Align other runtime surfaces.** Update every other SAM/CloudFormation `Globals` or function `Runtime`, `serverless.yml` provider or function runtime, Terraform `aws_lambda_function.runtime`, and CI deploy config that still pins `dotnet8` or `dotnet9`.
 
-Then verify with `sam validate || serverless print || terraform validate`. Full constraints and verification commands are on the [dotnet8 rule page](../rules/serverless.aws-lambda.dotnet8.md) and the [dotnet9 rule page](../rules/serverless.aws-lambda.dotnet9.md).
+Then verify with `sam validate || serverless print || terraform validate`. Full constraints and verification commands are on the [dotnet8 rule page](https://velella.sh/ebb/rules/serverless-aws-lambda-dotnet8/) and the [dotnet9 rule page](https://velella.sh/ebb/rules/serverless-aws-lambda-dotnet9/).
 
 ## Sources
 
 - [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
-- Rules: [`serverless.aws-lambda.dotnet8`](../rules/serverless.aws-lambda.dotnet8.md), [`serverless.aws-lambda.dotnet9`](../rules/serverless.aws-lambda.dotnet9.md), [`dotnet.runtime.end-of-support-8.0`](../rules/dotnet.runtime.end-of-support-8.0.md), [`dotnet.runtime.end-of-support-9.0`](../rules/dotnet.runtime.end-of-support-9.0.md)
+- Rules: [`serverless.aws-lambda.dotnet8`](https://velella.sh/ebb/rules/serverless-aws-lambda-dotnet8/), [`serverless.aws-lambda.dotnet9`](https://velella.sh/ebb/rules/serverless-aws-lambda-dotnet9/), [`dotnet.runtime.end-of-support-8.0`](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-8-0/), [`dotnet.runtime.end-of-support-9.0`](https://velella.sh/ebb/rules/dotnet-runtime-end-of-support-9-0/)
 
 Every claim above comes from the linked source and the reviewed rules. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

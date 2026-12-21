@@ -1,4 +1,3 @@
-import { withLegacyProvenance } from "../ebb-provenance.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
@@ -78,7 +77,7 @@ export async function verifyBundle(
   const files = record(bundle.files);
   const rules = ["npm", "nodejs", "python", "github-actions", "dotnet"].flatMap((name) => {
     const registry = files[`registry/${name}.json`];
-    return validateRegistryV2(version === "2026.11.11" ? withLegacyProvenance(registry) : registry).rules;
+    return validateRegistryV2(registry).rules;
   });
   return { version, rules, actionVersions: parseActionVersions(files["registry/github-actions-shas.json"]) };
 }

@@ -274,13 +274,18 @@ test("renderFirstRunSummary pluralizes and caps at three findings", () => {
 test("shared helpers order findings, describe data, and escape Markdown", () => {
   assert.equal(
     describeData({ ...data, ageDays: 0, stale: false }),
-    "Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (today)",
+    "Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (today) — Ebb: https://github.com/velella-sh/ebb",
   );
   assert.equal(
     describeData({ ...data, ageDays: 1 }),
-    "Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (1 day ago), stale",
+    "Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (1 day ago), stale — Ebb: https://github.com/velella-sh/ebb",
   );
-  assert.equal(describeData({ ...data, ageDays: 2, stale: false }).endsWith("(2 days ago)"), true);
+  assert.equal(
+    describeData({ ...data, ageDays: 2, stale: false }).endsWith(
+      "(2 days ago) — Ebb: https://github.com/velella-sh/ebb",
+    ),
+    true,
+  );
   assert.equal(escapeMarkdown("a|b\r\nc\rd&<>\\*"), "a&#124;b<br>c<br>d&amp;&lt;&gt;&#92;\\*");
   assert.equal(escapeMarkdown(7), "7");
   assert.equal(escapeMarkdown("a.b-c(d)[e]{f}#+!_`"), "a\\.b\\-c\\(d\\)\\[e\\]\\{f\\}\\#\\+\\!\\_\\`");

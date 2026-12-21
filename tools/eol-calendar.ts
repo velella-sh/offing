@@ -187,13 +187,22 @@ export function renderIcs(calendar: Calendar): string {
   return `${lines.join("\r\n")}\r\n`;
 }
 
+/** Stable public URL for a rule page on Ebb. */
+function ebbRuleUrl(ruleId: string): string {
+  const slug = ruleId
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `https://velella.sh/ebb/rules/${slug}/`;
+}
+
 /** Renders an RSS 2.0 feed of lifecycle dates. */
 export function renderRss(calendar: Calendar): string {
   const lastBuildDate = toRfc822(calendar.today);
   const items: string[] = [];
   for (const entry of [...calendar.recent, ...calendar.upcoming]) {
     const pubDate = toRfc822(entry.date);
-    const link = entry.source || `https://velella.sh/offing/rules/${entry.ruleId}.html`;
+    const link = entry.source || ebbRuleUrl(entry.ruleId);
     const description = `${entry.ruleId} (${entry.severity}). Ecosystem: ${entry.ecosystem}. Date: ${entry.date}.${entry.source ? ` Source: ${entry.source}` : ""}`;
     items.push(
       "    <item>",
@@ -212,7 +221,7 @@ export function renderRss(calendar: Calendar): string {
     "  <channel>",
     "    <title>Offing Lifecycle Calendar</title>",
     "    <link>https://velella.sh/offing/</link>",
-    "    <description>Upcoming and recent lifecycle dates from the Offing registry.</description>",
+    "    <description>Upcoming and recent lifecycle dates from Ebb lifecycle data.</description>",
     "    <language>en</language>",
     `    <lastBuildDate>${lastBuildDate}</lastBuildDate>`,
     '    <atom:link href="https://velella.sh/offing/eol-calendar.rss" rel="self" type="application/rss+xml"/>',
@@ -229,7 +238,7 @@ export function renderAtom(calendar: Calendar): string {
   const entries: string[] = [];
   for (const entry of [...calendar.recent, ...calendar.upcoming]) {
     const entryDate = `${entry.date}T00:00:00Z`;
-    const link = entry.source || `https://velella.sh/offing/rules/${entry.ruleId}.html`;
+    const link = entry.source || ebbRuleUrl(entry.ruleId);
     const summary = `${entry.ruleId} (${entry.severity}). Ecosystem: ${entry.ecosystem}. Date: ${entry.date}.${entry.source ? ` Source: ${entry.source}` : ""}`;
     entries.push(
       "  <entry>",
@@ -252,7 +261,7 @@ export function renderAtom(calendar: Calendar): string {
     '  <link rel="alternate" href="https://velella.sh/offing/"/>',
     "  <id>https://velella.sh/offing/eol-calendar.atom</id>",
     `  <updated>${updated}</updated>`,
-    "  <subtitle>Upcoming and recent lifecycle dates from the Offing registry.</subtitle>",
+    "  <subtitle>Upcoming and recent lifecycle dates from Ebb lifecycle data.</subtitle>",
     "  <author>",
     "    <name>Offing</name>",
     "  </author>",

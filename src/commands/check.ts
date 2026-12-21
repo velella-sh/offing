@@ -26,6 +26,9 @@ export const command: CliCommand = {
       }
       try {
         const check = await checkDependency(purl);
+        process.stderr.write(
+          "Deprecated: offing check is a compatibility wrapper for Ebb data; use Ebb (https://velella.sh/ebb/). Kept for one release.\n",
+        );
         process.stdout.write(`${state.json ? JSON.stringify(check, null, 2) : renderCheckText(check)}\n`);
         const rank = (severity: Severity) => severityValues.indexOf(severity);
         const severity = check.severity;

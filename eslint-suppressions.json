@@ -528,17 +528,7 @@
       "count": 1
     }
   },
-  "tools/build-data-api.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 4
-    }
-  },
   "tools/build-llms-full.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 2
-    }
-  },
-  "tools/build-reference-pages.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 2
     }
@@ -666,14 +656,6 @@
     },
     "no-useless-assignment": {
       "count": 2
-    }
-  },
-  "tools/registry-v1-to-v2.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 6
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
     }
   },
   "tools/reproducible-build.ts": {

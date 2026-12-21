@@ -208,9 +208,9 @@ mutation score as the ratio of mutants the tests detect.
 
 - The generated command registry is current, and every command module appears in the CLI help.
 - `docs/llms-full.txt` is buildable from the pages linked from `docs/llms.txt` (generated at site build; not committed).
-- `docs/sitemap.xml` and `docs/rules/index.md` are generated at site build (not committed).
+- `docs/sitemap.xml` is generated at site build (not committed).
 - `docs/dashboard/data.json` is buildable from the corpus thresholds (generated at site build; not committed).
-- Committed reference pages, answer pages, and Open Graph images match `registry/*.json`. The data API is buildable and schema-valid from `registry/*.json` (generated at site build; not committed).
+- The duplication check rejects newly introduced lifecycle date tables, imports of Ebb internals, and large data files.
 - The README coverage table names files each detector reads and commands that exist.
 - The documentation site builds with **zero broken internal links** and no accessibility errors at the level
   the docs doctor checks.
@@ -218,10 +218,9 @@ mutation score as the ratio of mutants the tests detect.
 **Enforced by.**
 
 - `npm run check`: the command registry (`generate-commands-index.ts --check`) and the docs tests.
-- `ci.yml`, Linux Node 24: `check:reference`, `check:og-images`, `check:answer-pages`, `check:llms`,
-  `check:data-api`, and `check:dashboard`. Reference, Open Graph, and answer checks fail on drift from
-  their source; `check:llms`, `check:data-api`, and `check:dashboard` fail when the sources would not
-  produce a well-formed build-time file.
+- `ci.yml`, Linux Node 24: `check:sitemap`, `check:llms`, and `check:dashboard`. They fail when the
+  sources would not produce a well-formed build-time file. The Ebb duplication check runs in
+  `npm run check` and rejects new copied lifecycle data.
 - Links and accessibility: **report-only**. `docs-doctor.yml` sets `level: none`. This change does not turn
   it into a gate, because it did not run the findings to a clean state locally. The condition is in the next
   paragraph.

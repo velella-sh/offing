@@ -5,7 +5,6 @@ import { workflowCommandFindings, workflowCommandPrefix } from "./github-actions
 import { relativePosix } from "../paths.js";
 import type { DeprecationRule } from "../domain.js";
 import { loadDataFile } from "../ebb-data.js";
-import { ACTION_SHA_REGISTRY, missingActionShas } from "../ebb-action-shas.js";
 import { parsePurl } from "@velella/ebb/purl";
 import { DETECTOR_API_VERSION } from "../sdk.js";
 import { ruleFinding } from "../rule-finding.js";
@@ -63,7 +62,7 @@ async function loadRegistry(): Promise<Map<string, RegistryV2Rule[]>> {
 export async function loadShaRegistry(
   read: (path: string) => Promise<unknown> = loadDataFile,
 ): Promise<Map<string, ReadonlyMap<string, string>>> {
-  const value = (await read(ACTION_SHA_REGISTRY).catch(missingActionShas)) as GitHubActionsShaRegistry;
+  const value = (await read("registry/github-actions-shas.json")) as GitHubActionsShaRegistry;
   if (
     value.schemaVersion !== "ebb.github-actions-shas.v1" ||
     !value.actions ||

@@ -1,5 +1,5 @@
 import { parseRegistry } from "../src/parse-registry.js";
-import { curatedRules } from "./ebb-legacy-fixtures.js";
+import { curatedRules } from "./ebb-fixtures.js";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -355,7 +355,7 @@ test("ignores vendored directories, fixture directories, and a repository withou
 });
 
 test("every curated database rule has migration guidance with real verification commands", async () => {
-  for (const item of await curatedRules(await committedRules(), "database")) {
+  for (const item of await curatedRules(await committedRules())) {
     assert.ok(item.migration && item.migration.constraints.length >= 1 && item.migration.steps.length >= 1, item.id);
     assert.ok(
       item.migration.verification.some((check) => check.command === "docker compose config"),

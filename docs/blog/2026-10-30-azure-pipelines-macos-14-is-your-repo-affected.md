@@ -29,11 +29,11 @@ Replacement: `macos-latest` or `macos-15`.
 1. **Retarget the hosted image.** Change the reported `pool.vmImage` from `macos-14` to `macos-latest` or `macos-15`.
 2. **Align other Azure Pipelines pools.** Update every other `azure-pipelines.yml` pool that still pins `macos-14`. Leave self-hosted pool names unchanged.
 
-Azure Pipelines has no local image validator equivalent to some other CI linters: queue the pipeline and confirm the job uses the replacement `vmImage`. Details are on the [rule page](../rules/ci-images.azure-pipelines.macos-14.md).
+Azure Pipelines has no local image validator equivalent to some other CI linters: queue the pipeline and confirm the job uses the replacement `vmImage`. Details are on the [rule page](https://velella.sh/ebb/rules/ci-images-azure-pipelines-macos-14/).
 
 ## Sources
 
 - [Microsoft-hosted image deprecation schedule](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule)
-- Rule: [`ci-images.azure-pipelines.macos-14`](../rules/ci-images.azure-pipelines.macos-14.md)
+- Rule: [`ci-images.azure-pipelines.macos-14`](https://velella.sh/ebb/rules/ci-images-azure-pipelines-macos-14/)
 
 Every claim above comes from the linked source and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

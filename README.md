@@ -75,7 +75,7 @@ It comments on the pull request once and updates the comment on every push.
 
 Node.js and npm, Python, Go, Rust, GitHub Actions and more. See [Ecosystems](https://velella.sh/offing/ECOSYSTEMS/) for every file it reads and what it reports, and the [compatibility matrix](https://velella.sh/offing/COMPATIBILITY/#ecosystem-coverage) for how deep each one goes.
 
-Lifecycle data comes from [Ebb](https://github.com/velella-sh/ebb), an open dataset, and it is signed and versioned so a scan is reproducible.
+Lifecycle data comes from [Ebb](https://github.com/velella-sh/ebb), an open dataset, and it is signed and versioned so a scan is reproducible. This release bundles Ebb data version `0.2.10` ([release notes](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)).
 
 ## Does it work?
 

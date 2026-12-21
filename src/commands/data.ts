@@ -3,8 +3,8 @@ import http from "node:http";
 import process from "node:process";
 
 import { DataUpdateError, updateData } from "@velella/ebb/data-update";
-import type { DataUpdateOptions } from "ebb-legacy/data-update";
-import { getDataStatus, rejectedLegacyBundle } from "../ebb-data.js";
+import type { DataUpdateOptions } from "@velella/ebb/data-update";
+import { getDataStatus } from "../ebb-data.js";
 
 import { renderDataStatusText, renderDataUpdateText } from "../data-text.js";
 import { isOfflineDataUpdateFailure, offlineDataUpdate } from "../errors.js";
@@ -12,19 +12,7 @@ import { afterGates } from "./runtime.js";
 import type { CliCommand } from "./types.js";
 
 export async function updatePinnedData(version: string | undefined, options: Omit<DataUpdateOptions, "version"> = {}) {
-  try {
-    return await updateData(version === undefined ? options : { ...options, version });
-  } catch (error) {
-    if (version === undefined || !(error instanceof DataUpdateError) || !rejectedLegacyBundle(error.message))
-      throw error;
-    const { updateData: updateLegacy, DataUpdateError: legacyUpdateError } = await import("ebb-legacy/data-update");
-    try {
-      return await updateLegacy({ ...options, version });
-    } catch (legacyError) {
-      if (legacyError instanceof legacyUpdateError) throw new DataUpdateError(legacyError.message);
-      throw legacyError;
-    }
-  }
+  return updateData(version === undefined ? options : { ...options, version });
 }
 
 /**

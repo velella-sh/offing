@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { severityValues } from "./domain.js";
 import type { ScanResult } from "./domain.js";
+import { EBB_DATA_URL } from "./data-text.js";
 import { renderCompact } from "./reporters.js";
 
 export const STATUS_FILE_NAME = "OFFING_STATUS.md";
@@ -29,7 +30,9 @@ export function renderStatusFile(result: ScanResult): string {
       : "- Accepted by baseline: none (no baseline was used)",
     ...(unclassified > 0 ? [`- Unclassified pinned references: ${unclassified}`] : []),
     ...(result.data
-      ? [`- Lifecycle data: ${result.data.version}, evidence reviewed through ${result.data.reviewedThrough}`]
+      ? [
+          `- Lifecycle data: ${result.data.version}, evidence reviewed through ${result.data.reviewedThrough} — ${EBB_DATA_URL}`,
+        ]
       : []),
     "",
     "## Findings",

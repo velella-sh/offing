@@ -27,11 +27,11 @@ Replacement: PostgreSQL 16 or later.
 3. **Raise the declared version.** Change the image tag in Compose files, or `engine_version` in Terraform, in every file and environment that runs this database, not only the reported line.
 4. **Check clients and tooling.** Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.
 
-Then verify with `docker compose config`, `terraform validate`, and `terraform plan`. Full constraints and verification commands are on the [rule page](../rules/database.postgresql.end-of-life-14.md).
+Then verify with `docker compose config`, `terraform validate`, and `terraform plan`. Full constraints and verification commands are on the [rule page](https://velella.sh/ebb/rules/database-postgresql-end-of-life-14/).
 
 ## Sources
 
 - [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/)
-- Rules: [`database.postgresql.end-of-life-14`](../rules/database.postgresql.end-of-life-14.md), [`container.postgres.eol-14-and-older`](../rules/container.postgres.eol-14-and-older.md)
+- Rules: [`database.postgresql.end-of-life-14`](https://velella.sh/ebb/rules/database-postgresql-end-of-life-14/), [`container.postgres.eol-14-and-older`](https://velella.sh/ebb/rules/container-postgres-eol-14-and-older/)
 
 Every claim above comes from the linked source and the reviewed rules. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

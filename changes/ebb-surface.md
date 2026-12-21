@@ -1,0 +1,1 @@
+- Use Ebb directly for lifecycle data and rule pages, keep the lookup, recommend, check and MCP data tools as deprecated compatibility wrappers, and show the bundled Ebb data version with its link.

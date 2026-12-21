@@ -1,12 +1,12 @@
 ---
 title: "Lifecycle lookup"
-description: "Search and filter Offing's reviewed lifecycle rules by ecosystem, event, and status."
+description: "Browse Ebb's reviewed lifecycle rules by ecosystem, event, and status."
 layout: doc
 permalink: /lookup/
 ---
 
 # Lifecycle lookup
 
-Search and filter Offing's reviewed lifecycle rules from `registry/*.json`. Every row links to its rule page with affected versions, dates, authoritative sources, and migration notes.
+Lifecycle rules, affected versions, dates, authoritative sources, and migration notes live in [Ebb](https://velella.sh/ebb/rules/). Offing ships Ebb's data with each release and never copies rule pages locally.
 
-::data-explorer{from="rules" columns='[{"field":"title","label":"Rule"},{"field":"ecosystem","label":"Ecosystem"},{"field":"event","label":"Event"},{"field":"status","label":"Status"},{"field":"severity","label":"Severity"},{"field":"deadline","label":"Date","kind":"date"},{"field":"replacement","label":"Replacement"}]' filters="ecosystem,event,status" sort="title,ecosystem,deadline"}
+The bundled data is [Ebb 0.2.10](https://github.com/velella-sh/ebb/releases/tag/v0.2.10). For a one-off check from this CLI, `offing lookup <product>` remains as a compatibility wrapper; new integrations should use Ebb directly.

@@ -2,11 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./_serve",
-      "url": [
-        "http://localhost/offing/",
-        "http://localhost/offing/rules/nodejs.runtime.eol-18.html",
-        "http://localhost/offing/VALIDATION/"
-      ],
+      "url": ["http://localhost/offing/", "http://localhost/offing/DATA/", "http://localhost/offing/VALIDATION/"],
       "numberOfRuns": 1
     },
     "assert": {

@@ -4,6 +4,9 @@ import type { DataInfo } from "@velella/ebb/domain";
 
 /** The text forms of Ebb's data results, worded for this CLI. */
 
+/** Public home of the lifecycle dataset and its releases. */
+export const EBB_DATA_URL = "https://github.com/velella-sh/ebb";
+
 /** The sentence shown wherever stale data would otherwise go unnoticed. */
 export const staleDataWarning = (info: Pick<DataInfo, "ageDays">): string =>
   `The lifecycle data is ${info.ageDays} days old (stale after ${STALE_AFTER_DAYS}). Findings may be missing recent changes; run "offing data update".`;
@@ -12,7 +15,7 @@ export function renderDataStatusText(status: DataStatus): string {
   const lines = [
     "Offing lifecycle data",
     `Source: ${status.source}${status.source === "bundled" ? " (shipped with this Offing release)" : ""}`,
-    `Version: ${status.version}`,
+    `Version: ${status.version} (Ebb) — ${EBB_DATA_URL}`,
     status.createdAt ? `Built: ${status.createdAt}` : "Built: not recorded for bundled data",
     `Evidence reviewed through: ${status.reviewedThrough}`,
     `Age: ${status.ageDays} day${status.ageDays === 1 ? "" : "s"} since ${status.ageBasis === "createdAt" ? "the bundle was built" : "the evidence was last reviewed"}${status.stale ? ` — older than ${status.staleAfterDays} days, so it is stale` : ""}`,

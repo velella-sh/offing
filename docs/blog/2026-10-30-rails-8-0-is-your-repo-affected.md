@@ -30,12 +30,12 @@ Replacement: Rails 8.1.x.
 2. **Apply the Rails 8.1 upgrade section.** Follow the official 8.0-to-8.1 guide and resolve each listed behavior change before enabling the Rails 8.1 framework defaults.
 3. **Review the Rails 8.1 defaults.** Run `bin/rails app:update`, review generated changes, enable new framework defaults gradually, and update `config.load_defaults` only when ready.
 
-Verify with `bundle check`, `bin/rails test`, and `bin/rails runner 'puts Rails.version'`. Full constraints are on the [rule page](../rules/ruby.gem.rails-8.0.scheduled-end-of-life.md).
+Verify with `bundle check`, `bin/rails test`, and `bin/rails runner 'puts Rails.version'`. Full constraints are on the [rule page](https://velella.sh/ebb/rules/ruby-gem-rails-8-0-scheduled-end-of-life/).
 
 ## Sources
 
 - [Ruby on Rails maintenance policy](https://rubyonrails.org/maintenance)
 - [Upgrading Ruby on Rails](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html)
-- Rule: [`ruby.gem.rails-8.0.scheduled-end-of-life`](../rules/ruby.gem.rails-8.0.scheduled-end-of-life.md)
+- Rule: [`ruby.gem.rails-8.0.scheduled-end-of-life`](https://velella.sh/ebb/rules/ruby-gem-rails-8-0-scheduled-end-of-life/)
 
 Every claim above comes from the linked sources and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

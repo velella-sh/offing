@@ -1,7 +1,6 @@
 import type { ActiveData } from "@velella/ebb/data-source";
 import { predictEol } from "@velella/ebb/predict";
 import { formatPurl, parsePurl } from "@velella/ebb/purl";
-import { usesLegacyRegistry } from "../ebb-data.js";
 
 import { reportPrediction, type ForecastPrediction } from "./presentation.js";
 
@@ -9,7 +8,6 @@ export { reportPrediction, type ForecastPrediction } from "./presentation.js";
 
 /** Historical signed bundles cannot acquire predictions from a later package release. */
 export function predictionAsOf(data: ActiveData, today: string): string | undefined {
-  if (usesLegacyRegistry(data)) return undefined;
   const snapshot = data.info.createdAt?.slice(0, 10);
   return snapshot !== undefined && snapshot < today ? snapshot : today;
 }

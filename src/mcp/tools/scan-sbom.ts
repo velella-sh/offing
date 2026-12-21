@@ -10,7 +10,7 @@ export function registerScanSbom(server: McpServer, tools: OffingAgentTools): vo
     name: "scan_sbom",
     title: "Scan SBOM",
     description:
-      "Call when you have a local SBOM file and need lifecycle findings for its components, with JSON Pointer locations. Reads CycloneDX, SPDX or Syft JSON offline and returns offing.scan.v1.",
+      "Call when you have a local SBOM file and need lifecycle findings for its components, with JSON Pointer locations. Reads CycloneDX, SPDX or Syft JSON offline and returns offing.scan.v1. Deprecated: prefer Ebb; kept one release.",
     inputSchema: z.object({
       ...repositoryInput,
       sbom_path: z

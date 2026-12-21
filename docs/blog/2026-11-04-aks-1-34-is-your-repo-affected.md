@@ -28,11 +28,11 @@ Replacement: Azure Kubernetes Service 1.35 or later.
 3. **Align the cluster declaration.** Set `kubernetes_version` and each node pool `orchestrator_version` in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.
 4. **Remove APIs the new version deleted.** Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.
 
-Then verify with `kubectl version` and `kubectl get nodes -o wide`. Full constraints and verification commands are on the [rule page](../rules/kubernetes.azure-aks.1-34.md).
+Then verify with `kubectl version` and `kubectl get nodes -o wide`. Full constraints and verification commands are on the [rule page](https://velella.sh/ebb/rules/kubernetes-azure-aks-1-34/).
 
 ## Sources
 
 - [Supported Kubernetes versions in Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)
-- Rules: [`kubernetes.azure-aks.1-34`](../rules/kubernetes.azure-aks.1-34.md)
+- Rules: [`kubernetes.azure-aks.1-34`](https://velella.sh/ebb/rules/kubernetes-azure-aks-1-34/)
 
 Every claim above comes from the linked source and the reviewed rule. The [lifecycle calendar](../EOL_CALENDAR.md) lists what ends next.

@@ -64,7 +64,10 @@ test("the status file lists counts, the baseline, the data version, and the find
   assert.match(text, /^# Offing lifecycle status\n/);
   assert.match(text, /- Findings: 1 \(critical 0, high 1, medium 0, low 0, info 0\)/);
   assert.match(text, /- Accepted by baseline: 4\n/);
-  assert.match(text, /- Lifecycle data: 2026\.10\.01, evidence reviewed through 2026-09-30\n/);
+  assert.match(
+    text,
+    /- Lifecycle data: 2026\.10\.01, evidence reviewed through 2026-09-30 — https:\/\/github\.com\/velella-sh\/ebb\n/,
+  );
   assert.match(text, /a:1 src\/a\.ts:3 high Use fetch/);
   assert.match(renderStatusFile(scan()), /- Accepted by baseline: none \(no baseline was used\)/);
 });

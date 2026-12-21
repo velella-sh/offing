@@ -95,10 +95,9 @@ Do not raise it to make a single change pass.
   workflow-change note when `.github/workflows/` changes
   ([`tools/check-workflow-change.ts`](../tools/check-workflow-change.ts)).
 
-**Docs-only pull requests.** Skip the test matrix. Build and check reference pages, verify
-`llms-full.txt`, `dashboard/data.json`, and `api/v1` are buildable, generate `llms-full.txt`,
-`sitemap.xml`, `rules/index.md`, `dashboard/data.json`, and `api/v1` for the Mizzen site, and build
-the site instead.
+**Docs-only pull requests.** Skip the test matrix. Verify `llms-full.txt`, `dashboard/data.json`,
+and `sitemap.xml` are buildable, generate `llms-full.txt`, `sitemap.xml`, and `dashboard/data.json`
+for the Mizzen site, and build the site instead.
 
 **When site files change** (`docs/` site sources, theme config, and Lighthouse config).
 
@@ -434,22 +433,22 @@ not a follow-up patch.
 
 ### Generated docs out of date
 
-**Symptom.** One of the `Check … against the registry` steps (reference pages, Open Graph images,
-answer pages) or the buildability checks fails with lines like:
+**Symptom.** One of the buildability checks fails with lines like:
 
 ```
-stale: docs/rules/<rule-id>.md
+docs/sitemap.xml is out of date
 <file>: generated content differs
 missing generated file
 ```
 
-**Cause.** A registry change landed without regenerating the committed docs it drives.
+**Cause.** The docs pages changed without regenerating the generated docs they drive, or a source
+that the docs build reads is invalid.
 
-**Fix.** Regenerate with the matching script from `package.json` — `npm run build:reference`,
-`npm run build:og-images`, `npm run build:answer-pages` — and commit the tracked outputs. Never
-hand-edit generated files, and never commit the ones `.gitignore` owns (`docs/llms-full.txt`,
-`docs/sitemap.xml`, `docs/rules/index.md`, `docs/dashboard/data.json`, `docs/api/v1/`; they are
-built at site-build time).
+**Fix.** Regenerate with the matching script from `package.json` — `npm run build:sitemap`,
+`npm run build:llms`, `npm run build:dashboard` — or run `npm run build` and check the generated
+output. Never hand-edit generated files, and never commit the ones `.gitignore` owns
+(`docs/llms-full.txt`, `docs/sitemap.xml`, `docs/dashboard/data.json`; they are built at
+site-build time).
 
 ### Missing decision record (`decisions.yml`)
 

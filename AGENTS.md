@@ -7,7 +7,7 @@ Start with the affected source or documentation and its tests. Use the relevant 
 CI rejects a pull request that edits a generated or release-time file, so these rules save a failed run:
 
 - **Never edit `CHANGELOG.md`.** Add one fragment file under `changes/` instead (see [changes/README.md](changes/README.md)). Only the release pull request, whose title starts with `chore: release`, changes `CHANGELOG.md`.
-- **Never commit a generated file** (`docs/llms-full.txt`, `dist/action/index.js`, `docs/api/v1/`, and the rest of the build-time list in [docs/generated-files.md](docs/generated-files.md)). Change the source and regenerate locally.
+- **Never commit a generated file** (`docs/llms-full.txt`, `dist/action/index.js`, `docs/sitemap.xml`, and the rest of the build-time list in [docs/generated-files.md](docs/generated-files.md)). Change the source and regenerate locally.
 - **A pull request that changes `.github/workflows/**` needs a `## Workflow changes` section in its body**, with `- Reason:` and `- Budget effect:` lines (the runner-minute effect on pull-request runs). CI fails without it. Use [.github/pull_request_template.md](.github/pull_request_template.md) even when you create the pull request from the command line (`gh pr create --body-file`, not a bare `--body`).
 - **Run `npm run check` before you open the pull request.** It is the same gate CI runs.
 
@@ -59,16 +59,12 @@ Trust rules that apply to every change:
 | `plugins/claude/`, `plugins/codex/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | `npm run build:plugins` (source: `skills/`) |
 | `dist/action/index.js` | `npm run build:action` (not committed on `main`; the Release workflow builds it onto the `release/<tag>` branch that release tags point at) |
 | `docs/llms-full.txt` | `npm run build:llms` (source: the pages linked from `docs/llms.txt`; gitignored — the Pages workflow builds it before Mizzen; no pull request commits it) |
-| `docs/sitemap.xml`, `docs/rules/index.md` | `npm run build:reference` / `node dist/tools/build-reference-pages.js --site` (source: `registry/*.json`; gitignored — Pages builds them before Mizzen; Search Console URL unchanged) |
+| `docs/sitemap.xml` | `npm run build:sitemap` (source: docs pages; gitignored — Pages builds it before Mizzen; Search Console URL unchanged) |
 | `docs/dashboard/data.json` | `npm run build:dashboard` (source: `benchmarks/thresholds.json` and `benchmarks/public-repositories/`; gitignored — the Pages workflow builds it before Mizzen; no pull request commits it) |
-| `docs/api/v1/` | `npm run build:data-api` (source: `registry/*.json`; gitignored — the Pages workflow builds it before Mizzen; no pull request commits it) |
-| `docs/rules/` (per-rule pages) | `npm run build:reference` (source: `registry/*.json`) |
-| `docs/assets/og/` | `npm run build:og-images` (source: `registry/*.json`, brand social-preview template) |
-| `docs/eol/` | `npm run build:answer-pages` (source: `registry/*.json`) |
 | `docs/state-of-eol.md` tables | `node dist/tools/coverage-matrix.js --site` (source: `benchmarks/public-repositories/` and `registry/*.json`; the committed page keeps a placeholder between its markers and the Pages workflow fills the tables; no pull request commits them) |
 | `docs/ROADMAP.md` | `node planning/roadmap/roadmap-md.ts` (source: `planning/roadmap/`) |
 
-CI fails when generated output drifts from its source. Exceptions not committed on `main`: `dist/action/index.js` (each merge rewrote the same minified lines, so parallel pull requests conflicted; release tags still need it — see `docs/RELEASING.md`, step 5); and `docs/llms-full.txt`, `docs/sitemap.xml`, `docs/rules/index.md`, `docs/dashboard/data.json`, and `docs/api/v1/` (Pages generates them during the site build; `check:reference`, `check:llms`, `check:dashboard`, and `check:data-api` fail when the sources would not produce a well-formed site).
+CI fails when generated output drifts from its source. Exceptions not committed on `main`: `dist/action/index.js` (each merge rewrote the same minified lines, so parallel pull requests conflicted; release tags still need it — see `docs/RELEASING.md`, step 5); and `docs/llms-full.txt`, `docs/sitemap.xml`, and `docs/dashboard/data.json` (Pages generates them during the site build; `check:llms`, `check:sitemap`, and `check:dashboard` fail when the sources would not produce a well-formed site).
 
 ## Working on an issue
 

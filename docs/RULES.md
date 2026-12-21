@@ -69,13 +69,11 @@ Both directories are scanned offline as untrusted repositories and nothing in th
 
 ```bash
 node dist/src/cli.js rules test <rule-id>
-npm run build:reference
 npm run check
 ```
 
 - `rules test` scans both fixtures and prints the expected and actual observations. It needs both directories, so when you edit a rule that predates the fixture harness, add the two fixtures in the same pull request instead of skipping the check.
 - A rule that only `offing inventory` judges (Google App Engine runtimes, GKE cluster versions) has no repository file for a detector to read. Put the cloud export in each fixture as a `.json` file, such as `app-engine-versions.json` or `gke-clusters.json`; `rules test` runs the inventory importers over those files and observes the rule when an item matches it.
-- `build:reference` rewrites `docs/rules/<rule-id>.md` from the registry; CI fails when the committed pages drift. `docs/rules/index.md` and `docs/sitemap.xml` are gitignored and rebuilt by Pages with `--site`.
 - `npm run check` is the same gate CI runs: build, full tests, plugin checks, and evals.
 
 If the analysis is wrong rather than the rule, fix the detector in the same pull request and say so.
@@ -83,7 +81,7 @@ If the analysis is wrong rather than the rule, fix the detector in the same pull
 ### 6. Open the pull request
 
 ```bash
-git add package.json package-lock.json docs/rules/npm.package.request.deprecated.md tests/fixtures/npm.package.request.deprecated
+git add package.json package-lock.json tests/fixtures/npm.package.request.deprecated
 git commit -m "test(npm): add fixtures for the request deprecation rule"
 git push -u origin rule/request-deprecated
 gh pr create --title "test(npm): add fixtures for the request deprecation rule" --body "Closes #<issue>"
@@ -303,7 +301,7 @@ This example adds a rule for `fs.exists`, which Node.js documents as deprecated 
    ```
 
    Cover at least one reported usage per shape the rule declares, one alias, and the lookalikes above. A lookalike that the analysis reports is a bug in the rule or the analysis; fix it before the rule merges.
-7. **Check it.** Run `npm run check`. It validates the rule against the schema, including every symbol entry, and fails when the reference pages under `docs/rules/` have drifted (run `npm run build:reference` to regenerate them). Open the pull request with `Closes #<issue>` and link the deprecation notice.
+7. **Check it.** Run `npm run check`. It validates the rule against the schema, including every symbol entry. Open the pull request with `Closes #<issue>` and link the deprecation notice.
 
 ### Test a rule
 
@@ -417,17 +415,6 @@ The hints must agree with `purl` and `vers`: `x-github-actions.supportedFromMajo
 ## Drafting rules from sources
 
 Rules do not have to be typed by hand. Ebb's [importers](https://github.com/velella-sh/ebb/blob/main/docs/IMPORTERS.md) read an authoritative source such as the Node.js release schedule or npm's deprecation flags and draft rules for a maintainer to review.
-
-## Converting a v1 file
-
-A tool converts registries written in the older, detector-specific format of the four bundled detectors. It derives `purl` and `vers` from the old fields, refuses to guess lifecycle events, and checks that every rule reads back unchanged:
-
-```bash
-npm run build
-node dist/tools/registry-v1-to-v2.js registry/example.json \
-  --observed-at 2026-10-13 --reviewed-at 2026-10-14 --reviewer your-name \
-  --event example.rule.id=deprecated --out registry/example.json
-```
 
 ## Detectors outside this repository
 
