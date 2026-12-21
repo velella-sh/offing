@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laminas/laminas-text is abandoned",
-  "summary": "Packagist marks laminas/laminas-text as abandoned and no longer maintained.",
+  "summary": "Packagist marks laminas/laminas-text as abandoned.",
   "sources": [
     {
       "title": "laminas/laminas-text official Packagist package metadata",
       "url": "https://packagist.org/packages/laminas/laminas-text.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/9c0aa7c0969d387a0818d3754369cb625ba158df254adf5b59e76e4d3cca42ee.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

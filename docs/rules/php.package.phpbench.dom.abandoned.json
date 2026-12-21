@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "phpbench/dom is abandoned",
-  "summary": "Packagist marks phpbench/dom as abandoned and no longer maintained.",
+  "summary": "Packagist marks phpbench/dom as abandoned.",
   "sources": [
     {
       "title": "phpbench/dom official Packagist package metadata",
       "url": "https://packagist.org/packages/phpbench/dom.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d6df6cab3f1b1780d7f7c2ee06e03da34b3ce0ee74dd32805f15add2940c8f02.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -78,14 +78,14 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Same ecosystem
 
-- [json 2.17.1.1 is yanked](ruby.gem.json.yanked-2.17.1.1.html)
-- [Ruby 1.9.3 is end-of-life](ruby.runtime.eol-1.9.3.html)
-- [Ruby 2.0.0 is end-of-life](ruby.runtime.eol-2.0.0.html)
-- [Ruby 2.1 is end-of-life](ruby.runtime.eol-2.1.html)
-- [Ruby 2.2 is end-of-life](ruby.runtime.eol-2.2.html)
-- [Ruby 2.3 is end-of-life](ruby.runtime.eol-2.3.html)
-- [Ruby 2.4 is end-of-life](ruby.runtime.eol-2.4.html)
-- [Ruby 2.5 is end-of-life](ruby.runtime.eol-2.5.html)
+- [actioncable 6.0 upstream security support ended](ruby.framework.rails.actioncable.6.0.support.html)
+- [actionmailbox 6.0 upstream security support ended](ruby.framework.rails.actionmailbox.6.0.support.html)
+- [actionmailer 6.0 upstream security support ended](ruby.framework.rails.actionmailer.6.0.support.html)
+- [actionpack 6.0 upstream security support ended](ruby.framework.rails.actionpack.6.0.support.html)
+- [actiontext 6.0 upstream security support ended](ruby.framework.rails.actiontext.6.0.support.html)
+- [actionview 6.0 upstream security support ended](ruby.framework.rails.actionview.6.0.support.html)
+- [activejob 6.0 upstream security support ended](ruby.framework.rails.activejob.6.0.support.html)
+- [activemodel 6.0 upstream security support ended](ruby.framework.rails.activemodel.6.0.support.html)
 
 
 ## Data

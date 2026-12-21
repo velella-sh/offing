@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "piwik/device-detector is abandoned",
-  "summary": "Packagist marks piwik/device-detector as abandoned and no longer maintained, and the author suggests using matomo/device-detector instead.",
+  "summary": "Packagist marks piwik/device-detector as abandoned, and the author suggests using matomo/device-detector instead.",
   "replacement": "matomo/device-detector",
   "sources": [
     {
       "title": "piwik/device-detector official Packagist package metadata",
       "url": "https://packagist.org/packages/piwik/device-detector.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fcf7922e991f03230442dcbaf9550dd1e20827173e7861486919c45aae1bfcaa.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

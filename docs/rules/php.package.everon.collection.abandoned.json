@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "everon/collection is abandoned",
-  "summary": "Packagist marks everon/collection as abandoned and no longer maintained.",
+  "summary": "Packagist marks everon/collection as abandoned.",
   "sources": [
     {
       "title": "everon/collection official Packagist package metadata",
       "url": "https://packagist.org/packages/everon/collection.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a376ae8cf781d17864eb492b70961040637da08e5a7c82912adc2c8d56247330.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

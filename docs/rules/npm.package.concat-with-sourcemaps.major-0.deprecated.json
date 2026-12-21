@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.1.0|0.1.1|0.1.2|0.1.3|0.1.4|0.1.5|0.1.6",
   "event": "deprecated",
   "severity": "medium",
-  "title": "concat-with-sourcemaps majors 0 are deprecated",
+  "title": "concat-with-sourcemaps major 0 is deprecated",
   "summary": "important fix in v1.0.6",
   "sources": [
     {
       "title": "concat-with-sourcemaps official npm registry metadata",
       "url": "https://registry.npmjs.org/concat-with-sourcemaps",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/72c1568827dcc7dfa585d25df71ad7064975b6ebd5af755f24e2dad19abe249f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

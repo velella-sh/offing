@@ -13,14 +13,14 @@
     {
       "title": "@modelcontextprotocol/inspector-server registry metadata",
       "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/modelcontextprotocol-inspector-server.json",
       "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-09",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

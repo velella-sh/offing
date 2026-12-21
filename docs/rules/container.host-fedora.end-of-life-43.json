@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-fedora.end-of-life-43",
+  "ecosystem": "container",
+  "purl": "pkg:generic/fedora",
+  "affectedVersions": "vers:semver/>=43.0.0|<44.0.0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Fedora Linux 43 end of life",
+  "summary": "Fedora Bodhi release record gives 2026-12-02 as the end of life date for Fedora Linux 43.",
+  "deadline": "2026-12-02",
+  "sources": [
+    {
+      "title": "Fedora Bodhi release record",
+      "url": "https://bodhi.fedoraproject.org/releases/F43",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d4cb11dbd6316e7a4b5bd0f85e815646174717fcdf9ddc527f12d87e8e31b50b-504390e87f32ce26d9b4afdaab8bc46a5590fd5883fcd3581560bd33ca477850",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.Identity.Client is deprecated on NuGet (>=2.6.1|<=4.61.1) — dates, impact, migration"
-description: "NuGet marks 101 listed stable version(s) of Microsoft.Identity.Client as deprecated (reasons: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client."
+description: "NuGet marks 101 listed stable versions of Microsoft.Identity.Client as deprecated (reason: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.html"
 image: "/assets/og/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.Identity.Client
 ```
 
-NuGet marks 101 listed stable version(s) of Microsoft.Identity.Client as deprecated (reasons: Legacy). The publisher's message: "Move to latest Microsoft.Identity.Client. See https://aka.ms/msal/LTS for details."
+NuGet marks 101 listed stable versions of Microsoft.Identity.Client as deprecated (reason: Legacy). The publisher's message: "Move to latest Microsoft.Identity.Client. See https://aka.ms/msal/LTS for details."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,16 +34,16 @@ NuGet marks 101 listed stable version(s) of Microsoft.Identity.Client as depreca
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Identity.Client |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1` |
 
 ## Sources
 
-- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json) (accessed 2026-12-09)
-- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.18.0/4.55.0-testpackage.json) (accessed 2026-12-09)
-- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.55.0/4.77.0.json) (accessed 2026-12-09)
-- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-09)
+- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json) (accessed 2026-12-19)
+- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.18.0/4.55.0-testpackage.json) (accessed 2026-12-19)
+- [Microsoft.Identity.Client NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.55.0/4.77.0.json) (accessed 2026-12-19)
+- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -81,9 +81,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1.html",
       "headline": "Microsoft.Identity.Client is deprecated on NuGet (>=2.6.1|\u003c=4.61.1) — dates, impact, migration",
-      "description": "NuGet marks 101 listed stable version(s) of Microsoft.Identity.Client as deprecated (reasons: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client.",
+      "description": "NuGet marks 101 listed stable versions of Microsoft.Identity.Client as deprecated (reason: Legacy). The publisher's message: \"Move to latest Microsoft.Identity.Client.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

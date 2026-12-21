@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-documentdb.3.6.extended",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-documentdb",
+  "affectedVersions": "vers:intdot/>=3.6|<3.7",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Amazon DocumentDB 3.6 reaches the end of extended support",
+  "summary": "Amazon DocumentDB lists 2029-03-30 as the extended support boundary for 3.6.",
+  "deadline": "2029-03-30",
+  "sources": [
+    {
+      "title": "Amazon DocumentDB calendar, 3.6: extended support",
+      "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/52bf789c8abf89779a01e396c88e4a68af71ebe562602f4e6f9f40ed032ad0a5.snapshot",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@29"
+  }
+}

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "AsyncKeyedLock is deprecated on NuGet",
-  "summary": "NuGet marks 4 listed stable version(s) of AsyncKeyedLock as deprecated (reasons: CriticalBugs).",
+  "summary": "NuGet marks 4 listed stable versions of AsyncKeyedLock as deprecated (reason: CriticalBugs).",
   "sources": [
     {
       "title": "AsyncKeyedLock NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/asynckeyedlock/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/c9eff65d1115393b799d59dad1517f600bc23f93b8ebb3f01617a3050a69d975.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

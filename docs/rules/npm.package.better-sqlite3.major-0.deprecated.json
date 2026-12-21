@@ -12,14 +12,14 @@
     {
       "title": "better-sqlite3 official npm registry metadata",
       "url": "https://registry.npmjs.org/better-sqlite3",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/84c5ab1a017ae0705485674f5ee525af36b6f149052045404b7e8d54db0dda66.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

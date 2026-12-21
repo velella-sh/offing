@@ -1,12 +1,12 @@
 ---
 title: "BarcodeLib is deprecated on NuGet (>=3.0.0|<=3.1.0) — dates, impact, migration"
-description: "NuGet marks 6 listed stable version(s) of BarcodeLib as deprecated (reasons: Legacy)."
+description: "NuGet marks 6 listed stable versions of BarcodeLib as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.barcodelib.deprecated-3-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.barcodelib.deprecated-3-0-0.html"
 image: "/assets/og/dotnet.package.barcodelib.deprecated-3-0-0.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.barcodelib.deprecated-3-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/BarcodeLib
 ```
 
-NuGet marks 6 listed stable version(s) of BarcodeLib as deprecated (reasons: Legacy).
+NuGet marks 6 listed stable versions of BarcodeLib as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 6 listed stable version(s) of BarcodeLib as deprecated (reasons: Leg
 | Affected versions | `vers:nuget/>=3.0.0\|<=3.1.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.barcodelib.deprecated-3-0-0` |
 
 ## Sources
 
-- [BarcodeLib NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/barcodelib/index.json) (accessed 2026-12-13)
+- [BarcodeLib NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/barcodelib/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -81,9 +81,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.barcodelib.deprecated-3-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.barcodelib.deprecated-3-0-0.html",
       "headline": "BarcodeLib is deprecated on NuGet (>=3.0.0|\u003c=3.1.0) — dates, impact, migration",
-      "description": "NuGet marks 6 listed stable version(s) of BarcodeLib as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 6 listed stable versions of BarcodeLib as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

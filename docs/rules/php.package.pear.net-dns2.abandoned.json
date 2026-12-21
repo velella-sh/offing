@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "pear/net_dns2 is abandoned",
-  "summary": "Packagist marks pear/net_dns2 as abandoned and no longer maintained, and the author suggests using mikepultz/netdns2 instead.",
+  "summary": "Packagist marks pear/net_dns2 as abandoned, and the author suggests using mikepultz/netdns2 instead.",
   "replacement": "mikepultz/netdns2",
   "sources": [
     {
       "title": "pear/net_dns2 official Packagist package metadata",
       "url": "https://packagist.org/packages/pear/net_dns2.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9f1997396363a2140e1783c54b8e71cb2f57c879b03f1c95c70495ef5831bf95.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

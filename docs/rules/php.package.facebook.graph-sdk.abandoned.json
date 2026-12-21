@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "facebook/graph-sdk is abandoned",
-  "summary": "Packagist marks facebook/graph-sdk as abandoned and no longer maintained.",
+  "summary": "Packagist marks facebook/graph-sdk as abandoned.",
   "sources": [
     {
       "title": "facebook/graph-sdk official Packagist package metadata",
       "url": "https://packagist.org/packages/facebook/graph-sdk.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d039b27c085b6bd0769ed9f6fe8834040c25cab40d3e94c7e2802dc753f40f6e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

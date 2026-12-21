@@ -12,14 +12,14 @@
     {
       "title": "glob official npm registry metadata",
       "url": "https://registry.npmjs.org/glob",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0b01a82770d80a3e07cfc97300fa26f438b39d44761ddd4d32df2103c6a36bae.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

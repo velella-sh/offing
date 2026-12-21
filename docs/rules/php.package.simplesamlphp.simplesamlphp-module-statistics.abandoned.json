@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "simplesamlphp/simplesamlphp-module-statistics is abandoned",
-  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-statistics as abandoned and no longer maintained.",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-statistics as abandoned.",
   "sources": [
     {
       "title": "simplesamlphp/simplesamlphp-module-statistics official Packagist package metadata",
       "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-statistics.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/89a93253de226f4699b6fdf593edb3e70792b782ca61f8fa10f4c616e05afa0a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

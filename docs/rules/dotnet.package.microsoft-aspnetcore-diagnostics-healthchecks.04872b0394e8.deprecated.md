@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.AspNetCore.Diagnostics.HealthChecks is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 1 listed stable version of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.svg"
-review_date: "2026-12-18"
-last_modified_at: "2026-12-18"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.AspNetCore.Diagnostics.HealthChecks
 ```
 
-NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
+NuGet marks 1 listed stable version of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.Diagnostics.Healt
 | Affected versions | `vers:nuget/2.2.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-18 by ebb-gates@20, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-18 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.Diagnostics.HealthChecks NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.diagnostics.healthchecks/index.json) (accessed 2026-12-18)
+- [Microsoft.AspNetCore.Diagnostics.HealthChecks NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.diagnostics.healthchecks/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-diagnostics-healthchecks.04872b0394e8.deprecated.html",
       "headline": "Microsoft.AspNetCore.Diagnostics.HealthChecks is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 1 listed stable version of Microsoft.AspNetCore.Diagnostics.HealthChecks as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.aws-java-sdk-core.end-of-support-1",
+  "ecosystem": "java",
+  "purl": "pkg:maven/com.amazonaws/aws-java-sdk-core",
+  "affectedVersions": "vers:maven/>=1.0.0|<2.0.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "AWS SDK for Java 1.x (aws-java-sdk-core) end of support",
+  "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-core).",
+  "replacement": "AWS SDK for Java 2.x",
+  "deadline": "2025-12-31",
+  "sources": [
+    {
+      "title": "AWS SDK for Java 1.x",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+      "accessedAt": "2026-12-21",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-21",
+    "reviewer": "ebb-gates@35"
+  }
+}

@@ -54,10 +54,7 @@
           "language": "javascript",
           "module": "request"
         }
-      ],
-      "x-npm": {
-        "package": "request"
-      }
+      ]
     },
     {
       "id": "npm.package.node-sass.eol",
@@ -82,9 +79,6 @@
         "reviewedAt": "2026-10-13",
         "reviewer": "arminazimi",
         "method": "manual"
-      },
-      "x-npm": {
-        "package": "node-sass"
       }
     }
   ]

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-msk.2.4.1.1.standard",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-msk",
+  "affectedVersions": "vers:intdot/2.4.1.1",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Amazon MSK 2.4.1.1 reaches the end of standard support",
+  "summary": "Amazon MSK lists 2024-06-08 as the standard support boundary for 2.4.1.1.",
+  "deadline": "2024-06-08",
+  "sources": [
+    {
+      "title": "Amazon MSK calendar, 2.4.1.1: standard support",
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/cec3fad34da5074b82e2e5c6cdb4a9a0d52ae4d7d63c6fba3bdeee043f38b225.snapshot",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@29"
+  }
+}

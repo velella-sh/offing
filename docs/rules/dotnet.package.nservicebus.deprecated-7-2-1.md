@@ -1,12 +1,12 @@
 ---
 title: "NServiceBus is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of NServiceBus as deprecated (reasons: Other). The publisher's message: \"This package does not contain the advertised bug fixes, please upgrade to 7.2.2\""
+description: "NuGet marks 1 listed stable version of NServiceBus as deprecated (reason: Other). The publisher's message: \"This package does not contain the advertised bug fixes, please upgrade to 7.2.2\""
 layout: doc
 permalink: "/rules/dotnet.package.nservicebus.deprecated-7-2-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nservicebus.deprecated-7-2-1.html"
 image: "/assets/og/dotnet.package.nservicebus.deprecated-7-2-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.nservicebus.deprecated-7-2-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NServiceBus
 ```
 
-NuGet marks 1 listed stable version(s) of NServiceBus as deprecated (reasons: Other). The publisher's message: "This package does not contain the advertised bug fixes, please upgrade to 7.2.2"
+NuGet marks 1 listed stable version of NServiceBus as deprecated (reason: Other). The publisher's message: "This package does not contain the advertised bug fixes, please upgrade to 7.2.2"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of NServiceBus as deprecated (reasons: Ot
 | Date from the source | The source gives no day |
 | Replacement | NServiceBus |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.nservicebus.deprecated-7-2-1` |
 
 ## Sources
 
-- [NServiceBus NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nservicebus/page/7.2.0/9.0.1.json) (accessed 2026-12-09)
+- [NServiceBus NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nservicebus/page/7.2.0/9.0.1.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.nservicebus.deprecated-7-2-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.nservicebus.deprecated-7-2-1.html",
       "headline": "NServiceBus is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of NServiceBus as deprecated (reasons: Other). The publisher's message: \"This package does not contain the advertised bug fixes, please upgrade to 7.2.2\"",
+      "description": "NuGet marks 1 listed stable version of NServiceBus as deprecated (reason: Other). The publisher's message: \"This package does not contain the advertised bug fixes, please upgrade to 7.2.2\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

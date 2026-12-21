@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.server.rabbitmq.4.0",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/rabbitmq",
+  "affectedVersions": "vers:semver/>=4.0.0|<4.1.0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "RabbitMQ 4.0 end of community support",
+  "summary": "RabbitMQ Release Information publishes 2025-04-30 for the end of community support of RabbitMQ 4.0.",
+  "deadline": "2025-04-30",
+  "sources": [
+    {
+      "title": "RabbitMQ Release Information",
+      "url": "https://www.rabbitmq.com/release-information",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

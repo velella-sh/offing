@@ -1,12 +1,12 @@
 ---
 title: "NuGet.Credentials is deprecated on NuGet (>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372… b640b2f0 — dates, impact, migration"
-description: "NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reasons: Legacy)."
+description: "NuGet marks 6 listed stable versions of NuGet.Credentials as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html"
 image: "/assets/og/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NuGet.Credentials
 ```
 
-NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reasons: Legacy). The publisher's message: "You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk."
+NuGet marks 6 listed stable versions of NuGet.Credentials as deprecated (reason: Legacy). The publisher's message: "You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reaso
 | Affected versions | `vers:nuget/>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372e275f2e3a4a\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a` |
 
 ## Sources
 
-- [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json) (accessed 2026-12-09)
+- [NuGet.Credentials NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.credentials/page/4.4.0-preview3-4475/5.7.0-rtm.6702.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -77,9 +77,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.nuget-credentials.ba1f606133c7.deprecated-4-4-3-6a53d40cdb2f65a9dbbf458556372e275f2e3a4a.html",
       "headline": "NuGet.Credentials is deprecated on NuGet (>=4.4.3%2B6a53d40cdb2f65a9dbbf458556372… b640b2f0 — dates, impact, migration",
-      "description": "NuGet marks 6 listed stable version(s) of NuGet.Credentials as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 6 listed stable versions of NuGet.Credentials as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

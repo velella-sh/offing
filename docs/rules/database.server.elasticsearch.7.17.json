@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.server.elasticsearch.7.17",
+  "ecosystem": "database",
+  "purl": "pkg:generic/elasticsearch",
+  "affectedVersions": "vers:intdot/>=7.17|<7.18",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Elasticsearch 7.17 end of the Elastic Support Term",
+  "summary": "Elastic Product and Version End of Life Policy publishes 2026-01-15 for the end of the Elastic Support Term of Elasticsearch 7.17.",
+  "deadline": "2026-01-15",
+  "sources": [
+    {
+      "title": "Elastic Product and Version End of Life Policy",
+      "url": "https://www.elastic.co/support/eol",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

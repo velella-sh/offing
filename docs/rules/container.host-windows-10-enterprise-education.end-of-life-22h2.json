@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-windows-10-enterprise-education.end-of-life-22h2",
+  "ecosystem": "container",
+  "purl": "pkg:generic/windows-10-enterprise-education",
+  "affectedVersions": "vers:intdot/>=10.0.19045|<10.0.19046",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Windows 10 Enterprise and Education 22H2 end of updates",
+  "summary": "Windows 10 Enterprise and Education lifecycle gives 2025-10-14 as the end of updates date for Windows 10 Enterprise and Education 22H2.",
+  "deadline": "2025-10-14",
+  "sources": [
+    {
+      "title": "Windows 10 Enterprise and Education lifecycle",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ed99f217a6be9a6f58ff0306ac877615e37f422cad44d5e5dd65ed1516640b9d-630f89f8347664207fe353a801a2bcf1d866c1f0a27dd79ae0c8a5796aa8dfe8",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Windows 10 release information",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0ba8127ea783ba81505f7ad6bfda0475aea6c633c4546400464e7ef21c5dbb01-697978f67f7765cbfe5a387c7682dea58dee2f19615170c79efd32bde3a8d1ba",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

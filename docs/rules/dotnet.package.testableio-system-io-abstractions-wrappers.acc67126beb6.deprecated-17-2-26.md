@@ -1,12 +1,12 @@
 ---
 title: "TestableIO.System.IO.Abstractions.Wrappers is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reasons: Other)."
+description: "NuGet marks 1 listed stable version of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.html"
 image: "/assets/og/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/TestableIO.System.IO.Abstractions.Wrappers
 ```
 
-NuGet marks 1 listed stable version(s) of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reasons: Other). The publisher's message: "This version contains a breaking change and will be re-published as v18."
+NuGet marks 1 listed stable version of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reason: Other). The publisher's message: "This version contains a breaking change and will be re-published as v18."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of TestableIO.System.IO.Abstractions.Wrap
 | Affected versions | `vers:nuget/17.2.26` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26` |
 
 ## Sources
 
-- [TestableIO.System.IO.Abstractions.Wrappers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/testableio.system.io.abstractions.wrappers/index.json) (accessed 2026-12-09)
+- [TestableIO.System.IO.Abstractions.Wrappers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/testableio.system.io.abstractions.wrappers/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.testableio-system-io-abstractions-wrappers.acc67126beb6.deprecated-17-2-26.html",
       "headline": "TestableIO.System.IO.Abstractions.Wrappers is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reasons: Other).",
+      "description": "NuGet marks 1 listed stable version of TestableIO.System.IO.Abstractions.Wrappers as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

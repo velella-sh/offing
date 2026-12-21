@@ -1,12 +1,12 @@
 ---
 title: "NCalcSync is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of NCalcSync as deprecated (reasons: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\""
+description: "NuGet marks 1 listed stable version of NCalcSync as deprecated (reason: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\""
 layout: doc
 permalink: "/rules/dotnet.package.ncalcsync.deprecated-6-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.ncalcsync.deprecated-6-0-0.html"
 image: "/assets/og/dotnet.package.ncalcsync.deprecated-6-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.ncalcsync.deprecated-6-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NCalcSync
 ```
 
-NuGet marks 1 listed stable version(s) of NCalcSync as deprecated (reasons: Other). The publisher's message: "NCalcSync and NCalcAsync are unified into NCalc.Core"
+NuGet marks 1 listed stable version of NCalcSync as deprecated (reason: Other). The publisher's message: "NCalcSync and NCalcAsync are unified into NCalc.Core"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of NCalcSync as deprecated (reasons: Othe
 | Date from the source | The source gives no day |
 | Replacement | NCalc.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.ncalcsync.deprecated-6-0-0` |
 
 ## Sources
 
-- [NCalcSync NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ncalcsync/index.json) (accessed 2026-12-09)
+- [NCalcSync NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ncalcsync/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.ncalcsync.deprecated-6-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.ncalcsync.deprecated-6-0-0.html",
       "headline": "NCalcSync is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of NCalcSync as deprecated (reasons: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\"",
+      "description": "NuGet marks 1 listed stable version of NCalcSync as deprecated (reason: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

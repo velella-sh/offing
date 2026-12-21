@@ -12,14 +12,14 @@
     {
       "title": "mqtt-packet official npm registry metadata",
       "url": "https://registry.npmjs.org/mqtt-packet",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/da1ca0f5463ad118d1e00c9d166dc6ed6f0e643342c521325425c438dd1dcefb.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

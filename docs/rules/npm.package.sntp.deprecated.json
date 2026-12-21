@@ -13,15 +13,15 @@
     {
       "title": "sntp official npm registry metadata",
       "url": "https://registry.npmjs.org/sntp",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/2224ee3977a362bb005422462e4e5fc58de55cfecaa8663e8b7249ad84e6b033.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

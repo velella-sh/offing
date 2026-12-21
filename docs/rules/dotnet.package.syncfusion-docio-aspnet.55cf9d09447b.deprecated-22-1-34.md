@@ -1,12 +1,12 @@
 ---
 title: "Syncfusion.DocIO.AspNet is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Syncfusion.DocIO.AspNet as deprecated (reasons: Legacy)."
+description: "NuGet marks 1 listed stable version of Syncfusion.DocIO.AspNet as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.html"
 image: "/assets/og/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Syncfusion.DocIO.AspNet
 ```
 
-NuGet marks 1 listed stable version(s) of Syncfusion.DocIO.AspNet as deprecated (reasons: Legacy). The publisher's message: "This ASP.NET Web Form platform is Deprecated, you can use the same product from ASP.NET Core platform"
+NuGet marks 1 listed stable version of Syncfusion.DocIO.AspNet as deprecated (reason: Legacy). The publisher's message: "This ASP.NET Web Form platform is Deprecated, you can use the same product from ASP.NET Core platform"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Syncfusion.DocIO.AspNet as deprecated 
 | Date from the source | The source gives no day |
 | Replacement | Syncfusion.DocIO.Net.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34` |
 
 ## Sources
 
-- [Syncfusion.DocIO.AspNet NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/syncfusion.docio.aspnet/page/20.3.0.58/22.1.34.json) (accessed 2026-12-09)
+- [Syncfusion.DocIO.AspNet NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/syncfusion.docio.aspnet/page/20.3.0.58/22.1.34.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.syncfusion-docio-aspnet.55cf9d09447b.deprecated-22-1-34.html",
       "headline": "Syncfusion.DocIO.AspNet is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Syncfusion.DocIO.AspNet as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 1 listed stable version of Syncfusion.DocIO.AspNet as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

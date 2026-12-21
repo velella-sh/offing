@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "OpenIddict.EntityFrameworkCore is deprecated on NuGet",
-  "summary": "NuGet marks 2 listed stable version(s) of OpenIddict.EntityFrameworkCore as deprecated (reasons: Other). The publisher's message: \"This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/.\"",
+  "summary": "NuGet marks 2 listed stable versions of OpenIddict.EntityFrameworkCore as deprecated (reason: Other). The publisher's message: \"This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/.\"",
   "replacement": "OpenIddict.EntityFrameworkCore",
   "sources": [
     {
       "title": "OpenIddict.EntityFrameworkCore NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict.entityframeworkcore/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openiddict.entityframeworkcore.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

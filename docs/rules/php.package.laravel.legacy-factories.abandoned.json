@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laravel/legacy-factories is abandoned",
-  "summary": "Packagist marks laravel/legacy-factories as abandoned and no longer maintained.",
+  "summary": "Packagist marks laravel/legacy-factories as abandoned.",
   "sources": [
     {
       "title": "laravel/legacy-factories official Packagist package metadata",
       "url": "https://packagist.org/packages/laravel/legacy-factories.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/eef07771651a06c66f18d81bc7c5e89b5fedc3075d51f7db1fc4256be99658c5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

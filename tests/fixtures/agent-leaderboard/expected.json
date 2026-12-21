@@ -3,8 +3,8 @@
   "pin": {
     "asOf": "2026-11-28",
     "offingCommit": "d5e7dc194a59da49e20aee76fb03ea1fe0d123b2",
-    "ebbVersion": "0.2.5",
-    "ebbDigest": "sha256:d6a4ac244ff4de80e892456df62fb17275e40a44e1e1143a0ca9eb9647741be5"
+    "ebbVersion": "0.2.10",
+    "ebbDigest": "sha256:a7401ee393522a84c053d4523550261efcdb5bc32c93c68e0def46507f854429"
   },
   "attempts": [
     {
@@ -20,8 +20,8 @@
         "pin": {
           "asOf": "2026-11-28",
           "offingCommit": "d5e7dc194a59da49e20aee76fb03ea1fe0d123b2",
-          "ebbVersion": "0.2.5",
-          "ebbDigest": "sha256:d6a4ac244ff4de80e892456df62fb17275e40a44e1e1143a0ca9eb9647741be5"
+          "ebbVersion": "0.2.10",
+          "ebbDigest": "sha256:a7401ee393522a84c053d4523550261efcdb5bc32c93c68e0def46507f854429"
         },
         "taskId": "node-dates-format",
         "arm": "plain",

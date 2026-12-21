@@ -65,13 +65,13 @@ The [`java`](../detectors/java.md) detector. See [Detectors](../DETECTORS.md) an
 ### Same ecosystem
 
 - [Bundled Nashorn scripting is removed](java.api.nashorn.removed.html)
-- [Maven 3.2.2 is removed from ASF download servers](java.cle.maven.28283.fbe2bd3ac3ee066f.html)
-- [Maven 3.2.3 is removed from ASF download servers](java.cle.maven.28284.04e1d22b3bf4742e.html)
-- [Maven 3.2.5 is removed from ASF download servers](java.cle.maven.28285.5fe0cadeb1442389.html)
-- [Maven 3.3.3 is removed from ASF download servers](java.cle.maven.28287.36d4cb9d46b0e878.html)
-- [Maven 3.3.9 is removed from ASF download servers](java.cle.maven.28288.2ed1b11d7553fd58.html)
-- [Maven 3.5.0 is removed from ASF download servers](java.cle.maven.28289.5d43e8ea9398ac57.html)
-- [Maven 3.5.0-alpha-1 is removed from ASF download servers](java.cle.maven.28290.99dc3ccd51057036.html)
+- [AWS SDK for Java 1.x (aws-java-sdk-bom) end of support](java.aws-java-sdk-bom.end-of-support-1.html)
+- [AWS SDK for Java 1.x (aws-java-sdk-core) end of support](java.aws-java-sdk-core.end-of-support-1.html)
+- [AWS SDK for Java 1.x (aws-java-sdk-dynamodb) end of support](java.aws-java-sdk-dynamodb.end-of-support-1.html)
+- [AWS SDK for Java 1.x (aws-java-sdk-ec2) end of support](java.aws-java-sdk-ec2.end-of-support-1.html)
+- [AWS SDK for Java 1.x (aws-java-sdk-s3) end of support](java.aws-java-sdk-s3.end-of-support-1.html)
+- [AWS SDK for Java 1.x (aws-java-sdk) end of support](java.aws-java-sdk.end-of-support-1.html)
+- [Azure Service Bus for Java (com.microsoft.azure) end of support](java.azure-servicebus.end-of-support.html)
 
 
 ## Data

@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "header-case is deprecated",
   "summary": "Use `import { trainCase } from change-case`",
+  "replacement": "change-case",
   "sources": [
     {
       "title": "header-case official npm registry metadata",
       "url": "https://registry.npmjs.org/header-case",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-21",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/10ee3643e54127cb81d9bd48224805cc34720bbbc4375740bbb56e090f5ddf16.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-21",
+    "reviewer": "ebb-gates@33"
   }
 }

@@ -54,7 +54,9 @@ test("Laravel rules cite the support policy and provide ordered upgrade packets"
     freshness: { maxReviewAgeDays: 90 },
     rules: laravelRules,
   });
-  const retiredRules = laravelRules.filter(({ event }) => event === "end-of-support");
+  const retiredRules = laravelRules.filter(
+    ({ event, id }) => event === "end-of-support" && id.startsWith("php.package.laravel.framework-"),
+  );
   assert.deepEqual(
     retiredRules.map((rule) => [rule.id, rule.event, rule.deadline, rule.replacement]),
     [

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "pear/console_commandline is abandoned",
-  "summary": "Packagist marks pear/console_commandline as abandoned and no longer maintained.",
+  "summary": "Packagist marks pear/console_commandline as abandoned.",
   "sources": [
     {
       "title": "pear/console_commandline official Packagist package metadata",
       "url": "https://packagist.org/packages/pear/console_commandline.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4788c19648767a81ab23a6c4b140b5b4dd14806a73ad71ba9c45676ec07e31a3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

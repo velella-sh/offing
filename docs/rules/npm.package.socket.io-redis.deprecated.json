@@ -13,15 +13,15 @@
     {
       "title": "socket.io-redis official npm registry metadata",
       "url": "https://registry.npmjs.org/socket.io-redis",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7d0cfcac6b2e16ed7d5360d10bd6300834c940a621aa29219037bb299be82932.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

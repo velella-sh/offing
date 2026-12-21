@@ -1,18 +1,18 @@
 ---
 title: "Google Cloud Functions Node.js 8 runtime is end-of-life — dates, impact, migration"
-description: "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned later. Google no longer provides maintenance for that runtime."
+description: "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned in 2021-02. Google no longer provides maintenance for that runtime."
 layout: doc
 permalink: "/rules/serverless.google-cloud-functions.nodejs8.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs8.html"
 image: "/assets/og/serverless.google-cloud-functions.nodejs8.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/serverless.google-cloud-functions.nodejs8.json"
 ---
 
 # Google Cloud Functions Node.js 8 runtime is end-of-life
 
-**End of life.** The source gives no day. Replacement: nodejs24 or nodejs26. Source: [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support).
+**End of life** as of 2021-02-28. Replacement: nodejs24 or nodejs26. Source: [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/google-cloud-functions-runtime/nodejs8
 ```
 
-The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned later. Google no longer provides maintenance for that runtime.
+The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned in 2021-02. Google no longer provides maintenance for that runtime.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,16 @@ The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nod
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/google-cloud-functions-runtime/nodejs8` |
 | Affected versions | `vers:semver/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2021-02-28 |
 | Replacement | nodejs24 or nodejs26 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-09 by ebb-gates@6 |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@25 |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.nodejs8` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-09)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-19)
 
 ## Migration
 
@@ -91,9 +91,9 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "url": "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs8.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs8.html",
       "headline": "Google Cloud Functions Node.js 8 runtime is end-of-life — dates, impact, migration",
-      "description": "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "description": "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned in 2021-02. Google no longer provides maintenance for that runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -128,7 +128,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/google-cloud-functions-runtime/nodejs8?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:semver/*. Source: Cloud Run functions runtime support (https://cloud.google.com/functions/docs/runtime-support)."
+            "text": "End of life as of 2021-02-28. Affected versions: vers:semver/*. Source: Cloud Run functions runtime support (https://cloud.google.com/functions/docs/runtime-support)."
           }
         },
         {

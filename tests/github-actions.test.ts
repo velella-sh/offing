@@ -328,13 +328,14 @@ test("bundled action rules use the registry range around each supported-major hi
   const registry = parseRegistry(
     await readFile(resolve("node_modules/@velella/ebb/registry/github-actions.json"), "utf8"),
   ) as {
-    rules: Array<{ id: string; vers: string; "x-github-actions"?: { action: string; supportedFromMajor: number } }>;
+    rules: Array<{ id: string; purl: string; vers: string; "x-github-actions"?: { supportedFromMajor: number } }>;
   };
   assert.ok(registry.rules.length >= 15);
   for (const rule of registry.rules) {
     const hint = rule["x-github-actions"];
     if (typeof hint?.supportedFromMajor !== "number") continue;
-    const { action, supportedFromMajor } = hint;
+    const { supportedFromMajor } = hint;
+    const action = rule.purl.slice("pkg:github/".length);
     const versions = [`${supportedFromMajor - 1}.0.0`, `${supportedFromMajor}.0.0`, `${supportedFromMajor}.1.0`];
     const steps = versions.map((version) => `      - uses: ${action}@v${version}`).join("\n");
     const root = await repositoryWithWorkflow(`jobs:\n  test:\n    steps:\n${steps}\n`);

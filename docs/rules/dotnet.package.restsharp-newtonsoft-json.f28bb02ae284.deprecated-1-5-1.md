@@ -1,12 +1,12 @@
 ---
 title: "RestSharp.Newtonsoft.Json is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: \"RestSharp now uses Newtonsoft.JSON as the default serializer.\""
+description: "NuGet marks 1 listed stable version of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: \"RestSharp now uses Newtonsoft.JSON as the default serializer.\""
 layout: doc
 permalink: "/rules/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.html"
 image: "/assets/og/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/RestSharp.Newtonsoft.Json
 ```
 
-NuGet marks 1 listed stable version(s) of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: "RestSharp now uses Newtonsoft.JSON as the default serializer."
+NuGet marks 1 listed stable version of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: "RestSharp now uses Newtonsoft.JSON as the default serializer."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of RestSharp.Newtonsoft.Json as deprecate
 | Date from the source | The source gives no day |
 | Replacement | RestSharp |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1` |
 
 ## Sources
 
-- [RestSharp.Newtonsoft.Json NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/restsharp.newtonsoft.json/index.json) (accessed 2026-12-09)
+- [RestSharp.Newtonsoft.Json NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/restsharp.newtonsoft.json/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.restsharp-newtonsoft-json.f28bb02ae284.deprecated-1-5-1.html",
       "headline": "RestSharp.Newtonsoft.Json is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: \"RestSharp now uses Newtonsoft.JSON as the default serializer.\"",
+      "description": "NuGet marks 1 listed stable version of RestSharp.Newtonsoft.Json as deprecated (reasons: Legacy, Other). The publisher's message: \"RestSharp now uses Newtonsoft.JSON as the default serializer.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

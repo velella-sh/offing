@@ -13,14 +13,14 @@
     {
       "title": "read-package-json official npm registry metadata",
       "url": "https://registry.npmjs.org/read-package-json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/fa43990f1cbf326ada96737a9b71c430b137bbe46a0ace79291f07e2c4a37a0d.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

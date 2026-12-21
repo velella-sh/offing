@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "NuGet.Versioning is deprecated on NuGet",
-  "summary": "NuGet marks 11 listed stable version(s) of NuGet.Versioning as deprecated (reasons: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
+  "summary": "NuGet marks 11 listed stable versions of NuGet.Versioning as deprecated (reason: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
   "sources": [
     {
       "title": "NuGet.Versioning NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.versioning/page/4.8.0/6.0.0.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/d60347f12d8c5af03c42c31ccb5c8c3faa8de535cf9fd336419fc4848e69a2d5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

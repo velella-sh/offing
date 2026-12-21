@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "everon/factory is abandoned",
-  "summary": "Packagist marks everon/factory as abandoned and no longer maintained.",
+  "summary": "Packagist marks everon/factory as abandoned.",
   "sources": [
     {
       "title": "everon/factory official Packagist package metadata",
       "url": "https://packagist.org/packages/everon/factory.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/f8da2afd5c261463c7e7455b2dee53dd7b80608d5f72ef56b10dd775487e2462.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

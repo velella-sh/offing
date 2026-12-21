@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "paypal/merchant-sdk-php is abandoned",
-  "summary": "Packagist marks paypal/merchant-sdk-php as abandoned and no longer maintained, and the author suggests using paypal/paypal-server-sdk instead.",
+  "summary": "Packagist marks paypal/merchant-sdk-php as abandoned, and the author suggests using paypal/paypal-server-sdk instead.",
   "replacement": "paypal/paypal-server-sdk",
   "sources": [
     {
       "title": "paypal/merchant-sdk-php official Packagist package metadata",
       "url": "https://packagist.org/packages/paypal/merchant-sdk-php.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ed8cc9dcfa0eaa35a7d9cf42221977ab03f8ae062dd0f401554c4ddfad66b526.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

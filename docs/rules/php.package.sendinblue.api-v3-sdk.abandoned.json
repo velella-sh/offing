@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "sendinblue/api-v3-sdk is abandoned",
-  "summary": "Packagist marks sendinblue/api-v3-sdk as abandoned and no longer maintained, and the author suggests using getbrevo/brevo-php instead.",
+  "summary": "Packagist marks sendinblue/api-v3-sdk as abandoned, and the author suggests using getbrevo/brevo-php instead.",
   "replacement": "getbrevo/brevo-php",
   "sources": [
     {
       "title": "sendinblue/api-v3-sdk official Packagist package metadata",
       "url": "https://packagist.org/packages/sendinblue/api-v3-sdk.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/91370675ded8243fb29a8110295c820d0c0e9dd50e2bec8cfe5b449595f7efa6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

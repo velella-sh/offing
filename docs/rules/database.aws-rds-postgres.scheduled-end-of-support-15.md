@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-postgres.scheduled-end-of-support-15.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.scheduled-end-of-support-15.html"
 image: "/assets/og/database.aws-rds-postgres.scheduled-end-of-support-15.svg"
-review_date: "2026-12-19"
-last_modified_at: "2026-12-19"
+review_date: "2026-12-21"
+last_modified_at: "2026-12-21"
 json_twin: "/rules/database.aws-rds-postgres.scheduled-end-of-support-15.json"
 ---
 
@@ -33,13 +33,13 @@ AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major 
 | Affected versions | `vers:intdot/>=15\|<16` |
 | Date from the source | 2028-02-29 |
 | Evidence last seen | 2026-12-02 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `vendor-rds-postgres` importer |
-| Review due | 2027-03-19 (90 days after the last review) |
+| Reviewed | 2026-12-21 by ebb-gates@33, drafted by the `vendor-rds-postgres` importer |
+| Review due | 2027-03-21 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.scheduled-end-of-support-15` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-19)
+- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-21)
 
 ## Detected by
 
@@ -85,7 +85,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for PostgreSQL 15 standard support ends on 2028-02-29 — dates, impact, migration",
       "description": "AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major engine version. Individual minor releases can lose standard support earlier.",
       "inLanguage": "en",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-21",
       "keywords": [
         "scheduled-end-of-life",
         "database",

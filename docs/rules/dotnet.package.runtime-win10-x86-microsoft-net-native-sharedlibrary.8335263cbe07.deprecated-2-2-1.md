@@ -1,12 +1,12 @@
 ---
 title: "runtime.win10-x86.Microsoft.Net.Native.SharedLibrary is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 2 listed stable versions of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.html"
 image: "/assets/og/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/runtime.win10-x86.Microsoft.Net.Native.SharedLibrary
 ```
 
-NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
+NuGet marks 2 listed stable versions of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native
 | Affected versions | `vers:nuget/>=2.2.1\|<=2.2.3` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1` |
 
 ## Sources
 
-- [runtime.win10-x86.Microsoft.Net.Native.SharedLibrary NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/runtime.win10-x86.microsoft.net.native.sharedlibrary/index.json) (accessed 2026-12-09)
+- [runtime.win10-x86.Microsoft.Net.Native.SharedLibrary NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/runtime.win10-x86.microsoft.net.native.sharedlibrary/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.runtime-win10-x86-microsoft-net-native-sharedlibrary.8335263cbe07.deprecated-2-2-1.html",
       "headline": "runtime.win10-x86.Microsoft.Net.Native.SharedLibrary is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 2 listed stable versions of runtime.win10-x86.Microsoft.Net.Native.SharedLibrary as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

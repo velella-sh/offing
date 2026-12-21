@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "azjezz/psl is abandoned",
-  "summary": "Packagist marks azjezz/psl as abandoned and no longer maintained, and the author suggests using php-standard-library/php-standard-library instead.",
+  "summary": "Packagist marks azjezz/psl as abandoned, and the author suggests using php-standard-library/php-standard-library instead.",
   "replacement": "php-standard-library/php-standard-library",
   "sources": [
     {
       "title": "azjezz/psl official Packagist package metadata",
       "url": "https://packagist.org/packages/azjezz/psl.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4ed1782be917190e181eecf37df96ec42d8802d46bf9b2bb36c6c3368fa48077.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

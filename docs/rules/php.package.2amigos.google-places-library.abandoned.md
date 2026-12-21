@@ -1,12 +1,12 @@
 ---
 title: "2amigos/google-places-library is abandoned — dates, impact, migration"
-description: "Packagist marks 2amigos/google-places-library as abandoned and no longer maintained."
+description: "Packagist marks 2amigos/google-places-library as abandoned."
 layout: doc
 permalink: "/rules/php.package.2amigos.google-places-library.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.2amigos.google-places-library.abandoned.html"
 image: "/assets/og/php.package.2amigos.google-places-library.abandoned.svg"
-review_date: "2026-12-12"
-last_modified_at: "2026-12-12"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/php.package.2amigos.google-places-library.abandoned.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:composer/2amigos/google-places-library
 ```
 
-Packagist marks 2amigos/google-places-library as abandoned and no longer maintained.
+Packagist marks 2amigos/google-places-library as abandoned.
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,14 +33,14 @@ Packagist marks 2amigos/google-places-library as abandoned and no longer maintai
 | Affected versions | `vers:composer/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-12 |
-| Reviewed | 2026-12-12 by ebb-gates@14, drafted by the `php-2` importer |
-| Review due | 2027-03-12 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `php-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `php.package.2amigos.google-places-library.abandoned` |
 
 ## Sources
 
-- [2amigos/google-places-library on Packagist](https://packagist.org/packages/2amigos/google-places-library) (accessed 2026-12-12)
-- [2amigos/google-places-library Composer metadata](https://repo.packagist.org/p2/2amigos/google-places-library.json) (accessed 2026-12-12)
+- [2amigos/google-places-library on Packagist](https://packagist.org/packages/2amigos/google-places-library) (accessed 2026-12-19)
+- [2amigos/google-places-library Composer metadata](https://repo.packagist.org/p2/2amigos/google-places-library.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -50,14 +50,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
-- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
-- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
-- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
-- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
-- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
-- [2amigos/yii2-dosamigos-asset-bundle is abandoned](php.package.2amigos.yii2-dosamigos-asset-bundle.abandoned.html)
+- [Drupal core 8 end of life](php.drupal.end-of-life-8.html)
+- [Drupal core 9 end of life](php.drupal.end-of-life-9.html)
+- [illuminate/auth 8 upstream security support ended](php.framework.laravel.illuminate.auth.8.support.html)
+- [illuminate/broadcasting 8 upstream security support ended](php.framework.laravel.illuminate.broadcasting.8.support.html)
+- [illuminate/bus 8 upstream security support ended](php.framework.laravel.illuminate.bus.8.support.html)
+- [illuminate/cache 8 upstream security support ended](php.framework.laravel.illuminate.cache.8.support.html)
+- [illuminate/collections 8 upstream security support ended](php.framework.laravel.illuminate.collections.8.support.html)
+- [illuminate/config 8 upstream security support ended](php.framework.laravel.illuminate.config.8.support.html)
 
 
 ## Data
@@ -74,9 +74,9 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "url": "https://velella.sh/offing/rules/php.package.2amigos.google-places-library.abandoned.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/php.package.2amigos.google-places-library.abandoned.html",
       "headline": "2amigos/google-places-library is abandoned — dates, impact, migration",
-      "description": "Packagist marks 2amigos/google-places-library as abandoned and no longer maintained.",
+      "description": "Packagist marks 2amigos/google-places-library as abandoned.",
       "inLanguage": "en",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "php",

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "spatie/data-transfer-object is abandoned",
-  "summary": "Packagist marks spatie/data-transfer-object as abandoned and no longer maintained.",
+  "summary": "Packagist marks spatie/data-transfer-object as abandoned.",
   "sources": [
     {
       "title": "spatie/data-transfer-object official Packagist package metadata",
       "url": "https://packagist.org/packages/spatie/data-transfer-object.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/b57c1c73e207980ea0067ca169d42e2ade0967524a9508cc6438d5224d00f708.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

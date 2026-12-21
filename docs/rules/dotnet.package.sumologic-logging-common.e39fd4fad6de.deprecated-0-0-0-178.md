@@ -1,12 +1,12 @@
 ---
 title: "SumoLogic.Logging.Common is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 6 listed stable version(s) of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy)."
+description: "NuGet marks 6 listed stable versions of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.html"
 image: "/assets/og/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/SumoLogic.Logging.Common
 ```
 
-NuGet marks 6 listed stable version(s) of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy).
+NuGet marks 6 listed stable versions of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 6 listed stable version(s) of SumoLogic.Logging.Common as deprecated
 | Affected versions | `vers:nuget/>=0.0.0.178\|<=0.0.0.216` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178` |
 
 ## Sources
 
-- [SumoLogic.Logging.Common NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sumologic.logging.common/index.json) (accessed 2026-12-09)
+- [SumoLogic.Logging.Common NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sumologic.logging.common/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.sumologic-logging-common.e39fd4fad6de.deprecated-0-0-0-178.html",
       "headline": "SumoLogic.Logging.Common is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 6 listed stable version(s) of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy).",
+      "description": "NuGet marks 6 listed stable versions of SumoLogic.Logging.Common as deprecated (reasons: CriticalBugs, Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

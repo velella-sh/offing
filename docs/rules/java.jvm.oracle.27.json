@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.jvm.oracle.27",
+  "ecosystem": "java",
+  "purl": "pkg:generic/oracle-jdk",
+  "affectedVersions": "vers:semver/>=27.0.0|<28.0.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Oracle JDK 27 end of Premier Support",
+  "summary": "Oracle JDK support policy gives March 2027 for end of Premier Support on release line 27.",
+  "deadline": "2027-03-31",
+  "sources": [
+    {
+      "title": "Oracle JDK support policy",
+      "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "archivedAt": "2026-12-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@26"
+  }
+}

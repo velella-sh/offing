@@ -12,14 +12,14 @@
     {
       "title": "osenv official npm registry metadata",
       "url": "https://registry.npmjs.org/osenv",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/501cf82dea584f47006e1bc04f59776a6bea95f398087ad750c29b5a6c564dd4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

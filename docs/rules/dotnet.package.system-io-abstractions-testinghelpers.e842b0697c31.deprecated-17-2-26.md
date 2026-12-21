@@ -1,12 +1,12 @@
 ---
 title: "System.IO.Abstractions.TestingHelpers is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of System.IO.Abstractions.TestingHelpers as deprecated (reasons: Other)."
+description: "NuGet marks 1 listed stable version of System.IO.Abstractions.TestingHelpers as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.html"
 image: "/assets/og/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/System.IO.Abstractions.TestingHelpers
 ```
 
-NuGet marks 1 listed stable version(s) of System.IO.Abstractions.TestingHelpers as deprecated (reasons: Other). The publisher's message: "This version contains a breaking change and will be re-published as v18."
+NuGet marks 1 listed stable version of System.IO.Abstractions.TestingHelpers as deprecated (reason: Other). The publisher's message: "This version contains a breaking change and will be re-published as v18."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of System.IO.Abstractions.TestingHelpers 
 | Affected versions | `vers:nuget/17.2.26` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26` |
 
 ## Sources
 
-- [System.IO.Abstractions.TestingHelpers NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/system.io.abstractions.testinghelpers/page/16.1.13/19.2.63.json) (accessed 2026-12-09)
+- [System.IO.Abstractions.TestingHelpers NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/system.io.abstractions.testinghelpers/page/16.1.13/19.2.63.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.system-io-abstractions-testinghelpers.e842b0697c31.deprecated-17-2-26.html",
       "headline": "System.IO.Abstractions.TestingHelpers is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of System.IO.Abstractions.TestingHelpers as deprecated (reasons: Other).",
+      "description": "NuGet marks 1 listed stable version of System.IO.Abstractions.TestingHelpers as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

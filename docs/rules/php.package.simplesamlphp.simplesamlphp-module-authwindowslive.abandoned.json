@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "simplesamlphp/simplesamlphp-module-authwindowslive is abandoned",
-  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-authwindowslive as abandoned and no longer maintained.",
+  "summary": "Packagist marks simplesamlphp/simplesamlphp-module-authwindowslive as abandoned.",
   "sources": [
     {
       "title": "simplesamlphp/simplesamlphp-module-authwindowslive official Packagist package metadata",
       "url": "https://packagist.org/packages/simplesamlphp/simplesamlphp-module-authwindowslive.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c26bfcadf8a283cbc73c5e2e64863f807e32bddd35c555512285111843afa6fd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

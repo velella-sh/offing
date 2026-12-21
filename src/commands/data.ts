@@ -4,7 +4,7 @@ import process from "node:process";
 
 import { DataUpdateError, updateData } from "@velella/ebb/data-update";
 import type { DataUpdateOptions } from "ebb-legacy/data-update";
-import { getDataStatus, rejectedRegistry } from "../ebb-data.js";
+import { getDataStatus, rejectedLegacyBundle } from "../ebb-data.js";
 
 import { renderDataStatusText, renderDataUpdateText } from "../data-text.js";
 import { isOfflineDataUpdateFailure, offlineDataUpdate } from "../errors.js";
@@ -15,7 +15,8 @@ export async function updatePinnedData(version: string | undefined, options: Omi
   try {
     return await updateData(version === undefined ? options : { ...options, version });
   } catch (error) {
-    if (version === undefined || !(error instanceof DataUpdateError) || !rejectedRegistry(error.message)) throw error;
+    if (version === undefined || !(error instanceof DataUpdateError) || !rejectedLegacyBundle(error.message))
+      throw error;
     const { updateData: updateLegacy, DataUpdateError: legacyUpdateError } = await import("ebb-legacy/data-update");
     try {
       return await updateLegacy({ ...options, version });

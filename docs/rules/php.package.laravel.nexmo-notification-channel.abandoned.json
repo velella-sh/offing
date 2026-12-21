@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laravel/nexmo-notification-channel is abandoned",
-  "summary": "Packagist marks laravel/nexmo-notification-channel as abandoned and no longer maintained, and the author suggests using laravel/vonage-notification-channel instead.",
+  "summary": "Packagist marks laravel/nexmo-notification-channel as abandoned, and the author suggests using laravel/vonage-notification-channel instead.",
   "replacement": "laravel/vonage-notification-channel",
   "sources": [
     {
       "title": "laravel/nexmo-notification-channel official Packagist package metadata",
       "url": "https://packagist.org/packages/laravel/nexmo-notification-channel.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7e89c4315002a5341b6eef387e021350305d920f2dfb4cb26e114e18f1809acc.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

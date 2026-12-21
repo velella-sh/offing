@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "newrelic/monolog-enricher is abandoned",
-  "summary": "Packagist marks newrelic/monolog-enricher as abandoned and no longer maintained.",
+  "summary": "Packagist marks newrelic/monolog-enricher as abandoned.",
   "sources": [
     {
       "title": "newrelic/monolog-enricher official Packagist package metadata",
       "url": "https://packagist.org/packages/newrelic/monolog-enricher.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0ae181c251bd2889efab8610a807bafecf152c788c2970ab7884e3abce798cd0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

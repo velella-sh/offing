@@ -1,12 +1,12 @@
 ---
 title: "NuGet.Protocol is deprecated on NuGet (>=4.3.1|<=4.9.6%2Ba32bce39889f724fbd11cfd1… b05f59fe — dates, impact, migration"
-description: "NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons: Legacy)."
+description: "NuGet marks 7 listed stable versions of NuGet.Protocol as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html"
 image: "/assets/og/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NuGet.Protocol
 ```
 
-NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons: Legacy). The publisher's message: "You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk."
+NuGet marks 7 listed stable versions of NuGet.Protocol as deprecated (reason: Legacy). The publisher's message: "You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons:
 | Affected versions | `vers:nuget/>=4.3.1\|<=4.9.6%2Ba32bce39889f724fbd11cfd12e946f802168b583` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1` |
 
 ## Sources
 
-- [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json) (accessed 2026-12-09)
+- [NuGet.Protocol NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/3.0.0-pre-20150220050114/5.6.0-preview.2.6489.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -77,9 +77,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.nuget-protocol.afd0a9a5d115.deprecated-4-3-1.html",
       "headline": "NuGet.Protocol is deprecated on NuGet (>=4.3.1|\u003c=4.9.6%2Ba32bce39889f724fbd11cfd1… b05f59fe — dates, impact, migration",
-      "description": "NuGet marks 7 listed stable version(s) of NuGet.Protocol as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 7 listed stable versions of NuGet.Protocol as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

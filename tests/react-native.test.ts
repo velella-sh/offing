@@ -131,7 +131,8 @@ test("the rule is authoritative and carries official upgrade guidance", async ()
   assert.ok(rule.sources.some((source) => source.url === RELEASE_SCHEDULE));
   assert.ok(rule.sources.some((source) => source.url === "https://reactnative.dev/docs/upgrading"));
   assert.ok(rule.sources.every((source) => /^https:\/\/\S+$/.test(source.url)));
-  assert.deepEqual(rule["x-npm"], { package: "react-native" });
+  assert.equal(rule["x-npm"], undefined);
+  assert.equal(rule.purl, "pkg:npm/react-native");
   assert.ok(rule.migration && rule.migration.constraints.length >= 1);
   assert.ok(rule.migration!.steps.some((step) => step.id === "apply-template-changes"));
   assert.ok(rule.migration!.verification.some((check) => check.command === "npm ls react-native react"));

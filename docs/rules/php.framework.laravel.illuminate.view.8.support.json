@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.framework.laravel.illuminate.view.8.support",
+  "ecosystem": "php",
+  "purl": "pkg:composer/illuminate/view",
+  "affectedVersions": "vers:composer/>=8.0.0|<9.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "illuminate/view 8 upstream security support ended",
+  "summary": "Laravel 8 upstream security support has ended for this package.",
+  "deadline": "2023-01-24",
+  "sources": [
+    {
+      "title": "Laravel 8 security support table",
+      "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/fdc9dd5ffc2197a9ef43c9874c2522ef7cb3a3a59d189291f8589ee977eb5a1e-41e7d72a9c83209a013bd8ea388113985666695a38a546c109e2f6f7f22ca4e5",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Laravel 8.83.0 Composer manifest",
+      "url": "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d8116585fb283f5a26645061e90534141d1ab16709a386e4ce4f970e8b170c4c-90f39add21f87447adf452de764dcf30c139cbf40415444e894cc28e9862e098",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@28"
+  }
+}

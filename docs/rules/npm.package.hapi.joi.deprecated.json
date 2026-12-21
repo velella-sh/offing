@@ -13,15 +13,15 @@
     {
       "title": "@hapi/joi official npm registry metadata",
       "url": "https://registry.npmjs.org/@hapi%2fjoi",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/0899ea6a6baf0e2d10e6613e2d9d2d129dfea557048655d790c6e93e4676bb76.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laminas/laminas-mime is abandoned",
-  "summary": "Packagist marks laminas/laminas-mime as abandoned and no longer maintained, and the author suggests using symfony/mime instead.",
+  "summary": "Packagist marks laminas/laminas-mime as abandoned, and the author suggests using symfony/mime instead.",
   "replacement": "symfony/mime",
   "sources": [
     {
       "title": "laminas/laminas-mime official Packagist package metadata",
       "url": "https://packagist.org/packages/laminas/laminas-mime.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/268ef322a7fd4b735f2b41fe418d1ec455d5ab78bc16912caeed723d997623ac.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

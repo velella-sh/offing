@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.nixos.end-of-life-24.11",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/nixos",
+  "affectedVersions": "vers:intdot/>=24.11|<24.12",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "NixOS 24.11 end of life",
+  "summary": "The NixOS release announcement says channel 24.11 stops receiving security updates after 2025-06-30.",
+  "deadline": "2025-06-30",
+  "sources": [
+    {
+      "title": "NixOS 25.05 release announcement",
+      "url": "https://nixos.org/blog/announcements/2025/nixos-2505/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/93d56edd02893bc9ddb67bad260c9db90712c29371d9b52666acac1640e1bc9c-8ba118874c10166578e1b82b0940c4bcf02765494b155e3f69ccac39cc4375a7",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

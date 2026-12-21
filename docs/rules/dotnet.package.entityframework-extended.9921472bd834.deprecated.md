@@ -1,12 +1,12 @@
 ---
 title: "EntityFramework.Extended is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 27 listed stable version(s) of EntityFramework.Extended as deprecated (reasons: Legacy)."
+description: "NuGet marks 27 listed stable versions of EntityFramework.Extended as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.entityframework-extended.9921472bd834.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.entityframework-extended.9921472bd834.deprecated.html"
 image: "/assets/og/dotnet.package.entityframework-extended.9921472bd834.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.entityframework-extended.9921472bd834.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/EntityFramework.Extended
 ```
 
-NuGet marks 27 listed stable version(s) of EntityFramework.Extended as deprecated (reasons: Legacy). The publisher's message: "## Entity Framework Plus EF6 Package: https://www.nuget.org/packages/Z.EntityFramework.Plus.EF6/ EF Core Package: https://www.nuget.org/packages/Z.EntityFramework.Plus.EFCore/ ## Entity Framework Extensions EF6 Package: https://www.nuget.org/packages/Z.EntityFramework.Extensions/ EF Core Package: https://www.nuget.org/packages/Z.EntityFramework.Extensions.EFCore/"
+NuGet marks 27 listed stable versions of EntityFramework.Extended as deprecated (reason: Legacy). The publisher's message: "## Entity Framework Plus EF6 Package: https://www.nuget.org/packages/Z.EntityFramework.Plus.EF6/ EF Core Package: https://www.nuget.org/packages/Z.EntityFramework.Plus.EFCore/ ## Entity Framework Extensions EF6 Package: https://www.nuget.org/packages/Z.EntityFramework.Extensions/ EF Core Package: https://www.nuget.org/packages/Z.EntityFramework.Extensions.EFCore/"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 27 listed stable version(s) of EntityFramework.Extended as deprecate
 | Date from the source | The source gives no day |
 | Replacement | Z.EntityFramework.Plus.EF6 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.entityframework-extended.9921472bd834.deprecated` |
 
 ## Sources
 
-- [EntityFramework.Extended NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/entityframework.extended/index.json) (accessed 2026-12-09)
+- [EntityFramework.Extended NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/entityframework.extended/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.entityframework-extended.9921472bd834.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.entityframework-extended.9921472bd834.deprecated.html",
       "headline": "EntityFramework.Extended is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 27 listed stable version(s) of EntityFramework.Extended as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 27 listed stable versions of EntityFramework.Extended as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

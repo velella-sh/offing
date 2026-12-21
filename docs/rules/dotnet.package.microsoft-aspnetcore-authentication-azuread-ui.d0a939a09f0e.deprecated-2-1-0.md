@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.AspNetCore.Authentication.AzureAD.UI is deprecated on NuGet (>=2.1.0|<=2.3.0) — dates, impact, migration"
-description: "NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 4 listed stable versions of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.AspNetCore.Authentication.AzureAD.UI
 ```
 
-NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217. Please move to Microsoft.Identity.Web.UI package instead. For more information on how to migrate, please look at https://learn.microsoft.com/en-us/entra/identity-platform/scenario-web-app-sign-user-app-configuration?tabs=aspnetcore#initialization-code"
+NuGet marks 4 listed stable versions of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217. Please move to Microsoft.Identity.Web.UI package instead. For more information on how to migrate, please look at https://learn.microsoft.com/en-us/entra/identity-platform/scenario-web-app-sign-user-app-configuration?tabs=aspnetcore#initialization-code"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Authentication.Az
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Identity.Web.UI |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.Authentication.AzureAD.UI NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.azuread.ui/page/2.1.0-preview2-final/3.1.30.json) (accessed 2026-12-09)
-- [Microsoft.Identity.Web.UI NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/3.6.1/4.18.0.json) (accessed 2026-12-09)
+- [Microsoft.AspNetCore.Authentication.AzureAD.UI NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.authentication.azuread.ui/page/2.1.0-preview2-final/3.1.30.json) (accessed 2026-12-19)
+- [Microsoft.Identity.Web.UI NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/3.6.1/4.18.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -79,9 +79,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-authentication-azuread-ui.d0a939a09f0e.deprecated-2-1-0.html",
       "headline": "Microsoft.AspNetCore.Authentication.AzureAD.UI is deprecated on NuGet (>=2.1.0|\u003c=2.3.0) — dates, impact, migration",
-      "description": "NuGet marks 4 listed stable version(s) of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 4 listed stable versions of Microsoft.AspNetCore.Authentication.AzureAD.UI as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

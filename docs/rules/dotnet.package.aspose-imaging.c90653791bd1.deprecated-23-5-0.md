@@ -1,12 +1,12 @@
 ---
 title: "Aspose.Imaging is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Aspose.Imaging as deprecated (reasons: Other)."
+description: "NuGet marks 1 listed stable version of Aspose.Imaging as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.html"
 image: "/assets/og/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Aspose.Imaging
 ```
 
-NuGet marks 1 listed stable version(s) of Aspose.Imaging as deprecated (reasons: Other). The publisher's message: "Please use Aspose.Imaging 23.5.1 instead of 23.5.0 as it has correct package dependencies."
+NuGet marks 1 listed stable version of Aspose.Imaging as deprecated (reason: Other). The publisher's message: "Please use Aspose.Imaging 23.5.1 instead of 23.5.0 as it has correct package dependencies."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Aspose.Imaging as deprecated (reasons:
 | Date from the source | The source gives no day |
 | Replacement | Aspose.Imaging |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0` |
 
 ## Sources
 
-- [Aspose.Imaging NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/aspose.imaging/page/20.6.0/24.7.0.json) (accessed 2026-12-09)
+- [Aspose.Imaging NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/aspose.imaging/page/20.6.0/24.7.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.aspose-imaging.c90653791bd1.deprecated-23-5-0.html",
       "headline": "Aspose.Imaging is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Aspose.Imaging as deprecated (reasons: Other).",
+      "description": "NuGet marks 1 listed stable version of Aspose.Imaging as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

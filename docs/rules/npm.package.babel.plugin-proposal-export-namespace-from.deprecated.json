@@ -13,14 +13,14 @@
     {
       "title": "@babel/plugin-proposal-export-namespace-from official npm registry metadata",
       "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-export-namespace-from",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/2e80b4bc22bd4b5cd181aa01b043f2fc48f7b6265a1584c1e55a8bc3bc33223f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

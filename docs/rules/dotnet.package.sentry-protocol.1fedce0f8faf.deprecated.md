@@ -1,12 +1,12 @@
 ---
 title: "Sentry.Protocol is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 15 listed stable version(s) of Sentry.Protocol as deprecated (reasons: Legacy). The publisher's message: \"This package is now redundant."
+description: "NuGet marks 15 listed stable versions of Sentry.Protocol as deprecated (reason: Legacy). The publisher's message: \"This package is now redundant."
 layout: doc
 permalink: "/rules/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.html"
 image: "/assets/og/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Sentry.Protocol
 ```
 
-NuGet marks 15 listed stable version(s) of Sentry.Protocol as deprecated (reasons: Legacy). The publisher's message: "This package is now redundant. The protocol types are part of the Sentry package since version 3.0.0."
+NuGet marks 15 listed stable versions of Sentry.Protocol as deprecated (reason: Legacy). The publisher's message: "This package is now redundant. The protocol types are part of the Sentry package since version 3.0.0."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 15 listed stable version(s) of Sentry.Protocol as deprecated (reason
 | Date from the source | The source gives no day |
 | Replacement | Sentry |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.sentry-protocol.1fedce0f8faf.deprecated` |
 
 ## Sources
 
-- [Sentry.Protocol NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sentry.protocol/index.json) (accessed 2026-12-09)
-- [Sentry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json) (accessed 2026-12-09)
+- [Sentry.Protocol NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sentry.protocol/index.json) (accessed 2026-12-19)
+- [Sentry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.sentry-protocol.1fedce0f8faf.deprecated.html",
       "headline": "Sentry.Protocol is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 15 listed stable version(s) of Sentry.Protocol as deprecated (reasons: Legacy). The publisher's message: \"This package is now redundant.",
+      "description": "NuGet marks 15 listed stable versions of Sentry.Protocol as deprecated (reason: Legacy). The publisher's message: \"This package is now redundant.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

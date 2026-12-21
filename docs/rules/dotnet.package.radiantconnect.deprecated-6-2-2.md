@@ -1,12 +1,12 @@
 ---
 title: "RadiantConnect is deprecated on NuGet (>=6.2.2|<=9.3.0) — dates, impact, migration"
-description: "NuGet marks 10 listed stable version(s) of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy)."
+description: "NuGet marks 10 listed stable versions of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.radiantconnect.deprecated-6-2-2.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.radiantconnect.deprecated-6-2-2.html"
 image: "/assets/og/dotnet.package.radiantconnect.deprecated-6-2-2.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.radiantconnect.deprecated-6-2-2.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/RadiantConnect
 ```
 
-NuGet marks 10 listed stable version(s) of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy). The publisher's message: "Please upgrade to latest version, 9.4.* and below have critical bugs and need major revision"
+NuGet marks 10 listed stable versions of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy). The publisher's message: "Please upgrade to latest version, 9.4.* and below have critical bugs and need major revision"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 10 listed stable version(s) of RadiantConnect as deprecated (reasons
 | Date from the source | The source gives no day |
 | Replacement | RadiantConnect |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.radiantconnect.deprecated-6-2-2` |
 
 ## Sources
 
-- [RadiantConnect NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/radiantconnect/index.json) (accessed 2026-12-09)
+- [RadiantConnect NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/radiantconnect/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -79,9 +79,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.radiantconnect.deprecated-6-2-2.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.radiantconnect.deprecated-6-2-2.html",
       "headline": "RadiantConnect is deprecated on NuGet (>=6.2.2|\u003c=9.3.0) — dates, impact, migration",
-      "description": "NuGet marks 10 listed stable version(s) of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy).",
+      "description": "NuGet marks 10 listed stable versions of RadiantConnect as deprecated (reasons: CriticalBugs, Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

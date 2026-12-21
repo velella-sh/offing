@@ -1,6 +1,6 @@
 ---
 title: "Microsoft.AspNetCore.SignalR.Redis is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 2 listed stable versions of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-signalr-redis.6b31fbe1f21a.deprecated-1-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-signalr-redis.6b31fbe1f21a.deprecated-1-1-0.html"
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.AspNetCore.SignalR.Redis
 ```
 
-NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
+NuGet marks 2 listed stable versions of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,7 +33,7 @@ NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.SignalR.Redis as 
 | Affected versions | `vers:nuget/>=1.1.0\|<=1.1.5` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `dotnet-2` importer |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
 | Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-signalr-redis.6b31fbe1f21a.deprecated-1-1-0` |
 
@@ -73,7 +73,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-signalr-redis.6b31fbe1f21a.deprecated-1-1-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-signalr-redis.6b31fbe1f21a.deprecated-1-1-0.html",
       "headline": "Microsoft.AspNetCore.SignalR.Redis is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 2 listed stable versions of Microsoft.AspNetCore.SignalR.Redis as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
       "dateModified": "2026-12-19",
       "keywords": [

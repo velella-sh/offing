@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "beyondcode/laravel-websockets is abandoned",
-  "summary": "Packagist marks beyondcode/laravel-websockets as abandoned and no longer maintained.",
+  "summary": "Packagist marks beyondcode/laravel-websockets as abandoned.",
   "sources": [
     {
       "title": "beyondcode/laravel-websockets official Packagist package metadata",
       "url": "https://packagist.org/packages/beyondcode/laravel-websockets.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/10201296e328febb3591c5a1b5220111c78eeff091657d0c74e7e0e8c3c4ab24.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

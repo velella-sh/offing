@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "prom-client is deprecated",
   "summary": "prom-client has been replaced by @prometheus-io/client",
+  "replacement": "@prometheus-io/client",
   "sources": [
     {
       "title": "prom-client official npm registry metadata",
       "url": "https://registry.npmjs.org/prom-client",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/42896e4e671b96299b40a331eb413f15e976299339d05f29e28ddc7a625cab33.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

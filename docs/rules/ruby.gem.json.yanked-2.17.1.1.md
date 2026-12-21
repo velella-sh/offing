@@ -67,14 +67,14 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Same ecosystem
 
-- [Rails 7.2 is end-of-life](ruby.gem.rails-7.2.end-of-life.html)
-- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
-- [Rails 8.0 security support ended](ruby.gem.rails-8.0.scheduled-end-of-life.html)
-- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
-- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
-- [Ruby 1.9.3 is end-of-life](ruby.runtime.eol-1.9.3.html)
-- [Ruby 2.0.0 is end-of-life](ruby.runtime.eol-2.0.0.html)
-- [Ruby 2.1 is end-of-life](ruby.runtime.eol-2.1.html)
+- [actioncable 6.0 upstream security support ended](ruby.framework.rails.actioncable.6.0.support.html)
+- [actionmailbox 6.0 upstream security support ended](ruby.framework.rails.actionmailbox.6.0.support.html)
+- [actionmailer 6.0 upstream security support ended](ruby.framework.rails.actionmailer.6.0.support.html)
+- [actionpack 6.0 upstream security support ended](ruby.framework.rails.actionpack.6.0.support.html)
+- [actiontext 6.0 upstream security support ended](ruby.framework.rails.actiontext.6.0.support.html)
+- [actionview 6.0 upstream security support ended](ruby.framework.rails.actionview.6.0.support.html)
+- [activejob 6.0 upstream security support ended](ruby.framework.rails.activejob.6.0.support.html)
+- [activemodel 6.0 upstream security support ended](ruby.framework.rails.activemodel.6.0.support.html)
 
 
 ## Data

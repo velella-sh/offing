@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.IdentityModel.Tokens.Saml is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.IdentityModel.Tokens.Saml as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
+  "summary": "NuGet marks 1 listed stable version of Microsoft.IdentityModel.Tokens.Saml as deprecated (reason: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
   "replacement": "Microsoft.IdentityModel.Tokens.Saml",
   "sources": [
     {
       "title": "Microsoft.IdentityModel.Tokens.Saml NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.tokens.saml/page/6.34.0/8.19.2.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identitymodel.tokens.saml.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

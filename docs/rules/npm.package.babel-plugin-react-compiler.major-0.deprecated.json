@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.0.0-experimental-7779988-20241007|0.0.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "babel-plugin-react-compiler majors 0 are deprecated",
+  "title": "babel-plugin-react-compiler major 0 is deprecated",
   "summary": "This is a bad release: please install from the experimental tag instead",
   "sources": [
     {
       "title": "babel-plugin-react-compiler official npm registry metadata",
       "url": "https://registry.npmjs.org/babel-plugin-react-compiler",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/754432a979645073855dada079be02e090c29c97cb8113ad6fe098140f0ab450.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

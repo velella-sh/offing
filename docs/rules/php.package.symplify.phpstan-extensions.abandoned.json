@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symplify/phpstan-extensions is abandoned",
-  "summary": "Packagist marks symplify/phpstan-extensions as abandoned and no longer maintained, and the author suggests using symplify/phpstan-rules instead.",
+  "summary": "Packagist marks symplify/phpstan-extensions as abandoned, and the author suggests using symplify/phpstan-rules instead.",
   "replacement": "symplify/phpstan-rules",
   "sources": [
     {
       "title": "symplify/phpstan-extensions official Packagist package metadata",
       "url": "https://packagist.org/packages/symplify/phpstan-extensions.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5ca9ffcf166526deb543102e1564c0eadaf3b7d9912978aa0ac71c00bad37fa5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

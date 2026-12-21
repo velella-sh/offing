@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.jvm.temurin.26",
+  "ecosystem": "java",
+  "purl": "pkg:generic/eclipse-temurin",
+  "affectedVersions": "vers:semver/>=26.0.0|<27.0.0-0",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Eclipse Temurin 26 end of availability",
+  "summary": "Eclipse Temurin support policy gives Sep 2026 for end of availability on release line 26.",
+  "deadline": "2026-09-30",
+  "sources": [
+    {
+      "title": "Eclipse Temurin support policy",
+      "url": "https://adoptium.net/support/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+      "archivedAt": "2026-12-18"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@26"
+  }
+}

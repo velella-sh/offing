@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "hoa/compiler is abandoned",
-  "summary": "Packagist marks hoa/compiler as abandoned and no longer maintained.",
+  "summary": "Packagist marks hoa/compiler as abandoned.",
   "sources": [
     {
       "title": "hoa/compiler official Packagist package metadata",
       "url": "https://packagist.org/packages/hoa/compiler.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/f56481395f7305024c53307a19a95b0a88acff2b69d607805347be6bbc3cc09c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

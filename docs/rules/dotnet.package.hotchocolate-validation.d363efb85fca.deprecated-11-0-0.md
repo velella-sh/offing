@@ -1,12 +1,12 @@
 ---
 title: "HotChocolate.Validation is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 22 listed stable version(s) of HotChocolate.Validation as deprecated (reasons: CriticalBugs)."
+description: "NuGet marks 22 listed stable versions of HotChocolate.Validation as deprecated (reason: CriticalBugs)."
 layout: doc
 permalink: "/rules/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.html"
 image: "/assets/og/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/HotChocolate.Validation
 ```
 
-NuGet marks 22 listed stable version(s) of HotChocolate.Validation as deprecated (reasons: CriticalBugs). The publisher's message: "The validation component has a critical bug that can be used for denial of service attacks. We have provided fixes for this issue with 12.22.0 and 13.7.0. Make sure to upgrade to one of these packages or newer."
+NuGet marks 22 listed stable versions of HotChocolate.Validation as deprecated (reason: CriticalBugs). The publisher's message: "The validation component has a critical bug that can be used for denial of service attacks. We have provided fixes for this issue with 12.22.0 and 13.7.0. Make sure to upgrade to one of these packages or newer."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,16 +34,16 @@ NuGet marks 22 listed stable version(s) of HotChocolate.Validation as deprecated
 | Date from the source | The source gives no day |
 | Replacement | HotChocolate.Validation |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0` |
 
 ## Sources
 
-- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.0-preview.135/11.0.6.json) (accessed 2026-12-09)
-- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.7-rc.0/11.1.0-preview.59.json) (accessed 2026-12-09)
-- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.1.0-preview.60/11.2.0-preview.20.json) (accessed 2026-12-09)
-- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.2.0-preview.21/12.0.0-preview.25.json) (accessed 2026-12-09)
+- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.0-preview.135/11.0.6.json) (accessed 2026-12-19)
+- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.0.7-rc.0/11.1.0-preview.59.json) (accessed 2026-12-19)
+- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.1.0-preview.60/11.2.0-preview.20.json) (accessed 2026-12-19)
+- [HotChocolate.Validation NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.validation/page/11.2.0-preview.21/12.0.0-preview.25.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -77,9 +77,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.hotchocolate-validation.d363efb85fca.deprecated-11-0-0.html",
       "headline": "HotChocolate.Validation is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 22 listed stable version(s) of HotChocolate.Validation as deprecated (reasons: CriticalBugs).",
+      "description": "NuGet marks 22 listed stable versions of HotChocolate.Validation as deprecated (reason: CriticalBugs).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

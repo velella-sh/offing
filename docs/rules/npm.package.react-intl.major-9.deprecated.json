@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/9.0.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "react-intl majors 9 are deprecated",
+  "title": "react-intl major 9 is deprecated",
   "summary": "Use v10 instead. Our versioning got out of order. See https://formatjs.github.io/docs/react-intl/upgrade-guide-10.x",
   "sources": [
     {
       "title": "react-intl official npm registry metadata",
       "url": "https://registry.npmjs.org/react-intl",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/fdf897423092e912191e2b0bb0f8fc2ef49025e60a168cdd5232f176ebde98d6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

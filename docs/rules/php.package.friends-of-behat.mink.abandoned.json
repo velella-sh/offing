@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "friends-of-behat/mink is abandoned",
-  "summary": "Packagist marks friends-of-behat/mink as abandoned and no longer maintained, and the author suggests using behat/mink instead.",
+  "summary": "Packagist marks friends-of-behat/mink as abandoned, and the author suggests using behat/mink instead.",
   "replacement": "behat/mink",
   "sources": [
     {
       "title": "friends-of-behat/mink official Packagist package metadata",
       "url": "https://packagist.org/packages/friends-of-behat/mink.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8ade12a833b6efcec9c5d7059e4455d80ccce23699a9be8e8e4f205a5308eedb.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

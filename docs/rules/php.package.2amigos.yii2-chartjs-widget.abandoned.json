@@ -7,26 +7,26 @@
   "event": "deprecated",
   "severity": "high",
   "title": "2amigos/yii2-chartjs-widget is abandoned",
-  "summary": "Packagist marks 2amigos/yii2-chartjs-widget as abandoned and no longer maintained.",
+  "summary": "Packagist marks 2amigos/yii2-chartjs-widget as abandoned.",
   "sources": [
     {
       "title": "2amigos/yii2-chartjs-widget on Packagist",
       "url": "https://packagist.org/packages/2amigos/yii2-chartjs-widget",
-      "accessedAt": "2026-12-12",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/4869fc2f4613140dc89573d2fc231cccf06b4359fb43ef717757fc2b589ea38a",
       "archivedAt": "2026-12-12"
     },
     {
       "title": "2amigos/yii2-chartjs-widget Composer metadata",
       "url": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json",
-      "accessedAt": "2026-12-12",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
       "archivedAt": "2026-12-12"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-12",
-    "reviewedAt": "2026-12-12",
-    "reviewer": "ebb-gates@14"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

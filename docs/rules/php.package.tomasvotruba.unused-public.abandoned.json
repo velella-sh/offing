@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "tomasvotruba/unused-public is abandoned",
-  "summary": "Packagist marks tomasvotruba/unused-public as abandoned and no longer maintained, and the author suggests using shipmonk/dead-code-detector instead.",
+  "summary": "Packagist marks tomasvotruba/unused-public as abandoned, and the author suggests using shipmonk/dead-code-detector instead.",
   "replacement": "shipmonk/dead-code-detector",
   "sources": [
     {
       "title": "tomasvotruba/unused-public official Packagist package metadata",
       "url": "https://packagist.org/packages/tomasvotruba/unused-public.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4901da4f1ac0dfbbd8467c9fe2578ff088396a74d285aa228855a273ee9395d7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

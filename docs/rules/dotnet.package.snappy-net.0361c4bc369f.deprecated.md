@@ -1,12 +1,12 @@
 ---
 title: "Snappy.NET is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Snappy.NET as deprecated (reasons: Legacy). The publisher's message: \"This library is no longer maintained, because I rarely use Windows or C++ these days."
+description: "NuGet marks 1 listed stable version of Snappy.NET as deprecated (reason: Legacy). The publisher's message: \"This library is no longer maintained, because I rarely use Windows or C++ these days."
 layout: doc
 permalink: "/rules/dotnet.package.snappy-net.0361c4bc369f.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.snappy-net.0361c4bc369f.deprecated.html"
 image: "/assets/og/dotnet.package.snappy-net.0361c4bc369f.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.snappy-net.0361c4bc369f.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Snappy.NET
 ```
 
-NuGet marks 1 listed stable version(s) of Snappy.NET as deprecated (reasons: Legacy). The publisher's message: "This library is no longer maintained, because I rarely use Windows or C++ these days. It has not been updated in years. You are welcome to adopt the library if you find it useful."
+NuGet marks 1 listed stable version of Snappy.NET as deprecated (reason: Legacy). The publisher's message: "This library is no longer maintained, because I rarely use Windows or C++ these days. It has not been updated in years. You are welcome to adopt the library if you find it useful."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Snappy.NET as deprecated (reasons: Leg
 | Date from the source | The source gives no day |
 | Replacement | IronSnappy |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.snappy-net.0361c4bc369f.deprecated` |
 
 ## Sources
 
-- [Snappy.NET NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/snappy.net/index.json) (accessed 2026-12-09)
+- [Snappy.NET NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/snappy.net/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.snappy-net.0361c4bc369f.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.snappy-net.0361c4bc369f.deprecated.html",
       "headline": "Snappy.NET is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Snappy.NET as deprecated (reasons: Legacy). The publisher's message: \"This library is no longer maintained, because I rarely use Windows or C++ these days.",
+      "description": "NuGet marks 1 listed stable version of Snappy.NET as deprecated (reason: Legacy). The publisher's message: \"This library is no longer maintained, because I rarely use Windows or C++ these days.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

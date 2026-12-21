@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.0.7|1.0.8|1.0.9|1.0.10|1.0.11|1.0.12|1.0.14|1.0.15|1.0.17|1.0.18-0|1.1.0|1.1.1|1.1.2|1.1.3|1.2.0|1.2.2|1.2.3|1.2.4|1.2.6|1.2.7|1.2.8|1.2.9|1.2.10|1.2.11|1.2.12|1.2.13",
   "event": "deprecated",
   "severity": "medium",
-  "title": "fsevents majors 1 are deprecated",
+  "title": "fsevents major 1 is deprecated",
   "summary": "Upgrade to fsevents v2 to mitigate potential security issues",
   "sources": [
     {
       "title": "fsevents official npm registry metadata",
       "url": "https://registry.npmjs.org/fsevents",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/07b191d9668cc73b6d17cffcd30fce7b0ca3c38446dd44a4ad078fca2916db6c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

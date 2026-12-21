@@ -1,12 +1,12 @@
 ---
 title: "System.Reactive.Providers is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of System.Reactive.Providers as deprecated (reasons: Legacy)."
+description: "NuGet marks 1 listed stable version of System.Reactive.Providers as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.html"
 image: "/assets/og/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/System.Reactive.Providers
 ```
 
-NuGet marks 1 listed stable version(s) of System.Reactive.Providers as deprecated (reasons: Legacy). The publisher's message: "System.Reactive.Providers was once the home of Rx.NET's support for IQueryable&lt;T&gt;. This functionality has been built directly into the main System.Reactive package for many years."
+NuGet marks 1 listed stable version of System.Reactive.Providers as deprecated (reason: Legacy). The publisher's message: "System.Reactive.Providers was once the home of Rx.NET's support for IQueryable&lt;T&gt;. This functionality has been built directly into the main System.Reactive package for many years."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of System.Reactive.Providers as deprecate
 | Affected versions | `vers:nuget/6.1.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0` |
 
 ## Sources
 
-- [System.Reactive.Providers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/system.reactive.providers/index.json) (accessed 2026-12-09)
+- [System.Reactive.Providers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/system.reactive.providers/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.system-reactive-providers.d5a110497816.deprecated-6-1-0.html",
       "headline": "System.Reactive.Providers is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of System.Reactive.Providers as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 1 listed stable version of System.Reactive.Providers as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

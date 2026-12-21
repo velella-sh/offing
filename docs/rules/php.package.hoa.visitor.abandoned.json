@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "hoa/visitor is abandoned",
-  "summary": "Packagist marks hoa/visitor as abandoned and no longer maintained.",
+  "summary": "Packagist marks hoa/visitor as abandoned.",
   "sources": [
     {
       "title": "hoa/visitor official Packagist package metadata",
       "url": "https://packagist.org/packages/hoa/visitor.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/9043def53a44697879c7ad7b86c8bcb7c27a7d79efe8070a1a9bc25ff687156e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

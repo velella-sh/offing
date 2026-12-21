@@ -13,14 +13,14 @@
     {
       "title": "@cloudflare/vitest-pool-workers official npm registry metadata",
       "url": "https://registry.npmjs.org/@cloudflare%2fvitest-pool-workers",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/234a133b44baa434877667c304c6d786cb99b3ca8c36841526e00388916290d9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "jeremeamia/superclosure is abandoned",
-  "summary": "Packagist marks jeremeamia/superclosure as abandoned and no longer maintained, and the author suggests using opis/closure instead.",
+  "summary": "Packagist marks jeremeamia/superclosure as abandoned, and the author suggests using opis/closure instead.",
   "replacement": "opis/closure",
   "sources": [
     {
       "title": "jeremeamia/superclosure official Packagist package metadata",
       "url": "https://packagist.org/packages/jeremeamia/superclosure.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d6b7dd6781044f6ef589e6185dbe6224e31161518f50e2f0bfcb8448c4452b59.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

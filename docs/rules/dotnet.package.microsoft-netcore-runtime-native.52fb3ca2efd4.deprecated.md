@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.NETCore.Runtime.Native is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 2 listed stable versions of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.NETCore.Runtime.Native
 ```
 
-NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
+NuGet marks 2 listed stable versions of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as de
 | Affected versions | `vers:nuget/>=1.0.0\|<=1.0.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated` |
 
 ## Sources
 
-- [Microsoft.NETCore.Runtime.Native NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.runtime.native/index.json) (accessed 2026-12-09)
+- [Microsoft.NETCore.Runtime.Native NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.runtime.native/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-netcore-runtime-native.52fb3ca2efd4.deprecated.html",
       "headline": "Microsoft.NETCore.Runtime.Native is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 2 listed stable versions of Microsoft.NETCore.Runtime.Native as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

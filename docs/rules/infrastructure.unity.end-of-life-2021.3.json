@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.unity.end-of-life-2021.3",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:chocolatey/unity",
+  "affectedVersions": "vers:intdot/>=2021.3|<2021.4",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Unity Editor 2021.3 end of life",
+  "summary": "Standard Unity 2021 LTS coverage ended with the public Unity 6 launch. Unity separately offered an additional year for enterprise customers.",
+  "deadline": "2024-10-17",
+  "sources": [
+    {
+      "title": "Unity 2021 LTS support extension",
+      "url": "https://unity.com/blog/unity-2021-long-term-support-extended",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/2d989fae65dfe95cd314c144c77b36d749c112b53f93eef37f24261b63ede54e-f656a9336aea9e813e6ab8ddb7cc6c1b1fbe92ed6518a54d28884d4eff2dab6d",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Unity 6 release announcement",
+      "url": "https://unity.com/blog/unity-6-features-announcement",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/5a56b596ba80ed3d593ac42b23e9d7883f54dd94676137677b6f7acd143762cf-5332a4a24c672f61d45fda7d659435f9c686870e2149e0f39f79f2ab5e1f1878",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

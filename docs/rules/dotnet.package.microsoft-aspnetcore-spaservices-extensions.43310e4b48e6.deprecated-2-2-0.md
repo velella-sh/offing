@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.AspNetCore.SpaServices.Extensions is deprecated on NuGet (2.2.0) — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other)."
+description: "NuGet marks 1 listed stable version of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.AspNetCore.SpaServices.Extensions
 ```
 
-NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
+NuGet marks 1 listed stable version of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other). The publisher's message: "This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.SpaServices.Exten
 | Affected versions | `vers:nuget/2.2.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.SpaServices.Extensions NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.spaservices.extensions/page/2.0.0-preview1-final/3.1.25.json) (accessed 2026-12-09)
+- [Microsoft.AspNetCore.SpaServices.Extensions NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.spaservices.extensions/page/2.0.0-preview1-final/3.1.25.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -79,9 +79,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-spaservices-extensions.43310e4b48e6.deprecated-2-2-0.html",
       "headline": "Microsoft.AspNetCore.SpaServices.Extensions is deprecated on NuGet (2.2.0) — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other).",
+      "description": "NuGet marks 1 listed stable version of Microsoft.AspNetCore.SpaServices.Extensions as deprecated (reasons: Legacy, Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

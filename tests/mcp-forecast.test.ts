@@ -124,11 +124,31 @@ test("forecast_repository returns the object offing forecast --json prints, vali
     );
     for (const bucket of buckets) assert.equal(bucket.events.length, bucket.affecting);
 
-    assert.deepEqual(
-      forecast,
-      await cliForecast(root, 12, "2026-10-29"),
-      "the MCP tool must print what the CLI prints",
-    );
+    const full = await cliForecast(root, 12, "2026-10-29");
+    const { more, ...rest } = forecast as RepositoryForecast & { more?: MorePointer };
+    if (more) {
+      assert.equal(more.truncated, true);
+      const shown = rest.groups.flatMap(({ events }) => events);
+      assert.deepEqual(
+        more.omitted.find(({ path }) => path === "groups[].events"),
+        { path: "groups[].events", shown: shown.length, total: full.total },
+      );
+      const withoutEvents = (groups: RepositoryForecast["groups"]) => groups.map((group) => ({ ...group, events: [] }));
+      assert.deepEqual(
+        { ...rest, groups: withoutEvents(rest.groups) },
+        { ...full, groups: withoutEvents(full.groups) },
+      );
+      for (const event of shown) {
+        assert.ok(
+          full.groups.some(({ events }) =>
+            events.some(({ date, ruleId }) => date === event.date && ruleId === event.ruleId),
+          ),
+          event.ruleId,
+        );
+      }
+    } else {
+      assert.deepEqual(rest, full, "the MCP tool must print what the CLI prints");
+    }
   } finally {
     await client.close();
   }

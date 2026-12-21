@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "ai-models.aws-bedrock.us-east-2.stability.stable-image-control-structure-v1-0.shutdown",
+  "ecosystem": "ai-models",
+  "purl": "pkg:generic/aws-bedrock/us-east-2/stability.stable-image-control-structure-v1:0",
+  "affectedVersions": "vers:lexicographic/stability.stable-image-control-structure-v1:0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "stability.stable-image-control-structure-v1:0 in us-east-2 shutdown",
+  "summary": "The provider lists a shutdown date for this model ID.",
+  "deadline": "2027-05-09",
+  "sources": [
+    {
+      "title": "Amazon Bedrock model lifecycle (Legacy)",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/e94da6b75e5b2185dd56ac9da333d6b8f8e9beefff5558a075172cbca3c2630a-3e86b3e4cbef09d015f3ddb517d105b0d96d5ffc2fcedc8d575974f63c4fd1ab",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@30"
+  }
+}

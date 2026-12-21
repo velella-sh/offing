@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.jvm.semeru.25",
+  "ecosystem": "java",
+  "purl": "pkg:generic/ibm-semeru-runtime",
+  "affectedVersions": "vers:semver/>=25.0.0|<26.0.0-0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "IBM Semeru Runtimes 25 end of availability",
+  "summary": "IBM Semeru Runtimes support policy gives 30 Sep 2033 for end of availability on release line 25.",
+  "deadline": "2033-09-30",
+  "sources": [
+    {
+      "title": "IBM Semeru Runtimes support policy",
+      "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+      "archivedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@26"
+  }
+}

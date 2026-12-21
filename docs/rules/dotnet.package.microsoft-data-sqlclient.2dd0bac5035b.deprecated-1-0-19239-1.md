@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.Data.SqlClient is deprecated on NuGet (>=1.0.19239.1|<=1.1.4) — dates, impact, migration"
-description: "NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated (reasons: CriticalBugs). The publisher's message: \"An important security issue exists in this version of the package."
+description: "NuGet marks 8 listed stable versions of Microsoft.Data.SqlClient as deprecated (reason: CriticalBugs). The publisher's message: \"An important security issue exists in this version of the package."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html"
 image: "/assets/og/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.Data.SqlClient
 ```
 
-NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated (reasons: CriticalBugs). The publisher's message: "An important security issue exists in this version of the package. It is recommended to update to a newer version. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-0056"
+NuGet marks 8 listed stable versions of Microsoft.Data.SqlClient as deprecated (reason: CriticalBugs). The publisher's message: "An important security issue exists in this version of the package. It is recommended to update to a newer version. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-0056"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Data.SqlClient |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1` |
 
 ## Sources
 
-- [Microsoft.Data.SqlClient NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.data.sqlclient/index.json) (accessed 2026-12-09)
+- [Microsoft.Data.SqlClient NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.data.sqlclient/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -81,9 +81,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-data-sqlclient.2dd0bac5035b.deprecated-1-0-19239-1.html",
       "headline": "Microsoft.Data.SqlClient is deprecated on NuGet (>=1.0.19239.1|\u003c=1.1.4) — dates, impact, migration",
-      "description": "NuGet marks 8 listed stable version(s) of Microsoft.Data.SqlClient as deprecated (reasons: CriticalBugs). The publisher's message: \"An important security issue exists in this version of the package.",
+      "description": "NuGet marks 8 listed stable versions of Microsoft.Data.SqlClient as deprecated (reason: CriticalBugs). The publisher's message: \"An important security issue exists in this version of the package.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

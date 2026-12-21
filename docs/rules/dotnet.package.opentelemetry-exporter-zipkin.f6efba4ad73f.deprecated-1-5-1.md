@@ -1,12 +1,12 @@
 ---
 title: "OpenTelemetry.Exporter.Zipkin is deprecated on NuGet (>=1.5.1|<=1.12.0) — dates, impact, migration"
-description: "NuGet marks 11 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as deprecated (reasons: Legacy)."
+description: "NuGet marks 11 listed stable versions of OpenTelemetry.Exporter.Zipkin as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.html"
 image: "/assets/og/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/OpenTelemetry.Exporter.Zipkin
 ```
 
-NuGet marks 11 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as deprecated (reasons: Legacy). The publisher's message: "You can read more about this under https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/"
+NuGet marks 11 listed stable versions of OpenTelemetry.Exporter.Zipkin as deprecated (reason: Legacy). The publisher's message: "You can read more about this under https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 11 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as depr
 | Date from the source | The source gives no day |
 | Replacement | OpenTelemetry.Exporter.OpenTelemetryProtocol |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1` |
 
 ## Sources
 
-- [OpenTelemetry.Exporter.Zipkin NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.zipkin/index.json) (accessed 2026-12-09)
-- [OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json) (accessed 2026-12-09)
+- [OpenTelemetry.Exporter.Zipkin NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.zipkin/index.json) (accessed 2026-12-19)
+- [OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -81,9 +81,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.opentelemetry-exporter-zipkin.f6efba4ad73f.deprecated-1-5-1.html",
       "headline": "OpenTelemetry.Exporter.Zipkin is deprecated on NuGet (>=1.5.1|\u003c=1.12.0) — dates, impact, migration",
-      "description": "NuGet marks 11 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 11 listed stable versions of OpenTelemetry.Exporter.Zipkin as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

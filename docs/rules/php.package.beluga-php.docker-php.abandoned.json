@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "beluga-php/docker-php is abandoned",
-  "summary": "Packagist marks beluga-php/docker-php as abandoned and no longer maintained.",
+  "summary": "Packagist marks beluga-php/docker-php as abandoned.",
   "sources": [
     {
       "title": "beluga-php/docker-php official Packagist package metadata",
       "url": "https://packagist.org/packages/beluga-php/docker-php.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6e858373ab037acd6bf2c57f3af4f36072bc0018ebc192fc5561c7df16f4802f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

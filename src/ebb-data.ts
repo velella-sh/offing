@@ -25,8 +25,11 @@ export function configureActiveData(options: DataSourceOptions = {}): void {
   configureCurrent(options);
 }
 
-export function rejectedRegistry(message: string): boolean {
-  return /registry\/[a-z-]+\.json is not a valid registry: Invalid registry/.test(message);
+export function rejectedLegacyBundle(message: string): boolean {
+  return (
+    /registry\/[a-z-]+\.json is not a valid registry: Invalid registry/.test(message) ||
+    /Unsupported bundle format "ebb\.data-bundle\.v1"/.test(message)
+  );
 }
 
 function normalizeLegacy(
@@ -39,9 +42,17 @@ function normalizeLegacy(
       try {
         files.set(path, withLegacyProvenance(source.readSync(path)));
       } catch (error) {
-        if (path !== "registry/infrastructure.json" || !(error instanceof bundleError)) throw error;
-        // The infrastructure registry was optional in the historical bundle format.
-        files.set(path, { schemaVersion: "ebb.registry.v2", ecosystem: "infrastructure", rules: [] });
+        const missing =
+          error instanceof bundleError
+            ? /^The data bundle has no registry\/[a-z-]+\.json\.$/.test(error.message)
+            : false;
+        if (!missing || !path.startsWith("registry/") || !path.endsWith(".json")) throw error;
+        // Historical bundles predate ecosystems added since; an absent registry is an empty one.
+        files.set(path, {
+          schemaVersion: "ebb.registry.v2",
+          ecosystem: path.slice("registry/".length, -".json".length),
+          rules: [],
+        });
       }
     }
     return files.get(path);
@@ -76,13 +87,13 @@ export async function getActiveData(): Promise<ActiveData> {
   try {
     current = getCurrent();
   } catch (error) {
-    if (error instanceof DataPinError && rejectedRegistry(error.message)) {
+    if (error instanceof DataPinError && rejectedLegacyBundle(error.message)) {
       const legacy = await legacyData();
       if (legacy) return legacy;
     }
     throw error;
   }
-  if (current.info.source === "bundled" && current.info.warnings.some(rejectedRegistry)) {
+  if (current.info.source === "bundled" && current.info.warnings.some(rejectedLegacyBundle)) {
     const legacy = await legacyData();
     if (legacy?.info.createdAt && legacy.info.createdAt.slice(0, 10) > current.info.reviewedThrough) return legacy;
   }

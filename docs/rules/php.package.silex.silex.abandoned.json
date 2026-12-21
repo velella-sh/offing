@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "silex/silex is abandoned",
-  "summary": "Packagist marks silex/silex as abandoned and no longer maintained, and the author suggests using symfony/flex instead.",
+  "summary": "Packagist marks silex/silex as abandoned, and the author suggests using symfony/flex instead.",
   "replacement": "symfony/flex",
   "sources": [
     {
       "title": "silex/silex official Packagist package metadata",
       "url": "https://packagist.org/packages/silex/silex.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/880cf68015a378ac7a75ba648b6040e5b236cf7978f957ae74ee19e867e0514e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

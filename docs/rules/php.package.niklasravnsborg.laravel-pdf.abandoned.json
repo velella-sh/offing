@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "niklasravnsborg/laravel-pdf is abandoned",
-  "summary": "Packagist marks niklasravnsborg/laravel-pdf as abandoned and no longer maintained.",
+  "summary": "Packagist marks niklasravnsborg/laravel-pdf as abandoned.",
   "sources": [
     {
       "title": "niklasravnsborg/laravel-pdf official Packagist package metadata",
       "url": "https://packagist.org/packages/niklasravnsborg/laravel-pdf.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8e7384048902ba4101f19e50485d5d84a41ef72859aefee9bda39b51d18a6203.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

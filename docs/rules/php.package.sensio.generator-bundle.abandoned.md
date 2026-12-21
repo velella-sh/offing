@@ -1,12 +1,12 @@
 ---
 title: "sensio/generator-bundle is abandoned — dates, impact, migration"
-description: "Packagist marks sensio/generator-bundle as abandoned and no longer maintained, and the author suggests using symfony/maker-bundle instead."
+description: "Packagist marks sensio/generator-bundle as abandoned, and the author suggests using symfony/maker-bundle instead."
 layout: doc
 permalink: "/rules/php.package.sensio.generator-bundle.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.sensio.generator-bundle.abandoned.html"
 image: "/assets/og/php.package.sensio.generator-bundle.abandoned.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/php.package.sensio.generator-bundle.abandoned.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:composer/sensio/generator-bundle
 ```
 
-Packagist marks sensio/generator-bundle as abandoned and no longer maintained, and the author suggests using symfony/maker-bundle instead.
+Packagist marks sensio/generator-bundle as abandoned, and the author suggests using symfony/maker-bundle instead.
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ Packagist marks sensio/generator-bundle as abandoned and no longer maintained, a
 | Date from the source | The source gives no day |
 | Replacement | symfony/maker-bundle |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `php-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `php-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `php.package.sensio.generator-bundle.abandoned` |
 
 ## Sources
 
-- [sensio/generator-bundle official Packagist package metadata](https://packagist.org/packages/sensio/generator-bundle.json) (accessed 2026-12-09)
+- [sensio/generator-bundle official Packagist package metadata](https://packagist.org/packages/sensio/generator-bundle.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -50,14 +50,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
-- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
-- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
-- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
-- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
-- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
-- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
+- [Drupal core 8 end of life](php.drupal.end-of-life-8.html)
+- [Drupal core 9 end of life](php.drupal.end-of-life-9.html)
+- [illuminate/auth 8 upstream security support ended](php.framework.laravel.illuminate.auth.8.support.html)
+- [illuminate/broadcasting 8 upstream security support ended](php.framework.laravel.illuminate.broadcasting.8.support.html)
+- [illuminate/bus 8 upstream security support ended](php.framework.laravel.illuminate.bus.8.support.html)
+- [illuminate/cache 8 upstream security support ended](php.framework.laravel.illuminate.cache.8.support.html)
+- [illuminate/collections 8 upstream security support ended](php.framework.laravel.illuminate.collections.8.support.html)
+- [illuminate/config 8 upstream security support ended](php.framework.laravel.illuminate.config.8.support.html)
 
 
 ## Data
@@ -74,9 +74,9 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "url": "https://velella.sh/offing/rules/php.package.sensio.generator-bundle.abandoned.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/php.package.sensio.generator-bundle.abandoned.html",
       "headline": "sensio/generator-bundle is abandoned — dates, impact, migration",
-      "description": "Packagist marks sensio/generator-bundle as abandoned and no longer maintained, and the author suggests using symfony/maker-bundle instead.",
+      "description": "Packagist marks sensio/generator-bundle as abandoned, and the author suggests using symfony/maker-bundle instead.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "php",

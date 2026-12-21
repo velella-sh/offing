@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/python.package.azure.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/python.package.azure.deprecated.html"
 image: "/assets/og/python.package.azure.deprecated.svg"
-review_date: "2026-12-19"
-last_modified_at: "2026-12-19"
+review_date: "2026-12-21"
+last_modified_at: "2026-12-21"
 json_twin: "/rules/python.package.azure.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ The publisher deprecates the azure metapackage starting with version 5.0.0 and d
 | Affected versions | `vers:pypi/>=5.0.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `pypi-inactive` importer |
-| Review due | 2027-12-19 (365 days after the last review) |
+| Reviewed | 2026-12-21 by ebb-gates@33, drafted by the `pypi-inactive` importer |
+| Review due | 2027-12-21 (365 days after the last review) |
 | Rule ID | `python.package.azure.deprecated` |
 
 ## Sources
 
-- [azure official PyPI package metadata](https://pypi.org/pypi/azure/json) (accessed 2026-12-19)
+- [azure official PyPI package metadata](https://pypi.org/pypi/azure/json) (accessed 2026-12-21)
 
 ## Detected by
 
@@ -75,7 +75,7 @@ This page is generated from [`registry/python.json`](https://github.com/velella-
       "headline": "azure is deprecated on PyPI — dates, impact, migration",
       "description": "The publisher deprecates the azure metapackage starting with version 5.0.0 and directs users to the individual service packages.",
       "inLanguage": "en",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-21",
       "keywords": [
         "deprecated",
         "python",

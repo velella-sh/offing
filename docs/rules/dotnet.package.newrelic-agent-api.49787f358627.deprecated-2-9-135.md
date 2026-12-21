@@ -1,12 +1,12 @@
 ---
 title: "NewRelic.Agent.Api is deprecated on NuGet (>=2.9.135|<=6.25.0) — dates, impact, migration"
-description: "NuGet marks 88 listed stable version(s) of NewRelic.Agent.Api as deprecated (reasons: Legacy)."
+description: "NuGet marks 88 listed stable versions of NewRelic.Agent.Api as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.html"
 image: "/assets/og/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NewRelic.Agent.Api
 ```
 
-NuGet marks 88 listed stable version(s) of NewRelic.Agent.Api as deprecated (reasons: Legacy).
+NuGet marks 88 listed stable versions of NewRelic.Agent.Api as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,14 +33,14 @@ NuGet marks 88 listed stable version(s) of NewRelic.Agent.Api as deprecated (rea
 | Affected versions | `vers:nuget/>=2.9.135\|<=6.25.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135` |
 
 ## Sources
 
-- [NewRelic.Agent.Api NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/2.9.122/6.0.0.json) (accessed 2026-12-09)
-- [NewRelic.Agent.Api NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/6.1.48/8.30.0.json) (accessed 2026-12-09)
+- [NewRelic.Agent.Api NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/2.9.122/6.0.0.json) (accessed 2026-12-19)
+- [NewRelic.Agent.Api NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/newrelic.agent.api/page/6.1.48/8.30.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.newrelic-agent-api.49787f358627.deprecated-2-9-135.html",
       "headline": "NewRelic.Agent.Api is deprecated on NuGet (>=2.9.135|\u003c=6.25.0) — dates, impact, migration",
-      "description": "NuGet marks 88 listed stable version(s) of NewRelic.Agent.Api as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 88 listed stable versions of NewRelic.Agent.Api as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

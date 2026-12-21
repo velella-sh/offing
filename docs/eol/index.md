@@ -22,14 +22,14 @@ These 50 pages answer “Is it end of life?” for products people search for. E
 - [Is Debian end of life?](docker-debian.html) — `pkg:docker/library/debian`, 5 rules
 - [Is Alpine Linux end of life?](docker-alpine.html) — `pkg:docker/library/alpine`, 2 rules
 - [Is Django end of life?](django.html) — `pkg:pypi/django`, 22 rules
-- [Is Rails end of life?](rails.html) — `pkg:gem/rails`, 5 rules
+- [Is Rails end of life?](rails.html) — `pkg:gem/rails`, 6 rules
 - [Is Next.js end of life?](next.html) — `pkg:npm/next`, 4 rules
 - [Is Angular end of life?](npm-angular-core.html) — `pkg:npm/%40angular/core`, 5 rules
 - [Is Terraform end of life?](terraform.html) — `pkg:generic/terraform`, 18 rules
 - [Is Deno end of life?](deno.html) — `pkg:generic/deno`, 6 rules
 - [Is Bun end of life?](bun.html) — `pkg:generic/bun`, 2 rules
 - [Is Elixir end of life?](elixir.html) — `pkg:generic/elixir`, 2 rules
-- [Is Laravel end of life?](composer-laravel-framework.html) — `pkg:composer/laravel/framework`, 5 rules
+- [Is Laravel end of life?](composer-laravel-framework.html) — `pkg:composer/laravel/framework`, 6 rules
 - [Is Spring Boot end of life?](maven-org-springframework-boot-spring-boot.html) — `pkg:maven/org.springframework.boot/spring-boot`, 19 rules
 - [Is PowerShell end of life?](powershell.html) — `pkg:generic/powershell`, 8 rules
 - [Is Azure Kubernetes Service end of life?](azure-kubernetes-service.html) — `pkg:generic/azure-aks`, 8 rules
@@ -56,7 +56,7 @@ These 50 pages answer “Is it end of life?” for products people search for. E
 - [Is Drupal end of life?](docker-drupal.html) — `pkg:docker/library/drupal`, 1 rule
 - [Is Caddy end of life?](docker-caddy.html) — `pkg:docker/library/caddy`, 1 rule
 - [Is Google Play Billing end of life?](maven-com-android-billingclient-billing.html) — `pkg:maven/com.android.billingclient/billing`, 5 rules
-- [Is Cloud SQL for PostgreSQL end of life?](google-cloud-sql-postgresql.html) — `pkg:generic/google-cloud-sql-postgresql`, 4 rules
+- [Is Cloud SQL for PostgreSQL end of life?](google-cloud-sql-postgresql.html) — `pkg:generic/google-cloud-sql-postgresql`, 12 rules
 - [Is ClickHouse end of life?](docker-clickhouse.html) — `pkg:docker/library/clickhouse`, 1 rule
 
 Regenerate this index with `npm run build:answer-pages`.

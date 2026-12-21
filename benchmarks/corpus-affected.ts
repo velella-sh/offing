@@ -72,6 +72,7 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
  * Corpus ecosystems for each file in `registry/`. The Node.js runtime and npm package rules both belong to `node`.
  */
 export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = {
+  "ai-models.json": [],
   "aliases.json": [],
   "android.json": ["android"],
   "ci-images.json": ["ci-images"],

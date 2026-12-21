@@ -1,12 +1,12 @@
 ---
 title: "Sentry is deprecated on NuGet (>=4.0.0|<=4.7.0) — dates, impact, migration"
-description: "NuGet marks 15 listed stable version(s) of Sentry as deprecated (reasons: Other). The publisher's message: \"Please update at least to version 4.8.0 which contains a fix for a memory leak affecting…"
+description: "NuGet marks 15 listed stable versions of Sentry as deprecated (reason: Other). The publisher's message: \"Please update at least to version 4.8.0 which contains a fix for a memory leak affecting…"
 layout: doc
 permalink: "/rules/dotnet.package.sentry.deprecated-4-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sentry.deprecated-4-0-0.html"
 image: "/assets/og/dotnet.package.sentry.deprecated-4-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.sentry.deprecated-4-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Sentry
 ```
 
-NuGet marks 15 listed stable version(s) of Sentry as deprecated (reasons: Other). The publisher's message: "Please update at least to version 4.8.0 which contains a fix for a memory leak affecting tracing"
+NuGet marks 15 listed stable versions of Sentry as deprecated (reason: Other). The publisher's message: "Please update at least to version 4.8.0 which contains a fix for a memory leak affecting tracing"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 15 listed stable version(s) of Sentry as deprecated (reasons: Other)
 | Date from the source | The source gives no day |
 | Replacement | Sentry |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.sentry.deprecated-4-0-0` |
 
 ## Sources
 
-- [Sentry NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/3.27.1/4.12.1-segv1.json) (accessed 2026-12-09)
+- [Sentry NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/3.27.1/4.12.1-segv1.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.sentry.deprecated-4-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.sentry.deprecated-4-0-0.html",
       "headline": "Sentry is deprecated on NuGet (>=4.0.0|\u003c=4.7.0) — dates, impact, migration",
-      "description": "NuGet marks 15 listed stable version(s) of Sentry as deprecated (reasons: Other). The publisher's message: \"Please update at least to version 4.8.0 which contains a fix for a memory leak affecting…",
+      "description": "NuGet marks 15 listed stable versions of Sentry as deprecated (reason: Other). The publisher's message: \"Please update at least to version 4.8.0 which contains a fix for a memory leak affecting…",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

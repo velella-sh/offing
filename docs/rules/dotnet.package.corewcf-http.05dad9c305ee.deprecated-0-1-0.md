@@ -1,12 +1,12 @@
 ---
 title: "CoreWCF.Http is deprecated on NuGet (>=0.1.0|<=1.7.0) — dates, impact, migration"
-description: "NuGet marks 24 listed stable version(s) of CoreWCF.Http as deprecated (reasons: Legacy). The publisher's message: \"CoreWCF 1.7.0 and earlier are no longer supported."
+description: "NuGet marks 24 listed stable versions of CoreWCF.Http as deprecated (reason: Legacy). The publisher's message: \"CoreWCF 1.7.0 and earlier are no longer supported. Please upgrade to the latest version\""
 layout: doc
 permalink: "/rules/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.html"
 image: "/assets/og/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/CoreWCF.Http
 ```
 
-NuGet marks 24 listed stable version(s) of CoreWCF.Http as deprecated (reasons: Legacy). The publisher's message: "CoreWCF 1.7.0 and earlier are no longer supported. Please upgrade to the latest version"
+NuGet marks 24 listed stable versions of CoreWCF.Http as deprecated (reason: Legacy). The publisher's message: "CoreWCF 1.7.0 and earlier are no longer supported. Please upgrade to the latest version"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 24 listed stable version(s) of CoreWCF.Http as deprecated (reasons: 
 | Date from the source | The source gives no day |
 | Replacement | CoreWCF.Http |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0` |
 
 ## Sources
 
-- [CoreWCF.Http NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/corewcf.http/index.json) (accessed 2026-12-13)
+- [CoreWCF.Http NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/corewcf.http/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -79,9 +79,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.corewcf-http.05dad9c305ee.deprecated-0-1-0.html",
       "headline": "CoreWCF.Http is deprecated on NuGet (>=0.1.0|\u003c=1.7.0) — dates, impact, migration",
-      "description": "NuGet marks 24 listed stable version(s) of CoreWCF.Http as deprecated (reasons: Legacy). The publisher's message: \"CoreWCF 1.7.0 and earlier are no longer supported.",
+      "description": "NuGet marks 24 listed stable versions of CoreWCF.Http as deprecated (reason: Legacy). The publisher's message: \"CoreWCF 1.7.0 and earlier are no longer supported. Please upgrade to the latest version\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

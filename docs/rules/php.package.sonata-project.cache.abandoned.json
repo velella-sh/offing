@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "sonata-project/cache is abandoned",
-  "summary": "Packagist marks sonata-project/cache as abandoned and no longer maintained.",
+  "summary": "Packagist marks sonata-project/cache as abandoned.",
   "sources": [
     {
       "title": "sonata-project/cache official Packagist package metadata",
       "url": "https://packagist.org/packages/sonata-project/cache.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/1df335a5d4869756e8f5dccba68290415ccd6b809c92b3f35d456652f92c0dd9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

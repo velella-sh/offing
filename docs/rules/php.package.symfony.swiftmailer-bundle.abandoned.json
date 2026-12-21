@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symfony/swiftmailer-bundle is abandoned",
-  "summary": "Packagist marks symfony/swiftmailer-bundle as abandoned and no longer maintained, and the author suggests using symfony/mailer instead.",
+  "summary": "Packagist marks symfony/swiftmailer-bundle as abandoned, and the author suggests using symfony/mailer instead.",
   "replacement": "symfony/mailer",
   "sources": [
     {
       "title": "symfony/swiftmailer-bundle official Packagist package metadata",
       "url": "https://packagist.org/packages/symfony/swiftmailer-bundle.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/366054c43b271b69b53b53bddb1f8a076da552fde1d51c8e2745c267027c207f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

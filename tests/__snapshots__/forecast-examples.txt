@@ -3,7 +3,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -16,7 +16,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -29,7 +29,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -42,7 +42,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -55,7 +55,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -68,7 +68,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -81,7 +81,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -94,7 +94,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -107,7 +107,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -120,7 +120,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -133,7 +133,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -146,7 +146,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -159,7 +159,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -172,7 +172,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -185,7 +185,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -198,7 +198,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -211,7 +211,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -224,7 +224,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -237,7 +237,7 @@ Weather: storm
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  2 affecting this repository, 4 elsewhere
+  2 affecting this repository, 18 elsewhere
   2026-11-10  .NET 8 is no longer supported [high] (dotnet.runtime.end-of-support-8.0)
     .github/workflows/ci.yml:10
     Dockerfile:2
@@ -255,7 +255,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -268,7 +268,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -281,7 +281,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -294,7 +294,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -313,7 +313,7 @@ Weather: cloudy
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  1 affecting this repository, 4 elsewhere
+  1 affecting this repository, 18 elsewhere
   2026-12-31  PHP 8.2 reaches end of security support on 2026-12-31 [low] (php.runtime.eol-8.2)
     .php-version:1
     .tool-versions:1
@@ -333,7 +333,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -346,7 +346,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   1 affecting this repository, 2 elsewhere
@@ -362,7 +362,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -375,7 +375,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -388,7 +388,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -401,7 +401,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -414,7 +414,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -427,7 +427,7 @@ Weather: storm
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  1 affecting this repository, 4 elsewhere
+  1 affecting this repository, 18 elsewhere
   2026-11-01  Alpine Linux image release line 3.21 is end-of-life [high] (container.alpine.eol-3.21)
     os-images.Dockerfile:8
 
@@ -444,7 +444,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -457,7 +457,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -470,7 +470,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -483,7 +483,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -496,7 +496,7 @@ Weather: storm
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  1 affecting this repository, 4 elsewhere
+  1 affecting this repository, 18 elsewhere
   2026-11-10  .NET 8 is no longer supported [high] (dotnet.runtime.end-of-support-8.0)
     lib/Lib.fsproj:4
 
@@ -511,7 +511,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -524,7 +524,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -537,7 +537,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -550,7 +550,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -563,7 +563,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -576,7 +576,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -589,7 +589,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -602,7 +602,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -615,7 +615,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -628,7 +628,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -641,7 +641,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -654,7 +654,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -667,7 +667,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -680,7 +680,7 @@ Weather: storm
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  1 affecting this repository, 4 elsewhere
+  1 affecting this repository, 18 elsewhere
   2026-11-10  PowerShell 7.4 (LTS) is no longer supported [high] (shell.powershell.end-of-life-7.4)
     .github/workflows/ci.yml:14
 
@@ -695,7 +695,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -708,7 +708,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -721,7 +721,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -734,7 +734,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -747,7 +747,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -760,7 +760,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -773,7 +773,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -786,7 +786,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -799,7 +799,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -812,7 +812,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -825,7 +825,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -838,7 +838,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -851,7 +851,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -864,7 +864,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -877,7 +877,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -890,7 +890,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -903,7 +903,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere
@@ -916,7 +916,7 @@ Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 0-3 months
-  0 affecting this repository, 4 elsewhere
+  0 affecting this repository, 18 elsewhere
 
 3-6 months
   0 affecting this repository, 2 elsewhere

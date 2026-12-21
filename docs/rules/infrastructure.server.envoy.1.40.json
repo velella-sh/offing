@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.server.envoy.1.40",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/envoy",
+  "affectedVersions": "vers:semver/>=1.40.0|<1.41.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Envoy Proxy 1.40 end of life",
+  "summary": "Envoy Proxy release process publishes 2027-10-13 for the end of life of Envoy Proxy 1.40.",
+  "deadline": "2027-10-13",
+  "sources": [
+    {
+      "title": "Envoy Proxy release process",
+      "url": "https://raw.githubusercontent.com/envoyproxy/envoy/main/RELEASES.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/bb03f072d7f8f6365a48b854f07873389b48198f405758d79f1eca590d5ce179-77a3919e615f2738bd46b4f16e5852563d2f724bf96be9376dcc3f7c1aacdcac",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

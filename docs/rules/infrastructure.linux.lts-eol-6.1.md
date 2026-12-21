@@ -57,14 +57,14 @@ No built-in detector reads `infrastructure` declarations yet; the rule is data i
 
 ### Same ecosystem
 
-- [Helm 2 regular bug fixes ended](infrastructure.helm.end-of-active-support-2.html)
-- [Helm 3 regular bug fixes ended](infrastructure.helm.end-of-active-support-3.html)
-- [Helm 2 security support ended](infrastructure.helm.eol-2.html)
-- [Helm 3 security support ends](infrastructure.helm.eol-3.html)
-- [CIP Linux 4.19 SLTS projected end of life](infrastructure.linux-cip.slts-eol-4.19.html)
-- [CIP Linux 4.4 SLTS projected end of life](infrastructure.linux-cip.slts-eol-4.4.html)
-- [CIP Linux 5.10 SLTS projected end of life](infrastructure.linux-cip.slts-eol-5.10.html)
-- [CIP Linux 6.1 SLTS projected end of life](infrastructure.linux-cip.slts-eol-6.1.html)
+- [Chrome Manifest V3 drops chrome.browserAction](browser-extension.chrome.browseraction.html)
+- [Chrome 139 removed Manifest V2 support](browser-extension.chrome.manifest-v2.html)
+- [Microsoft Edge ended consumer support for Manifest V2](browser-extension.edge-consumer.manifest-v2.html)
+- [Microsoft Edge Manifest V3 drops chrome.browserAction](browser-extension.edge.browseraction.html)
+- [Firefox extension.getURL is deprecated](browser-extension.firefox.extension-geturl.html)
+- [Bazel LTS 4 end of life](infrastructure.bazel.end-of-life-4.html)
+- [Bazel LTS 5 end of life](infrastructure.bazel.end-of-life-5.html)
+- [Bazel LTS 6 end of life](infrastructure.bazel.end-of-life-6.html)
 
 
 ## Data

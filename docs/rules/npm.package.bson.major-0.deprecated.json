@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.0.1|0.0.2|0.0.3|0.0.4|0.0.5|0.0.6|0.0.7|0.0.8|0.0.9|0.1.0|0.1.1|0.1.3|0.1.4|0.1.5|0.1.6|0.1.7|0.1.8|0.1.9|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.2.5|0.2.6|0.2.7|0.2.8|0.2.9|0.2.10|0.2.11|0.2.12|0.2.13|0.2.14|0.2.15|0.2.16|0.2.17|0.2.18|0.2.19|0.2.20|0.2.21|0.2.22|0.3.0|0.3.1|0.3.2|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.4.5|0.4.6|0.4.7|0.4.8|0.4.10|0.4.12|0.4.13|0.4.14|0.4.15|0.4.16|0.4.17|0.4.18|0.4.19|0.4.20|0.4.21|0.4.22|0.4.23|0.5.0|0.5.1|0.5.2|0.5.3|0.5.4|0.5.5|0.5.6|0.5.7",
   "event": "deprecated",
   "severity": "medium",
-  "title": "bson majors 0 are deprecated",
+  "title": "bson major 0 is deprecated",
   "summary": "Fixed a critical issue with BSON serialization documented in CVE-2019-2391, see https://bit.ly/2KcpXdo for more details",
   "sources": [
     {
       "title": "bson official npm registry metadata",
       "url": "https://registry.npmjs.org/bson",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/c0ca5f85583d74fe8348b8d3c94111dff38eb977457ad768a601f55e4134abd4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

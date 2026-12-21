@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "zendframework/zend-diactoros is abandoned",
-  "summary": "Packagist marks zendframework/zend-diactoros as abandoned and no longer maintained, and the author suggests using laminas/laminas-diactoros instead.",
+  "summary": "Packagist marks zendframework/zend-diactoros as abandoned, and the author suggests using laminas/laminas-diactoros instead.",
   "replacement": "laminas/laminas-diactoros",
   "sources": [
     {
       "title": "zendframework/zend-diactoros official Packagist package metadata",
       "url": "https://packagist.org/packages/zendframework/zend-diactoros.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/305825e9c6b9e738b936cf465925ec43f6729ab5abf865920757d6f4060415f3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

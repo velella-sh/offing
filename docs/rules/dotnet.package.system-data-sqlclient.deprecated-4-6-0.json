@@ -7,26 +7,26 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "System.Data.SqlClient is deprecated on NuGet",
-  "summary": "NuGet marks 2 listed stable version(s) of System.Data.SqlClient as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "summary": "NuGet marks 2 listed stable versions of System.Data.SqlClient as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
   "sources": [
     {
       "title": "System.Data.SqlClient on NuGet (deprecation metadata)",
       "url": "https://www.nuget.org/packages/System.Data.SqlClient",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/ca2f3db4c83dfc213279060ae44219b765c889cff40ae24a443d43329dde59fe",
       "archivedAt": "2026-12-09"
     },
     {
       "title": "System.Data.SqlClient NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.data.sqlclient/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/28736a4743cd2d61521c294e69b79dc62fe0cbbfd620fc185529f3c07aa233ed",
       "archivedAt": "2026-12-09"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-09",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@7"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

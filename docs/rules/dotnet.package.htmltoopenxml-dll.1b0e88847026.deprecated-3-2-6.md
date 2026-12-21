@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.html"
 image: "/assets/og/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.svg"
-review_date: "2026-12-12"
-last_modified_at: "2026-12-12"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6.json"
 ---
 
@@ -34,13 +34,13 @@ NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package b
 | Date from the source | The source gives no day |
 | Replacement | HtmlToOpenXml |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-12 by ebb-gates@13, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-12 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-2-6` |
 
 ## Sources
 
-- [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json) (accessed 2026-12-12)
+- [HtmlToOpenXml.dll NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -80,7 +80,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "headline": "HtmlToOpenXml.dll is deprecated on NuGet (3.2.6) — dates, impact, migration",
       "description": "NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package build.",
       "inLanguage": "en",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

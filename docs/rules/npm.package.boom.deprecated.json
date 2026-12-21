@@ -13,15 +13,15 @@
     {
       "title": "boom official npm registry metadata",
       "url": "https://registry.npmjs.org/boom",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/8aeb09b9114af9223a631f5baf4e6748bdcdf4e20924c74b6a477e91bae4e71f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

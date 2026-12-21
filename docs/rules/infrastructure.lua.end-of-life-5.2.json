@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.lua.end-of-life-5.2",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/lua",
+  "affectedVersions": "vers:semver/>=5.2.0|<5.3.0-0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Lua 5.2 end of life",
+  "summary": "Lua's version archive explicitly closes the 5.2 line to further releases. It gives no separate retirement date.",
+  "sources": [
+    {
+      "title": "Lua version history",
+      "url": "https://www.lua.org/versions.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

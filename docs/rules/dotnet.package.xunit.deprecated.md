@@ -1,12 +1,12 @@
 ---
 title: "xunit is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy). The publisher's message: \"This package will only be updated for security issues."
+description: "NuGet marks 33 listed stable versions of xunit as deprecated (reason: Legacy). The publisher's message: \"This package will only be updated for security issues."
 layout: doc
 permalink: "/rules/dotnet.package.xunit.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.xunit.deprecated.html"
 image: "/assets/og/dotnet.package.xunit.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.xunit.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/xunit
 ```
 
-NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy). The publisher's message: "This package will only be updated for security issues. All future feature work has moved onto v3. Guide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration"
+NuGet marks 33 listed stable versions of xunit as deprecated (reason: Legacy). The publisher's message: "This package will only be updated for security issues. All future feature work has moved onto v3. Guide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy)
 | Date from the source | The source gives no day |
 | Replacement | xunit.v3 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.xunit.deprecated` |
 
 ## Sources
 
-- [xunit on NuGet (deprecation metadata)](https://www.nuget.org/packages/xunit) (accessed 2026-12-09)
-- [xunit NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json) (accessed 2026-12-09)
+- [xunit on NuGet (deprecation metadata)](https://www.nuget.org/packages/xunit) (accessed 2026-12-19)
+- [xunit NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.xunit.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.xunit.deprecated.html",
       "headline": "xunit is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy). The publisher's message: \"This package will only be updated for security issues.",
+      "description": "NuGet marks 33 listed stable versions of xunit as deprecated (reason: Legacy). The publisher's message: \"This package will only be updated for security issues.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

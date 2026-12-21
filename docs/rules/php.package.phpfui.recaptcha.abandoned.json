@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "phpfui/recaptcha is abandoned",
-  "summary": "Packagist marks phpfui/recaptcha as abandoned and no longer maintained, and the author suggests using google/recaptcha instead.",
+  "summary": "Packagist marks phpfui/recaptcha as abandoned, and the author suggests using google/recaptcha instead.",
   "replacement": "google/recaptcha",
   "sources": [
     {
       "title": "phpfui/recaptcha official Packagist package metadata",
       "url": "https://packagist.org/packages/phpfui/recaptcha.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/ef157b5320b27b884bcd1f9f7c8bd29f3a2aef7005effc6e5bb4647fb2a8764f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

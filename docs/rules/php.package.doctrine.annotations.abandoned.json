@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "doctrine/annotations is abandoned",
-  "summary": "Packagist marks doctrine/annotations as abandoned and no longer maintained.",
+  "summary": "Packagist marks doctrine/annotations as abandoned.",
   "sources": [
     {
       "title": "doctrine/annotations official Packagist package metadata",
       "url": "https://packagist.org/packages/doctrine/annotations.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6e523bce7ff83da4f83138caa46994fbf9a6bdc34b4663cd3028c7a7eab15c9c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

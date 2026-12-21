@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.Extensions.ServiceDiscovery.Abstractions is deprecated on NuGet",
-  "summary": "NuGet marks 11 listed stable version(s) of Microsoft.Extensions.ServiceDiscovery.Abstractions as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained. Please upgrade to the latest version. See our support policy for details: https://aka.ms/dotent/aspire/support\"",
+  "summary": "NuGet marks 11 listed stable versions of Microsoft.Extensions.ServiceDiscovery.Abstractions as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained. Please upgrade to the latest version. See our support policy for details: https://aka.ms/dotent/aspire/support\"",
   "replacement": "Microsoft.Extensions.ServiceDiscovery.Abstractions",
   "sources": [
     {
       "title": "Microsoft.Extensions.ServiceDiscovery.Abstractions NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.servicediscovery.abstractions/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/9db228fe494330e6ba34476dcfe720dd325a3e078b9b30700ecbe71e62777be6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

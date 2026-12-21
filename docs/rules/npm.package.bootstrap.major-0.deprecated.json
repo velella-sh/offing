@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.0.1|0.0.2",
   "event": "deprecated",
   "severity": "medium",
-  "title": "bootstrap majors 0 are deprecated",
+  "title": "bootstrap major 0 is deprecated",
   "summary": "This version of Bootstrap is no longer supported. Please upgrade to the latest version.",
   "sources": [
     {
       "title": "bootstrap official npm registry metadata",
       "url": "https://registry.npmjs.org/bootstrap",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/7f40f49ec445d88d421c94e5f65ee68ba7ad8ae8133a85d361bd2dacc288be7a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

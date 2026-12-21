@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "maximebf/debugbar is abandoned",
-  "summary": "Packagist marks maximebf/debugbar as abandoned and no longer maintained, and the author suggests using php-debugbar/php-debugbar instead.",
+  "summary": "Packagist marks maximebf/debugbar as abandoned, and the author suggests using php-debugbar/php-debugbar instead.",
   "replacement": "php-debugbar/php-debugbar",
   "sources": [
     {
       "title": "maximebf/debugbar official Packagist package metadata",
       "url": "https://packagist.org/packages/maximebf/debugbar.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/040b24656c399208780eda36aeab255d7f233e3f30898f2aae1737476cbe1504.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

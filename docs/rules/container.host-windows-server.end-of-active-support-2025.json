@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-windows-server.end-of-active-support-2025",
+  "ecosystem": "container",
+  "purl": "pkg:generic/windows-server",
+  "affectedVersions": "vers:intdot/2025",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Windows Server 2025 end of Mainstream Support",
+  "summary": "Windows Server 2025 lifecycle gives 2029-11-13 as the end of Mainstream Support date for Windows Server 2025.",
+  "deadline": "2029-11-13",
+  "sources": [
+    {
+      "title": "Windows Server 2025 lifecycle",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/6116fef30321753d2193edfbfc04f0ee87d74ace92ee900b740489c2c5064d5f-90dfaaef3b6b360a58cbefef5a9a34de77e680c94741bf6a5eb570902d7a9f4e",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.1.0|0.1.1|0.1.2|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.2.6|0.2.7|0.2.8|0.2.9|0.2.10|0.2.11|0.2.12|0.2.13|0.2.14|0.2.15|0.2.16|0.2.17|0.2.18|0.2.19|0.2.20|0.2.21|0.2.22|0.2.23|0.2.24|0.2.25|0.2.26|0.2.27|0.2.28|0.2.29|0.2.30|0.2.31|0.2.32|0.2.33|0.3.0|0.3.1|0.3.2|0.3.3|0.3.4|0.3.5|0.3.6|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.4.5|0.4.6|0.4.7|0.4.8|0.4.9|0.5.0|0.5.1|0.5.2|0.5.3|0.6.0|0.6.1|0.6.2",
   "event": "deprecated",
   "severity": "medium",
-  "title": "mailparser majors 0 are deprecated",
+  "title": "mailparser major 0 is deprecated",
   "summary": "Mailparser versions older than v2.3.0 are deprecated",
   "sources": [
     {
       "title": "mailparser official npm registry metadata",
       "url": "https://registry.npmjs.org/mailparser",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/47cfff2cd0e2cd5843fd3463c5ba12a18f831eae0c631b57085a6186c3a2de49.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

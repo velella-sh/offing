@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "snake-case is deprecated",
   "summary": "Use `change-case`",
+  "replacement": "change-case",
   "sources": [
     {
       "title": "snake-case official npm registry metadata",
       "url": "https://registry.npmjs.org/snake-case",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/da6c4f079b931bf25b89790a200bd031bf1318da998df0ea34f573e7f463c2df.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

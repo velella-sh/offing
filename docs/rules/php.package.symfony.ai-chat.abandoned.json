@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symfony/ai-chat is abandoned",
-  "summary": "Packagist marks symfony/ai-chat as abandoned and no longer maintained, and the author suggests using symfony/ai-agent instead.",
+  "summary": "Packagist marks symfony/ai-chat as abandoned, and the author suggests using symfony/ai-agent instead.",
   "replacement": "symfony/ai-agent",
   "sources": [
     {
       "title": "symfony/ai-chat official Packagist package metadata",
       "url": "https://packagist.org/packages/symfony/ai-chat.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/dcc8a570faf33f61f1b8def56227674f82fbc44fdeddda602f58cd119442fa59.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

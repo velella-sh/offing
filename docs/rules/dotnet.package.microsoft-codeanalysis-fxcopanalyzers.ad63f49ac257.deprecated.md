@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.CodeAnalysis.FxCopAnalyzers is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 24 listed stable version(s) of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reasons: Legacy)."
+description: "NuGet marks 24 listed stable versions of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.CodeAnalysis.FxCopAnalyzers
 ```
 
-NuGet marks 24 listed stable version(s) of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reasons: Legacy). The publisher's message: "Read our guide on how to "Migrate from FxCop analyzers to .NET analyzers" at https://docs.microsoft.com/visualstudio/code-quality/migrate-from-fxcop-analyzers-to-net-analyzers?view=vs-2019"
+NuGet marks 24 listed stable versions of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reason: Legacy). The publisher's message: "Read our guide on how to "Migrate from FxCop analyzers to .NET analyzers" at https://docs.microsoft.com/visualstudio/code-quality/migrate-from-fxcop-analyzers-to-net-analyzers?view=vs-2019"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 24 listed stable version(s) of Microsoft.CodeAnalysis.FxCopAnalyzers
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.CodeAnalysis.NetAnalyzers |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated` |
 
 ## Sources
 
-- [Microsoft.CodeAnalysis.FxCopAnalyzers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.codeanalysis.fxcopanalyzers/index.json) (accessed 2026-12-09)
+- [Microsoft.CodeAnalysis.FxCopAnalyzers NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.codeanalysis.fxcopanalyzers/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-codeanalysis-fxcopanalyzers.ad63f49ac257.deprecated.html",
       "headline": "Microsoft.CodeAnalysis.FxCopAnalyzers is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 24 listed stable version(s) of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 24 listed stable versions of Microsoft.CodeAnalysis.FxCopAnalyzers as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

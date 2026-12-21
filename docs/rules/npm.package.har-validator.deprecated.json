@@ -12,15 +12,15 @@
     {
       "title": "har-validator official npm registry metadata",
       "url": "https://registry.npmjs.org/har-validator",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/c085ab8ccd86fa49bc99e891f2014f8c4d5e79e660c502f7149dadf0490153ee.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

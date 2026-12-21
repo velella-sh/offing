@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.1.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "reactflow majors 0 are deprecated",
+  "title": "reactflow major 0 is deprecated",
   "summary": "This is a legacy package in the registry which is not related to React Flow",
   "sources": [
     {
       "title": "reactflow official npm registry metadata",
       "url": "https://registry.npmjs.org/reactflow",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/67be4c9a6fc9b455ceb678e27d835b9106deae23e165ba52b02a157b0253958d.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

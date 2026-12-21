@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "intervention/imagecache is abandoned",
-  "summary": "Packagist marks intervention/imagecache as abandoned and no longer maintained.",
+  "summary": "Packagist marks intervention/imagecache as abandoned.",
   "sources": [
     {
       "title": "intervention/imagecache official Packagist package metadata",
       "url": "https://packagist.org/packages/intervention/imagecache.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/461d618b72cc3ebc0274c8d069d1cb2a4fd615c3cdb8f67c76893bce7e048378.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

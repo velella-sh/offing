@@ -155,7 +155,8 @@ test("every Next.js rule cites the support policy, has an https source, and carr
       rule.sources.every((source) => /^https:\/\/\S+$/.test(source.url)),
       `${rule.id} sources use https`,
     );
-    assert.deepEqual(rule["x-npm"], { package: "next" }, rule.id);
+    assert.equal(rule["x-npm"], undefined, `${rule.id} derives its package from purl`);
+    assert.equal(rule.purl, "pkg:npm/next", rule.id);
     assert.ok(rule.migration && rule.migration.constraints.length >= 1, rule.id);
     assert.ok(rule.migration!.steps.length >= 1, rule.id);
     assert.equal(

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-glue.spark.0.9.end-of-life",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-glue/spark",
+  "affectedVersions": "vers:intdot/>=0.9|<0.10",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "AWS Glue Spark 0.9 reaches end of life",
+  "summary": "AWS Glue Spark lists 2026-04-01 as the end of life for 0.9.",
+  "deadline": "2026-04-01",
+  "sources": [
+    {
+      "title": "AWS Glue Spark calendar, 0.9: end of life",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04.snapshot",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@29"
+  }
+}

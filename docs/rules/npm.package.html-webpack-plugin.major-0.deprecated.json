@@ -12,14 +12,14 @@
     {
       "title": "html-webpack-plugin official npm registry metadata",
       "url": "https://registry.npmjs.org/html-webpack-plugin",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/b42f7f16363d6679b6f18a163be26430c7b93cd2d504c336fb919ad048e0a9f0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

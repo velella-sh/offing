@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "barryvdh/laravel-cors is abandoned",
-  "summary": "Packagist marks barryvdh/laravel-cors as abandoned and no longer maintained.",
+  "summary": "Packagist marks barryvdh/laravel-cors as abandoned.",
   "sources": [
     {
       "title": "barryvdh/laravel-cors official Packagist package metadata",
       "url": "https://packagist.org/packages/barryvdh/laravel-cors.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7b4e923093b6e09eabeb2525da06c887f30465f879b369fb37bc76fc7b3cf9cd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

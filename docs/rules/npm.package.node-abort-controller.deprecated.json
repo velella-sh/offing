@@ -12,14 +12,14 @@
     {
       "title": "node-abort-controller official npm registry metadata",
       "url": "https://registry.npmjs.org/node-abort-controller",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/2198e5c73c3833353a12548f16e064cdc6ff6c9bb70d378757de18ba65d0a56b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

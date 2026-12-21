@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "SQLitePCLRaw.lib.e_sqlite3.android is deprecated on NuGet",
-  "summary": "NuGet marks 36 listed stable version(s) of SQLitePCLRaw.lib.e_sqlite3.android as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 36 listed stable versions of SQLitePCLRaw.lib.e_sqlite3.android as deprecated (reason: Legacy).",
   "replacement": "SourceGear.sqlite3",
   "sources": [
     {
       "title": "SQLitePCLRaw.lib.e_sqlite3.android NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/sqlitepclraw.lib.e_sqlite3.android/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sqlitepclraw.lib.e_sqlite3.android.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

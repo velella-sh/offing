@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.3.26|0.3.27|0.3.28|0.3.29|0.9.1|0.9.2|0.9.3|0.9.4|0.9.5|0.9.6|0.9.7|0.9.8|0.9.9|0.9.10|0.9.11|0.9.12|0.9.13|0.9.14|0.9.15|0.9.16|0.9.17|0.9.18|0.9.19|0.9.20|0.9.21-post|0.9.21|0.9.22|0.150.0|0.151.0|0.151.1|0.152.0|0.162.0|0.170.0|0.171.0|0.180.0|0.191.0|0.192.0|0.1100.0|0.1101.0-alpha|0.1101.0-alpha2|0.1101.0|0.1102.0-alpha1|0.1102.0|0.1110.0|0.1111.0|0.1112.0-alpha1|0.1112.0-alpha2|0.1112.0-alpha3",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@playwright/test majors 0 are deprecated",
+  "title": "@playwright/test major 0 is deprecated",
   "summary": "Please update to the latest version of Playwright to test up-to-date browsers.",
   "sources": [
     {
       "title": "@playwright/test official npm registry metadata",
       "url": "https://registry.npmjs.org/@playwright%2ftest",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/21e0331c760ee4e5980a8084114ed6a743142b1f8f5314da706cdeff2c031205.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

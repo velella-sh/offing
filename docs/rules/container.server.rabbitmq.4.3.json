@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.server.rabbitmq.4.3",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/rabbitmq",
+  "affectedVersions": "vers:semver/4.3-alpine|4.3-management|4.3-management-alpine|4.3|4.3.8-alpine|4.3.8-management|4.3.8-management-alpine|4.3.8",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "rabbitmq official image: RabbitMQ 4.3 end of community support",
+  "summary": "RabbitMQ Release Information publishes 2027-01-31 for the end of community support of RabbitMQ 4.3. The Docker Official Images definition ties these tags to that release line.",
+  "deadline": "2027-01-31",
+  "sources": [
+    {
+      "title": "RabbitMQ Release Information",
+      "url": "https://www.rabbitmq.com/release-information",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Docker Official Images library/rabbitmq",
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

@@ -1,12 +1,12 @@
 ---
 title: "AWSSDK is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legacy). The publisher's message: \"AWS SDK for .NET version 1 and version 2 have reached the end of support."
+description: "NuGet marks 238 listed stable versions of AWSSDK as deprecated (reason: Legacy). The publisher's message: \"AWS SDK for .NET version 1 and version 2 have reached the end of support."
 layout: doc
 permalink: "/rules/dotnet.package.awssdk.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.awssdk.deprecated.html"
 image: "/assets/og/dotnet.package.awssdk.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.awssdk.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/AWSSDK
 ```
 
-NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legacy). The publisher's message: "AWS SDK for .NET version 1 and version 2 have reached the end of support. We will no longer publish any updates to .NET SDK V1 and .NET SDK V2, including critical bugs or security updates. We recommend that you migrate your applications to the latest major version AWS SDK for .NET version 3."
+NuGet marks 238 listed stable versions of AWSSDK as deprecated (reason: Legacy). The publisher's message: "AWS SDK for .NET version 1 and version 2 have reached the end of support. We will no longer publish any updates to .NET SDK V1 and .NET SDK V2, including critical bugs or security updates. We recommend that you migrate your applications to the latest major version AWS SDK for .NET version 3."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,16 +34,16 @@ NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legac
 | Date from the source | The source gives no day |
 | Replacement | AWSSDK.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.awssdk.deprecated` |
 
 ## Sources
 
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.3.4.1/1.5.12.1.json) (accessed 2026-12-09)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.5.13/2.0.0.2-beta.json) (accessed 2026-12-09)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.0.0.3-beta/2.3.8.1.json) (accessed 2026-12-09)
-- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.3.9/2.3.55.2.json) (accessed 2026-12-09)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.3.4.1/1.5.12.1.json) (accessed 2026-12-19)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/1.5.13/2.0.0.2-beta.json) (accessed 2026-12-19)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.0.0.3-beta/2.3.8.1.json) (accessed 2026-12-19)
+- [AWSSDK NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/awssdk/page/2.3.9/2.3.55.2.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -77,9 +77,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.awssdk.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.awssdk.deprecated.html",
       "headline": "AWSSDK is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 238 listed stable version(s) of AWSSDK as deprecated (reasons: Legacy). The publisher's message: \"AWS SDK for .NET version 1 and version 2 have reached the end of support.",
+      "description": "NuGet marks 238 listed stable versions of AWSSDK as deprecated (reason: Legacy). The publisher's message: \"AWS SDK for .NET version 1 and version 2 have reached the end of support.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

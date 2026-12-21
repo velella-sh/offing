@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.aws-rds-postgres.scheduled-end-of-support-14.html"
 canonical_url: "https://velella.sh/offing/rules/database.aws-rds-postgres.scheduled-end-of-support-14.html"
 image: "/assets/og/database.aws-rds-postgres.scheduled-end-of-support-14.svg"
-review_date: "2026-12-19"
-last_modified_at: "2026-12-19"
+review_date: "2026-12-21"
+last_modified_at: "2026-12-21"
 json_twin: "/rules/database.aws-rds-postgres.scheduled-end-of-support-14.json"
 ---
 
@@ -34,14 +34,14 @@ AWS ends standard support for RDS for PostgreSQL 14 on 2027-02-28. RDS Extended 
 | Date from the source | 2027-02-28 |
 | Replacement | PostgreSQL 16 or later |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `aws-rds` importer |
-| Review due | 2027-03-19 (90 days after the last review) |
+| Reviewed | 2026-12-21 by ebb-gates@33, drafted by the `aws-rds` importer |
+| Review due | 2027-03-21 (90 days after the last review) |
 | Rule ID | `database.aws-rds-postgres.scheduled-end-of-support-14` |
 
 ## Sources
 
-- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-19)
-- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-19)
+- [Release calendars for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) (accessed 2026-12-21)
+- [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) (accessed 2026-12-21)
 
 ## Migration
 
@@ -108,7 +108,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "RDS for PostgreSQL 14 reaches end of standard support on 2027-02-28 — dates, impact, migration",
       "description": "AWS ends standard support for RDS for PostgreSQL 14 on 2027-02-28. RDS Extended Support may keep it running for a fee through 2030-02-28. Upgrade to PostgreSQL 16 or later before then.",
       "inLanguage": "en",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-21",
       "keywords": [
         "scheduled-end-of-life",
         "database",

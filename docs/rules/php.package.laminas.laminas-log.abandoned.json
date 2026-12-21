@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laminas/laminas-log is abandoned",
-  "summary": "Packagist marks laminas/laminas-log as abandoned and no longer maintained, and the author suggests using monolog/monolog instead.",
+  "summary": "Packagist marks laminas/laminas-log as abandoned, and the author suggests using monolog/monolog instead.",
   "replacement": "monolog/monolog",
   "sources": [
     {
       "title": "laminas/laminas-log official Packagist package metadata",
       "url": "https://packagist.org/packages/laminas/laminas-log.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/eb8a2bd5ed43e36d973b13a284c50b71040faeb08d4547dca9ecb6bf642ab1f1.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

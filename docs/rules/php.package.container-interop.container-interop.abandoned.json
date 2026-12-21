@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "container-interop/container-interop is abandoned",
-  "summary": "Packagist marks container-interop/container-interop as abandoned and no longer maintained, and the author suggests using psr/container instead.",
+  "summary": "Packagist marks container-interop/container-interop as abandoned, and the author suggests using psr/container instead.",
   "replacement": "psr/container",
   "sources": [
     {
       "title": "container-interop/container-interop official Packagist package metadata",
       "url": "https://packagist.org/packages/container-interop/container-interop.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/f45ae7860287dcb76793d523e37769a543d28f8bf891574d97f3d980e02e0506.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

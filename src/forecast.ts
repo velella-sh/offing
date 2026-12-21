@@ -106,5 +106,5 @@ async function repositoryForecastRules(result: ScanResult): Promise<readonly Reg
   for (const { id } of rules) missing.delete(id);
   if (missing.size === 0) return rules;
   const { rules: containerRules } = validateRegistryV2(await loadDataFile("registry/container.json"));
-  return [...rules, ...containerRules.filter((rule) => missing.has(rule.id) && rule["x-release-line-deadlines"])];
+  return [...rules, ...containerRules.filter((rule) => missing.has(rule.id) && rule.releaseLineDeadlines)];
 }

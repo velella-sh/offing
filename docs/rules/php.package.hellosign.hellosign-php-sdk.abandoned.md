@@ -1,12 +1,12 @@
 ---
 title: "hellosign/hellosign-php-sdk is abandoned — dates, impact, migration"
-description: "Packagist marks hellosign/hellosign-php-sdk as abandoned and no longer maintained."
+description: "Packagist marks hellosign/hellosign-php-sdk as abandoned."
 layout: doc
 permalink: "/rules/php.package.hellosign.hellosign-php-sdk.abandoned.html"
 canonical_url: "https://velella.sh/offing/rules/php.package.hellosign.hellosign-php-sdk.abandoned.html"
 image: "/assets/og/php.package.hellosign.hellosign-php-sdk.abandoned.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/php.package.hellosign.hellosign-php-sdk.abandoned.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:composer/hellosign/hellosign-php-sdk
 ```
 
-Packagist marks hellosign/hellosign-php-sdk as abandoned and no longer maintained.
+Packagist marks hellosign/hellosign-php-sdk as abandoned.
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ Packagist marks hellosign/hellosign-php-sdk as abandoned and no longer maintaine
 | Affected versions | `vers:composer/*` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `php-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `php-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `php.package.hellosign.hellosign-php-sdk.abandoned` |
 
 ## Sources
 
-- [hellosign/hellosign-php-sdk official Packagist package metadata](https://packagist.org/packages/hellosign/hellosign-php-sdk.json) (accessed 2026-12-09)
+- [hellosign/hellosign-php-sdk official Packagist package metadata](https://packagist.org/packages/hellosign/hellosign-php-sdk.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -49,14 +49,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
-- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
-- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
-- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
-- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
-- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
-- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
+- [Drupal core 8 end of life](php.drupal.end-of-life-8.html)
+- [Drupal core 9 end of life](php.drupal.end-of-life-9.html)
+- [illuminate/auth 8 upstream security support ended](php.framework.laravel.illuminate.auth.8.support.html)
+- [illuminate/broadcasting 8 upstream security support ended](php.framework.laravel.illuminate.broadcasting.8.support.html)
+- [illuminate/bus 8 upstream security support ended](php.framework.laravel.illuminate.bus.8.support.html)
+- [illuminate/cache 8 upstream security support ended](php.framework.laravel.illuminate.cache.8.support.html)
+- [illuminate/collections 8 upstream security support ended](php.framework.laravel.illuminate.collections.8.support.html)
+- [illuminate/config 8 upstream security support ended](php.framework.laravel.illuminate.config.8.support.html)
 
 
 ## Data
@@ -73,9 +73,9 @@ This page is generated from [`registry/php.json`](https://github.com/velella-sh/
       "url": "https://velella.sh/offing/rules/php.package.hellosign.hellosign-php-sdk.abandoned.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/php.package.hellosign.hellosign-php-sdk.abandoned.html",
       "headline": "hellosign/hellosign-php-sdk is abandoned — dates, impact, migration",
-      "description": "Packagist marks hellosign/hellosign-php-sdk as abandoned and no longer maintained.",
+      "description": "Packagist marks hellosign/hellosign-php-sdk as abandoned.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "php",

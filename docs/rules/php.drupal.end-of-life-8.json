@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.drupal.end-of-life-8",
+  "ecosystem": "php",
+  "purl": "pkg:composer/drupal/core",
+  "affectedVersions": "vers:composer/>=8.0.0|<9.0.0-0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Drupal core 8 end of life",
+  "summary": "The Drupal core release schedule marks major 8 end-of-life on 2021-11-17.",
+  "deadline": "2021-11-17",
+  "sources": [
+    {
+      "title": "Drupal core release schedule",
+      "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

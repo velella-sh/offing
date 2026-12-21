@@ -150,11 +150,11 @@ test("a rolling version tag is recognized but not judged", async () => {
 
 test("reports a scheduled deadline for Ubuntu and no-data for an uncovered distribution", async () => {
   const supported = await temporaryExport("ubuntu-24.04.txt", 'NAME="Ubuntu"\nID=ubuntu\nVERSION_ID=24.04\n');
-  const unknown = await temporaryExport("fedora-42.txt", 'NAME="Fedora Linux"\nID=fedora\nVERSION_ID=42\n');
+  const unknown = await temporaryExport("gentoo-2.21.txt", 'NAME="Gentoo"\nID=gentoo\nVERSION_ID=2.21\n');
   const report = await runInventory([supported, unknown]);
   const statuses = new Map(report.results.map((result) => [result.item.resource, result.check.status]));
   assert.equal(statuses.get("ubuntu-24.04.txt"), "affected");
-  assert.equal(statuses.get("fedora-42.txt"), "no-data");
+  assert.equal(statuses.get("gentoo-2.21.txt"), "no-data");
 });
 
 test("the command reports an affected bundle, exits 1, and prints each affected host", async () => {

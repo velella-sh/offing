@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "jenssegers/mongodb is abandoned",
-  "summary": "Packagist marks jenssegers/mongodb as abandoned and no longer maintained, and the author suggests using mongodb/laravel-mongodb instead.",
+  "summary": "Packagist marks jenssegers/mongodb as abandoned, and the author suggests using mongodb/laravel-mongodb instead.",
   "replacement": "mongodb/laravel-mongodb",
   "sources": [
     {
       "title": "jenssegers/mongodb official Packagist package metadata",
       "url": "https://packagist.org/packages/jenssegers/mongodb.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/70dc2c8ae58ff14b6d455cba0ee2808abd58d5c3968d226f573b6363c565101e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

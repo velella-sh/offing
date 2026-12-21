@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-neptune.1.0.5.1.end-of-life",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-neptune",
+  "affectedVersions": "vers:intdot/1.0.5.1",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Amazon Neptune 1.0.5.1 reaches end of life",
+  "summary": "Amazon Neptune lists 2023-01-30 as the end of life for 1.0.5.1.",
+  "deadline": "2023-01-30",
+  "sources": [
+    {
+      "title": "Amazon Neptune calendar, 1.0.5.1: end of life",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/a041353d24141595323bc455e8b0bf7f8f085bd0a0af4fe93114cdf9ed3bb019.snapshot",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@29"
+  }
+}

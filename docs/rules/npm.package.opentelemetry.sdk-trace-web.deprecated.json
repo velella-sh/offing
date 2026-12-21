@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "@opentelemetry/sdk-trace-web is deprecated",
   "summary": "Use @opentelemetry/sdk-trace package",
+  "replacement": "@opentelemetry/sdk-trace",
   "sources": [
     {
       "title": "@opentelemetry/sdk-trace-web official npm registry metadata",
       "url": "https://registry.npmjs.org/@opentelemetry%2fsdk-trace-web",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/f13e27b806d3cf07a49ec3fd7e1787a2d4e7277317d0af52112dc72cda4da105.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -95,11 +95,21 @@ test("hints cannot overwrite identity fields they do not own", async () => {
   assert.equal(legacyRule(registry.rules[0]!).severity, "info");
 });
 
-test("fails with the rule name when a v2 rule lacks the hints a detector reads", async () => {
+test("fails with the rule name when a v2 rule lacks the fields a detector reads", async () => {
+  interface HintedRule extends PackageRule {
+    marker: string;
+  }
+  const hinted: RegistryDefinition<HintedRule> = {
+    schemaVersion: "offing.npm-registry.v1",
+    isRule: (value): value is HintedRule =>
+      definition.isRule(value) && typeof (value as Partial<HintedRule>).marker === "string",
+  };
   const registry = await v2();
+  for (const rule of registry.rules) rule["x-npm"] = { marker: "present" };
+  assert.equal(loadRegistryRules(registry, hinted).rules[0]?.marker, "present");
   delete (registry.rules[0] as unknown as Record<string, unknown>)["x-npm"];
   assert.throws(
-    () => loadRegistryRules(registry, definition),
+    () => loadRegistryRules(registry, hinted),
     (error: unknown) => {
       assert.ok(error instanceof RegistryValidationError);
       assert.match(error.message, /Invalid registry rule "npm\.package\.request\.deprecated"/);

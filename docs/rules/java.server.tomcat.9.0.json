@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.server.tomcat.9.0",
+  "ecosystem": "java",
+  "purl": "pkg:maven/org.apache.tomcat/tomcat",
+  "affectedVersions": "vers:maven/>=9.0.0|<9.1.0",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Apache Tomcat 9.0 end of support",
+  "summary": "Apache Tomcat 9.0.x support announcement publishes 2027-03-31 for the end of support of Apache Tomcat 9.0.",
+  "deadline": "2027-03-31",
+  "sources": [
+    {
+      "title": "Apache Tomcat 9.0.x support announcement",
+      "url": "https://tomcat.apache.org/tomcat-9.0.x-eos.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/8296d15efd570286df6a216e4acfb6b93800ae313090c53d7e42042be196ad4b-c0cf1bd15e7cf42231cc8c92124bff5b720d5137c6df32836c1b327f54d556b8",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

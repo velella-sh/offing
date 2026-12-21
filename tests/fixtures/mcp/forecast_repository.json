@@ -18,7 +18,7 @@
         "to": 3,
         "until": "2025-12-01",
         "label": "0-3 months",
-        "total": 11,
+        "total": 13,
         "affecting": 0,
         "events": []
       },
@@ -61,6 +61,15 @@
       {
         "month": "2025-09",
         "events": [
+          {
+            "date": "2025-09-08",
+            "ruleId": "npm.package.aws-sdk.end-of-support-2",
+            "ecosystem": "npm",
+            "title": "AWS SDK for JavaScript v2 end of support",
+            "severity": "high",
+            "source": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+            "findings": []
+          },
           {
             "date": "2025-09-15",
             "ruleId": "python.package.pyinj.archived",
@@ -157,24 +166,10 @@
             "findings": []
           }
         ]
-      },
-      {
-        "month": "2025-11",
-        "events": [
-          {
-            "date": "2025-11-21",
-            "ruleId": "npm.package.angular.core.v18-and-older.end-of-support",
-            "ecosystem": "npm",
-            "title": "@angular/core v18 and older are no longer supported",
-            "severity": "high",
-            "source": "https://github.com/angular/angular/blob/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md",
-            "findings": []
-          }
-        ]
       }
     ],
     "affecting": 1,
-    "total": 26,
+    "total": 28,
     "noData": [],
     "more": {
       "truncated": true,
@@ -182,13 +177,13 @@
       "omitted": [
         {
           "path": "groups",
-          "shown": 3,
+          "shown": 2,
           "total": 9
         },
         {
           "path": "groups[].events",
           "shown": 11,
-          "total": 26
+          "total": 28
         },
         {
           "path": "groups[].events[].findings",
@@ -196,7 +191,7 @@
           "total": 1
         }
       ],
-      "estimatedTokens": 1895
+      "estimatedTokens": 1847
     }
   }
 }

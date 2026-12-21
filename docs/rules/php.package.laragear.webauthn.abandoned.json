@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laragear/webauthn is abandoned",
-  "summary": "Packagist marks laragear/webauthn as abandoned and no longer maintained, and the author suggests using laravel/passkeys instead.",
+  "summary": "Packagist marks laragear/webauthn as abandoned, and the author suggests using laravel/passkeys instead.",
   "replacement": "laravel/passkeys",
   "sources": [
     {
       "title": "laragear/webauthn official Packagist package metadata",
       "url": "https://packagist.org/packages/laragear/webauthn.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/778d8c0c1ed127e2ee138e770330250f003f86760467226862c4e6b973a51efb.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

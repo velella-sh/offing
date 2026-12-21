@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "ruby.gem.paperclip.deprecated",
+  "ecosystem": "ruby",
+  "purl": "pkg:gem/paperclip",
+  "affectedVersions": "vers:gem/*",
+  "event": "deprecated",
+  "severity": "high",
+  "title": "Paperclip is deprecated",
+  "summary": "thoughtbot deprecated the Paperclip gem and accepts pull requests only for its migration guide.",
+  "replacement": "Active Storage for new Rails projects or kt-paperclip for existing projects",
+  "sources": [
+    {
+      "title": "Paperclip deprecation and migration options",
+      "url": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+      "accessedAt": "2026-12-19",
+      "archiveUrl": "https://raw.githubusercontent.com/thoughtbot/paperclip/7b87df19e2766bca5ade1452ffd7b23d6b38301b/README.md",
+      "archivedAt": "2026-12-19"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-19",
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@24"
+  }
+}

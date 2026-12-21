@@ -1,12 +1,12 @@
 ---
 title: "Polly.Extensions.Http is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (reasons: Legacy)."
+description: "NuGet marks 4 listed stable versions of Polly.Extensions.Http as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.html"
 image: "/assets/og/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Polly.Extensions.Http
 ```
 
-NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (reasons: Legacy). The publisher's message: "This package is deprecated in favor of the new Microsoft.Extensions.Http.Resilience package. This new package is built on top of Polly, and it takes full advantage of the new Polly v8 features."
+NuGet marks 4 listed stable versions of Polly.Extensions.Http as deprecated (reason: Legacy). The publisher's message: "This package is deprecated in favor of the new Microsoft.Extensions.Http.Resilience package. This new package is built on top of Polly, and it takes full advantage of the new Polly v8 features."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (r
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Extensions.Http.Resilience |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.polly-extensions-http.a900ecc3353f.deprecated` |
 
 ## Sources
 
-- [Polly.Extensions.Http on NuGet (deprecation metadata)](https://www.nuget.org/packages/Polly.Extensions.Http) (accessed 2026-12-09)
-- [Polly.Extensions.Http NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json) (accessed 2026-12-09)
+- [Polly.Extensions.Http on NuGet (deprecation metadata)](https://www.nuget.org/packages/Polly.Extensions.Http) (accessed 2026-12-19)
+- [Polly.Extensions.Http NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.polly-extensions-http.a900ecc3353f.deprecated.html",
       "headline": "Polly.Extensions.Http is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 4 listed stable versions of Polly.Extensions.Http as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -7,7 +7,7 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.Azure.Common is deprecated on NuGet",
-  "summary": "NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package. Please note, a newer package is available https://www.nuget.org/packages/Azure.Core/, you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/core-readme?view=azure-dotnet.\"",
+  "summary": "NuGet marks 11 listed stable versions of Microsoft.Azure.Common as deprecated (reason: Other). The publisher's message: \"Thank you for the interest in this package. Please note, a newer package is available https://www.nuget.org/packages/Azure.Core/, you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/core-readme?view=azure-dotnet.\"",
   "replacement": "Azure.Core",
   "sources": [
     {
@@ -21,6 +21,6 @@
   "provenance": {
     "observedAt": "2026-12-05",
     "reviewedAt": "2026-12-19",
-    "reviewer": "ebb-gates@20"
+    "reviewer": "ebb-gates@23"
   }
 }

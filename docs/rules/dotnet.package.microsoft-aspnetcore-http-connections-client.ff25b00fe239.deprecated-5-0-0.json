@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.AspNetCore.Http.Connections.Client is deprecated on NuGet",
-  "summary": "NuGet marks 18 listed stable version(s) of Microsoft.AspNetCore.Http.Connections.Client as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "summary": "NuGet marks 18 listed stable versions of Microsoft.AspNetCore.Http.Connections.Client as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
   "sources": [
     {
       "title": "Microsoft.AspNetCore.Http.Connections.Client NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.http.connections.client/page/3.1.28/6.0.22.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5d9d1b2bc2964d24050c6b9acd19c579928089896e7153baab5dc5c51c814b59.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

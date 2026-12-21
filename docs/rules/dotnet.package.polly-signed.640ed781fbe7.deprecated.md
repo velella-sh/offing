@@ -1,12 +1,12 @@
 ---
 title: "Polly-Signed is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 35 listed stable version(s) of Polly-Signed as deprecated (reasons: Legacy). The publisher's message: \"Please use the Polly or Polly.Core package, which are both signed.\""
+description: "NuGet marks 35 listed stable versions of Polly-Signed as deprecated (reason: Legacy). The publisher's message: \"Please use the Polly or Polly.Core package, which are both signed.\""
 layout: doc
 permalink: "/rules/dotnet.package.polly-signed.640ed781fbe7.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.polly-signed.640ed781fbe7.deprecated.html"
 image: "/assets/og/dotnet.package.polly-signed.640ed781fbe7.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.polly-signed.640ed781fbe7.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Polly-Signed
 ```
 
-NuGet marks 35 listed stable version(s) of Polly-Signed as deprecated (reasons: Legacy). The publisher's message: "Please use the Polly or Polly.Core package, which are both signed."
+NuGet marks 35 listed stable versions of Polly-Signed as deprecated (reason: Legacy). The publisher's message: "Please use the Polly or Polly.Core package, which are both signed."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 35 listed stable version(s) of Polly-Signed as deprecated (reasons: 
 | Date from the source | The source gives no day |
 | Replacement | Polly |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.polly-signed.640ed781fbe7.deprecated` |
 
 ## Sources
 
-- [Polly-Signed NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/polly-signed/index.json) (accessed 2026-12-09)
+- [Polly-Signed NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/polly-signed/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.polly-signed.640ed781fbe7.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.polly-signed.640ed781fbe7.deprecated.html",
       "headline": "Polly-Signed is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 35 listed stable version(s) of Polly-Signed as deprecated (reasons: Legacy). The publisher's message: \"Please use the Polly or Polly.Core package, which are both signed.\"",
+      "description": "NuGet marks 35 listed stable versions of Polly-Signed as deprecated (reason: Legacy). The publisher's message: \"Please use the Polly or Polly.Core package, which are both signed.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

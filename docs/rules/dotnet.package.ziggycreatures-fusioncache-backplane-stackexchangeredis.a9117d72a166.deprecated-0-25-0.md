@@ -1,12 +1,12 @@
 ---
 title: "ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reasons: Other). The publisher's message: \"Superseded by v0.26.0, please update.\""
+description: "NuGet marks 1 listed stable version of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reason: Other). The publisher's message: \"Superseded by v0.26.0, please update.\""
 layout: doc
 permalink: "/rules/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.html"
 image: "/assets/og/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis
 ```
 
-NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reasons: Other). The publisher's message: "Superseded by v0.26.0, please update."
+NuGet marks 1 listed stable version of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reason: Other). The publisher's message: "Superseded by v0.26.0, please update."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Backplane.S
 | Date from the source | The source gives no day |
 | Replacement | ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0` |
 
 ## Sources
 
-- [ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ziggycreatures.fusioncache.backplane.stackexchangeredis/index.json) (accessed 2026-12-09)
+- [ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/ziggycreatures.fusioncache.backplane.stackexchangeredis/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0.html",
       "headline": "ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reasons: Other). The publisher's message: \"Superseded by v0.26.0, please update.\"",
+      "description": "NuGet marks 1 listed stable version of ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis as deprecated (reason: Other). The publisher's message: \"Superseded by v0.26.0, please update.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

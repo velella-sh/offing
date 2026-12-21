@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "authy/php is abandoned",
-  "summary": "Packagist marks authy/php as abandoned and no longer maintained, and the author suggests using twilio/sdk instead.",
+  "summary": "Packagist marks authy/php as abandoned, and the author suggests using twilio/sdk instead.",
   "replacement": "twilio/sdk",
   "sources": [
     {
       "title": "authy/php official Packagist package metadata",
       "url": "https://packagist.org/packages/authy/php.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/329bff58079bb7346446dc1811e04e4b07566b8dfc16da7c4262955c648adebc.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

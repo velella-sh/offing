@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "true/punycode is abandoned",
-  "summary": "Packagist marks true/punycode as abandoned and no longer maintained.",
+  "summary": "Packagist marks true/punycode as abandoned.",
   "sources": [
     {
       "title": "true/punycode official Packagist package metadata",
       "url": "https://packagist.org/packages/true/punycode.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/5150b57e27437cc568eb176cbe4cc127bddb37dd2fe006ceef063aacaf0c24bc.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

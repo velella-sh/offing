@@ -7,7 +7,7 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.Azure.CognitiveServices.Vision.ComputerVision is deprecated on NuGet",
-  "summary": "NuGet marks 11 listed stable version(s) of Microsoft.Azure.CognitiveServices.Vision.ComputerVision as deprecated (reasons: Other). The publisher's message: \"Please note, this package is obsolete and will no longer be maintained after 09/25/2028. Microsoft encourages you to upgrade to the replacement package, Azure.AI.Vision.ImageAnalysis, to continue receiving updates. Refer to our deprecation policy (https://aka.ms/azsdk/support-policies) for more details.\"",
+  "summary": "NuGet marks 11 listed stable versions of Microsoft.Azure.CognitiveServices.Vision.ComputerVision as deprecated (reason: Other). The publisher's message: \"Please note, this package is obsolete and will no longer be maintained after 09/25/2028. Microsoft encourages you to upgrade to the replacement package, Azure.AI.Vision.ImageAnalysis, to continue receiving updates. Refer to our deprecation policy (https://aka.ms/azsdk/support-policies) for more details.\"",
   "replacement": "Azure.AI.Vision.ImageAnalysis",
   "sources": [
     {
@@ -21,6 +21,6 @@
   "provenance": {
     "observedAt": "2026-12-05",
     "reviewedAt": "2026-12-19",
-    "reviewer": "ebb-gates@20"
+    "reviewer": "ebb-gates@23"
   }
 }

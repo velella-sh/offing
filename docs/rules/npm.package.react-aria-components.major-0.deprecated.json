@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.0.0|0.0.2|0.0.3|0.0.4",
   "event": "deprecated",
   "severity": "medium",
-  "title": "react-aria-components majors 0 are deprecated",
+  "title": "react-aria-components major 0 is deprecated",
   "summary": "This version is deprecated",
   "sources": [
     {
       "title": "react-aria-components official npm registry metadata",
       "url": "https://registry.npmjs.org/react-aria-components",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/76caac15467c6cbcb0507d4f5441e1096841bf852b4349f47a468f8ba189e499.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

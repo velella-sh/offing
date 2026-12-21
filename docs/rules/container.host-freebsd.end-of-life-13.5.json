@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-freebsd.end-of-life-13.5",
+  "ecosystem": "container",
+  "purl": "pkg:generic/freebsd",
+  "affectedVersions": "vers:semver/13.5.0-RELEASE|13.5.0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "FreeBSD RELEASE 13.5 end of life",
+  "summary": "FreeBSD Security Information gives 2026-04-30 as the end of life date for FreeBSD RELEASE 13.5.",
+  "deadline": "2026-04-30",
+  "sources": [
+    {
+      "title": "FreeBSD Security Information",
+      "url": "https://www.freebsd.org/security/unsupported/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

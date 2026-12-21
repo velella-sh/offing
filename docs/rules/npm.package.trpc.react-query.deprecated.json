@@ -13,14 +13,14 @@
     {
       "title": "@trpc/react-query official npm registry metadata",
       "url": "https://registry.npmjs.org/@trpc%2freact-query",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c5163a0ed52144d9b5b554dcc7e4ec6d89c1389e4b98e66c3002a948e9eced3e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

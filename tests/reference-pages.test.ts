@@ -135,7 +135,7 @@ test("a page links its JSON twin, and the twin is the ebb.rule.v1 document", () 
 test("every published rule twin is a valid ebb.rule.v1 document", async () => {
   const { Ajv2020 } = await import("ajv/dist/2020.js");
   const validate = new Ajv2020({ allErrors: true }).compile(
-    JSON.parse(await readFile(resolve("node_modules/@velella/ebb/schemas/rule.v1.schema.json"), "utf8")) as object,
+    JSON.parse(await readFile(resolve("schemas/rule.v1.schema.json"), "utf8")) as object,
   );
   for (const item of await loadRegistries()) {
     for (const entry of item.rules) {

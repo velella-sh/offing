@@ -13,14 +13,14 @@
     {
       "title": "@octokit/app official npm registry metadata",
       "url": "https://registry.npmjs.org/@octokit%2fapp",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/57da044ec3d324747fe1bdee6c2f212fc57a8e8ed2fbae8dccdefb645cbb201f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

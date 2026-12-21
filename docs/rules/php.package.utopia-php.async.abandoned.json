@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "utopia-php/async is abandoned",
-  "summary": "Packagist marks utopia-php/async as abandoned and no longer maintained.",
+  "summary": "Packagist marks utopia-php/async as abandoned.",
   "sources": [
     {
       "title": "utopia-php/async official Packagist package metadata",
       "url": "https://packagist.org/packages/utopia-php/async.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c36a6e19b6004fa63f9656f9258f7f12e7bbd7809d9ce2b7c83660b73f818371.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

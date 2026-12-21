@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.9.0|0.10.0|0.11.0|0.11.1|0.12.0|0.13.0|0.14.0|0.15.0|0.16.0|0.16.1",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@msgpack/msgpack majors 0 are deprecated",
+  "title": "@msgpack/msgpack major 0 is deprecated",
   "summary": "pre-1.0.0",
   "sources": [
     {
       "title": "@msgpack/msgpack official npm registry metadata",
       "url": "https://registry.npmjs.org/@msgpack%2fmsgpack",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/15e5e4da493a3abcb475912e2d8fd6f7a3c1ac01ceb407756327014ec7ba6700.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

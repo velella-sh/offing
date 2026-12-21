@@ -1,12 +1,12 @@
 ---
 title: "Ckzg.Bindings is deprecated on NuGet (>=2.0.1.1258|<=2.0.1.1332) — dates, impact, migration"
-description: "NuGet marks 14 listed stable version(s) of Ckzg.Bindings as deprecated (reasons: Legacy)."
+description: "NuGet marks 14 listed stable versions of Ckzg.Bindings as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.html"
 image: "/assets/og/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Ckzg.Bindings
 ```
 
-NuGet marks 14 listed stable version(s) of Ckzg.Bindings as deprecated (reasons: Legacy).
+NuGet marks 14 listed stable versions of Ckzg.Bindings as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 14 listed stable version(s) of Ckzg.Bindings as deprecated (reasons:
 | Affected versions | `vers:nuget/>=2.0.1.1258\|<=2.0.1.1332` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258` |
 
 ## Sources
 
-- [Ckzg.Bindings NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/1.0.3.1117/2.1.1.1392.json) (accessed 2026-12-13)
+- [Ckzg.Bindings NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/ckzg.bindings/page/1.0.3.1117/2.1.1.1392.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -77,9 +77,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.ckzg-bindings.a4782a2cd18f.deprecated-2-0-1-1258.html",
       "headline": "Ckzg.Bindings is deprecated on NuGet (>=2.0.1.1258|\u003c=2.0.1.1332) — dates, impact, migration",
-      "description": "NuGet marks 14 listed stable version(s) of Ckzg.Bindings as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 14 listed stable versions of Ckzg.Bindings as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

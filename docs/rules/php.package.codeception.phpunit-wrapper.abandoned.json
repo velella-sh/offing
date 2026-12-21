@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "codeception/phpunit-wrapper is abandoned",
-  "summary": "Packagist marks codeception/phpunit-wrapper as abandoned and no longer maintained.",
+  "summary": "Packagist marks codeception/phpunit-wrapper as abandoned.",
   "sources": [
     {
       "title": "codeception/phpunit-wrapper official Packagist package metadata",
       "url": "https://packagist.org/packages/codeception/phpunit-wrapper.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2aef44e30f05d84b2f033da8330055da922846a930c0a39189906ca004f3467b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

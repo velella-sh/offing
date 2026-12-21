@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Chr.Avro.Binary is deprecated on NuGet",
-  "summary": "NuGet marks 2 listed stable version(s) of Chr.Avro.Binary as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 2 listed stable versions of Chr.Avro.Binary as deprecated (reason: Legacy).",
   "sources": [
     {
       "title": "Chr.Avro.Binary NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/chr.avro.binary/index.json",
-      "accessedAt": "2026-12-13",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/chr.avro.binary.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-13",
-    "reviewer": "ebb-gates@15"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

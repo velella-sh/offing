@@ -1,12 +1,12 @@
 ---
 title: "Braintree is deprecated on NuGet (>=3.0.1|<=3.14.0) — dates, impact, migration"
-description: "NuGet marks 15 listed stable version(s) of Braintree as deprecated (reasons: CriticalBugs)."
+description: "NuGet marks 15 listed stable versions of Braintree as deprecated (reason: CriticalBugs)."
 layout: doc
 permalink: "/rules/dotnet.package.braintree.deprecated-3-0-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.braintree.deprecated-3-0-1.html"
 image: "/assets/og/dotnet.package.braintree.deprecated-3-0-1.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.braintree.deprecated-3-0-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Braintree
 ```
 
-NuGet marks 15 listed stable version(s) of Braintree as deprecated (reasons: CriticalBugs).
+NuGet marks 15 listed stable versions of Braintree as deprecated (reason: CriticalBugs).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,14 +33,14 @@ NuGet marks 15 listed stable version(s) of Braintree as deprecated (reasons: Cri
 | Affected versions | `vers:nuget/>=3.0.1\|<=3.14.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.braintree.deprecated-3-0-1` |
 
 ## Sources
 
-- [Braintree NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/braintree/page/2.15.1/3.1.0.json) (accessed 2026-12-13)
-- [Braintree NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/braintree/page/3.2.1/5.28.0.json) (accessed 2026-12-13)
+- [Braintree NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/braintree/page/2.15.1/3.1.0.json) (accessed 2026-12-19)
+- [Braintree NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/braintree/page/3.2.1/5.28.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.braintree.deprecated-3-0-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.braintree.deprecated-3-0-1.html",
       "headline": "Braintree is deprecated on NuGet (>=3.0.1|\u003c=3.14.0) — dates, impact, migration",
-      "description": "NuGet marks 15 listed stable version(s) of Braintree as deprecated (reasons: CriticalBugs).",
+      "description": "NuGet marks 15 listed stable versions of Braintree as deprecated (reason: CriticalBugs).",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

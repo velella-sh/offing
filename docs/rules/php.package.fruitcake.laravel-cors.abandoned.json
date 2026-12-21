@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "fruitcake/laravel-cors is abandoned",
-  "summary": "Packagist marks fruitcake/laravel-cors as abandoned and no longer maintained.",
+  "summary": "Packagist marks fruitcake/laravel-cors as abandoned.",
   "sources": [
     {
       "title": "fruitcake/laravel-cors official Packagist package metadata",
       "url": "https://packagist.org/packages/fruitcake/laravel-cors.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d052b8364c0c1e020ac82508858abf63bd9c544b64f074f223afb3101545f858.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

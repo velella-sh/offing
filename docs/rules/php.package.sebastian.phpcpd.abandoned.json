@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "sebastian/phpcpd is abandoned",
-  "summary": "Packagist marks sebastian/phpcpd as abandoned and no longer maintained.",
+  "summary": "Packagist marks sebastian/phpcpd as abandoned.",
   "sources": [
     {
       "title": "sebastian/phpcpd official Packagist package metadata",
       "url": "https://packagist.org/packages/sebastian/phpcpd.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/8fa013cd18aa0ff2ab30f747cc3c74304fb8a232743c32328126feb68607279a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

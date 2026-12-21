@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.core-js.major-0.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.core-js.major-0.deprecated.html"
 image: "/assets/og/npm.package.core-js.major-0.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/npm.package.core-js.major-0.deprecated.json"
 ---
 
@@ -33,13 +33,13 @@ core-js@&lt;3.23.3 is no longer maintained and not recommended for usage due to 
 | Affected versions | `vers:npm/0.0.3\|0.0.4\|0.0.5\|0.0.7\|0.0.8\|0.0.9\|0.1.1\|0.1.2\|0.1.3\|0.1.4\|0.1.5\|0.2.0\|0.2.1\|0.2.2\|0.2.3\|0.2.4\|0.2.5\|0.3.0\|0.3.1\|0.3.2\|0.3.3\|0.4.0\|0.4.1\|0.4.2\|0.4.3\|0.4.4\|0.4.5\|0.4.6\|0.4.7\|0.4.8\|0.4.9\|0.4.10\|0.5.0\|0.5.1\|0.5.2\|0.5.3\|0.5.4\|0.6.0\|0.6.1\|0.7.0\|0.7.1\|0.7.2\|0.8.0\|0.8.1\|0.8.2\|0.8.3\|0.8.4\|0.9.0\|0.9.1\|0.9.2\|0.9.3\|0.9.4\|0.9.5\|0.9.6\|0.9.7\|0.9.8\|0.9.9\|0.9.10\|0.9.11\|0.9.12\|0.9.13\|0.9.14\|0.9.15\|0.9.16\|0.9.17\|0.9.18\|1.0.0\|1.0.1\|1.1.0\|1.1.1\|1.1.2\|1.1.3\|1.1.4\|1.2.0\|1.2.1\|1.2.2\|1.2.3\|1.2.4\|1.2.5\|1.2.6\|1.2.7\|2.0.0-alpha\|2.0.0-beta\|2.0.0-beta.2\|2.0.0\|2.0.1\|2.0.2\|2.0.3\|2.1.0\|2.1.1\|2.1.2\|2.1.3\|2.1.4\|2.1.5\|2.2.0\|2.2.1\|2.2.2\|2.3.0\|2.4.0\|2.4.1\|2.5.0\|2.5.1\|2.5.2\|2.5.3\|2.5.4\|2.5.5\|2.5.6\|2.5.7\|2.6.0\|2.6.1\|2.6.2\|2.6.3\|2.6.4\|2.6.5\|2.6.6\|2.6.7\|2.6.8\|2.6.9\|2.6.10\|2.6.11\|2.6.12` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-06 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated-versions` importer |
-| Review due | 2027-12-09 (365 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `npm-deprecated-versions` importer |
+| Review due | 2027-12-19 (365 days after the last review) |
 | Rule ID | `npm.package.core-js.major-0.deprecated` |
 
 ## Sources
 
-- [core-js official npm registry metadata](https://registry.npmjs.org/core-js) (accessed 2026-12-09)
+- [core-js official npm registry metadata](https://registry.npmjs.org/core-js) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -49,14 +49,14 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [abab is deprecated](npm.package.abab.deprecated.html)
-- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
-- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
-- [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
-- [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
-- [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
-- [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
+- [@angular/animations 20 upstream LTS ended](npm.framework.angular.angular.animations.20.support.html)
+- [@angular/common 20 upstream LTS ended](npm.framework.angular.angular.common.20.support.html)
+- [@angular/compiler-cli 20 upstream LTS ended](npm.framework.angular.angular.compiler-cli.20.support.html)
+- [@angular/compiler 20 upstream LTS ended](npm.framework.angular.angular.compiler.20.support.html)
+- [@angular/elements 20 upstream LTS ended](npm.framework.angular.angular.elements.20.support.html)
+- [@angular/forms 20 upstream LTS ended](npm.framework.angular.angular.forms.20.support.html)
+- [@angular/language-service 20 upstream LTS ended](npm.framework.angular.angular.language-service.20.support.html)
+- [@angular/localize 20 upstream LTS ended](npm.framework.angular.angular.localize.20.support.html)
 
 
 ## Data
@@ -75,7 +75,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "core-js majors 0–2 are deprecated — dates, impact, migration",
       "description": "core-js@\u003c3.23.3 is no longer maintained and not recommended for usage due to the number of issues.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "npm",

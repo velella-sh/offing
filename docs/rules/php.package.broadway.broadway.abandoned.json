@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "broadway/broadway is abandoned",
-  "summary": "Packagist marks broadway/broadway as abandoned and no longer maintained.",
+  "summary": "Packagist marks broadway/broadway as abandoned.",
   "sources": [
     {
       "title": "broadway/broadway official Packagist package metadata",
       "url": "https://packagist.org/packages/broadway/broadway.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/185d9dd26549468314287fa26e3fac824eb79c3a657a597284067f5046c37433.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

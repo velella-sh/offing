@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.jvm.gradle.through-7",
+  "ecosystem": "java",
+  "purl": "pkg:github/gradle/gradle",
+  "affectedVersions": "vers:semver/<8.0.0-0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Gradle through 7 end of life",
+  "summary": "Gradle lists this major and earlier releases as end of life for open-source fixes. Subscription coverage has its own policy.",
+  "sources": [
+    {
+      "title": "Gradle support policy",
+      "url": "https://gradle.org/releases/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://web.archive.org/web/20261216205503id_/https://gradle.org/releases/",
+      "archivedAt": "2026-12-16"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@26"
+  }
+}

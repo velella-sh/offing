@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "patchwork/utf8 is abandoned",
-  "summary": "Packagist marks patchwork/utf8 as abandoned and no longer maintained, and the author points to symfony/polyfill-mbstring or symfony/string.",
+  "summary": "Packagist marks patchwork/utf8 as abandoned, and the author points to symfony/polyfill-mbstring or symfony/string.",
   "replacement": "symfony/polyfill-mbstring or symfony/string",
   "sources": [
     {
       "title": "patchwork/utf8 official Packagist package metadata",
       "url": "https://packagist.org/packages/patchwork/utf8.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a04913fb858881926d73987c916b7ecef144c3fdeb5488244159780394e12d0a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

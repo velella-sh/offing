@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.managed.aws-mq.activemq.5.16.standard",
+  "ecosystem": "database",
+  "purl": "pkg:generic/aws-mq/activemq",
+  "affectedVersions": "vers:intdot/>=5.16|<5.17",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Amazon MQ for ActiveMQ 5.16 reaches the end of standard support",
+  "summary": "Amazon MQ for ActiveMQ lists 2024-11-15 as the standard support boundary for 5.16.",
+  "deadline": "2024-11-15",
+  "sources": [
+    {
+      "title": "Amazon MQ for ActiveMQ calendar, 5.16: standard support",
+      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/aa343bf69c9325ec5334c97c6e6248ce4a064efd91f3beef16d7a8d0fb465c2f.snapshot",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@29"
+  }
+}

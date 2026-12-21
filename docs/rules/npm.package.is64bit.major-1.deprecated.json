@@ -6,21 +6,21 @@
   "affectedVersions": "vers:npm/1.0.0|1.0.1|1.0.2",
   "event": "deprecated",
   "severity": "medium",
-  "title": "is64bit majors 1 are deprecated",
+  "title": "is64bit major 1 is deprecated",
   "summary": "Moved to @xan105/is",
   "replacement": "@xan105/is",
   "sources": [
     {
       "title": "is64bit official npm registry metadata",
       "url": "https://registry.npmjs.org/is64bit",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/6916e922a7f5d2c30dea6357def176ac58ac9824a7d102149c94b40f7b3aa653.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

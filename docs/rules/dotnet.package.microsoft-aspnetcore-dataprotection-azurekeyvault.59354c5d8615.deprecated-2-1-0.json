@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.AspNetCore.DataProtection.AzureKeyVault is deprecated on NuGet",
-  "summary": "NuGet marks 3 listed stable version(s) of Microsoft.AspNetCore.DataProtection.AzureKeyVault as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 3 listed stable versions of Microsoft.AspNetCore.DataProtection.AzureKeyVault as deprecated (reason: Legacy).",
   "replacement": "Azure.Extensions.AspNetCore.DataProtection.Keys",
   "sources": [
     {
       "title": "Microsoft.AspNetCore.DataProtection.AzureKeyVault NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.dataprotection.azurekeyvault/index.json",
-      "accessedAt": "2026-12-18",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.dataprotection.azurekeyvault.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-18",
-    "reviewer": "ebb-gates@20"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

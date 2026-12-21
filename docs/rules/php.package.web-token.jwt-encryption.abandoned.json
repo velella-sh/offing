@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "web-token/jwt-encryption is abandoned",
-  "summary": "Packagist marks web-token/jwt-encryption as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "summary": "Packagist marks web-token/jwt-encryption as abandoned, and the author suggests using web-token/jwt-library instead.",
   "replacement": "web-token/jwt-library",
   "sources": [
     {
       "title": "web-token/jwt-encryption official Packagist package metadata",
       "url": "https://packagist.org/packages/web-token/jwt-encryption.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8129c83e0c81ef0d3ac189248b5452646a17f6a5189c5fc7268b5ded6ebb9c5b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

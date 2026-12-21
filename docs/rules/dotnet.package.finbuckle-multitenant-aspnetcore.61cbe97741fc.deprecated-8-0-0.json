@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Finbuckle.MultiTenant.AspNetCore is deprecated on NuGet",
-  "summary": "NuGet marks 51 listed stable version(s) of Finbuckle.MultiTenant.AspNetCore as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 51 listed stable versions of Finbuckle.MultiTenant.AspNetCore as deprecated (reason: Legacy).",
   "sources": [
     {
       "title": "Finbuckle.MultiTenant.AspNetCore NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/finbuckle.multitenant.aspnetcore/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/8c7cacaede495f0a5a6a7eef3cf0088702a5e465adbe07c99cae8a803063232f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

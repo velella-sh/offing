@@ -1,6 +1,6 @@
 ---
 title: "Microsoft.Azure.Common.Dependencies is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as deprecated (reasons: Legacy)."
+description: "NuGet marks 1 listed stable version of Microsoft.Azure.Common.Dependencies as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated.html"
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.Azure.Common.Dependencies
 ```
 
-NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as deprecated (reasons: Legacy).
+NuGet marks 1 listed stable version of Microsoft.Azure.Common.Dependencies as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,7 +33,7 @@ NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as
 | Affected versions | `vers:nuget/1.0.0` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `dotnet-2` importer |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
 | Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated` |
 
@@ -73,7 +73,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common-dependencies.c1e3ad4603e2.deprecated.html",
       "headline": "Microsoft.Azure.Common.Dependencies is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 1 listed stable version of Microsoft.Azure.Common.Dependencies as deprecated (reason: Legacy).",
       "inLanguage": "en",
       "dateModified": "2026-12-19",
       "keywords": [

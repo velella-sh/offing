@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/10.1.0-preview|10.2.0-preview|10.3.0|10.4.0|10.4.1|10.5.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@azure/storage-blob majors 10 are deprecated",
+  "title": "@azure/storage-blob major 10 is deprecated",
   "summary": "This version has been deprecated, please upgrade to the version tagged as latest",
   "sources": [
     {
       "title": "@azure/storage-blob official npm registry metadata",
       "url": "https://registry.npmjs.org/@azure%2fstorage-blob",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/41197bcf594c0c7c92daa049bcb006489b34721bb6afa2b0445f24b029b73c02.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

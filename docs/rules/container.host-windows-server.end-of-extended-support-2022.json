@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-windows-server.end-of-extended-support-2022",
+  "ecosystem": "container",
+  "purl": "pkg:generic/windows-server",
+  "affectedVersions": "vers:intdot/2022",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Windows Server 2022 end of Extended Support",
+  "summary": "Windows Server 2022 lifecycle gives 2031-10-14 as the end of Extended Support date for Windows Server 2022.",
+  "deadline": "2031-10-14",
+  "sources": [
+    {
+      "title": "Windows Server 2022 lifecycle",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/fe6a00710af13fb451df55de0b427eafa5c43a35af12a8bd847319d4cc44344a-6920e59c08ebe4758532e166ef867dc9a13017e3a25429e6a5ead882437a0b95",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

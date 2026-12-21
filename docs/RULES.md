@@ -136,8 +136,7 @@ After the rule is merged in Ebb, Ebb's weekly [source check](https://github.com/
       },
       "usage": [
         { "kind": "import", "language": "javascript", "module": "request" }
-      ],
-      "x-npm": { "package": "request" }
+      ]
     }
   ]
 }
@@ -173,7 +172,7 @@ A second, smaller example lives in [`examples/registry.v2.example.json`](../exam
 | `provenance` | yes | See below. |
 | `migration` | no | Constraints, ordered steps, and verification commands. Used by `offing context`. Step `targets` are `declaration`, `usages`, or `all`; step ids are unique within the rule. |
 | `usage` | no | Imports, calls, configuration keys, and deprecated symbols that show where a repository depends on the component. See [Symbol-level usage](#symbol-level-usage). |
-| `x-<ecosystem>` | no | Matching hints the ecosystem's detector reads, such as `x-npm.package`, `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Detector hints](#detector-hints). |
+| `x-<ecosystem>` | no | Matching hints the ecosystem's detector reads, such as `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Detector hints](#detector-hints). |
 
 ### Symbol-level usage
 
@@ -266,10 +265,7 @@ A complete rule, also in [`examples/registry.v2.symbol.example.json`](../example
           "shape": "call",
           "replacement": "createRoot(container).render(element)"
         }
-      ],
-      "x-npm": {
-        "package": "react-dom"
-      }
+      ]
     }
   ]
 }
@@ -412,12 +408,11 @@ Existing detectors read a few fields that are specific to their ecosystem. In v2
 
 | Registry | Hints |
 |---|---|
-| `npm` | `x-npm.package` |
 | `nodejs` | `x-nodejs.major` for one release line, or `x-nodejs.maximumMajor` for every line up to and including it |
 | `python` | `x-python.kind` (`runtime` with `maximumVersion` such as `"3.9"`, or `package` with `package`) |
-| `github-actions` | `x-github-actions.action` and `x-github-actions.supportedFromMajor` |
+| `github-actions` | `x-github-actions.supportedFromMajor` |
 
-The hints must agree with `purl` and `vers`: `x-npm.package` is the package in `pkg:npm/...`, and `x-github-actions.supportedFromMajor: 5` goes with `vers:semver/<5.0.0`. New detectors should not add hints that `purl` and `vers` can already express.
+The hints must agree with `purl` and `vers`: `x-github-actions.supportedFromMajor: 5` goes with `vers:semver/<5.0.0`. The `npm`, `dart`, and `github-actions` detectors read the package or action from `purl`. New detectors should not add hints that `purl` and `vers` can already express.
 
 ## Drafting rules from sources
 

@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "@opentelemetry/instrumentation-fastify is deprecated",
   "summary": "Deprecated in favor of @fastify/otel, maintained by the Fastify authors.",
+  "replacement": "@fastify/otel",
   "sources": [
     {
       "title": "@opentelemetry/instrumentation-fastify official npm registry metadata",
       "url": "https://registry.npmjs.org/@opentelemetry%2finstrumentation-fastify",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e3aa90e4930e52d533d617eebc1a291a57923289c8c7643a6830af90e65b55ba.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

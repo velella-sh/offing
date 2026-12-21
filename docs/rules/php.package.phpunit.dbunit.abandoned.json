@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "phpunit/dbunit is abandoned",
-  "summary": "Packagist marks phpunit/dbunit as abandoned and no longer maintained.",
+  "summary": "Packagist marks phpunit/dbunit as abandoned.",
   "sources": [
     {
       "title": "phpunit/dbunit official Packagist package metadata",
       "url": "https://packagist.org/packages/phpunit/dbunit.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7b638593f60b5553fbd4c1f308090001c5a257ac9a66a2a4fc0f57451553ecb9.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

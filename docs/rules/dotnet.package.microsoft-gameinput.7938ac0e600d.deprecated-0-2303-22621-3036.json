@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.GameInput is deprecated on NuGet",
-  "summary": "NuGet marks 3 listed stable version(s) of Microsoft.GameInput as deprecated (reasons: CriticalBugs). The publisher's message: \"This version of GameInput has critical bugs. Please update to version 1+.\"",
+  "summary": "NuGet marks 3 listed stable versions of Microsoft.GameInput as deprecated (reason: CriticalBugs). The publisher's message: \"This version of GameInput has critical bugs. Please update to version 1+.\"",
   "replacement": "Microsoft.GameInput",
   "sources": [
     {
       "title": "Microsoft.GameInput NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.gameinput/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/b2a99201251bd4c82dfa613077ee09a8c45c74169491a926cf6ea1db658933dd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

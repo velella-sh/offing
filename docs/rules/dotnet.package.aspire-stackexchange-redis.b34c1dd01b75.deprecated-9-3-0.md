@@ -1,12 +1,12 @@
 ---
 title: "Aspire.StackExchange.Redis is deprecated on NuGet (>=9.3.0|<=13.0.1) — dates, impact, migration"
-description: "NuGet marks 10 listed stable version(s) of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained."
+description: "NuGet marks 10 listed stable versions of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained."
 layout: doc
 permalink: "/rules/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.html"
 image: "/assets/og/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Aspire.StackExchange.Redis
 ```
 
-NuGet marks 10 listed stable version(s) of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: "This version is out of support and is no longer maintained. Please upgrade to the latest version. See our support policy for details: https://aka.ms/dotnet/aspire/support"
+NuGet marks 10 listed stable versions of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: "This version is out of support and is no longer maintained. Please upgrade to the latest version. See our support policy for details: https://aka.ms/dotnet/aspire/support"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 10 listed stable version(s) of Aspire.StackExchange.Redis as depreca
 | Date from the source | The source gives no day |
 | Replacement | Aspire.StackExchange.Redis |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0` |
 
 ## Sources
 
-- [Aspire.StackExchange.Redis NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspire.stackexchange.redis/index.json) (accessed 2026-12-09)
+- [Aspire.StackExchange.Redis NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/aspire.stackexchange.redis/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.aspire-stackexchange-redis.b34c1dd01b75.deprecated-9-3-0.html",
       "headline": "Aspire.StackExchange.Redis is deprecated on NuGet (>=9.3.0|\u003c=13.0.1) — dates, impact, migration",
-      "description": "NuGet marks 10 listed stable version(s) of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained.",
+      "description": "NuGet marks 10 listed stable versions of Aspire.StackExchange.Redis as deprecated (reasons: Legacy, Other). The publisher's message: \"This version is out of support and is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

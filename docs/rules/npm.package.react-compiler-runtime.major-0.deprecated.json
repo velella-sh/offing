@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.0.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "react-compiler-runtime majors 0 are deprecated",
+  "title": "react-compiler-runtime major 0 is deprecated",
   "summary": "This is a bad release: please install from the experimental tag instead",
   "sources": [
     {
       "title": "react-compiler-runtime official npm registry metadata",
       "url": "https://registry.npmjs.org/react-compiler-runtime",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/32847a367425ed9001844ef3815c52c05d0b8e0d6481d8a0d2ab48ff88fcf0b4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

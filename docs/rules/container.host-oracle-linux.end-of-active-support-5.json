@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.host-oracle-linux.end-of-active-support-5",
+  "ecosystem": "container",
+  "purl": "pkg:generic/oracle-linux",
+  "affectedVersions": "vers:semver/>=5.0.0|<6.0.0",
+  "event": "end-of-support",
+  "severity": "low",
+  "title": "Oracle Linux 5 end of Premier Support",
+  "summary": "Oracle Lifetime Support Policy gives 2017-06 as the end of Premier Support date for Oracle Linux 5.",
+  "deadline": "2017-06-30",
+  "sources": [
+    {
+      "title": "Oracle Lifetime Support Policy",
+      "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@27"
+  }
+}

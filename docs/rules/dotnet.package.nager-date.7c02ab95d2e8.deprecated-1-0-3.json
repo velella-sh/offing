@@ -7,26 +7,26 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Nager.Date is deprecated on NuGet",
-  "summary": "NuGet marks 30 listed stable version(s) of Nager.Date as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 30 listed stable versions of Nager.Date as deprecated (reason: Legacy).",
   "sources": [
     {
       "title": "Nager.Date NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nager.date/page/1.0.0/1.22.4.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nager.date.json"
     },
     {
       "title": "Nager.Date NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nager.date/page/1.23.0/1.47.1.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nager.date.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

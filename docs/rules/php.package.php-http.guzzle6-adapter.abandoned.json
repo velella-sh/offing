@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "php-http/guzzle6-adapter is abandoned",
-  "summary": "Packagist marks php-http/guzzle6-adapter as abandoned and no longer maintained, and the author points to guzzlehttp/guzzle or php-http/guzzle7-adapter.",
+  "summary": "Packagist marks php-http/guzzle6-adapter as abandoned, and the author points to guzzlehttp/guzzle or php-http/guzzle7-adapter.",
   "replacement": "guzzlehttp/guzzle or php-http/guzzle7-adapter",
   "sources": [
     {
       "title": "php-http/guzzle6-adapter official Packagist package metadata",
       "url": "https://packagist.org/packages/php-http/guzzle6-adapter.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/628366cfd69d32531439f5a7239fbfdf21d3f2d94cc2580d49c5f860f1e14468.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

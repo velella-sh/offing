@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "stack/builder is abandoned",
-  "summary": "Packagist marks stack/builder as abandoned and no longer maintained.",
+  "summary": "Packagist marks stack/builder as abandoned.",
   "sources": [
     {
       "title": "stack/builder official Packagist package metadata",
       "url": "https://packagist.org/packages/stack/builder.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/38404d0cfb84b893265b988362b8c9ecfee081a2ba909e6f4c5e29c9cec16afa.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

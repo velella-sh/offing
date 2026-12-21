@@ -1,12 +1,12 @@
 ---
 title: "OpenTelemetry.Contrib.Instrumentation.AWS is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reasons: Legacy)."
+description: "NuGet marks 2 listed stable versions of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.html"
 image: "/assets/og/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/OpenTelemetry.Contrib.Instrumentation.AWS
 ```
 
-NuGet marks 2 listed stable version(s) of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reasons: Legacy).
+NuGet marks 2 listed stable versions of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 2 listed stable version(s) of OpenTelemetry.Contrib.Instrumentation.
 | Date from the source | The source gives no day |
 | Replacement | OpenTelemetry.Instrumentation.AWS |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated` |
 
 ## Sources
 
-- [OpenTelemetry.Contrib.Instrumentation.AWS NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.contrib.instrumentation.aws/index.json) (accessed 2026-12-09)
+- [OpenTelemetry.Contrib.Instrumentation.AWS NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.contrib.instrumentation.aws/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.opentelemetry-contrib-instrumentation-aws.fa51b90b0e3c.deprecated.html",
       "headline": "OpenTelemetry.Contrib.Instrumentation.AWS is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 2 listed stable versions of OpenTelemetry.Contrib.Instrumentation.AWS as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

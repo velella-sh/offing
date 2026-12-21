@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "behat/mink-goutte-driver is abandoned",
-  "summary": "Packagist marks behat/mink-goutte-driver as abandoned and no longer maintained, and the author suggests using behat/mink-browserkit-driver instead.",
+  "summary": "Packagist marks behat/mink-goutte-driver as abandoned, and the author suggests using behat/mink-browserkit-driver instead.",
   "replacement": "behat/mink-browserkit-driver",
   "sources": [
     {
       "title": "behat/mink-goutte-driver official Packagist package metadata",
       "url": "https://packagist.org/packages/behat/mink-goutte-driver.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0baa38ffe33fc193cc01d8d2060a8378884fdde9895c0600f43ad28327abe2a7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

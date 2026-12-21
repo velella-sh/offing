@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symplify/rule-doc-generator-contracts is abandoned",
-  "summary": "Packagist marks symplify/rule-doc-generator-contracts as abandoned and no longer maintained.",
+  "summary": "Packagist marks symplify/rule-doc-generator-contracts as abandoned.",
   "sources": [
     {
       "title": "symplify/rule-doc-generator-contracts official Packagist package metadata",
       "url": "https://packagist.org/packages/symplify/rule-doc-generator-contracts.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/f896a965940fbe300dca8f27364e54f2b01d8c5b9d50561eaa35828b7268a616.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

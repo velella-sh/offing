@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "ExpressionEvaluator is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of ExpressionEvaluator as deprecated (reasons: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator. Evaluate, Compile and Execute C# code at runtime. Support: Dynamic LINQ, Extension Method, Expando Object, and more!\"",
+  "summary": "NuGet marks 1 listed stable version of ExpressionEvaluator as deprecated (reason: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator. Evaluate, Compile and Execute C# code at runtime. Support: Dynamic LINQ, Extension Method, Expando Object, and more!\"",
   "replacement": "Z.Expressions.Eval",
   "sources": [
     {
       "title": "ExpressionEvaluator NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/expressionevaluator/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/b8e5389d85078829d8110cf3ee0875ddfe6d5cc0e402783243f4195626144134.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

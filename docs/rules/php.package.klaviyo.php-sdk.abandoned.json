@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "klaviyo/php-sdk is abandoned",
-  "summary": "Packagist marks klaviyo/php-sdk as abandoned and no longer maintained.",
+  "summary": "Packagist marks klaviyo/php-sdk as abandoned.",
   "sources": [
     {
       "title": "klaviyo/php-sdk official Packagist package metadata",
       "url": "https://packagist.org/packages/klaviyo/php-sdk.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/6eedc6b8bed706182de10a8102c78cda8084df6999dbe1099f8d49295381e099.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

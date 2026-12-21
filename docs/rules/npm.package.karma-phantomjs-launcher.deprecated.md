@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/npm.package.karma-phantomjs-launcher.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/npm.package.karma-phantomjs-launcher.deprecated.html"
 image: "/assets/og/npm.package.karma-phantomjs-launcher.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-21"
+last_modified_at: "2026-12-21"
 json_twin: "/rules/npm.package.karma-phantomjs-launcher.deprecated.json"
 ---
 
@@ -34,13 +34,13 @@ npm states that PhantomJS development stopped and recommends Puppeteer or a simi
 | Date from the source | The source gives no day |
 | Replacement | A maintained Karma browser launcher such as karma-chrome-launcher |
 | Evidence last seen | 2026-10-16 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `npm-deprecated` importer |
-| Review due | 2027-12-09 (365 days after the last review) |
+| Reviewed | 2026-12-21 by ebb-gates@33, drafted by the `npm-deprecated` importer |
+| Review due | 2027-12-21 (365 days after the last review) |
 | Rule ID | `npm.package.karma-phantomjs-launcher.deprecated` |
 
 ## Sources
 
-- [karma-phantomjs-launcher official npm registry metadata](https://registry.npmjs.org/karma-phantomjs-launcher) (accessed 2026-12-09)
+- [karma-phantomjs-launcher official npm registry metadata](https://registry.npmjs.org/karma-phantomjs-launcher) (accessed 2026-12-21)
 
 ## Migration
 
@@ -65,14 +65,14 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [abab is deprecated](npm.package.abab.deprecated.html)
-- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
-- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
-- [@angular/core v18 and older are no longer supported](npm.package.angular.core.v18-and-older.end-of-support.html)
-- [@angular/core v19 is no longer supported](npm.package.angular.core.v19.end-of-support.html)
-- [Angular 20 long-term support ended on 2026-11-28](npm.package.angular.core.v20.scheduled-end-of-life.html)
-- [@angular/core v21 reaches end of life on 2027-06-30](npm.package.angular.core.v21.scheduled-end-of-life.html)
-- [@angular/core v22 reaches end of life on 2028-06-30](npm.package.angular.core.v22.scheduled-end-of-life.html)
+- [@angular/animations 20 upstream LTS ended](npm.framework.angular.angular.animations.20.support.html)
+- [@angular/common 20 upstream LTS ended](npm.framework.angular.angular.common.20.support.html)
+- [@angular/compiler-cli 20 upstream LTS ended](npm.framework.angular.angular.compiler-cli.20.support.html)
+- [@angular/compiler 20 upstream LTS ended](npm.framework.angular.angular.compiler.20.support.html)
+- [@angular/elements 20 upstream LTS ended](npm.framework.angular.angular.elements.20.support.html)
+- [@angular/forms 20 upstream LTS ended](npm.framework.angular.angular.forms.20.support.html)
+- [@angular/language-service 20 upstream LTS ended](npm.framework.angular.angular.language-service.20.support.html)
+- [@angular/localize 20 upstream LTS ended](npm.framework.angular.angular.localize.20.support.html)
 
 
 ## Data
@@ -91,7 +91,7 @@ This page is generated from [`registry/npm.json`](https://github.com/velella-sh/
       "headline": "karma-phantomjs-launcher is deprecated — dates, impact, migration",
       "description": "npm states that PhantomJS development stopped and recommends Puppeteer or a similar maintained browser.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-21",
       "keywords": [
         "deprecated",
         "npm",

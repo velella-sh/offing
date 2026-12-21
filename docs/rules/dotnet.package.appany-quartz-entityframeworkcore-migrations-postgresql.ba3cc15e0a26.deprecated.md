@@ -1,12 +1,12 @@
 ---
 title: "AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 26 listed stable version(s) of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reasons: Legacy)."
+description: "NuGet marks 26 listed stable versions of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.html"
 image: "/assets/og/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL
 ```
 
-NuGet marks 26 listed stable version(s) of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reasons: Legacy). The publisher's message: "For Quartz.NET 4.9 and later, use Quartz.EntityFrameworkCore. This package remains for Quartz.NET 3.x."
+NuGet marks 26 listed stable versions of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reason: Legacy). The publisher's message: "For Quartz.NET 4.9 and later, use Quartz.EntityFrameworkCore. This package remains for Quartz.NET 3.x."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 26 listed stable version(s) of AppAny.Quartz.EntityFrameworkCore.Mig
 | Date from the source | The source gives no day |
 | Replacement | Quartz.EntityFrameworkCore |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated` |
 
 ## Sources
 
-- [AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/appany.quartz.entityframeworkcore.migrations.postgresql/index.json) (accessed 2026-12-09)
+- [AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/appany.quartz.entityframeworkcore.migrations.postgresql/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.appany-quartz-entityframeworkcore-migrations-postgresql.ba3cc15e0a26.deprecated.html",
       "headline": "AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 26 listed stable version(s) of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 26 listed stable versions of AppAny.Quartz.EntityFrameworkCore.Migrations.PostgreSQL as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

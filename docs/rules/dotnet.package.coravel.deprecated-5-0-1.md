@@ -1,12 +1,12 @@
 ---
 title: "Coravel is deprecated on NuGet (5.0.1) — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Coravel as deprecated (reasons: Other). The publisher's message: \"Partial feature functionality that is fixed in 5.0.2\""
+description: "NuGet marks 1 listed stable version of Coravel as deprecated (reason: Other). The publisher's message: \"Partial feature functionality that is fixed in 5.0.2\""
 layout: doc
 permalink: "/rules/dotnet.package.coravel.deprecated-5-0-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.coravel.deprecated-5-0-1.html"
 image: "/assets/og/dotnet.package.coravel.deprecated-5-0-1.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.coravel.deprecated-5-0-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Coravel
 ```
 
-NuGet marks 1 listed stable version(s) of Coravel as deprecated (reasons: Other). The publisher's message: "Partial feature functionality that is fixed in 5.0.2"
+NuGet marks 1 listed stable version of Coravel as deprecated (reason: Other). The publisher's message: "Partial feature functionality that is fixed in 5.0.2"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Coravel as deprecated (reasons: Other)
 | Date from the source | The source gives no day |
 | Replacement | Coravel |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.coravel.deprecated-5-0-1` |
 
 ## Sources
 
-- [Coravel NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/coravel/index.json) (accessed 2026-12-13)
+- [Coravel NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/coravel/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.coravel.deprecated-5-0-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.coravel.deprecated-5-0-1.html",
       "headline": "Coravel is deprecated on NuGet (5.0.1) — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Coravel as deprecated (reasons: Other). The publisher's message: \"Partial feature functionality that is fixed in 5.0.2\"",
+      "description": "NuGet marks 1 listed stable version of Coravel as deprecated (reason: Other). The publisher's message: \"Partial feature functionality that is fixed in 5.0.2\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

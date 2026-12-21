@@ -13,14 +13,14 @@
     {
       "title": "@babel/plugin-proposal-class-properties official npm registry metadata",
       "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-class-properties",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/7ef6b9fba71c45eb2bc3c549550f12627c6b86e39730ecd20d57f7d4fe5dfd6e.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

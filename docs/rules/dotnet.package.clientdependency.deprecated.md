@@ -1,12 +1,12 @@
 ---
 title: "ClientDependency is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of ClientDependency as deprecated (reasons: Legacy). The publisher's message: \"This project is no longer maintained."
+description: "NuGet marks 2 listed stable versions of ClientDependency as deprecated (reason: Legacy). The publisher's message: \"This project is no longer maintained."
 layout: doc
 permalink: "/rules/dotnet.package.clientdependency.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.clientdependency.deprecated.html"
 image: "/assets/og/dotnet.package.clientdependency.deprecated.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.clientdependency.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/ClientDependency
 ```
 
-NuGet marks 2 listed stable version(s) of ClientDependency as deprecated (reasons: Legacy). The publisher's message: "This project is no longer maintained. The code will remain on GitHub and PRs can be submitted and accepted but there will be no active contributions from the maintainers of this project. It is highly recommended to move off of .NET Framework and onto .NET Core and if runtime bundling/minification is required, than Smidge is a maintained library that can do that."
+NuGet marks 2 listed stable versions of ClientDependency as deprecated (reason: Legacy). The publisher's message: "This project is no longer maintained. The code will remain on GitHub and PRs can be submitted and accepted but there will be no active contributions from the maintainers of this project. It is highly recommended to move off of .NET Framework and onto .NET Core and if runtime bundling/minification is required, than Smidge is a maintained library that can do that."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 2 listed stable version(s) of ClientDependency as deprecated (reason
 | Date from the source | The source gives no day |
 | Replacement | Smidge |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.clientdependency.deprecated` |
 
 ## Sources
 
-- [ClientDependency NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/clientdependency/index.json) (accessed 2026-12-13)
+- [ClientDependency NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/clientdependency/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.clientdependency.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.clientdependency.deprecated.html",
       "headline": "ClientDependency is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of ClientDependency as deprecated (reasons: Legacy). The publisher's message: \"This project is no longer maintained.",
+      "description": "NuGet marks 2 listed stable versions of ClientDependency as deprecated (reason: Legacy). The publisher's message: \"This project is no longer maintained.",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

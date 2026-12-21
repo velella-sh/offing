@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support",
+  "ecosystem": "java",
+  "purl": "pkg:maven/io.quarkus/quarkus-arc",
+  "affectedVersions": "vers:maven/>=3.8.0|<3.9.0-alpha",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "io.quarkus/quarkus-arc 3.8 community maintenance ended",
+  "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+  "deadline": "2025-02-28",
+  "sources": [
+    {
+      "title": "Quarkus community end-of-life releases",
+      "url": "https://quarkus.io/eol/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Quarkus 3.8.6.1 published BOM",
+      "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@28"
+  }
+}

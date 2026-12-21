@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "web-token/jwt-checker is abandoned",
-  "summary": "Packagist marks web-token/jwt-checker as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "summary": "Packagist marks web-token/jwt-checker as abandoned, and the author suggests using web-token/jwt-library instead.",
   "replacement": "web-token/jwt-library",
   "sources": [
     {
       "title": "web-token/jwt-checker official Packagist package metadata",
       "url": "https://packagist.org/packages/web-token/jwt-checker.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/819fc5d7466c1ac4d5b2427fb9d3aa74e3ca7c7de50dccc79c08be4451202ac5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -1,12 +1,12 @@
 ---
 title: "NLog.Extended is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 46 listed stable version(s) of NLog.Extended as deprecated (reasons: Legacy)."
+description: "NuGet marks 46 listed stable versions of NLog.Extended as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.nlog-extended.6a798db3631d.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.nlog-extended.6a798db3631d.deprecated.html"
 image: "/assets/og/dotnet.package.nlog-extended.6a798db3631d.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.nlog-extended.6a798db3631d.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/NLog.Extended
 ```
 
-NuGet marks 46 listed stable version(s) of NLog.Extended as deprecated (reasons: Legacy). The publisher's message: "NLog.Extended nuget-package will no longer be released, and should be removed as dependency. If you depend on the MSMQ-target, then please change dependency to NLog.MSMQ nuget-package."
+NuGet marks 46 listed stable versions of NLog.Extended as deprecated (reason: Legacy). The publisher's message: "NLog.Extended nuget-package will no longer be released, and should be removed as dependency. If you depend on the MSMQ-target, then please change dependency to NLog.MSMQ nuget-package."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 46 listed stable version(s) of NLog.Extended as deprecated (reasons:
 | Date from the source | The source gives no day |
 | Replacement | NLog.MSMQ |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.nlog-extended.6a798db3631d.deprecated` |
 
 ## Sources
 
-- [NLog.Extended NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/nlog.extended/index.json) (accessed 2026-12-09)
+- [NLog.Extended NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/nlog.extended/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.nlog-extended.6a798db3631d.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.nlog-extended.6a798db3631d.deprecated.html",
       "headline": "NLog.Extended is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 46 listed stable version(s) of NLog.Extended as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 46 listed stable versions of NLog.Extended as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "league/uri-parser is abandoned",
-  "summary": "Packagist marks league/uri-parser as abandoned and no longer maintained, and the author suggests using league/uri-interfaces instead.",
+  "summary": "Packagist marks league/uri-parser as abandoned, and the author suggests using league/uri-interfaces instead.",
   "replacement": "league/uri-interfaces",
   "sources": [
     {
       "title": "league/uri-parser official Packagist package metadata",
       "url": "https://packagist.org/packages/league/uri-parser.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4d3d68f63b2e794f43287bafb7a19f6e0aeb6133231f1da49fb54ebc676d9c8d.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

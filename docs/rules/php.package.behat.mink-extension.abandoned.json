@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "behat/mink-extension is abandoned",
-  "summary": "Packagist marks behat/mink-extension as abandoned and no longer maintained, and the author suggests using friends-of-behat/mink-extension instead.",
+  "summary": "Packagist marks behat/mink-extension as abandoned, and the author suggests using friends-of-behat/mink-extension instead.",
   "replacement": "friends-of-behat/mink-extension",
   "sources": [
     {
       "title": "behat/mink-extension official Packagist package metadata",
       "url": "https://packagist.org/packages/behat/mink-extension.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/1f67a24a01d9df1513d5f8eadd686710a733c4d943cc14957ab6bb98c29fdd32.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

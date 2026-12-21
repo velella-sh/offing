@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "nexmo/client-core is abandoned",
-  "summary": "Packagist marks nexmo/client-core as abandoned and no longer maintained.",
+  "summary": "Packagist marks nexmo/client-core as abandoned.",
   "sources": [
     {
       "title": "nexmo/client-core official Packagist package metadata",
       "url": "https://packagist.org/packages/nexmo/client-core.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8175fc1c3278eb90b4c8043290e25a10f1969bbaa3215ef54b1aa292d18cb8fa.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

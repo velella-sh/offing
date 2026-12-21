@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laravel-workflow/laravel-workflow is abandoned",
-  "summary": "Packagist marks laravel-workflow/laravel-workflow as abandoned and no longer maintained, and the author suggests using durable-workflow/workflow instead.",
+  "summary": "Packagist marks laravel-workflow/laravel-workflow as abandoned, and the author suggests using durable-workflow/workflow instead.",
   "replacement": "durable-workflow/workflow",
   "sources": [
     {
       "title": "laravel-workflow/laravel-workflow official Packagist package metadata",
       "url": "https://packagist.org/packages/laravel-workflow/laravel-workflow.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c4af0f4eb2ac383a9d3f901e1a8c1e62dfb2f9544dab7e797abf44391c9829ae.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

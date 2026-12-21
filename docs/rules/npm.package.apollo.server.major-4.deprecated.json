@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/>=4.0.0|<=4.13.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@apollo/server majors 4 are deprecated",
+  "title": "@apollo/server major 4 is deprecated",
   "summary": "Apollo Server v4 is end-of-life since January 26, 2026. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.",
   "sources": [
     {
       "title": "@apollo/server registry metadata",
       "url": "https://registry.npmjs.org/@apollo%2fserver",
-      "accessedAt": "2026-12-11",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-11",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e295d0b215a82d9fb8c71a67ae064f31b25485e8/importer-evidence/npm-full/2026-12-11/ef5eb626bb1d7d9700c897fba2fbe465028855136860e33065c1fbf267881e1a.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-11",
-    "reviewer": "ebb-gates@9"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

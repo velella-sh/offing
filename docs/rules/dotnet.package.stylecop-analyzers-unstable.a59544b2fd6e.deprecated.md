@@ -1,12 +1,12 @@
 ---
 title: "StyleCop.Analyzers.Unstable is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 22 listed stable version(s) of StyleCop.Analyzers.Unstable as deprecated (reasons: Legacy)."
+description: "NuGet marks 22 listed stable versions of StyleCop.Analyzers.Unstable as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.html"
 image: "/assets/og/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/StyleCop.Analyzers.Unstable
 ```
 
-NuGet marks 22 listed stable version(s) of StyleCop.Analyzers.Unstable as deprecated (reasons: Legacy). The publisher's message: "StyleCop.Analyzers is producing stable versions again now, so the .Unstable package variant is no longer needed and will not be updated."
+NuGet marks 22 listed stable versions of StyleCop.Analyzers.Unstable as deprecated (reason: Legacy). The publisher's message: "StyleCop.Analyzers is producing stable versions again now, so the .Unstable package variant is no longer needed and will not be updated."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 22 listed stable version(s) of StyleCop.Analyzers.Unstable as deprec
 | Date from the source | The source gives no day |
 | Replacement | StyleCop.Analyzers |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated` |
 
 ## Sources
 
-- [StyleCop.Analyzers.Unstable NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/stylecop.analyzers.unstable/index.json) (accessed 2026-12-09)
+- [StyleCop.Analyzers.Unstable NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/stylecop.analyzers.unstable/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.stylecop-analyzers-unstable.a59544b2fd6e.deprecated.html",
       "headline": "StyleCop.Analyzers.Unstable is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 22 listed stable version(s) of StyleCop.Analyzers.Unstable as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 22 listed stable versions of StyleCop.Analyzers.Unstable as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

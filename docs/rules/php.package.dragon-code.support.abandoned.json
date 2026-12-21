@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "dragon-code/support is abandoned",
-  "summary": "Packagist marks dragon-code/support as abandoned and no longer maintained, and the author suggests using illuminate/support instead.",
+  "summary": "Packagist marks dragon-code/support as abandoned, and the author suggests using illuminate/support instead.",
   "replacement": "illuminate/support",
   "sources": [
     {
       "title": "dragon-code/support official Packagist package metadata",
       "url": "https://packagist.org/packages/dragon-code/support.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8a8231f35f9273a4e51db069072bafa94b9ff1e611854736524defbe82ad45d4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

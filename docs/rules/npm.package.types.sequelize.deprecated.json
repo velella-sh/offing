@@ -13,15 +13,15 @@
     {
       "title": "@types/sequelize official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fsequelize",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/55897c3583334f97c83e3c10e9818bbf3b870d047e0fd3e8986c510bcd54a4d4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

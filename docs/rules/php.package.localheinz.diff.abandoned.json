@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "localheinz/diff is abandoned",
-  "summary": "Packagist marks localheinz/diff as abandoned and no longer maintained, and the author suggests using sebastian/diff instead.",
+  "summary": "Packagist marks localheinz/diff as abandoned, and the author suggests using sebastian/diff instead.",
   "replacement": "sebastian/diff",
   "sources": [
     {
       "title": "localheinz/diff official Packagist package metadata",
       "url": "https://packagist.org/packages/localheinz/diff.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e6abebfde11ad8d0b6f1cc554a6e6ac8bc52e6feb532efc15995d91fab3c75d8.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "everon/criteria-builder is abandoned",
-  "summary": "Packagist marks everon/criteria-builder as abandoned and no longer maintained.",
+  "summary": "Packagist marks everon/criteria-builder as abandoned.",
   "sources": [
     {
       "title": "everon/criteria-builder official Packagist package metadata",
       "url": "https://packagist.org/packages/everon/criteria-builder.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/73dad986054c70cf1c6e24fc58039acd64b25272c5997681338e22bc4b9f4cf2.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symfony/security is abandoned",
-  "summary": "Packagist marks symfony/security as abandoned and no longer maintained.",
+  "summary": "Packagist marks symfony/security as abandoned.",
   "sources": [
     {
       "title": "symfony/security official Packagist package metadata",
       "url": "https://packagist.org/packages/symfony/security.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2a48c153438c752a5d1535ad1be65f8904cba75a22797d3465eab64ab6a58d58.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "System.Runtime.Caching is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of System.Runtime.Caching as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "summary": "NuGet marks 1 listed stable version of System.Runtime.Caching as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
   "sources": [
     {
       "title": "System.Runtime.Caching NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.runtime.caching/page/4.5.0-preview1-25914-04/8.0.0-rc.1.23419.4.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.runtime.caching.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

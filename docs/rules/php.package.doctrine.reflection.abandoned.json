@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "doctrine/reflection is abandoned",
-  "summary": "Packagist marks doctrine/reflection as abandoned and no longer maintained, and the author suggests using roave/better-reflection instead.",
+  "summary": "Packagist marks doctrine/reflection as abandoned, and the author suggests using roave/better-reflection instead.",
   "replacement": "roave/better-reflection",
   "sources": [
     {
       "title": "doctrine/reflection official Packagist package metadata",
       "url": "https://packagist.org/packages/doctrine/reflection.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8c509ddf39c405f6b9c796590e3d851fb79d10fdf4a6061b4d6190a0aef35279.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

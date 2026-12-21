@@ -1,12 +1,12 @@
 ---
 title: "Quartz.Extensions.DependencyInjection is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of Quartz.Extensions.DependencyInjection as deprecated (reasons: Legacy). The publisher's message: \"Folded into Quartz in 4.0."
+description: "NuGet marks 1 listed stable version of Quartz.Extensions.DependencyInjection as deprecated (reason: Legacy). The publisher's message: \"Folded into Quartz in 4.0."
 layout: doc
 permalink: "/rules/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.html"
 image: "/assets/og/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Quartz.Extensions.DependencyInjection
 ```
 
-NuGet marks 1 listed stable version(s) of Quartz.Extensions.DependencyInjection as deprecated (reasons: Legacy). The publisher's message: "Folded into Quartz in 4.0. The 4.0.1 shim is empty and exists only so a grouped bot update can reach 4.x."
+NuGet marks 1 listed stable version of Quartz.Extensions.DependencyInjection as deprecated (reason: Legacy). The publisher's message: "Folded into Quartz in 4.0. The 4.0.1 shim is empty and exists only so a grouped bot update can reach 4.x."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of Quartz.Extensions.DependencyInjection 
 | Date from the source | The source gives no day |
 | Replacement | Quartz |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1` |
 
 ## Sources
 
-- [Quartz.Extensions.DependencyInjection NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/quartz.extensions.dependencyinjection/index.json) (accessed 2026-12-09)
+- [Quartz.Extensions.DependencyInjection NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/quartz.extensions.dependencyinjection/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.quartz-extensions-dependencyinjection.fc0272204090.deprecated-4-0-1.html",
       "headline": "Quartz.Extensions.DependencyInjection is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of Quartz.Extensions.DependencyInjection as deprecated (reasons: Legacy). The publisher's message: \"Folded into Quartz in 4.0.",
+      "description": "NuGet marks 1 listed stable version of Quartz.Extensions.DependencyInjection as deprecated (reason: Legacy). The publisher's message: \"Folded into Quartz in 4.0.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

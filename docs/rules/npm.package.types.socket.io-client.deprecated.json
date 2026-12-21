@@ -13,15 +13,15 @@
     {
       "title": "@types/socket.io-client official npm registry metadata",
       "url": "https://registry.npmjs.org/@types%2fsocket.io-client",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/cfb419f372dde5a93c71300173b65261927bb6508899c5b06713f1b81a12b5c3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-19",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   },
   "migration": {
     "constraints": [

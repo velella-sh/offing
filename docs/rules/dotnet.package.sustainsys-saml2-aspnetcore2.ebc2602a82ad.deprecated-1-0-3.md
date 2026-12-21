@@ -1,12 +1,12 @@
 ---
 title: "Sustainsys.Saml2.AspNetCore2 is deprecated on NuGet (>=1.0.3|<=1.0.4) — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of Sustainsys.Saml2.AspNetCore2 as deprecated (reasons: Other)."
+description: "NuGet marks 2 listed stable versions of Sustainsys.Saml2.AspNetCore2 as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.html"
 image: "/assets/og/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Sustainsys.Saml2.AspNetCore2
 ```
 
-NuGet marks 2 listed stable version(s) of Sustainsys.Saml2.AspNetCore2 as deprecated (reasons: Other). The publisher's message: "The 1.x versions will reach end of life in March 2027 and no longer receive security updates after that. We recommend to upgrade to 2.x versions, which are supported. The 1.x packages are marked deprecated to give warnings about the upcoming end of life."
+NuGet marks 2 listed stable versions of Sustainsys.Saml2.AspNetCore2 as deprecated (reason: Other). The publisher's message: "The 1.x versions will reach end of life in March 2027 and no longer receive security updates after that. We recommend to upgrade to 2.x versions, which are supported. The 1.x packages are marked deprecated to give warnings about the upcoming end of life."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 2 listed stable version(s) of Sustainsys.Saml2.AspNetCore2 as deprec
 | Date from the source | The source gives no day |
 | Replacement | Sustainsys.Saml2.AspNetCore2 |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3` |
 
 ## Sources
 
-- [Sustainsys.Saml2.AspNetCore2 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sustainsys.saml2.aspnetcore2/index.json) (accessed 2026-12-09)
+- [Sustainsys.Saml2.AspNetCore2 NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sustainsys.saml2.aspnetcore2/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.sustainsys-saml2-aspnetcore2.ebc2602a82ad.deprecated-1-0-3.html",
       "headline": "Sustainsys.Saml2.AspNetCore2 is deprecated on NuGet (>=1.0.3|\u003c=1.0.4) — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of Sustainsys.Saml2.AspNetCore2 as deprecated (reasons: Other).",
+      "description": "NuGet marks 2 listed stable versions of Sustainsys.Saml2.AspNetCore2 as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

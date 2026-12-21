@@ -12,14 +12,14 @@
     {
       "title": "fluent-ffmpeg official npm registry metadata",
       "url": "https://registry.npmjs.org/fluent-ffmpeg",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/c5f92d3684f972055bef77be5e148e6cea46624ddb04edd1d8c50e0bea26f152.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

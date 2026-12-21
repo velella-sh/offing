@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "matthewbdaly/laravel-azure-storage is abandoned",
-  "summary": "Packagist marks matthewbdaly/laravel-azure-storage as abandoned and no longer maintained, and the author suggests using azure-oss/storage-blob-laravel instead.",
+  "summary": "Packagist marks matthewbdaly/laravel-azure-storage as abandoned, and the author suggests using azure-oss/storage-blob-laravel instead.",
   "replacement": "azure-oss/storage-blob-laravel",
   "sources": [
     {
       "title": "matthewbdaly/laravel-azure-storage official Packagist package metadata",
       "url": "https://packagist.org/packages/matthewbdaly/laravel-azure-storage.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a0119d1de53b1625aa20804571eb04682fc17da5ba42d3a59793e02d34c65118.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

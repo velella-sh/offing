@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "hellosign/hellosign-php-sdk is abandoned",
-  "summary": "Packagist marks hellosign/hellosign-php-sdk as abandoned and no longer maintained.",
+  "summary": "Packagist marks hellosign/hellosign-php-sdk as abandoned.",
   "sources": [
     {
       "title": "hellosign/hellosign-php-sdk official Packagist package metadata",
       "url": "https://packagist.org/packages/hellosign/hellosign-php-sdk.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/db449bfa25145f9cdaa8371b5ed6023b710cf6a37472774e398fd957e69c4d7a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

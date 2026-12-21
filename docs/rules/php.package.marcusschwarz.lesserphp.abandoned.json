@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "marcusschwarz/lesserphp is abandoned",
-  "summary": "Packagist marks marcusschwarz/lesserphp as abandoned and no longer maintained.",
+  "summary": "Packagist marks marcusschwarz/lesserphp as abandoned.",
   "sources": [
     {
       "title": "marcusschwarz/lesserphp official Packagist package metadata",
       "url": "https://packagist.org/packages/marcusschwarz/lesserphp.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/33ab20a1b6fe4515708dd86c4e8bf1fa45a48fc26a2b61b35a63bfbaa05f7c9f.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "paypal/paypalhttp is abandoned",
-  "summary": "Packagist marks paypal/paypalhttp as abandoned and no longer maintained.",
+  "summary": "Packagist marks paypal/paypalhttp as abandoned.",
   "sources": [
     {
       "title": "paypal/paypalhttp official Packagist package metadata",
       "url": "https://packagist.org/packages/paypal/paypalhttp.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/0a7f9052f8da8170b20bf18e3587807c144495726f0b4cbb37b3c5cba3965c4a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

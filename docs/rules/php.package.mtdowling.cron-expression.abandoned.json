@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "mtdowling/cron-expression is abandoned",
-  "summary": "Packagist marks mtdowling/cron-expression as abandoned and no longer maintained, and the author suggests using dragonmantank/cron-expression instead.",
+  "summary": "Packagist marks mtdowling/cron-expression as abandoned, and the author suggests using dragonmantank/cron-expression instead.",
   "replacement": "dragonmantank/cron-expression",
   "sources": [
     {
       "title": "mtdowling/cron-expression official Packagist package metadata",
       "url": "https://packagist.org/packages/mtdowling/cron-expression.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/145d1e9c105c595ce2a0cfa80b97daeea89cf2d8fdf55130ba2f98cc2bcdf922.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

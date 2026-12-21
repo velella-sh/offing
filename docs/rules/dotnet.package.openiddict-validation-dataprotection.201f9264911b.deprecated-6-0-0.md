@@ -1,12 +1,12 @@
 ---
 title: "OpenIddict.Validation.DataProtection is deprecated on NuGet (>=6.0.0|<=6.1.0) — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of OpenIddict.Validation.DataProtection as deprecated (reasons: Other)."
+description: "NuGet marks 2 listed stable versions of OpenIddict.Validation.DataProtection as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.html"
 image: "/assets/og/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/OpenIddict.Validation.DataProtection
 ```
 
-NuGet marks 2 listed stable version(s) of OpenIddict.Validation.DataProtection as deprecated (reasons: Other). The publisher's message: "This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/."
+NuGet marks 2 listed stable versions of OpenIddict.Validation.DataProtection as deprecated (reason: Other). The publisher's message: "This version is no longer supported and users are encouraged to migrate to the latest OpenIddict version. For more information, visit https://documentation.openiddict.com/guides/."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 2 listed stable version(s) of OpenIddict.Validation.DataProtection a
 | Date from the source | The source gives no day |
 | Replacement | OpenIddict.Validation.DataProtection |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0` |
 
 ## Sources
 
-- [OpenIddict.Validation.DataProtection NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/openiddict.validation.dataprotection/index.json) (accessed 2026-12-09)
+- [OpenIddict.Validation.DataProtection NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/openiddict.validation.dataprotection/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -78,9 +78,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.openiddict-validation-dataprotection.201f9264911b.deprecated-6-0-0.html",
       "headline": "OpenIddict.Validation.DataProtection is deprecated on NuGet (>=6.0.0|\u003c=6.1.0) — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of OpenIddict.Validation.DataProtection as deprecated (reasons: Other).",
+      "description": "NuGet marks 2 listed stable versions of OpenIddict.Validation.DataProtection as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

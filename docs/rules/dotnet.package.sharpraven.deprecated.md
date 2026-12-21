@@ -1,12 +1,12 @@
 ---
 title: "SharpRaven is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 24 listed stable version(s) of SharpRaven as deprecated (reasons: Legacy). The publisher's message: \"Sentry has unified all SDKs. Please use the package Sentry.."
+description: "NuGet marks 24 listed stable versions of SharpRaven as deprecated (reason: Legacy). The publisher's message: \"Sentry has unified all SDKs. Please use the package Sentry.."
 layout: doc
 permalink: "/rules/dotnet.package.sharpraven.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.sharpraven.deprecated.html"
 image: "/assets/og/dotnet.package.sharpraven.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.sharpraven.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/SharpRaven
 ```
 
-NuGet marks 24 listed stable version(s) of SharpRaven as deprecated (reasons: Legacy). The publisher's message: "Sentry has unified all SDKs. Please use the package Sentry.. Documentation at: https://docs.sentry.io/error-reporting/quickstart/?platform=csharp"
+NuGet marks 24 listed stable versions of SharpRaven as deprecated (reason: Legacy). The publisher's message: "Sentry has unified all SDKs. Please use the package Sentry.. Documentation at: https://docs.sentry.io/error-reporting/quickstart/?platform=csharp"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 24 listed stable version(s) of SharpRaven as deprecated (reasons: Le
 | Date from the source | The source gives no day |
 | Replacement | Sentry |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.sharpraven.deprecated` |
 
 ## Sources
 
-- [SharpRaven NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sharpraven/index.json) (accessed 2026-12-09)
-- [Sentry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json) (accessed 2026-12-09)
+- [SharpRaven NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/sharpraven/index.json) (accessed 2026-12-19)
+- [Sentry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.sharpraven.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.sharpraven.deprecated.html",
       "headline": "SharpRaven is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 24 listed stable version(s) of SharpRaven as deprecated (reasons: Legacy). The publisher's message: \"Sentry has unified all SDKs. Please use the package Sentry..",
+      "description": "NuGet marks 24 listed stable versions of SharpRaven as deprecated (reason: Legacy). The publisher's message: \"Sentry has unified all SDKs. Please use the package Sentry..",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

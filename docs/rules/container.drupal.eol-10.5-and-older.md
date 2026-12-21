@@ -40,7 +40,7 @@ These Drupal release lines no longer receive security fixes from the vendor: the
 
 ## Sources
 
-- [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) (accessed 2026-12-05)
+- [Drupal release policy (vendor)](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) (accessed 2026-12-20)
 - [Docker Official Image tags for drupal](https://github.com/docker-library/official-images/blob/master/library/drupal) (accessed 2026-11-28)
 - [Drupal core 11.4.0 release record](https://www.drupal.org/project/drupal/releases/11.4.0) (accessed 2026-12-05)
 

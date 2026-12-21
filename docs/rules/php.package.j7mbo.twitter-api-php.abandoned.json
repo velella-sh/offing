@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "j7mbo/twitter-api-php is abandoned",
-  "summary": "Packagist marks j7mbo/twitter-api-php as abandoned and no longer maintained.",
+  "summary": "Packagist marks j7mbo/twitter-api-php as abandoned.",
   "sources": [
     {
       "title": "j7mbo/twitter-api-php official Packagist package metadata",
       "url": "https://packagist.org/packages/j7mbo/twitter-api-php.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4c19b3c1af483293617301d1c944990811182d08689d0e518b29e2467a81f89c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

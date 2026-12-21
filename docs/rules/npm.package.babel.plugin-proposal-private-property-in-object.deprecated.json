@@ -13,14 +13,14 @@
     {
       "title": "@babel/plugin-proposal-private-property-in-object official npm registry metadata",
       "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-private-property-in-object",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/45a7100a39c09aac8f4a4778257639f2e7782de2a7707f9b3ecca942d35796a8.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

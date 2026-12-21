@@ -1,12 +1,12 @@
 ---
 title: "SimpleInjector.Integration.Web is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.Web as deprecated (reasons: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\""
+description: "NuGet marks 1 listed stable version of SimpleInjector.Integration.Web as deprecated (reason: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\""
 layout: doc
 permalink: "/rules/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.html"
 image: "/assets/og/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/SimpleInjector.Integration.Web
 ```
 
-NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.Web as deprecated (reasons: Other). The publisher's message: "See: https://github.com/simpleinjector/SimpleInjector/issues/999"
+NuGet marks 1 listed stable version of SimpleInjector.Integration.Web as deprecated (reason: Other). The publisher's message: "See: https://github.com/simpleinjector/SimpleInjector/issues/999"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.Web as depr
 | Date from the source | The source gives no day |
 | Replacement | SimpleInjector.Integration.Web |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6` |
 
 ## Sources
 
-- [SimpleInjector.Integration.Web NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/simpleinjector.integration.web/page/4.7.0/5.5.0.json) (accessed 2026-12-09)
+- [SimpleInjector.Integration.Web NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/simpleinjector.integration.web/page/4.7.0/5.5.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6.html",
       "headline": "SimpleInjector.Integration.Web is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of SimpleInjector.Integration.Web as deprecated (reasons: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\"",
+      "description": "NuGet marks 1 listed stable version of SimpleInjector.Integration.Web as deprecated (reason: Other). The publisher's message: \"See: https://github.com/simpleinjector/SimpleInjector/issues/999\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

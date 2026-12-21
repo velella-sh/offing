@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.AspNetCore.OData is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.OData as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change in ODataOptions class."
+description: "NuGet marks 2 listed stable versions of Microsoft.AspNetCore.OData as deprecated (reason: Other). The publisher's message: \"This version contains a breaking change in ODataOptions class."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.html"
 image: "/assets/og/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.AspNetCore.OData
 ```
 
-NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.OData as deprecated (reasons: Other). The publisher's message: "This version contains a breaking change in ODataOptions class. If that's not your concern, you can continue to use it. Otherwise, please use version 8.1.2 or later. https://github.com/OData/AspNetCoreOData/issues/875"
+NuGet marks 2 listed stable versions of Microsoft.AspNetCore.OData as deprecated (reason: Other). The publisher's message: "This version contains a breaking change in ODataOptions class. If that's not your concern, you can continue to use it. Otherwise, please use version 8.1.2 or later. https://github.com/OData/AspNetCoreOData/issues/875"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.OData as deprecat
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.AspNetCore.OData |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@6, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0` |
 
 ## Sources
 
-- [Microsoft.AspNetCore.OData NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.odata/index.json) (accessed 2026-12-09)
+- [Microsoft.AspNetCore.OData NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.odata/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-aspnetcore-odata.34174b4c932c.deprecated-8-1-0.html",
       "headline": "Microsoft.AspNetCore.OData is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of Microsoft.AspNetCore.OData as deprecated (reasons: Other). The publisher's message: \"This version contains a breaking change in ODataOptions class.",
+      "description": "NuGet marks 2 listed stable versions of Microsoft.AspNetCore.OData as deprecated (reason: Other). The publisher's message: \"This version contains a breaking change in ODataOptions class.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

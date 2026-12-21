@@ -16,7 +16,11 @@ import { configureActiveData, resolveActiveData } from "@velella/ebb/data-source
 import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
 import { renderDataUpdateText } from "../src/data-text.js";
 import { VERSION } from "@velella/ebb/version";
-import { buildDataBundle as buildLegacyBundle } from "ebb-legacy/data-bundle";
+import {
+  buildDataBundle as buildLegacyBundle,
+  serializeDataBundle as serializeLegacyBundle,
+} from "ebb-legacy/data-bundle";
+import type { DataBundle as LegacyDataBundle } from "ebb-legacy/data-bundle";
 import { updatePinnedData } from "../src/commands/data.js";
 import { runCli } from "./cli-runner.js";
 
@@ -81,7 +85,7 @@ const extraRule = (npm: { rules: Array<Record<string, unknown>> }) =>
 
 interface Published {
   version: string;
-  bundle: DataBundle;
+  bundle: DataBundle | LegacyDataBundle;
   bytes?: string;
   signature?: string;
   withoutSignature?: boolean;
@@ -97,6 +101,11 @@ interface Fixture {
 }
 
 /** A local stand-in for the GitHub release list and asset downloads. */
+const isLegacyBundle = (bundle: DataBundle | LegacyDataBundle): bundle is LegacyDataBundle =>
+  !("sequence" in bundle.manifest);
+const serializePublished = (bundle: DataBundle | LegacyDataBundle) =>
+  isLegacyBundle(bundle) ? serializeLegacyBundle(bundle) : serializeDataBundle(bundle);
+
 async function fixtureServer(): Promise<Fixture> {
   let releases: Published[] = [];
   const overrides = new Map<string, { status: number; body: string }>();
@@ -140,9 +149,7 @@ async function fixtureServer(): Promise<Fixture> {
     }
     response
       .writeHead(200)
-      .end(
-        match[2] === "bundle" ? (release.bytes ?? serializeDataBundle(release.bundle)) : (release.signature ?? "{}"),
-      );
+      .end(match[2] === "bundle" ? (release.bytes ?? serializePublished(release.bundle)) : (release.signature ?? "{}"));
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   servers.push(server);

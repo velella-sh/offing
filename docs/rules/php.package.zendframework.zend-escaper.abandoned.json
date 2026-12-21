@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "zendframework/zend-escaper is abandoned",
-  "summary": "Packagist marks zendframework/zend-escaper as abandoned and no longer maintained, and the author suggests using laminas/laminas-escaper instead.",
+  "summary": "Packagist marks zendframework/zend-escaper as abandoned, and the author suggests using laminas/laminas-escaper instead.",
   "replacement": "laminas/laminas-escaper",
   "sources": [
     {
       "title": "zendframework/zend-escaper official Packagist package metadata",
       "url": "https://packagist.org/packages/zendframework/zend-escaper.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/654789226915d4cf575cc24c7168ae20d10604ead2a014c402e1fdc1957e881c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

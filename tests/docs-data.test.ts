@@ -74,6 +74,6 @@ test("every file and page that docs/DATA.md links to exists", async () => {
   for (const link of new Set([...docs.matchAll(/\]\((?!https?:)([^)#]+)(?:#[^)]*)?\)/g)].map((match) => match[1]!))) {
     await access(resolve("docs", link));
   }
-  for (const path of ["data/sigstore-trusted-root.json", "schemas/data-bundle.v1.schema.json"])
+  for (const path of ["data/sigstore-trusted-root.json", "schemas/data-bundle.v2.schema.json"])
     assert.ok(docs.includes(path.replace("schemas/", "")) || docs.includes(path), path);
 });

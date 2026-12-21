@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "dragon-code/pretty-array is abandoned",
-  "summary": "Packagist marks dragon-code/pretty-array as abandoned and no longer maintained, and the author suggests using symfony/var-exporter instead.",
+  "summary": "Packagist marks dragon-code/pretty-array as abandoned, and the author suggests using symfony/var-exporter instead.",
   "replacement": "symfony/var-exporter",
   "sources": [
     {
       "title": "dragon-code/pretty-array official Packagist package metadata",
       "url": "https://packagist.org/packages/dragon-code/pretty-array.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/df6636a3d2856bafb8ce8a78644773aa80ffb7b9f09a190425e19d57844b9272.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

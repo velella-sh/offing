@@ -1,12 +1,12 @@
 ---
 title: "BouncyCastle is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of BouncyCastle as deprecated (reasons: Legacy). The publisher's message: \"This package is no longer maintainted."
+description: "NuGet marks 1 listed stable version of BouncyCastle as deprecated (reason: Legacy). The publisher's message: \"This package is no longer maintainted."
 layout: doc
 permalink: "/rules/dotnet.package.bouncycastle.deprecated-1-8-9.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.bouncycastle.deprecated-1-8-9.html"
 image: "/assets/og/dotnet.package.bouncycastle.deprecated-1-8-9.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.bouncycastle.deprecated-1-8-9.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/BouncyCastle
 ```
 
-NuGet marks 1 listed stable version(s) of BouncyCastle as deprecated (reasons: Legacy). The publisher's message: "This package is no longer maintainted. Please, use official BouncyCastle.Cryptography package. See https://www.bouncycastle.org/csharp/"
+NuGet marks 1 listed stable version of BouncyCastle as deprecated (reason: Legacy). The publisher's message: "This package is no longer maintainted. Please, use official BouncyCastle.Cryptography package. See https://www.bouncycastle.org/csharp/"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of BouncyCastle as deprecated (reasons: L
 | Date from the source | The source gives no day |
 | Replacement | BouncyCastle.Cryptography |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.bouncycastle.deprecated-1-8-9` |
 
 ## Sources
 
-- [BouncyCastle NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/bouncycastle/index.json) (accessed 2026-12-13)
+- [BouncyCastle NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/bouncycastle/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.bouncycastle.deprecated-1-8-9.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.bouncycastle.deprecated-1-8-9.html",
       "headline": "BouncyCastle is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of BouncyCastle as deprecated (reasons: Legacy). The publisher's message: \"This package is no longer maintainted.",
+      "description": "NuGet marks 1 listed stable version of BouncyCastle as deprecated (reason: Legacy). The publisher's message: \"This package is no longer maintainted.",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

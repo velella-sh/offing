@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Quartz.Extensions.Hosting is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of Quartz.Extensions.Hosting as deprecated (reasons: Legacy). The publisher's message: \"Folded into Quartz in 4.0. The 4.0.1 shim is empty and exists only so a grouped bot update can reach 4.x.\"",
+  "summary": "NuGet marks 1 listed stable version of Quartz.Extensions.Hosting as deprecated (reason: Legacy). The publisher's message: \"Folded into Quartz in 4.0. The 4.0.1 shim is empty and exists only so a grouped bot update can reach 4.x.\"",
   "replacement": "Quartz",
   "sources": [
     {
       "title": "Quartz.Extensions.Hosting NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/quartz.extensions.hosting/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/2125ab657d1571c5a73390ed3daaddd88df599608f9bf30c84a9c5bffe4f9f2c.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

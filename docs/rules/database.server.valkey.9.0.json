@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.server.valkey.9.0",
+  "ecosystem": "database",
+  "purl": "pkg:generic/valkey",
+  "affectedVersions": "vers:intdot/>=9.0|<9.1",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "Valkey 9.0 end of security support",
+  "summary": "Valkey releases and versioning publishes 2028-10-21 for the end of security support of Valkey 9.0.",
+  "deadline": "2028-10-21",
+  "sources": [
+    {
+      "title": "Valkey releases and versioning",
+      "url": "https://valkey.io/topics/releases/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

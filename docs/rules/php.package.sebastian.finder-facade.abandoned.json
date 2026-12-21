@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "sebastian/finder-facade is abandoned",
-  "summary": "Packagist marks sebastian/finder-facade as abandoned and no longer maintained.",
+  "summary": "Packagist marks sebastian/finder-facade as abandoned.",
   "sources": [
     {
       "title": "sebastian/finder-facade official Packagist package metadata",
       "url": "https://packagist.org/packages/sebastian/finder-facade.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/17ae7a3ed2176adf63b7498ad8f24ab3644769a2795aefa37b51304f2ae538f0.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

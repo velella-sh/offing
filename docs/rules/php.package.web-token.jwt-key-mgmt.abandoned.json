@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "web-token/jwt-key-mgmt is abandoned",
-  "summary": "Packagist marks web-token/jwt-key-mgmt as abandoned and no longer maintained, and the author suggests using web-token/jwt-library instead.",
+  "summary": "Packagist marks web-token/jwt-key-mgmt as abandoned, and the author suggests using web-token/jwt-library instead.",
   "replacement": "web-token/jwt-library",
   "sources": [
     {
       "title": "web-token/jwt-key-mgmt official Packagist package metadata",
       "url": "https://packagist.org/packages/web-token/jwt-key-mgmt.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e41bff4b69ff84d1e07adfc0a6b488e08bbc0f4ae42be6eebdd126c96a789836.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

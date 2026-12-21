@@ -56,14 +56,14 @@ No built-in detector reads `infrastructure` declarations yet; the rule is data i
 
 ### Same ecosystem
 
-- [CIP Linux 4.19 SLTS projected end of life](infrastructure.linux-cip.slts-eol-4.19.html)
-- [CIP Linux 4.4 SLTS projected end of life](infrastructure.linux-cip.slts-eol-4.4.html)
-- [CIP Linux 5.10 SLTS projected end of life](infrastructure.linux-cip.slts-eol-5.10.html)
-- [CIP Linux 6.1 SLTS projected end of life](infrastructure.linux-cip.slts-eol-6.1.html)
-- [CIP Linux 6.12 SLTS projected end of life](infrastructure.linux-cip.slts-eol-6.12.html)
-- [Upstream Linux 5.10 LTS projected end of life](infrastructure.linux.lts-eol-5.10.html)
-- [Upstream Linux 5.15 LTS projected end of life](infrastructure.linux.lts-eol-5.15.html)
-- [Upstream Linux 6.1 LTS projected end of life](infrastructure.linux.lts-eol-6.1.html)
+- [Chrome Manifest V3 drops chrome.browserAction](browser-extension.chrome.browseraction.html)
+- [Chrome 139 removed Manifest V2 support](browser-extension.chrome.manifest-v2.html)
+- [Microsoft Edge ended consumer support for Manifest V2](browser-extension.edge-consumer.manifest-v2.html)
+- [Microsoft Edge Manifest V3 drops chrome.browserAction](browser-extension.edge.browseraction.html)
+- [Firefox extension.getURL is deprecated](browser-extension.firefox.extension-geturl.html)
+- [Bazel LTS 4 end of life](infrastructure.bazel.end-of-life-4.html)
+- [Bazel LTS 5 end of life](infrastructure.bazel.end-of-life-5.html)
+- [Bazel LTS 6 end of life](infrastructure.bazel.end-of-life-6.html)
 
 
 ## Data

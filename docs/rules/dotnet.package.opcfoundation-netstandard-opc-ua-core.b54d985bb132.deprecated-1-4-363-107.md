@@ -1,12 +1,12 @@
 ---
 title: "OPCFoundation.NetStandard.Opc.Ua.Core is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 57 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reasons: Legacy)."
+description: "NuGet marks 57 listed stable versions of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.html"
 image: "/assets/og/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core
 ```
 
-NuGet marks 57 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reasons: Legacy).
+NuGet marks 57 listed stable versions of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 57 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Core
 | Affected versions | `vers:nuget/>=1.4.363.107\|<=1.5.378.176` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107` |
 
 ## Sources
 
-- [OPCFoundation.NetStandard.Opc.Ua.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opcfoundation.netstandard.opc.ua.core/index.json) (accessed 2026-12-09)
+- [OPCFoundation.NetStandard.Opc.Ua.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opcfoundation.netstandard.opc.ua.core/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.opcfoundation-netstandard-opc-ua-core.b54d985bb132.deprecated-1-4-363-107.html",
       "headline": "OPCFoundation.NetStandard.Opc.Ua.Core is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 57 listed stable version(s) of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 57 listed stable versions of OPCFoundation.NetStandard.Opc.Ua.Core as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

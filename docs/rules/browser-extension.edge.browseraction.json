@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "browser-extension.edge.browseraction",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
+  "affectedVersions": "vers:intdot/3",
+  "event": "removed",
+  "severity": "high",
+  "title": "Microsoft Edge Manifest V3 drops chrome.browserAction",
+  "summary": "Microsoft Edge restricts chrome.browserAction to Manifest V2. Manifest V3 uses the unified chrome.action API.",
+  "replacement": "chrome.action",
+  "sources": [
+    {
+      "title": "Microsoft Edge supported extension APIs",
+      "url": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/api-support.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/api-support.md",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Chrome migration to the action API",
+      "url": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/f1eebcddadb6ad2e565a7b6817ab5cd969b16a04dd6be564035a5f2c5c6f17ce-3bda56c64239d247b253dbe5a8e342db9f28f61b817319e641a7a2771d7cce0c",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@34"
+  }
+}

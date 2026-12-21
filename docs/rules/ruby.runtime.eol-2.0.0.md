@@ -84,12 +84,14 @@ The `ruby` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COM
 
 ### Same ecosystem
 
-- [json 2.17.1.1 is yanked](ruby.gem.json.yanked-2.17.1.1.html)
-- [Rails 7.2 is end-of-life](ruby.gem.rails-7.2.end-of-life.html)
-- [Rails 8.0 bug-fix support ended](ruby.gem.rails-8.0.end-of-active-support.html)
-- [Rails 8.0 security support ended](ruby.gem.rails-8.0.scheduled-end-of-life.html)
-- [Rails 8.1 bug-fix support ended](ruby.gem.rails-8.1.end-of-active-support.html)
-- [Rails 8.1 security support ends](ruby.gem.rails-8.1.scheduled-end-of-life.html)
+- [actioncable 6.0 upstream security support ended](ruby.framework.rails.actioncable.6.0.support.html)
+- [actionmailbox 6.0 upstream security support ended](ruby.framework.rails.actionmailbox.6.0.support.html)
+- [actionmailer 6.0 upstream security support ended](ruby.framework.rails.actionmailer.6.0.support.html)
+- [actionpack 6.0 upstream security support ended](ruby.framework.rails.actionpack.6.0.support.html)
+- [actiontext 6.0 upstream security support ended](ruby.framework.rails.actiontext.6.0.support.html)
+- [actionview 6.0 upstream security support ended](ruby.framework.rails.actionview.6.0.support.html)
+- [activejob 6.0 upstream security support ended](ruby.framework.rails.activejob.6.0.support.html)
+- [activemodel 6.0 upstream security support ended](ruby.framework.rails.activemodel.6.0.support.html)
 
 
 ## Data

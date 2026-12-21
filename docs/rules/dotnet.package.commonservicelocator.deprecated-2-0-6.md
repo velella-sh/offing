@@ -1,12 +1,12 @@
 ---
 title: "CommonServiceLocator is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of CommonServiceLocator as deprecated (reasons: Legacy)."
+description: "NuGet marks 1 listed stable version of CommonServiceLocator as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.commonservicelocator.deprecated-2-0-6.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.commonservicelocator.deprecated-2-0-6.html"
 image: "/assets/og/dotnet.package.commonservicelocator.deprecated-2-0-6.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.commonservicelocator.deprecated-2-0-6.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/CommonServiceLocator
 ```
 
-NuGet marks 1 listed stable version(s) of CommonServiceLocator as deprecated (reasons: Legacy). The publisher's message: "Due to a complete lack of interest from the community to support this project, it has been archived and will no longer be maintained. There will be no more releases of this library. If you have an opinion and would like to express it, please do so [here](https://github.com/unitycontainer/unity/discussions/368)"
+NuGet marks 1 listed stable version of CommonServiceLocator as deprecated (reason: Legacy). The publisher's message: "Due to a complete lack of interest from the community to support this project, it has been archived and will no longer be maintained. There will be no more releases of this library. If you have an opinion and would like to express it, please do so [here](https://github.com/unitycontainer/unity/discussions/368)"
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 1 listed stable version(s) of CommonServiceLocator as deprecated (re
 | Affected versions | `vers:nuget/2.0.6` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.commonservicelocator.deprecated-2-0-6` |
 
 ## Sources
 
-- [CommonServiceLocator NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/commonservicelocator/index.json) (accessed 2026-12-13)
+- [CommonServiceLocator NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/commonservicelocator/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.commonservicelocator.deprecated-2-0-6.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.commonservicelocator.deprecated-2-0-6.html",
       "headline": "CommonServiceLocator is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of CommonServiceLocator as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 1 listed stable version of CommonServiceLocator as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

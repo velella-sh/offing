@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "guzzle/guzzle is abandoned",
-  "summary": "Packagist marks guzzle/guzzle as abandoned and no longer maintained, and the author suggests using guzzlehttp/guzzle instead.",
+  "summary": "Packagist marks guzzle/guzzle as abandoned, and the author suggests using guzzlehttp/guzzle instead.",
   "replacement": "guzzlehttp/guzzle",
   "sources": [
     {
       "title": "guzzle/guzzle official Packagist package metadata",
       "url": "https://packagist.org/packages/guzzle/guzzle.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d83a731b42caa089a3ea21feef36e79fd922d875b21cb343871911908f16f0dd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

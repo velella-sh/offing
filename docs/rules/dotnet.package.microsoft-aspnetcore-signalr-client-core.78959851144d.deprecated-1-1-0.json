@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.AspNetCore.SignalR.Client.Core is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.SignalR.Client.Core as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+  "summary": "NuGet marks 1 listed stable version of Microsoft.AspNetCore.SignalR.Client.Core as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
   "sources": [
     {
       "title": "Microsoft.AspNetCore.SignalR.Client.Core NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr.client.core/page/0.0.1-alpha/3.1.23.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/359eb5e96c4010c7ae8cf3aabeb103b3e97014ccd39b83a6e12e880ea9521cd4.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

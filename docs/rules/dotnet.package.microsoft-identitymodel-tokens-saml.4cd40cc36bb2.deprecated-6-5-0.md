@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.IdentityModel.Tokens.Saml is deprecated on NuGet (>=6.5.0|<=7.7.0) — dates, impact, migration"
-description: "NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Tokens.Saml as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\""
+description: "NuGet marks 67 listed stable versions of Microsoft.IdentityModel.Tokens.Saml as deprecated (reason: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\""
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.html"
 image: "/assets/og/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.IdentityModel.Tokens.Saml
 ```
 
-NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Tokens.Saml as deprecated (reasons: Legacy). The publisher's message: "Update to latest https://aka.ms/IdentityModel/LTS"
+NuGet marks 67 listed stable versions of Microsoft.IdentityModel.Tokens.Saml as deprecated (reason: Legacy). The publisher's message: "Update to latest https://aka.ms/IdentityModel/LTS"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Tokens.Saml a
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.IdentityModel.Tokens.Saml |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0` |
 
 ## Sources
 
-- [Microsoft.IdentityModel.Tokens.Saml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.tokens.saml/page/5.2.0-preview1-408290725/6.33.0.json) (accessed 2026-12-09)
-- [Microsoft.IdentityModel.Tokens.Saml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.tokens.saml/page/6.34.0/8.19.2.json) (accessed 2026-12-09)
+- [Microsoft.IdentityModel.Tokens.Saml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.tokens.saml/page/5.2.0-preview1-408290725/6.33.0.json) (accessed 2026-12-19)
+- [Microsoft.IdentityModel.Tokens.Saml NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.tokens.saml/page/6.34.0/8.19.2.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -80,9 +80,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-tokens-saml.4cd40cc36bb2.deprecated-6-5-0.html",
       "headline": "Microsoft.IdentityModel.Tokens.Saml is deprecated on NuGet (>=6.5.0|\u003c=7.7.0) — dates, impact, migration",
-      "description": "NuGet marks 67 listed stable version(s) of Microsoft.IdentityModel.Tokens.Saml as deprecated (reasons: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
+      "description": "NuGet marks 67 listed stable versions of Microsoft.IdentityModel.Tokens.Saml as deprecated (reason: Legacy). The publisher's message: \"Update to latest https://aka.ms/IdentityModel/LTS\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

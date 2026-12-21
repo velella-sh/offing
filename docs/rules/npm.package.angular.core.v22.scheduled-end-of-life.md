@@ -75,14 +75,14 @@ The `npm` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [abab is deprecated](npm.package.abab.deprecated.html)
-- [@alwaysmeticulous/cli majors 1 are deprecated](npm.package.alwaysmeticulous.cli.major-1.deprecated.html)
-- [@alwaysmeticulous/common majors 1 are deprecated](npm.package.alwaysmeticulous.common.major-1.deprecated.html)
-- [@angular/platform-browser-dynamic is deprecated](npm.package.angular.platform-browser-dynamic.deprecated.html)
-- [antd majors 0 are deprecated](npm.package.antd.major-0.deprecated.html)
-- [@apollo/server majors 4 are deprecated](npm.package.apollo.server.major-4.deprecated.html)
-- [are-we-there-yet is no longer supported](npm.package.are-we-there-yet.eol.html)
-- [attr-accept majors 3 are deprecated](npm.package.attr-accept.major-3.deprecated.html)
+- [@angular/animations 20 upstream LTS ended](npm.framework.angular.angular.animations.20.support.html)
+- [@angular/common 20 upstream LTS ended](npm.framework.angular.angular.common.20.support.html)
+- [@angular/compiler-cli 20 upstream LTS ended](npm.framework.angular.angular.compiler-cli.20.support.html)
+- [@angular/compiler 20 upstream LTS ended](npm.framework.angular.angular.compiler.20.support.html)
+- [@angular/elements 20 upstream LTS ended](npm.framework.angular.angular.elements.20.support.html)
+- [@angular/forms 20 upstream LTS ended](npm.framework.angular.angular.forms.20.support.html)
+- [@angular/language-service 20 upstream LTS ended](npm.framework.angular.angular.language-service.20.support.html)
+- [@angular/localize 20 upstream LTS ended](npm.framework.angular.angular.localize.20.support.html)
 
 
 ## Data

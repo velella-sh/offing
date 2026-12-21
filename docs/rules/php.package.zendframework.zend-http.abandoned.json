@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "zendframework/zend-http is abandoned",
-  "summary": "Packagist marks zendframework/zend-http as abandoned and no longer maintained, and the author suggests using laminas/laminas-http instead.",
+  "summary": "Packagist marks zendframework/zend-http as abandoned, and the author suggests using laminas/laminas-http instead.",
   "replacement": "laminas/laminas-http",
   "sources": [
     {
       "title": "zendframework/zend-http official Packagist package metadata",
       "url": "https://packagist.org/packages/zendframework/zend-http.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/1db1e987f52cdfdde603a1367d3b4bc79636db4c3feb0b3757aa81f9b8da1106.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

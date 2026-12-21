@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "zendframework/zend-validator is abandoned",
-  "summary": "Packagist marks zendframework/zend-validator as abandoned and no longer maintained, and the author suggests using laminas/laminas-validator instead.",
+  "summary": "Packagist marks zendframework/zend-validator as abandoned, and the author suggests using laminas/laminas-validator instead.",
   "replacement": "laminas/laminas-validator",
   "sources": [
     {
       "title": "zendframework/zend-validator official Packagist package metadata",
       "url": "https://packagist.org/packages/zendframework/zend-validator.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ed1fb2fd403e41f1c6a545931ffff88fc26c0aadd1026bc18002c91f5e1d9ea8.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

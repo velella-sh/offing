@@ -7,7 +7,7 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.Azure.Common.Dependencies is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of Microsoft.Azure.Common.Dependencies as deprecated (reasons: Legacy).",
+  "summary": "NuGet marks 1 listed stable version of Microsoft.Azure.Common.Dependencies as deprecated (reason: Legacy).",
   "sources": [
     {
       "title": "Microsoft.Azure.Common.Dependencies NuGet registration",
@@ -20,6 +20,6 @@
   "provenance": {
     "observedAt": "2026-12-05",
     "reviewedAt": "2026-12-19",
-    "reviewer": "ebb-gates@20"
+    "reviewer": "ebb-gates@23"
   }
 }

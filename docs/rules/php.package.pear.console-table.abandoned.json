@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "pear/console_table is abandoned",
-  "summary": "Packagist marks pear/console_table as abandoned and no longer maintained.",
+  "summary": "Packagist marks pear/console_table as abandoned.",
   "sources": [
     {
       "title": "pear/console_table official Packagist package metadata",
       "url": "https://packagist.org/packages/pear/console_table.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a739085927a4a1e105ad5fd389719c9a59154e60f638571aa30e3f992f5bf9ba.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

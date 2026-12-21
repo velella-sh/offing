@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "java.server.tomcat.10.0",
+  "ecosystem": "java",
+  "purl": "pkg:maven/org.apache.tomcat/tomcat",
+  "affectedVersions": "vers:maven/>=10.0.0|<10.1.0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Apache Tomcat 10.0 end of life",
+  "summary": "Apache Tomcat 10.0.x support announcement publishes 2022-10-31 for the end of life of Apache Tomcat 10.0.",
+  "deadline": "2022-10-31",
+  "sources": [
+    {
+      "title": "Apache Tomcat 10.0.x support announcement",
+      "url": "https://tomcat.apache.org/tomcat-10.0-eol.html",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/bca170821c2b31973a1233904ded3639ded99664defcb775520986279423136a-89435ee3bcf70f453a1a388b755460e0f24dea7ab0109e2319b2b9b28463db0a",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

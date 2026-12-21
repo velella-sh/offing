@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "NCalcSync is deprecated on NuGet",
-  "summary": "NuGet marks 1 listed stable version(s) of NCalcSync as deprecated (reasons: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\"",
+  "summary": "NuGet marks 1 listed stable version of NCalcSync as deprecated (reason: Other). The publisher's message: \"NCalcSync and NCalcAsync are unified into NCalc.Core\"",
   "replacement": "NCalc.Core",
   "sources": [
     {
       "title": "NCalcSync NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/ncalcsync/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/f4184e1ff045a9bd6e2a02805c16da693770cc3496f85c65d1dac69ddf411946.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

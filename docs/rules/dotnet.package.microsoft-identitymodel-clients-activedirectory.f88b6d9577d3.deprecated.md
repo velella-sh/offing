@@ -1,12 +1,12 @@
 ---
 title: "Microsoft.IdentityModel.Clients.ActiveDirectory is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 61 listed stable version(s) of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reasons: Legacy)."
+description: "NuGet marks 61 listed stable versions of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.html"
 image: "/assets/og/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory
 ```
 
-NuGet marks 61 listed stable version(s) of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reasons: Legacy). The publisher's message: "Please note, a newer package is available Microsoft.Identity.Client. This package will continue to receive critical bug fixes until December 2022, we strongly encourage you to upgrade. See https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration for Migration guide and more details."
+NuGet marks 61 listed stable versions of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reason: Legacy). The publisher's message: "Please note, a newer package is available Microsoft.Identity.Client. This package will continue to receive critical bug fixes until December 2022, we strongly encourage you to upgrade. See https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration for Migration guide and more details."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 61 listed stable version(s) of Microsoft.IdentityModel.Clients.Activ
 | Date from the source | The source gives no day |
 | Replacement | Microsoft.Identity.Client |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated` |
 
 ## Sources
 
-- [Microsoft.IdentityModel.Clients.ActiveDirectory NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json) (accessed 2026-12-09)
-- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-09)
+- [Microsoft.IdentityModel.Clients.ActiveDirectory NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json) (accessed 2026-12-19)
+- [Microsoft.Identity.Client NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated.html",
       "headline": "Microsoft.IdentityModel.Clients.ActiveDirectory is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 61 listed stable version(s) of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 61 listed stable versions of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

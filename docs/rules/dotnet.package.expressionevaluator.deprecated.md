@@ -1,12 +1,12 @@
 ---
 title: "ExpressionEvaluator is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 1 listed stable version(s) of ExpressionEvaluator as deprecated (reasons: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator."
+description: "NuGet marks 1 listed stable version of ExpressionEvaluator as deprecated (reason: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator."
 layout: doc
 permalink: "/rules/dotnet.package.expressionevaluator.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.expressionevaluator.deprecated.html"
 image: "/assets/og/dotnet.package.expressionevaluator.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.expressionevaluator.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/ExpressionEvaluator
 ```
 
-NuGet marks 1 listed stable version(s) of ExpressionEvaluator as deprecated (reasons: Legacy). The publisher's message: "Z.Expression.Eval is the most advanced Expression Evaluator. Evaluate, Compile and Execute C# code at runtime. Support: Dynamic LINQ, Extension Method, Expando Object, and more!"
+NuGet marks 1 listed stable version of ExpressionEvaluator as deprecated (reason: Legacy). The publisher's message: "Z.Expression.Eval is the most advanced Expression Evaluator. Evaluate, Compile and Execute C# code at runtime. Support: Dynamic LINQ, Extension Method, Expando Object, and more!"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 1 listed stable version(s) of ExpressionEvaluator as deprecated (rea
 | Date from the source | The source gives no day |
 | Replacement | Z.Expressions.Eval |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.expressionevaluator.deprecated` |
 
 ## Sources
 
-- [ExpressionEvaluator NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/expressionevaluator/index.json) (accessed 2026-12-09)
+- [ExpressionEvaluator NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/expressionevaluator/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.expressionevaluator.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.expressionevaluator.deprecated.html",
       "headline": "ExpressionEvaluator is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 1 listed stable version(s) of ExpressionEvaluator as deprecated (reasons: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator.",
+      "description": "NuGet marks 1 listed stable version of ExpressionEvaluator as deprecated (reason: Legacy). The publisher's message: \"Z.Expression.Eval is the most advanced Expression Evaluator.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

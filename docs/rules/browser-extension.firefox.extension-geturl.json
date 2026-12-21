@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "browser-extension.firefox.extension-geturl",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL",
+  "affectedVersions": "vers:intdot/2|3",
+  "event": "deprecated",
+  "severity": "medium",
+  "title": "Firefox extension.getURL is deprecated",
+  "summary": "Mozilla marks browser.extension.getURL as deprecated and directs extensions to browser.runtime.getURL.",
+  "replacement": "browser.runtime.getURL",
+  "sources": [
+    {
+      "title": "Mozilla extension.getURL deprecation",
+      "url": "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@34"
+  }
+}

@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "doctrine/mongodb is abandoned",
-  "summary": "Packagist marks doctrine/mongodb as abandoned and no longer maintained.",
+  "summary": "Packagist marks doctrine/mongodb as abandoned.",
   "sources": [
     {
       "title": "doctrine/mongodb official Packagist package metadata",
       "url": "https://packagist.org/packages/doctrine/mongodb.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0beaf0b964898259f531ebb66d0691a8101d96e9059fb6875f6112637723da19.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

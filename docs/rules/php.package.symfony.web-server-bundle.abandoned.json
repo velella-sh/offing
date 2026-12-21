@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "symfony/web-server-bundle is abandoned",
-  "summary": "Packagist marks symfony/web-server-bundle as abandoned and no longer maintained.",
+  "summary": "Packagist marks symfony/web-server-bundle as abandoned.",
   "sources": [
     {
       "title": "symfony/web-server-bundle official Packagist package metadata",
       "url": "https://packagist.org/packages/symfony/web-server-bundle.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/29cbd1d1f60217b30736b18d24ce0f32d207b608defe04f1de752c4836ccf145.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

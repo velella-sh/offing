@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "vonage/nexmo-bridge is abandoned",
-  "summary": "Packagist marks vonage/nexmo-bridge as abandoned and no longer maintained.",
+  "summary": "Packagist marks vonage/nexmo-bridge as abandoned.",
   "sources": [
     {
       "title": "vonage/nexmo-bridge official Packagist package metadata",
       "url": "https://packagist.org/packages/vonage/nexmo-bridge.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/57f14ef28be98e8c7e16a4905ad1b8e45426927c989d04117ae59abff5eb72a7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

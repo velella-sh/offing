@@ -1,12 +1,12 @@
 ---
 title: "Razor.Templating.Core is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 8 listed stable version(s) of Razor.Templating.Core as deprecated (reasons: Other)."
+description: "NuGet marks 8 listed stable versions of Razor.Templating.Core as deprecated (reason: Other)."
 layout: doc
 permalink: "/rules/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.html"
 image: "/assets/og/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Razor.Templating.Core
 ```
 
-NuGet marks 8 listed stable version(s) of Razor.Templating.Core as deprecated (reasons: Other). The publisher's message: "Kindly update the package to v1.5.0 as some critical bugs were fixed in this version."
+NuGet marks 8 listed stable versions of Razor.Templating.Core as deprecated (reason: Other). The publisher's message: "Kindly update the package to v1.5.0 as some critical bugs were fixed in this version."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 8 listed stable version(s) of Razor.Templating.Core as deprecated (r
 | Date from the source | The source gives no day |
 | Replacement | Razor.Templating.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0` |
 
 ## Sources
 
-- [Razor.Templating.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/razor.templating.core/index.json) (accessed 2026-12-09)
+- [Razor.Templating.Core NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/razor.templating.core/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.razor-templating-core.bcd45cc67ab1.deprecated-1-0-0.html",
       "headline": "Razor.Templating.Core is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 8 listed stable version(s) of Razor.Templating.Core as deprecated (reasons: Other).",
+      "description": "NuGet marks 8 listed stable versions of Razor.Templating.Core as deprecated (reason: Other).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

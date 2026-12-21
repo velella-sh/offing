@@ -13,14 +13,14 @@
     {
       "title": "HtmlToOpenXml.dll NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json",
-      "accessedAt": "2026-12-12",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/189242dd1e67c11ffb06163454ca9c0771ce8ddfa69f18f52a5a85d10ad21eb8.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-12",
-    "reviewer": "ebb-gates@13"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

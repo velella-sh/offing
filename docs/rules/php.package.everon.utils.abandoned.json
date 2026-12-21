@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "everon/utils is abandoned",
-  "summary": "Packagist marks everon/utils as abandoned and no longer maintained.",
+  "summary": "Packagist marks everon/utils as abandoned.",
   "sources": [
     {
       "title": "everon/utils official Packagist package metadata",
       "url": "https://packagist.org/packages/everon/utils.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e773e547fc25c1d7322e6ebba74f48ccec3068c7015347df9045e89c98bd7f5b.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

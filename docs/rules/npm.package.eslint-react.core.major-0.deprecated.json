@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.9.0-beta.0|0.9.0-beta.1|0.9.0-beta.2|0.9.0-beta.3|0.9.0-beta.5|0.9.0|0.9.1-beta.0|0.9.1-beta.1|0.9.1-beta.2|0.9.1-beta.3|0.9.1|0.9.2-beta.0|0.9.2-beta.1|0.9.2-beta.2|0.9.2|0.9.3-beta.0|0.9.3-beta.1|0.9.3-beta.2|0.9.3-beta.4|0.9.3|0.9.4|0.9.5-beta.0|0.9.5-beta.1|0.9.5-beta.2|0.9.5-beta.3|0.9.5|0.9.6-beta.0|0.9.6-beta.1|0.9.6-beta.2|0.9.6-beta.3|0.9.6-beta.4|0.9.6-beta.5|0.9.6|0.9.7-beta.0|0.9.7-beta.1|0.9.7-beta.2|0.9.7|0.9.8-beta.0|0.9.8-beta.1|0.9.8-beta.2|0.9.8|0.10.0-beta.0|0.10.0|0.10.1-beta.0|0.10.1-beta.1|0.10.1|0.10.2-beta.0|0.10.2|0.10.3-beta.0|0.10.3|0.10.4-beta.0|0.10.4-beta.1|0.10.4|0.10.5-beta.0|0.10.5|0.10.6-beta.0|0.10.6|0.10.7|0.10.8|0.10.9|0.10.10-beta.0|0.10.10|0.10.11-beta.0|0.10.11-beta.1|0.10.11-beta.2|0.10.11|0.10.12-beta.0|0.10.12",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@eslint-react/core majors 0 are deprecated",
+  "title": "@eslint-react/core major 0 is deprecated",
   "summary": "0.x.x is no longer supported",
   "sources": [
     {
       "title": "@eslint-react/core official npm registry metadata",
       "url": "https://registry.npmjs.org/@eslint-react%2fcore",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/4a0e0bca92c2b77a0b20c659faf6217b56ae503d2d7a28566371e226a940a10d.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

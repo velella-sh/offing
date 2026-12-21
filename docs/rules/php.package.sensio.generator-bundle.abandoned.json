@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "sensio/generator-bundle is abandoned",
-  "summary": "Packagist marks sensio/generator-bundle as abandoned and no longer maintained, and the author suggests using symfony/maker-bundle instead.",
+  "summary": "Packagist marks sensio/generator-bundle as abandoned, and the author suggests using symfony/maker-bundle instead.",
   "replacement": "symfony/maker-bundle",
   "sources": [
     {
       "title": "sensio/generator-bundle official Packagist package metadata",
       "url": "https://packagist.org/packages/sensio/generator-bundle.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4f40141b42892da8f93107c95fce7b33c651ee0deb624c763af28001775840d2.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

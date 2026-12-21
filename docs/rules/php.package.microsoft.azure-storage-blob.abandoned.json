@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "microsoft/azure-storage-blob is abandoned",
-  "summary": "Packagist marks microsoft/azure-storage-blob as abandoned and no longer maintained.",
+  "summary": "Packagist marks microsoft/azure-storage-blob as abandoned.",
   "sources": [
     {
       "title": "microsoft/azure-storage-blob official Packagist package metadata",
       "url": "https://packagist.org/packages/microsoft/azure-storage-blob.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fe0abb22442dcd0812d1f08eda4068e1ad602b9ae25473112f07e0129dbc9572.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

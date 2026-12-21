@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "pimcore/admin-ui-classic-bundle is abandoned",
-  "summary": "Packagist marks pimcore/admin-ui-classic-bundle as abandoned and no longer maintained.",
+  "summary": "Packagist marks pimcore/admin-ui-classic-bundle as abandoned.",
   "sources": [
     {
       "title": "pimcore/admin-ui-classic-bundle official Packagist package metadata",
       "url": "https://packagist.org/packages/pimcore/admin-ui-classic-bundle.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fb764f7ada0e3f2a932c90c49fb599a953ba999bd6e4119881c6893b0ed7359a.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

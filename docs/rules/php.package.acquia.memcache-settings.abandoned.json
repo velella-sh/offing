@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "acquia/memcache-settings is abandoned",
-  "summary": "Packagist marks acquia/memcache-settings as abandoned and no longer maintained.",
+  "summary": "Packagist marks acquia/memcache-settings as abandoned.",
   "sources": [
     {
       "title": "acquia/memcache-settings official Packagist package metadata",
       "url": "https://packagist.org/packages/acquia/memcache-settings.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/db27027b3aef3e8a94365326484a30e77f5e99c7f81e7236dfca940130a2cf02.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

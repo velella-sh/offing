@@ -1,12 +1,12 @@
 ---
 title: "Twilio is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 2 listed stable version(s) of Twilio as deprecated (reasons: Other). The publisher's message: \"Inequality fields are not present in this package.\""
+description: "NuGet marks 2 listed stable versions of Twilio as deprecated (reason: Other). The publisher's message: \"Inequality fields are not present in this package.\""
 layout: doc
 permalink: "/rules/dotnet.package.twilio.deprecated-7-0-0.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.twilio.deprecated-7-0-0.html"
 image: "/assets/og/dotnet.package.twilio.deprecated-7-0-0.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.twilio.deprecated-7-0-0.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Twilio
 ```
 
-NuGet marks 2 listed stable version(s) of Twilio as deprecated (reasons: Other). The publisher's message: "Inequality fields are not present in this package."
+NuGet marks 2 listed stable versions of Twilio as deprecated (reason: Other). The publisher's message: "Inequality fields are not present in this package."
 
 [Look up another package or runtime](../lookup/)
 
@@ -33,13 +33,13 @@ NuGet marks 2 listed stable version(s) of Twilio as deprecated (reasons: Other).
 | Affected versions | `vers:nuget/>=7.0.0\|<=7.0.1` |
 | Date from the source | The source gives no day |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.twilio.deprecated-7-0-0` |
 
 ## Sources
 
-- [Twilio NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/twilio/page/6.5.0/7.13.5.json) (accessed 2026-12-09)
+- [Twilio NuGet registration page](https://api.nuget.org/v3/registration5-gz-semver2/twilio/page/6.5.0/7.13.5.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -73,9 +73,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.twilio.deprecated-7-0-0.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.twilio.deprecated-7-0-0.html",
       "headline": "Twilio is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 2 listed stable version(s) of Twilio as deprecated (reasons: Other). The publisher's message: \"Inequality fields are not present in this package.\"",
+      "description": "NuGet marks 2 listed stable versions of Twilio as deprecated (reason: Other). The publisher's message: \"Inequality fields are not present in this package.\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

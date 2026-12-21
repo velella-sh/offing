@@ -7,27 +7,27 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "OpenTelemetry.Exporter.Zipkin is deprecated on NuGet",
-  "summary": "NuGet marks 3 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as deprecated (reasons: Legacy). The publisher's message: \"You can read more about this under https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/\"",
+  "summary": "NuGet marks 3 listed stable versions of OpenTelemetry.Exporter.Zipkin as deprecated (reason: Legacy). The publisher's message: \"You can read more about this under https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/\"",
   "replacement": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
   "sources": [
     {
       "title": "OpenTelemetry.Exporter.Zipkin NuGet registration",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.zipkin/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.zipkin.json"
     },
     {
       "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-05",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@5"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

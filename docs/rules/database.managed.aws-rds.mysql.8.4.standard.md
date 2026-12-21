@@ -5,8 +5,8 @@ layout: doc
 permalink: "/rules/database.managed.aws-rds.mysql.8.4.standard.html"
 canonical_url: "https://velella.sh/offing/rules/database.managed.aws-rds.mysql.8.4.standard.html"
 image: "/assets/og/database.managed.aws-rds.mysql.8.4.standard.svg"
-review_date: "2026-12-19"
-last_modified_at: "2026-12-19"
+review_date: "2026-12-21"
+last_modified_at: "2026-12-21"
 json_twin: "/rules/database.managed.aws-rds.mysql.8.4.standard.json"
 ---
 
@@ -34,13 +34,13 @@ Amazon RDS for MySQL lists 2029-07-31 as the standard support boundary for 8.4.
 | Date from the source | 2029-07-31 |
 | Replacement | Plan an upgrade to Amazon RDS for MySQL 9.7. |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `managed-aws-database` importer |
-| Review due | 2027-03-19 (90 days after the last review) |
+| Reviewed | 2026-12-21 by ebb-gates@33, drafted by the `managed-aws-database` importer |
+| Review due | 2027-03-21 (90 days after the last review) |
 | Rule ID | `database.managed.aws-rds.mysql.8.4.standard` |
 
 ## Sources
 
-- [Amazon RDS for MySQL calendar, 8.4: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) (accessed 2026-12-19)
+- [Amazon RDS for MySQL calendar, 8.4: standard support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html) (accessed 2026-12-21)
 
 ## Detected by
 
@@ -91,7 +91,7 @@ This page is generated from [`registry/database.json`](https://github.com/velell
       "headline": "Amazon RDS for MySQL 8.4 reaches the end of standard support — dates, impact, migration",
       "description": "Amazon RDS for MySQL lists 2029-07-31 as the standard support boundary for 8.4.",
       "inLanguage": "en",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-21",
       "keywords": [
         "scheduled-end-of-life",
         "database",

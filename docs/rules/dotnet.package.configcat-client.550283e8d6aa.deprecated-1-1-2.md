@@ -1,12 +1,12 @@
 ---
 title: "ConfigCat.Client is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 18 listed stable version(s) of ConfigCat.Client as deprecated (reasons: Other). The publisher's message: \"The package versions under v4.0.36 will stop working after October 1st, 2023."
+description: "NuGet marks 18 listed stable versions of ConfigCat.Client as deprecated (reason: Other). The publisher's message: \"The package versions under v4.0.36 will stop working after October 1st, 2023."
 layout: doc
 permalink: "/rules/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.html"
 image: "/assets/og/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.svg"
-review_date: "2026-12-13"
-last_modified_at: "2026-12-13"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/ConfigCat.Client
 ```
 
-NuGet marks 18 listed stable version(s) of ConfigCat.Client as deprecated (reasons: Other). The publisher's message: "The package versions under v4.0.36 will stop working after October 1st, 2023. Please update them to the latest."
+NuGet marks 18 listed stable versions of ConfigCat.Client as deprecated (reason: Other). The publisher's message: "The package versions under v4.0.36 will stop working after October 1st, 2023. Please update them to the latest."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 18 listed stable version(s) of ConfigCat.Client as deprecated (reaso
 | Date from the source | The source gives no day |
 | Replacement | ConfigCat.Client |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-13 by ebb-gates@15, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-13 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2` |
 
 ## Sources
 
-- [ConfigCat.Client NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/configcat.client/index.json) (accessed 2026-12-13)
+- [ConfigCat.Client NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/configcat.client/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.configcat-client.550283e8d6aa.deprecated-1-1-2.html",
       "headline": "ConfigCat.Client is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 18 listed stable version(s) of ConfigCat.Client as deprecated (reasons: Other). The publisher's message: \"The package versions under v4.0.36 will stop working after October 1st, 2023.",
+      "description": "NuGet marks 18 listed stable versions of ConfigCat.Client as deprecated (reason: Other). The publisher's message: \"The package versions under v4.0.36 will stop working after October 1st, 2023.",
       "inLanguage": "en",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

@@ -12,14 +12,14 @@
     {
       "title": "@octokit/webhooks-types official npm registry metadata",
       "url": "https://registry.npmjs.org/@octokit%2fwebhooks-types",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/f0f656f5d44eb511f1a3d365ce62571a574c0a57d64377bb842b76d4cb743c89.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -1,6 +1,6 @@
 ---
 title: "Microsoft.Azure.Common is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package."
+description: "NuGet marks 11 listed stable versions of Microsoft.Azure.Common as deprecated (reason: Other). The publisher's message: \"Thank you for the interest in this package."
 layout: doc
 permalink: "/rules/dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated.html"
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/Microsoft.Azure.Common
 ```
 
-NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated (reasons: Other). The publisher's message: "Thank you for the interest in this package. Please note, a newer package is available https://www.nuget.org/packages/Azure.Core/, you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/core-readme?view=azure-dotnet."
+NuGet marks 11 listed stable versions of Microsoft.Azure.Common as deprecated (reason: Other). The publisher's message: "Thank you for the interest in this package. Please note, a newer package is available https://www.nuget.org/packages/Azure.Core/, you can find more information of this new package from https://learn.microsoft.com/en-us/dotnet/api/overview/azure/core-readme?view=azure-dotnet."
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,7 +34,7 @@ NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated 
 | Date from the source | The source gives no day |
 | Replacement | Azure.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-19 by ebb-gates@20, drafted by the `dotnet-2` importer |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
 | Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated` |
 
@@ -74,7 +74,7 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.microsoft-azure-common.dacdd8a93acc.deprecated.html",
       "headline": "Microsoft.Azure.Common is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 11 listed stable version(s) of Microsoft.Azure.Common as deprecated (reasons: Other). The publisher's message: \"Thank you for the interest in this package.",
+      "description": "NuGet marks 11 listed stable versions of Microsoft.Azure.Common as deprecated (reason: Other). The publisher's message: \"Thank you for the interest in this package.",
       "inLanguage": "en",
       "dateModified": "2026-12-19",
       "keywords": [

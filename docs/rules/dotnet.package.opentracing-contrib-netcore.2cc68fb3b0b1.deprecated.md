@@ -1,12 +1,12 @@
 ---
 title: "OpenTracing.Contrib.NetCore is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 12 listed stable version(s) of OpenTracing.Contrib.NetCore as deprecated (reasons: Legacy)."
+description: "NuGet marks 12 listed stable versions of OpenTracing.Contrib.NetCore as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.html"
 image: "/assets/og/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/OpenTracing.Contrib.NetCore
 ```
 
-NuGet marks 12 listed stable version(s) of OpenTracing.Contrib.NetCore as deprecated (reasons: Legacy).
+NuGet marks 12 listed stable versions of OpenTracing.Contrib.NetCore as deprecated (reason: Legacy).
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,14 +34,14 @@ NuGet marks 12 listed stable version(s) of OpenTracing.Contrib.NetCore as deprec
 | Date from the source | The source gives no day |
 | Replacement | OpenTelemetry |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@5, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated` |
 
 ## Sources
 
-- [OpenTracing.Contrib.NetCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentracing.contrib.netcore/index.json) (accessed 2026-12-09)
-- [OpenTelemetry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry/index.json) (accessed 2026-12-09)
+- [OpenTracing.Contrib.NetCore NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/opentracing.contrib.netcore/index.json) (accessed 2026-12-19)
+- [OpenTelemetry NuGet registration for the replacement release](https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -75,9 +75,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.opentracing-contrib-netcore.2cc68fb3b0b1.deprecated.html",
       "headline": "OpenTracing.Contrib.NetCore is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 12 listed stable version(s) of OpenTracing.Contrib.NetCore as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 12 listed stable versions of OpenTracing.Contrib.NetCore as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

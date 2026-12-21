@@ -8,18 +8,19 @@
   "severity": "medium",
   "title": "camel-case is deprecated",
   "summary": "Use `change-case`",
+  "replacement": "change-case",
   "sources": [
     {
       "title": "camel-case official npm registry metadata",
       "url": "https://registry.npmjs.org/camel-case",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d1834e7a0008f252e00bd76d44cbfe102c3b74b374786baa8aa1d2128e9dddb5.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

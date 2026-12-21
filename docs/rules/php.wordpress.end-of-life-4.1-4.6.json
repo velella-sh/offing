@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "php.wordpress.end-of-life-4.1-4.6",
+  "ecosystem": "php",
+  "purl": "pkg:github/wordpress/wordpress-develop",
+  "affectedVersions": "vers:semver/>=4.1.0|<4.7.0-0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "WordPress core 4.1–4.6 end of life",
+  "summary": "The WordPress Security Team ended courtesy security updates for the 4.1 through 4.6 release lines in July 2025.",
+  "deadline": "2025-07-31",
+  "sources": [
+    {
+      "title": "WordPress 4.1 through 4.6 security update notice",
+      "url": "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/f707f8f5e3678587948a440ef4b147750d287921c1621c6e5eeff80899a791e7-b1f30b12a29be3eed21ef7a635e5f465530e9cc97836a44b0fa84ccd1f1535f9",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

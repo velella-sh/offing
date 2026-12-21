@@ -13,14 +13,14 @@
     {
       "title": "yuku-codegen official npm registry metadata",
       "url": "https://registry.npmjs.org/yuku-codegen",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/16be46a66c7c623812ef3c8d45d361cf64ca8bb7b8b4f45264afd20a7cb59e89.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

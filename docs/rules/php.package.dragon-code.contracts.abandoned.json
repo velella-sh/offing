@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "dragon-code/contracts is abandoned",
-  "summary": "Packagist marks dragon-code/contracts as abandoned and no longer maintained.",
+  "summary": "Packagist marks dragon-code/contracts as abandoned.",
   "sources": [
     {
       "title": "dragon-code/contracts official Packagist package metadata",
       "url": "https://packagist.org/packages/dragon-code/contracts.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/76b08fcd593dca699c1fed8abe23c18a99363c623f4adc8b294c296796f3d0e3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

@@ -1,12 +1,12 @@
 ---
 title: "System.Linq.Dynamic is deprecated on NuGet — dates, impact, migration"
-description: "NuGet marks 7 listed stable version(s) of System.Linq.Dynamic as deprecated (reasons: Legacy)."
+description: "NuGet marks 7 listed stable versions of System.Linq.Dynamic as deprecated (reason: Legacy)."
 layout: doc
 permalink: "/rules/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.html"
 canonical_url: "https://velella.sh/offing/rules/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.html"
 image: "/assets/og/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.json"
 ---
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:nuget/System.Linq.Dynamic
 ```
 
-NuGet marks 7 listed stable version(s) of System.Linq.Dynamic as deprecated (reasons: Legacy). The publisher's message: "Dynamic LINQ: https://www.nuget.org/packages/System.Linq.Dynamic.Core Dynamic LINQ (EF Core): https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.DynamicLinq Dynamic LINQ (EF 6): https://www.nuget.org/packages/EntityFramework.DynamicLinq GitHub: https://github.com/zzzprojects/System.Linq.Dynamic.Core Website: https://dynamic-linq.net/"
+NuGet marks 7 listed stable versions of System.Linq.Dynamic as deprecated (reason: Legacy). The publisher's message: "Dynamic LINQ: https://www.nuget.org/packages/System.Linq.Dynamic.Core Dynamic LINQ (EF Core): https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.DynamicLinq Dynamic LINQ (EF 6): https://www.nuget.org/packages/EntityFramework.DynamicLinq GitHub: https://github.com/zzzprojects/System.Linq.Dynamic.Core Website: https://dynamic-linq.net/"
 
 [Look up another package or runtime](../lookup/)
 
@@ -34,13 +34,13 @@ NuGet marks 7 listed stable version(s) of System.Linq.Dynamic as deprecated (rea
 | Date from the source | The source gives no day |
 | Replacement | System.Linq.Dynamic.Core |
 | Evidence last seen | 2026-12-05 |
-| Reviewed | 2026-12-09 by ebb-gates@8, drafted by the `dotnet-2` importer |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@23, drafted by the `dotnet-2` importer |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `dotnet.package.system-linq-dynamic.b71044c66c36.deprecated` |
 
 ## Sources
 
-- [System.Linq.Dynamic NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/system.linq.dynamic/index.json) (accessed 2026-12-09)
+- [System.Linq.Dynamic NuGet registration](https://api.nuget.org/v3/registration5-gz-semver2/system.linq.dynamic/index.json) (accessed 2026-12-19)
 
 ## Detected by
 
@@ -74,9 +74,9 @@ This page is generated from [`registry/dotnet.json`](https://github.com/velella-
       "url": "https://velella.sh/offing/rules/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/dotnet.package.system-linq-dynamic.b71044c66c36.deprecated.html",
       "headline": "System.Linq.Dynamic is deprecated on NuGet — dates, impact, migration",
-      "description": "NuGet marks 7 listed stable version(s) of System.Linq.Dynamic as deprecated (reasons: Legacy).",
+      "description": "NuGet marks 7 listed stable versions of System.Linq.Dynamic as deprecated (reason: Legacy).",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "deprecated",
         "dotnet",

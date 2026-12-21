@@ -1,18 +1,18 @@
 ---
 title: "Google Cloud Functions Node.js 6 runtime is end-of-life — dates, impact, migration"
-description: "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime."
+description: "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned in 2020-08. Google no longer provides maintenance for that runtime."
 layout: doc
 permalink: "/rules/serverless.google-cloud-functions.nodejs6.html"
 canonical_url: "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs6.html"
 image: "/assets/og/serverless.google-cloud-functions.nodejs6.svg"
-review_date: "2026-12-09"
-last_modified_at: "2026-12-09"
+review_date: "2026-12-19"
+last_modified_at: "2026-12-19"
 json_twin: "/rules/serverless.google-cloud-functions.nodejs6.json"
 ---
 
 # Google Cloud Functions Node.js 6 runtime is end-of-life
 
-**End of life.** The source gives no day. Replacement: nodejs24 or nodejs26. Source: [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support).
+**End of life** as of 2020-08-31. Replacement: nodejs24 or nodejs26. Source: [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support).
 
 Check a version:
 
@@ -20,7 +20,7 @@ Check a version:
 offing check pkg:generic/google-cloud-functions-runtime/nodejs6
 ```
 
-The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime.
+The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned in 2020-08. Google no longer provides maintenance for that runtime.
 
 [Look up another package or runtime](../lookup/)
 
@@ -31,16 +31,16 @@ The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nod
 | Ecosystem | `serverless` |
 | Component | `pkg:generic/google-cloud-functions-runtime/nodejs6` |
 | Affected versions | `vers:semver/*` |
-| Date from the source | The source gives no day |
+| Date from the source | 2020-08-31 |
 | Replacement | nodejs24 or nodejs26 |
 | Evidence last seen | 2026-10-30 |
-| Reviewed | 2026-12-09 by ebb-gates@6 |
-| Review due | 2027-03-09 (90 days after the last review) |
+| Reviewed | 2026-12-19 by ebb-gates@25 |
+| Review due | 2027-03-19 (90 days after the last review) |
 | Rule ID | `serverless.google-cloud-functions.nodejs6` |
 
 ## Sources
 
-- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-09)
+- [Cloud Run functions runtime support](https://cloud.google.com/functions/docs/runtime-support) (accessed 2026-12-19)
 
 ## Migration
 
@@ -91,9 +91,9 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
       "url": "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs6.html",
       "mainEntityOfPage": "https://velella.sh/offing/rules/serverless.google-cloud-functions.nodejs6.html",
       "headline": "Google Cloud Functions Node.js 6 runtime is end-of-life — dates, impact, migration",
-      "description": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "description": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned in 2020-08. Google no longer provides maintenance for that runtime.",
       "inLanguage": "en",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "keywords": [
         "end-of-life",
         "serverless",
@@ -128,7 +128,7 @@ This page is generated from [`registry/serverless.json`](https://github.com/vele
           "name": "What is the lifecycle status of pkg:generic/google-cloud-functions-runtime/nodejs6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "End of life. The source gives no day. Affected versions: vers:semver/*. Source: Cloud Run functions runtime support (https://cloud.google.com/functions/docs/runtime-support)."
+            "text": "End of life as of 2020-08-31. Affected versions: vers:semver/*. Source: Cloud Run functions runtime support (https://cloud.google.com/functions/docs/runtime-support)."
           }
         },
         {

@@ -66,14 +66,14 @@ The `php` detector. See [Detectors](../DETECTORS.md) and [Compatibility](../COMP
 
 ### Same ecosystem
 
-- [10up/wp-minions is abandoned](php.package.10up.wp-minions.abandoned.html)
-- [24slides/laravel-saml2 is abandoned](php.package.24slides.laravel-saml2.abandoned.html)
-- [2amigos/google-places-library is abandoned](php.package.2amigos.google-places-library.abandoned.html)
-- [2amigos/yii2-arrayquery-component is abandoned](php.package.2amigos.yii2-arrayquery-component.abandoned.html)
-- [2amigos/yii2-chartjs-widget is abandoned](php.package.2amigos.yii2-chartjs-widget.abandoned.html)
-- [2amigos/yii2-ckeditor-widget is abandoned](php.package.2amigos.yii2-ckeditor-widget.abandoned.html)
-- [2amigos/yii2-date-picker-widget is abandoned](php.package.2amigos.yii2-date-picker-widget.abandoned.html)
-- [2amigos/yii2-date-time-picker-widget is abandoned](php.package.2amigos.yii2-date-time-picker-widget.abandoned.html)
+- [Drupal core 8 end of life](php.drupal.end-of-life-8.html)
+- [Drupal core 9 end of life](php.drupal.end-of-life-9.html)
+- [illuminate/auth 8 upstream security support ended](php.framework.laravel.illuminate.auth.8.support.html)
+- [illuminate/broadcasting 8 upstream security support ended](php.framework.laravel.illuminate.broadcasting.8.support.html)
+- [illuminate/bus 8 upstream security support ended](php.framework.laravel.illuminate.bus.8.support.html)
+- [illuminate/cache 8 upstream security support ended](php.framework.laravel.illuminate.cache.8.support.html)
+- [illuminate/collections 8 upstream security support ended](php.framework.laravel.illuminate.collections.8.support.html)
+- [illuminate/config 8 upstream security support ended](php.framework.laravel.illuminate.config.8.support.html)
 
 
 ## Data

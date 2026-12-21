@@ -7,26 +7,26 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "NuGet.Configuration is deprecated on NuGet",
-  "summary": "NuGet marks 14 listed stable version(s) of NuGet.Configuration as deprecated (reasons: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
+  "summary": "NuGet marks 14 listed stable versions of NuGet.Configuration as deprecated (reason: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
   "sources": [
     {
       "title": "NuGet.Configuration NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.configuration/page/1.0.0-master-50021939/4.8.2.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/66afbc95b54a6782682c36b2d31c95ac255b0f4a6e0edf3f9d686027a6c53ab6.snapshot"
     },
     {
       "title": "NuGet.Configuration NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.configuration/page/4.9.0-rtm.5658/6.0.3-rc.1.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/745dad8e264eca4d699e8a002e907ec3abf484433ec410801703a69275960381.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

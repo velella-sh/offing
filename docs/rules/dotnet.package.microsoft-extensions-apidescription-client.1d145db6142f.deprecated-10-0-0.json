@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "Microsoft.Extensions.ApiDescription.Client is deprecated on NuGet",
-  "summary": "NuGet marks 16 listed stable version(s) of Microsoft.Extensions.ApiDescription.Client as deprecated (reasons: Other). The publisher's message: \"This package has been deprecated. You can learn more at https://learn.microsoft.com/aspnet/core/breaking-changes/10/apidescription-client-deprecated?view=aspnetcore-10.0\"",
+  "summary": "NuGet marks 16 listed stable versions of Microsoft.Extensions.ApiDescription.Client as deprecated (reason: Other). The publisher's message: \"This package has been deprecated. You can learn more at https://learn.microsoft.com/aspnet/core/breaking-changes/10/apidescription-client-deprecated?view=aspnetcore-10.0\"",
   "sources": [
     {
       "title": "Microsoft.Extensions.ApiDescription.Client NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/9.0.0-preview.4.24267.6/11.0.0-preview.7.26381.103.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/4e81a376e5aea0e7e1b58d6a4fa2e4472ba90a95cfe57f9621e1d5b199ac9bc7.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

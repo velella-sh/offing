@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "hoa/iterator is abandoned",
-  "summary": "Packagist marks hoa/iterator as abandoned and no longer maintained.",
+  "summary": "Packagist marks hoa/iterator as abandoned.",
   "sources": [
     {
       "title": "hoa/iterator official Packagist package metadata",
       "url": "https://packagist.org/packages/hoa/iterator.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/70e073cf457a608314186e2d394289e3f3b4bb1862c5e05de84653a9f3bb28db.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

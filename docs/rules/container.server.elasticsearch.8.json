@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "container.server.elasticsearch.8",
+  "ecosystem": "container",
+  "purl": "pkg:docker/library/elasticsearch",
+  "affectedVersions": "vers:semver/8.19.26",
+  "event": "scheduled-end-of-life",
+  "severity": "low",
+  "title": "elasticsearch official image: Elasticsearch 8 end of the Elastic Support Term",
+  "summary": "Elastic Product and Version End of Life Policy publishes 2027-07-15 for the end of the Elastic Support Term of Elasticsearch 8. The Docker Official Images definition ties these tags to that release line.",
+  "deadline": "2027-07-15",
+  "sources": [
+    {
+      "title": "Elastic Product and Version End of Life Policy",
+      "url": "https://www.elastic.co/support/eol",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Docker Official Images library/elasticsearch",
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/elasticsearch",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/elasticsearch",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

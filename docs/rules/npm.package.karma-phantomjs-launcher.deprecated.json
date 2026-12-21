@@ -13,15 +13,15 @@
     {
       "title": "karma-phantomjs-launcher official npm registry metadata",
       "url": "https://registry.npmjs.org/karma-phantomjs-launcher",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-21",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/b7a22a71f3c09259bfe8fa87dc6552ca7fee52865c1dbbbb74b73d923ae98de3.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-16",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-21",
+    "reviewer": "ebb-gates@33"
   },
   "migration": {
     "constraints": [

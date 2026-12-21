@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "php-http/message-factory is abandoned",
-  "summary": "Packagist marks php-http/message-factory as abandoned and no longer maintained, and the author suggests using psr/http-factory instead.",
+  "summary": "Packagist marks php-http/message-factory as abandoned, and the author suggests using psr/http-factory instead.",
   "replacement": "psr/http-factory",
   "sources": [
     {
       "title": "php-http/message-factory official Packagist package metadata",
       "url": "https://packagist.org/packages/php-http/message-factory.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/aed6ce716d3ca0b2fd55ec7225ad8a9c7696092e2b314a0cb5560d140d6492da.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

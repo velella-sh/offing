@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "medium",
   "title": "NuGet.LibraryModel is deprecated on NuGet",
-  "summary": "NuGet marks 14 listed stable version(s) of NuGet.LibraryModel as deprecated (reasons: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
+  "summary": "NuGet marks 14 listed stable versions of NuGet.LibraryModel as deprecated (reason: Legacy). The publisher's message: \"You can learn more about NuGet Client SDK support policy from https://learn.microsoft.com/nuget/reference/nuget-client-sdk.\"",
   "sources": [
     {
       "title": "NuGet.LibraryModel NuGet registration page",
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.librarymodel/page/3.2.0/5.0.0-rtm.5856.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/768de35bb3f484a3f083da29c586766c163d0504c42ce5f327d811b300940ff6.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@8"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

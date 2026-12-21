@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "infrastructure.perl.end-of-life-5.28",
+  "ecosystem": "infrastructure",
+  "purl": "pkg:generic/perl",
+  "affectedVersions": "vers:semver/>=5.28.0|<5.29.0-0",
+  "event": "end-of-life",
+  "severity": "high",
+  "title": "Perl 5.28 end of life",
+  "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+  "sources": [
+    {
+      "title": "Perl 5.44 maintenance and support policy",
+      "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@31"
+  }
+}

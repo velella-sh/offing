@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "ebb.rule.v1",
+  "id": "database.server.sql-server.13.0",
+  "ecosystem": "database",
+  "purl": "pkg:generic/sql-server",
+  "affectedVersions": "vers:intdot/>=13.0|<13.1",
+  "event": "end-of-support",
+  "severity": "high",
+  "title": "Microsoft SQL Server 2016 end of Extended Support for the product",
+  "summary": "Microsoft SQL Server 2016 lifecycle publishes 2026-07-14 for the end of Extended Support for the product of Microsoft SQL Server 2016.",
+  "deadline": "2026-07-14",
+  "sources": [
+    {
+      "title": "Microsoft SQL Server 2016 lifecycle",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/25d11ffdb2bf3b4712084a59fef9220fca9ae2354445ec0544b37fd863c199b2-1f0f085d16cef1e6bca63bb8e81fb6123684010fff5ca5d75703f65a8333f11c",
+      "archivedAt": "2026-12-20"
+    },
+    {
+      "title": "Microsoft SQL Server build versions",
+      "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+      "accessedAt": "2026-12-20",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+      "archivedAt": "2026-12-20"
+    }
+  ],
+  "provenance": {
+    "observedAt": "2026-12-20",
+    "reviewedAt": "2026-12-20",
+    "reviewer": "ebb-gates@32"
+  }
+}

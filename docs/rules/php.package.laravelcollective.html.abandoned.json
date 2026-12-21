@@ -7,20 +7,20 @@
   "event": "deprecated",
   "severity": "high",
   "title": "laravelcollective/html is abandoned",
-  "summary": "Packagist marks laravelcollective/html as abandoned and no longer maintained, and the author suggests using spatie/laravel-html instead.",
+  "summary": "Packagist marks laravelcollective/html as abandoned, and the author suggests using spatie/laravel-html instead.",
   "replacement": "spatie/laravel-html",
   "sources": [
     {
       "title": "laravelcollective/html official Packagist package metadata",
       "url": "https://packagist.org/packages/laravelcollective/html.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/17f85fed009958cc70c5849a3f7f7bff5c96e7a45a5d51b8b06cb8592473b2a1.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

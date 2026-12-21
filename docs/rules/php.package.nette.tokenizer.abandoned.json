@@ -7,19 +7,19 @@
   "event": "deprecated",
   "severity": "high",
   "title": "nette/tokenizer is abandoned",
-  "summary": "Packagist marks nette/tokenizer as abandoned and no longer maintained.",
+  "summary": "Packagist marks nette/tokenizer as abandoned.",
   "sources": [
     {
       "title": "nette/tokenizer official Packagist package metadata",
       "url": "https://packagist.org/packages/nette/tokenizer.json",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fd986945f22dc5d6c19314fdff953171a62554832ff723f4995f5cdc2055d999.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

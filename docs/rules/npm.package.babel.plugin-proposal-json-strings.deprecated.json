@@ -13,14 +13,14 @@
     {
       "title": "@babel/plugin-proposal-json-strings official npm registry metadata",
       "url": "https://registry.npmjs.org/@babel%2fplugin-proposal-json-strings",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/0c950a50cb31221982699e7addfa5134def0ed962e7d89d54e3244f54a5cd4fd.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

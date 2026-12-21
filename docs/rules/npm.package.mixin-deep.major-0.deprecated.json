@@ -6,20 +6,20 @@
   "affectedVersions": "vers:npm/0.1.0",
   "event": "deprecated",
   "severity": "medium",
-  "title": "mixin-deep majors 0 are deprecated",
+  "title": "mixin-deep major 0 is deprecated",
   "summary": "Critical bug fixed in v2.0.1, please upgrade to the latest version.",
   "sources": [
     {
       "title": "mixin-deep official npm registry metadata",
       "url": "https://registry.npmjs.org/mixin-deep",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/2a204ee0d41a5bb8e1f048c0a07cc3c339876e4d3fc00b190607e025581ad963.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }

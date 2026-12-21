@@ -6,20 +6,21 @@
   "affectedVersions": "vers:npm/2.0.0|2.0.1-canary-20241112013415|2.0.1-canary-20241112044734|2.0.1-canary-20241112050646|2.0.1-canary-20241113094916|2.0.1-canary-20241114095617|2.0.1-canary-20241114095805|2.0.1-canary-20241114224006|2.0.1-canary-20241114225255|2.0.1-canary-20241115080446|2.0.1-canary-20241115094332|2.0.1-canary-20241115100609|2.1.0-canary-20241115192830|2.1.0-canary-20241118102051|2.1.0-canary-20241118102111|2.1.0-canary-20241119082921|2.1.0-canary-20241119094533|2.1.0-canary-20241119100717|2.1.0-canary-20241120102613|2.1.0-canary-20241125074900|2.1.0-canary-20241125080235|2.1.0-canary-20241125101344|2.1.0-canary-20241125101452|2.1.0-canary-20241125101530|2.1.0-canary-20241126102052|2.1.0-canary-20241126104400|2.1.0-canary-20241126223728|2.1.0-canary-20241126224519|2.1.0-canary-20241127102835|2.1.0-canary-20241127102929|2.1.0-canary-20241127105048|2.1.0-canary-20241128095942|2.1.0-canary-20241128100107|2.1.0-canary-20241128134801|2.1.0-canary-20241129102853|2.1.0-canary-20241202111750|2.1.0-canary-20241202194028|2.1.0-canary-20241202204356|2.1.0-canary-20241202215151|2.1.0-canary-20241203100809|2.1.0-canary-20241203191007|2.1.0-canary-20241205053408|2.1.0-canary-20241205102441|2.1.0-canary-20241205102442|2.1.0-canary-20241205104525|2.1.0-canary-20241206064425|2.1.0-canary-20241206080821|2.1.0-canary-20241206180944|2.1.0-canary-20241210160547|2.1.0-canary-20241210160712|2.1.0-canary-20241211084257|2.1.0-canary-20241211084732",
   "event": "deprecated",
   "severity": "medium",
-  "title": "@solana/web3.js majors 2 are deprecated",
+  "title": "@solana/web3.js major 2 is deprecated",
   "summary": "@solana/web3.js version 2.0 is now @solana/kit! Remove @solana/web3.js@2 from your dependencies and replace it with @solana/kit. As needed, upgrade all of your @solana-program/* dependencies to the latest versions that use Kit.",
+  "replacement": "@solana/kit",
   "sources": [
     {
       "title": "@solana/web3.js official npm registry metadata",
       "url": "https://registry.npmjs.org/@solana%2fweb3.js",
-      "accessedAt": "2026-12-09",
+      "accessedAt": "2026-12-19",
       "archivedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/d2507ebd3befc8e996e04494603c0db0dc3880f804489b16c31d03f5f5bff1ed.snapshot"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-06",
-    "reviewedAt": "2026-12-09",
-    "reviewer": "ebb-gates@6"
+    "reviewedAt": "2026-12-19",
+    "reviewer": "ebb-gates@23"
   }
 }
