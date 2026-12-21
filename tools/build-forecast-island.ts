@@ -71,6 +71,8 @@ export async function buildForecastIsland(directory = "docs/forecast"): Promise<
     target: "es2022",
     write: false,
     minifyIdentifiers: true,
+    minifySyntax: true,
+    minifyWhitespace: true,
     mangleProps: /^document$/,
     plugins: [
       {
