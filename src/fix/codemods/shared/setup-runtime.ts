@@ -5,7 +5,8 @@ import { versContains } from "@velella/ebb/vers";
 import { isScalar } from "yaml";
 import type { Scalar, YAMLSeq } from "yaml";
 
-import { RUNTIME_RELEASE_LINES } from "../../../runtime-release-lines.js";
+import { lineSupported, runtimeSchedule } from "../../../runtime-lines.js";
+import type { RuntimeLine } from "../../../runtime-lines.js";
 import type { Finding, ScanResult } from "../../../domain.js";
 import { classifyNodeVersion, runtimeInputText, setupRuntimeInputs } from "../../../detectors/github-actions-node.js";
 import type { SetupRuntime } from "../../../detectors/github-actions-node.js";
@@ -45,6 +46,14 @@ export function setupRuntimePlanner(result: ScanResult) {
   const day = result.asOf ?? result.scannedAt.slice(0, 10);
   const target = runtimeTarget(result);
   const registry = new Map<SetupRuntime, Promise<RegistryV2Rule[]>>();
+  const schedules = new Map<SetupRuntime, Promise<RuntimeLine[]>>();
+  function linesFor(runtime: SetupRuntime): Promise<RuntimeLine[]> {
+    const existing = schedules.get(runtime);
+    if (existing) return existing;
+    const lines = runtimeSchedule(runtime, day).then((schedule) => schedule.lines);
+    schedules.set(runtime, lines);
+    return lines;
+  }
   function rulesFor(runtime: SetupRuntime): Promise<RegistryV2Rule[]> {
     const existing = registry.get(runtime);
     if (existing) return existing;
@@ -67,9 +76,9 @@ export function setupRuntimePlanner(result: ScanResult) {
     for (const runtime of ["node", "python"] as const) {
       const selected = findings.filter((item) => item.ruleId.startsWith(RULE_PREFIX[runtime]));
       if (selected.length === 0) continue;
-      const rules = await rulesFor(runtime);
+      const [rules, lines] = await Promise.all([rulesFor(runtime), linesFor(runtime)]);
       const state = (value: string) => status(runtime, rules, value);
-      edits.push(...(await planRuntime(contents, runtime, selected, day, state, target, refuse)));
+      edits.push(...(await planRuntime(contents, runtime, selected, day, state, target, refuse, lines)));
     }
     return edits;
   };
@@ -83,6 +92,7 @@ async function planRuntime(
   state: (value: string) => VersionStatus,
   target: ReturnType<typeof runtimeTarget>,
   refuse: Refuse | undefined,
+  scheduleLines: readonly RuntimeLine[],
 ): Promise<Edit[]> {
   const { lines, inputs, anchored } = setupRuntimeInputs(contents, runtime);
   if (anchored) {
@@ -97,7 +107,7 @@ async function planRuntime(
     if (matching.length === 0) continue;
     for (const item of matching) used.add(item);
     const edit = list
-      ? matrixEdit(contents, list, runtime, day, state, restrictions)
+      ? matrixEdit(contents, list, day, state, restrictions, scheduleLines)
       : await scalarEdit(contents, runtime, version, target);
     if (typeof edit === "string") {
       for (const item of matching) refuse?.(item, edit);
@@ -136,10 +146,10 @@ function literalNode(node: unknown): node is Scalar & { range: NonNullable<Scala
 function matrixEdit(
   contents: string,
   list: YAMLSeq,
-  runtime: SetupRuntime,
   day: string,
   state: (value: string) => VersionStatus,
   restrictions: boolean,
+  lines: readonly RuntimeLine[],
 ): Edit | string {
   if (restrictions) return "The runtime matrix has include or exclude entries that require manual review.";
   if (!list.flow || !list.range || list.anchor || list.tag || !list.items.every(literalNode))
@@ -147,7 +157,7 @@ function matrixEdit(
   const [start, end] = list.range;
   if (contents.slice(start, end).includes("\n")) return "The runtime matrix is not a single-line literal list.";
   const survivors = list.items.filter((node) => !state(runtimeInputText(node) ?? "").ended);
-  if (!survivors.some((node) => supported(runtime, state(runtimeInputText(node) ?? "").line, day)))
+  if (!survivors.some((node) => supported(lines, state(runtimeInputText(node) ?? "").line, day)))
     return "Removing end-of-life entries would leave no known supported runtime in the matrix.";
   return {
     start,
@@ -156,9 +166,10 @@ function matrixEdit(
   };
 }
 
-function supported(runtime: SetupRuntime, version: string | undefined, day: string): boolean {
-  const dates = version && RUNTIME_RELEASE_LINES[runtime][version];
-  return !!dates && dates[0] <= day && day < dates[1];
+function supported(lines: readonly RuntimeLine[], version: string | undefined, day: string): boolean {
+  if (!version) return false;
+  const line = lines.find((item) => item.line === version);
+  return line !== undefined && lineSupported(line, day);
 }
 
 async function scalarEdit(

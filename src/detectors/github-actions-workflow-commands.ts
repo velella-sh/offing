@@ -159,7 +159,7 @@ export async function workflowCommandFindings(root: string, nodeLegacy?: Registr
     const contents = await readFile(file.absolutePath, "utf8");
     const actionMetadata = !file.path.startsWith(".github/workflows/");
     if (actionMetadata && !file.path.split("/").some((segment) => NON_ACTION_DIRECTORIES.has(segment))) {
-      const runtime = actionRuntimeFinding(contents, file.path, nodeLegacy);
+      const runtime = actionRuntimeFinding(contents, file.path, nodeLegacy, rules);
       if (runtime) findings.push(runtime);
     }
     for (const entry of workflowRunLines(contents, actionMetadata)) {

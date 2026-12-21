@@ -13,6 +13,7 @@ import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { addDays } from "@velella/ebb/forecast";
 import { lookupProduct } from "../ebb-data.js";
+import { withinPickHorizon } from "../runtime-lines.js";
 import type { LookupFinding, LookupResult } from "@velella/ebb/lookup";
 import { MAXIMUM_READ_BYTES } from "../package-files.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";
@@ -441,6 +442,7 @@ export function targetLifecycleIssue(
   target: UpgradeTarget,
   findings: readonly LookupFinding[],
   today: string,
+  soonEnding?: boolean,
 ): UpgradeIssue | undefined {
   const primary = primaryFinding(target.runtime, findings);
   if (primary === undefined) return undefined;
@@ -449,7 +451,10 @@ export function targetLifecycleIssue(
   const ended =
     outOfSupport ||
     (deadline === undefined ? primary.event === "end-of-life" || primary.event === "removed" : deadline <= today);
-  if (!ended && (deadline === undefined || deadline > addDays(today, SOON_ENDING_DAYS))) return undefined;
+  if (!ended) {
+    const withinHorizon = deadline === undefined ? false : (soonEnding ?? deadline <= addDays(today, SOON_ENDING_DAYS));
+    if (!withinHorizon) return undefined;
+  }
   const suggestion = primary.replacement ?? "a newer supported line named by the bundled lifecycle data";
   const subject = `${target.runtime}@${target.version}`;
   if (ended) {
@@ -508,7 +513,10 @@ export async function analyzeTargetLifecycle(
     result = undefined;
   }
   if (result !== undefined) {
-    const lifecycle = targetLifecycleIssue(target, result.findings, today);
+    const primary = primaryFinding(target.runtime, result.findings);
+    const soonEnding =
+      primary?.deadline === undefined ? undefined : await withinPickHorizon(target.runtime, primary.ruleId, today);
+    const lifecycle = targetLifecycleIssue(target, result.findings, today, soonEnding);
     if (lifecycle !== undefined) issues.push({ ...lifecycle, path: first.path, line: first.line });
   }
   issues.push(...pinIssues(pins, target));

@@ -1,4 +1,5 @@
-import { RUNTIME_RELEASE_LINES } from "../runtime-release-lines.js";
+import { lineSupported, runtimeSchedule } from "../runtime-lines.js";
+import type { RuntimeLine } from "../runtime-lines.js";
 import { defineCodemod } from "./kit/define.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
@@ -21,7 +22,6 @@ import type { FilePatch, Refuse } from "./types.js";
 const EXACT_PIN = /^v?\d+(?:\.\d+){0,2}$/;
 const NODE_MAJOR_RANGE = /^vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0$/;
 const NODE_BELOW_MAJOR = /^vers:semver\/<(\d+)\.0\.0$/;
-const PYTHON_UPPER_BOUND = /^vers:pypi\/<(\d+\.\d+)$/;
 const ENGINES_NODE = /^(\s*"node"\s*:\s*")([^"]*)(")/;
 
 type Runtime = "node" | "python";
@@ -153,14 +153,26 @@ function runtimeTargets(findings: readonly Finding[], refuse: Refuse | undefined
 /** The target version for a pin: the lowest uncovered Node.js major, or the lowest supported Python line; each registry is read once. */
 export function runtimeTarget(result: ScanResult): (runtime: Runtime, value: string) => Promise<string | undefined> {
   let covered: Promise<Set<number>> | undefined;
+  let nodeLines: Promise<RuntimeLine[]> | undefined;
   let python: Promise<string | undefined> | undefined;
   const day = result.asOf ?? result.scannedAt.slice(0, 10);
   return async (runtime, value) => {
-    if (runtime === "node") return nextSupportedNode(await (covered ??= coveredNodeMajors(day)), value, day);
+    if (runtime === "node") {
+      return nextSupportedNode(
+        await (covered ??= coveredNodeMajors(day)),
+        await (nodeLines ??= scheduleLines("node", day)),
+        value,
+        day,
+      );
+    }
     const target = await (python ??= lowestSupportedPython(day));
     const current = semver.coerce(value);
     return target && current && semver.lt(current, `${target}.0`) ? target : undefined;
   };
+}
+
+async function scheduleLines(runtime: "node" | "python", day: string): Promise<RuntimeLine[]> {
+  return (await runtimeSchedule(runtime, day)).lines;
 }
 
 /** The raised pin file patch, or undefined when nothing can change; declined and unrewritten findings are reported. */
@@ -267,28 +279,27 @@ async function coveredNodeMajors(day: string): Promise<Set<number>> {
 }
 
 /** The lowest already released Node.js major at or above `value` that no runtime rule covers. */
-function nextSupportedNode(covered: Set<number>, value: string, day: string): string | undefined {
+function nextSupportedNode(
+  covered: Set<number>,
+  lines: readonly RuntimeLine[],
+  value: string,
+  day: string,
+): string | undefined {
   const major = Number.parseInt(value.replace(/^v/, ""), 10);
   if (!Number.isInteger(major)) return undefined;
   let next = major;
   while (covered.has(next)) next += 1;
-  const release = RUNTIME_RELEASE_LINES.node[String(next)];
-  return next > major && release && release[0] <= day && day < release[1] ? String(next) : undefined;
+  const release = lines.find((line) => line.line === String(next));
+  return next > major && release && lineSupported(release, day) ? String(next) : undefined;
 }
 
-/** The lowest Python line that no ended runtime rule covers on `day`: the highest `<3.11` bound among them, here `3.11`. */
+/** The lowest Python release line Ebb reports as supported on `day`, such as `3.11`. */
 async function lowestSupportedPython(day: string): Promise<string | undefined> {
+  const lines = (await scheduleLines("python", day)).filter((line) => lineSupported(line, day));
   let lowest: string | undefined;
-  for (const rule of validateRegistryV2(await loadDataFile("registry/python.json")).rules) {
-    const bound = PYTHON_UPPER_BOUND.exec(rule.vers)?.[1];
-    const ended = rule.event !== "scheduled-end-of-life" && (rule.deadline === undefined || rule.deadline <= day);
-    if (
-      rule.id.startsWith("python.runtime.") &&
-      bound &&
-      ended &&
-      (lowest === undefined || semver.gt(`${bound}.0`, `${lowest}.0`))
-    )
-      lowest = bound;
+  for (const line of lines) {
+    if (!/^\d+\.\d+$/.test(line.line)) continue;
+    if (lowest === undefined || semver.lt(`${line.line}.0`, `${lowest}.0`)) lowest = line.line;
   }
   return lowest;
 }

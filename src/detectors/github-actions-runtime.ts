@@ -10,18 +10,9 @@ import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
 
 export const ACTION_RUNTIME_TARGET = "node24";
 
-const NODE24_NOTICE = {
-  title: "Node 20 is no longer available in GitHub Actions",
-  url: "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-};
-const NODE16_NOTICE = {
-  title: "End of life for Actions Node16",
-  url: "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
-};
-const NODE12_NOTICE = {
-  title: "GitHub Actions: All Actions will run on Node16 instead of Node12",
-  url: "https://github.blog/changelog/2023-05-04-github-actions-all-actions-will-run-on-node16-instead-of-node12/",
-};
+function noticeSource(rule: RegistryV2Rule | undefined) {
+  return rule?.sources.find((source) => source.url.includes("github.blog/changelog/")) ?? rule?.sources[0];
+}
 
 export function actionRuntime(contents: string): { node: Scalar<string>; line: number } | undefined {
   const lines = new LineCounter();
@@ -43,18 +34,25 @@ export function actionRuntimeFinding(
   contents: string,
   path: string,
   nodeLegacy: RegistryV2Rule | undefined,
+  actionRules: readonly RegistryV2Rule[] = [],
 ): DetectorFinding | undefined {
   if (!nodeLegacy) return undefined;
   const runtime = actionRuntime(contents);
   if (!runtime) return undefined;
   const { node, line } = runtime;
   const old = node.value;
+  const runtimeRule = actionRules.find((rule) => rule.id.endsWith(`.${old}`));
+  const targetRule = actionRules.find((rule) => rule.id.endsWith(".node20"));
+  const sources = [noticeSource(runtimeRule), noticeSource(targetRule)].filter(
+    (source, index, all): source is NonNullable<typeof source> =>
+      source !== undefined && all.findIndex((item) => item?.url === source.url) === index,
+  );
   return {
     ...ruleFinding(nodeLegacy, path, line, `${path} declares the retired GitHub Actions JavaScript runtime ${old}.`),
     title: `GitHub Actions JavaScript runtime ${old} is retired`,
-    deadline: old === "node12" ? "2023-06-14" : "2024-11-12",
+    ...(runtimeRule?.deadline ? { deadline: runtimeRule.deadline } : {}),
     replacement: ACTION_RUNTIME_TARGET,
-    sources: [old === "node12" ? NODE12_NOTICE : NODE16_NOTICE, NODE24_NOTICE],
+    sources,
     migration: {
       constraints: ["Node.js 24 needs a supported GitHub Actions runner."],
       steps: [

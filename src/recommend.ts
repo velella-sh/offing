@@ -1,4 +1,5 @@
-import { RUNTIME_RELEASE_LINES } from "./runtime-release-lines.js";
+import { releaseStart, runtimeSchedule } from "./runtime-lines.js";
+import type { RuntimeLine, RuntimeSchedule, RuntimeScheduleKey } from "./runtime-lines.js";
 import type { EvidenceSource } from "./domain.js";
 import { OffingError } from "./offing-error.js";
 import { lookupProduct } from "./ebb-data.js";
@@ -101,7 +102,7 @@ interface Candidate {
   lower: string;
   scheme: string;
   endDate: string;
-  finding: LookupFinding;
+  finding?: LookupFinding;
 }
 
 function toCandidate(finding: LookupFinding): Candidate | undefined {
@@ -144,9 +145,9 @@ function describe(result: Pick<RecommendResult, "status" | "recommended" | "supp
 }
 
 /**
- * Answers "which version should I write today?" from the bundled lifecycle rules alone. A line qualifies when it is
- * not ended and its end date is at least `minimumSupportDays` after `asOf`. The newest qualifying line is
- * recommended. The bundled data distinguishes no long-term line from a current one, so newest wins. Reads no network.
+ * Answers "which version should I write today?" from the bundled lifecycle rules alone. Release lines and the
+ * preferred line come from Ebb's `supportedVersions`; a line qualifies when its end date is at least
+ * `minimumSupportDays` after `asOf`, and Ebb's pick wins when it qualifies. Reads no network.
  */
 function validate(input: RecommendInput): RecommendResult["query"] {
   const minimumSupportDays = input.minimumSupportDays ?? DEFAULT_MINIMUM_SUPPORT_DAYS;
@@ -171,26 +172,75 @@ function noData(query: RecommendResult["query"], product?: RecommendResult["prod
   };
 }
 
-function classify(findings: readonly LookupFinding[], query: RecommendResult["query"], purl: string) {
+function scheduleKey(purl: string): RuntimeScheduleKey | undefined {
+  if (purl === "pkg:generic/nodejs") return "node";
+  if (purl === "pkg:generic/python") return "python";
+  if (purl === "pkg:docker/library/node") return "container-node";
+  return undefined;
+}
+
+function scheduleCandidate(line: RuntimeLine, findings: readonly LookupFinding[]): Candidate {
+  const range = parseVersLenient(line.vers);
+  const first = range.constraints[0];
+  const finding = findings.find((item) => item.ruleId === line.ruleId);
+  return {
+    line: line.line,
+    lower: first?.version ?? line.line,
+    scheme: range.scheme,
+    endDate: line.end ?? "",
+    ...(finding === undefined ? {} : { finding }),
+  };
+}
+
+function classifyFindings(
+  findings: readonly LookupFinding[],
+  query: RecommendResult["query"],
+  key: RuntimeScheduleKey | undefined,
+  thresholdDay: number,
+  schedule: RuntimeSchedule | undefined,
+  qualifyingLines: ReadonlySet<string>,
+): { qualifying: Candidate[]; avoid: AvoidedLine[] } {
   const asOfDay = dayNumber(query.asOf);
-  const thresholdDay = asOfDay + query.minimumSupportDays;
-  const schedule =
-    purl === "pkg:generic/nodejs"
-      ? RUNTIME_RELEASE_LINES.node
-      : purl === "pkg:generic/python"
-        ? RUNTIME_RELEASE_LINES.python
-        : undefined;
   const qualifying: Candidate[] = [];
   const avoid: AvoidedLine[] = [];
   for (const finding of findings) {
     const candidate = toCandidate(finding);
-    const start = finding.releaseDate ?? (candidate && schedule?.[candidate.line]?.[0]);
+    const start = finding.releaseDate ?? (candidate && key ? releaseStart(key, candidate.line) : undefined);
     if (start && start > query.asOf) continue;
-    if (candidate !== undefined && dayNumber(candidate.endDate) >= thresholdDay) qualifying.push(candidate);
+    if (candidate && qualifyingLines.has(candidate.line)) continue;
+    if (!schedule && candidate !== undefined && dayNumber(candidate.endDate) >= thresholdDay)
+      qualifying.push(candidate);
     else avoid.push(avoidEntry(finding, asOfDay, thresholdDay));
   }
-  qualifying.sort(newestFirst);
-  return { qualifying, avoid: avoid.sort(bySortKey) };
+  return { qualifying, avoid };
+}
+
+function classify(
+  findings: readonly LookupFinding[],
+  query: RecommendResult["query"],
+  purl: string,
+  schedule?: RuntimeSchedule,
+) {
+  const thresholdDay = dayNumber(query.asOf) + query.minimumSupportDays;
+  const key = scheduleKey(purl);
+  const scheduled =
+    schedule?.lines
+      .filter((line) => line.end !== undefined && dayNumber(line.end) >= thresholdDay)
+      .map((line) => scheduleCandidate(line, findings)) ?? [];
+  const fromFindings = classifyFindings(
+    findings,
+    query,
+    key,
+    thresholdDay,
+    schedule,
+    new Set(scheduled.map((candidate) => candidate.line)),
+  );
+  const qualifying = [...(schedule ? scheduled : []), ...fromFindings.qualifying].sort(newestFirst);
+  if (schedule?.recommended) {
+    const index = qualifying.findIndex((candidate) => candidate.line === schedule.recommended);
+    if (index > 0) qualifying.unshift(...qualifying.splice(index, 1));
+  }
+  return { qualifying, avoid: fromFindings.avoid.sort(bySortKey) };
 }
 
 function uniqueSources(findings: readonly LookupFinding[]): EvidenceSource[] {
@@ -211,7 +261,9 @@ export async function recommendVersion(input: RecommendInput): Promise<Recommend
   const product = { id, purl, name };
   if (lookup.findings.length === 0) return noData(query, product);
 
-  const { qualifying, avoid } = classify(lookup.findings, query, purl);
+  const key = scheduleKey(purl);
+  const schedule = key === undefined ? undefined : await runtimeSchedule(key, query.asOf);
+  const { qualifying, avoid } = classify(lookup.findings, query, purl, schedule);
   const [best, ...others] = qualifying;
   const pick = best === undefined ? {} : { recommended: best.line, supportedUntil: best.endDate };
   const status: RecommendStatus = best === undefined ? "no-qualifying-line" : "recommended";
@@ -223,7 +275,7 @@ export async function recommendVersion(input: RecommendInput): Promise<Recommend
     ...pick,
     alternatives: others.map((candidate) => ({ line: candidate.line, supportedUntil: candidate.endDate })),
     avoid,
-    sources: uniqueSources(best === undefined ? lookup.findings : [best.finding]),
+    sources: uniqueSources(best?.finding === undefined ? lookup.findings : [best.finding]),
     message: describe({ status, ...pick }, product.name),
   };
 }
