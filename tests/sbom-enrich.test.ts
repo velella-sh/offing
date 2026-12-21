@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import { enrichSbomFile } from "../src/sbom/enrich.js";
 import { runCli } from "./cli-runner.js";
 
 test("sbom enrich reports usage, unreadable input and invalid document errors", async (t) => {
@@ -28,4 +29,18 @@ test("sbom enrich reports usage, unreadable input and invalid document errors", 
     assert.equal(failure.code, 4, failure.stderr);
     assert.equal(failure.stdout, "");
   }
+});
+
+test("enrichSbomFile rethrows unexpected enrich errors", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-sbom-enrich-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const path = join(root, "bom.json");
+  await writeFile(path, "{}");
+  const boom = new Error("boom");
+  await assert.rejects(
+    enrichSbomFile(path, () => {
+      throw boom;
+    }),
+    (error) => error === boom,
+  );
 });

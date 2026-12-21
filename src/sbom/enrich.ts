@@ -5,7 +5,7 @@ import { enrichSbom } from "@velella/ebb/sbom";
 
 import { OffingError } from "../offing-error.js";
 
-export async function enrichSbomFile(path: string) {
+export async function enrichSbomFile(path: string, enrich: typeof enrichSbom = enrichSbom) {
   let input: unknown;
   try {
     input = JSON.parse(await readFile(path, "utf8"));
@@ -14,7 +14,7 @@ export async function enrichSbomFile(path: string) {
     throw new OffingError("invalid-sbom", `Cannot read SBOM ${path}: ${message}`);
   }
   try {
-    return enrichSbom(input, undefined, undefined, { predictions: true }).document;
+    return enrich(input, undefined, undefined, { predictions: true }).document;
   } catch (error) {
     if (error instanceof EbbError && error.code === "data-unavailable") {
       throw new OffingError("invalid-sbom", error.message);
