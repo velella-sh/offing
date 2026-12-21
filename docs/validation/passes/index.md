@@ -11,3 +11,4 @@ One page per pass that grew a corpus bucket: how its repositories were chosen, h
 - [Python corpus at 200 repositories](python-200.md)
 - [Rust corpus at 200 repositories](rust-200.md)
 - [Ebb 0.2.2 corpus review](ebb-0.2.2-corpus.md)
+- [Ebb 0.2.10 corpus review](ebb-0.2.10-corpus.md)

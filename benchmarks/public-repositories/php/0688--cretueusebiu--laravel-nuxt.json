@@ -146,6 +146,16 @@
         "url": "https://packagist.org/packages/fruitcake/laravel-cors",
         "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, composer.lock:522 reads \"\\\"version\\\": \\\"v2.0.3\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
       }
+    },
+    {
+      "ruleId": "php.framework.laravel.laravel.framework.8.support",
+      "path": "composer.lock",
+      "line": 897,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 5e11260d91c32924847fb32053ffecabe89207bd, composer.lock:897 matches Ebb 0.2.10 rule php.framework.laravel.laravel.framework.8.support (laravel/framework 8 upstream security support ended)."
+      }
     }
   ]
 }

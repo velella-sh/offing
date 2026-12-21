@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Read .ruby-version:1 at this commit: `2.3.1`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.gem.paperclip.deprecated",
+      "path": "Gemfile.lock",
+      "line": 834,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+        "note": "At 66ed69a91c65527010f970a746a87557bf9b0856, Gemfile.lock:834 matches Ebb 0.2.10 rule ruby.gem.paperclip.deprecated (Paperclip is deprecated)."
+      }
+    },
+    {
+      "ruleId": "ruby.gem.paperclip.deprecated",
+      "path": "Gemfile",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+        "note": "At 66ed69a91c65527010f970a746a87557bf9b0856, Gemfile:55 matches Ebb 0.2.10 rule ruby.gem.paperclip.deprecated (Paperclip is deprecated)."
+      }
     }
   ]
 }

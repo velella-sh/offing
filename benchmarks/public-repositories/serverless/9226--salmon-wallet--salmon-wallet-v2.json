@@ -150,6 +150,16 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At c0eff002c4f9106e16d4e9665a92e6f41c5978c0, package.json:102 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.end-of-support-2",
+      "path": "package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+        "note": "At c0eff002c4f9106e16d4e9665a92e6f41c5978c0, package.json:27 matches Ebb 0.2.10 rule npm.package.aws-sdk.end-of-support-2 (AWS SDK for JavaScript v2 end of support)."
+      }
     }
   ]
 }

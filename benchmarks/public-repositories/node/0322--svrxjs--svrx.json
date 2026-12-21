@@ -224,6 +224,16 @@
         "url": "https://www.npmjs.com/package/supertest",
         "note": "At 7abfdc3331fbbf5d06d8fd04eb4f82d00e3c683e, package.json:36 reads \"\\\"supertest\\\": \\\"^4.0.2\\\",\". Ebb 0.2.2: supertest majors 0–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.socket.io.security-before-2.4.0",
+      "path": "packages/svrx/package.json",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/socketio/socket.io/c239eb5d8945cee40a696a26e4aca00016f9565f/SECURITY.md",
+        "note": "At 7abfdc3331fbbf5d06d8fd04eb4f82d00e3c683e, packages/svrx/package.json:57 matches Ebb 0.2.10 rule npm.package.socket.io.security-before-2.4.0 (socket.io < 2.4.0 no longer receives security support)."
+      }
     }
   ]
 }

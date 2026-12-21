@@ -46,8 +46,8 @@
       "repositories": 77
     },
     "java": {
-      "findings": 79,
-      "repositories": 25
+      "findings": 80,
+      "repositories": 26
     },
     "kubernetes": {
       "findings": 186,
@@ -58,11 +58,11 @@
       "repositories": 283
     },
     "npm": {
-      "findings": 495,
+      "findings": 560,
       "repositories": 187
     },
     "php": {
-      "findings": 201,
+      "findings": 238,
       "repositories": 50
     },
     "python": {
@@ -70,7 +70,7 @@
       "repositories": 233
     },
     "ruby": {
-      "findings": 309,
+      "findings": 506,
       "repositories": 81
     },
     "rust": {

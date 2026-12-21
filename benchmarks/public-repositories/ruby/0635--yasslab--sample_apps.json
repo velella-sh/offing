@@ -1380,6 +1380,1826 @@
         "kind": "maintainer-review",
         "note": "Read 8_0/ch14/Gemfile:4 at this commit: `ruby '3.2.11'`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:4 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:8 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:15 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:28 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:42 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:42 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:43 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:45 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 47,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:47 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 47,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:47 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:48 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:50 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:50 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:53 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:55 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:55 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 115,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:115 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 115,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:115 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 144,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:144 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 144,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:144 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 150,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:150 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 151,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:151 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 151,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:151 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 151,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:151 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 151,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:151 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 155,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:155 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 155,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:155 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 155,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:155 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:178 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 178,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:178 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch01/Gemfile.lock",
+      "line": 135,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch01/Gemfile.lock:135 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch02/Gemfile.lock",
+      "line": 135,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch02/Gemfile.lock:135 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch03/Gemfile.lock",
+      "line": 168,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch03/Gemfile.lock:168 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch04/Gemfile.lock",
+      "line": 168,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch04/Gemfile.lock:168 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch05/Gemfile.lock",
+      "line": 174,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch05/Gemfile.lock:174 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch06/Gemfile.lock",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch06/Gemfile.lock:175 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch07/Gemfile.lock",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch07/Gemfile.lock:175 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch08/Gemfile.lock",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch08/Gemfile.lock:175 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch09/Gemfile.lock",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch09/Gemfile.lock:175 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch10/Gemfile.lock",
+      "line": 179,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch10/Gemfile.lock:179 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch11/Gemfile.lock",
+      "line": 179,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch11/Gemfile.lock:179 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch12/Gemfile.lock",
+      "line": 179,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch12/Gemfile.lock:179 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch13/Gemfile.lock",
+      "line": 202,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch13/Gemfile.lock:202 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "6_0/ch14/Gemfile.lock",
+      "line": 202,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 857807bbcec4bf7dc3ae76c2b864800673a01d5f, 6_0/ch14/Gemfile.lock:202 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
     }
   ]
 }

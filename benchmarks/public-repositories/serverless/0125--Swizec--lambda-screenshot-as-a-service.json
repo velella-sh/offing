@@ -42,6 +42,16 @@
         "url": "https://www.npmjs.com/package/tar",
         "note": "At 8873c4f4ad9ed95e58186ff11798d07a023210dc, package.json:12 reads \"\\\"tar\\\": \\\"^4.0.1\\\",\". Ebb 0.2.2: tar majors 0–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.end-of-support-2",
+      "path": "package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+        "note": "At 8873c4f4ad9ed95e58186ff11798d07a023210dc, package.json:16 matches Ebb 0.2.10 rule npm.package.aws-sdk.end-of-support-2 (AWS SDK for JavaScript v2 end of support)."
+      }
     }
   ]
 }

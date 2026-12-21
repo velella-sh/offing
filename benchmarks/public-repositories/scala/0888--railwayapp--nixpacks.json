@@ -646,6 +646,176 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, .github/workflows/release.yml:112 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.clock.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3303,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3303 matches Ebb 0.2.10 rule php.framework.symfony.symfony.clock.7.2.support (symfony/clock 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.console.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3377,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3377 matches Ebb 0.2.10 rule php.framework.symfony.symfony.console.7.2.support (symfony/console 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.css-selector.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3470,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3470 matches Ebb 0.2.10 rule php.framework.symfony.symfony.css-selector.7.2.support (symfony/css-selector 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.error-handler.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3602,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3602 matches Ebb 0.2.10 rule php.framework.symfony.symfony.error-handler.7.2.support (symfony/error-handler 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.event-dispatcher.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3677,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3677 matches Ebb 0.2.10 rule php.framework.symfony.symfony.event-dispatcher.7.2.support (symfony/event-dispatcher 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.finder.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3833,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3833 matches Ebb 0.2.10 rule php.framework.symfony.symfony.finder.7.2.support (symfony/finder 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.http-foundation.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3897,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3897 matches Ebb 0.2.10 rule php.framework.symfony.symfony.http-foundation.7.2.support (symfony/http-foundation 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.http-kernel.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 3975,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:3975 matches Ebb 0.2.10 rule php.framework.symfony.symfony.http-kernel.7.2.support (symfony/http-kernel 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.mailer.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 4089,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:4089 matches Ebb 0.2.10 rule php.framework.symfony.symfony.mailer.7.2.support (symfony/mailer 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.mime.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 4169,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:4169 matches Ebb 0.2.10 rule php.framework.symfony.symfony.mime.7.2.support (symfony/mime 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.process.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 4889,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:4889 matches Ebb 0.2.10 rule php.framework.symfony.symfony.process.7.2.support (symfony/process 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.routing.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 4950,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:4950 matches Ebb 0.2.10 rule php.framework.symfony.symfony.routing.7.2.support (symfony/routing 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.string.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 5114,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:5114 matches Ebb 0.2.10 rule php.framework.symfony.symfony.string.7.2.support (symfony/string 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.translation.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 5201,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:5201 matches Ebb 0.2.10 rule php.framework.symfony.symfony.translation.7.2.support (symfony/translation 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.uid.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 5374,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:5374 matches Ebb 0.2.10 rule php.framework.symfony.symfony.uid.7.2.support (symfony/uid 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.var-dumper.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 5448,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:5448 matches Ebb 0.2.10 rule php.framework.symfony.symfony.var-dumper.7.2.support (symfony/var-dumper 7.2 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.yaml.7.2.support",
+      "path": "examples/php-laravel-84/composer.lock",
+      "line": 7956,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://symfony.com/releases/7.2.json",
+        "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:7956 matches Ebb 0.2.10 rule php.framework.symfony.symfony.yaml.7.2.support (symfony/yaml 7.2 upstream security support ended)."
+      }
     }
   ]
 }

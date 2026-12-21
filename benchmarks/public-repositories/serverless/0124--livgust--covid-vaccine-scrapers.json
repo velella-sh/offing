@@ -205,6 +205,16 @@
         "url": "https://www.npmjs.com/package/sinon",
         "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:37 reads \"\\\"sinon\\\": \\\"^10.0.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.end-of-support-2",
+      "path": "package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+        "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:27 matches Ebb 0.2.10 rule npm.package.aws-sdk.end-of-support-2 (AWS SDK for JavaScript v2 end of support)."
+      }
     }
   ]
 }

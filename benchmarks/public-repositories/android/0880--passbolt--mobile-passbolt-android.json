@@ -3,5 +3,16 @@
   "commit": "4523788c4dae3cd531d2f27db6037cb9ff8b9e22",
   "ecosystem": "android",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "java.jvm.kotlin.2.4",
+      "path": "gradle/libs.versions.toml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://kotlinlang.org/docs/releases.html",
+        "note": "At 4523788c4dae3cd531d2f27db6037cb9ff8b9e22, gradle/libs.versions.toml:70 matches Ebb 0.2.10 rule java.jvm.kotlin.2.4 (Kotlin JVM standard library 2.4 end of JVM library security support)."
+      }
+    }
+  ]
 }

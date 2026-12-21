@@ -236,6 +236,556 @@
         "url": "https://www.npmjs.com/package/@react-navigation/native",
         "note": "At a636462b853438903567c9907c188a068021c633, examples/react/react-native/package.json:16 reads \"\\\"@react-navigation/native\\\": \\\"^6.1.18\\\",\". Ebb 0.2.2: @react-navigation/native majors 5–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/auto-refetching/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/auto-refetching/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/basic-persister/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic-persister/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/basic/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/devtools-panel/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/devtools-panel/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/infinite-query-with-max-pages/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/infinite-query-with-max-pages/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/optimistic-updates/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/optimistic-updates/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/pagination/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/pagination/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/query-options-from-a-service/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/query-options-from-a-service/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/router/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/router/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/rxjs/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/rxjs/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "examples/angular/simple/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/simple/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.common.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:11 matches Ebb 0.2.10 rule npm.framework.angular.angular.common.20.support (@angular/common 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/auto-refetching/package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/auto-refetching/package.json:26 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/basic-persister/package.json",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic-persister/package.json:28 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/basic/package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic/package.json:26 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/devtools-panel/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/devtools-panel/package.json:27 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/infinite-query-with-max-pages/package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/infinite-query-with-max-pages/package.json:26 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/optimistic-updates/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/optimistic-updates/package.json:27 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/pagination/package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/pagination/package.json:26 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/query-options-from-a-service/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/query-options-from-a-service/package.json:27 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/router/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/router/package.json:27 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/rxjs/package.json",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/rxjs/package.json:27 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "examples/angular/simple/package.json",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/simple/package.json:26 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:25 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler-cli.20.support (@angular/compiler-cli 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/auto-refetching/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/auto-refetching/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/basic-persister/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic-persister/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/basic/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/devtools-panel/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/devtools-panel/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/infinite-query-with-max-pages/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/infinite-query-with-max-pages/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/optimistic-updates/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/optimistic-updates/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/pagination/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/pagination/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/query-options-from-a-service/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/query-options-from-a-service/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/router/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/router/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/rxjs/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/rxjs/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "examples/angular/simple/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/simple/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.compiler.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:12 matches Ebb 0.2.10 rule npm.framework.angular.angular.compiler.20.support (@angular/compiler 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.forms.20.support",
+      "path": "examples/angular/optimistic-updates/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/optimistic-updates/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.forms.20.support (@angular/forms 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.forms.20.support",
+      "path": "examples/angular/rxjs/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/rxjs/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.forms.20.support (@angular/forms 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.forms.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:14 matches Ebb 0.2.10 rule npm.framework.angular.angular.forms.20.support (@angular/forms 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/auto-refetching/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/auto-refetching/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/basic-persister/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic-persister/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/basic/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/basic/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/devtools-panel/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/devtools-panel/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/infinite-query-with-max-pages/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/infinite-query-with-max-pages/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/optimistic-updates/package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/optimistic-updates/package.json:18 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/pagination/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/pagination/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/query-options-from-a-service/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/query-options-from-a-service/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/router/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/router/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/rxjs/package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/rxjs/package.json:18 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "examples/angular/simple/package.json",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/simple/package.json:17 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:15 matches Ebb 0.2.10 rule npm.framework.angular.angular.platform-browser.20.support (@angular/platform-browser 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.router.20.support",
+      "path": "examples/angular/devtools-panel/package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/devtools-panel/package.json:18 matches Ebb 0.2.10 rule npm.framework.angular.angular.router.20.support (@angular/router 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.router.20.support",
+      "path": "examples/angular/query-options-from-a-service/package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/query-options-from-a-service/package.json:18 matches Ebb 0.2.10 rule npm.framework.angular.angular.router.20.support (@angular/router 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.router.20.support",
+      "path": "examples/angular/router/package.json",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, examples/angular/router/package.json:18 matches Ebb 0.2.10 rule npm.framework.angular.angular.router.20.support (@angular/router 20 upstream LTS ended)."
+      }
+    },
+    {
+      "ruleId": "npm.framework.angular.angular.router.20.support",
+      "path": "integrations/angular-cli-20/package.json",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://v21.angular.dev/reference/releases",
+        "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:16 matches Ebb 0.2.10 rule npm.framework.angular.angular.router.20.support (@angular/router 20 upstream LTS ended)."
+      }
     }
   ]
 }

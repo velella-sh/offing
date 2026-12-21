@@ -12,6 +12,136 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .ruby-version reads `2.7.1`, a Ruby 2.7 pin. The Ruby maintenance branches page marks Ruby 2.7 as end of life (security maintenance ended 2023-03-31)."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actioncable.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:10 matches Ebb 0.2.10 rule ruby.framework.rails.actioncable.6.0.support (actioncable 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailbox.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:14 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailbox.6.0.support (actionmailbox 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionmailer.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:21 matches Ebb 0.2.10 rule ruby.framework.rails.actionmailer.6.0.support (actionmailer 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionpack.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:27 matches Ebb 0.2.10 rule ruby.framework.rails.actionpack.6.0.support (actionpack 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actiontext.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:34 matches Ebb 0.2.10 rule ruby.framework.rails.actiontext.6.0.support (actiontext 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.actionview.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:40 matches Ebb 0.2.10 rule ruby.framework.rails.actionview.6.0.support (actionview 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activejob.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:46 matches Ebb 0.2.10 rule ruby.framework.rails.activejob.6.0.support (activejob 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activemodel.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:49 matches Ebb 0.2.10 rule ruby.framework.rails.activemodel.6.0.support (activemodel 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activerecord.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:51 matches Ebb 0.2.10 rule ruby.framework.rails.activerecord.6.0.support (activerecord 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activestorage.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:54 matches Ebb 0.2.10 rule ruby.framework.rails.activestorage.6.0.support (activestorage 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.activesupport.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 59,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:59 matches Ebb 0.2.10 rule ruby.framework.rails.activesupport.6.0.support (activesupport 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 120,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:120 matches Ebb 0.2.10 rule ruby.framework.rails.rails.6.0.support (rails 6.0 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.railties.6.0.support",
+      "path": "Gemfile.lock",
+      "line": 140,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+        "note": "At 98f060fa7429b7dbb3f6f16a65cd92d02717cfd2, Gemfile.lock:140 matches Ebb 0.2.10 rule ruby.framework.rails.railties.6.0.support (railties 6.0 upstream security support ended)."
+      }
     }
   ]
 }

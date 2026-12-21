@@ -58,6 +58,16 @@
         "url": "https://www.npmjs.com/package/aws-sdk",
         "note": "At b48d118030197e5231f63bf947fdaade4f732619, package.json:3 reads \"\\\"aws-sdk\\\": \\\"^2.1120.0\\\",\". Ebb 0.2.2: aws-sdk is deprecated."
       }
+    },
+    {
+      "ruleId": "npm.package.aws-sdk.end-of-support-2",
+      "path": "package.json",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+        "note": "At b48d118030197e5231f63bf947fdaade4f732619, package.json:3 matches Ebb 0.2.10 rule npm.package.aws-sdk.end-of-support-2 (AWS SDK for JavaScript v2 end of support)."
+      }
     }
   ]
 }

@@ -50,6 +50,156 @@
         "url": "https://packagist.org/packages/oomphinc/composer-installers-extender",
         "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:4787 reads \"\\\"version\\\": \\\"2.0.1\\\",\". Ebb 0.2.2: oomphinc/composer-installers-extender is abandoned."
       }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.bus.8.support",
+      "path": "composer.lock",
+      "line": 3221,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3221 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.bus.8.support (illuminate/bus 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.cache.8.support",
+      "path": "composer.lock",
+      "line": 3274,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3274 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.cache.8.support (illuminate/cache 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.collections.8.support",
+      "path": "composer.lock",
+      "line": 3334,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3334 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.collections.8.support (illuminate/collections 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.config.8.support",
+      "path": "composer.lock",
+      "line": 3388,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3388 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.config.8.support (illuminate/config 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.console.8.support",
+      "path": "composer.lock",
+      "line": 3436,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3436 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.console.8.support (illuminate/console 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.container.8.support",
+      "path": "composer.lock",
+      "line": 3496,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3496 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.container.8.support (illuminate/container 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.contracts.8.support",
+      "path": "composer.lock",
+      "line": 3547,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3547 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.contracts.8.support (illuminate/contracts 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.database.8.support",
+      "path": "composer.lock",
+      "line": 3595,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3595 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.database.8.support (illuminate/database 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.events.8.support",
+      "path": "composer.lock",
+      "line": 3663,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3663 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.events.8.support (illuminate/events 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.filesystem.8.support",
+      "path": "composer.lock",
+      "line": 3718,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3718 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.filesystem.8.support (illuminate/filesystem 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.macroable.8.support",
+      "path": "composer.lock",
+      "line": 3780,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3780 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.macroable.8.support (illuminate/macroable 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.pipeline.8.support",
+      "path": "composer.lock",
+      "line": 3826,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3826 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.pipeline.8.support (illuminate/pipeline 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.support.8.support",
+      "path": "composer.lock",
+      "line": 3874,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3874 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.support.8.support (illuminate/support 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.translation.8.support",
+      "path": "composer.lock",
+      "line": 3942,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3942 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.translation.8.support (illuminate/translation 8 upstream security support ended)."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.illuminate.validation.8.support",
+      "path": "composer.lock",
+      "line": 3994,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+        "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3994 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.validation.8.support (illuminate/validation 8 upstream security support ended)."
+      }
     }
   ]
 }
