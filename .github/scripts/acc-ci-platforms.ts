@@ -3,7 +3,8 @@
 //
 //   node .github/scripts/acc-ci-platforms.ts --check --version X.Y.Z
 //   node .github/scripts/acc-ci-platforms.ts --platform all --version X.Y.Z --source candidate|published \
-//     --cli <cli.js> --action-bundle <index.js> --image ghcr.io/velella-sh/offing:X.Y.Z [--evidence <file>]
+//     --cli <cli.js> --action-bundle <index.js> --image ghcr.io/velella-sh/offing:X.Y.Z \
+//     [--release-tag vX.Y.Z --release-sha <commit>] [--evidence <file>]
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -24,6 +25,8 @@ interface Options {
   cli: string;
   actionBundle: string;
   image: string;
+  releaseTag: string;
+  releaseSha: string;
   evidence?: string;
 }
 
@@ -79,6 +82,10 @@ function parseOptions(argv: readonly string[]): Options {
   const source = values.get("--source") ?? "candidate";
   assert.ok(source === "candidate" || source === "published", `unknown source ${source}`);
   const evidence = values.get("--evidence");
+  const releaseTag = values.get("--release-tag") ?? "";
+  const releaseSha = values.get("--release-sha") ?? "";
+  if (releaseTag) assert.match(releaseTag, /^v\d+\.\d+\.\d+$/, `invalid release tag ${releaseTag}`);
+  if (releaseSha) assert.match(releaseSha, /^[0-9a-f]{40}$/, "invalid --release-sha");
   return {
     check,
     platform,
@@ -87,6 +94,8 @@ function parseOptions(argv: readonly string[]): Options {
     cli: values.get("--cli") ?? "",
     actionBundle: values.get("--action-bundle") ?? "",
     image: values.get("--image") ?? `ghcr.io/velella-sh/offing:${version}`,
+    releaseTag,
+    releaseSha,
     ...(evidence === undefined ? {} : { evidence }),
   };
 }
@@ -404,6 +413,8 @@ function main(): void {
             schemaVersion: "offing.ci-platforms-evidence.v1",
             version: options.version,
             source: options.source,
+            releaseTag: options.releaseTag || null,
+            releaseSha: options.releaseSha || null,
             commit: process.env.GITHUB_SHA ?? null,
             ref: process.env.GITHUB_REF ?? null,
             platforms: rows,

@@ -11,6 +11,17 @@ const root = resolve(import.meta.dirname, "../..");
 const jenkins = await readFile(resolve(root, "integrations/jenkins/Jenkinsfile"), "utf8");
 const bitbucket = await readFile(resolve(root, "integrations/bitbucket/bitbucket-pipelines.yml"), "utf8");
 
+function dockerTemplateScripts(): string[] {
+  const document = parseDocument(bitbucket);
+  assert.equal(document.errors.length, 0);
+  const bitbucketScript = (
+    document.toJS() as { pipelines: { default: Array<{ step: { script: string[] } }> } }
+  ).pipelines.default[0]!.step.script.join("\n");
+  const jenkinsScript = jenkins.match(/sh '''([\s\S]*?)'''/)?.[1];
+  assert.ok(jenkinsScript, "the Jenkinsfile has an sh script");
+  return [jenkinsScript, bitbucketScript];
+}
+
 test("the Jenkinsfile runs the pinned Offing Docker image and reports before the gate can fail the build", () => {
   assert.match(jenkins, /^pipeline \{/m);
   assert.match(jenkins, /agent any/);
@@ -53,10 +64,14 @@ test("the Bitbucket pipeline runs one Docker-based Offing step that reports befo
 });
 
 test("every Offing flag the CI templates pass appears in offing --help", async () => {
-  const flags = new Set(["--fail-on", "--fail-on-eol", "--fail-within", "--image", "--format"]);
-  for (const flag of flags) {
-    assert.ok(jenkins.includes(flag) || bitbucket.includes(flag), `${flag} is missing from the templates`);
-  }
+  const dockerOnly = new Set(["--rm", "--network"]);
+  const flags = new Set(
+    dockerTemplateScripts().flatMap((script) =>
+      [...script.matchAll(/--[\w-]+/g)].map(([flag]) => flag).filter((flag) => !dockerOnly.has(flag)),
+    ),
+  );
+  assert.ok(flags.size > 0);
+  assert.ok(flags.has("--fail-on"));
   const help = await runCli(["--help"]);
   assert.equal(help.code, 0, help.stderr);
   for (const flag of flags) assert.ok(help.stdout.includes(flag), `${flag} is missing from --help`);

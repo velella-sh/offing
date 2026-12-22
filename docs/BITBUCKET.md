@@ -29,7 +29,8 @@ Copy the step into your `bitbucket-pipelines.yml`, or set the same variables in 
 
 The template defaults `fail-on` to `high`, enables `--fail-on-eol`, and sets `--fail-within` to
 `30` days. Override `OFFING_FAIL_ON`, `OFFING_FAIL_ON_EOL`, `OFFING_FAIL_WITHIN`, and
-`OFFING_PATH` with Bitbucket repository variables.
+`OFFING_PATH` with Bitbucket repository variables; an empty `OFFING_FAIL_WITHIN` disables the
+upcoming-deadline window.
 
 ## Image scans and reports
 

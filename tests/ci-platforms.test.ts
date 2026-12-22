@@ -102,6 +102,7 @@ test("the Docker-based Bitbucket, Azure, and Jenkins templates pin the image, ga
   assert.equal(bitbucket.pipelines.default[0]!.step.image, "docker:27-cli");
   assert.deepEqual(bitbucket.pipelines.default[0]!.step.services, ["docker"]);
   assert.ok(bitbucket.pipelines.default[0]!.step.artifacts.includes("offing-report.json"));
+  assert.ok(texts[0]!.includes('fail_within="${OFFING_FAIL_WITHIN-30}"'));
 
   const azure = parse(texts[1]!) as { parameters: Array<{ name: string }>; steps: Array<Record<string, unknown>> };
   const azureNames = new Set(azure.parameters.map((parameter) => parameter.name));
@@ -187,10 +188,15 @@ test("the monthly acceptance workflow covers all five platforms and records real
   const scripts = workflow.jobs.verify?.steps?.map((step) => step.run ?? "").join("\n") ?? "";
   assert.match(scripts, /acc-ci-platforms\.ts[\s\S]*?--platform all/);
   assert.match(scripts, /--evidence "\$evidence"/);
+  assert.match(scripts, /--release-tag "\$RELEASE_TAG" --release-sha "\$RELEASE_SHA"/);
   assert.match(scripts, /acc-ci-platforms\.ts --check/);
   assert.match(scripts, /Real runs: GitHub Actions/);
   assert.match(scripts, /Simulated runs: GitLab, Bitbucket, Azure, and Jenkins/);
   assert.match(scripts, /Ebb data version/);
+  assert.match(scripts, /Release commit:/);
+  assert.ok(
+    workflow.jobs.verify?.steps?.some((step) => step.env?.RELEASE_SHA === "${{ needs.select.outputs.release_sha }}"),
+  );
   assert.ok(workflow.jobs.verify?.steps?.some((step) => step.uses?.startsWith("actions/upload-artifact@")));
 
   const release = parse(await read(".github/workflows/release.yml")) as {

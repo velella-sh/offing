@@ -135,6 +135,8 @@ jobs:
         env:
           VERSION: ${{ needs.select.outputs.version }}
           SOURCE: ${{ needs.select.outputs.source }}
+          RELEASE_TAG: ${{ needs.select.outputs.tag }}
+          RELEASE_SHA: ${{ needs.select.outputs.release_sha }}
           CLI: ${{ steps.prepare.outputs.cli }}
           ACTION_BUNDLE: ${{ steps.prepare.outputs.action }}
           ARTIFACT: ${{ steps.prepare.outputs.artifact }}
@@ -147,11 +149,14 @@ jobs:
           node .github/scripts/acc-ci-platforms.ts \
             --platform all --version "$VERSION" --source "$SOURCE" \
             --cli "$CLI" --action-bundle "$ACTION_BUNDLE" --image "$IMAGE" \
+            --release-tag "$RELEASE_TAG" --release-sha "$RELEASE_SHA" \
             --evidence "$evidence" > "$table" || status=$?
           {
             printf '### CI platform template acceptance\n\n'
             printf -- '- Source: %s\n' "$SOURCE"
             printf -- '- Version: %s\n' "$VERSION"
+            printf -- '- Release tag: %s\n' "${RELEASE_TAG:-none (candidate)}"
+            printf -- '- Release commit: %s\n' "${RELEASE_SHA:-none (candidate)}"
             printf -- '- Commit: %s\n' "$GITHUB_SHA"
             printf -- '- Ref: %s\n' "$GITHUB_REF"
             printf -- '- Artifact: %s\n' "$ARTIFACT"

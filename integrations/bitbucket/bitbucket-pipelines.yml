@@ -24,7 +24,7 @@ pipelines:
             path="${OFFING_PATH:-.}"
             fail_on="${OFFING_FAIL_ON:-high}"
             fail_on_eol="${OFFING_FAIL_ON_EOL:-true}"
-            fail_within="${OFFING_FAIL_WITHIN:-30}"
+            fail_within="${OFFING_FAIL_WITHIN-30}"
             gate_args="--fail-on $fail_on"
             if [ "$fail_on_eol" = "true" ]; then gate_args="$gate_args --fail-on-eol"; fi
             if [ -n "$fail_within" ]; then gate_args="$gate_args --fail-within $fail_within"; fi
