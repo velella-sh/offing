@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
+import { CI_PLATFORMS, ciTemplate } from "../src/ci-templates.js";
 import { CI_WORKFLOW_FILE, applyInitSetup, ciWorkflow, planInitSetup, planSummary } from "../src/init.js";
 import { VERSION } from "../src/version.js";
 import { runCli } from "./cli-runner.js";
@@ -51,18 +52,63 @@ test("the generated workflow pins the action at the released version and carries
   const text = ciWorkflow("medium");
   assert.ok(text.includes(`uses: velella-sh/offing@v${VERSION}`));
   assert.ok(text.includes("fail-on-severity: medium"));
+  assert.ok(text.includes('fail-on-eol: "true"'));
+  assert.ok(text.includes('fail-within: "30"'));
+  assert.ok(text.includes("image: ${{ github.event.inputs.image }}"));
   assert.ok(text.includes("pull_request:"));
   assert.ok(text.includes("permissions:\n  contents: read"));
 });
 
-test("a GitLab repository is advised by hand instead of written", async () => {
+test("every detected CI platform renders its pinned template with the gate", async () => {
+  const markers: Record<string, Record<string, string>> = {
+    github: { ".github/workflows/ci.yml": "name: Build\n" },
+    gitlab: { ".gitlab-ci.yml": "" },
+    bitbucket: { "bitbucket-pipelines.yml": "pipelines: {}\n" },
+    azure: { "azure-pipelines.yml": "steps: []\n" },
+    jenkins: { Jenkinsfile: "pipeline {}\n" },
+  };
+  for (const platform of CI_PLATFORMS) {
+    const root = await repository(markers[platform.id]!);
+    const plan = await planInitSetup({ root, gate: "low" });
+    assert.deepEqual(plan.detectedCi, [platform.label], platform.id);
+    const step = plan.steps.find((entry) => entry.kind === "ci")!;
+    if (platform.id === "github") {
+      assert.deepEqual([step.change, step.file], ["created", CI_WORKFLOW_FILE]);
+      assert.match(step.diff, /fail-on-severity: low/);
+    } else {
+      assert.deepEqual(
+        [step.change, step.file, step.snippet],
+        ["advice", platform.file, ciTemplate(platform.id, "low")],
+      );
+      assert.match(step.snippet!, /velella-sh\/offing|offing@|fail_on_severity: low/);
+    }
+  }
+});
+
+test("a GitLab repository is advised by hand with the pinned component include and gate", async () => {
   const root = await repository({ ".gitlab-ci.yml": "" });
   const plan = await planInitSetup({ root, gate: "high" });
   assert.deepEqual(plan.detectedCi, ["GitLab CI/CD"]);
   const step = plan.steps.find((step) => step.kind === "ci")!;
+  assert.deepEqual([step.change, step.file, step.snippet], ["advice", ".gitlab-ci.yml", ciTemplate("gitlab", "high")]);
+  assert.match(step.snippet!, new RegExp(`offing@${VERSION}`));
+});
+
+test("several detected CI platforms each get their own template step", async () => {
+  const root = await repository({
+    ".github/workflows/ci.yml": "name: Build\n",
+    ".gitlab-ci.yml": "",
+    Jenkinsfile: "pipeline {}\n",
+  });
+  const plan = await planInitSetup({ root, gate: "high" });
+  assert.deepEqual(plan.detectedCi, ["GitHub Actions", "GitLab CI/CD", "Jenkins"]);
   assert.deepEqual(
-    [step.change, step.file, step.snippet],
-    ["advice", ".gitlab-ci.yml", "include:\n  - component: $CI_SERVER_FQDN/<group>/<project>/offing@<version>"],
+    plan.steps.filter((step) => step.kind === "ci").map((step) => [step.file, step.change]),
+    [
+      [CI_WORKFLOW_FILE, "created"],
+      [".gitlab-ci.yml", "advice"],
+      ["Jenkinsfile", "advice"],
+    ],
   );
 });
 

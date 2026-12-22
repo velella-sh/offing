@@ -1,0 +1,175 @@
+name: CI platform templates
+
+# Verifies the pinned templates for GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure
+# Pipelines, and Jenkins against a candidate or a published Offing release. The monthly run checks
+# the latest published release; a release tag calls this workflow after publishing. Live accounts
+# for GitLab, Bitbucket, Azure, and Jenkins are not configured, so those rows are simulated in the
+# runner image the template declares and the evidence records real versus simulated for every row.
+
+on:
+  schedule:
+    - cron: "17 6 2 * *"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published stable tag to verify (empty tests the source candidate).
+        type: string
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      release_tag:
+        description: Published stable tag to verify.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-platforms-${{ github.ref }}-${{ inputs.release_tag || github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      source: ${{ steps.release.outputs.source }}
+      tag: ${{ steps.release.outputs.tag }}
+      release_sha: ${{ steps.release.outputs.release_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve the release or candidate under test
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          tag="$INPUT_TAG"
+          if [[ -z "$tag" && "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          fi
+          if [[ -n "$tag" ]]; then
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            version="${tag#v}"
+            if ! git rev-parse --verify --quiet "refs/tags/$tag^{commit}" >/dev/null; then
+              git fetch --no-tags --depth=1 origin "refs/tags/$tag:refs/tags/$tag"
+            fi
+            release_sha="$(git rev-parse "refs/tags/$tag^{commit}")"
+            echo "source=published" >> "$GITHUB_OUTPUT"
+          else
+            version="$(node -p "require('./package.json').version")"
+            tag=""
+            release_sha=""
+            echo "source=candidate" >> "$GITHUB_OUTPUT"
+          fi
+          printf 'version=%s\ntag=%s\nrelease_sha=%s\n' "$version" "$tag" "$release_sha" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Prepare the candidate or published artifacts
+        id: prepare
+        shell: bash
+        env:
+          VERSION: ${{ needs.select.outputs.version }}
+          SOURCE: ${{ needs.select.outputs.source }}
+          RELEASE_TAG: ${{ needs.select.outputs.tag }}
+          IMAGE: ghcr.io/velella-sh/offing:${{ needs.select.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ci-platforms"
+          if [[ "$SOURCE" == "candidate" ]]; then
+            npm run build --silent
+            npm run build:action --silent
+            cli="$GITHUB_WORKSPACE/dist/src/cli.js"
+            action="$GITHUB_WORKSPACE/dist/action/index.js"
+            npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/ci-platforms" --silent >/dev/null
+            docker build -t "$IMAGE" .
+            artifact="tarball $(sha256sum "$RUNNER_TEMP"/ci-platforms/*.tgz | cut -d ' ' -f 1)"
+          else
+            cli="$RUNNER_TEMP/ci-platforms/published/node_modules/@velella/offing/dist/src/cli.js"
+            node .github/scripts/install-published.ts "$VERSION" "$RUNNER_TEMP/ci-platforms/published"
+            action="$RUNNER_TEMP/ci-platforms/published-action/index.js"
+            if ! git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG^{commit}" >/dev/null; then
+              git fetch --no-tags --depth=1 origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            fi
+            mkdir -p "$RUNNER_TEMP/ci-platforms/published-action"
+            git archive "refs/tags/$RELEASE_TAG" dist/action | tar -x -C "$RUNNER_TEMP/ci-platforms/published-action" --strip-components=2
+            docker pull "$IMAGE"
+            artifact="npm @velella/offing@$VERSION; image $IMAGE"
+          fi
+          {
+            echo "cli=$cli"
+            echo "action=$action"
+            echo "artifact=$artifact"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check the templates are pinned to the release under test
+        env:
+          VERSION: ${{ needs.select.outputs.version }}
+        run: node .github/scripts/acc-ci-platforms.ts --check --version "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify all five platform templates
+        id: platforms
+        shell: bash
+        env:
+          VERSION: ${{ needs.select.outputs.version }}
+          SOURCE: ${{ needs.select.outputs.source }}
+          CLI: ${{ steps.prepare.outputs.cli }}
+          ACTION_BUNDLE: ${{ steps.prepare.outputs.action }}
+          ARTIFACT: ${{ steps.prepare.outputs.artifact }}
+          IMAGE: ghcr.io/velella-sh/offing:${{ needs.select.outputs.version }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/ci-platforms/evidence.json"
+          table="$RUNNER_TEMP/ci-platforms/table.md"
+          status=0
+          node .github/scripts/acc-ci-platforms.ts \
+            --platform all --version "$VERSION" --source "$SOURCE" \
+            --cli "$CLI" --action-bundle "$ACTION_BUNDLE" --image "$IMAGE" \
+            --evidence "$evidence" > "$table" || status=$?
+          {
+            printf '### CI platform template acceptance\n\n'
+            printf -- '- Source: %s\n' "$SOURCE"
+            printf -- '- Version: %s\n' "$VERSION"
+            printf -- '- Commit: %s\n' "$GITHUB_SHA"
+            printf -- '- Ref: %s\n' "$GITHUB_REF"
+            printf -- '- Artifact: %s\n' "$ARTIFACT"
+            printf -- '- Ebb data version: recorded per row in the evidence JSON\n\n'
+            printf '| Platform | Mode | Runner image | Template | Artifact | Ebb data | Result |\n'
+            printf '| --- | --- | --- | --- | --- | --- | --- |\n'
+            cat "$table"
+            printf '\nReal runs: GitHub Actions on this runner. Simulated runs: GitLab, Bitbucket, Azure, and Jenkins, because live accounts are not configured; each uses the runner image the template declares or the hosted Ubuntu environment and discloses that in the evidence.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Upload CI platform evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ci-platforms-evidence-${{ needs.select.outputs.version }}
+          path: |
+            ${{ runner.temp }}/ci-platforms/evidence.json
+            ${{ runner.temp }}/ci-platforms/table.md
+          if-no-files-found: warn
+          retention-days: 30

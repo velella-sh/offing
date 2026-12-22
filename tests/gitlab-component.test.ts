@@ -18,7 +18,7 @@ async function load() {
     inputs: (spec!.toJS() as { spec: { inputs: Record<string, Input> } }).spec.inputs,
     body: body!.toJS() as Record<
       string,
-      { script: string[]; artifacts: { when: string; reports: { codequality: string } } }
+      { script: string[]; artifacts: { when: string; paths: string[]; reports: { codequality: string } } }
     >,
     action,
     pkg,
@@ -27,13 +27,23 @@ async function load() {
 
 test("the GitLab component mirrors the baseline inputs and explicitly gates at high", async () => {
   const { inputs, action } = await load();
-  for (const name of ["path", "baseline", "baseline-warn-days", "on-expired", "min-support-days", "fail-on-severity"]) {
+  for (const name of [
+    "path",
+    "baseline",
+    "baseline-warn-days",
+    "on-expired",
+    "min-support-days",
+    "fail-on-severity",
+    "fail-on-eol",
+    "fail-within",
+  ]) {
     assert.equal(
       String(inputs[name.replaceAll("-", "_")]?.default),
       name === "fail-on-severity" ? "high" : String(action.inputs[name]!.default),
       `unexpected default for "${name}"`,
     );
   }
+  assert.equal(inputs.scan_image?.default, "");
 });
 
 test("the GitLab component pins the package version it is released with", async () => {
@@ -48,4 +58,19 @@ test("the GitLab component uses only declared inputs and keeps the report when t
     assert.ok(name! in inputs, `input "${name}" is used but not declared`);
   assert.equal(body.offing!.artifacts.when, "always");
   assert.ok(body.offing!.artifacts.reports.codequality);
+  assert.ok(body.offing!.artifacts.paths.includes("$[[ inputs.image_report_name ]]"));
+});
+
+test("the GitLab component passes lifecycle gate flags and scans an optional container image", async () => {
+  const { inputs, body } = await load();
+  assert.ok(inputs.fail_on_eol);
+  assert.ok(inputs.fail_within);
+  assert.ok(inputs.scan_image);
+  assert.ok(inputs.image_report_name);
+  const script = body.offing!.script.join("\n");
+  assert.ok(script.includes("--fail-on-eol"));
+  assert.ok(script.includes("--fail-within"));
+  assert.ok(script.includes("--image"));
+  assert.ok(script.includes('image="$OFFING_PATH/$image"'));
+  assert.ok(script.includes('offing scan "$@" --json > "$OFFING_REPORT"'));
 });

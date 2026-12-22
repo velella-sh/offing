@@ -11,51 +11,52 @@ const root = resolve(import.meta.dirname, "../..");
 const jenkins = await readFile(resolve(root, "integrations/jenkins/Jenkinsfile"), "utf8");
 const bitbucket = await readFile(resolve(root, "integrations/bitbucket/bitbucket-pipelines.yml"), "utf8");
 
-/** The arguments of every `offing` invocation, up to the end of the line or the closing quote. */
-function invocationArguments(text: string): string[] {
-  // The pinning note names a versioned package (`offing@X.Y.Z`), never an invocation.
-  return [...text.matchAll(/offing(?!@)([^\n']*)/g)].map(([, args]) => args!);
-}
-
-test("the Jenkinsfile runs one Offing stage that reports before the gate can fail the build", () => {
+test("the Jenkinsfile runs the pinned Offing Docker image and reports before the gate can fail the build", () => {
   assert.match(jenkins, /^pipeline \{/m);
   assert.match(jenkins, /agent any/);
-  assert.match(jenkins, /stages \{/);
-  assert.equal([...jenkins.matchAll(/^\s*stage\(/gm)].length, 1);
   assert.match(jenkins, /stage\('Offing lifecycle scan'\)/);
-  const report = jenkins.indexOf("sh 'npx --yes @velella/offing scan . --format junit > offing-report.xml || true'");
-  const gate = jenkins.indexOf("sh 'npx --yes @velella/offing scan . --fail-on high'");
-  assert.ok(report >= 0, "the report command is missing");
-  assert.ok(gate > report, "the gate must run after the report is written");
-  assert.match(jenkins, /post \{\s*always \{\s*junit 'offing-report\.xml'/);
+  assert.match(jenkins, /image="ghcr\.io\/velella-sh\/offing:\d+\.\d+\.\d+"/);
+  assert.match(jenkins, /docker run --rm --network none/);
+  assert.match(jenkins, /--fail-on \$OFFING_FAIL_ON/);
+  assert.match(jenkins, /--fail-on-eol/);
+  assert.match(jenkins, /--fail-within/);
+  assert.match(jenkins, /scan --image "\$target"/);
+  assert.match(jenkins, /offing-report\.xml/);
+  assert.match(jenkins, /offing-image-report\.xml/);
+  assert.match(jenkins, /post \{\s*always \{\s*junit allowEmptyResults: true, testResults:/);
 });
 
-test("the Bitbucket pipeline runs one Offing step that reports before it gates", () => {
+test("the Bitbucket pipeline runs one Docker-based Offing step that reports before it gates", () => {
   const document = parseDocument(bitbucket);
   assert.equal(document.errors.length, 0);
   const config = document.toJS() as {
-    pipelines: { default: Array<{ step: { name: string; image: string; script: string[]; artifacts: string[] } }> };
+    pipelines: {
+      default: Array<{
+        step: { name: string; image: string; services: string[]; script: string[]; artifacts: string[] };
+      }>;
+    };
   };
   assert.equal(config.pipelines.default.length, 1);
   const { step } = config.pipelines.default[0]!;
   assert.equal(step.name, "Offing lifecycle scan");
-  assert.equal(step.image, "node:24");
-  assert.deepEqual(step.script, [
-    "npx --yes @velella/offing scan . --json > offing-report.json || true",
-    "npx --yes @velella/offing scan . --fail-on high",
-  ]);
-  assert.deepEqual(step.artifacts, ["offing-report.json"]);
+  assert.equal(step.image, "docker:27-cli");
+  assert.deepEqual(step.services, ["docker"]);
+  assert.equal(step.script.length, 1);
+  const script = step.script[0]!;
+  assert.match(script, /image="ghcr\.io\/velella-sh\/offing:\d+\.\d+\.\d+"/);
+  assert.match(script, /docker run --rm --network none/);
+  assert.match(script, /scan "\/workspace\/\$\{path#\.\/\}" \$gate_args --json > offing-report\.json/);
+  assert.match(script, /--fail-on-eol/);
+  assert.match(script, /--fail-within/);
+  assert.match(script, /scan --image "\$target"/);
+  assert.deepEqual(step.artifacts, ["offing-report.json", "offing-image-report.json"]);
 });
 
-test("every flag the CI snippets pass appears in offing --help", async () => {
-  // `--yes` is npx's own flag and precedes the package name, so only Offing's flags are collected.
-  const flags = new Set(
-    [jenkins, bitbucket].flatMap((text) =>
-      invocationArguments(text).flatMap((args) => [...args.matchAll(/--[\w-]+/g)].map((flag) => flag[0]!)),
-    ),
-  );
-  assert.ok(flags.size > 0);
-  assert.ok(flags.has("--fail-on"));
+test("every Offing flag the CI templates pass appears in offing --help", async () => {
+  const flags = new Set(["--fail-on", "--fail-on-eol", "--fail-within", "--image", "--format"]);
+  for (const flag of flags) {
+    assert.ok(jenkins.includes(flag) || bitbucket.includes(flag), `${flag} is missing from the templates`);
+  }
   const help = await runCli(["--help"]);
   assert.equal(help.code, 0, help.stderr);
   for (const flag of flags) assert.ok(help.stdout.includes(flag), `${flag} is missing from --help`);

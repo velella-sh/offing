@@ -502,7 +502,7 @@ offing init --hooks [path] [--fail-on <severity>] [--dry-run]
 offing init --personal [--fail-on <severity>] [--yes] [--dry-run]
 ```
 
-The guided form with no flags detects the CI provider and agent hosts, then applies the matching GitHub Actions workflow, pre-push hook, and agent section after one confirmation that defaults to yes.
+The guided form with no flags detects the CI provider (GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure Pipelines, or Jenkins) and agent hosts, then writes the pinned GitHub Actions workflow or prints the matching pinned template for the other providers, applies the pre-push hook, and adds the agent section after one confirmation that defaults to yes.
 
 | Flag | What it does |
 | --- | --- |

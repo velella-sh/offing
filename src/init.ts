@@ -7,14 +7,12 @@ import { updateAgentFile } from "./init-agents.js";
 import type { AgentFileName } from "./init-agents.js";
 import { initHooks } from "./init-hooks.js";
 import type { InitHooksResult } from "./init-hooks.js";
+import { CI_PLATFORMS, ciTemplate } from "./ci-templates.js";
 import { findPackageFile, readBoundedFile } from "./package-files.js";
 import { planSetup } from "./setup.js";
 import type { SetupEntry } from "./setup.js";
-import { VERSION } from "./version.js";
 
 export const CI_WORKFLOW_FILE = ".github/workflows/offing.yml";
-
-const GITLAB_INCLUDE_SNIPPET = "include:\n  - component: $CI_SERVER_FQDN/<group>/<project>/offing@<version>";
 
 const SITE_STARTER_DIRECTORY = "examples/starters/slipway";
 
@@ -23,29 +21,7 @@ const SLIPWAY_THEME_GEM = /^\s*gem\s+["']slipway(?:-theme)?["']/m;
 
 /** The GitHub Actions workflow `init` generates for a detected GitHub Actions repository. */
 export function ciWorkflow(gate: Severity): string {
-  return (
-    [
-      "name: Offing",
-      "",
-      "on:",
-      "  pull_request:",
-      "  push:",
-      "    branches: [main]",
-      "",
-      "permissions:",
-      "  contents: read",
-      "",
-      "jobs:",
-      "  lifecycle:",
-      "    runs-on: ubuntu-latest",
-      "    steps:",
-      "      - uses: actions/checkout@v7",
-      `      - uses: velella-sh/offing@v${VERSION}`,
-      "        with:",
-      "          baseline: .offing-baseline.json",
-      `          fail-on-severity: ${gate}`,
-    ].join("\n") + "\n"
-  );
+  return ciTemplate("github", gate, "main");
 }
 
 export type InitStepKind = "ci" | "hooks" | "agents";
@@ -158,11 +134,11 @@ export function siteSuggestion(site: SiteStarterSuggestion): string {
 }
 
 /**
- * Works out what `offing init` would offer and change in a repository, without writing anything: the CI provider it
- * detects (GitHub Actions gets a workflow, GitLab CI/CD gets the component include to add by hand), the Git pre-push
- * hook, and the Offing section for the agent hosts it detects (defaulting to AGENTS.md when none are found).
- * A Jekyll or Slipway site also gets the command that copies the starter files, which `init` never runs itself.
- * A damaged Offing marker in any agent file fails the plan, like `setup` does.
+ * Works out what `offing init` would offer and change in a repository, without writing anything: each detected CI
+ * platform's pinned template (GitHub Actions writes its workflow; the others render the template to add by hand),
+ * the Git pre-push hook, and the Offing section for the agent hosts it detects (defaulting to AGENTS.md when none
+ * are found). A Jekyll or Slipway site also gets the command that copies the starter files, which `init` never runs
+ * itself. A damaged Offing marker in any agent file fails the plan, like `setup` does.
  */
 export async function planInitSetup(input: InitSetupInput): Promise<InitSetupPlan> {
   const root = resolve(input.root);
@@ -172,28 +148,29 @@ export async function planInitSetup(input: InitSetupInput): Promise<InitSetupPla
   const steps: InitStep[] = [];
   const detectedCi = new Set<string>();
 
-  if (await exists(resolve(root, ".gitlab-ci.yml"))) {
-    detectedCi.add("GitLab CI/CD");
+  for (const platform of CI_PLATFORMS) {
+    if (!(await exists(resolve(root, platform.marker)))) continue;
+    detectedCi.add(platform.label);
+    if (platform.id === "github") {
+      const path = resolve(root, CI_WORKFLOW_FILE);
+      const before = (await readFile(path, "utf8").catch(() => undefined)) ?? undefined;
+      const target = ciWorkflow(input.gate);
+      const change: InitStepChange = before === undefined ? "created" : before === target ? "unchanged" : "updated";
+      steps.push({
+        kind: "ci",
+        file: CI_WORKFLOW_FILE,
+        change,
+        diff: change === "unchanged" ? "" : renderDiff(CI_WORKFLOW_FILE, before ?? "", target),
+        hosts: [],
+      });
+      continue;
+    }
     steps.push({
       kind: "ci",
-      file: ".gitlab-ci.yml",
+      file: platform.file,
       change: "advice",
       diff: "",
-      snippet: GITLAB_INCLUDE_SNIPPET,
-      hosts: [],
-    });
-  }
-  if (await exists(resolve(root, ".github"))) {
-    detectedCi.add("GitHub Actions");
-    const path = resolve(root, CI_WORKFLOW_FILE);
-    const before = (await readFile(path, "utf8").catch(() => undefined)) ?? undefined;
-    const target = ciWorkflow(input.gate);
-    const change: InitStepChange = before === undefined ? "created" : before === target ? "unchanged" : "updated";
-    steps.push({
-      kind: "ci",
-      file: CI_WORKFLOW_FILE,
-      change,
-      diff: change === "unchanged" ? "" : renderDiff(CI_WORKFLOW_FILE, before ?? "", target),
+      snippet: ciTemplate(platform.id, input.gate),
       hosts: [],
     });
   }

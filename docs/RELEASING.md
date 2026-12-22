@@ -202,7 +202,7 @@ Trusted publishing needs the package to name its publisher. On npmjs.com, open t
    git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$PWD/offing-allowed-signers" verify-tag v1
    ```
 
-   Dispatch `Release` with `release_tag` to test the tag decision without moving any ref. Set `dry_run` to exercise the release stages without publishing. After npm, Docker and the Action refs are public, run `gh workflow run ci-contract.yml -f release_tag=vX.Y.Z` and link the passing run in the release tracker. Omit `release_tag` to replay a candidate instead.
+   Dispatch `Release` with `release_tag` to test the tag decision without moving any ref. Set `dry_run` to exercise the release stages without publishing. After npm, Docker and the Action refs are public, run `gh workflow run ci-contract.yml -f release_tag=vX.Y.Z` and link the passing run in the release tracker. Omit `release_tag` to replay a candidate instead. Run `gh workflow run ci-platforms.yml -f release_tag=vX.Y.Z` for the five pinned CI templates (or omit `release_tag` for the candidate before tagging). The `ci-platforms-evidence-<version>` artifact records each platform as real or simulated, the template and artifact ref, and the Ebb data version; link that run and artifact in the release tracker. The monthly schedule repeats the published-release run.
 10. **Package the plugins.** For Codex, `npm run package:codex-plugin` writes `artifacts/offing-codex-plugin-<version>.zip`; follow [Codex submission](CODEX_SUBMISSION.md) to submit it. The Claude plugin is served from the repository marketplace, so the merged change in step 4 is its release; see [Claude plugin](CLAUDE_PLUGIN.md).
 11. **Announce** only after the npm package, tag, and release are live.
 

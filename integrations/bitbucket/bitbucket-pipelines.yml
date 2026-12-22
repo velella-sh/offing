@@ -1,13 +1,36 @@
-# Offing lifecycle scan. The step image must provide Node.js 22 or newer for npx to run the package.
-# For reproducible builds, pin the version in both commands (offing@X.Y.Z).
+# Offing lifecycle scan using the pinned Offing Docker image.
+# Override OFFING_PATH, OFFING_FAIL_ON, OFFING_FAIL_ON_EOL, OFFING_FAIL_WITHIN, or OFFING_SCAN_IMAGE
+# with repository variables. OFFING_SCAN_IMAGE is an image archive under the clone (for example
+# image.tar) scanned with the same gates.
 pipelines:
   default:
     - step:
         name: Offing lifecycle scan
-        image: node:24
-        # The report is written before the gate is applied, so it is kept even when the step fails.
+        image: docker:27-cli
+        services:
+          - docker
         script:
-          - npx --yes @velella/offing scan . --json > offing-report.json || true
-          - npx --yes @velella/offing scan . --fail-on high
+          - |
+            set -u
+            image="ghcr.io/velella-sh/offing:0.1.2"
+            path="${OFFING_PATH:-.}"
+            fail_on="${OFFING_FAIL_ON:-high}"
+            fail_on_eol="${OFFING_FAIL_ON_EOL:-true}"
+            fail_within="${OFFING_FAIL_WITHIN:-30}"
+            gate_args="--fail-on $fail_on"
+            if [ "$fail_on_eol" = "true" ]; then gate_args="$gate_args --fail-on-eol"; fi
+            if [ -n "$fail_within" ]; then gate_args="$gate_args --fail-within $fail_within"; fi
+            status=0
+            # The reports are written before the gate is applied, so they are kept even when the step fails.
+            docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \
+              scan "/workspace/${path#./}" $gate_args --json > offing-report.json || status=$?
+            if [ -n "${OFFING_SCAN_IMAGE:-}" ]; then
+              target="$OFFING_SCAN_IMAGE"
+              case "$target" in image:*) ;; *) target="/workspace/${path#./}/${target#./}" ;; esac
+              docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \
+                scan --image "$target" $gate_args --json > offing-image-report.json || status=$?
+            fi
+            exit "$status"
         artifacts:
           - offing-report.json
+          - offing-image-report.json

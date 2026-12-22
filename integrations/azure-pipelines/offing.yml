@@ -1,13 +1,13 @@
 # Offing lifecycle scan as an Azure Pipelines step template.
 #
-# Usage, from a pipeline in the same repository (or after vendoring this file):
+# Usage, after copying this file into the repository:
 #   steps:
-#     - template: ../integrations/azure-pipelines/offing.yml
+#     - template: integrations/azure-pipelines/offing.yml
 #       parameters:
 #         failOn: high
 #
-# The agent needs Node.js 22 or newer. The scan itself uses no network: only npx fetches the
-# pinned offing package, and the bundled lifecycle data travels inside it.
+# The step runs the pinned Offing Docker image on a Docker-enabled agent; Microsoft-hosted Ubuntu
+# agents include Docker. The scan uses no network and reads the checked-out repository.
 
 parameters:
   - name: path
@@ -25,12 +25,24 @@ parameters:
       - medium
       - high
       - critical
+  - name: failOnEol
+    displayName: Fail on known deadlines on or before the current UTC date
+    type: boolean
+    default: false
+  - name: failWithin
+    displayName: Fail on known future deadlines within this many whole days (0 to 3650)
+    type: string
+    default: ""
+  - name: scanImage
+    displayName: Optional image archive under path (or image:<ref> when Docker is available) to scan with the same gate
+    type: string
+    default: ""
   - name: dataVersion
     displayName: Lifecycle data to scan with — "bundled" for the data shipped with the CLI release, or a bundle version such as 2026.10.01 already in the agent's cache
     type: string
     default: bundled
   - name: version
-    displayName: Version of the offing npm package to run
+    displayName: Version of the offing Docker image to run
     type: string
     default: 0.1.2
   - name: reportName
@@ -41,21 +53,37 @@ parameters:
 steps:
   - bash: |
       set -u
-      offing() { npx --yes "offing@${OFFING_VERSION}" "$@"; }
+      image="ghcr.io/velella-sh/offing:${OFFING_VERSION}"
+      path="${OFFING_PATH#./}"
+      gate_args=(--fail-on "${OFFING_FAIL_ON}" --data-version "${OFFING_DATA_VERSION}")
+      if [ "${OFFING_FAIL_ON_EOL}" = "True" ] || [ "${OFFING_FAIL_ON_EOL}" = "true" ]; then
+        gate_args+=(--fail-on-eol)
+      fi
+      if [ -n "${OFFING_FAIL_WITHIN}" ]; then
+        gate_args+=(--fail-within "${OFFING_FAIL_WITHIN}")
+      fi
+      status=0
       # The JUnit report is written before the gate is applied, so it publishes even when the step fails.
-      set +e
-      offing scan "$OFFING_PATH" --data-version "$OFFING_DATA_VERSION" --fail-on "$OFFING_FAIL_ON" --format junit > "$OFFING_REPORT"
-      status=$?
-      set -e
-      offing scan "$OFFING_PATH" --data-version "$OFFING_DATA_VERSION" || true
+      docker run --rm --network none -v "${OFFING_WORKSPACE}:/workspace:ro" "$image" \
+        scan "/workspace/${path}" "${gate_args[@]}" --format junit > "${OFFING_REPORT}" || status=$?
+      if [ -n "${OFFING_SCAN_IMAGE}" ]; then
+        target="${OFFING_SCAN_IMAGE}"
+        case "$target" in image:*) ;; *) target="/workspace/${path}/${target#./}" ;; esac
+        docker run --rm --network none -v "${OFFING_WORKSPACE}:/workspace:ro" "$image" \
+          scan --image "$target" "${gate_args[@]}" --format junit > offing-image-junit.xml || status=$?
+      fi
       exit "$status"
     displayName: Offing lifecycle scan
     env:
       OFFING_PATH: ${{ parameters.path }}
       OFFING_FAIL_ON: ${{ parameters.failOn }}
+      OFFING_FAIL_ON_EOL: ${{ parameters.failOnEol }}
+      OFFING_FAIL_WITHIN: ${{ parameters.failWithin }}
+      OFFING_SCAN_IMAGE: ${{ parameters.scanImage }}
       OFFING_DATA_VERSION: ${{ parameters.dataVersion }}
       OFFING_VERSION: ${{ parameters.version }}
       OFFING_REPORT: ${{ parameters.reportName }}
+      OFFING_WORKSPACE: $(Build.SourcesDirectory)
   - task: PublishTestResults@2
     displayName: Publish Offing findings as test results
     condition: succeededOrFailed()
@@ -64,3 +92,12 @@ steps:
       testResultsFiles: ${{ parameters.reportName }}
       testRunTitle: Offing lifecycle scan
       failTaskOnFailedTests: false
+  - ${{ if ne(parameters.scanImage, '') }}:
+      - task: PublishTestResults@2
+        displayName: Publish Offing image findings as test results
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: offing-image-junit.xml
+          testRunTitle: Offing image lifecycle scan
+          failTaskOnFailedTests: false

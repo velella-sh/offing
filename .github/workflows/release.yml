@@ -92,9 +92,7 @@ jobs:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
   verify:
     needs: [publish-npm]
-    if: >-
-      always() && !cancelled() && (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped') &&
-      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')))
+    if: ${{ always() && !cancelled() && (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped') && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))) }}
     uses: ./.github/workflows/release-verify.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
@@ -139,10 +137,7 @@ jobs:
       release_sha: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.sha || '' }}
   publish-container:
     needs: [publish-npm]
-    if: >-
-      always() && !cancelled() && needs.publish-npm.result == 'success' &&
-      ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    if: ${{ always() && !cancelled() && needs.publish-npm.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
     uses: ./.github/workflows/release-publish-container.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
     permissions:
       actions: read # the SLSA provenance job in the callee reads this run
@@ -154,11 +149,7 @@ jobs:
       release_sha: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.sha || '' }}
   publish-binaries:
     needs: [publish-npm, build-binaries]
-    if: >-
-      always() && !cancelled() && needs.publish-npm.result == 'success' &&
-      needs.build-binaries.result == 'success' &&
-      ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    if: ${{ always() && !cancelled() && needs.publish-npm.result == 'success' && needs.build-binaries.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
     uses: ./.github/workflows/release-publish-binaries.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
     permissions:
       contents: write
@@ -189,11 +180,16 @@ jobs:
       release_tag: ${{ github.event_name == 'push' && github.ref_name || '' }}
   smoke:
     needs: [publish-npm]
-    if: >-
-      always() && !cancelled() && needs.publish-npm.result == 'success' &&
-      ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    if: ${{ always() && !cancelled() && needs.publish-npm.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
     uses: ./.github/workflows/release-smoke.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
       release_sha: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.sha || '' }}
+  ci-platforms:
+    needs: [publish-container, smoke]
+    if: ${{ always() && !cancelled() && needs.publish-container.result == 'success' && needs.smoke.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
+    uses: ./.github/workflows/ci-platforms.yml # zizmor: ignore[self-repository] -- verify the pinned CI templates
+    permissions:
+      contents: read
+    with:
+      release_tag: ${{ github.event_name == 'push' && github.ref_name || '' }}

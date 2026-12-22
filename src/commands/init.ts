@@ -391,7 +391,7 @@ async function applyAgentHooks(options: InitOptions, ctx: CommandContext): Promi
 
 /**
  * `init` with no flags: detects the CI provider and agent hosts, and applies what it finds (the GitHub Actions
- * workflow, the pre-push hook, the Offing agent section) after one confirmation that defaults to yes.
+ * workflow or the matching platform template, the pre-push hook, the Offing agent section) after one confirmation.
  */
 async function guidedInit(
   ctx: CommandContext,
@@ -439,7 +439,7 @@ async function guidedInit(
 function printGuidedSteps(steps: InitStep[], dryRun: boolean, gate: Severity): void {
   for (const step of steps) {
     if (step.change === "advice") {
-      process.stdout.write(`Add this to ${step.file} to scan with the Offing GitLab component:\n\n${step.snippet}\n`);
+      process.stdout.write(`Add this Offing template to ${step.file}:\n\n${step.snippet}\n`);
       continue;
     }
     if (step.change === "managed") {

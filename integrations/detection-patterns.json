@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "offing.integration-patterns.v1",
+  "patterns": [
+    {
+      "id": "github-action",
+      "description": "GitHub Action, reusable workflow, or repository reference",
+      "regex": "\\bvelella-sh/offing\\b"
+    },
+    {
+      "id": "npm-package",
+      "description": "Offing npm package or npx invocation",
+      "regex": "@velella/offing"
+    },
+    {
+      "id": "cli-scan",
+      "description": "CLI scan invocation",
+      "regex": "\\boffing\\s+scan\\b"
+    },
+    {
+      "id": "docker-image",
+      "description": "Published Offing container image",
+      "regex": "\\bghcr\\.io/velella-sh/offing(?:[:@][^\\s'\"`]+)?"
+    }
+  ]
+}

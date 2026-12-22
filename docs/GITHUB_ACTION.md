@@ -40,6 +40,16 @@ jobs:
 
 Version tags provide stable release references. Pin a full commit SHA when your threat model requires immutable third-party action references. A release tag points at a commit that carries the compiled Action bundle, which the release chain builds onto a `release/<tag>` branch and never rebuilds, so the Action runs without installing anything and a tag you pinned keeps doing what it did. [Releasing](RELEASING.md#action-bundles-on-release-tags) explains why the bundle is not on `main`.
 
+## Pinned starter template, gates, and image scans
+
+[`templates/workflows/offing.yml`](../templates/workflows/offing.yml) is the pinned starter
+template for a repository or an organization's workflow gallery. It scans pull requests and
+pushes, runs weekly, and includes the lifecycle gates `fail-on-eol: "true"` and
+`fail-within: "30"` with `fail-on-severity: high`. Its `workflow_dispatch` input `image` scans an
+image archive under the repository or `image:<ref>` from Docker when supplied, using the Action's
+`image` input instead of the checkout. See [Scan a container image](IMAGE_SCAN.md) for archive and
+registry details.
+
 ## Reusable workflow (one `uses:` line)
 
 Organizations that want the same scan in every repository without copying checkout and Action steps can call the reusable workflow instead. It checks out the caller, runs Offing with the common inputs, and needs only `contents: read`. The Action version is pinned inside the workflow file, so pinning the workflow pins the scanner.

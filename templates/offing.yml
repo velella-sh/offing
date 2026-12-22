@@ -27,9 +27,21 @@ spec:
       description: Lowest severity that fails the job (none, info, low, medium, high, or critical).
       default: high
       options: [none, info, low, medium, high, critical]
+    fail_on_eol:
+      description: Fail on known deadlines on or before the current UTC date.
+      default: "false"
+    fail_within:
+      description: Fail on known future deadlines within this many whole days (0 to 3650).
+      default: ""
+    scan_image:
+      description: Optional image archive under path (or image:<ref> when Docker is available) to scan with the same gate.
+      default: ""
     report_name:
       description: File name of the JSON report that is kept as a job artifact.
       default: offing-report.json
+    image_report_name:
+      description: File name of the JSON report kept when a container image is scanned.
+      default: offing-image-report.json
     code_quality_report_name:
       description: File name of the GitLab Code Quality report that shows findings in merge requests.
       default: gl-code-quality-report.json
@@ -51,12 +63,22 @@ offing:
     OFFING_ON_EXPIRED: $[[ inputs.on_expired ]]
     OFFING_MIN_SUPPORT_DAYS: $[[ inputs.min_support_days ]]
     OFFING_FAIL_ON_SEVERITY: $[[ inputs.fail_on_severity ]]
+    OFFING_FAIL_ON_EOL: $[[ inputs.fail_on_eol ]]
+    OFFING_FAIL_WITHIN: $[[ inputs.fail_within ]]
+    OFFING_SCAN_IMAGE: $[[ inputs.scan_image ]]
     OFFING_REPORT: $[[ inputs.report_name ]]
+    OFFING_IMAGE_REPORT: $[[ inputs.image_report_name ]]
     OFFING_CODE_QUALITY_REPORT: $[[ inputs.code_quality_report_name ]]
   script:
     - |
       set -u
-      set -- "$OFFING_PATH"
+      set -- "$OFFING_PATH" --fail-on "$OFFING_FAIL_ON_SEVERITY"
+      if [ "$OFFING_FAIL_ON_EOL" = "true" ]; then
+        set -- "$@" --fail-on-eol
+      fi
+      if [ -n "$OFFING_FAIL_WITHIN" ]; then
+        set -- "$@" --fail-within "$OFFING_FAIL_WITHIN"
+      fi
       if [ -n "$OFFING_BASELINE" ]; then
         set -- "$@" --baseline "$OFFING_PATH/$OFFING_BASELINE" --baseline-warn-days "$OFFING_BASELINE_WARN_DAYS" --on-expired "$OFFING_ON_EXPIRED"
       fi
@@ -66,8 +88,26 @@ offing:
       offing() { npx --yes "offing@$[[ inputs.version ]]" "$@"; }
       # The report is written before the gate is applied, so it is kept even when the job fails.
       set +e
-      offing scan "$@" --json --fail-on "$OFFING_FAIL_ON_SEVERITY" > "$OFFING_REPORT"
+      offing scan "$@" --json > "$OFFING_REPORT"
       status=$?
+      if [ -n "$OFFING_SCAN_IMAGE" ]; then
+        image="$OFFING_SCAN_IMAGE"
+        case "$image" in image:*) ;; *) image="$OFFING_PATH/$image" ;; esac
+        (
+          set -- --image "$image" --fail-on "$OFFING_FAIL_ON_SEVERITY"
+          if [ "$OFFING_FAIL_ON_EOL" = "true" ]; then
+            set -- "$@" --fail-on-eol
+          fi
+          if [ -n "$OFFING_FAIL_WITHIN" ]; then
+            set -- "$@" --fail-within "$OFFING_FAIL_WITHIN"
+          fi
+          offing scan "$@" --json
+        ) > "$OFFING_IMAGE_REPORT"
+        image_status=$?
+        if [ "$image_status" -ne 0 ]; then
+          status=$image_status
+        fi
+      fi
       set -e
       offing scan "$@" --format codequality > "$OFFING_CODE_QUALITY_REPORT" || true
       offing scan "$@" || true
@@ -76,6 +116,7 @@ offing:
     when: always
     paths:
       - $[[ inputs.report_name ]]
+      - $[[ inputs.image_report_name ]]
     reports:
       codequality: $[[ inputs.code_quality_report_name ]]
     expire_in: 14 days

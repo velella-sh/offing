@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { test } from "node:test";
+
+import { parse, parseAllDocuments } from "yaml";
+
+import { CI_PLATFORMS, ciTemplate } from "../src/ci-templates.js";
+import { VERSION } from "../src/version.js";
+
+const read = (path: string) => readFile(resolve(path), "utf8");
+
+test("the five pinned CI platform templates match their rendered init output", async () => {
+  const byteForByte: Array<[Parameters<typeof ciTemplate>[0], string, string?]> = [
+    ["github", "templates/workflows/offing.yml", "$default-branch"],
+    ["bitbucket", "integrations/bitbucket/bitbucket-pipelines.yml"],
+    ["azure", "integrations/azure-pipelines/offing.yml"],
+    ["jenkins", "integrations/jenkins/Jenkinsfile"],
+  ];
+  for (const [platform, file, branch] of byteForByte) {
+    assert.equal(ciTemplate(platform, "high", branch), await read(file), file);
+  }
+  assert.deepEqual(
+    CI_PLATFORMS.map((platform) => platform.id),
+    ["github", "gitlab", "bitbucket", "azure", "jenkins"],
+  );
+  assert.equal(ciTemplate("github", "low", "main").includes("fail-on-severity: low"), true);
+  assert.match(ciTemplate("gitlab", "low"), /fail_on_severity: low/);
+  assert.match(ciTemplate("bitbucket", "low"), /:-low\}/);
+  assert.match(ciTemplate("azure", "low"), /name: failOn[\s\S]*?default: low/);
+  assert.match(ciTemplate("jenkins", "low"), /defaultValue: 'low'/);
+});
+
+test("the GitHub template pins the Action and includes lifecycle and image gates", async () => {
+  const text = await read("templates/workflows/offing.yml");
+  const action = parse(await read("action.yml")) as { inputs: Record<string, unknown> };
+  const workflow = parse(text) as {
+    on: { workflow_dispatch: { inputs: Record<string, unknown> } };
+    jobs: { lifecycle: { steps: Array<{ uses?: string; with?: Record<string, unknown> }> } };
+  };
+  const step = workflow.jobs.lifecycle.steps.find((entry) => entry.uses?.startsWith("velella-sh/offing@"));
+  assert.ok(step, "the workflow uses the pinned Offing Action");
+  assert.equal(step!.uses, `velella-sh/offing@v${VERSION}`);
+  for (const name of ["fail-on-severity", "fail-on-eol", "fail-within", "image"]) {
+    assert.ok(name in action.inputs, `action.yml documents ${name}`);
+    assert.ok(name in step!.with!, `the template sets ${name}`);
+  }
+  assert.ok(workflow.on.workflow_dispatch.inputs.image, "workflow_dispatch accepts an image target");
+  assert.equal(step!.with!.image, "${{ github.event.inputs.image }}");
+});
+
+test("the GitLab component pins the package and includes lifecycle gates, image scans, and reports", async () => {
+  const [spec, body] = parseAllDocuments(await read("templates/offing.yml"));
+  const inputs = (spec!.toJS() as { spec: { inputs: Record<string, { default?: unknown }> } }).spec.inputs;
+  assert.equal(inputs.version?.default, VERSION);
+  for (const name of ["fail_on_eol", "fail_within", "scan_image", "image_report_name"]) {
+    assert.ok(name in inputs, `${name} input is declared`);
+  }
+  const job = body!.toJS() as {
+    offing: { script: string[]; artifacts: { when: string; paths: string[]; reports: { codequality: string } } };
+  };
+  const script = job.offing.script.join("\n");
+  assert.match(script, /--fail-on-eol/);
+  assert.match(script, /--fail-within/);
+  assert.match(script, /--image/);
+  assert.match(script, /offing scan "\$@" --json > "\$OFFING_REPORT"/);
+  assert.ok(job.offing.artifacts.paths.includes("$[[ inputs.report_name ]]"));
+  assert.ok(job.offing.artifacts.paths.includes("$[[ inputs.image_report_name ]]"));
+  assert.equal(job.offing.artifacts.when, "always");
+});
+
+test("the Docker-based Bitbucket, Azure, and Jenkins templates pin the image, gates, and image scan", async () => {
+  const files = [
+    "integrations/bitbucket/bitbucket-pipelines.yml",
+    "integrations/azure-pipelines/offing.yml",
+    "integrations/jenkins/Jenkinsfile",
+  ];
+  const texts = await Promise.all(files.map(read));
+  for (const [index, text] of texts.entries()) {
+    if (index === 1) {
+      assert.match(text, /name: version[\s\S]*?default: /, `${files[index]} declares the image version parameter`);
+      assert.match(text, new RegExp(`default: ${VERSION.replaceAll(".", "\\.")}`), `${files[index]} pins the version`);
+      assert.ok(
+        text.includes("ghcr.io/velella-sh/offing:${OFFING_VERSION}"),
+        `${files[index]} uses the version parameter`,
+      );
+    } else {
+      assert.ok(text.includes(`ghcr.io/velella-sh/offing:${VERSION}`), `${files[index]} pins the image version`);
+    }
+    assert.match(text, /--fail-on\b/, `${files[index]} passes the severity gate`);
+    assert.match(text, /--fail-on-eol/, `${files[index]} passes the end-of-life gate`);
+    assert.match(text, /--fail-within/, `${files[index]} passes the upcoming deadline window`);
+    assert.match(text, /--image/, `${files[index]} scans an optional container image`);
+  }
+
+  const bitbucket = parse(texts[0]!) as {
+    pipelines: { default: Array<{ step: { image: string; services: string[]; artifacts: string[] } }> };
+  };
+  assert.equal(bitbucket.pipelines.default[0]!.step.image, "docker:27-cli");
+  assert.deepEqual(bitbucket.pipelines.default[0]!.step.services, ["docker"]);
+  assert.ok(bitbucket.pipelines.default[0]!.step.artifacts.includes("offing-report.json"));
+
+  const azure = parse(texts[1]!) as { parameters: Array<{ name: string }>; steps: Array<Record<string, unknown>> };
+  const azureNames = new Set(azure.parameters.map((parameter) => parameter.name));
+  for (const name of ["failOn", "failOnEol", "failWithin", "scanImage", "version", "reportName"]) {
+    assert.ok(azureNames.has(name), `Azure parameter ${name}`);
+  }
+  assert.ok(azure.steps.some((step) => JSON.stringify(step).includes("PublishTestResults@2")));
+
+  const jenkins = texts[2]!;
+  for (const name of ["OFFING_FAIL_ON_EOL", "OFFING_FAIL_WITHIN", "OFFING_SCAN_IMAGE"]) {
+    assert.ok(jenkins.includes(name), `Jenkins parameter ${name}`);
+  }
+  assert.match(jenkins, /post \{\s*always \{\s*junit/);
+});
+
+test("the monthly acceptance workflow covers all five platforms and records real versus simulated runs", async () => {
+  const check = spawnSync(process.execPath, [".github/scripts/acc-ci-platforms.ts", "--check", "--version", VERSION], {
+    encoding: "utf8",
+  });
+  assert.equal(check.status, 0, check.stderr);
+  assert.match(check.stdout, /all five templates are pinned/);
+  const stale = spawnSync(process.execPath, [".github/scripts/acc-ci-platforms.ts", "--check", "--version", "9.9.9"], {
+    encoding: "utf8",
+  });
+  assert.notEqual(stale.status, 0);
+
+  const workflow = parse(await read(".github/workflows/ci-platforms.yml")) as {
+    on: { schedule?: Array<{ cron?: string }>; workflow_dispatch?: unknown; workflow_call?: unknown };
+    jobs: Record<string, { steps?: Array<{ run?: string; uses?: string; env?: Record<string, string> }> }>;
+  };
+  const cron = workflow.on.schedule?.[0]?.cron ?? "";
+  assert.match(cron, /^\d+ \d+ \d+ \* \*$/, "the template check runs monthly");
+  assert.ok(workflow.on.workflow_dispatch);
+  assert.ok(workflow.on.workflow_call);
+  const scripts = workflow.jobs.verify?.steps?.map((step) => step.run ?? "").join("\n") ?? "";
+  assert.match(scripts, /acc-ci-platforms\.ts[\s\S]*?--platform all/);
+  assert.match(scripts, /--evidence "\$evidence"/);
+  assert.match(scripts, /acc-ci-platforms\.ts --check/);
+  assert.match(scripts, /Real runs: GitHub Actions/);
+  assert.match(scripts, /Simulated runs: GitLab, Bitbucket, Azure, and Jenkins/);
+  assert.match(scripts, /Ebb data version/);
+  assert.ok(workflow.jobs.verify?.steps?.some((step) => step.uses?.startsWith("actions/upload-artifact@")));
+
+  const release = parse(await read(".github/workflows/release.yml")) as {
+    jobs: Record<string, { uses?: string; with?: Record<string, string> }>;
+  };
+  assert.equal(release.jobs["ci-platforms"]?.uses, "./.github/workflows/ci-platforms.yml");
+  assert.match(release.jobs["ci-platforms"]?.with?.release_tag ?? "", /ref_name/);
+});

@@ -23,6 +23,14 @@ main:
         url: /GITHUB_ACTION/
       - title: "GitLab CI/CD component"
         url: /GITLAB/
+      - title: "Bitbucket Pipelines"
+        url: /BITBUCKET/
+      - title: "Azure Pipelines"
+        url: /AZURE_PIPELINES/
+      - title: "Jenkins"
+        url: /JENKINS/
+      - title: "Integration detection"
+        url: /INTEGRATIONS/
       - title: "Continuous integration"
         url: /CI/
       - title: "Hooks"

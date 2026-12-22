@@ -1,5 +1,6 @@
 # Copy this file and offing.properties.json into workflow-templates/ in the
 # organization's .github repository to offer Offing in the New workflow gallery.
+# For one repository, copy it to .github/workflows/offing.yml.
 
 name: Offing
 
@@ -10,6 +11,11 @@ on:
   schedule:
     - cron: "0 4 * * 1"
   workflow_dispatch:
+    inputs:
+      image:
+        description: Image archive under the repository or image:<ref> from Docker to scan instead of the checkout
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -23,4 +29,8 @@ jobs:
           persist-credentials: false
       - uses: velella-sh/offing@v0.1.2
         with:
+          fail-on-severity: high
+          fail-on-eol: "true"
+          fail-within: "30"
+          image: ${{ github.event.inputs.image }}
           upload-report: "false"

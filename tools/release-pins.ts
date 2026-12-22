@@ -17,6 +17,20 @@ const pins = {
   "docs/GITLAB.md": [new RegExp(`(velella-sh/offing/offing@)${semver}`, "g")],
   "docs/STABILITY.md": [action, packagePin],
   "templates/offing.yml": [new RegExp(`(    version:\\n      description:[^\\n]+\\n      default: )${semver}`, "g")],
+  "templates/workflows/offing.yml": [action],
+  "integrations/bitbucket/bitbucket-pipelines.yml": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
+  "integrations/azure-pipelines/offing.yml": [
+    new RegExp(`(  - name: version\\n    displayName: [^\\n]+\\n    type: string\\n    default: )${semver}`, "g"),
+  ],
+  "integrations/jenkins/Jenkinsfile": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/BITBUCKET.md": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/AZURE_PIPELINES.md": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/JENKINS.md": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/INTEGRATIONS.md": [
+    action,
+    new RegExp(`(velella-sh/offing/offing@)${semver}`, "g"),
+    new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g"),
+  ],
 };
 
 const mode = process.argv[2];

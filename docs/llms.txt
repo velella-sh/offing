@@ -22,6 +22,10 @@ Three commands cover most agent use: `npx @velella/offing check pkg:npm/left-pad
 - [Organization rollout](https://velella.sh/offing/ORG_ROLLOUT/): scan every repository in an organization with one reusable workflow, accept findings with a baseline, and post a weekly digest.
 - [GitLab](https://velella.sh/offing/GITLAB/): the CI/CD component, the permissions it needs, its network behavior, and self-managed constraints.
 - [Playbook: GitLab pipelines](https://velella.sh/offing/playbooks/gitlab/): add the component, gate merges on severity, accept known findings, and run it self-managed.
+- [Bitbucket Pipelines](https://velella.sh/offing/BITBUCKET/): run the pinned Offing Docker image with lifecycle gates, image scanning, and JSON report artifacts.
+- [Azure Pipelines](https://velella.sh/offing/AZURE_PIPELINES/): run the pinned Offing Docker step template with lifecycle gates, image scanning, and JUnit reports.
+- [Jenkins](https://velella.sh/offing/JENKINS/): run the pinned Offing Docker image from a Jenkinsfile with lifecycle gates, image scanning, and JUnit reports.
+- [Integration detection](https://velella.sh/offing/INTEGRATIONS/): detection regexes and platform snippets for tools that recognize Offing in CI configuration.
 - [Hooks](https://velella.sh/offing/HOOKS/): a Git pre-push hook that scans before every push, a Claude Code PreToolUse hook that blocks deprecated package installs, a Cursor rule, and a Copilot instructions file that make the agent check a dependency with Offing before adding it.
 - [Capability manifest](https://velella.sh/offing/CAPABILITIES/): how a tool or agent discovers what Offing can do, programmatically.
 - [Migration packets](https://velella.sh/offing/MIGRATION_PACKETS/): the structured context Offing builds for one finding.
