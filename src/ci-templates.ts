@@ -9,38 +9,18 @@ export type CiPlatform = "github" | "gitlab" | "bitbucket" | "azure" | "jenkins"
 export interface CiPlatformInfo {
   readonly id: CiPlatform;
   readonly label: string;
-  /** Directory or file whose presence detects the platform. */
+  /** File or directory whose presence detects the platform. */
   readonly marker: string;
-  /** True when the marker is a directory, false when it is a file. */
-  readonly markerIsDirectory: boolean;
   /** Platform file that holds the scan step when the platform is detected. */
   readonly file: string;
 }
 
 export const CI_PLATFORMS: readonly CiPlatformInfo[] = [
-  {
-    id: "github",
-    label: "GitHub Actions",
-    marker: ".github",
-    markerIsDirectory: true,
-    file: ".github/workflows/offing.yml",
-  },
-  { id: "gitlab", label: "GitLab CI/CD", marker: ".gitlab-ci.yml", markerIsDirectory: false, file: ".gitlab-ci.yml" },
-  {
-    id: "bitbucket",
-    label: "Bitbucket Pipelines",
-    marker: "bitbucket-pipelines.yml",
-    markerIsDirectory: false,
-    file: "bitbucket-pipelines.yml",
-  },
-  {
-    id: "azure",
-    label: "Azure Pipelines",
-    marker: "azure-pipelines.yml",
-    markerIsDirectory: false,
-    file: "azure-pipelines.yml",
-  },
-  { id: "jenkins", label: "Jenkins", marker: "Jenkinsfile", markerIsDirectory: false, file: "Jenkinsfile" },
+  { id: "github", label: "GitHub Actions", marker: ".github", file: ".github/workflows/offing.yml" },
+  { id: "gitlab", label: "GitLab CI/CD", marker: ".gitlab-ci.yml", file: ".gitlab-ci.yml" },
+  { id: "bitbucket", label: "Bitbucket Pipelines", marker: "bitbucket-pipelines.yml", file: "bitbucket-pipelines.yml" },
+  { id: "azure", label: "Azure Pipelines", marker: "azure-pipelines.yml", file: "azure-pipelines.yml" },
+  { id: "jenkins", label: "Jenkins", marker: "Jenkinsfile", file: "Jenkinsfile" },
 ];
 
 const TEMPLATES: Record<CiPlatform, string> = {
@@ -100,6 +80,14 @@ pipelines:
         script:
           - |
             set -u
+            if [ -n "\${OFFING_SCAN_IMAGE:-}" ]; then
+              case "\${OFFING_SCAN_IMAGE:-}" in
+                image:*)
+                  echo "OFFING_SCAN_IMAGE must be an image archive under the clone; image:<ref> is not available inside the Offing container." >&2
+                  exit 2
+                  ;;
+              esac
+            fi
             image="ghcr.io/velella-sh/offing:{{VERSION}}"
             path="\${OFFING_PATH:-.}"
             fail_on="\${OFFING_FAIL_ON:-{{GATE}}}"
@@ -113,8 +101,7 @@ pipelines:
             docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \\
               scan "/workspace/\${path#./}" $gate_args --json > offing-report.json || status=$?
             if [ -n "\${OFFING_SCAN_IMAGE:-}" ]; then
-              target="$OFFING_SCAN_IMAGE"
-              case "$target" in image:*) ;; *) target="/workspace/\${path#./}/\${target#./}" ;; esac
+              target="/workspace/\${path#./}/\${OFFING_SCAN_IMAGE#./}"
               docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \\
                 scan --image "$target" $gate_args --json > offing-image-report.json || status=$?
             fi
@@ -159,7 +146,7 @@ parameters:
     type: string
     default: ""
   - name: scanImage
-    displayName: Optional image archive under path (or image:<ref> when Docker is available) to scan with the same gate
+    displayName: Optional image archive under path to scan with the same gate
     type: string
     default: ""
   - name: dataVersion
@@ -178,6 +165,14 @@ parameters:
 steps:
   - bash: |
       set -u
+      if [ -n "\${OFFING_SCAN_IMAGE:-}" ]; then
+        case "\${OFFING_SCAN_IMAGE:-}" in
+          image:*)
+            echo "scanImage must be an image archive under path; image:<ref> is not available inside the Offing container." >&2
+            exit 2
+            ;;
+        esac
+      fi
       image="ghcr.io/velella-sh/offing:\${OFFING_VERSION}"
       path="\${OFFING_PATH#./}"
       gate_args=(--fail-on "\${OFFING_FAIL_ON}" --data-version "\${OFFING_DATA_VERSION}")
@@ -192,8 +187,7 @@ steps:
       docker run --rm --network none -v "\${OFFING_WORKSPACE}:/workspace:ro" "$image" \\
         scan "/workspace/\${path}" "\${gate_args[@]}" --format junit > "\${OFFING_REPORT}" || status=$?
       if [ -n "\${OFFING_SCAN_IMAGE}" ]; then
-        target="\${OFFING_SCAN_IMAGE}"
-        case "$target" in image:*) ;; *) target="/workspace/\${path}/\${target#./}" ;; esac
+        target="/workspace/\${path}/\${OFFING_SCAN_IMAGE#./}"
         docker run --rm --network none -v "\${OFFING_WORKSPACE}:/workspace:ro" "$image" \\
           scan --image "$target" "\${gate_args[@]}" --format junit > offing-image-junit.xml || status=$?
       fi
@@ -237,13 +231,21 @@ pipeline {
     string(name: 'OFFING_FAIL_ON', defaultValue: '{{GATE}}', description: 'Lowest severity that fails the build')
     booleanParam(name: 'OFFING_FAIL_ON_EOL', defaultValue: true, description: 'Fail on known deadlines on or before today')
     string(name: 'OFFING_FAIL_WITHIN', defaultValue: '30', description: 'Fail on known future deadlines within this many whole days')
-    string(name: 'OFFING_SCAN_IMAGE', defaultValue: '', description: 'Optional image archive under the workspace or image:<ref>')
+    string(name: 'OFFING_SCAN_IMAGE', defaultValue: '', description: 'Optional image archive under the workspace')
   }
   stages {
     stage('Offing lifecycle scan') {
       steps {
         sh '''
           set -u
+          if [ -n "\${OFFING_SCAN_IMAGE:-}" ]; then
+            case "\${OFFING_SCAN_IMAGE:-}" in
+              image:*)
+                echo "OFFING_SCAN_IMAGE must be an image archive under the workspace; image:<ref> is not available inside the Offing container." >&2
+                exit 2
+                ;;
+            esac
+          fi
           image="ghcr.io/velella-sh/offing:{{VERSION}}"
           path="\${OFFING_PATH#./}"
           gate_args="--fail-on $OFFING_FAIL_ON"
@@ -254,8 +256,7 @@ pipeline {
           docker run --rm --network none -v "$WORKSPACE:/workspace:ro" "$image" \\
             scan "/workspace/\${path}" $gate_args --format junit > offing-report.xml || status=$?
           if [ -n "$OFFING_SCAN_IMAGE" ]; then
-            target="$OFFING_SCAN_IMAGE"
-            case "$target" in image:*) ;; *) target="/workspace/\${path}/\${target#./}" ;; esac
+            target="/workspace/\${path}/\${OFFING_SCAN_IMAGE#./}"
             docker run --rm --network none -v "$WORKSPACE:/workspace:ro" "$image" \\
               scan --image "$target" $gate_args --format junit > offing-image-report.xml || status=$?
           fi

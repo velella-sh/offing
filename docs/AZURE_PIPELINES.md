@@ -35,9 +35,9 @@ JUnit report defaults to `offing-junit.xml` and is published under the Tests tab
 ## Gates, image scans, and Docker
 
 The step passes `--fail-on`, `--fail-on-eol` when enabled, and `--fail-within` to
-`offing scan`. Set `scanImage` to an image archive under `path` (or `image:<ref>` when the Docker
-daemon can reach it) and the image is scanned with the same gates into
-`offing-image-junit.xml`.
+`offing scan`. Set `scanImage` to an image archive under `path` and the image is scanned with the
+same gates into `offing-image-junit.xml`. The scan runs inside the Offing container without a
+Docker daemon, so pass an archive path, not `image:<ref>`.
 
 The step uses `docker run --rm --network none`, so the scan itself makes no network requests and
 reads only the read-only workspace mount. Only pulling the pinned image uses the network.

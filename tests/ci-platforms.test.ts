@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import { parse, parseAllDocuments } from "yaml";
@@ -113,6 +115,54 @@ test("the Docker-based Bitbucket, Azure, and Jenkins templates pin the image, ga
     assert.ok(jenkins.includes(name), `Jenkins parameter ${name}`);
   }
   assert.match(jenkins, /post \{\s*always \{\s*junit/);
+});
+
+test("the Docker-run templates reject image:<ref> scans with a usage error", async () => {
+  const bitbucket = parse(await read("integrations/bitbucket/bitbucket-pipelines.yml")) as {
+    pipelines: { default: Array<{ step: { script: string[] } }> };
+  };
+  const jenkins = await read("integrations/jenkins/Jenkinsfile");
+  const jenkinsScript = jenkins.match(/sh '''([\s\S]*?)'''/)?.[1];
+  assert.ok(jenkinsScript, "the Jenkinsfile has an sh script");
+  const azure = await read("integrations/azure-pipelines/offing.yml");
+  const azureSteps = (parse(azure) as { steps: Array<{ bash?: string }> }).steps;
+  const scripts = [
+    ["bitbucket", bitbucket.pipelines.default[0]!.step.script[0]!],
+    ["jenkins", jenkinsScript],
+    ["azure", azureSteps.find((step) => step.bash)!.bash!],
+  ] as const;
+
+  const root = await mkdtemp(join(tmpdir(), "offing-ci-image-"));
+  try {
+    const bin = join(root, "bin");
+    const log = join(root, "docker.log");
+    await mkdir(bin, { recursive: true });
+    await writeFile(join(bin, "docker"), `#!/bin/sh\necho "$@" >> ${JSON.stringify(log)}\n`, { mode: 0o755 });
+    for (const [name, script] of scripts) {
+      const result = spawnSync("bash", ["-c", script], {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          PATH: `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
+          OFFING_SCAN_IMAGE: "image:node:24-trixie-slim",
+        },
+      });
+      assert.equal(result.status, 2, `${name}: ${result.stderr}`);
+      assert.match(result.stderr, /image archive under/, name);
+      assert.match(result.stderr, /image:<ref>/, name);
+    }
+    assert.equal(existsSync(log), false, "no Docker command runs for a rejected image reference");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+  for (const [file, text] of [
+    ["integrations/azure-pipelines/offing.yml", azure],
+    ["integrations/jenkins/Jenkinsfile", jenkins],
+    ["docs/AZURE_PIPELINES.md", await read("docs/AZURE_PIPELINES.md")],
+    ["docs/JENKINS.md", await read("docs/JENKINS.md")],
+  ] as const) {
+    assert.ok(!text.includes("or image:<ref>") && !text.includes("or `image:<ref>`"), `${file} promises image:<ref>`);
+  }
 });
 
 test("the monthly acceptance workflow covers all five platforms and records real versus simulated runs", async () => {

@@ -34,8 +34,9 @@ The template defaults `fail-on` to `high`, enables `--fail-on-eol`, and sets `--
 ## Image scans and reports
 
 Set `OFFING_SCAN_IMAGE` to an image archive under the clone (for example `image.tar`) to scan it
-with the same gates. The step writes `offing-report.json` and, when an image is scanned,
-`offing-image-report.json` as artifacts even when a gate fails.
+with the same gates. The step runs Offing in a container without a Docker daemon, so pass an
+archive path, not `image:<ref>`. The step writes `offing-report.json` and, when an image is
+scanned, `offing-image-report.json` as artifacts even when a gate fails.
 
 The scan runs with `--network none` and reads only the mounted checkout. The only network use is
 the runner pulling the pinned image; no repository content leaves the runner.

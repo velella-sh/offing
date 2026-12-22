@@ -24,9 +24,9 @@ sh '''
 
 The Jenkins parameters default to `OFFING_FAIL_ON=high`, `OFFING_FAIL_ON_EOL=true`,
 `OFFING_FAIL_WITHIN=30`, `OFFING_PATH=.`, and an empty `OFFING_SCAN_IMAGE`. Set
-`OFFING_SCAN_IMAGE` to an image archive under the workspace (or `image:<ref>` when Docker can
-reach it) and the stage images that target with the same gates into
-`offing-image-report.xml`.
+`OFFING_SCAN_IMAGE` to an image archive under the workspace and the stage images that target with
+the same gates into `offing-image-report.xml`. The scan runs inside the Offing container without a
+Docker daemon, so pass an archive path, not `image:<ref>`.
 
 The `post { always { junit ... } }` block publishes `offing-report.xml` and
 `offing-image-report.xml`. The scan runs with `--network none` against a read-only workspace mount;

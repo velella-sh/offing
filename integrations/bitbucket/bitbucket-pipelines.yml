@@ -12,6 +12,14 @@ pipelines:
         script:
           - |
             set -u
+            if [ -n "${OFFING_SCAN_IMAGE:-}" ]; then
+              case "${OFFING_SCAN_IMAGE:-}" in
+                image:*)
+                  echo "OFFING_SCAN_IMAGE must be an image archive under the clone; image:<ref> is not available inside the Offing container." >&2
+                  exit 2
+                  ;;
+              esac
+            fi
             image="ghcr.io/velella-sh/offing:0.1.2"
             path="${OFFING_PATH:-.}"
             fail_on="${OFFING_FAIL_ON:-high}"
@@ -25,8 +33,7 @@ pipelines:
             docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \
               scan "/workspace/${path#./}" $gate_args --json > offing-report.json || status=$?
             if [ -n "${OFFING_SCAN_IMAGE:-}" ]; then
-              target="$OFFING_SCAN_IMAGE"
-              case "$target" in image:*) ;; *) target="/workspace/${path#./}/${target#./}" ;; esac
+              target="/workspace/${path#./}/${OFFING_SCAN_IMAGE#./}"
               docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" "$image" \
                 scan --image "$target" $gate_args --json > offing-image-report.json || status=$?
             fi

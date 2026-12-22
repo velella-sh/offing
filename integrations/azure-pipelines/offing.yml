@@ -34,7 +34,7 @@ parameters:
     type: string
     default: ""
   - name: scanImage
-    displayName: Optional image archive under path (or image:<ref> when Docker is available) to scan with the same gate
+    displayName: Optional image archive under path to scan with the same gate
     type: string
     default: ""
   - name: dataVersion
@@ -53,6 +53,14 @@ parameters:
 steps:
   - bash: |
       set -u
+      if [ -n "${OFFING_SCAN_IMAGE:-}" ]; then
+        case "${OFFING_SCAN_IMAGE:-}" in
+          image:*)
+            echo "scanImage must be an image archive under path; image:<ref> is not available inside the Offing container." >&2
+            exit 2
+            ;;
+        esac
+      fi
       image="ghcr.io/velella-sh/offing:${OFFING_VERSION}"
       path="${OFFING_PATH#./}"
       gate_args=(--fail-on "${OFFING_FAIL_ON}" --data-version "${OFFING_DATA_VERSION}")
@@ -67,8 +75,7 @@ steps:
       docker run --rm --network none -v "${OFFING_WORKSPACE}:/workspace:ro" "$image" \
         scan "/workspace/${path}" "${gate_args[@]}" --format junit > "${OFFING_REPORT}" || status=$?
       if [ -n "${OFFING_SCAN_IMAGE}" ]; then
-        target="${OFFING_SCAN_IMAGE}"
-        case "$target" in image:*) ;; *) target="/workspace/${path}/${target#./}" ;; esac
+        target="/workspace/${path}/${OFFING_SCAN_IMAGE#./}"
         docker run --rm --network none -v "${OFFING_WORKSPACE}:/workspace:ro" "$image" \
           scan --image "$target" "${gate_args[@]}" --format junit > offing-image-junit.xml || status=$?
       fi

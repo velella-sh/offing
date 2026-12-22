@@ -99,7 +99,7 @@ function checkTemplates(version: string): void {
   const files = Object.values(TEMPLATE_FILES);
   for (const file of files) assert.ok(existsSync(file), `missing template ${file}`);
   const github = readFileSync(TEMPLATE_FILES.github, "utf8");
-  assert.match(github, new RegExp(`velella-sh/offing@v${version.replaceAll(".", "\\.")}`));
+  assert.ok(github.includes(`velella-sh/offing@v${version}`), "the GitHub template pins the release version");
   assert.match(github, /fail-on-eol/);
   assert.match(github, /fail-within/);
   assert.match(github, /image:/);

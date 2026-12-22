@@ -8,13 +8,21 @@ pipeline {
     string(name: 'OFFING_FAIL_ON', defaultValue: 'high', description: 'Lowest severity that fails the build')
     booleanParam(name: 'OFFING_FAIL_ON_EOL', defaultValue: true, description: 'Fail on known deadlines on or before today')
     string(name: 'OFFING_FAIL_WITHIN', defaultValue: '30', description: 'Fail on known future deadlines within this many whole days')
-    string(name: 'OFFING_SCAN_IMAGE', defaultValue: '', description: 'Optional image archive under the workspace or image:<ref>')
+    string(name: 'OFFING_SCAN_IMAGE', defaultValue: '', description: 'Optional image archive under the workspace')
   }
   stages {
     stage('Offing lifecycle scan') {
       steps {
         sh '''
           set -u
+          if [ -n "${OFFING_SCAN_IMAGE:-}" ]; then
+            case "${OFFING_SCAN_IMAGE:-}" in
+              image:*)
+                echo "OFFING_SCAN_IMAGE must be an image archive under the workspace; image:<ref> is not available inside the Offing container." >&2
+                exit 2
+                ;;
+            esac
+          fi
           image="ghcr.io/velella-sh/offing:0.1.2"
           path="${OFFING_PATH#./}"
           gate_args="--fail-on $OFFING_FAIL_ON"
@@ -25,8 +33,7 @@ pipeline {
           docker run --rm --network none -v "$WORKSPACE:/workspace:ro" "$image" \
             scan "/workspace/${path}" $gate_args --format junit > offing-report.xml || status=$?
           if [ -n "$OFFING_SCAN_IMAGE" ]; then
-            target="$OFFING_SCAN_IMAGE"
-            case "$target" in image:*) ;; *) target="/workspace/${path}/${target#./}" ;; esac
+            target="/workspace/${path}/${OFFING_SCAN_IMAGE#./}"
             docker run --rm --network none -v "$WORKSPACE:/workspace:ro" "$image" \
               scan --image "$target" $gate_args --format junit > offing-image-report.xml || status=$?
           fi
