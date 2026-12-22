@@ -132,6 +132,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Check the templates are pinned to the release under test
+        shell: bash
         env:
           VERSION: ${{ needs.select.outputs.version }}
         run: node .github/scripts/acc-ci-platforms.ts --check --version "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -269,7 +269,7 @@ function runGitlab(options: Options, root: string, fixture: string): EvidenceRow
     mode: "simulated",
     runner: RUNNERS.gitlab,
     template: TEMPLATE_FILES.gitlab,
-    artifact: options.image,
+    artifact: `npm @velella/offing@${options.version}`,
     dataVersion: version,
     passed: true,
   };

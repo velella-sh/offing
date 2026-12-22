@@ -202,6 +202,7 @@ test("the monthly acceptance workflow covers all five platforms and records real
         permissions?: Record<string, string>;
         steps?: Array<{
           run?: string;
+          shell?: string;
           uses?: string;
           env?: Record<string, string>;
           with?: Record<string, string>;
@@ -219,6 +220,8 @@ test("the monthly acceptance workflow covers all five platforms and records real
   assert.match(scripts, /--evidence "\$evidence"/);
   assert.match(scripts, /--release-tag "\$RELEASE_TAG" --release-sha "\$RELEASE_SHA"/);
   assert.match(scripts, /acc-ci-platforms\.ts --check/);
+  const checkStep = workflow.jobs.verify?.steps?.find((step) => step.run?.includes("acc-ci-platforms.ts --check"));
+  assert.equal(checkStep?.shell, "bash", "the piped template check must fail when --check fails");
   assert.match(scripts, /Real runs: GitHub Actions/);
   assert.match(scripts, /Simulated runs: GitLab, Bitbucket, Azure, and Jenkins/);
   assert.match(scripts, /Ebb data version/);
