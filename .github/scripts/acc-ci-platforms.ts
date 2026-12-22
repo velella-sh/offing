@@ -241,12 +241,10 @@ function runGitlab(options: Options, root: string, fixture: string): EvidenceRow
   );
   const script = render((job.script as string[]).join("\n"));
   const bin = npxShim(root, options.cli);
-  const home = join(root, "home");
-  mkdirSync(home, { recursive: true });
   const env = {
     ...variables,
     PATH: `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
-    HOME: home,
+    HOME: "/tmp",
     OFFING_FAIL_ON_SEVERITY: "high",
     OFFING_FAIL_ON_EOL: "true",
     OFFING_FAIL_WITHIN: "30",
@@ -283,9 +281,7 @@ function runBitbucket(options: Options, root: string, fixture: string): Evidence
   };
   const script = config.pipelines.default[0]!.step.script[0]!;
   const output = join(root, "bitbucket-output");
-  const home = join(root, "home");
   mkdirSync(output, { recursive: true });
-  mkdirSync(home, { recursive: true });
   const repo = resolve(".");
   const args = [
     "run", "--rm",
@@ -293,7 +289,7 @@ function runBitbucket(options: Options, root: string, fixture: string): Evidence
     "-v", `${repo}:${repo}:ro`,
     "-v", `${root}:${root}`,
     "-w", output,
-    "-e", `HOME=${home}`,
+    "-e", "HOME=/tmp",
     "-e", `BITBUCKET_CLONE_DIR=${fixture}`,
     "-e", "OFFING_FAIL_ON_EOL=true",
     "-e", "OFFING_FAIL_WITHIN=30",

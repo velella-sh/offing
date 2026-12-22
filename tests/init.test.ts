@@ -51,6 +51,7 @@ test("a GitHub Actions repository with no agent files gets the workflow, the hoo
 test("the generated workflow pins the action at the released version and carries the gate", () => {
   const text = ciWorkflow("medium");
   assert.ok(text.includes(`uses: velella-sh/offing@v${VERSION}`));
+  assert.ok(text.includes("baseline: .offing-baseline.json"));
   assert.ok(text.includes("fail-on-severity: medium"));
   assert.ok(text.includes('fail-on-eol: "true"'));
   assert.ok(text.includes('fail-within: "30"'));

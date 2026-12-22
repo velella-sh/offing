@@ -21,7 +21,11 @@ const SLIPWAY_THEME_GEM = /^\s*gem\s+["']slipway(?:-theme)?["']/m;
 
 /** The GitHub Actions workflow `init` generates for a detected GitHub Actions repository. */
 export function ciWorkflow(gate: Severity): string {
-  return ciTemplate("github", gate, "main");
+  // Keep the baseline the generated workflow has always applied; the gallery template leaves it opt-in.
+  return ciTemplate("github", gate, "main").replace(
+    "          fail-on-severity: ",
+    "          baseline: .offing-baseline.json\n          fail-on-severity: ",
+  );
 }
 
 export type InitStepKind = "ci" | "hooks" | "agents";
