@@ -1,1 +1,0 @@
-- Add lifecycle severity, scan categories, and accepted baseline and policy suppressions to the versioned Offing SARIF profile.

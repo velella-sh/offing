@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.2
+      - uses: velella-sh/offing@v0.1.3
         with:
           upload-report: "false"
 ```
@@ -103,11 +103,11 @@ To offer a starter workflow in the Actions "New workflow" gallery, copy [`templa
 
 ### SHA-pinned actions
 
-Use `velella-sh/offing@v0.1.2` for a fixed release, or resolve that tag to its
+Use `velella-sh/offing@v0.1.3` for a fixed release, or resolve that tag to its
 full release commit SHA and record the version in a comment:
 
 ```yaml
-- uses: velella-sh/offing@<release-commit-sha> # v0.1.2
+- uses: velella-sh/offing@<release-commit-sha> # v0.1.3
 ```
 
 In `git ls-remote --tags` output, use the peeled `^{}` line for an annotated
@@ -214,7 +214,7 @@ The outputs describe the findings that remain after baseline comparison, so a la
 The scan step must pass for the steps after it to run, so this example sets `fail-on-severity: none` and leaves the decision to the later steps:
 
 ```yaml
-- uses: velella-sh/offing@v0.1.2
+- uses: velella-sh/offing@v0.1.3
   id: offing
   with:
     fail-on-severity: none
@@ -238,7 +238,7 @@ Monorepos should not need one job per package. Set `paths` to a multi-line list 
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.2
+- uses: velella-sh/offing@v0.1.3
   with:
     paths: |
       packages/*
@@ -262,7 +262,7 @@ steps:
   - uses: actions/checkout@v6
     with:
       fetch-depth: 0
-  - uses: velella-sh/offing@v0.1.2
+  - uses: velella-sh/offing@v0.1.3
     with:
       pr-comment: "true"
 ```
@@ -318,7 +318,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ github.event.issue.number }}/head
-      - uses: velella-sh/offing@v0.1.2
+      - uses: velella-sh/offing@v0.1.3
         with:
           commands: "true"
 ```
@@ -357,7 +357,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.2
+      - uses: velella-sh/offing@v0.1.3
         with:
           tracking-issue: "true"
           fail-on-severity: none # the issue is the signal; do not fail the schedule
@@ -376,7 +376,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects, so fetch their history
-  - uses: velella-sh/offing@v0.1.2
+  - uses: velella-sh/offing@v0.1.3
     with:
       mode: diff
 ```
@@ -397,7 +397,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects
-  - uses: velella-sh/offing@v0.1.2
+  - uses: velella-sh/offing@v0.1.3
     with:
       mode: diff
       suggest-fixes: "true"
@@ -469,7 +469,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.2
+      - uses: velella-sh/offing@v0.1.3
         id: scan
         with:
           upload-badge: true
@@ -529,7 +529,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: velella-sh/offing@v0.1.2
+  - uses: velella-sh/offing@v0.1.3
     with:
       upload-sarif: true
 ```

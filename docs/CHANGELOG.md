@@ -9,6 +9,25 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+<a id="v0.1.3"></a>
+
+## 0.1.3 - 2026-12-22 {#v0.1.3}
+
+- Starting with 0.1.3, the signed Action `v0` tag follows stable 0.x releases. The Action now uses the CLI and Docker scan exit status classes (`0`–`5`) and reports findings without blocking unless a gate is configured. Set `fail-on-severity: high` explicitly to retain the old default.
+- Ship pinned templates and guides for GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure Pipelines, and Jenkins with lifecycle gates, image scanning, `offing init` detection, monthly acceptance evidence, and integration detection patterns.
+- Fix the container image build by dropping the `COPY web` step, since the standalone `web/` directory was removed when the forecast moved to a Mizzen tool island (`#1289`); the 0.1.2 image failed with `"/web": not found`.
+- Refresh bundled lifecycle rules and evidence with Ebb 0.2.10.
+- Update bundled Ebb lifecycle evidence and keep runtime recommendations within released, supported lines. (#1383)
+- Read SBOMs and installed lifecycle declarations through Ebb, support SPDX 3.0 JSON-LD scans, and write Ebb SBOM predictions.
+- Resolve runtime release lines, recommendations, upgrade targets and GitHub Actions runtime retirements with Ebb.
+- Resolve Node.js LTS codenames and match Python version specifiers using Ebb.
+- Use Ebb directly for lifecycle data and rule pages, keep the lookup, recommend, check and MCP data tools as deprecated compatibility wrappers, and show the bundled Ebb data version with its link.
+- Scan local, registry, and saved Linux container images for Ebb lifecycle findings in the CLI, Docker image, and GitHub Action.
+- Add opt-in `--fail-on-eol` and `--fail-within` scan gates and matching Action inputs, with migration guides for xeol and the Ebb Action.
+- Run the npm publish job in a GitHub `npm` environment so each release appears under the repository's Deployments; the npm Trusted Publisher must name the `npm` environment before the next release.
+- Publish a weekly end-of-life index with pinned repository snapshots, CI evidence, and Offing badges.
+- Add lifecycle severity, scan categories, and accepted baseline and policy suppressions to the versioned Offing SARIF profile.
+
 <a id="v0.1.2"></a>
 
 ## 0.1.2 - 2026-12-13 {#v0.1.2}

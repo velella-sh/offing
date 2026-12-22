@@ -7,7 +7,7 @@ description: "Run the pinned Offing Docker image from a Jenkinsfile with lifecyc
 
 Offing ships a pinned Jenkinsfile template at
 [`integrations/jenkins/Jenkinsfile`](../integrations/jenkins/Jenkinsfile). It runs the published
-`ghcr.io/velella-sh/offing:0.1.2` image on an agent with Docker installed, scans the workspace, and
+`ghcr.io/velella-sh/offing:0.1.3` image on an agent with Docker installed, scans the workspace, and
 keeps JUnit results even when the gate fails the build.
 
 ## Add the stage
@@ -18,7 +18,7 @@ existing pipeline:
 ```groovy
 sh '''
   docker run --rm --network none -v "$WORKSPACE:/workspace:ro" \
-    ghcr.io/velella-sh/offing:0.1.2 scan /workspace --fail-on high --fail-on-eol --fail-within 30 --format junit > offing-report.xml
+    ghcr.io/velella-sh/offing:0.1.3 scan /workspace --fail-on high --fail-on-eol --fail-within 30 --format junit > offing-report.xml
 '''
 ```
 

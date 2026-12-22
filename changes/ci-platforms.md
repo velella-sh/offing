@@ -1,1 +1,0 @@
-- Ship pinned templates and guides for GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure Pipelines, and Jenkins with lifecycle gates, image scanning, `offing init` detection, monthly acceptance evidence, and integration detection patterns.

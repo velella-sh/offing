@@ -1,1 +1,0 @@
-- Publish a weekly end-of-life index with pinned repository snapshots, CI evidence, and Offing badges.

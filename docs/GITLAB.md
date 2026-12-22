@@ -13,7 +13,7 @@ On GitLab.com, include the Catalog release. Pin the component to a plain semver 
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.2
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.3
     inputs:
       fail_on_severity: high
 ```
@@ -37,7 +37,7 @@ in the merge request while keeping the report:
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.2
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.3
     inputs:
       fail_on_severity: high
       fail_on_eol: "true"

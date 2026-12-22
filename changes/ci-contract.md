@@ -1,1 +1,0 @@
-- Starting with 0.1.3, the signed Action `v0` tag follows stable 0.x releases. The Action now uses the CLI and Docker scan exit status classes (`0`–`5`) and reports findings without blocking unless a gate is configured. Set `fail-on-severity: high` explicitly to retain the old default.

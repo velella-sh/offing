@@ -66,7 +66,7 @@ Add it to CI:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.2
+- uses: velella-sh/offing@v0.1.3
 ```
 
 It comments on the pull request once and updates the comment on every push.
