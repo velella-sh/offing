@@ -46,7 +46,7 @@ spec:
       description: File name of the GitLab Code Quality report that shows findings in merge requests.
       default: gl-code-quality-report.json
     version:
-      description: Version of the offing npm package to run.
+      description: Version of the @velella/offing npm package to run.
       default: 0.1.2
     image:
       description: Node.js 22 or newer image the job runs in.
@@ -85,7 +85,7 @@ offing:
       if [ -n "$OFFING_MIN_SUPPORT_DAYS" ]; then
         set -- "$@" --min-support-days "$OFFING_MIN_SUPPORT_DAYS"
       fi
-      offing() { npx --yes "offing@$[[ inputs.version ]]" "$@"; }
+      offing() { npx --yes "@velella/offing@$[[ inputs.version ]]" "$@"; }
       # The report is written before the gate is applied, so it is kept even when the job fails.
       set +e
       offing scan "$@" --json > "$OFFING_REPORT"

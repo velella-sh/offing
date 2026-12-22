@@ -66,6 +66,8 @@ test("the GitLab component pins the package and includes lifecycle gates, image 
   assert.match(script, /--fail-on-eol/);
   assert.match(script, /--fail-within/);
   assert.match(script, /--image/);
+  assert.match(script, /npx --yes "@velella\/offing@\$\[\[ inputs\.version \]\]"/);
+  assert.ok(!script.includes('npx --yes "offing@'), "the component runs the published scoped package");
   assert.match(script, /offing scan "\$@" --json > "\$OFFING_REPORT"/);
   assert.ok(job.offing.artifacts.paths.includes("$[[ inputs.report_name ]]"));
   assert.ok(job.offing.artifacts.paths.includes("$[[ inputs.image_report_name ]]"));
@@ -176,6 +178,21 @@ test("the monthly acceptance workflow covers all five platforms and records real
     encoding: "utf8",
   });
   assert.notEqual(stale.status, 0);
+  const prerelease = spawnSync(
+    process.execPath,
+    [
+      ".github/scripts/acc-ci-platforms.ts",
+      "--check",
+      "--version",
+      VERSION,
+      "--release-tag",
+      `v${VERSION}-rc.1`,
+      "--release-sha",
+      "a".repeat(40),
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(prerelease.status, 0, prerelease.stderr);
 
   const workflow = parse(await read(".github/workflows/ci-platforms.yml")) as {
     on: { schedule?: Array<{ cron?: string }>; workflow_dispatch?: unknown; workflow_call?: unknown };
@@ -194,6 +211,12 @@ test("the monthly acceptance workflow covers all five platforms and records real
   assert.match(scripts, /Simulated runs: GitLab, Bitbucket, Azure, and Jenkins/);
   assert.match(scripts, /Ebb data version/);
   assert.match(scripts, /Release commit:/);
+  const selectScript = workflow.jobs.select?.steps?.map((step) => step.run ?? "").join("\n") ?? "";
+  const tagPattern = selectScript.match(/\[\[ "\$tag" =~ (.+) \]\]/)?.[1];
+  assert.ok(tagPattern, "the select job validates the release tag format");
+  assert.match("v1.4.2", new RegExp(tagPattern));
+  assert.match("v1.4.2-rc.1", new RegExp(tagPattern));
+  assert.doesNotMatch("1.4.2", new RegExp(tagPattern));
   assert.ok(
     workflow.jobs.verify?.steps?.some((step) => step.env?.RELEASE_SHA === "${{ needs.select.outputs.release_sha }}"),
   );

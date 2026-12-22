@@ -28,6 +28,7 @@ const pins = {
   "docs/JENKINS.md": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
   "docs/INTEGRATIONS.md": [
     action,
+    packagePin,
     new RegExp(`(velella-sh/offing/offing@)${semver}`, "g"),
     new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g"),
   ],

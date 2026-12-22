@@ -9,7 +9,7 @@ Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/off
 
 ## Add the job
 
-On GitLab.com, include the Catalog release. Pin the component to a plain semver Catalog version (no `v` prefix); the component's `version` input then defaults to the matching `offing` npm package:
+On GitLab.com, include the Catalog release. Pin the component to a plain semver Catalog version (no `v` prefix); the component's `version` input then defaults to the matching `@velella/offing` npm package:
 
 ```yaml
 include:
@@ -67,7 +67,7 @@ Scans make no network requests: the detectors read repository files and the life
 | When | What | Where it goes |
 | --- | --- | --- |
 | The runner starts the job | Pulls the `image` input (default `node:24-trixie-slim`) | Your runner's container registry |
-| The job runs `npx` | Downloads `offing@<version>` and its dependencies | The npm registry your runner is configured for |
+| The job runs `npx` | Downloads `@velella/offing@<version>` and its dependencies | The npm registry your runner is configured for |
 
 Neither request carries repository contents. Repository contents and findings stay on the runner; the report leaves it only as a GitLab job artifact.
 
@@ -75,7 +75,7 @@ Neither request carries repository contents. Repository contents and findings st
 
 - **Hosting the component.** Put the component in a project on your instance, mirroring `templates/offing.yml`, and reference it with `$CI_SERVER_FQDN` as above. Components and `$[[ inputs.* ]]` interpolation need a GitLab version that supports CI/CD components; check your instance's release notes.
 - **No access to Docker Hub.** Mirror a Node.js 22 or newer image into your own registry and pass it as `image`.
-- **No access to the public npm registry.** Point npm at your internal registry or proxy, for example with an `NPM_CONFIG_REGISTRY` CI/CD variable, and make sure it serves `offing` at the pinned version.
+- **No access to the public npm registry.** Point npm at your internal registry or proxy, for example with an `NPM_CONFIG_REGISTRY` CI/CD variable, and make sure it serves `@velella/offing` at the pinned version.
 - **Air-gapped runners.** Bake the package into the image and set `version` to match. The job's `npx --yes` call then finds it locally, and the scan itself already needs no network.
 - **Lifecycle data.** The job does not run `offing data update`, so it never fetches newer rules from GitHub. To change the rules a pipeline uses, change the `version` input. See [Lifecycle data](DATA.md).
 

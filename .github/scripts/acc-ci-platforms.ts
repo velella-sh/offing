@@ -84,7 +84,7 @@ function parseOptions(argv: readonly string[]): Options {
   const evidence = values.get("--evidence");
   const releaseTag = values.get("--release-tag") ?? "";
   const releaseSha = values.get("--release-sha") ?? "";
-  if (releaseTag) assert.match(releaseTag, /^v\d+\.\d+\.\d+$/, `invalid release tag ${releaseTag}`);
+  if (releaseTag) assert.match(releaseTag, /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, `invalid release tag ${releaseTag}`);
   if (releaseSha) assert.match(releaseSha, /^[0-9a-f]{40}$/, "invalid --release-sha");
   return {
     check,
@@ -181,7 +181,7 @@ function npxShim(root: string, cli: string): string {
   const script = join(bin, "npx");
   writeFileSync(
     script,
-    `#!/bin/sh\nif [ "$1" = "--yes" ]; then shift; fi\ncase "$1" in offing@*) shift ;; esac\nexec node ${JSON.stringify(cli)} "$@"\n`,
+    `#!/bin/sh\nif [ "$1" = "--yes" ]; then shift; fi\ncase "$1" in @velella/offing@*) shift ;; esac\nexec node ${JSON.stringify(cli)} "$@"\n`,
   );
   chmodSync(script, 0o755);
   return bin;

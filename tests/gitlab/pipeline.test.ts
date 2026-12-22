@@ -30,7 +30,7 @@ async function runJob(fixture: string, inputs: Record<string, string> = {}) {
     );
   const job = (body!.toJS() as { offing: Job }).offing;
   const published = substitute(job.script.join("\n"));
-  const script = published.replace(/npx --yes "offing@[^"]*"/, `node "${cli}"`);
+  const script = published.replace(/npx --yes "@velella\/offing@[^"]*"/, `node "${cli}"`);
   assert.notEqual(script, published, "the job script no longer calls the published package through npx");
   const env = Object.fromEntries(Object.entries(job.variables).map(([key, value]) => [key, substitute(String(value))]));
   const dir = await mkdtemp(join(tmpdir(), "offing-gitlab-"));

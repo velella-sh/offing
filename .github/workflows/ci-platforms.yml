@@ -12,14 +12,14 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Published stable tag to verify (empty tests the source candidate).
+        description: Published release tag to verify (empty tests the source candidate).
         type: string
         required: false
         default: ""
   workflow_call:
     inputs:
       release_tag:
-        description: Published stable tag to verify.
+        description: Published release tag to verify.
         type: string
         required: false
         default: ""
@@ -58,7 +58,7 @@ jobs:
             tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
           fi
           if [[ -n "$tag" ]]; then
-            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
             version="${tag#v}"
             if ! git rev-parse --verify --quiet "refs/tags/$tag^{commit}" >/dev/null; then
               git fetch --no-tags --depth=1 origin "refs/tags/$tag:refs/tags/$tag"
