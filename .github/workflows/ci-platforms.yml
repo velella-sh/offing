@@ -40,6 +40,7 @@ jobs:
       source: ${{ steps.release.outputs.source }}
       tag: ${{ steps.release.outputs.tag }}
       release_sha: ${{ steps.release.outputs.release_sha }}
+      supported: ${{ steps.release.outputs.supported }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -54,6 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="$INPUT_TAG"
+          supported=true
           if [[ -z "$tag" && "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
           fi
@@ -65,16 +67,22 @@ jobs:
             fi
             release_sha="$(git rev-parse "refs/tags/$tag^{commit}")"
             echo "source=published" >> "$GITHUB_OUTPUT"
+            if ! git cat-file -e "refs/tags/$tag:.github/scripts/acc-ci-platforms.ts" 2>/dev/null ||
+               ! git cat-file -e "refs/tags/$tag:.github/scripts/install-published.ts" 2>/dev/null; then
+              supported=false
+              printf '### CI platform verification skipped\n\nTag `%s` predates the pinned CI platform acceptance checks; publish a release containing this workflow to enable published verification.\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
+            fi
           else
             version="$(node -p "require('./package.json').version")"
             tag=""
             release_sha=""
             echo "source=candidate" >> "$GITHUB_OUTPUT"
           fi
-          printf 'version=%s\ntag=%s\nrelease_sha=%s\n' "$version" "$tag" "$release_sha" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\ntag=%s\nrelease_sha=%s\nsupported=%s\n' "$version" "$tag" "$release_sha" "$supported" >> "$GITHUB_OUTPUT"
 
   verify:
     needs: select
+    if: ${{ needs.select.outputs.supported == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

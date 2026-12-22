@@ -207,6 +207,8 @@ test("the monthly acceptance workflow covers all five platforms and records real
       string,
       {
         permissions?: Record<string, string>;
+        outputs?: Record<string, string>;
+        if?: string;
         steps?: Array<{
           run?: string;
           shell?: string;
@@ -236,6 +238,12 @@ test("the monthly acceptance workflow covers all five platforms and records real
   assert.match(scripts, /Ebb data version/);
   assert.match(scripts, /Release commit:/);
   const selectScript = workflow.jobs.select?.steps?.map((step) => step.run ?? "").join("\n") ?? "";
+  assert.match(selectScript, /git cat-file -e "refs\/tags\/\$tag:\.github\/scripts\/acc-ci-platforms\.ts"/);
+  assert.match(selectScript, /git cat-file -e "refs\/tags\/\$tag:\.github\/scripts\/install-published\.ts"/);
+  assert.match(selectScript, /supported=false/);
+  assert.match(selectScript, /GITHUB_STEP_SUMMARY/);
+  assert.equal(workflow.jobs.select?.outputs?.supported, "${{ steps.release.outputs.supported }}");
+  assert.equal(workflow.jobs.verify?.if, "${{ needs.select.outputs.supported == 'true' }}");
   const tagPattern = selectScript.match(/\[\[ "\$tag" =~ (.+) \]\]/)?.[1];
   assert.ok(tagPattern, "the select job validates the release tag format");
   assert.match("v1.4.2", new RegExp(tagPattern));
@@ -260,4 +268,57 @@ test("the monthly acceptance workflow covers all five platforms and records real
   assert.equal(release.jobs["ci-platforms"]?.uses, "./.github/workflows/ci-platforms.yml");
   assert.match(release.jobs["ci-platforms"]?.with?.release_tag ?? "", /ref_name/);
   assert.equal(release.jobs["ci-platforms"]?.permissions?.packages, "read");
+});
+
+test("the monthly acceptance skips published tags that predate the workflow scripts", async () => {
+  const workflow = parse(await read(".github/workflows/ci-platforms.yml")) as {
+    jobs: { select: { steps: Array<{ run?: string }> } };
+  };
+  const script = workflow.jobs.select.steps.map((step) => step.run ?? "").join("\n");
+  const root = await mkdtemp(join(tmpdir(), "offing-ci-select-"));
+  try {
+    const git = (args: string[]) => {
+      const result = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+      assert.equal(result.status, 0, result.stderr);
+    };
+    const run = async (tag: string) => {
+      const output = join(root, "output.txt");
+      const summary = join(root, "summary.txt");
+      await writeFile(output, "");
+      await writeFile(summary, "");
+      const result = spawnSync("bash", ["-euo", "pipefail", "-c", script], {
+        cwd: root,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          INPUT_TAG: tag,
+          GITHUB_EVENT_NAME: "workflow_dispatch",
+          GITHUB_OUTPUT: output,
+          GITHUB_STEP_SUMMARY: summary,
+        },
+      });
+      assert.equal(result.status, 0, result.stderr);
+      return { output: await readFile(output, "utf8"), summary: await readFile(summary, "utf8") };
+    };
+    git(["init", "-q"]);
+    await writeFile(join(root, "package.json"), '{"version":"0.1.2"}\n');
+    git(["add", "."]);
+    git(["-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "old release"]);
+    git(["tag", "v0.1.2"]);
+    const old = await run("v0.1.2");
+    assert.match(old.output, /supported=false/);
+    assert.match(old.summary, /verification skipped/);
+    assert.match(old.summary, /v0\.1\.2/);
+    await mkdir(join(root, ".github/scripts"), { recursive: true });
+    await writeFile(join(root, ".github/scripts/acc-ci-platforms.ts"), "");
+    await writeFile(join(root, ".github/scripts/install-published.ts"), "");
+    git(["add", "."]);
+    git(["-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "supported release"]);
+    git(["tag", "v0.1.3"]);
+    const current = await run("v0.1.3");
+    assert.match(current.output, /supported=true/);
+    assert.equal(current.summary, "");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
