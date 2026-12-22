@@ -195,11 +195,17 @@ Trusted publishing needs the package to name its publisher. On npmjs.com, open t
    mcp-publisher publish
    ```
 8. **Check the GitHub release body.** After the binaries create the release, the Release workflow writes the matching section of `CHANGELOG.md` at the tag, an install line, binary verification instructions, and a tagged changelog link. No copy-and-paste is needed. A pre-release without its own section gets a short pre-release note. Edit by hand only to add a release-specific note: reruns preserve every non-placeholder body. To preview notes, run *Release notes body* with `release_tag` and leave `dry_run` on. To explicitly replace an existing body, turn `dry_run` off and set `force` to true; with `force` false a hand-written body is preserved.
-9. **Move the signed major Action tag.** After conformance and npm publish pass for a stable release, the release workflow signs an annotated major tag, verifies the signature and moves the tag forward with a lease. This includes `v0` starting with 0.1.3. Pre-releases leave moving tags unchanged. Before the first stable major release, provision a dedicated passphrase-free SSH signing key in the `ACTION_TAG_SIGNING_KEY` Actions secret and publish its public key for consumers. With the reviewed public key saved as `offing-release.pub`, verify the tag after fetching it:
+9. **Move the signed major Action tag.** After conformance and npm publish pass for a stable release, the release workflow signs an annotated major tag, verifies the signature and moves the tag forward with a lease. This includes `v0` starting with 0.1.3. Pre-releases leave moving tags unchanged. Before the first stable major release, provision a dedicated passphrase-free SSH signing key in the `ACTION_TAG_SIGNING_KEY` Actions secret and publish its public key for consumers. The public key for `release@velella.sh` (fingerprint `SHA256:WLX/0hDqDSwt582T9R4bubKyIxBYsi+9nsLipN2YVAA`) is:
+
+   ```text
+   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK/frtiG36aEfTX/wEWhA9RG2Zpj8sVX6EN8vM9tRJJt release@velella.sh
+   ```
+
+   With that line saved as `offing-release.pub`, verify the tag after fetching it:
 
    ```sh
    printf 'release@velella.sh %s\n' "$(cat offing-release.pub)" > offing-allowed-signers
-   git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$PWD/offing-allowed-signers" verify-tag v1
+   git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile="$PWD/offing-allowed-signers" verify-tag v0
    ```
 
    Dispatch `Release` with `release_tag` to test the tag decision without moving any ref. Set `dry_run` to exercise the release stages without publishing. After npm, Docker and the Action refs are public, run `gh workflow run ci-contract.yml -f release_tag=vX.Y.Z` and link the passing run in the release tracker. Omit `release_tag` to replay a candidate instead. Run `gh workflow run ci-platforms.yml -f release_tag=vX.Y.Z` for the five pinned CI templates (or omit `release_tag` for the candidate before tagging). The `ci-platforms-evidence-<version>` artifact records each platform as real or simulated, the template and artifact ref, and the Ebb data version; link that run and artifact in the release tracker. The monthly schedule repeats the published-release run.
