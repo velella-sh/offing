@@ -295,6 +295,9 @@ test("the monthly acceptance skips published tags that predate the workflow scri
           GITHUB_EVENT_NAME: "workflow_dispatch",
           GITHUB_OUTPUT: output,
           GITHUB_STEP_SUMMARY: summary,
+          // Git Bash on Windows rewrites `<ref>:.github/...` arguments as path lists.
+          MSYS_NO_PATHCONV: "1",
+          MSYS2_ARG_CONV_EXCL: "*",
         },
       });
       assert.equal(result.status, 0, result.stderr);
