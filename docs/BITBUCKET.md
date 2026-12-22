@@ -40,7 +40,9 @@ archive path, not `image:<ref>`. The step writes `offing-report.json` and, when 
 scanned, `offing-image-report.json` as artifacts even when a gate fails.
 
 The scan runs with `--network none` and reads only the mounted checkout. The only network use is
-the runner pulling the pinned image; no repository content leaves the runner.
+the runner pulling the pinned image; no repository content leaves the runner. If the GHCR package
+is private, log in to `ghcr.io` in a preceding step with a token that can read packages:
+`echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin`.
 
 No live Bitbucket account is configured in the Offing repository, so the monthly acceptance run
 simulates this template in its declared `docker:27-cli` runner image and records that it was

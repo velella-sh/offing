@@ -30,7 +30,9 @@ Docker daemon, so pass an archive path, not `image:<ref>`.
 
 The `post { always { junit ... } }` block publishes `offing-report.xml` and
 `offing-image-report.xml`. The scan runs with `--network none` against a read-only workspace mount;
-the only network use is the agent pulling the pinned image.
+the only network use is the agent pulling the pinned image. If the GHCR package is private, log in
+to `ghcr.io` on the agent before the stage with a token that can read packages:
+`echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin`.
 
 No live Jenkins controller is configured in the Offing repository, so the monthly acceptance run
 simulates this template on its Ubuntu agent with Docker and records that it was simulated. See

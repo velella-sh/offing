@@ -196,7 +196,19 @@ test("the monthly acceptance workflow covers all five platforms and records real
 
   const workflow = parse(await read(".github/workflows/ci-platforms.yml")) as {
     on: { schedule?: Array<{ cron?: string }>; workflow_dispatch?: unknown; workflow_call?: unknown };
-    jobs: Record<string, { steps?: Array<{ run?: string; uses?: string; env?: Record<string, string> }> }>;
+    jobs: Record<
+      string,
+      {
+        permissions?: Record<string, string>;
+        steps?: Array<{
+          run?: string;
+          uses?: string;
+          env?: Record<string, string>;
+          with?: Record<string, string>;
+          if?: string;
+        }>;
+      }
+    >;
   };
   const cron = workflow.on.schedule?.[0]?.cron ?? "";
   assert.match(cron, /^\d+ \d+ \d+ \* \*$/, "the template check runs monthly");
@@ -221,10 +233,19 @@ test("the monthly acceptance workflow covers all five platforms and records real
     workflow.jobs.verify?.steps?.some((step) => step.env?.RELEASE_SHA === "${{ needs.select.outputs.release_sha }}"),
   );
   assert.ok(workflow.jobs.verify?.steps?.some((step) => step.uses?.startsWith("actions/upload-artifact@")));
+  assert.equal(workflow.jobs.verify?.permissions?.packages, "read");
+  const loginIndex =
+    workflow.jobs.verify?.steps?.findIndex((step) => step.uses?.startsWith("docker/login-action@")) ?? -1;
+  const login = loginIndex >= 0 ? workflow.jobs.verify?.steps?.[loginIndex] : undefined;
+  assert.ok(login, "the verify job logs in to GHCR");
+  assert.equal(login.with?.registry, "ghcr.io");
+  const pullIndex = workflow.jobs.verify?.steps?.findIndex((step) => step.run?.includes('docker pull "$IMAGE"')) ?? -1;
+  assert.ok(pullIndex > loginIndex, "the GHCR pull runs after login");
 
   const release = parse(await read(".github/workflows/release.yml")) as {
-    jobs: Record<string, { uses?: string; with?: Record<string, string> }>;
+    jobs: Record<string, { uses?: string; with?: Record<string, string>; permissions?: Record<string, string> }>;
   };
   assert.equal(release.jobs["ci-platforms"]?.uses, "./.github/workflows/ci-platforms.yml");
   assert.match(release.jobs["ci-platforms"]?.with?.release_tag ?? "", /ref_name/);
+  assert.equal(release.jobs["ci-platforms"]?.permissions?.packages, "read");
 });

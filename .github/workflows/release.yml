@@ -191,5 +191,6 @@ jobs:
     uses: ./.github/workflows/ci-platforms.yml # zizmor: ignore[self-repository] -- verify the pinned CI templates
     permissions:
       contents: read
+      packages: read
     with:
       release_tag: ${{ github.event_name == 'push' && github.ref_name || '' }}

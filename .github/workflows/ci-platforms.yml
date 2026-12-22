@@ -79,6 +79,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      packages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -87,6 +88,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           cache: npm
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        if: ${{ needs.select.outputs.source == 'published' }}
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
       - name: Prepare the candidate or published artifacts
         id: prepare
         shell: bash

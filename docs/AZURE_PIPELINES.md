@@ -40,7 +40,9 @@ same gates into `offing-image-junit.xml`. The scan runs inside the Offing contai
 Docker daemon, so pass an archive path, not `image:<ref>`.
 
 The step uses `docker run --rm --network none`, so the scan itself makes no network requests and
-reads only the read-only workspace mount. Only pulling the pinned image uses the network.
+reads only the read-only workspace mount. Only pulling the pinned image uses the network. If the
+GHCR package is private, log in to `ghcr.io` in a preceding step with a token that can read
+packages: `echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin`.
 
 No live Azure DevOps account is configured in the Offing repository, so the monthly acceptance run
 simulates this template on the Ubuntu runner and records that it was simulated. See
