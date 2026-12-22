@@ -16,7 +16,7 @@ against every pinned CI template and every integration example on this page.
 | --- | --- | --- |
 | GitHub Action and repository | `\bvelella-sh/offing\b` | `uses: velella-sh/offing@v0.1.2`, reusable workflow `uses`, GitLab component paths |
 | npm package | `@velella/offing` | `npx @velella/offing scan`, `@velella/offing@0.1.2` |
-| CLI scan | `\boffing\s+scan\b` | `offing scan . --fail-on high`, `npx --yes @velella/offing@0.1.2 scan` |
+| CLI scan | `\boffing\s+scan\b` | `offing scan . --fail-on high`, `npx --yes @velella/offing scan` |
 | Container image | ``\bghcr\.io/velella-sh/offing(?:[:@][^\s'"`]+)?`` | `ghcr.io/velella-sh/offing:0.1.2` |
 
 Use the patterns on file text, not on executed output. A repository may match more than one pattern

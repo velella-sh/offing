@@ -43,16 +43,13 @@ test("the Azure template is a step template with typed parameters", async () => 
   }
 });
 
-test("the Azure template explicitly gates at high, includes lifecycle flags, and pins data it scans with", async () => {
+test("the Azure template explicitly gates at high and includes lifecycle flags", async () => {
   const { template } = await load();
   const byName = new Map(template.parameters.map((parameter) => [parameter.name, parameter]));
   const failOn = byName.get("failOn");
-  const dataVersion = byName.get("dataVersion");
   assert.ok(failOn, "failOn parameter is missing");
-  assert.ok(dataVersion, "dataVersion parameter is missing");
   assert.equal(failOn.default, "high");
   assert.deepEqual(failOn.values, SEVERITIES);
-  assert.equal(dataVersion.default, "bundled");
   assert.equal(byName.get("failOnEol")?.type, "boolean");
   assert.equal(byName.get("failOnEol")?.default, false);
   assert.equal(byName.get("failWithin")?.default, "");
@@ -82,7 +79,7 @@ test("the Azure template uses only declared parameters and documented Offing fla
   for (const flag of new Set(used)) {
     assert.ok(scanFlags.has(flag), `flag ${flag} is not a documented offing scan flag`);
   }
-  for (const flag of ["--fail-on", "--fail-on-eol", "--fail-within", "--image", "--data-version", "--format"]) {
+  for (const flag of ["--fail-on", "--fail-on-eol", "--fail-within", "--image", "--format"]) {
     assert.ok(used.includes(flag), `the template does not use ${flag}`);
   }
 });

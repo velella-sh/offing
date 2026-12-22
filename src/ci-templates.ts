@@ -149,10 +149,6 @@ parameters:
     displayName: Optional image archive under path to scan with the same gate
     type: string
     default: ""
-  - name: dataVersion
-    displayName: Lifecycle data to scan with — "bundled" for the data shipped with the CLI release, or a bundle version such as 2026.10.01 already in the agent's cache
-    type: string
-    default: bundled
   - name: version
     displayName: Version of the offing Docker image to run
     type: string
@@ -175,7 +171,7 @@ steps:
       fi
       image="ghcr.io/velella-sh/offing:\${OFFING_VERSION}"
       path="\${OFFING_PATH#./}"
-      gate_args=(--fail-on "\${OFFING_FAIL_ON}" --data-version "\${OFFING_DATA_VERSION}")
+      gate_args=(--fail-on "\${OFFING_FAIL_ON}")
       if [ "\${OFFING_FAIL_ON_EOL}" = "True" ] || [ "\${OFFING_FAIL_ON_EOL}" = "true" ]; then
         gate_args+=(--fail-on-eol)
       fi
@@ -199,7 +195,6 @@ steps:
       OFFING_FAIL_ON_EOL: \${{ parameters.failOnEol }}
       OFFING_FAIL_WITHIN: \${{ parameters.failWithin }}
       OFFING_SCAN_IMAGE: \${{ parameters.scanImage }}
-      OFFING_DATA_VERSION: \${{ parameters.dataVersion }}
       OFFING_VERSION: \${{ parameters.version }}
       OFFING_REPORT: \${{ parameters.reportName }}
       OFFING_WORKSPACE: $(Build.SourcesDirectory)

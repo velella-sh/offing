@@ -27,10 +27,10 @@ steps:
 ```
 
 The template parameters are `path`, `failOn`, `failOnEol`, `failWithin`, `scanImage`,
-`dataVersion`, `version`, and `reportName`. `failOn` defaults to `high`, `failOnEol` defaults to
-`false`, `failWithin` and `scanImage` default to empty, and `dataVersion` defaults to `bundled`. The
-JUnit report defaults to `offing-junit.xml` and is published under the Tests tab with
-`PublishTestResults@2`.
+`version`, and `reportName`. `failOn` defaults to `high`, `failOnEol` defaults to `false`,
+`failWithin` and `scanImage` default to empty, and `version` defaults to the pinned image release.
+The scan uses the lifecycle data bundled with that pinned image. The JUnit report defaults to
+`offing-junit.xml` and is published under the Tests tab with `PublishTestResults@2`.
 
 ## Gates, image scans, and Docker
 
