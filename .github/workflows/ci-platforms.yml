@@ -85,6 +85,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          ref: ${{ needs.select.outputs.tag || github.ref }}
       - uses: $/.github/actions/setup
         with:
           cache: npm

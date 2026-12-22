@@ -77,6 +77,17 @@ function parseOptions(argv: readonly string[]): Options {
     }
     index += 1;
   }
+  const known = new Set([
+    "--version",
+    "--source",
+    "--evidence",
+    "--release-tag",
+    "--release-sha",
+    "--cli",
+    "--action-bundle",
+    "--image",
+  ]);
+  for (const flag of values.keys()) assert.ok(known.has(flag), `unknown argument ${flag}`);
   const version = values.get("--version");
   assert.ok(version, "--version is required");
   const source = values.get("--source") ?? "candidate";
@@ -206,6 +217,7 @@ function runGithub(options: Options, root: string, fixture: string): EvidenceRow
     GITHUB_WORKSPACE: fixture,
     RUNNER_TEMP: runner,
     GITHUB_OUTPUT: output,
+    GITHUB_STEP_SUMMARY: "",
     HOME: root,
     OFFING_DATA_VERSION: "bundled",
     INPUT_PATH: fixture,

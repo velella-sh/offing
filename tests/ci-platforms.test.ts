@@ -178,6 +178,13 @@ test("the monthly acceptance workflow covers all five platforms and records real
     encoding: "utf8",
   });
   assert.notEqual(stale.status, 0);
+  const unknown = spawnSync(
+    process.execPath,
+    [".github/scripts/acc-ci-platforms.ts", "--check", "--version", VERSION, "--sorce", "published"],
+    { encoding: "utf8" },
+  );
+  assert.notEqual(unknown.status, 0);
+  assert.match(unknown.stderr, /unknown argument --sorce/);
   const prerelease = spawnSync(
     process.execPath,
     [
@@ -215,6 +222,8 @@ test("the monthly acceptance workflow covers all five platforms and records real
   assert.match(cron, /^\d+ \d+ \d+ \* \*$/, "the template check runs monthly");
   assert.ok(workflow.on.workflow_dispatch);
   assert.ok(workflow.on.workflow_call);
+  const checkout = workflow.jobs.verify?.steps?.find((step) => step.uses?.startsWith("actions/checkout@"));
+  assert.equal(checkout?.with?.ref, "${{ needs.select.outputs.tag || github.ref }}");
   const scripts = workflow.jobs.verify?.steps?.map((step) => step.run ?? "").join("\n") ?? "";
   assert.match(scripts, /acc-ci-platforms\.ts[\s\S]*?--platform all/);
   assert.match(scripts, /--evidence "\$evidence"/);

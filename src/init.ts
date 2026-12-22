@@ -196,7 +196,11 @@ export function planSummary(plan: InitSetupPlan): string {
   const writableSteps = plan.steps.filter(
     (step) => step.change === "created" || step.change === "added" || step.change === "updated",
   );
-  if (writableSteps.some((step) => step.kind === "ci")) touches.push(`CI at ${plan.detectedCi.join(" and ")}`);
+  if (writableSteps.some((step) => step.kind === "ci")) {
+    const ciFiles = new Set(writableSteps.filter((step) => step.kind === "ci").map((step) => step.file));
+    const labels = CI_PLATFORMS.filter((platform) => ciFiles.has(platform.file)).map((platform) => platform.label);
+    touches.push(`CI at ${labels.join(" and ")}`);
+  }
   if (writableSteps.some((step) => step.kind === "hooks")) touches.push("the Git pre-push hook");
   const files = [...new Set(writableSteps.filter((step) => step.kind === "agents").map((step) => step.file))];
   if (files.length > 0) touches.push(`the Offing section in ${listAnd(files)}`);

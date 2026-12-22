@@ -93,6 +93,7 @@ test("a GitLab repository is advised by hand with the pinned component include a
   const step = plan.steps.find((step) => step.kind === "ci")!;
   assert.deepEqual([step.change, step.file, step.snippet], ["advice", ".gitlab-ci.yml", ciTemplate("gitlab", "high")]);
   assert.match(step.snippet!, new RegExp(`offing@${VERSION}`));
+  assert.doesNotMatch(planSummary(plan), /CI at/);
 });
 
 test("several detected CI platforms each get their own template step", async () => {
@@ -111,6 +112,9 @@ test("several detected CI platforms each get their own template step", async () 
       ["Jenkinsfile", "advice"],
     ],
   );
+  const summary = planSummary(plan);
+  assert.match(summary, /CI at GitHub Actions/);
+  assert.doesNotMatch(summary, /GitLab|Jenkins/);
 });
 
 test("an unchanged repository plans nothing to write", async () => {
