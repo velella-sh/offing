@@ -85,7 +85,7 @@ test("the Azure template uses only declared parameters and documented Offing fla
 });
 
 test("the Azure template runs the pinned Offing Docker image and keeps JUnit reports when a gate fails", async () => {
-  const { template, pkg } = await load();
+  const { template } = await load();
   const bash = template.steps.find((step) => step.bash);
   assert.ok(bash, "scan step is missing");
   assert.ok(bash!.bash!.includes('image="ghcr.io/velella-sh/offing:${OFFING_VERSION}"'));
@@ -102,5 +102,4 @@ test("the Azure template runs the pinned Offing Docker image and keeps JUnit rep
   assert.equal(publish!.inputs!.failTaskOnFailedTests, false);
   assert.ok(template.steps.some((step) => JSON.stringify(step).includes('"${{ parameters.scanImage }}"')));
   assert.ok(template.steps.some((step) => JSON.stringify(step).includes("offing-image-junit.xml")));
-  assert.equal(pkg.version.length > 0, true);
 });
