@@ -83,6 +83,8 @@ export interface RunCheckOptions {
   /** Skip an eval whose inputs are unchanged. Defaults to evalsMaySkip(). */
   skipEvals?: boolean;
   hookLatency?: boolean;
+  /** Run the test suite. Defaults to on; CI turns it off where other jobs run every test. */
+  tests?: boolean;
   /** Where the skip is reported. Defaults to stdout. */
   log?: (line: string) => void;
   /** The ESLint CLI entry point. Defaults to the copy installed in node_modules. */
@@ -462,6 +464,7 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
         id: "test",
         // Coverage stays in run-tests.ts so CI can shard by measured time and merge LCOV after.
         run: async () => {
+          if (options.tests === false) return { reason: "run by the coverage-record jobs" };
           const previous = process.env[COVERAGE_ENV];
           if (collectCoverage) process.env[COVERAGE_ENV] = "1";
           try {
@@ -537,7 +540,10 @@ export async function runCheck(options: RunCheckOptions = {}): Promise<void> {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    await runCheck({ hookLatency: process.env.OFFING_HOOK_LATENCY !== "0" });
+    await runCheck({
+      hookLatency: process.env.OFFING_HOOK_LATENCY !== "0",
+      tests: process.env.OFFING_CHECK_TESTS !== "0",
+    });
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;

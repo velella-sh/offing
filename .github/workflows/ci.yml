@@ -145,10 +145,10 @@ jobs:
         run: node tools/check-generated-files.ts --base "$BASE_SHA" ${RELEASE:+--release}
 
   check:
-    # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the two
-    # required coverage-record shards already run the full Node 24 suite. The remaining check
-    # shards select affected tests on pull requests and run the entire suite on the merge queue
-    # and main. Node 22 is left out of ordinary pull requests to save runner minutes.
+    # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the
+    # coverage-record shards already run the full Node 24 suite, so this job runs no tests there.
+    # Release pull requests, the merge queue and main run the check shards with tests.
+    # Node 22 is left out of ordinary pull requests to save runner minutes.
     name: check (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }})
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
@@ -207,6 +207,8 @@ jobs:
         # The committed action bundle is verified only for a release; ordinary pull requests would conflict on it.
         env:
           OFFING_HOOK_LATENCY: "0"
+          # On an ordinary pull request the coverage-record shards already run every test.
+          OFFING_CHECK_TESTS: "${{ matrix.pr_coverage && '0' || '1' }}"
           OFFING_VERIFY_ACTION_BUNDLE: "${{ (startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.head_commit.message, 'chore: release')) && '1' || '' }}"
           # Shard by measured file times (benchmarks/test-file-timings.json), not by file count.
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
@@ -356,10 +358,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
     # Above the per-file test timeout in tools/run-tests.ts, so a hung file is named before the job is cancelled.
-    timeout-minutes: 9
+    timeout-minutes: 7
     permissions:
       contents: read
     steps:
@@ -379,7 +381,7 @@ jobs:
       - name: Record raw V8 coverage
         env:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
-          OFFING_TEST_SHARD_COUNT: "2"
+          OFFING_TEST_SHARD_COUNT: "6"
           OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
         run: node tools/run-tests.ts
       - name: Compress the raw coverage ranges
@@ -531,13 +533,11 @@ jobs:
         run: |
           # Use the exact compiled sources from the same run that recorded the ranges.
           tar --zstd --extract --file="$RUNNER_TEMP/offing-coverage/offing-coverage-0/offing-coverage-dist.tar.zst"
-          for shard in 0 1; do
+          for shard in 0 1 2 3 4 5; do
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
           done
-          node tools/replay-v8-coverage.ts \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-0" \
-            "$RUNNER_TEMP/offing-coverage/offing-coverage-1"
+          node tools/replay-v8-coverage.ts "$RUNNER_TEMP"/offing-coverage/offing-coverage-{0,1,2,3,4,5}
       - *coverage-floors
       - *coverage-diff
 
@@ -584,6 +584,8 @@ jobs:
         run: >-
           node --test dist/tests/autopilot.test.js dist/tests/codemod-kit.test.js
           dist/tests/fix-idempotency.test.js dist/tests/fix-evals.test.js
+          dist/tests/fix-conformance-1.test.js dist/tests/fix-conformance-2.test.js
+          dist/tests/fix-conformance-3.test.js
           dist/tests/campaign-20-fixture.test.js dist/tests/campaign-run.test.js
       - name: Upload the packed tarball hash
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

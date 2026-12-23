@@ -20,6 +20,10 @@ runs:
         OUTCOME: ${{ steps.clean.outcome }}
       shell: bash
       run: node "$GITHUB_ACTION_PATH/../../../docs/spec/action/conformance/run.mjs" clean "$OUTCOME" <<< "$OUTPUTS"
+    # The gate scan below fails on purpose. Without this its errors annotate the run as if this repository had findings.
+    - name: Mute the annotations of the deliberate failure
+      shell: bash
+      run: echo "::stop-commands::offing-conformance-$GITHUB_RUN_ID"
     - name: Exercise the severity gate and local SARIF
       if: ${{ !cancelled() }}
       id: gate
@@ -30,6 +34,10 @@ runs:
         fail-on-severity: high
         sarif: "true"
         upload-report: "false"
+    - name: Restore annotations
+      if: ${{ always() }}
+      shell: bash
+      run: echo "::offing-conformance-$GITHUB_RUN_ID::"
     - name: Check the gate and SARIF outputs
       if: ${{ !cancelled() }}
       env:

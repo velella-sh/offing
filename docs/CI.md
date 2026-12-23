@@ -45,7 +45,7 @@ Wall-clock time is not the only cost. A pull request also spends **runner minute
 its `timeout-minutes` times the number of jobs its matrix expands to, summed over every workflow
 that can start on `pull_request`. The budget is **350 runner minutes**: the 325-minute ceiling measured on
 2026-11-04 plus the 25-minute `mutation-pr.yml` job that mutation-tests the changed lines (#2104). [`ci.yml`](../.github/workflows/ci.yml) is the largest part: six `check` shards at
-13 minutes each, the pull-request coverage jobs (20 minutes combined), the Windows cross-OS run, `docs`, and the small jobs.
+13 minutes each, the pull-request coverage jobs (46 minutes combined), the Windows cross-OS run, `docs`, and the small jobs.
 
 `npm run check` runs [`tools/check-workflow-change.ts`](../tools/check-workflow-change.ts), which
 recomputes the ceiling from the workflow files and fails above the budget. It is offline: it reads
@@ -72,15 +72,17 @@ Do not raise it to make a single change pass.
 **Always (code changes).**
 
 - Classify docs-only vs code ([`ci.yml`](../.github/workflows/ci.yml) `changes` job).
-- `npm run check` on Ubuntu with Node 24. Node 22 runs on the merge queue, `main`, and release pull
+- `npm run check` on Ubuntu with Node 24, without the test suite: the `coverage-record` shards below
+  run every test. Node 22 runs on the merge queue, `main`, and release pull
   requests only.
-- Run only the test files a change can reach, from an import map
-  ([`tools/run-tests-selection.ts`](../tools/run-tests-selection.ts)). Shared paths, configuration,
-  fixtures, the registry, and the map's own code run everything.
-- The two `coverage-record` shards run the full suite between them. They use
+- Release pull requests run the `check` shards with tests, and only the test files a change can reach,
+  from an import map ([`tools/run-tests-selection.ts`](../tools/run-tests-selection.ts)). Shared paths,
+  configuration, fixtures, the registry, and the map's own code run everything.
+- The six `coverage-record` shards run the full suite between them. They use
   [coverage timings](../benchmarks/coverage-file-timings.json) from instrumented Ubuntu Node 24 runs.
   Refresh these estimates by taking the median per file from `test-times.json` in both raw V8 coverage
-  archives of several recent code pull requests. The `coverage-pr` job combines the raw V8 ranges
+  archives of several recent code pull requests. A test file cannot be split across shards, so keep
+  each one under about 90 seconds there. The `coverage-pr` job combines the raw V8 ranges
   before Node assigns LCOV branch IDs, then enforces the coverage floors and diff.
 - `npm run check` on Windows with Node 24 (path and line-ending bugs before merge).
 - Quality gate against `origin/main`, dependency audit, Action cold-start budget, generated docs

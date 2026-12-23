@@ -287,6 +287,11 @@ function checkMatcherRoundTrip(target: RoundTripCase): void {
 /** The round trip and stability properties for one document parser. */
 export async function checkDocumentRoundTrip(target: DocumentRoundTripCase): Promise<void> {
   const entry = entryNamed(documentParsers, target.name, "document");
+  // The first call loads bundled data, which is not time spent on an input: keep it out of the budget.
+  const first = (values: string): string => values.split("|")[0] ?? "";
+  await entry.parse(
+    target.document({ name: first(target.names), version: first(target.versions), constraint: first(target.versions) }),
+  );
   await checkCase(
     target,
     entry.name,

@@ -199,6 +199,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   const latency = latencyJob.steps.find((step) => step.name === "Check warm agent hook latency");
   assert.ok(latency);
   assert.equal(checkEnv.OFFING_HOOK_LATENCY, "0");
+  assert.equal(checkEnv.OFFING_CHECK_TESTS, "${{ matrix.pr_coverage && '0' || '1' }}");
   const suiteRuns = checkSteps.filter((step) => /test:coverage|run-tests\.ts|--test\b/.test(String(step.run ?? "")));
   assert.deepEqual(suiteRuns, [check]);
   assert.match(String(latency.run), /node tools\/run-tests\.ts dist\/tests\/agent-hooks-latency\.test\.js/);
@@ -214,7 +215,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(workflow.jobs.check.if, "needs.changes.outputs.docs_only != 'true'");
   assert.equal(record.if, `github.event_name == 'pull_request' && ${workflow.jobs.check.if}`);
   assert.equal(record["runs-on"], "ubuntu-latest");
-  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1]);
+  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2, 3, 4, 5]);
   const recordSetup = record.steps.find((step) => step.uses === "$/.github/actions/setup");
   assert.deepEqual(recordSetup?.with, { "node-version": "24", cache: "npm" });
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
@@ -222,7 +223,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(raw.run), /run-tests\.ts/);
   const rawEnv = raw.env as Record<string, string>;
   assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
-  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "2");
+  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "6");
   assert.ok(rawEnv.OFFING_TEST_COVERAGE_DIRECTORY);
   assert.equal(rawEnv.OFFING_AFFECTED_FILES, undefined);
 
@@ -243,8 +244,9 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   );
   assert.ok(replay);
   assert.match(String(replay.run), /replay-v8-coverage\.ts/);
-  assert.match(String(replay.run), /offing-coverage-0/);
-  assert.match(String(replay.run), /offing-coverage-1/);
+  // Every recorded shard is replayed: a missing one would silently lower the measured coverage.
+  assert.match(String(replay.run), /for shard in 0 1 2 3 4 5; do/);
+  assert.match(String(replay.run), /offing-coverage-\{0,1,2,3,4,5\}/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);
