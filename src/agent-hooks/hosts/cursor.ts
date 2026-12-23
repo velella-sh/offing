@@ -1,4 +1,3 @@
-import { initCursorHooks } from "../../init-agents.js";
 import type { InitCursorHooksResult } from "../../init-agents.js";
 import { cursorAdapter } from "../cursor.js";
 import { hooksFileReport } from "../setup-report.js";
@@ -24,6 +23,8 @@ export const hostHook: HostHook = {
   markers: [".cursor"],
   binaries: ["cursor", "cursor-agent"],
   async setup(options) {
+    // Loaded on demand: the per-edit hook needs only the adapter, not the installer and its parsers.
+    const { initCursorHooks } = await import("../../init-agents.js");
     const { dryRun, remove } = options;
     const result = await initCursorHooks(options);
     return (
