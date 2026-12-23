@@ -12,11 +12,14 @@ import { BOT_EMAIL, githubRequest, publishFixPullRequest } from "./action-fix-pr
 import type { FixPullRequestOutcome } from "./action-fix-pr.js";
 import { record } from "./agent-drivers/result.js";
 import { githubActionsDetector } from "./detectors/github-actions.js";
+import { builtInDetectors } from "./detectors/index.js";
+import type { ScanResult } from "./domain.js";
+import type { Detector } from "./sdk.js";
 import { scanRepository } from "./engine/index.js";
 import { matches } from "./fleet/index.js";
 import { githubFleetHost } from "./fleet/remote.js";
 import { planFixReport } from "./fix/index.js";
-import type { FixRefusal } from "./fix/index.js";
+import type { FixPlan, FixRefusal } from "./fix/index.js";
 import { OffingError } from "./offing-error.js";
 
 const execute = promisify(execFile);
@@ -52,7 +55,7 @@ export function originRepository(url: string, origin = "https://github.com"): st
 }
 
 /** Refuses a checkout whose pull request would carry, or whose fix branch would discard, commits of the user. */
-async function assertPublishable(root: string, baseBranch: string): Promise<void> {
+async function assertPublishable(root: string, baseBranch: string, branch = RESCUE_BRANCH): Promise<void> {
   if ((await git(root, "rev-parse", "--show-prefix")) !== "") {
     throw new OffingError("invalid-argument", "Run the rescue from the repository root.");
   }
@@ -63,35 +66,57 @@ async function assertPublishable(root: string, baseBranch: string): Promise<void
   if (remote !== (await git(root, "rev-parse", "HEAD"))) {
     throw new OffingError("invalid-argument", `Check out the latest ${baseBranch} from origin before the rescue.`);
   }
-  if ((await git(root, "branch", "--list", RESCUE_BRANCH)) === "") return;
-  const authors = await git(root, "log", "--format=%ce", `HEAD..refs/heads/${RESCUE_BRANCH}`);
+  if ((await git(root, "branch", "--list", branch)) === "") return;
+  const authors = await git(root, "log", "--format=%ce", `HEAD..refs/heads/${branch}`);
   if (authors.split("\n").some((email) => email !== "" && email !== BOT_EMAIL)) {
-    throw new OffingError("invalid-argument", `The local ${RESCUE_BRANCH} branch has commits of its own.`);
+    throw new OffingError("invalid-argument", `The local ${branch} branch has commits of its own.`);
   }
 }
 
-/** Opens or updates the rescue pull request of one checked out repository, then restores the checkout. */
-export async function rescueCheckout(root: string, repository: string, access: RescueAccess): Promise<RescueOutcome> {
+/** What one pull request of a checkout carries. */
+export interface CheckoutPublication {
+  branch: string;
+  title: string;
+  detectors?: readonly Detector[];
+  plan: (result: ScanResult) => Promise<FixPlan & { note?: string }>;
+}
+
+const RESCUE: CheckoutPublication = {
+  branch: RESCUE_BRANCH,
+  title: RESCUE_TITLE,
+  detectors: RESCUE_DETECTORS,
+  plan: (result) => planFixReport(result),
+};
+
+/** Opens or updates one pull request of a checked out repository, then restores the checkout. */
+export async function rescueCheckout(
+  root: string,
+  repository: string,
+  access: RescueAccess,
+  publication: CheckoutPublication = RESCUE,
+): Promise<RescueOutcome> {
+  const { branch, title, detectors } = publication;
   const apiUrl = access.apiUrl ?? "https://api.github.com";
   const target = { apiUrl, repository, token: access.token };
   const baseBranch = record(await githubRequest(target, "GET", `/repos/${repository}`))?.default_branch;
   if (typeof baseBranch !== "string") throw new Error(`GitHub named no default branch for ${repository}.`);
-  await assertPublishable(root, baseBranch);
+  await assertPublishable(root, baseBranch, branch);
   const head = await git(root, "rev-parse", "--abbrev-ref", "HEAD");
   const original = head === "HEAD" ? await git(root, "rev-parse", "HEAD") : head;
-  const result = await scanRepository(root, RESCUE_DETECTORS, { noCache: true });
-  const { refusals } = await planFixReport(result);
+  const result = await scanRepository(root, detectors ? [...detectors] : builtInDetectors, { noCache: true });
+  const plan = await publication.plan(result);
   try {
     const outcome = await publishFixPullRequest(result, {
       ...target,
       root,
       baseBranch,
-      branch: RESCUE_BRANCH,
-      title: RESCUE_TITLE,
-      detectors: RESCUE_DETECTORS,
+      branch,
+      title,
+      ...(detectors ? { detectors } : {}),
+      plan,
       attribution: access.attribution ?? true,
     });
-    return { ...outcome, repository, refusals };
+    return { ...outcome, repository, refusals: plan.refusals };
   } finally {
     await git(root, "checkout", "-q", original);
   }

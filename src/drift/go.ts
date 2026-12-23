@@ -12,6 +12,7 @@ import type { GoModDeclaration } from "../detectors/go/parse-go-mod.js";
 import { parseGoWork } from "../detectors/go/parse-go-work.js";
 import type { GoWorkDeclaration } from "../detectors/go/parse-go-work.js";
 import { relativePosix } from "../paths.js";
+import { argImages } from "./dockerfile-arg.js";
 import type { DriftCollector, RuntimePin } from "./types.js";
 
 /**
@@ -422,6 +423,16 @@ function dockerfilePins(path: string, contents: string, absolute: string): Runti
     if (declaration.kind !== "image") continue;
     const found = imagePin(path, declaration.line, `${basename(absolute)} FROM`, declaration.value);
     if (found) pins.push(found);
+  }
+  for (const { line, value } of argImages(contents, ["golang"])) {
+    const tag = value.includes(":") ? value.slice(value.lastIndexOf(":") + 1) : value;
+    const { release } = releaseFromDockerTag(tag);
+    const source = `${basename(absolute)} ARG`;
+    pins.push(
+      release === undefined
+        ? { path, line, source, raw: value, kind: "pin", unresolved: `"${tag}" does not name a Go release line` }
+        : { path, line, source, raw: value, kind: "pin", release },
+    );
   }
   return pins;
 }

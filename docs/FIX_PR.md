@@ -18,6 +18,14 @@ A later run updates the bot branch only when all its extra commits match the bot
 
 [Offing's dry-run workflow](https://github.com/velella-sh/offing/blob/main/.github/workflows/offing-fix-pr.yml) runs a read-only fix plan on Offing's tracked files and reports the result in the job summary. It excludes the intentionally outdated test fixtures, examples and benchmark outputs. The [recorded dogfood run](https://github.com/velella-sh/offing/actions/runs/46095880332) also exercised opening and updating one fixture PR through a local Git remote and simulated GitHub responses. Download `acc-fix-pr-evidence-1` from the run's **Artifacts** section while it is available to inspect the fixture's verification result, patch, fix plan and summary.
 
+## Upgrade a runtime in one pull request
+
+```bash
+offing fix --runtime node --pr
+```
+
+In the Action, set `fix-runtime: node` (or `python`, `go`). It opens or updates one pull request on `offing/runtime-<name>` under the same conditions as `fix-pr`, and replaces the fixes pull request for that run. `setup-*` inputs and CI matrices live in workflow files, which the job's own `GITHUB_TOKEN` cannot change, so pass a `github-token` with **Workflows** write access. See [the command reference](CLI.md#fix) for what is rewritten.
+
 ## Rescue workflows broken by the Node 20 removal
 
 One pull request per repository, on `offing/actions-rescue`, fixes old actions, `set-output` and `save-state`, artifact v3, and end-of-life `container:` and `services:` images. What has no exact automatic fix, such as a database major or an action with no newer release, is listed as a warning with its reason.

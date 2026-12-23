@@ -149,6 +149,14 @@ inputs:
     description: Comma-separated existing repository labels to add when creating or updating the fix pull request.
     required: false
     default: ""
+  fix-runtime:
+    description: >-
+      node, python or go. Open or update one pull request on the offing/runtime-<name> branch that moves every
+      version pin of that runtime to one LTS line, or the next supported line when the runtime has no LTS. It
+      replaces the fix-pr pull request and runs under the same conditions. Changing workflow files needs a
+      github-token that can write workflows.
+    required: false
+    default: ""
   actions-rescue:
     description: >-
       Instead of scanning, open or update one pull request that fixes the workflows broken by the Node 20 removal:
@@ -349,6 +357,7 @@ runs:
         INPUT_FORK-REVIEW-PLAN: ${{ inputs.fork-review-plan }}
         INPUT_COMMANDS: ${{ inputs.commands }}
         INPUT_FIX-PR: ${{ inputs.fix-pr }}
+        INPUT_FIX-RUNTIME: ${{ inputs.fix-runtime }}
         INPUT_FIX-PR-LABELS: ${{ inputs.fix-pr-labels }}
         INPUT_ACTIONS-RESCUE: ${{ inputs.actions-rescue }}
         INPUT_ACTIONS-RESCUE-ORGANIZATION: ${{ inputs.actions-rescue-organization }}

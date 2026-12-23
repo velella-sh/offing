@@ -46,6 +46,8 @@ export interface FixPullRequestTarget {
   branch?: string;
   /** The pull request title; defaults to the fix pull request title. */
   title?: string;
+  /** A change set planned by the caller, such as a runtime upgrade, instead of the fixers' own. */
+  plan?: FixPlan & { note?: string };
   /** The detectors that produced the result, so the verification rescans the same way. */
   detectors?: readonly Detector[];
   /** Add the "Scanned by Offing" line to the pull request body (default true). */
@@ -424,7 +426,7 @@ export async function publishFixPullRequest(
     repository: target.repository,
     token: target.token,
   };
-  const plan = await planFixReport(result);
+  const plan = target.plan ?? (await planFixReport(result));
   if (plan.patches.length === 0) return closeStaleFixPullRequest(github, root, branch);
 
   const remote = await inspectRemoteBranch(root, branch);
@@ -440,6 +442,7 @@ export async function publishFixPullRequest(
     fixed: before.findings.filter(({ id }) => resolved.has(id)),
     patches: plan.patches,
     refusals: plan.refusals,
+    ...(target.plan?.note ? { note: target.plan.note } : {}),
     receipt,
     verification,
     attribution: target.attribution ?? true,
@@ -546,6 +549,21 @@ async function reportFixPublication(done: FixPullRequestOutcome, reporting: Acti
   await summary(reporting, message + (done.labelFailure ? " The requested labels could not be added." : ""));
 }
 
+/** With `fix-runtime`, the runtime upgrade's branch, title and change set replace those of the fixes pull request. */
+async function withRuntime(
+  target: FixPullRequestTarget,
+  result: ScanResult,
+  runtime: string,
+): Promise<FixPullRequestTarget> {
+  if (runtime === "") return target;
+  const { isUpgradeRuntime, planRuntimeUpgrade, UPGRADE_RUNTIMES } = await import("./fix/runtime-upgrade.js");
+  if (!isUpgradeRuntime(runtime)) throw new Error(`fix-runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`);
+  const plan = await planRuntimeUpgrade(result.root, runtime, result.asOf ?? result.scannedAt.slice(0, 10));
+  console.log(plan.note);
+  for (const { path, line, reason } of plan.refusals) console.log(`${path}:${line}: ${reason}`);
+  return { ...target, plan, branch: `offing/runtime-${runtime}`, title: `Offing: upgrade the ${runtime} runtime` };
+}
+
 /** A publication failure warns and records a reason without changing the scan outcome. */
 export async function publishActionFixes(
   result: ScanResult,
@@ -554,7 +572,8 @@ export async function publishActionFixes(
   fork: boolean,
   reporting: ActionReporting,
 ): Promise<void> {
-  if (env["INPUT_FIX-PR"] !== "true") return;
+  const runtime = env["INPUT_FIX-RUNTIME"] ?? "";
+  if (env["INPUT_FIX-PR"] !== "true" && runtime === "") return;
   const baseBranch = repository?.default_branch || env.GITHUB_REF_NAME || "main";
   const skipped = fixPublicationSkip(env, baseBranch, fork || repository?.fork === true);
   const target = fixPublicationTarget(env, result.root, baseBranch);
@@ -565,7 +584,7 @@ export async function publishActionFixes(
     return;
   }
   try {
-    const done = await publishFixPullRequest(result, target);
+    const done = await publishFixPullRequest(result, await withRuntime(target, result, runtime));
     if (done.artifactPath) await reporting.setOutput("fix-pr-artifact-path", done.artifactPath);
     if (done.number !== undefined) await reporting.setOutput("fix-pr-number", String(done.number));
     if (done.url) await reporting.setOutput("fix-pr-url", done.url);

@@ -47,6 +47,7 @@ Usage:
   offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
   offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request
+  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line
   offing baseline [path] [--output <file>]
   offing check <purl> [--fail-on <severity|none>] [--json]
   offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence
