@@ -12,6 +12,7 @@ import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
 import { relativePosix } from "../paths.js";
+import { argImages } from "./dockerfile-arg.js";
 import type { DriftCollector, RuntimePin } from "./types.js";
 
 /**
@@ -342,6 +343,10 @@ function collectDockerfile(pins: RuntimePin[], path: string, contents: string): 
       continue;
     }
     addPin(pins, path, declaration.line, "Dockerfile FROM", declaration.value, "pin", resolveTag(reference.tag));
+  }
+  for (const { line, value } of argImages(contents, ["python", "cimg/python", "circleci/python"])) {
+    const tag = value.includes(":") ? value.slice(value.lastIndexOf(":") + 1) : value;
+    addPin(pins, path, line, "Dockerfile ARG", value, "pin", resolveTag(tag));
   }
 }
 

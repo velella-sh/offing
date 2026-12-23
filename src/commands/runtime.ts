@@ -98,6 +98,7 @@ const valueOptions = new Set([
   "--exclude",
   "--report-base-url",
   "--before",
+  "--runtime",
 ]);
 
 let activeFail: CommandContext["fail"] | undefined;

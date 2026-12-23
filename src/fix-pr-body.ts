@@ -23,6 +23,8 @@ interface FixPullRequestBody {
   verification: VerifyResult;
   attribution: boolean;
   artifactUrl?: string;
+  /** Why the change set was chosen, such as the line a runtime upgrade moves to. */
+  note?: string;
 }
 
 function cell(value: string): string {
@@ -84,7 +86,9 @@ function patchRows(patches: readonly FixerPatch[]): string[] {
 }
 
 function refusalRows(refusals: readonly FixRefusal[]): string[] {
-  return refusals.map(({ fixer, findingId, reason }) => {
+  return refusals.map(({ fixer, findingId, path, line, reason }) => {
+    // A runtime upgrade refuses a pin, not a finding, so there is no finding to show the context of.
+    if (fixer === "runtime-upgrade") return `- ${code(fixer)} · ${cell(reason)} · ${code(`${path}:${line}`)}`;
     const command = `offing context '${findingId.replaceAll("'", "'\"'\"'")}'`;
     return `- ${code(fixer)} · ${cell(reason)} · ${code(command)}`;
   });
@@ -108,6 +112,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
   const verification = renderVerifyResultBlock(input.verification).trimEnd();
   const body = [
     heading,
+    input.note ?? "",
     fixRows(input, DETAILS_AFTER).join("\n"),
     count > DETAILS_AFTER
       ? `_Showing ${DETAILS_AFTER} of ${count} resolved findings. See the verification artifact for the rest._`
@@ -126,6 +131,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
   return (
     [
       heading,
+      input.note ?? "",
       fixRows(input, 0).join("\n"),
       `<!-- offing-receipt -->\n## Offing receipt\n\nResolved ${resolved}, remaining ${remaining}, introduced ${introduced}.`,
       `The workflow artifact includes the patch. The plan lists all ${refusals.length} refusal(s).`,

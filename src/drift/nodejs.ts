@@ -12,6 +12,7 @@ import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
 import { setupNodeVersions } from "../detectors/github-actions-node.js";
 import { relativePosix } from "../paths.js";
+import { argImages } from "./dockerfile-arg.js";
 import type { DriftCollector, RuntimePin } from "./types.js";
 
 /**
@@ -48,6 +49,7 @@ const SOURCE_NODE_VERSION = ".node-version";
 const SOURCE_TOOL_VERSIONS = ".tool-versions";
 const SOURCE_VOLTA = "package.json volta.node";
 const SOURCE_ENGINES = "package.json engines.node";
+const SOURCE_DEV_ENGINES = "package.json devEngines.runtime";
 const SOURCE_DEVCONTAINER_IMAGE = "devcontainer.json image";
 const SOURCE_DEVCONTAINER_FEATURE = "devcontainer.json node feature";
 const SOURCE_SETUP_NODE = "actions/setup-node node-version";
@@ -278,6 +280,28 @@ function collectManifest(contents: string, path: string, pins: RuntimePin[]): vo
   const engines = manifestField(contents, "engines", "node");
   if (engines)
     pins.push(makePin(path, engines.line, SOURCE_ENGINES, engines.value, "floor", resolveFloor(engines.value)));
+  for (const { value, line } of devEngineVersions(contents))
+    pins.push(makePin(path, line, SOURCE_DEV_ENGINES, value, "floor", resolveFloor(value)));
+}
+
+/** The `version` of each Node.js entry of `devEngines.runtime`, which is one object or a list of them. */
+function devEngineVersions(contents: string): ManifestField[] {
+  try {
+    const lineCounter = new LineCounter();
+    const document = parseDocument(contents, { lineCounter, prettyErrors: false });
+    if (document.errors.length > 0 || !isMap(document.contents)) return [];
+    const devEngines = document.contents.get("devEngines", true);
+    const runtime = isMap(devEngines) ? devEngines.get("runtime", true) : undefined;
+    return (isSeq(runtime) ? runtime.items : [runtime]).flatMap((entry) => {
+      if (!isMap(entry) || entry.get("name") !== "node") return [];
+      const node = entry.get("version", true);
+      const value = textOf(node);
+      const range = isScalar(node) ? node.range : undefined;
+      return value && range ? [{ value, line: lineCounter.linePos(range[0]).line }] : [];
+    });
+  } catch {
+    return [];
+  }
 }
 
 function isNodeImage(reference: ImageReference): boolean {
@@ -338,6 +362,10 @@ function collectDockerfile(contents: string, path: string, pins: RuntimePin[]): 
         unresolved: "the image reference is dynamic, which Offing does not expand",
       });
     }
+  }
+  for (const { line, value } of argImages(contents, [...NODE_IMAGES].map((name) => name.replace("library/", "")))) {
+    const tag = value.includes(":") ? value.slice(value.lastIndexOf(":") + 1) : value;
+    pins.push(makePin(path, line, `${path.slice(path.lastIndexOf("/") + 1)} ARG`, value, "pin", resolveTag(tag)));
   }
 }
 

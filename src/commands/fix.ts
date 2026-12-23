@@ -8,6 +8,8 @@ import { scanRepository } from "../engine/index.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
 import { applyOnBranch } from "../fix/git.js";
 import { planFixReport, renderPatches } from "../fix/index.js";
+import { isUpgradeRuntime, planRuntimeUpgrade, UPGRADE_RUNTIMES } from "../fix/runtime-upgrade.js";
+import type { UpgradeRuntime } from "../fix/runtime-upgrade.js";
 import { addTransitiveOverrides } from "../fix/transitive.js";
 import { githubFleetToken } from "../fleet/remote.js";
 import { OffingError } from "../offing-error.js";
@@ -30,6 +32,7 @@ const FIX_FLAGS = new Set([
   "--actions",
   "--pr",
   "--lockfile",
+  "--runtime",
 ]);
 
 /** False for an unknown flag, a second path, or a flag combination `fix` does not define. */
@@ -41,7 +44,8 @@ function validFixArguments(args: readonly string[], positional: readonly string[
     positional.length > 1 ||
     (has("--dry-run") && has("--branch")) ||
     (has("--json") && has("--show")) ||
-    (has("--pr") && (!has("--actions") || ["--dry-run", "--branch", "--json", "--show"].some(has))) ||
+    (has("--pr") && (!(has("--actions") || has("--runtime")) || ["--dry-run", "--branch", "--json", "--show"].some(has))) ||
+    (has("--runtime") && ["--actions", "--lockfile", "--show"].some(has)) ||
     (has("--no-animation") && !has("--show")) ||
     (has("--lockfile") && has("--actions"))
   );
@@ -74,7 +78,7 @@ function detectorsFor(args: readonly string[]) {
 
 /** Actions with no automatic upgrade are reported with the reason, never dropped silently. */
 function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]): void {
-  if (!args.includes("--actions") && !args.includes("--lockfile")) return;
+  if (!["--actions", "--lockfile", "--runtime"].some((flag) => args.includes(flag))) return;
   for (const { path, line, reason } of refusals)
     process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
 }
@@ -91,8 +95,8 @@ async function fixOnBranch(run: FixRun): Promise<number> {
   return 0;
 }
 
-/** Publishes the rescue pull request; the token stays in the environment. */
-async function fixWithPullRequest(root: string, ctx: CommandContext): Promise<number> {
+/** Publishes the rescue or runtime upgrade pull request; the token stays in the environment. */
+async function fixWithPullRequest(root: string, ctx: CommandContext, runtime?: UpgradeRuntime): Promise<number> {
   const { describeRescue, originRepository, rescueCheckout } = await import("../actions-rescue.js");
   const token = await githubFleetToken();
   if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
@@ -106,7 +110,10 @@ async function fixWithPullRequest(root: string, ctx: CommandContext): Promise<nu
     );
     const repository = urls.map((url) => originRepository(url)).find(Boolean);
     if (!repository) return ctx.fail("usage", "--pr needs a github.com origin remote.");
-    process.stdout.write(`${describeRescue(await rescueCheckout(root, repository, { token }))}\n`);
+    const outcome = runtime
+      ? await (await import("../runtime-upgrade-pr.js")).upgradeCheckout(root, repository, runtime, { token })
+      : await rescueCheckout(root, repository, { token });
+    process.stdout.write(`${describeRescue(outcome)}\n`);
     return 0;
   } catch (error) {
     if (error instanceof OffingError) return ctx.failError(error);
@@ -133,7 +140,7 @@ async function fixDryRun(run: FixRun): Promise<number> {
 
 export const command: CliCommand = {
   name: "fix",
-  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr", "--lockfile"],
+  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr", "--lockfile", "--runtime"],
   example: "offing fix . --dry-run",
   usage: [
     "  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written",
@@ -142,8 +149,9 @@ export const command: CliCommand = {
     "  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network",
     "  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images",
     "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
+    "  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line",
   ],
-  usageSlots: [34, 35, 35.5, 35.55, 35.6, 35.7],
+  usageSlots: [34, 35, 35.5, 35.55, 35.6, 35.7, 35.8],
   run(args, ctx) {
     return afterGates("fix", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
@@ -154,15 +162,23 @@ export const command: CliCommand = {
       if (!validFixArguments(state.args, state.positional)) {
         return ctx.fail(
           "usage",
-          "Usage: offing fix [path] [--actions [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]",
+          "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]",
         );
       }
-      if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx);
+      const runtime = state.optionValue("--runtime");
+      if (state.args.includes("--runtime") && !isUpgradeRuntime(runtime ?? "")) {
+        return ctx.fail("usage", `--runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`);
+      }
+      const upgrade = runtime as UpgradeRuntime | undefined;
+      if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx, upgrade);
       const branch = state.args.includes("--branch");
       const json = state.args.includes("--json");
       const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
       const scanned = branch && json ? await identifyScan(scan) : scan;
-      const plan = await planFixReport(scanned);
+      const day = scanned.asOf ?? scanned.scannedAt.slice(0, 10);
+      const planned = upgrade ? await planRuntimeUpgrade(scanned.root, upgrade, day) : undefined;
+      if (planned) process.stderr.write(`${planned.note}\n`);
+      const plan = planned ?? (await planFixReport(scanned));
       if (state.args.includes("--lockfile")) await addTransitiveOverrides(scanned, plan);
       if (json && !branch) {
         process.stdout.write(`${JSON.stringify({ schemaVersion: "offing.fix.v1", ...plan }, null, 2)}\n`);
