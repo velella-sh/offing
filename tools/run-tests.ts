@@ -468,6 +468,12 @@ interface RunFilesOptions {
   coverageDirectory?: string | undefined;
 }
 
+/**
+ * A file that hangs fails by name here instead of running into the CI job limit, which reports nothing. Node applies
+ * the limit to each whole file, so it sits well above the slowest one under coverage.
+ */
+const TEST_TIMEOUT_ARG = "--test-timeout=300000";
+
 async function runFilesWithRetry(files: string[], options: RunFilesOptions = {}): Promise<number> {
   const cwd = options.cwd ?? ROOT;
   const env = options.env ?? process.env;
@@ -476,7 +482,7 @@ async function runFilesWithRetry(files: string[], options: RunFilesOptions = {})
   const coveragePath = options.coveragePath;
   const coverageDirectory = options.coverageDirectory;
   const shouldRetry = env.OFFING_RETRY_FLAKY !== "0" && (env.CI === "true" || env.OFFING_RETRY_FLAKY === "1");
-  const baseArgs: (string | undefined)[] = ["--test", concurrencyArg];
+  const baseArgs: (string | undefined)[] = ["--test", concurrencyArg, TEST_TIMEOUT_ARG];
   if (coveragePath) {
     baseArgs.push(
       "--experimental-test-coverage",
@@ -532,7 +538,7 @@ async function runFilesWithRetry(files: string[], options: RunFilesOptions = {})
     const hard = [];
     for (const file of failed) {
       const result = await spawnTest(
-        ["--test", concurrencyArg, file].filter((arg): arg is string => typeof arg === "string"),
+        ["--test", concurrencyArg, TEST_TIMEOUT_ARG, file].filter((arg): arg is string => typeof arg === "string"),
         {
           cwd,
           env: testEnv,

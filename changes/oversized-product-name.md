@@ -1,0 +1,1 @@
+- Refuse a product name longer than 200 characters at once instead of spending seconds searching for a near match, so `lookup` and the `recommend_version` MCP tool answer quickly on oversized input.

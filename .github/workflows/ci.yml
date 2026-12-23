@@ -167,7 +167,7 @@ jobs:
             shard: 2
             pr_coverage: true
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 13
+    timeout-minutes: 12
     permissions:
       contents: read
       actions: read
@@ -203,12 +203,6 @@ jobs:
       - name: acc-schemas
         if: matrix.node == 24 && matrix.shard == 0
         uses: $/.github/actions/schema-compat
-      - name: Check warm agent hook latency
-        if: matrix.node == 24 && matrix.shard == 0
-        # Measure on one reference runner before the CPU-intensive build and test suite.
-        run: |
-          npm run build --silent
-          node tools/run-tests.ts dist/tests/agent-hooks-latency.test.js
       - name: npm run check
         # The committed action bundle is verified only for a release; ordinary pull requests would conflict on it.
         env:
@@ -330,6 +324,29 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # Its own job: a wall-clock budget on a shared runner can miss by milliseconds, and as a step it took the
+  # rest of its test shard down with it. Re-running this job alone costs about a minute.
+  hook-latency:
+    name: hook-latency
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Check warm agent hook latency
+        run: |
+          npm run build --silent
+          node tools/run-tests.ts dist/tests/agent-hooks-latency.test.js
+
   # Pull requests test the whole Node 24 suite in parallel and combine raw V8 ranges.
   # LCOV branch IDs depend on the ranges seen by each process and cannot be merged.
   coverage-record:
@@ -341,7 +358,8 @@ jobs:
       matrix:
         shard: [0, 1]
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    # Above the per-file test timeout in tools/run-tests.ts, so a hung file is named before the job is cancelled.
+    timeout-minutes: 9
     permissions:
       contents: read
     steps:
@@ -758,7 +776,7 @@ jobs:
     if: always()
     # Site budget and docs doctor are called above when a queued change touches site files.
     # Lighthouse runs in pages.yml against the Pages build artifact.
-    needs: [changes, generated-files, check, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
+    needs: [changes, generated-files, check, hook-latency, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

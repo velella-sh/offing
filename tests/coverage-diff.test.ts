@@ -139,6 +139,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
       };
       coverage: { name?: string; steps: Array<Record<string, unknown>>; needs?: unknown };
       "coverage-pr": { steps: Array<Record<string, unknown>>; needs: string };
+      "hook-latency": { if?: string; needs?: string; steps: Array<Record<string, unknown>> };
       "coverage-record": {
         if?: string;
         needs?: string;
@@ -191,13 +192,15 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
     false,
   );
 
-  const latency = checkNamed(/^Check warm agent hook latency$/);
+  const latencyJob = workflow.jobs["hook-latency"];
+  assert.equal(latencyJob.needs, "changes");
+  assert.equal(latencyJob.if, workflow.jobs.check.if);
+  assert.ok(workflow.jobs["ci-ok"].needs.includes("hook-latency"));
+  const latency = latencyJob.steps.find((step) => step.name === "Check warm agent hook latency");
   assert.ok(latency);
-  assert.equal(latency.if, "matrix.node == 24 && matrix.shard == 0");
-  assert.ok(checkSteps.indexOf(latency) < checkSteps.indexOf(check));
   assert.equal(checkEnv.OFFING_HOOK_LATENCY, "0");
   const suiteRuns = checkSteps.filter((step) => /test:coverage|run-tests\.ts|--test\b/.test(String(step.run ?? "")));
-  assert.deepEqual(suiteRuns, [latency, check]);
+  assert.deepEqual(suiteRuns, [check]);
   assert.match(String(latency.run), /node tools\/run-tests\.ts dist\/tests\/agent-hooks-latency\.test\.js/);
   assert.match(
     String(check.run),

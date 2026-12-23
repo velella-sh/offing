@@ -67,3 +67,7 @@ test("the CLI prints text and JSON and rejects unknown products", async () => {
   assert.equal(unknown.code, 2);
   assert.match(unknown.stderr, /Did you mean/);
 });
+
+test("an over-long product name is refused without a nearest-name search", async () => {
+  await assert.rejects(lookupProduct("x".repeat(201)), /longer than 200 characters/);
+});
