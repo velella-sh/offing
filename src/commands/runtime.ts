@@ -749,6 +749,7 @@ async function renderScanReport(
   const { format, json, command } = state;
   const asOf = asOfValue ?? new Date().toISOString().slice(0, 10);
   const artifact = artifactFlag(state);
+  const showAll = state.args.includes("--show-all");
   const firstRun = command === "scan" && !artifact && !(await hasPersonalConfig());
   if (format !== undefined) {
     const reporter = getScanReporter(format);
@@ -768,12 +769,11 @@ async function renderScanReport(
         });
       }
       if (format === "mermaid") return reporter.render(result, { asOf });
-      if (format === "text") return reporter.render(result, { firstRun });
-      return reporter.render(result);
+      return reporter.render(result, { firstRun, showAll });
     }
   }
   if (json) return renderJson(result);
-  return renderText(result, { firstRun });
+  return renderText(result, { firstRun, showAll });
 }
 
 /** Context always has a finding id by the time runScanFamily runs; this keeps TypeScript aligned. */

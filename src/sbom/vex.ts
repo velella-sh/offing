@@ -1,5 +1,5 @@
 import type { Finding } from "../domain.js";
-import { exposureFromUsage } from "../exposure.js";
+import { exposureFromUsage, rankByExposure } from "../exposure.js";
 import type { ExposureResult } from "../exposure.js";
 import { VERSION } from "../version.js";
 
@@ -55,11 +55,13 @@ function statement(finding: Finding, id: string, result: ExposureResult): JsonOb
  * Build a CycloneDX 1.5 VEX document from scan findings. Each finding becomes one or more vulnerability
  * statements (one per OSV advisory id, or `offing:<ruleId>` when none apply). Analysis state comes from
  * {@link exposureFromUsage}; every evidence location is listed in `analysis.detail` and as
- * `offing:evidence:location` properties. Deterministic: findings are sorted by id, then advisory id.
+ * `offing:evidence:location` properties. Deterministic: statements are in exposure order (id breaks ties), then by advisory id.
  * Never contacts the network.
  */
 export function exportVex(findings: readonly Finding[], options: ExportVexOptions = {}): JsonObject {
-  const sorted = [...findings].sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0));
+  const sorted = rankByExposure(
+    [...findings].sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0)),
+  );
   const vulnerabilities = sorted.flatMap((finding) => {
     const result = exposureFromUsage(finding);
     return vulnerabilityIds(finding).map((id) => statement(finding, id, result));

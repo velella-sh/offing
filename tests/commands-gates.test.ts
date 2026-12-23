@@ -89,7 +89,7 @@ test("every format Offing renders passes, and anything else is a usage error nam
   const message = await rejection("scan", empty, "--format", "toml");
   assert.equal(
     message,
-    "Unknown format: toml (expected text, json, markdown, junit, sarif, rdjson, codequality, compact, html, slack, teams, webhook, or mermaid).",
+    "Unknown format: toml (expected text, json, markdown, junit, sarif, rdjson, codequality, compact, html, slack, teams, webhook, mermaid, or vex).",
   );
   // A trailing --format with no value is still an unknown format, with the empty name printed.
   assert.match((await rejection("scan", empty, "--format")) ?? "", /^Unknown format: {2}\(expected/);

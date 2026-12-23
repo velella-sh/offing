@@ -17,6 +17,8 @@ export interface ReporterOptions {
   readonly asOf?: string | undefined;
   /** Text: first-run guidance above the usual report. */
   readonly firstRun?: boolean | undefined;
+  /** Text, Markdown, and compact: also list findings with no source usage. */
+  readonly showAll?: boolean | undefined;
   /** HTML: optional forecast chart above the findings. */
   readonly forecast?: Forecast | undefined;
   /** SARIF: stable category for this scan scope. */

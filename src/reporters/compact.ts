@@ -1,5 +1,6 @@
 import type { ScanResult } from "../domain.js";
-import { REPORTER_API_VERSION, displayLocation, findingOrder, severityRank, type Reporter } from "./shared.js";
+import { omissionNote, selectByExposure } from "../exposure.js";
+import { REPORTER_API_VERSION, displayLocation, findingOrder, type Reporter, type ReporterOptions } from "./shared.js";
 
 /** The most findings `--format compact` lists. The rest are counted, not listed. */
 export const COMPACT_MAX_FINDINGS = 25;
@@ -10,12 +11,13 @@ export const COMPACT_MAX_BYTES = 8192;
 
 /**
  * Renders a scan for an agent's context window: one line per finding with its id, location, severity, and replacement,
- * most severe first, capped at {@link COMPACT_MAX_FINDINGS} findings with a count of the ones left out. Findings keep
- * the order the other machine-readable reporters use within a severity, so the same scan always renders the same way.
+ * in exposure order, capped at {@link COMPACT_MAX_FINDINGS} findings with a count of the ones left out. Findings keep
+ * the order the other machine-readable reporters use within a tie, so the same scan always renders the same way.
  */
-export function renderCompact(result: ScanResult): string {
-  const findings = [...result.findings].sort(
-    (left, right) => severityRank(right.severity) - severityRank(left.severity) || findingOrder(left, right),
+export function renderCompact(result: ScanResult, options: ReporterOptions = {}): string {
+  const { shown: findings, omitted: unused } = selectByExposure(
+    [...result.findings].sort(findingOrder),
+    options.showAll,
   );
   const lines = [`Offing: ${findings.length} finding${findings.length === 1 ? "" : "s"}`];
   for (const finding of findings.slice(0, COMPACT_MAX_FINDINGS)) {
@@ -28,6 +30,7 @@ export function renderCompact(result: ScanResult): string {
   }
   const omitted = findings.length - COMPACT_MAX_FINDINGS;
   if (omitted > 0) lines.push(`${omitted} more finding${omitted === 1 ? "" : "s"} omitted; use --format json for all.`);
+  if (unused > 0) lines.push(`${omissionNote(unused)} Use --show-all to list them.`);
   return lines.join("\n");
 }
 

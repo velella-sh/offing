@@ -133,3 +133,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0111](0111-ebb-input-readers.md) | Read SBOMs and installed lifecycle declarations with Ebb | Add SPDX 3.0 and local OpenEoX inputs, preserve CLE findings and migrate SBOM predictions. |
 | [0112](0112-image-scan.md) | Use the scan result for image inventory and lifecycle findings | Add image observations to the existing scan format and keep registry acquisition explicit. |
 | [0113](0113-ebb-surface.md) | Retire copied lifecycle data and deprecate duplicate data interfaces | Use Ebb data and rule URLs, keep compatibility wrappers one release, and reject new copied data in CI. |
+| [0114](0114-exposure-ranking-default.md) | List findings by exposure by default | Leave measured, unused findings out of human-readable output only, keep gates and machine output complete, and stop claiming unmeasured usage. |

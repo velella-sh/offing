@@ -87,6 +87,12 @@ inputs:
       none emits no annotations. Findings left out stay counted in the summary and the JSON report.
     required: false
     default: ""
+  show-all:
+    description: >-
+      Also list and annotate findings with no source usage. By default the job summary, pull request comment and
+      annotations leave them out and say how many; gates, outputs and reports always cover every finding.
+    required: false
+    default: "false"
   report-name:
     deprecationMessage: Use the default offing-report artifact name or upload report-path in a separate step.
     description: Artifact name for the JSON report when upload-report is true.
@@ -326,6 +332,7 @@ runs:
         INPUT_FAIL-WITHIN: ${{ inputs.fail-within }}
         INPUT_MODE: ${{ inputs.mode }}
         INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        INPUT_SHOW-ALL: ${{ inputs.show-all }}
         INPUT_UPLOAD-REPORT: ${{ inputs.upload-report }}
         INPUT_SARIF: ${{ inputs.sarif }}
         INPUT_UPLOAD-SARIF: ${{ inputs.upload-sarif }}

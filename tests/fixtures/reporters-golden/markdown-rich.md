@@ -9,10 +9,10 @@
 
 | Severity | Finding | Location | Summary | Replacement | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| critical | Title c | Dockerfile | Summary c | — | — |
 | high | request &lt;deprecated&gt; | package\.json:12 | Pipe &#124; char &amp; &#92; back\*slash\_ | Use fetch | [Vendor notice](https://example.com/notice?a=1&b=%282%29)<br>Local (javascript:alert\(1\))<br>Broken (not a url) |
-| info | Title d | src/z\.ts:2 | Summary d | — | — |
+| critical | Title c | Dockerfile | Summary c | — | — |
 | low | Title b | src/z\.ts:4 | Summary b | — | — |
+| info | Title d | src/z\.ts:2 | Summary d | — | — |
 
 ## Notes
 

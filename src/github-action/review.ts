@@ -100,7 +100,7 @@ async function manifestFindings(
     manifest,
   };
   return matchPackageRules(project, rules).map((entry): Finding => {
-    const finding = matchedRuleFinding(root, entry, new Map([[entry.rule.id, []]]), []);
+    const finding = matchedRuleFinding(root, entry, new Map([[entry.rule.id, []]]), [], new Set());
     return { ...finding, detector: "npm", confidence: finding.confidence ?? "range" };
   });
 }

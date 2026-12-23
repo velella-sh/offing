@@ -23,6 +23,7 @@ export const command: CliCommand = {
     "--policy",
     "--policy-online",
     "--all",
+    "--show-all",
     "--by-owner",
     "--data-version",
     "--only",
@@ -30,11 +31,12 @@ export const command: CliCommand = {
   ],
   example: "offing scan . --fail-on high",
   usage: [
-    "  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid>]",
-    "  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid>]   # scan an in-memory demo project that always has findings",
+    "  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]",
+    "  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # scan an in-memory demo project that always has findings",
     "  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]",
     "  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias",
     "  offing scan [path] --min-support-days <n>   # warn on lines whose support ends within n days",
+    "  offing scan [path] --show-all   # also list findings with no source usage",
     "  offing scan [path] --write-status",
     "  offing scan [path] --interactive   # browse findings and open them in $EDITOR; plain text when not a terminal",
     "  offing scan [path] --fail-on <severity|none>   # exit 1 when a finding is at or above the severity",
@@ -50,7 +52,7 @@ export const command: CliCommand = {
     "  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy",
     "  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image",
   ],
-  usageSlots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4],
+  usageSlots: [0, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4],
   run(args, ctx) {
     const target = args[0];
     if (target?.startsWith("image:")) return runScanPipeline("scan", ["--image", target, ...args.slice(1)], ctx);

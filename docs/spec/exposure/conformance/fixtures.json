@@ -1,0 +1,27 @@
+{
+  "states": [
+    { "name": "no usage evidence", "finding": {}, "state": "in_triage" },
+    { "name": "source usage", "finding": { "usages": 2 }, "state": "exploitable" },
+    { "name": "measured and unused", "finding": { "usages": 0 }, "state": "not_affected" },
+    { "name": "pulled in and unused", "finding": { "usages": 0, "pulledIn": true }, "state": "in_triage" },
+    { "name": "pulled in and used", "finding": { "usages": 1, "pulledIn": true }, "state": "exploitable" }
+  ],
+  "order": {
+    "findings": [
+      { "id": "unused-critical", "usages": 0, "severity": "critical", "deadline": "2020-01-01" },
+      { "id": "unmeasured-no-deadline", "severity": "critical" },
+      { "id": "unmeasured-dated", "severity": "low", "deadline": "2030-01-01" },
+      { "id": "used-later", "usages": 1, "severity": "critical", "deadline": "2027-01-01" },
+      { "id": "used-sooner-low", "usages": 1, "severity": "low", "deadline": "2025-01-01" },
+      { "id": "used-sooner-high", "usages": 1, "severity": "high", "deadline": "2025-01-01" }
+    ],
+    "expected": [
+      "used-sooner-high",
+      "used-sooner-low",
+      "used-later",
+      "unmeasured-dated",
+      "unmeasured-no-deadline",
+      "unused-critical"
+    ]
+  }
+}

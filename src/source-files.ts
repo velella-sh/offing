@@ -6,7 +6,7 @@ import { nodeFileSystem } from "./node-file-system.js";
 import { childPosixPath } from "./paths.js";
 
 /** Directories that hold build output or a dependency checkout, never the repository's own source. */
-const ignoredDirectories = new Set([
+export const ignoredDirectories = new Set([
   ".git",
   ".hg",
   ".mypy_cache",

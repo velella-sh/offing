@@ -58,6 +58,7 @@ async function npmRuntimeFindings(
 
 export class NpmDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
+  readonly version = "2";
   readonly id = "npm";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -75,8 +76,28 @@ export class NpmDetector implements Detector {
       ...MISE_FILES,
       "pnpm-workspace.yaml",
       "lerna.json",
+      ".eslintrc",
+      ".babelrc",
+      ".postcssrc",
+      ".mocharc",
+      ".swcrc",
     ],
-    sourceExtensions: [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".json", ".yaml", ".yml"],
+    sourceExtensions: [
+      ".js",
+      ".jsx",
+      ".mjs",
+      ".cjs",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".json",
+      ".yaml",
+      ".yml",
+      ".vue",
+      ".svelte",
+      ".astro",
+    ],
   };
 
   async scan(context: DetectorContext): Promise<DetectorFinding[]> {
@@ -126,8 +147,9 @@ export class NpmDetector implements Detector {
     const usagesByRule = new Map(usageAnalyses.map((analysis) => [analysis.contractId, analysis.usages]));
     const projectDirectories = projects.map((project) => project.directory);
 
+    const mentioned = await rules.unmeasuredMentions(context.root, matched, usagesByRule, projectDirectories);
     for (const item of matched) {
-      findings.push(rules.matchedRuleFinding(context.root, item, usagesByRule, projectDirectories));
+      findings.push(rules.matchedRuleFinding(context.root, item, usagesByRule, projectDirectories, mentioned));
     }
     return { findings, unclassified };
   }
