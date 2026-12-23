@@ -114,7 +114,7 @@ function directoryAction(directory: string, entry: Dirent, isChart: boolean): Di
 }
 
 /** Find candidate files; a chart's `templates/` are Helm templates and its nested `charts/` are skipped. */
-async function candidateFiles(root: string): Promise<Candidate[]> {
+export async function candidateFiles(root: string): Promise<Candidate[]> {
   const files: Candidate[] = [];
 
   async function entriesOf(directory: string) {

@@ -44,8 +44,10 @@ test("the fixer output matches the after fixture and refuses ambiguous, distro-c
     refusals.push({ path: finding.location.path, line: finding.location.line, reason }),
   );
 
-  assert.equal(patches.length, 1);
-  assert.equal(patches[0]!.path, "Dockerfile");
+  assert.deepEqual(
+    patches.map((patch) => patch.path),
+    ["Dockerfile", "deploy/compose.yaml"],
+  );
   // renderDiff emits one hunk spanning the first to the last change, so rebuild the new side of it and compare with the fixture.
   const hunk = patches[0]!.diff.split("\n").slice(2);
   const start = Number(/^@@ -(\d+)/.exec(hunk[0]!)![1]) - 1;
@@ -59,18 +61,10 @@ test("the fixer output matches the after fixture and refuses ambiguous, distro-c
   assert.ok(patches[0]!.diff.includes("\n+FROM --platform=linux/amd64 node:22 AS runtime\n"));
 
   assert.equal(reasonOf(refusals, "Dockerfile", 9), "The rule's replacement does not name a tag for this image.");
-  assert.equal(
-    reasonOf(refusals, "Dockerfile", 12),
-    'The rule\'s replacement tag "22" is not in the same distro family as "20-alpine".',
-  );
+  assert.ok(patches[0]!.diff.includes("\n+FROM node:22-alpine AS edge\n"));
   assert.equal(
     reasonOf(refusals, "Dockerfile", 15),
     "The image is pinned by digest; rewriting the tag would leave the digest pointing at the old image.",
-  );
-  // A Compose image is not a Dockerfile FROM line, so the fixer leaves it alone rather than refusing it.
-  assert.equal(
-    refusals.some((refusal) => refusal.path.startsWith("deploy/")),
-    false,
   );
   assert.equal(await readFile(join(root, "Dockerfile"), "utf8"), before);
   assert.equal(await readFile(join(root, "deploy", "compose.yaml"), "utf8"), compose);
@@ -131,7 +125,7 @@ test("a Dockerfile without a trailing newline is left alone", async () => {
     refusals.push(reason),
   );
   assert.deepEqual(patches, []);
-  assert.deepEqual(refusals, ["The Dockerfile does not end with a newline."]);
+  assert.deepEqual(refusals, ["The file does not end with a newline."]);
 });
 
 test("the fixer refuses each unrewritable image with its own reason and never guesses a target", async () => {
@@ -188,4 +182,70 @@ test("the fixer refuses each unrewritable image with its own reason and never gu
   );
   assert.equal(refusals.find((refusal) => refusal.line === 4)?.reason, "The image tag does not name a release line.");
   assert.equal(refusals.find((refusal) => refusal.line === undefined)?.reason, "The finding names no line to rewrite.");
+});
+
+const rewritten = async (files: Record<string, string>) => {
+  const root = await repository(files);
+  const refusals: string[] = [];
+  const patches = await dockerfileBaseImageFixer.plan(await scanRepository(root, detectors), (_, reason) =>
+    refusals.push(reason),
+  );
+  return {
+    added: patches.flatMap((patch) => patch.diff.split("\n").filter((line) => /^\+(?!\+\+)/.test(line))),
+    warnings: patches.flatMap((patch) => patch.warnings ?? []),
+    refusals,
+  };
+};
+
+test("a variant the new release publishes is kept without a warning", async () => {
+  const result = await rewritten({ Dockerfile: "FROM node:20-bookworm-slim\n" });
+  assert.deepEqual(result.added, ["+FROM node:22-bookworm-slim"]);
+  assert.deepEqual(result.warnings, []);
+});
+
+test("an unpublished codename or Alpine minor moves to the next one and warns", async () => {
+  const slim = await rewritten({ Dockerfile: "FROM node:20-bullseye-slim\n" });
+  assert.deepEqual(slim.added, ["+FROM node:22-bookworm-slim"]);
+  assert.match(slim.warnings.join(), /debian bullseye to bookworm/);
+  const alpine = await rewritten({ Dockerfile: "FROM node:20-alpine3.19\n" });
+  assert.deepEqual(alpine.added, ["+FROM node:22-alpine3.23"]);
+  assert.match(alpine.warnings.join(), /alpine3\.19 to alpine3\.23/);
+});
+
+test("a Debian release moves to the next one in the same form", async () => {
+  const result = await rewritten({ Dockerfile: "FROM debian:bullseye-slim\nFROM debian:11\n" });
+  assert.deepEqual(result.added, ["+FROM debian:bookworm-slim", "+FROM debian:12"]);
+  assert.equal(result.warnings.length, 2);
+});
+
+test("a variant with no published successor is refused", async () => {
+  const result = await rewritten({ Dockerfile: "FROM node:20-buster\n" });
+  assert.deepEqual(result.added, []);
+  assert.deepEqual(result.refusals, ['Ebb lists no published "22" tag that keeps the "buster" variant.']);
+});
+
+test("Compose and Kubernetes manifest images are upgraded with the same variant", async () => {
+  const compose = await rewritten({ "docker-compose.yml": "services:\n  web:\n    image: node:20-alpine\n" });
+  assert.deepEqual(compose.added, ["+    image: node:22-alpine"]);
+  const manifest = await rewritten({
+    "k8s/deployment.yaml": [
+      "apiVersion: apps/v1",
+      "kind: Deployment",
+      "spec:",
+      "  template:",
+      "    spec:",
+      "      initContainers:",
+      "        - image: node:20-bullseye",
+      "          name: setup",
+      "      containers:",
+      "        - name: web",
+      '          image: "node:20-bookworm-slim"',
+      "",
+    ].join("\n"),
+    "values.yaml": "containers:\n  - image: node:20\n",
+  });
+  assert.deepEqual(manifest.added, [
+    "+        - image: node:22-bookworm",
+    '+          image: "node:22-bookworm-slim"',
+  ]);
 });

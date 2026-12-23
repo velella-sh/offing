@@ -11,6 +11,10 @@ import { jdkRuleVersion, parseJdkVersion } from "../java/jdk-version.js";
 import type { Runtime } from "./parse-dockerfile.js";
 import { parseImageReference } from "./parse-image.js";
 import { findRootfsSnapshots } from "./rootfs.js";
+import { readFile } from "node:fs/promises";
+import { candidateFiles } from "../kubernetes/index.js";
+import { relativePosix } from "../../paths.js";
+import { parseManifestImages } from "./parse-manifest.js";
 import { required } from "../../required.js";
 import { distroCodenameVersion, imageLifecycle, loadImageRules, rulesFor } from "./image-lifecycle.js";
 import type { ImageRules } from "./image-lifecycle.js";
@@ -23,7 +27,7 @@ import type { RootfsOsRelease, RootfsSnapshot } from "./rootfs.js";
  * plus the OS and runtimes that ship inside a built image's filesystem.
  *
  * It reads Dockerfile / Containerfile `FROM`, supported `RUN`, and legacy syntax lines plus Compose
- * `services.*.image` values. A version is classified only when every version it can stand for is
+ * `services.*.image` values and Kubernetes manifest container images. A version is classified only when every version it can stand for is
  * inside a rule's range, so a floating image tag such as `mysql:8` is not guessed. When the scanned
  * directory is an unpacked root filesystem, or holds a local root filesystem archive, the same
  * reviewed rules judge `os-release` and well-known runtime paths.
@@ -77,6 +81,20 @@ function candidates({ path, declarations }: LineageDocument): Candidate[] {
     if (declaration.kind === "maintainer") return { kind: "maintainer", path, line };
     return { kind: "legacy-env", path, line, key: declaration.key };
   });
+}
+
+/** The images Kubernetes manifests declare, judged like any other image reference. */
+async function manifestCandidates(root: string): Promise<Candidate[]> {
+  const found: Candidate[] = [];
+  for (const { file, kind } of await candidateFiles(root)) {
+    if (kind !== "manifest") continue;
+    const contents = await readFile(file, "utf8").catch(() => "");
+    const path = relativePosix(root, file);
+    for (const { line, value, kind: declared } of parseManifestImages(contents)) {
+      found.push({ kind: "image", path, line, value, dynamic: declared === "dynamic" });
+    }
+  }
+  return found;
 }
 
 const RUNTIME_RULES: Readonly<Record<Runtime, { file: string; purl: string; prefix: string }>> = {
@@ -397,7 +415,7 @@ async function addLineageFindings(
 
 export class ContainerDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "2";
+  readonly version = "3";
   readonly id = "container";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -416,7 +434,7 @@ export class ContainerDetector implements Detector {
       "VERSION",
       "release",
     ],
-    extensions: [".tar", ".tar.gz", ".tgz"],
+    extensions: [".tar", ".tar.gz", ".tgz", ".yaml", ".yml"],
     directories: [".github/workflows"],
   };
 
@@ -426,9 +444,9 @@ export class ContainerDetector implements Detector {
 
   async analyze(context: DetectorContext): Promise<DetectorAnalysis> {
     const inputs = await readLineageInputs(context.root);
-    const found = inputs.documents.flatMap(candidates);
+    const found = [...inputs.documents.flatMap(candidates), ...(await manifestCandidates(context.root))];
     const rootfs = await findRootfsSnapshots(context.root);
-    if (inputs.documents.length === 0 && rootfs.length === 0) return { findings: [], unclassified: [] };
+    if (found.length === 0 && inputs.documents.length === 0 && rootfs.length === 0) return { findings: [], unclassified: [] };
 
     const imageRules = await loadImageRules();
     const candidateContext = {

@@ -79,6 +79,10 @@ function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]):
     process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
 }
 
+function reportWarnings(patches: FixPlan["patches"]): void {
+  for (const warning of patches.flatMap((patch) => patch.warnings ?? [])) process.stderr.write(`warning: ${warning}\n`);
+}
+
 async function fixOnBranch(run: FixRun): Promise<number> {
   const applied = await applyOnBranch(run.root, run.patches);
   const rescanned = await scanRepository(run.root, detectorsFor(run.args), { noCache: run.noCache });
@@ -169,6 +173,7 @@ export const command: CliCommand = {
         return 0;
       }
       reportRefusals(state.args, plan.refusals);
+      reportWarnings(plan.patches);
       const patches = plan.patches.map(({ path, diff }) => ({ path, diff }));
       if (patches.length === 0) {
         if (branch && json) printVerificationResult(scanned, scanned);

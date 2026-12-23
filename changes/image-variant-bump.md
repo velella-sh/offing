@@ -1,0 +1,1 @@
+- Keep the image variant when `offing fix` upgrades a base image in Dockerfiles, Compose files and Kubernetes manifests, moving to the next codename with a warning when needed. (#1445)

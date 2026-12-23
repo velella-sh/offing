@@ -18,7 +18,12 @@
         "properties": {
           "path": { "type": "string", "minLength": 1, "description": "Repository-relative path, exactly as the diff header names it." },
           "diff": { "type": "string", "pattern": "^--- a/", "description": "One hunk that `git apply` accepts, starting with its `--- a/` header line." },
-          "fixer": { "type": "string", "minLength": 1, "description": "Stable id of the fixer that produced the patch, such as `runtime-pins`." }
+          "fixer": { "type": "string", "minLength": 1, "description": "Stable id of the fixer that produced the patch, such as `runtime-pins`." },
+          "warnings": {
+            "type": "array",
+            "description": "Changes to check before merging, such as a base image moving to a later distribution release. Absent when there are none.",
+            "items": { "type": "string", "minLength": 1 }
+          }
         }
       }
     },

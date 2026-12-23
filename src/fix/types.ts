@@ -4,6 +4,8 @@ import type { Finding, ScanResult } from "../domain.js";
 export interface FilePatch {
   path: string;
   diff: string;
+  /** Changes a reviewer must check before merging, such as a base image moving to another distribution release. */
+  warnings?: string[];
 }
 
 /** One finding a fixer recognized as its own and left unchanged, with the reason it could not repair it. */

@@ -8,9 +8,14 @@ The `container` detector reports base images whose release line has reached a ve
 | --- | --- |
 | `Dockerfile`, `Dockerfile.*`, `*.Dockerfile`, `Containerfile`, `Containerfile.*` | `FROM <image>[:<tag>][@<digest>]`, with `--platform` and `AS <stage>` accepted and line continuations joined |
 | `compose.yaml`, `compose.yml`, `compose.*.yaml`, `compose.*.yml`, `docker-compose.yaml`, `docker-compose.yml`, `docker-compose.*.yaml`, `docker-compose.*.yml` | `services.<name>.image` (services built from a local Dockerfile via `build:` are skipped) |
+| Kubernetes manifests (`*.yaml`, `*.yml` with `apiVersion` and `kind`) | `containers[].image` and `initContainers[].image` (Helm templates are not read) |
 | `devcontainer.json`, `.devcontainer/devcontainer.json` | `image` (top-level string; JSONC comments are accepted) |
 
 It walks the repository up to eight directories deep (at most 2,000 matching files) and does not follow symbolic links. It skips `.git`, `node_modules`, `vendor`, `dist`, `build`, `target`, `.venv`, `venv`, `fixtures`, `__fixtures__`, and `testdata`.
+
+## Automatic upgrade
+
+`offing fix` rewrites the tag in Dockerfiles, Compose files, Kubernetes manifests and workflow jobs when the rule names one successor, keeping the variant (`node:20-alpine` becomes `node:22-alpine`). When the new release does not publish that codename or Alpine minor in Ebb's image variant table, the tag moves to the next one it does publish (`node:20-bullseye-slim` becomes `node:22-bookworm-slim`), and `debian:bullseye` moves to `debian:bookworm`. Each such move is listed as a warning in the output and the fix pull request: system packages can change, so build the image before merging.
 
 ## Built images and root filesystems
 

@@ -81,5 +81,6 @@ function combineGroup(path: string, group: FixerPatch[]): FixerPatch[] {
     cursor = end;
   }
   const patch = diffFor(path, first.before, after + first.before.slice(cursor));
-  return patch ? [{ ...patch, fixer }] : group;
+  const warnings = group.flatMap((item) => item.warnings ?? []);
+  return patch ? [{ ...patch, fixer, ...(warnings.length > 0 ? { warnings } : {}) }] : group;
 }

@@ -103,6 +103,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
   const fixes = patchRows(input.patches);
   const refusals = refusalRows(input.refusals);
   const artifact = artifactLine(input.artifactUrl);
+  const warnings = input.patches.flatMap((patch) => patch.warnings ?? []).map((warning) => `- ${cell(warning)}`);
   const attribution = input.attribution ? ATTRIBUTION_LINE : "";
   const receipt = renderReceiptMarkdown(input.receipt).trimEnd();
   const verification = renderVerifyResultBlock(input.verification).trimEnd();
@@ -112,6 +113,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
     count > DETAILS_AFTER
       ? `_Showing ${DETAILS_AFTER} of ${count} resolved findings. See the verification artifact for the rest._`
       : "",
+    details("Warnings", warnings, 40).join("\n"),
     details("Changes by fixer", fixes, 40).join("\n"),
     details("Refusals", refusals, 40).join("\n"),
     receipt,
@@ -127,6 +129,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
     [
       heading,
       fixRows(input, 0).join("\n"),
+      details("Warnings", warnings, 40).join("\n"),
       `<!-- offing-receipt -->\n## Offing receipt\n\nResolved ${resolved}, remaining ${remaining}, introduced ${introduced}.`,
       `The workflow artifact includes the patch. The plan lists all ${refusals.length} refusal(s).`,
       renderVerifyResultArtifactBlock().trimEnd(),

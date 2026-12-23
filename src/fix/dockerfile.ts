@@ -8,6 +8,7 @@ import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
 import type { Finding } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
+import { baseImageOf, codenamesOf, nextCodename } from "@velella/ebb/image-variants";
 import { required } from "../required.js";
 import type { FilePatch, Refuse } from "./types.js";
 
@@ -19,12 +20,22 @@ const FROM_LINE = /^(\s*FROM\s+(?:--[^\s]+\s+)*)([^\s]+)(.*)$/i;
 /** A tag named in prose, such as `node:22` in "such as node:22"; URLs and digests do not carry a tag this matches. */
 const NAMED_TAG = /(?<![A-Za-z0-9._/-])([a-z0-9][a-z0-9._/-]*):([A-Za-z0-9][A-Za-z0-9_.-]{0,127})(?![A-Za-z0-9_.-])/g;
 const RELEASE_TAG = /^(\d+(?:\.\d+){0,2})(.*)$/;
+const COMPOSE = /^(?:docker-)?compose(?:\.[A-Za-z0-9_.-]+)?\.ya?ml$/;
+const YAML = /\.ya?ml$/;
+const OS_REPOSITORY = /^library\/(debian|ubuntu)$/;
+/** A debian or ubuntu tag: a codename or release number, optionally `-slim`. */
+const OS_TAG = /^([a-z]+|\d+(?:\.\d+)?)(-slim)?$/;
+const ALPINE = /^alpine(\d+)\.(\d+)$/;
+/** shortcut: how far ahead a pinned Alpine minor is searched; raise it if Ebb lists releases further apart. */
+const ALPINE_LOOKAHEAD = 20;
 
 interface ImageEdit {
   /** The reference the finding reported, parsed from its summary. */
   current: ImageReference;
-  /** The tag the rule names, without the repository. */
+  /** The tag to write, without the repository. */
   target: string;
+  /** Why the reviewer must check the base image, when the rewrite changes its distribution release. */
+  change?: string;
 }
 
 interface Targets {
@@ -68,7 +79,7 @@ function compareVersions(left: string, right: string): number {
  * names several, or names a tag for another image is ambiguous; a tag in a different distro family would change the
  * base operating system, which the rule does not cover; and an older tag is not a repair.
  */
-function rewriteTarget(finding: Finding, current: ImageReference): { tag: string } | { reason: string } {
+function rewriteTarget(finding: Finding, current: ImageReference): Target {
   const named = [...(finding.replacement ?? "").matchAll(NAMED_TAG)].flatMap((match) => {
     const parsed = parseImageReference(`${match[1]}:${match[2]}`);
     return parsed?.tag !== undefined && parsed.registry === current.registry && parsed.repository === current.repository
@@ -76,10 +87,13 @@ function rewriteTarget(finding: Finding, current: ImageReference): { tag: string
       : [];
   });
   const [target, ...others] = [...new Set(named)];
-  if (target === undefined)
+  if (target === undefined) {
+    const distro = current.registry === "docker.io" ? OS_REPOSITORY.exec(current.repository)?.[1] : undefined;
+    if (distro === "debian" || distro === "ubuntu") return nextRelease(distro, current);
     return {
       reason: "The rule's replacement does not name a tag for this image.",
     };
+  }
   if (others.length > 0)
     return {
       reason: "The rule's replacement names more than one tag; the target is ambiguous.",
@@ -91,7 +105,8 @@ function rewriteTarget(finding: Finding, current: ImageReference): { tag: string
   if (!currentParts || !targetParts) return { reason: "The image tag does not name a release line." };
   const currentFamily = distroFamily(current.tag);
   const targetFamily = distroFamily(target);
-  if (currentFamily?.join("-") !== targetFamily?.join("-")) {
+  const keepsVariant = targetParts[2] === "" && currentParts[2] !== "" && current.registry === "docker.io";
+  if (!keepsVariant && currentFamily?.join("-") !== targetFamily?.join("-")) {
     return {
       reason: `The rule's replacement tag "${target}" is not in the same distro family as "${current.tag}".`,
     };
@@ -105,7 +120,60 @@ function rewriteTarget(finding: Finding, current: ImageReference): { tag: string
       reason: `The rule's replacement tag "${target}" is not newer than the current tag "${current.tag}".`,
     };
   }
-  return { tag: target };
+  return keepsVariant ? keepVariant(current.repository, targetVersion, currentParts[2] ?? "") : { tag: target };
+}
+
+type Target = { tag: string; change?: string } | { reason: string };
+
+/** `debian:bullseye-slim` names its release, so the rule's repair is the vendor's next release in the same form. */
+function nextRelease(distro: "debian" | "ubuntu", current: ImageReference): Target {
+  const [, name, slim = ""] = OS_TAG.exec(current.tag ?? "") ?? [];
+  if (name === undefined) return { reason: "The image tag does not name a release line." };
+  const numeric = /^\d/.test(name);
+  const from = numeric ? codenamesOf(distro).find((row) => row.version === name.split(".")[0])?.codename : name;
+  const next = from === undefined ? undefined : nextCodename(distro, from);
+  if (next?.status !== "known") return { reason: `Ebb records no successor of the ${distro} release "${name}".` };
+  const release = numeric ? next.version : next.codename;
+  if (!published(current.repository, release)) return { reason: `"${release}" is not a published tag of this image.` };
+  return { tag: `${release}${slim}`, change: `${distro} ${next.from} to ${next.codename}` };
+}
+
+function published(repository: string, tag: string): boolean {
+  return baseImageOf(`pkg:docker/${repository}`, tag).status === "known";
+}
+
+/**
+ * The newer release with the same variant suffix. When that release does not publish the suffix's codename or Alpine
+ * minor, the suffix moves forward to the first one it does publish.
+ */
+function keepVariant(repository: string, release: string, suffix: string): Target {
+  if (published(repository, `${release}${suffix}`)) return { tag: `${release}${suffix}` };
+  const parts = suffix.slice(1).split("-");
+  for (const [index, part] of parts.entries()) {
+    for (const [name, change] of laterVariants(part)) {
+      const tag = `${release}-${parts.map((value, at) => (at === index ? name : value)).join("-")}`;
+      if (published(repository, tag)) return { tag, change };
+    }
+  }
+  return { reason: `Ebb lists no published "${release}" tag that keeps the "${suffix.slice(1)}" variant.` };
+}
+
+/** The variant parts that follow `part`, nearest first: later codenames, or later pinned Alpine minors. */
+function laterVariants(part: string): [name: string, change: string][] {
+  const alpine = ALPINE.exec(part);
+  if (alpine) {
+    return Array.from({ length: ALPINE_LOOKAHEAD }, (_, step) => {
+      const name = `alpine${alpine[1]}.${Number(alpine[2]) + step + 1}`;
+      return [name, `${part} to ${name}`];
+    });
+  }
+  const later: [string, string][] = [];
+  for (const family of ["debian", "ubuntu"] as const) {
+    for (let next = nextCodename(family, part); next.status === "known"; next = nextCodename(family, next.codename)) {
+      later.push([next.codename, `${family} ${part} to ${next.codename}`]);
+    }
+  }
+  return later;
 }
 
 /** The tag on `line` is replaced only while the line still names the image the finding reported. */
@@ -173,9 +241,10 @@ async function scheduledRuleIds(): Promise<Set<string>> {
 }
 
 /**
- * Rewrites the tag of a Dockerfile `FROM` base image, or of a workflow job or service image, when the finding's rule
- * names exactly one successor tag in the same distro family. Digest-pinned images, floating lines, Compose and devcontainer images, and
- * every ambiguous case are left alone and reported through `refuse` with the reason.
+ * Rewrites the tag of a Dockerfile `FROM` base image, or of a Compose, Kubernetes or workflow job image, when the
+ * finding's rule names exactly one successor tag, or the image is a Debian release with a successor. The variant suffix
+ * is kept. Digest-pinned images, floating lines, devcontainer images, and every ambiguous case are left alone and
+ * reported through `refuse` with the reason.
  */
 export const dockerfileBaseImageFixer = defineCodemod({
   id: "dockerfile",
@@ -195,7 +264,8 @@ export const dockerfileBaseImageFixer = defineCodemod({
 });
 
 function carriesImage({ detector, ruleId, location }: Finding): boolean {
-  if (detector === "container") return DOCKERFILE.test(basename(location.path));
+  const name = basename(location.path);
+  if (detector === "container") return DOCKERFILE.test(name) || COMPOSE.test(name) || YAML.test(name);
   return detector === "github-actions" && ruleId.startsWith("container.") && WORKFLOW.test(location.path);
 }
 
@@ -243,7 +313,7 @@ function editFor(finding: Finding, current: ImageReference, refuse: Refuse | und
     refuse?.(finding, target.reason);
     return undefined;
   }
-  return { current, target: target.tag };
+  return { current, target: target.tag, ...(target.change ? { change: target.change } : {}) };
 }
 
 /** The rewritten Dockerfile patch, or undefined when no `FROM` line changes; declined and unchanged findings are reported. */
@@ -261,18 +331,25 @@ async function planFile(
   const inside = relative(resolve(root), absolute);
   if (inside.startsWith("..") || isAbsolute(inside)) return decline("The path resolves outside the repository.");
   const before = await readFile(absolute, "utf8").catch(() => undefined);
-  if (before === undefined) return decline("The Dockerfile could not be read.");
-  if (!before.endsWith("\n")) return decline("The Dockerfile does not end with a newline.");
+  if (before === undefined) return decline("The file could not be read.");
+  if (!before.endsWith("\n")) return decline("The file does not end with a newline.");
 
-  const pattern = WORKFLOW.test(path) ? JOB_IMAGE_LINE : FROM_LINE;
+  const pattern = DOCKERFILE.test(basename(path)) ? FROM_LINE : JOB_IMAGE_LINE;
   const original = before.split("\n");
+  const warnings: string[] = [];
   let offset = 0;
   const edits = original.flatMap((line, index) => {
     const start = offset;
     offset += line.length + 1;
     const edit = lines.get(index + 1);
     const replacement = edit ? rewriteFrom(line, edit, pattern) : line;
-    return replacement === line ? [] : [{ start, end: start + line.length, replacement }];
+    if (replacement === line) return [];
+    if (edit?.change) {
+      warnings.push(
+        `${path}:${index + 1} moves the base image from ${edit.change}. System packages can change: build the image before merging.`,
+      );
+    }
+    return [{ start, end: start + line.length, replacement }];
   });
   const patch = patchFor(path, before, edits, true);
   const updated = applyEdits(before, edits).split("\n");
@@ -280,5 +357,6 @@ async function planFile(
     const reason = refusalFor(finding, original, updated, lines, pattern);
     if (reason !== undefined) refuse?.(finding, reason);
   }
+  if (patch && warnings.length > 0) patch.warnings = warnings;
   return patch;
 }
