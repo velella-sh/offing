@@ -44,8 +44,9 @@ if (nodeProblem) {
   // The host starts a new process for every edit. Reuse V8's compiled modules across those processes.
   if (!process.env.NODE_V8_COVERAGE) nodeModule.enableCompileCache?.();
   // The build joins the hook into one file; coverage runs load the separate modules so it can count them.
-  const entry = process.env.NODE_V8_COVERAGE ? "./agent-hooks/command.js" : "./agent-hooks/bundle.js";
-  const { runHook }: typeof import("./agent-hooks/command.js") = await import(entry);
+  const { runHook } = process.env.NODE_V8_COVERAGE
+    ? await import("./agent-hooks/command.js")
+    : await import("./agent-hooks/bundle.js");
   process.exitCode = await runHook(args.slice(1));
 } else {
   const { run } = await import("./cli-main.js");

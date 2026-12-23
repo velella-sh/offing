@@ -2,9 +2,11 @@
 // separate modules cost more than the scan itself. Ebb stays external because it finds its data next to its own files.
 import { readFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 
 import { build, type Plugin } from "esbuild";
+
+import { builtInDetectors } from "../src/detectors/index.js";
+import { detectorCode } from "../src/engine/detect.js";
 
 const outfile = resolve("dist/src/agent-hooks/bundle.js");
 
@@ -20,14 +22,14 @@ const keepInPlace: Plugin = {
 };
 
 // The scan cache is keyed by each detector's source text, which bundling rewrites. The hook must share that cache.
-const load = async <T>(file: string): Promise<T> => (await import(pathToFileURL(resolve("dist/src", file)).href)) as T;
-const { builtInDetectors } = await load<typeof import("../src/detectors/index.js")>("detectors/index.js");
-const { detectorCode } = await load<typeof import("../src/engine/detect.js")>("engine/detect.js");
 const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.id, detectorCode(detector)]));
 
 // The bundle copies these two packages, so it carries their license notices.
 const notices = await Promise.all(
-  ["yaml", "smol-toml"].map(async (name) => `${name}\n${await readFile(join("node_modules", name, "LICENSE"), "utf8")}`),
+  ["yaml", "smol-toml"].map(async (name) => {
+    const license = await readFile(join("node_modules", name, "LICENSE"), "utf8");
+    return name + "\n" + license;
+  }),
 );
 
 await build({
