@@ -1,4 +1,3 @@
-import { initClineHooks, initClineSessionStart } from "../../init-agents.js";
 import { clineAdapter } from "../cline.js";
 import { hooksFileReport } from "../setup-report.js";
 import type { HostHook } from "../types.js";
@@ -9,6 +8,8 @@ export const hostHook: HostHook = {
   markers: [".cline", ".clinerules"],
   binaries: ["cline"],
   async setup(options) {
+    // Loaded on demand: the per-edit hook needs only the adapter, not the installer and its parsers.
+    const { initClineHooks, initClineSessionStart } = await import("../../init-agents.js");
     const { dryRun, remove } = options;
     const postEdit = await initClineHooks(options);
     const session = await initClineSessionStart(options);
