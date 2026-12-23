@@ -58,6 +58,7 @@ complete -c offing -n __fish_use_subcommand -a recommend
 complete -c offing -n __fish_use_subcommand -a release-gate
 complete -c offing -n __fish_use_subcommand -a rollback-readiness
 complete -c offing -n __fish_use_subcommand -a timelapse
+complete -c offing -n __fish_use_subcommand -a upgrade
 complete -c offing -n __fish_use_subcommand -a verify
 complete -c offing -n __fish_use_subcommand -a wrapped
 complete -c offing -n __fish_use_subcommand -l help
@@ -320,6 +321,8 @@ complete -c offing -n '__fish_seen_subcommand_from timelapse' -l to
 complete -c offing -n '__fish_seen_subcommand_from timelapse' -l svg
 complete -c offing -n '__fish_seen_subcommand_from timelapse' -l json
 complete -c offing -n '__fish_seen_subcommand_from timelapse' -l no-animation
+complete -c offing -n '__fish_seen_subcommand_from upgrade' -l dry-run
+complete -c offing -n '__fish_seen_subcommand_from upgrade' -l pr
 complete -c offing -n '__fish_seen_subcommand_from verify' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from verify' -l repo
 complete -c offing -n '__fish_seen_subcommand_from wrapped' -l year

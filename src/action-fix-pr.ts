@@ -108,7 +108,7 @@ export async function githubRequest(
 }
 
 /** The one pull request whose head is the fixes branch, open or closed, so a re-run updates it instead of adding another. */
-async function findPullRequest(target: GitHubTarget, branch: string): Promise<PullRequest | undefined> {
+export async function findPullRequest(target: GitHubTarget, branch: string): Promise<PullRequest | undefined> {
   const owner = target.repository.split("/")[0] ?? "";
   const query = new URLSearchParams({
     state: "all",
@@ -176,7 +176,7 @@ async function isShallow(root: string): Promise<boolean> {
   return (await git(root, ["rev-parse", "--is-shallow-repository"])).trim() === "true";
 }
 
-async function inspectRemoteBranch(
+export async function inspectRemoteBranch(
   root: string,
   branch: string,
   owned = (commit: string) => commit === BOT_COMMIT,
@@ -202,7 +202,7 @@ async function inspectRemoteBranch(
   };
 }
 
-async function pushBranch(root: string, branch: string, remote: RemoteBranch, source = "HEAD"): Promise<void> {
+export async function pushBranch(root: string, branch: string, remote: RemoteBranch, source = "HEAD"): Promise<void> {
   const ref = `refs/heads/${branch}`;
   await git(root, [
     "-c",
@@ -244,7 +244,7 @@ async function closeStaleFixPullRequest(
 }
 
 /** Updates (or reopens) the fix pull request for the branch, or opens a new one. */
-async function upsertFixPullRequest(
+export async function upsertFixPullRequest(
   github: GitHubTarget,
   target: FixPullRequestTarget,
   branch: string,

@@ -136,3 +136,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0114](0114-exposure-ranking-default.md) | List findings by exposure by default | Leave measured, unused findings out of human-readable output only, keep gates and machine output complete, and stop claiming unmeasured usage. |
 | [0115](0115-organization-dashboard.md) | Organization dashboard | Export versioned dashboard data and a Mizzen site source from one Fleet recording, and record the Ebb data version in it. |
 | [0116](0116-guard-fix-hints.md) | Return a fix hint in guard answers | Add optional `suggestedVersion` and `fixCommand` so an agent can apply a reviewed replacement without a person. |
+| [0117](0117-upgrade-on-demand.md) | Upgrade on demand | `offing upgrade` and the opt-in `/offing upgrade` comment move a runtime, image or direct npm package to a named version and open a pull request. |

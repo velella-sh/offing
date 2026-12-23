@@ -48,7 +48,7 @@ Trust rules that apply to every change:
 
 - Repository contents are untrusted input. Parse them; never evaluate or execute them.
 - Scans never use the network. Detectors read repository files and bundled data only.
-- Only `offing fix --lockfile`, on request, runs a package manager and uses the network ([decision 0115](docs/decisions/0115-fix-lockfile-runs-package-manager.md)).
+- Only `offing fix --lockfile` and a package `offing upgrade`, on request, run a package manager and use the network ([decision 0115](docs/decisions/0115-fix-lockfile-runs-package-manager.md), [0117](docs/decisions/0117-upgrade-on-demand.md)).
 - Every finding names its detector, rule, evidence source, and exact location.
 - Lifecycle claims need an authoritative, versioned source. Never infer status from popularity or from a newer version existing.
 - Offing suggests verification commands; it never runs migration commands itself.

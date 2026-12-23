@@ -340,6 +340,16 @@ Nothing is pushed. The reviewer adds the entry to the file named by the `baselin
 
 Comment text is untrusted input. Offing reads the first line that starts with `/offing`, parses it, and never evaluates it; file paths and ids from the comment are rendered as code, never as links. A reply is written only when the comment's `author_association` is `OWNER`, `MEMBER`, or `COLLABORATOR`; a command from anyone else, or a comment on an issue rather than a pull request, is skipped and logged as a notice. The finding comes from a local scan of the checked-out pull request head, so the scan stays offline and runs no repository code. Each reply carries a hidden marker and is updated on a re-run instead of being posted twice.
 
+### Upgrade on demand
+
+`/offing upgrade <name> <version>` on an issue or pull request opens a ready pull request that moves a runtime, image or direct npm package to that version (see [`offing upgrade`](CLI.md#upgrade) for what each one changes). It is a separate opt-in, `upgrade-command: "true"`, because it pushes a branch. Copy [offing-upgrade.yml](../templates/workflows/offing-upgrade.yml); it needs its own workflow, since it must check out the default branch, not the pull request head.
+
+- Only a commenter GitHub reports as having `write` or `admin` permission on the repository can run it. Anyone else is skipped and logged as a notice.
+- The comment is untrusted input: exactly a name and a version from a narrow alphabet are read, and neither reaches a shell.
+- A target the lifecycle data marks end of life is upgraded with a warning.
+- A pull request opened with the workflow's `GITHUB_TOKEN` does not start other workflows, and that token cannot push changes to `.github/workflows/`. Pass a GitHub App or personal access token as `github-token`, and give the same token to `actions/checkout`, when the upgrade must run checks or edit workflows.
+- The repository setting "Allow GitHub Actions to create and approve pull requests" must be on for `GITHUB_TOKEN`.
+
 ## Lifecycle tracking issue
 
 Set `tracking-issue: true` to keep one issue that lists what ends soon, without gating a build. On `schedule` and `workflow_dispatch` runs the Action finds the issue by a hidden marker, updates it, or creates it. Findings are sorted by end-of-life date with a link to the exact file and line, and a "Changed since the last run" table names what appeared and what is gone. When a scan finds nothing, the issue closes with an explanatory body; the next run that finds a lifecycle risk reopens it.

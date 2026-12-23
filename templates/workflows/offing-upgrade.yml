@@ -1,0 +1,32 @@
+name: Offing upgrade command
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offing-upgrade
+  cancel-in-progress: false
+
+jobs:
+  upgrade:
+    # A cheap filter only; the Action itself asks GitHub whether the commenter can write.
+    if: >-
+      github.event.repository.fork == false && startsWith(github.event.comment.body, '/offing upgrade ') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true # zizmor: ignore[artipacked] -- the upgrade publisher pushes its branch and uploads nothing.
+      - uses: velella-sh/offing@v1 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
+        with:
+          upgrade-command: "true"

@@ -83,7 +83,7 @@ function collectorsByRuntime(runtimes: readonly RuntimeDrift[]): Map<string, Dri
   return selected;
 }
 
-interface AlignFile {
+export interface AlignFile {
   source: string;
   lines: string[];
 }
@@ -131,7 +131,7 @@ async function alignPin(
   file.lines[pin.line - 1] = replacement;
 }
 
-async function collectAlignments(
+export async function collectAlignments(
   root: string,
   report: DriftReport,
   release: string,
