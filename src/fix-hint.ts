@@ -20,9 +20,9 @@ const MANAGERS: Record<string, [string, string]> = {
   npm: ["npm uninstall", "npm install"],
   pypi: ["pip uninstall -y", "pip install"],
 };
-const RUNTIMES: [RegExp, string][] = [
-  [/^(?:nodejs\.runtime|container\.node)\./, "pkg:generic/nodejs"],
-  [/^(?:python\.runtime|container\.python)\./, "pkg:generic/python"],
+const RUNTIMES: [RegExp, "node" | "python"][] = [
+  [/^(?:nodejs\.runtime|container\.node)\./, "node"],
+  [/^(?:python\.runtime|container\.python)\./, "python"],
 ];
 
 export function packageFixCommand(purl: string, replacement: string | null | undefined): string | undefined {
@@ -42,27 +42,31 @@ async function rulePurl(ruleId: string): Promise<string | undefined> {
   return (await bundledRules()).find((rule) => rule.id === ruleId)?.purl;
 }
 
-async function suggestedVersion({ ruleId, replacement }: Hinted): Promise<string | undefined> {
+async function suggestedVersion({ ruleId, replacement }: Hinted, runtimes: boolean): Promise<string | undefined> {
   if (ruleId.startsWith("github-actions.")) return /@(v\d+(?:\.\d+)*)/.exec(replacement ?? "")?.[1];
   const runtime = RUNTIMES.find(([prefix]) => prefix.test(ruleId))?.[1];
-  if (runtime === undefined) return undefined;
-  const { recommendVersion } = await import("./recommend.js");
-  return (await recommendVersion({ name: runtime })).recommended;
+  if (runtime === undefined || !runtimes) return undefined;
+  // Not `recommendVersion`: its product lookup loads every registry, too slow for an edit hook.
+  const { runtimeSchedule } = await import("./runtime-lines.js");
+  return (await runtimeSchedule(runtime, new Date().toISOString().slice(0, 10))).recommended;
 }
 
 /** The hint for one finding; `purl` is the checked package when the caller already knows it. */
-export async function fixHint(finding: Hinted, purl?: string): Promise<FixHint> {
+export async function fixHint(finding: Hinted, purl?: string, runtimes = true): Promise<FixHint> {
   const target = purl ?? (await rulePurl(finding.ruleId));
   const command = target === undefined ? undefined : packageFixCommand(target, finding.replacement);
-  const version = await suggestedVersion(finding);
+  const version = await suggestedVersion(finding, runtimes);
   return {
     ...(version === undefined ? {} : { suggestedVersion: version }),
     ...(command === undefined ? {} : { fixCommand: command }),
   };
 }
 
-export function withFixHints<T extends Hinted>(findings: readonly T[]): Promise<(T & FixHint)[]> {
-  return Promise.all(findings.map(async (finding) => ({ ...finding, ...(await fixHint(finding)) })));
+/** `runtimes: false` leaves runtime versions out: reading a release schedule breaks the edit hook's 200 ms budget. */
+export function withFixHints<T extends Hinted>(findings: readonly T[], runtimes = true): Promise<(T & FixHint)[]> {
+  return Promise.all(
+    findings.map(async (finding) => ({ ...finding, ...(await fixHint(finding, undefined, runtimes)) })),
+  );
 }
 
 /** The hook feedback lines for a hint, indented under its finding. */

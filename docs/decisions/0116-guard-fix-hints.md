@@ -18,7 +18,9 @@ Codex and Cursor hook feedback now carry two optional fields:
 
 Ebb does not record the latest release of a package, so a package command names
 no version and the package manager resolves it. Runtime and Action findings get
-no command, because no shell command edits the file being written.
+no command, because no shell command edits the file being written. The
+post-edit hook omits runtime versions: reading a release schedule in each new
+process does not fit its 200 ms budget.
 
 `offing.agent-guard.response.v1` and `offing.check-snippet.v1` gain the fields
 additively. A strict validator holding the earlier schema rejects an answer

@@ -124,7 +124,7 @@ export async function hookResponse(
     const scan = options.scan ?? scanRepositoryFindings;
     const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
     if (scanned === undefined) return failOpen;
-    return adapter.respond(await withFixHints(findingsAtGate(scanned.findings, args.gate, edit)));
+    return adapter.respond(await withFixHints(findingsAtGate(scanned.findings, args.gate, edit), false));
   } catch (error) {
     const { code } = classifyError(error);
     return code === "data-unavailable" || code === "package-file-not-found" ? missingDataResponse(args.host) : failOpen;
