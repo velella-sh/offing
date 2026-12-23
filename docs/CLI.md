@@ -248,6 +248,20 @@ Says which release line to write today, from the bundled lifecycle data only. Pa
 | `--as-of <date>` | Answer for this date instead of today, so the result is repeatable. |
 | `--json` | Print the structured `offing.recommend.v1` document. |
 
+### `upgrade`
+
+```
+offing upgrade <name> <version> [path] [--dry-run | --pr]
+```
+
+Moves one target to the version you name. `<name>` is resolved in this order:
+
+- A runtime id (`nodejs` or `node`, `python`, `go`, `ruby`, and the others `offing drift` reads): its pins move to your version, including `FROM` lines and `setup-*` workflow steps. Give the version the way the pins write it, usually a release line such as `24` or `3.13`. Node.js, Python and Go are rewritten exactly as [`fix --runtime`](FIX_PR.md) rewrites them, so `engines.node` moves too; for the others, version floors are left alone.
+- A direct dependency in the root `package.json`: the declared range keeps its `^`, `~` or `>=`, and the root lockfile is refreshed by npm, pnpm or Yarn in a temporary copy with lifecycle scripts off. This step uses the network. Workspaces are not supported.
+- An image named by a Dockerfile `FROM` line or an `image:` line in a workflow, Compose or GitLab CI file: the tag is replaced and a variant such as `-alpine` is kept.
+
+Say `npm:<name>` or `image:<name>` when a name is both. Without a flag the files are written; `--dry-run` prints the diff; `--pr` pushes `offing/upgrade/<name>-<version>` and opens a ready pull request against the default branch, using `GITHUB_TOKEN`, `GH_TOKEN` or `gh auth`. What could not be rewritten is printed as a warning, as is a target that is end of life. Offing does not run your tests.
+
 ### `upgrade-check`
 offing upgrade-check --to <runtime@version> [path] [--json] [--graph] [--format mermaid|svg]
 Answers from files already in the repository whether the project can move to a target runtime. It reads lockfiles and manifests only: no package manager runs, nothing is installed, and nothing is fetched.

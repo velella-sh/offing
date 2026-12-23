@@ -10,7 +10,9 @@ import { resolve } from "node:path";
 import { findingFingerprint } from "./baseline.js";
 import { builtInDetectors } from "./detectors/index.js";
 import type { Finding } from "./domain.js";
+import { canWrite, upgradeReply } from "./action-upgrade.js";
 import { scanRepository } from "./engine/index.js";
+import { UPGRADE_NAME, UPGRADE_VERSION } from "./upgrade/direct.js";
 
 /** The command word at the start of a trimmed comment line. */
 export const COMMAND_PREFIX = "/offing";
@@ -24,11 +26,14 @@ export const trustedAssociations = ["OWNER", "MEMBER", "COLLABORATOR"] as const;
 export type TrustedAssociation = (typeof trustedAssociations)[number];
 
 export type CommentCommand =
-  { kind: "explain"; findingId: string } | { kind: "ignore"; findingId: string; reason: string };
+  | { kind: "explain"; findingId: string }
+  | { kind: "ignore"; findingId: string; reason: string }
+  | { kind: "upgrade"; name: string; version: string };
 
 export type CommentParse = { command: CommentCommand } | { error: string } | undefined;
 
-const USAGE = "Usage: `/offing explain <finding-id>` or `/offing ignore <finding-id> <reason>`.";
+const USAGE =
+  "Usage: `/offing explain <finding-id>`, `/offing ignore <finding-id> <reason>` or `/offing upgrade <name> <version>`.";
 const MAX_REASON_LENGTH = 500;
 const MAX_FINDING_ID_LENGTH = 300;
 const FINDING_ID_TOO_LONG = "That finding id is too long.";
@@ -46,6 +51,7 @@ export function parseCommentCommand(body: string): CommentParse {
 
   const [verb, ...words] = rest.split(/\s+/);
   const command = (verb ?? "").toLowerCase();
+  if (command === "upgrade") return parseUpgradeArguments(words);
   if (command !== "explain" && command !== "ignore") return { error: `Unknown command \`${code(command)}\`. ${USAGE}` };
 
   const argumentsText = rest.slice((verb ?? "").length).trim();
@@ -61,6 +67,14 @@ function findCommandLine(body: string): string | undefined {
     .split(/\r?\n/)
     .map((candidate) => candidate.trim())
     .find((candidate) => commandStart.test(candidate));
+}
+
+/** `upgrade <name> <version>`: two words from a narrow alphabet. */
+function parseUpgradeArguments(words: readonly string[]): CommentParse {
+  const [name = "", version = ""] = words;
+  if (words.length !== 2 || !UPGRADE_NAME.test(name) || name.includes("..") || !UPGRADE_VERSION.test(version))
+    return { error: USAGE };
+  return { command: { kind: "upgrade", name, version } };
 }
 
 /** `explain <finding-id>`: exactly one id. */
@@ -108,6 +122,13 @@ export interface AnswerCommandOptions {
   ignoreDays?: number;
 }
 
+const NO_COMMENT_ID: CommentDecision = { kind: "skip", reason: "the comment has no id to reply to" };
+
+function replyableId(event: IssueCommentPayload): number | undefined {
+  const id = event.comment?.id;
+  return id !== undefined && Number.isInteger(id) && id > 0 ? id : undefined;
+}
+
 /**
  * Decides what to do with one `issue_comment` payload. Everything is checked before the checkout is
  * scanned, so a comment from an untrusted author or on an issue costs no work and gets no reply.
@@ -126,22 +147,23 @@ export async function answerComment(
   const parsed = parseCommentCommand(event.comment?.body ?? "");
   if (parsed === undefined) return { kind: "skip", reason: "the comment is not an /offing command" };
 
-  const commentId = event.comment?.id;
-  if (commentId === undefined || !Number.isInteger(commentId) || commentId <= 0) {
-    return { kind: "skip", reason: "the comment has no id to reply to" };
-  }
+  const commentId = replyableId(event);
+  if (commentId === undefined) return NO_COMMENT_ID;
 
   if ("error" in parsed) return { kind: "reply", commentId, body: parsed.error };
+  const { command } = parsed;
+  if (command.kind === "upgrade")
+    return { kind: "skip", reason: "upgrade is run separately, after a write access check" };
 
   const findings = await options.loadFindings();
-  const finding = findings.find((candidate) => candidate.id === parsed.command.findingId);
-  if (!finding) return { kind: "reply", commentId, body: renderMissingFinding(parsed.command.findingId) };
+  const finding = findings.find((candidate) => candidate.id === command.findingId);
+  if (!finding) return { kind: "reply", commentId, body: renderMissingFinding(command.findingId) };
 
-  if (parsed.command.kind === "explain") return { kind: "reply", commentId, body: renderExplainReply(finding) };
+  if (command.kind === "explain") return { kind: "reply", commentId, body: renderExplainReply(finding) };
   return {
     kind: "reply",
     commentId,
-    body: renderIgnoreReply(finding, parsed.command.reason, {
+    body: renderIgnoreReply(finding, command.reason, {
       today: options.today ?? today(),
       ...(options.baselinePath === undefined ? {} : { baselinePath: options.baselinePath }),
       ...(options.ignoreDays === undefined ? {} : { days: options.ignoreDays }),
@@ -268,6 +290,10 @@ export interface CommentCommandRunOptions {
   /** owner/name */
   repository?: string;
   apiUrl?: string;
+  /** Answer `explain` and `ignore`; on unless set to false. */
+  explain?: boolean;
+  /** Run `upgrade`, which pushes a branch; off unless set. */
+  upgrade?: boolean;
   /** Replaces the global `fetch`; the tests use it to observe the API calls. */
   fetchImpl?: typeof fetch;
 }
@@ -328,6 +354,42 @@ async function upsertReply(
 }
 
 /**
+ * `upgrade` works on issues and pull requests, and asks GitHub for the commenter's permission instead of trusting
+ * `author_association`. Returns undefined for every other comment.
+ */
+async function decideUpgrade(
+  event: IssueCommentPayload,
+  { root, upgrade }: CommentCommandRunOptions,
+  target: CommentTarget,
+): Promise<CommentDecision | undefined> {
+  const parsed = parseCommentCommand(event.comment?.body ?? "");
+  if (!parsed || !("command" in parsed) || parsed.command.kind !== "upgrade") return undefined;
+  if (!upgrade) return { kind: "skip", reason: "upgrade needs the upgrade-command input" };
+  const commentId = replyableId(event);
+  if (commentId === undefined) return NO_COMMENT_ID;
+  const { name, version } = parsed.command;
+  const request = { ...target, root, name, version, login: event.comment?.user?.login ?? "" };
+  if (!(await canWrite(request))) return { kind: "skip", reason: "the commenter does not have write access" };
+  return { kind: "reply", commentId, body: await upgradeReply(request) };
+}
+
+/** Routes a comment to the part of the command set this workflow opted into. */
+async function decideComment(
+  event: IssueCommentPayload,
+  options: CommentCommandRunOptions,
+  target: CommentTarget,
+): Promise<CommentDecision> {
+  const upgrade = await decideUpgrade(event, options, target);
+  if (upgrade) return upgrade;
+  if (options.explain === false) return { kind: "skip", reason: "this workflow only answers upgrade commands" };
+  return answerComment(event, {
+    loadFindings: async () => (await scanRepository(resolve(options.root), builtInDetectors)).findings,
+    ...(options.today === undefined ? {} : { today: options.today }),
+    ...(options.baselinePath === undefined ? {} : { baselinePath: options.baselinePath }),
+  });
+}
+
+/**
  * Answers one `issue_comment` payload: reads the event, checks the author, scans the checkout for the
  * finding, and posts the reply. Skips are logged as notices, never as failures.
  */
@@ -350,11 +412,8 @@ export async function runCommentCommands(options: CommentCommandRunOptions): Pro
     return "skipped";
   }
 
-  const decision = await answerComment(event, {
-    loadFindings: async () => (await scanRepository(resolve(options.root), builtInDetectors)).findings,
-    ...(options.today === undefined ? {} : { today: options.today }),
-    ...(options.baselinePath === undefined ? {} : { baselinePath: options.baselinePath }),
-  });
+  const target = { apiUrl: options.apiUrl ?? "https://api.github.com", repository, pullRequest, token };
+  const decision = await decideComment(event, options, target);
 
   if (decision.kind === "skip") {
     console.log(`::notice title=Offing comment command skipped::${decision.reason}.`);
@@ -363,12 +422,7 @@ export async function runCommentCommands(options: CommentCommandRunOptions): Pro
 
   const marker = replyMarker(decision.commentId);
   try {
-    const done = await upsertReply(
-      { apiUrl: options.apiUrl ?? "https://api.github.com", repository, pullRequest, token },
-      marker,
-      `${marker}\n${decision.body}`,
-      options.fetchImpl ?? fetch,
-    );
+    const done = await upsertReply(target, marker, `${marker}\n${decision.body}`, options.fetchImpl ?? fetch);
     console.log(`Offing ${done} its reply to comment ${decision.commentId}.`);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -376,4 +430,22 @@ export async function runCommentCommands(options: CommentCommandRunOptions): Pro
     return "skipped";
   }
   return "replied";
+}
+
+/** The Action entry: answers an `issue_comment` run when the workflow opted into a command, and says whether it did. */
+export async function answerCommentRun(env: Record<string, string | undefined>, root: string): Promise<boolean> {
+  const explain = env.INPUT_COMMANDS === "true";
+  const upgrade = env["INPUT_UPGRADE-COMMAND"] === "true";
+  if ((!explain && !upgrade) || env.GITHUB_EVENT_NAME !== "issue_comment") return false;
+  await runCommentCommands({
+    root,
+    explain,
+    upgrade,
+    ...(env.GITHUB_EVENT_PATH ? { eventPath: env.GITHUB_EVENT_PATH } : {}),
+    ...(env.INPUT_BASELINE ? { baselinePath: env.INPUT_BASELINE } : {}),
+    ...(env["INPUT_GITHUB-TOKEN"] ? { token: env["INPUT_GITHUB-TOKEN"] } : {}),
+    ...(env.GITHUB_REPOSITORY ? { repository: env.GITHUB_REPOSITORY } : {}),
+    ...(env.GITHUB_API_URL ? { apiUrl: env.GITHUB_API_URL } : {}),
+  });
+  return true;
 }

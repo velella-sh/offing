@@ -2,7 +2,7 @@
 title: Keep the image variant when upgrading base images
 ---
 
-# 0117. Keep the image variant when upgrading base images
+# 0118. Keep the image variant when upgrading base images
 
 **Status:** accepted
 

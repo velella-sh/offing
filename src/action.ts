@@ -15,7 +15,7 @@ import { runForkReview } from "./action-agent-review-fork.js";
 import { publishActionFixes } from "./action-fix-pr.js";
 import { setOutput, writeSummary } from "./action-io.js";
 import { runActionRescue } from "./action-rescue.js";
-import { runCommentCommands } from "./action-commands.js";
+import { answerCommentRun } from "./action-commands.js";
 import {
   highestSeverity,
   nextEndOfLife,
@@ -445,19 +445,6 @@ function isAnnotationMode(value: string): value is AnnotationMode {
 const plural = (count: number): string => (count === 1 ? "" : "s");
 
 /** A `/offing` comment is answered instead of scanned. True when that was this run. */
-async function answerCommentRun(env: Env, root: string): Promise<boolean> {
-  if (env.INPUT_COMMANDS !== "true" || env.GITHUB_EVENT_NAME !== "issue_comment") return false;
-  await runCommentCommands({
-    root,
-    ...(env.GITHUB_EVENT_PATH ? { eventPath: env.GITHUB_EVENT_PATH } : {}),
-    ...(env.INPUT_BASELINE ? { baselinePath: env.INPUT_BASELINE } : {}),
-    ...(env["INPUT_GITHUB-TOKEN"] ? { token: env["INPUT_GITHUB-TOKEN"] } : {}),
-    ...(env.GITHUB_REPOSITORY ? { repository: env.GITHUB_REPOSITORY } : {}),
-    ...(env.GITHUB_API_URL ? { apiUrl: env.GITHUB_API_URL } : {}),
-  });
-  return true;
-}
-
 /** The mode and annotation inputs, checked before anything runs. */
 function readModeInputs(env: Env): { inputMode: "scan" | "diff"; inputAnnotations: AnnotationMode | undefined } {
   const inputMode = env.INPUT_MODE || "scan";

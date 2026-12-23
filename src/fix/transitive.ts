@@ -24,7 +24,7 @@ export type PackageManagerRun = (command: string, args: string[], cwd: string) =
 const execute = promisify(execFile);
 const NAME = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i;
 
-const managers = {
+export const managers = {
   "package-lock.json": {
     command: "npm",
     section: ["overrides"],
@@ -45,7 +45,7 @@ type LockName = keyof typeof managers;
 type Manager = (typeof managers)[LockName];
 const isLockName = (name: string): name is LockName => name in managers;
 
-const runPackageManager: PackageManagerRun = async (command, args, cwd) => {
+export const runPackageManager: PackageManagerRun = async (command, args, cwd) => {
   // Windows runs the .cmd shims through a shell; every argument is a fixed flag or a validated name and version.
   const { stdout } = await execute(command, args, {
     cwd,
@@ -73,7 +73,7 @@ async function isPresent(root: string, name: string): Promise<boolean> {
 }
 
 /** The one supported lockfile at the root, or undefined when there is none or more than one kind of lock. */
-async function lockfileName(root: string): Promise<LockName | undefined> {
+export async function lockfileName(root: string): Promise<LockName | undefined> {
   const locks: string[] = [];
   for (const name of ["npm-shrinkwrap.json", "bun.lock", "bun.lockb", ...Object.keys(managers)])
     if (await isPresent(root, name)) locks.push(name);
@@ -82,7 +82,7 @@ async function lockfileName(root: string): Promise<LockName | undefined> {
 }
 
 /** A regular, newline-terminated file of the repository. */
-async function regularFile(root: string, name: string): Promise<{ text: string } | { reason: string }> {
+export async function regularFile(root: string, name: string): Promise<{ text: string } | { reason: string }> {
   if (!(await lstat(join(root, name)).catch(() => undefined))?.isFile())
     return { reason: `${name} is missing or a symlink.` };
   return readRepositoryFile(root, name, name);
@@ -128,7 +128,7 @@ function alreadyPinned(manifest: string, section: readonly string[], name: strin
   return mentions(value);
 }
 
-function withOverride(manifest: string, section: readonly string[], name: string, version: string): string {
+export function withOverride(manifest: string, section: readonly string[], name: string, version: string): string {
   const indent = /^([ \t]+)"/m.exec(manifest)?.[1] ?? "  ";
   const formattingOptions = {
     insertSpaces: !indent.startsWith("\t"),

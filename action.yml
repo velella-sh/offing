@@ -138,6 +138,13 @@ inputs:
       Needs the pull-requests: write permission on the job.
     required: false
     default: "false"
+  upgrade-command:
+    description: >-
+      Run /offing upgrade <name> <version> comments on issues and pull requests, for commenters with write access:
+      change the pins and open a pull request against the default branch, which the workflow must check out. Needs
+      the contents: write and pull-requests: write permissions on the job.
+    required: false
+    default: "false"
   fix-pr:
     description: >-
       Open or update one pull request on the offing/fixes branch with every deterministic fix, and close
@@ -356,6 +363,7 @@ runs:
         INPUT_FORK-REVIEW-MODE: ${{ inputs.fork-review-mode }}
         INPUT_FORK-REVIEW-PLAN: ${{ inputs.fork-review-plan }}
         INPUT_COMMANDS: ${{ inputs.commands }}
+        INPUT_UPGRADE-COMMAND: ${{ inputs.upgrade-command }}
         INPUT_FIX-PR: ${{ inputs.fix-pr }}
         INPUT_FIX-RUNTIME: ${{ inputs.fix-runtime }}
         INPUT_FIX-PR-LABELS: ${{ inputs.fix-pr-labels }}
