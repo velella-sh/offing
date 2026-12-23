@@ -1,5 +1,5 @@
 # Offing demo tape: The README hero. See what is ending, then preview the fix.
-# Standalone recording: rendered with VHS 0.12.1 on linux/amd64 using the checkout CLI and bundled data.
+# Record with OFFING_VERSION set and bash demos/build.sh --record hero.
 
 Output docs/assets/demos/hero.gif
 

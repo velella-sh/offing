@@ -92,6 +92,62 @@
           "bytes": 598
         }
       ]
+    },
+    {
+      "tape": {
+        "path": "demos/fleet.tape",
+        "sha256": "a90777c791bdcbc5b392ec50edc556254423bea2a9392e784cc93172ab9dc8d9",
+        "bytes": 1230
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/fleet.gif",
+          "sha256": "ce7f947579ee7d1c37be7fbbda14d4bc3676e1bd67c5697e2054f6d61bbefeed",
+          "bytes": 132214
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/drift.tape",
+        "sha256": "bbc10045c9bdf4655198b813e13c3d8dcdd3805ab0c9e64989e949521bfc7ab2",
+        "bytes": 1062
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/drift.gif",
+          "sha256": "c124d5cd68b433126108c137e87ae55c53762fba7d6e8ee1d1962787f950b8eb",
+          "bytes": 58936
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/lineage.tape",
+        "sha256": "c02f063ab1e60b68777af1e69aacc34b411b394c9bcab7bea89ce49a8530a86c",
+        "bytes": 1047
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/lineage.gif",
+          "sha256": "3a5f334c6d9946eb9c07433a5b7760f7d57e23386b7ff5eea5fcf6ea05cf5c02",
+          "bytes": 79057
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/hero.tape",
+        "sha256": "a8a2c8a9c7e0f2f8f73452afaacf0000672a0322cb593725260a3a041d79a76a",
+        "bytes": 1224
+      },
+      "outputs": [
+        {
+          "path": "docs/assets/demos/hero.gif",
+          "sha256": "b1a5aa690d44f1ec0fd5d6041eeedfa1f5fd581a3578a35f7bf5a6f3c9dd28cc",
+          "bytes": 141328
+        }
+      ]
     }
   ],
   "supplemental": [
@@ -152,18 +208,60 @@
       "sourceRevision": "b821f1ce170475aea318e7e72dc93a1c1af700ee"
     },
     {
-      "path": "docs/assets/demos/hero.gif",
-      "sha256": "5b9f082191cb3f87c1794fde36c61b3435b270c8b8242d08bf04396f628889b0",
-      "bytes": 279000,
-      "kind": "candidate",
-      "sourceRevision": "225af17efb8396bf449505e0cccc21fb17ecf61e"
-    },
-    {
       "path": "docs/demos/first-run.gif",
       "sha256": "b727d22b172fcc855ac1b12afa6d339066a267c32904541b9b38c48d07eb47f0",
       "bytes": 100979,
       "kind": "candidate",
       "sourceRevision": "f3fbf8cab61fe772c28ab8440fe4cbe484ce8a2d"
+    },
+    {
+      "path": "docs/demos/actions-rescue.gif",
+      "sha256": "ef01004d93e6901e675ef58ebac2959609b8c0f9e786aa7a26c337e87a9a8649",
+      "bytes": 57578,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/eol-bot.gif",
+      "sha256": "ff0cfb252c0ce8e78235b978ccfe1292b8148a70853c634344ef300d1d6eb04c",
+      "bytes": 86375,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/org-dashboard.gif",
+      "sha256": "dd4a81e31948a069a14ef4cd878ba51192b75ab39afc3538a19692cf9fafddf7",
+      "bytes": 57200,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/upgrade-on-demand.gif",
+      "sha256": "e3063f456850eab72f31504d8af7ce44d9c673b0ec6b3f0c416d61f2460e7f41",
+      "bytes": 30571,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-claude-code.gif",
+      "sha256": "5ee7c63424b0ec183e1ed8a7b9ea7c333010d6b834f7fe38a6f14895df54ddef",
+      "bytes": 61161,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-codex.gif",
+      "sha256": "dcef5815415e53d1239c67b3e9fd0020fd178f893059fad3d57c7b2b33f8ac47",
+      "bytes": 48233,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-cursor.gif",
+      "sha256": "fbd4eae15490e7d2324073a57f99e3564ffe9ff5451277f281091cd872edbde6",
+      "bytes": 48310,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
     }
   ]
 }

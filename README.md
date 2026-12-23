@@ -77,6 +77,91 @@ Node.js and npm, Python, Go, Rust, GitHub Actions and more. See [Ecosystems](htt
 
 Lifecycle data comes from [Ebb](https://github.com/velella-sh/ebb), an open dataset, and it is signed and versioned so a scan is reproducible. This release bundles Ebb data version `0.2.10` ([release notes](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)).
 
+## Demos
+
+Recorded from the published CLI:
+
+<details>
+<summary>Guard a package install</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/guard.gif" width="900" alt="Terminal recording: offing guard refuses to install the deprecated request package and names the replacement">
+
+</details>
+
+<details>
+<summary>Forecast a Fleet of repositories</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/fleet.gif" width="900" alt="Terminal recording: offing forecast reads a saved Fleet capture of 20 repositories and groups Node.js 18 deadlines by owner">
+
+</details>
+
+<details>
+<summary>Find runtime drift</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/drift.gif" width="900" alt="Terminal recording: offing drift lists every Node.js and Python pin of a repository and shows that they select releases 18 and 22">
+
+</details>
+
+<details>
+<summary>Trace container image lineage</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/lineage.gif" width="900" alt="Terminal recording: offing lineage traces each container image base and marks the end-of-life ones">
+
+</details>
+
+### Not yet published
+
+These recordings come from a candidate build of the next release, not from the npm package. The agent and bot recordings are replays: no model or agent host is running.
+
+<details>
+<summary>Rescue GitHub Actions workflows</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/actions-rescue.gif" width="900" alt="Terminal recording of a candidate build: offing fix --actions --dry-run previews new action versions, a new job image and a replacement for set-output">
+
+</details>
+
+<details>
+<summary>The weekly migration bot (recorded replay)</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/eol-bot.gif" width="900" alt="Terminal recording of a candidate build: a recorded autopilot replay migrates a sample project and runs its tests, with no model">
+
+</details>
+
+<details>
+<summary>Organization dashboard</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/org-dashboard.gif" width="900" alt="Terminal recording of a candidate build: offing org-dashboard exports dashboard data from a sample Fleet recording">
+
+</details>
+
+<details>
+<summary>Upgrade on demand</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/upgrade-on-demand.gif" width="900" alt="Terminal recording of a candidate build: offing upgrade nodejs 24 --dry-run previews the changed version pins">
+
+</details>
+
+<details>
+<summary>Agent hook replay for Claude Code</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-claude-code.gif" width="900" alt="Terminal recording of a candidate build: a replayed Claude Code hook payload reports jade and returns a fix command">
+
+</details>
+
+<details>
+<summary>Agent hook replay for Codex</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-codex.gif" width="900" alt="Terminal recording of a candidate build: a replayed Codex hook payload reports jade and returns a fix command">
+
+</details>
+
+<details>
+<summary>Agent hook replay for Cursor</summary>
+
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-cursor.gif" width="900" alt="Terminal recording of a candidate build: a replayed Cursor hook payload reports jade and returns a fix command">
+
+</details>
+
 ## Does it work?
 
 - [Offing measured 50 of 60 pinned repositories, and workflow validation stayed green in all 45 GitHub Actions fixer cases.](https://velella.sh/offing/fix-evals/) [Raw run report](https://github.com/velella-sh/offing/blob/main/benchmarks/fix-evals/results/2026-11-28/report.json).

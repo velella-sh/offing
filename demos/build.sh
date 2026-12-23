@@ -12,7 +12,15 @@ export OFFING_DATA_DIR="$build_dir/cache" OFFING_DATA_VERSION=bundled
 prepare_cli() {
   local mode=$1
   agent_replay_mode=''
-  if [[ $mode == source ]]; then
+  if [[ $mode == candidate ]]; then
+    npm run build
+    npm run build:release-manifest
+    npm pack --ignore-scripts --pack-destination "$build_dir" >/dev/null
+    npm install --prefix "$build_dir/installed" --ignore-scripts --no-audit --no-fund "$build_dir"/velella-offing-*.tgz
+    export OFFING_CLI="$build_dir/installed/node_modules/@velella/offing/dist/src/cli.js"
+    echo "Rendering the packed candidate from $(git rev-parse HEAD)."
+    return
+  elif [[ $mode == source ]]; then
     export OFFING_CLI="$PWD/dist/src/cli.js"
   else
     local version=${OFFING_VERSION:-}
@@ -201,6 +209,12 @@ case ${1:-} in
     fi
     check_tapes "${tapes[@]}"
     exit ;;
+  --candidate)
+    prepare_cli candidate
+    for tape in demos/*.tape; do
+      if grep -qx '# Candidate recording' "$tape"; then vhs "$tape"; fi
+    done
+    exit ;;
   --record)
     tape=$(tape_path "${2:?pass a tape name}")
     prepare_cli release
@@ -219,7 +233,7 @@ case ${1:-} in
     prepare_cli release
     ;;
   *)
-    echo "Usage: bash demos/build.sh [--check [name ...] | --check-source [name ...] | --record name]" >&2
+    echo "Usage: bash demos/build.sh [--check [name ...] | --check-source [name ...] | --record name | --candidate]" >&2
     exit 2 ;;
 esac
 
@@ -240,6 +254,10 @@ done
 
 render_guard_agent "$build_dir/agent"
 mv -- "$build_dir/agent/guard-agent.mp4" docs/demos/guard-agent.mp4
+
+for name in fleet drift lineage hero; do
+  vhs "demos/$name.tape"
+done
 
 # Keep the existing README image URL in sync with the forecast in this gallery.
 cp docs/demos/forecast.gif docs/assets/demos/forecast.gif

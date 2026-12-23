@@ -20,6 +20,27 @@ offing() {
   node "${OFFING_CLI:?run the tape through demos/build.sh}" "$@"
 }
 
+offing_demo_copy() {
+  local project
+  project=$(mktemp -d "${TMPDIR:-/tmp}/offing-demo.XXXXXX") && cp -R "$1/." "$project" && cd "$project" || return
+}
+
+offing_demo_rescue() {
+  local project
+  project=$(mktemp -d "${TMPDIR:-/tmp}/offing-demo.XXXXXX") && mkdir -p "$project/.github/workflows" && cd "$project" || return
+  cat > .github/workflows/ci.yml <<'YAML'
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: node:18
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/upload-artifact@v3
+      - run: echo "::set-output name=a::b"
+YAML
+}
+
 offing_demo_repository() {
   offing_demo_setup || return
   git init -q --template=

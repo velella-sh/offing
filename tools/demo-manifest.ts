@@ -29,6 +29,10 @@ const recordings = [
     tape: "demos/guard-agent.tape",
     outputs: ["docs/demos/guard-agent.mp4", "docs/demos/guard-agent.srt"],
   },
+  { tape: "demos/fleet.tape", outputs: ["docs/demos/fleet.gif"] },
+  { tape: "demos/drift.tape", outputs: ["docs/demos/drift.gif"] },
+  { tape: "demos/lineage.tape", outputs: ["docs/demos/lineage.gif"] },
+  { tape: "demos/hero.tape", outputs: ["docs/assets/demos/hero.gif"] },
 ] as const;
 
 export const captionFiles = recordings.flatMap(({ tape, outputs }) =>
@@ -61,17 +65,28 @@ const supplemental = [
     sourceRevision: "b821f1ce170475aea318e7e72dc93a1c1af700ee",
   },
   {
-    path: "docs/assets/demos/hero.gif",
-    sha256: "5b9f082191cb3f87c1794fde36c61b3435b270c8b8242d08bf04396f628889b0",
-    kind: "candidate",
-    sourceRevision: "225af17efb8396bf449505e0cccc21fb17ecf61e",
-  },
-  {
     path: "docs/demos/first-run.gif",
     sha256: "b727d22b172fcc855ac1b12afa6d339066a267c32904541b9b38c48d07eb47f0",
     kind: "candidate",
     sourceRevision: "f3fbf8cab61fe772c28ab8440fe4cbe484ce8a2d",
   },
+  // Built by `bash demos/build.sh --candidate`; rebuild from the published release before claiming a version.
+  ...(
+    [
+      ["actions-rescue", "ef01004d93e6901e675ef58ebac2959609b8c0f9e786aa7a26c337e87a9a8649"],
+      ["eol-bot", "ff0cfb252c0ce8e78235b978ccfe1292b8148a70853c634344ef300d1d6eb04c"],
+      ["org-dashboard", "dd4a81e31948a069a14ef4cd878ba51192b75ab39afc3538a19692cf9fafddf7"],
+      ["upgrade-on-demand", "e3063f456850eab72f31504d8af7ce44d9c673b0ec6b3f0c416d61f2460e7f41"],
+      ["agents-fresh-claude-code", "5ee7c63424b0ec183e1ed8a7b9ea7c333010d6b834f7fe38a6f14895df54ddef"],
+      ["agents-fresh-codex", "dcef5815415e53d1239c67b3e9fd0020fd178f893059fad3d57c7b2b33f8ac47"],
+      ["agents-fresh-cursor", "fbd4eae15490e7d2324073a57f99e3564ffe9ff5451277f281091cd872edbde6"],
+    ] as const
+  ).map(([name, sha256]) => ({
+    path: `docs/demos/${name}.gif`,
+    sha256,
+    kind: "candidate",
+    sourceRevision: "1bc6359fb340234c96ec22b49a7ddb89b669fcf1",
+  })),
 ];
 
 const mediaPaths = new Set([...recordings.flatMap(({ outputs }) => outputs), ...supplemental.map(({ path }) => path)]);
