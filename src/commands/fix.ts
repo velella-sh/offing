@@ -94,8 +94,14 @@ async function fixWithPullRequest(root: string, ctx: CommandContext): Promise<nu
   const token = await githubFleetToken();
   if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
   try {
-    const { stdout } = await execute("git", ["remote", "get-url", "origin"], { cwd: root });
-    const repository = originRepository(stdout.trim());
+    // The configured address still names the repository when a `url.insteadOf` rule routes it through a mirror.
+    const urls = await Promise.all(
+      [
+        ["remote", "get-url", "origin"],
+        ["config", "--get", "remote.origin.url"],
+      ].map(async (args) => (await execute("git", args, { cwd: root })).stdout.trim()),
+    );
+    const repository = urls.map((url) => originRepository(url)).find(Boolean);
     if (!repository) return ctx.fail("usage", "--pr needs a github.com origin remote.");
     process.stdout.write(`${describeRescue(await rescueCheckout(root, repository, { token }))}\n`);
     return 0;

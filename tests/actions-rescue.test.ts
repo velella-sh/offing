@@ -6,7 +6,9 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { after, test } from "node:test";
 
+import { runActionRescue } from "../src/action-rescue.js";
 import { describeRescue, originRepository, rescueCheckout, rescueOrganization } from "../src/actions-rescue.js";
+import { runCli } from "./cli-runner.js";
 
 const roots: string[] = [];
 const realFetch = globalThis.fetch;
@@ -120,4 +122,80 @@ test("only origins on the expected server name a repository", () => {
   assert.equal(originRepository("git@github.com:o/r.git"), "o/r");
   assert.equal(originRepository("https://github.com/o/r"), "o/r");
   assert.equal(originRepository("https://github.com.evil.example/o/r"), undefined);
+});
+
+async function quietly<T>(run: () => Promise<T>): Promise<T> {
+  const log = console.log;
+  console.log = () => {};
+  try {
+    return await run();
+  } finally {
+    console.log = log;
+  }
+}
+
+test("the Action entry point rescues the checkout or an organization and reports the pull requests", async () => {
+  const outputs = new Map<string, string>();
+  const summaries: string[] = [];
+  const reporting = {
+    setOutput: async (name: string, value: string) => void outputs.set(name, value),
+    writeSummary: async (body: string) => void summaries.push(body),
+  };
+  assert.equal(await runActionRescue({}, reporting), false);
+
+  const { server, root } = await repository();
+  stubGitHub();
+  const env = {
+    "INPUT_ACTIONS-RESCUE": "true",
+    "INPUT_GITHUB-TOKEN": "t",
+    GITHUB_EVENT_NAME: "workflow_dispatch",
+    GITHUB_SERVER_URL: server,
+    GITHUB_REPOSITORY: "o/r",
+    GITHUB_WORKSPACE: root,
+  };
+  await assert.rejects(runActionRescue({ ...env, GITHUB_EVENT_NAME: "push" }, reporting), /schedule/);
+  await assert.rejects(runActionRescue({ ...env, "INPUT_GITHUB-TOKEN": "" }, reporting), /github-token/);
+  await assert.rejects(runActionRescue({ ...env, GITHUB_REPOSITORY: "" }, reporting), /checked out/);
+  assert.equal(await quietly(() => runActionRescue(env, reporting)), true);
+  assert.equal(outputs.get("rescue-pr-urls"), '["https://github.com/o/r/pull/1"]');
+  assert.match(summaries.at(-1) ?? "", /o\/r: opened/);
+
+  const before = process.exitCode;
+  await quietly(() => runActionRescue({ ...env, "INPUT_ACTIONS-RESCUE-ORGANIZATION": "o" }, reporting));
+  assert.match(summaries.at(-1) ?? "", /o\/missing: failed: /);
+  assert.equal(process.exitCode, 1);
+  process.exitCode = before;
+});
+
+test("fix --actions reports and fixes only workflows; --pr and fleet refuse what they cannot publish", async () => {
+  const { root } = await repository();
+  const preview = await runCli(["fix", root, "--actions"]);
+  assert.equal(preview.code, 0);
+  assert.match(preview.stdout, /actions\/checkout@v5/);
+  assert.match(preview.stderr, /warning: \.github\/workflows\/ci\.yml:8: /);
+
+  const env = { GITHUB_TOKEN: "t" };
+  assert.match((await runCli(["fix", root, "--pr"], { env })).stderr, /Usage/);
+  assert.match((await runCli(["fix", root, "--actions", "--pr"], { env })).stderr, /github\.com origin/);
+  assert.match((await runCli(["fleet", "o", "--actions"], { env })).stderr, /--actions --pr/);
+});
+
+test("fix --actions --pr and fleet --actions --pr publish from a github.com origin", async () => {
+  const { server, remote, root } = await repository();
+  stubGitHub();
+  git(root, "remote", "set-url", "origin", "https://github.com/o/r.git");
+  // The github.com address resolves to the local bare repository, so nothing leaves the machine.
+  const env = {
+    GITHUB_TOKEN: "t",
+    GIT_CONFIG_GLOBAL: join(roots.at(-1) ?? "", "gitconfig"),
+  };
+  await writeFile(env.GIT_CONFIG_GLOBAL, `[url "${server}/"]\n\tinsteadOf = https://github.com/\n`);
+  const single = await runCli(["fix", root, "--actions", "--pr"], { env });
+  assert.equal(single.code, 0, single.stderr);
+  assert.match(single.stdout, /o\/r: opened/);
+  await fixed(remote);
+
+  const fleet = await runCli(["fleet", "o", "--actions", "--pr"], { env });
+  assert.equal(fleet.code, 1);
+  assert.match(fleet.stderr, /o\/missing: failed: /);
 });
