@@ -1,0 +1,25 @@
+name: tmp macOS probe
+on:
+  push:
+    branches: [ci/green-main-and-faster-pr-ci]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm run check
+        env:
+          OFFING_HOOK_LATENCY: "0"
