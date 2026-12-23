@@ -8,6 +8,7 @@ import type { Detector } from "../sdk.js";
 import { severityValues, type Finding, type ScanResult, type Severity } from "../domain.js";
 import { classifyError } from "../offing-error.js";
 import { scanRepositoryFindings } from "../engine/index.js";
+import { withFixHints } from "../fix-hint.js";
 import { failOpen, findingsForEdit } from "./index.js";
 import { builtInHostHook } from "./registry.js";
 import type { HookResponse, HostAdapter } from "./types.js";
@@ -123,7 +124,7 @@ export async function hookResponse(
     const scan = options.scan ?? scanRepositoryFindings;
     const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
     if (scanned === undefined) return failOpen;
-    return adapter.respond(findingsAtGate(scanned.findings, args.gate, edit));
+    return adapter.respond(await withFixHints(findingsAtGate(scanned.findings, args.gate, edit)));
   } catch (error) {
     const { code } = classifyError(error);
     return code === "data-unavailable" || code === "package-file-not-found" ? missingDataResponse(args.host) : failOpen;

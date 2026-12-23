@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 
 import type { Finding } from "../domain.js";
+import { fixHintLines, type FixHint } from "../fix-hint.js";
 import { relativePosix } from "../paths.js";
 import { MAX_FEEDBACK_LINES } from "./claude-code.js";
 import type { HookEdit, HookResponse, HostAdapter } from "./types.js";
@@ -71,11 +72,12 @@ export function parseCodexPayload(payload: unknown, env: NodeJS.ProcessEnv): Hoo
   return { root, files };
 }
 
-/** One finding as at most three lines: what it is, where it is, what to write instead, and the evidence. */
-function findingLines(finding: Finding, index: number): string[] {
+/** One finding as at most five lines: what it is, where it is, what to write instead, and the evidence. */
+function findingLines(finding: Finding & FixHint, index: number): string[] {
   const line = finding.location.line === undefined ? "" : `:${finding.location.line}`;
   const lines = [`${index}) [${finding.severity}] ${finding.title} — ${finding.location.path}${line}`];
   if (finding.replacement !== undefined) lines.push(`   Replacement: ${finding.replacement}`);
+  lines.push(...fixHintLines(finding));
   const evidence = finding.sources[0]?.url;
   if (evidence !== undefined) lines.push(`   Evidence: ${evidence}`);
   return lines;

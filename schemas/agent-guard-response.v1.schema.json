@@ -24,6 +24,16 @@
       "pattern": "\\S",
       "maxLength": 350
     },
+    "suggestedVersion": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 64
+    },
+    "fixCommand": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 500
+    },
     "source": {
       "type": "string",
       "pattern": "^https?://[^/\\s]+[^\\s]*$",

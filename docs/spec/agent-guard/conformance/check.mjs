@@ -14,7 +14,7 @@ function readResponse(output) {
   if (!result || Array.isArray(result) || typeof result !== "object") {
     throw new Error("response must be an object");
   }
-  const { schemaVersion, decision, reason, replacement, source, ...extra } = result;
+  const { schemaVersion, decision, reason, replacement, source, suggestedVersion, fixCommand, ...extra } = result;
   if (schemaVersion !== responseVersion || !["allow", "warn", "block"].includes(decision)) {
     throw new Error("expected an Agent Guard v1 decision");
   }
@@ -26,6 +26,11 @@ function readResponse(output) {
   }
   if (source !== undefined && (typeof source !== "string" || source.length > 1000 || !/^https?:\/\/[^/\s]+[^\s]*$/.test(source))) {
     throw new Error("source must be an absolute HTTP or HTTPS URL of at most 1000 characters");
+  }
+  for (const [name, value, max] of [["suggestedVersion", suggestedVersion, 64], ["fixCommand", fixCommand, 500]]) {
+    if (value !== undefined && (typeof value !== "string" || !value.trim() || value.length > max)) {
+      throw new Error(`${name} must be a non-empty string of at most ${max} characters`);
+    }
   }
   if (Object.keys(extra).length > 0) throw new Error("unexpected fields in the response");
   return result;

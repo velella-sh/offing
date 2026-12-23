@@ -84,7 +84,8 @@
           "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
           "archivedAt": "2026-12-03"
-        }
+        },
+        "suggestedVersion": "26"
       }
     ],
     "message": "1 lifecycle finding in this snippet."

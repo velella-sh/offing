@@ -69,6 +69,14 @@
               "null"
             ]
           },
+          "suggestedVersion": {
+            "type": "string",
+            "description": "A release line of the runtime or action to write instead."
+          },
+          "fixCommand": {
+            "type": "string",
+            "description": "A shell command that swaps the package for its reviewed replacement. Offing never runs it."
+          },
           "dependencyPath": {
             "$ref": "scan.v1.schema.json#/properties/findings/items/properties/dependencyPath"
           },

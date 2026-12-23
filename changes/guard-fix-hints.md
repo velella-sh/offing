@@ -1,0 +1,1 @@
+- Return a suggested version and a runnable replacement command from the guard, `check_snippet` and the Claude Code, Codex and Cursor hooks. (#1435)

@@ -220,7 +220,7 @@ The `toolSelection` section of each output holds the numbers. The ranking and th
 
 ### Checking a snippet before writing it
 
-`check_snippet` answers "if I write this content to this path, what would Offing flag?" before the file exists. Pass the intended repository-relative `path` — `Dockerfile`, `.github/workflows/ci.yml`, `package.json` — and the exact `content`. Offing writes only that one file into a temporary directory, runs all built-in detectors against it, and returns the findings with paths and lines relative to the snippet, plus a `message` that says when the snippet is clean. The temporary directory is always removed, and the real repository is never read or written.
+`check_snippet` answers "if I write this content to this path, what would Offing flag?" before the file exists. Pass the intended repository-relative `path` — `Dockerfile`, `.github/workflows/ci.yml`, `package.json` — and the exact `content`. Offing writes only that one file into a temporary directory, runs all built-in detectors against it, and returns the findings with paths and lines relative to the snippet, plus a `message` that says when the snippet is clean. A finding can also carry `suggestedVersion` (a release line of a Node.js or Python runtime, or of a GitHub Action) and `fixCommand` (swaps an npm or PyPI package for its reviewed replacement; it uses `npm` or `pip`, and Offing never runs it). `agent_guard` returns the same two fields. The temporary directory is always removed, and the real repository is never read or written.
 
 For Go, Java, and C# runtime evidence, pass `project` with the project file's relative `path` and exact `content`. See [supported declarations](check-snippet.md#go-java-and-c-source-snippets).
 

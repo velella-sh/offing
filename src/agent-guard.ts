@@ -1,6 +1,7 @@
 import type { CheckDependencyInput } from "./check-dependency.js";
 import type { SnippetFinding, SnippetInput } from "./check-snippet.js";
 import { severityValues, type Severity } from "./domain.js";
+import { fixHint, type FixHint } from "./fix-hint.js";
 
 export const GUARD_REQUEST_VERSION = "offing.agent-guard.request.v1" as const;
 const GUARD_RESPONSE_VERSION = "offing.agent-guard.response.v1" as const;
@@ -16,7 +17,7 @@ type RequestContext = {
 export type AgentGuardRequest = RequestContext &
   ({ purl: string; snippet?: never } | { snippet: GuardSnippet; purl?: never; language?: string });
 
-export interface AgentGuardResponse {
+export interface AgentGuardResponse extends FixHint {
   schemaVersion: typeof GUARD_RESPONSE_VERSION;
   decision: "allow" | "warn" | "block";
   reason: string;
@@ -45,7 +46,12 @@ function wireText(text: string, max: number): string {
 }
 
 function describeFinding(
-  finding: { title: string; severity: Severity; replacement?: string | null; sources: readonly { url: string }[] },
+  finding: FixHint & {
+    title: string;
+    severity: Severity;
+    replacement?: string | null;
+    sources: readonly { url: string }[];
+  },
   gate: AgentGuardGate,
 ): AgentGuardResponse {
   const blocked = meetsGuardThreshold(finding.severity, gate);
@@ -58,6 +64,8 @@ function describeFinding(
     ...reply(blocked ? "block" : "warn", `${wireText(finding.title, 300)} (${finding.severity}; ${policy}).`),
     ...(replacement ? { replacement } : {}),
     ...(source ? { source: source.url } : {}),
+    ...(finding.suggestedVersion ? { suggestedVersion: finding.suggestedVersion } : {}),
+    ...(finding.fixCommand ? { fixCommand: finding.fixCommand } : {}),
   };
 }
 
@@ -69,7 +77,7 @@ export async function assessGuardDependency(input: CheckDependencyInput, gate: A
   switch (check.status) {
     case "affected":
       if (finding === undefined) throw new Error("An affected dependency check must have a finding.");
-      response = describeFinding(finding, gate);
+      response = describeFinding({ ...finding, ...(await fixHint(finding, check.purl)) }, gate);
       break;
     case "version-dependent":
       response = reply("warn", "Lifecycle rules apply to some versions. Check again with the intended version.");

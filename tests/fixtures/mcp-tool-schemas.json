@@ -4104,6 +4104,14 @@
                   "null"
                 ]
               },
+              "suggestedVersion": {
+                "type": "string",
+                "description": "A release line of the runtime or action to write instead."
+              },
+              "fixCommand": {
+                "type": "string",
+                "description": "A shell command that swaps the package for its reviewed replacement. Offing never runs it."
+              },
               "dependencyPath": {
                 "type": "array",
                 "items": {
@@ -4564,6 +4572,16 @@
           "type": "string",
           "pattern": "\\S",
           "maxLength": 350
+        },
+        "suggestedVersion": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 64
+        },
+        "fixCommand": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
         },
         "source": {
           "type": "string",

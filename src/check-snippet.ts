@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { builtInDetectors } from "./detectors/index.js";
 import type { EvidenceSource, Finding } from "./domain.js";
 import { scanRepository } from "./engine/index.js";
+import { withFixHints, type FixHint } from "./fix-hint.js";
 import { OffingError } from "./offing-error.js";
 import { sortFindings } from "./engine/resolve.js";
 import { required } from "./required.js";
@@ -21,11 +22,12 @@ export const MAX_SNIPPET_CONTENT_BYTES = 1_000_000;
 /** The message a clean snippet carries, so a caller can show why nothing was flagged. */
 export const NO_FINDINGS_MESSAGE = "No lifecycle findings in this snippet. Offing only checks what its rules cover.";
 
-export type SnippetFinding = Omit<Finding, "replacement"> & {
-  code: string;
-  replacement: string | null;
-  source: EvidenceSource;
-};
+export type SnippetFinding = Omit<Finding, "replacement"> &
+  FixHint & {
+    code: string;
+    replacement: string | null;
+    source: EvidenceSource;
+  };
 
 export type SnippetInput = { path: string; content: string; project?: SnippetProjectFile };
 
@@ -99,7 +101,7 @@ export async function checkSnippet(
     await writeFile(join(directory, path), content, "utf8");
     const result = await scan(directory, builtInDetectors);
     const symbols = options.scan ? [] : await snippetSymbolFindings(path, content, undefined, project);
-    const findings = describeFindings([...result.findings, ...symbols], content);
+    const findings = await withFixHints(describeFindings([...result.findings, ...symbols], content));
     return {
       schemaVersion: CHECK_SNIPPET_SCHEMA_VERSION,
       path,
