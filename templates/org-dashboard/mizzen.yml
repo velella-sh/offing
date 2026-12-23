@@ -1,0 +1,23 @@
+title: Organization dashboard
+description: End-of-life deadlines across every repository.
+lang: en
+collections:
+  repositories:
+    source: _data/repositories.json
+    id: id
+  deadlines:
+    source: _data/deadlines.json
+    id: id
+  forecast:
+    source: _data/forecast.json
+    id: id
+theme:
+  name: "@velella/lateen"
+  options:
+    preset: offing
+    status:
+      values:
+        scanned: { tone: positive, label: Scanned }
+        cached: { tone: positive, label: Cached }
+        skipped: { tone: neutral, label: Skipped }
+        failed: { tone: negative, label: Failed }

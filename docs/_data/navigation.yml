@@ -49,6 +49,8 @@ main:
         url: /CAMPAIGN_BOARD/
       - title: "Campaign Board demo"
         url: /campaigns/demo/
+      - title: "Organization dashboard"
+        url: /ORG_DASHBOARD/
   - title: Launch guides
     children:
       - title: "Launch kit"

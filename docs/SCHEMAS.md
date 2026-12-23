@@ -180,6 +180,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/more" label="MCP truncated-answer pointer fields"}
 
+### Organization dashboard
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/org-dashboard.v1.schema.json)
+
+::schema-table{data="publicSchemas/org-dashboard" label="Organization dashboard fields"}
+
 ### Migration plan
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/plan.v1.schema.json)

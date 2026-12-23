@@ -67,6 +67,11 @@
     },
     "forecastAsOf": {
       "$ref": "#/$defs/forecastDay"
+    },
+    "dataVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ebb data version of a recording made with forecast evidence."
     }
   },
   "required": [

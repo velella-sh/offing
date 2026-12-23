@@ -131,6 +131,29 @@ jobs:
       - name: Check the site keeps its dot-folders
         # The Mizzen network reads /.mizzen/manifest.json, and agents read /.well-known/.
         run: test -f docs/_site/.mizzen/manifest.json && test -d docs/_site/.well-known
+      - name: Build the Velella organization dashboard
+        # A failed Fleet scan must not hold back the documentation; verify-org-dashboard then fails the run.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fleet="$RUNNER_TEMP/org-fleet.json"
+          source="$RUNNER_TEMP/org-dashboard"
+          node dist/src/cli.js fleet velella-sh --json --forecast-input > "$fleet"
+          previous=()
+          if curl -fsS --max-time 20 https://velella.sh/offing/org-dashboard/forecast.json -o "$RUNNER_TEMP/previous.json"; then
+            previous=(--previous "$RUNNER_TEMP/previous.json")
+          fi
+          node dist/src/cli.js org-dashboard "$fleet" --out "$source" ${previous[@]+"${previous[@]}"}
+          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build "$source" --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --base /offing/org-dashboard/ --out docs/_site/org-dashboard
+          bash .github/scripts/verify-org-dashboard.sh "$fleet" docs/_site/org-dashboard/dashboard.json
+      - name: Keep the Fleet JSON the dashboard was built from
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        with:
+          name: org-fleet
+          path: ${{ runner.temp }}/org-fleet.json
+          if-no-files-found: ignore
       - name: Upload the GitHub Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -205,3 +228,27 @@ jobs:
           name: docs-site
           path: docs/_site
       - run: bash .github/scripts/verify-eol-index.sh docs/_site https://velella.sh
+
+  verify-org-dashboard:
+    name: Verify the public organization dashboard
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: docs/_site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: org-fleet
+          path: ${{ runner.temp }}/org-fleet
+      - run: >-
+          bash .github/scripts/verify-org-dashboard.sh "$RUNNER_TEMP/org-fleet/org-fleet.json"
+          docs/_site/org-dashboard/dashboard.json https://velella.sh/offing/org-dashboard/dashboard.json

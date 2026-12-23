@@ -119,6 +119,7 @@ Usage:
   offing migrate <finding-id> [path] --driver <name> [--replay <recording>] [--timeout-ms <n>]
   offing migrate <finding-id> [path] --agent <command> [--timeout-ms <n>]
   offing migrate --from-refusals [path] --agent <command> [--timeout-ms <n>]
+  offing org-dashboard <fleet.json> --out <dir> [--previous <forecast.json>]  # export an organization dashboard
   offing policy validate [repository] [--policy <ref>] [--today <date>]
   offing policy explain <rule> [repository] [--policy <ref>]
   offing policy pull [repository] [--policy <ref>]
@@ -189,6 +190,7 @@ Examples:
   offing lineage . --format mermaid
   offing lsp
   offing migrate <finding-id> --agent 'my-agent "$OFFING_MIGRATION_PROMPT_FILE"'
+  offing org-dashboard fleet.json --out dashboard
   offing policy validate
   offing prompt --symbol EOL:
   offing proof verify offing-proof.json

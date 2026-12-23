@@ -86,6 +86,8 @@
     "docs/spec/what-if",
     "docs/spec/stack-context",
     "templates/campaign-board",
+    "templates/org-dashboard",
+    "templates/workflows/offing-org-dashboard.yml",
     "templates/workflows/offing-agent-review.yml",
     "templates/workflows/offing-agent-review-scan.yml",
     "templates/workflows/offing-agent-review-fork.yml",

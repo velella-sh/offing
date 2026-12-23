@@ -50,6 +50,7 @@ complete -c offing -n __fish_use_subcommand -a hook
 complete -c offing -n __fish_use_subcommand -a lineage
 complete -c offing -n __fish_use_subcommand -a lsp
 complete -c offing -n __fish_use_subcommand -a migrate
+complete -c offing -n __fish_use_subcommand -a org-dashboard
 complete -c offing -n __fish_use_subcommand -a policy
 complete -c offing -n __fish_use_subcommand -a prompt
 complete -c offing -n __fish_use_subcommand -a proof
@@ -282,6 +283,8 @@ complete -c offing -n '__fish_seen_subcommand_from migrate' -l driver
 complete -c offing -n '__fish_seen_subcommand_from migrate' -l from-refusals
 complete -c offing -n '__fish_seen_subcommand_from migrate' -l replay
 complete -c offing -n '__fish_seen_subcommand_from migrate' -l timeout-ms
+complete -c offing -n '__fish_seen_subcommand_from org-dashboard' -l out
+complete -c offing -n '__fish_seen_subcommand_from org-dashboard' -l previous
 complete -c offing -n '__fish_seen_subcommand_from policy' -l policy
 complete -c offing -n '__fish_seen_subcommand_from policy' -l today
 complete -c offing -n '__fish_seen_subcommand_from prompt' -l format

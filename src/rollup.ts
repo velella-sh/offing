@@ -79,6 +79,8 @@ export interface FleetResult extends Omit<RollupResult, "schemaVersion"> {
   repositoryStatus: FleetRepositoryStatus[];
   imageLineage?: ImageLineage;
   forecastAsOf?: string;
+  /** The Ebb data version of a recording made with forecast evidence. */
+  dataVersion?: string;
 }
 
 export type RollupDocument = RollupResult | FleetResult;
@@ -160,7 +162,7 @@ function isFleetStatus(value: unknown): boolean {
   );
 }
 
-function isFleetResult(value: unknown): value is FleetResult {
+export function isFleetResult(value: unknown): value is FleetResult {
   return (
     isRecord(value) &&
     value.schemaVersion === "offing.fleet.v1" &&

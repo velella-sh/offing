@@ -73,6 +73,7 @@ interface RepositoryScan {
 
 interface FleetContext {
   readonly host: FleetHost;
+  readonly dataVersion: string;
   readonly cache: string;
   readonly fingerprint: string;
   readonly scannedAt: string;
@@ -252,6 +253,7 @@ async function fleetContext(host: FleetHost, options: FleetOptions): Promise<Fle
     host,
     fingerprint,
     scannedAt,
+    dataVersion: data.info.version,
     noCache: needsPinnedInputs(options),
     imageLineage: options.imageLineage ?? false,
     observeScan: options.observeScan,
@@ -309,7 +311,7 @@ async function fleetResult(results: readonly RepositoryScan[], context: FleetCon
     ...aggregated,
     schemaVersion: "offing.fleet.v1",
     repositoryStatus: results.map(({ state }) => state),
-    ...(context.forecast ? { forecastAsOf: context.scannedAt.slice(0, 10) } : {}),
+    ...(context.forecast ? { forecastAsOf: context.scannedAt.slice(0, 10), dataVersion: context.dataVersion } : {}),
   };
   if (context.imageLineage) {
     const sources = results.flatMap(({ lineage }) => (lineage === undefined ? [] : [lineage]));

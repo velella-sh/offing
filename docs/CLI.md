@@ -687,3 +687,7 @@ Each failure also carries one stable reason code, written as `error.reason` in t
 Reason codes are stable: one is never renamed or moved to another class. The source is `ERROR_CODES` in `src/offing-error.ts`.
 
 The classes and their exit codes are stable; a new class would get a new number rather than renumber an existing one. The same table is published in [Capability manifest](CAPABILITIES.md#exit-codes-and-error-codes), and its source is the `EXIT_CODES` constant in `src/offing-error.ts`.
+
+## Organization dashboard
+
+`offing org-dashboard <fleet.json> --out <dir> [--previous <forecast.json>]` exports the data and Mizzen source of an [organization dashboard](ORG_DASHBOARD.md) from a recording made with `fleet --json --forecast-input`.

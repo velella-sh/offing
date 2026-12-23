@@ -742,8 +742,11 @@ test("fleet forecast acceptance records exact CODEOWNERS and works from an offli
   await writeFile(aggregateFile, redacted.stdout);
   await assert.rejects(cli("forecast", "--fleet", aggregateFile), /--forecast-input/);
   assert.equal(requests, recordedRequests);
+  // The data version moves with every Ebb upgrade, so the committed example does not pin it.
+  const { dataVersion, ...recorded } = captured;
+  assert.ok(dataVersion);
   const canonical = {
-    ...captured,
+    ...recorded,
     repositoryStatus: captured.repositoryStatus.map((row) => ({ ...row, host: "https://gitlab.example" })),
   };
   assert.deepEqual(canonical, JSON.parse(await readFile("examples/forecast/fleet.json", "utf8")));

@@ -51,7 +51,7 @@ async function requireNewDirectory(directory: string): Promise<void> {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return;
     throw error;
   }
-  throw invalidCampaign("Choose a new output directory for the campaign board.");
+  throw invalidCampaign("Choose a new output directory for the board.");
 }
 
 async function writeSource(board: Board, directory: string, config: string, index: string): Promise<void> {
@@ -71,18 +71,23 @@ async function writeSource(board: Board, directory: string, config: string, inde
   await write("mizzen.yml", config);
 }
 
-export async function writeCampaignBoard(state: CampaignState, directory: string): Promise<void> {
-  const board = campaignBoard(state);
-  const [config, index] = await Promise.all([template("mizzen.yml"), template("index.md")]);
+/** Fills a staging directory and renames it into place, so a failed export leaves nothing behind. */
+export async function writeNewDirectory(directory: string, fill: (staging: string) => Promise<void>): Promise<void> {
   await requireNewDirectory(directory);
   const parent = dirname(directory);
   await mkdir(parent, { recursive: true });
   const staging = await mkdtemp(join(parent, ".offing-board-"));
   try {
-    await writeSource(board, staging, config, index);
+    await fill(staging);
     await requireNewDirectory(directory);
     await rename(staging, directory);
   } finally {
     await rm(staging, { recursive: true, force: true });
   }
+}
+
+export async function writeCampaignBoard(state: CampaignState, directory: string): Promise<void> {
+  const board = campaignBoard(state);
+  const [config, index] = await Promise.all([template("mizzen.yml"), template("index.md")]);
+  await writeNewDirectory(directory, (staging) => writeSource(board, staging, config, index));
 }
