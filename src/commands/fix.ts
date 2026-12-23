@@ -8,17 +8,19 @@ import { scanRepository } from "../engine/index.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
 import { applyOnBranch } from "../fix/git.js";
 import { planFixReport, renderPatches } from "../fix/index.js";
+import { planTransitiveOverrides } from "../fix/transitive.js";
 import { githubFleetToken } from "../fleet/remote.js";
 import { OffingError } from "../offing-error.js";
 import { renderVerification, verifyFix } from "../fix/verify.js";
 import { afterGates, preScanPhase, repositoryPhase } from "./runtime.js";
 import type { ScanResult } from "../domain.js";
-import type { FilePatch, FixPlan } from "../fix/types.js";
+import type { FilePatch, FixPlan, Refuse } from "../fix/types.js";
 import type { CliCommand, CommandContext } from "./types.js";
 import { buildReceipt } from "../receipt.js";
 import { buildVerifyResult, identifyScan } from "../verify-result.js";
 
 const execute = promisify(execFile);
+const TRANSITIVE_FIXER = "npm-transitive-override";
 const FIX_FLAGS = new Set([
   "--dry-run",
   "--branch",
@@ -28,6 +30,7 @@ const FIX_FLAGS = new Set([
   "--no-animation",
   "--actions",
   "--pr",
+  "--lockfile",
 ]);
 
 /** False for an unknown flag, a second path, or a flag combination `fix` does not define. */
@@ -40,7 +43,8 @@ function validFixArguments(args: readonly string[], positional: readonly string[
     (has("--dry-run") && has("--branch")) ||
     (has("--json") && has("--show")) ||
     (has("--pr") && (!has("--actions") || ["--dry-run", "--branch", "--json", "--show"].some(has))) ||
-    (has("--no-animation") && !has("--show"))
+    (has("--no-animation") && !has("--show")) ||
+    (has("--lockfile") && has("--actions"))
   );
 }
 
@@ -71,9 +75,28 @@ function detectorsFor(args: readonly string[]) {
 
 /** Actions with no automatic upgrade are reported with the reason, never dropped silently. */
 function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]): void {
-  if (!args.includes("--actions")) return;
+  if (!args.includes("--actions") && !args.includes("--lockfile")) return;
   for (const { path, line, reason } of refusals)
     process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
+}
+
+/** Appends the transitive overrides, unless another fixer already edits a file they would rewrite. */
+async function addTransitiveOverrides(scanned: ScanResult, plan: FixPlan): Promise<void> {
+  const refuse: Refuse = (finding, reason) =>
+    plan.refusals.push({
+      fixer: TRANSITIVE_FIXER,
+      findingId: finding.id,
+      ruleId: finding.ruleId,
+      path: finding.location.path,
+      ...(finding.location.line === undefined ? {} : { line: finding.location.line }),
+      reason,
+    });
+  const patches = await planTransitiveOverrides(scanned, refuse);
+  if (patches.some(({ path }) => plan.patches.some((patch) => patch.path === path))) {
+    process.stderr.write("warning: apply the other package fixes first, then run --lockfile again.\n");
+    return;
+  }
+  plan.patches.push(...patches.map((patch) => ({ ...patch, fixer: TRANSITIVE_FIXER })));
 }
 
 async function fixOnBranch(run: FixRun): Promise<number> {
@@ -130,16 +153,17 @@ async function fixDryRun(run: FixRun): Promise<number> {
 
 export const command: CliCommand = {
   name: "fix",
-  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr"],
+  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr", "--lockfile"],
   example: "offing fix . --dry-run",
   usage: [
     "  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written",
     "  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes",
     "  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch",
+    "  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network",
     "  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images",
     "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
   ],
-  usageSlots: [34, 35, 35.5, 35.6, 35.7],
+  usageSlots: [34, 35, 35.5, 35.55, 35.6, 35.7],
   run(args, ctx) {
     return afterGates("fix", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
@@ -150,7 +174,7 @@ export const command: CliCommand = {
       if (!validFixArguments(state.args, state.positional)) {
         return ctx.fail(
           "usage",
-          "Usage: offing fix [path] [--actions [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]]",
+          "Usage: offing fix [path] [--actions [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]",
         );
       }
       if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx);
@@ -159,6 +183,7 @@ export const command: CliCommand = {
       const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
       const scanned = branch && json ? await identifyScan(scan) : scan;
       const plan = await planFixReport(scanned);
+      if (state.args.includes("--lockfile")) await addTransitiveOverrides(scanned, plan);
       if (json && !branch) {
         process.stdout.write(`${JSON.stringify({ schemaVersion: "offing.fix.v1", ...plan }, null, 2)}\n`);
         return 0;

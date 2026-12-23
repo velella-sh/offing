@@ -318,7 +318,7 @@ Prints a `dependabot.yml` that groups updates for deprecated packages. It writes
 ### `fix`
 
 ```bash
-offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]]
+offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]
 ```
 
 Prints patches for deterministic fixes; nothing is written by default. Apply the printed patches with `offing fix | git apply`.
@@ -330,6 +330,7 @@ Prints patches for deterministic fixes; nothing is written by default. Apply the
 | `--json` | Print the fix plan as JSON. |
 | `--show` | Play the fix as a before-and-after view: each patch's removed lines in red, then its added lines in green, then the findings left unchanged in dim text with their reasons, ending on `12 → 3 findings`. Without `--branch` nothing is written to the repository; the "after" count comes from scanning a temporary copy with the patches applied. With `--branch` it shows what was committed. Cannot be combined with `--json`. |
 | `--no-animation` | With `--show`, print the static view instead of typing it out. Off a terminal the static view is always used. |
+| `--lockfile` | Also override transitive end-of-life npm packages and refresh the lockfile. **This runs npm, pnpm or Yarn Classic and uses the network** ([decision 0115](decisions/0115-fix-lockfile-runs-package-manager.md)). Lifecycle scripts are off and the work happens in a temporary copy of `package.json` and the lockfile. An override is added only when a newer release outside the lifecycle rule fits every parent range; otherwise the blocking parents and the dependency path are reported. Root `package.json` only, no workspaces. |
 
 ### `baseline`
 

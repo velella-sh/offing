@@ -44,7 +44,7 @@ _offing() {
     rollup) opts="--owners --json --html --format" ;;
     renovate-preset) opts="--data-version" ;;
     dependabot-config) opts="--data-version" ;;
-    fix) opts="--dry-run --show --no-animation --data-version --actions --pr" ;;
+    fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile" ;;
     check) opts="--fail-on --json --format --data-version" ;;
     check-snippet) opts="--path --project-file --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;

@@ -181,6 +181,7 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l no-animation
 complete -c offing -n '__fish_seen_subcommand_from fix' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from fix' -l actions
 complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
+complete -c offing -n '__fish_seen_subcommand_from fix' -l lockfile
 complete -c offing -n '__fish_seen_subcommand_from check' -l json
 complete -c offing -n '__fish_seen_subcommand_from check' -l format
 complete -c offing -n '__fish_seen_subcommand_from check' -l data-version

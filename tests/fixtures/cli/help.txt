@@ -44,6 +44,7 @@ Usage:
   offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written
   offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
   offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
+  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
   offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request
   offing baseline [path] [--output <file>]
