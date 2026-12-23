@@ -136,6 +136,8 @@ jobs:
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
+          # The standalone binaries are over Cosign's 128 MiB default for a subject.
+          COSIGN_MAX_ATTACHMENT_SIZE: 512MiB
         run: |
           set -euo pipefail
           workflow="$GITHUB_REPOSITORY/.github/workflows/release-attest.yml"

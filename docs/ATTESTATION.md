@@ -55,7 +55,7 @@ cosign verify-blob-attestation artifact.tgz \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-For an Offing release, use `velella-sh/offing/.github/workflows/release-attest.yml` as the signer, the exact release tag under `refs/tags/` as the ref, and the downloaded tarball or binary as the subject. The release bundles its signed statement and subject digests alongside the signature. Keep the SLSA provenance checks when verifying the build itself.
+For an Offing release, use `velella-sh/offing/.github/workflows/release-attest.yml` as the signer, the exact release tag under `refs/tags/` as the ref, and the downloaded tarball or binary as the subject. The standalone binaries are larger than Cosign's 128 MiB default, so set `COSIGN_MAX_ATTACHMENT_SIZE=512MiB` before verifying one. The release bundles its signed statement and subject digests alongside the signature. Keep the SLSA provenance checks when verifying the build itself.
 
 After authenticating the bundle, re-evaluate the recorded deadlines offline. Positive values count days until the deadline, zero is the deadline day, and negative values count days since it. Observations without data remain unknown.
 
