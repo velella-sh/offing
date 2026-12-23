@@ -41,9 +41,8 @@ await build({
   external: ["@velella/ebb", "@velella/ebb/*"],
   plugins: [keepInPlace],
   define: { OFFING_DETECTOR_CODE: JSON.stringify(hashes) },
-  // Keeps the published package within its size budget; identifiers stay readable in stack traces.
-  minifyWhitespace: true,
-  minifySyntax: true,
+  // Keeps the release tarball, which adds release-manifest.json, within its size budget.
+  minify: true,
   // `yaml` is CommonJS and requires Node built-ins.
   banner: {
     js: `/*\n${notices.join("\n")}*/\nimport { createRequire } from "node:module";\nconst require = createRequire(import.meta.url);`,
