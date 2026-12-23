@@ -190,6 +190,15 @@ test("fix --actions --pr and fleet --actions --pr publish from a github.com orig
     GIT_CONFIG_GLOBAL: join(roots.at(-1) ?? "", "gitconfig"),
   };
   await writeFile(env.GIT_CONFIG_GLOBAL, `[url "${server}/"]\n\tinsteadOf = https://github.com/\n`);
+  // Without a token, and with no `gh` to ask for one, nothing is attempted.
+  const anonymous = await runCli(["fix", root, "--actions", "--pr"], {
+    env: { GITHUB_TOKEN: "", GH_TOKEN: "", PATH: "" },
+  });
+  assert.match(anonymous.stderr, /GITHUB_TOKEN/);
+  await writeFile(join(root, "draft.txt"), "local work\n");
+  const dirty = await runCli(["fix", root, "--actions", "--pr"], { env });
+  assert.match(dirty.stderr, /local changes/);
+  await rm(join(root, "draft.txt"));
   const single = await runCli(["fix", root, "--actions", "--pr"], { env });
   assert.equal(single.code, 0, single.stderr);
   assert.match(single.stdout, /o\/r: opened/);
