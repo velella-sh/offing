@@ -107,7 +107,7 @@
     "!skills/**/evals"
   ],
   "scripts": {
-    "build": "node tools/generate-commands-index.ts && node tools/generate-codemod-registry.ts && tsc -b tsconfig.json && node -e \"const fs=require('fs');fs.cpSync('src/usage/queries','dist/src/usage/queries',{recursive:true});fs.cpSync('src/usage/vendor','dist/src/usage/vendor',{recursive:true})\" && node tools/copy-public-declarations.ts",
+    "build": "node tools/generate-commands-index.ts && node tools/generate-codemod-registry.ts && tsc -b tsconfig.json && node -e \"const fs=require('fs');fs.cpSync('src/usage/queries','dist/src/usage/queries',{recursive:true});fs.cpSync('src/usage/vendor','dist/src/usage/vendor',{recursive:true})\" && node tools/copy-public-declarations.ts && node dist/tools/bundle-hook.js",
     "build:forecast-island": "npm run build --silent && node dist/tools/build-forecast-island.js",
     "prebuild:action": "npm run build --silent",
     "build:action": "node tools/build-action.ts dist/action && node tools/copy-ebb-data.ts dist/action",

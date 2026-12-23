@@ -69,8 +69,14 @@ export interface DetectorResult {
   unclassified: UnclassifiedReference[];
 }
 
+/** Defined only in the bundled edit hook; see `tools/bundle-hook.ts`. */
+declare const OFFING_DETECTOR_CODE: Readonly<Record<string, string>> | undefined;
+
 /** The hash of a detector's code, so a code change invalidates its cached results. */
 export function detectorCode(detector: Detector): string {
+  // The bundled hook prints these functions differently, so its build supplies the hashes of the modules `scan` runs.
+  const built = typeof OFFING_DETECTOR_CODE === "undefined" ? undefined : OFFING_DETECTOR_CODE[detector.id];
+  if (built !== undefined) return built;
   return computeFileHash(detector.scan.toString() + (detector.analyze ? detector.analyze.toString() : ""));
 }
 
