@@ -12,7 +12,8 @@ import { checkDependency } from "../check-dependency.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { collectLockData } from "../detectors/npm/lockfiles/index.js";
 import { collectAlignments } from "../drift/command.js";
-import { analyzeDrift, driftCollectors } from "../drift/index.js";
+import { analyzeDrift, driftCollectors, type DriftCollector } from "../drift/index.js";
+import { isUpgradeRuntime, moveRuntimePins } from "../fix/runtime-upgrade.js";
 import {
   lockfileName,
   managers,
@@ -52,6 +53,7 @@ export const UPGRADE_VERSION = /^v?\d[0-9a-z.+-]{0,63}$/i;
 
 const RUNTIME_ALIASES: Readonly<Record<string, string>> = { node: "nodejs", golang: "go" };
 const DEPENDENCY_SECTIONS = ["dependencies", "devDependencies", "optionalDependencies"];
+const DOTTED = /^\d+(?:\.\d+){0,2}$/;
 const SIMPLE_RANGE = /^(\^|~|>=)?v?\d+(?:\.\d+){0,2}(?:-[0-9a-z.-]+)?$/i;
 const DOCKERFILE = /^(?:Dockerfile|Containerfile)(?:\.[\w.-]+)?$|\.(?:Dockerfile|Containerfile)$/;
 const YAML_WITH_IMAGES =
@@ -67,25 +69,39 @@ function invalid(message: string): never {
   throw new OffingError("invalid-argument", message);
 }
 
-async function planRuntime(root: string, runtime: string, version: string): Promise<Planned | undefined> {
-  const collectors = driftCollectors.filter((collector) => collector.runtime === runtime);
-  if (collectors.length === 0) return undefined;
-  const release = version.replace(/^v/i, "");
-  const { files, refused } = await collectAlignments(root, await analyzeDrift(root, collectors), release);
+/** Node.js, Python and Go move the way `fix --runtime` moves them, but to the version the user named. */
+async function moveLtsRuntime(root: string, collector: DriftCollector, release: string) {
+  if (!DOTTED.test(release)) invalid(`Give ${collector.runtime} a release such as 24, 3.13 or 1.25.`);
+  const refusals: string[] = [];
+  const changes = await moveRuntimePins(root, await collector.collect(root), release, (pin, reason) =>
+    refusals.push(`${pin.path}:${pin.line} (${pin.source} ${pin.raw}) was not rewritten: ${reason}`),
+  );
+  return { changes, refusals };
+}
+
+/** The other runtimes move with the aligners `drift --align` prints. */
+async function alignRuntime(root: string, collector: DriftCollector, release: string) {
+  const { files, refused } = await collectAlignments(root, await analyzeDrift(root, [collector]), release);
   const changes: FileChange[] = [];
   for (const [path, file] of files) {
     const before = await readFile(join(root, path), "utf8");
     const after = file.lines.join("\n") + (before.endsWith("\n") ? "\n" : "");
     if (after !== before) changes.push({ path, before, after });
   }
-  // A floor the target already satisfies needs no edit; analyzeDrift only names it here because align declines it.
+  // A floor the target already satisfies needs no edit.
+  const above = (floor?: string) => semver.gt(semver.coerce(floor) ?? "0.0.0", semver.coerce(release) ?? "0.0.0");
   const refusals = refused
-    .filter(
-      (pin) =>
-        pin.kind === "pin" || semver.gt(semver.coerce(pin.release) ?? "0.0.0", semver.coerce(release) ?? "0.0.0"),
-    )
+    .filter((pin) => pin.kind === "pin" || above(pin.release))
     .map((pin) => `${pin.path}:${pin.line} (${pin.source} ${pin.raw}) was not rewritten; change it by hand.`);
-  return { purl: `pkg:generic/${runtime}`, changes, refusals };
+  return { changes, refusals };
+}
+
+async function planRuntime(root: string, runtime: string, version: string): Promise<Planned | undefined> {
+  const collector = driftCollectors.find((candidate) => candidate.runtime === runtime);
+  if (!collector) return undefined;
+  const release = version.replace(/^v/i, "");
+  const move = isUpgradeRuntime(runtime === "nodejs" ? "node" : runtime) ? moveLtsRuntime : alignRuntime;
+  return { purl: `pkg:generic/${runtime}`, ...(await move(root, collector, release)) };
 }
 
 async function readManifest(root: string): Promise<string | undefined> {

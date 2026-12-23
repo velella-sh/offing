@@ -231,6 +231,18 @@ export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, 
       reason,
     });
   };
+  const moved = await moveRuntimePins(root, pins, target, refuse);
+  const patches = moved.map(({ path, before, after }) => ({ fixer: FIXER, path, diff: fileDiff(path, before, after) }));
+  return { runtime, target, note, patches, refusals };
+}
+
+/** Moves the pins one collector read to `target`, and returns each changed file. Writes nothing. */
+export async function moveRuntimePins(
+  root: string,
+  pins: readonly RuntimePin[],
+  target: string,
+  refuse: (pin: RuntimePin, reason: string) => void,
+): Promise<{ path: string; before: string; after: string }[]> {
   for (const pin of pins) {
     // A `go-version-file` input and an `ARG`-fed `FROM` defer to a value this plan already covers.
     if (pin.release !== undefined || pin.source.endsWith("go-version-file")) continue;
@@ -239,12 +251,12 @@ export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, 
     refuse(pin, pin.unresolved ?? "The version cannot be read offline.");
   }
 
-  const patches = [];
+  const changes = [];
   for (const path of [...new Set(pins.map((pin) => pin.path))].sort()) {
     const before = await readFile(resolve(root, path), "utf8");
     const own = pins.filter((pin) => pin.path === path);
     const after = rewriteFile(before, own, target, refuse);
-    if (after !== before) patches.push({ fixer: FIXER, path, diff: fileDiff(path, before, after) });
+    if (after !== before) changes.push({ path, before, after });
   }
-  return { runtime, target, note, patches, refusals };
+  return changes;
 }

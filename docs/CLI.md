@@ -256,7 +256,7 @@ offing upgrade <name> <version> [path] [--dry-run | --pr]
 
 Moves one target to the version you name. `<name>` is resolved in this order:
 
-- A runtime id (`nodejs` or `node`, `python`, `go`, `ruby`, and the others `offing drift` reads): every exact pin is rewritten, including `FROM` lines and `setup-*` workflow steps. Give the version the way the pins write it, usually a release line such as `24` or `3.13`. Version floors such as `engines.node: ">=20"` are not rewritten.
+- A runtime id (`nodejs` or `node`, `python`, `go`, `ruby`, and the others `offing drift` reads): its pins move to your version, including `FROM` lines and `setup-*` workflow steps. Give the version the way the pins write it, usually a release line such as `24` or `3.13`. Node.js, Python and Go are rewritten exactly as [`fix --runtime`](FIX_PR.md) rewrites them, so `engines.node` moves too; for the others, version floors are left alone.
 - A direct dependency in the root `package.json`: the declared range keeps its `^`, `~` or `>=`, and the root lockfile is refreshed by npm, pnpm or Yarn in a temporary copy with lifecycle scripts off. This step uses the network. Workspaces are not supported.
 - An image named by a Dockerfile `FROM` line or an `image:` line in a workflow, Compose or GitLab CI file: the tag is replaced and a variant such as `-alpine` is kept.
 
