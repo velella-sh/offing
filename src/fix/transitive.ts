@@ -16,7 +16,7 @@ import type { Finding, ScanResult } from "../domain.js";
 import { list, object } from "../upgrade/lock-graph.js";
 import { diffFor } from "./codemods/shared/edits.js";
 import { readRepositoryFile } from "./codemods/shared/source.js";
-import type { FilePatch, Refuse } from "./types.js";
+import type { FilePatch, FixPlan, Refuse } from "./types.js";
 
 /** Runs one package-manager command in `cwd` and returns its stdout. */
 export type PackageManagerRun = (command: string, args: string[], cwd: string) => Promise<string>;
@@ -310,4 +310,25 @@ export async function planTransitiveOverrides(
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }
+}
+
+const FIXER = "npm-transitive-override";
+
+/** Appends the overrides to the plan, unless another fixer already edits a file they would rewrite. */
+export async function addTransitiveOverrides(result: ScanResult, plan: FixPlan, run?: PackageManagerRun) {
+  const refuse: Refuse = (finding, reason) =>
+    plan.refusals.push({
+      fixer: FIXER,
+      findingId: finding.id,
+      ruleId: finding.ruleId,
+      path: finding.location.path,
+      ...(finding.location.line === undefined ? {} : { line: finding.location.line }),
+      reason,
+    });
+  const patches = await planTransitiveOverrides(result, refuse, run);
+  if (patches.some(({ path }) => plan.patches.some((patch) => patch.path === path))) {
+    process.stderr.write("warning: apply the other package fixes first, then run --lockfile again.\n");
+    return;
+  }
+  plan.patches.push(...patches.map((patch) => ({ ...patch, fixer: FIXER })));
 }

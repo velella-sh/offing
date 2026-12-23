@@ -8,19 +8,18 @@ import { scanRepository } from "../engine/index.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
 import { applyOnBranch } from "../fix/git.js";
 import { planFixReport, renderPatches } from "../fix/index.js";
-import { planTransitiveOverrides } from "../fix/transitive.js";
+import { addTransitiveOverrides } from "../fix/transitive.js";
 import { githubFleetToken } from "../fleet/remote.js";
 import { OffingError } from "../offing-error.js";
 import { renderVerification, verifyFix } from "../fix/verify.js";
 import { afterGates, preScanPhase, repositoryPhase } from "./runtime.js";
 import type { ScanResult } from "../domain.js";
-import type { FilePatch, FixPlan, Refuse } from "../fix/types.js";
+import type { FilePatch, FixPlan } from "../fix/types.js";
 import type { CliCommand, CommandContext } from "./types.js";
 import { buildReceipt } from "../receipt.js";
 import { buildVerifyResult, identifyScan } from "../verify-result.js";
 
 const execute = promisify(execFile);
-const TRANSITIVE_FIXER = "npm-transitive-override";
 const FIX_FLAGS = new Set([
   "--dry-run",
   "--branch",
@@ -78,25 +77,6 @@ function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]):
   if (!args.includes("--actions") && !args.includes("--lockfile")) return;
   for (const { path, line, reason } of refusals)
     process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
-}
-
-/** Appends the transitive overrides, unless another fixer already edits a file they would rewrite. */
-async function addTransitiveOverrides(scanned: ScanResult, plan: FixPlan): Promise<void> {
-  const refuse: Refuse = (finding, reason) =>
-    plan.refusals.push({
-      fixer: TRANSITIVE_FIXER,
-      findingId: finding.id,
-      ruleId: finding.ruleId,
-      path: finding.location.path,
-      ...(finding.location.line === undefined ? {} : { line: finding.location.line }),
-      reason,
-    });
-  const patches = await planTransitiveOverrides(scanned, refuse);
-  if (patches.some(({ path }) => plan.patches.some((patch) => patch.path === path))) {
-    process.stderr.write("warning: apply the other package fixes first, then run --lockfile again.\n");
-    return;
-  }
-  plan.patches.push(...patches.map((patch) => ({ ...patch, fixer: TRANSITIVE_FIXER })));
 }
 
 async function fixOnBranch(run: FixRun): Promise<number> {

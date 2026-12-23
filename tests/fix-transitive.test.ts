@@ -6,7 +6,9 @@ import { test } from "node:test";
 
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
-import { planTransitiveOverrides, type PackageManagerRun } from "../src/fix/transitive.js";
+import { addTransitiveOverrides, planTransitiveOverrides, type PackageManagerRun } from "../src/fix/transitive.js";
+import type { FixPlan } from "../src/fix/types.js";
+import { runCli } from "./cli-runner.js";
 
 const manifest = (extra: object = {}) =>
   `${JSON.stringify({ name: "sample", dependencies: { karma: "5.2.3" }, ...extra }, null, 2)}\n`;
@@ -115,4 +117,47 @@ test("refuses a workspace repository without running anything", async () => {
   const { reasons } = await plan(npmFiles({ workspaces: ["a"] }), run);
   assert.match(reasons[0] ?? "", /Workspaces/);
   assert.deepEqual(commands, []);
+});
+
+async function inRepository<T>(files: Record<string, string>, use: (root: string) => Promise<T>): Promise<T> {
+  const root = await mkdtemp(join(tmpdir(), "offing-transitive-"));
+  try {
+    for (const [name, text] of Object.entries(files)) await writeFile(join(root, name), text);
+    return await use(root);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+test("adds the overrides and their refusals to a fix plan, but not over another fixer's file", async () => {
+  const run = packageManager("package-lock.json", "^2.3.0", "2.5.1", []);
+  await inRepository(npmFiles(), async (root) => {
+    const scan = await scanRepository(root, builtInDetectors, { noCache: true });
+    const added: FixPlan = { patches: [], refusals: [] };
+    await addTransitiveOverrides(scan, added, run);
+    assert.deepEqual(
+      added.patches.map(({ path, fixer }) => [path, fixer]),
+      [
+        ["package.json", "npm-transitive-override"],
+        ["package-lock.json", "npm-transitive-override"],
+      ],
+    );
+    const busy: FixPlan = { patches: [{ path: "package.json", diff: "", fixer: "other" }], refusals: [] };
+    await addTransitiveOverrides(scan, busy, run);
+    assert.equal(busy.patches.length, 1);
+  });
+  await inRepository(npmFiles({ workspaces: ["a"] }), async (root) => {
+    const scan = await scanRepository(root, builtInDetectors, { noCache: true });
+    const plan: FixPlan = { patches: [], refusals: [] };
+    await addTransitiveOverrides(scan, plan, run);
+    assert.equal(plan.refusals[0]?.fixer, "npm-transitive-override");
+  });
+});
+
+test("fix --lockfile prints why a transitive package was left alone", async () => {
+  await inRepository(npmFiles({ workspaces: ["a"] }), async (root) => {
+    const { code, stderr } = await runCli(["fix", root, "--lockfile"]);
+    assert.equal(code, 0, stderr);
+    assert.match(stderr, /Workspaces are not supported yet/);
+  });
 });
