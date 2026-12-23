@@ -67,7 +67,23 @@ export async function isCheckoutUsable(directory: string, strategy: FetchStrateg
 /** One network step of a fetch: a hard time limit per attempt, retried, naming the repository when it gives up. */
 function networked<T>(entry: FetchEntry, operation: (signal: AbortSignal) => Promise<T>): Promise<T> {
   const timeoutMs = resolveFetchTimeoutMs();
-  return withRetries(entry.repository, () => withTimeout(timeoutMs, operation));
+  return withRetries(entry.repository, () => withTimeout(timeoutMs, operation)).catch((error: unknown) => {
+    throw explainMissingRepository(entry, error);
+  });
+}
+
+/**
+ * GitHub asks for credentials when a public repository was deleted or made private. git says so only on a later
+ * line, which the run summary drops, so say it on the first.
+ */
+export function explainMissingRepository(entry: FetchEntry, error: unknown): unknown {
+  if (!(error instanceof Error) || !/Repository not found|could not read Username/.test(error.message)) return error;
+  return new Error(
+    `${entry.repository}: repository not found on GitHub (deleted or private); replace its corpus entry`,
+    {
+      cause: error,
+    },
+  );
 }
 
 /** git aborts a transfer slower than 1 KB/s for 30 s, so a stalled connection fails the attempt. */

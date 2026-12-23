@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { promisify } from "node:util";
 
 import {
+  explainMissingRepository,
   FETCH_MARKER,
   isCheckoutUsable,
   resolveFetchStrategy,
@@ -104,4 +105,12 @@ test("the fetch strategy defaults to sparse and rejects unknown values", () => {
   assert.equal(resolveFetchStrategy({}), "sparse");
   assert.equal(resolveFetchStrategy({ OFFING_CORPUS_FETCH: "shallow" }), "shallow");
   assert.throws(() => resolveFetchStrategy({ OFFING_CORPUS_FETCH: "tarball" }), /use sparse or shallow/);
+});
+
+test("a deleted or private repository is named as such; other fetch failures are unchanged", () => {
+  const entry = { repository: "owner/gone", commit: "0".repeat(40) };
+  const gone = new Error("Command failed: git fetch\nfatal: could not read Username for 'https://github.com'");
+  assert.match(String(explainMissingRepository(entry, gone)), /owner\/gone: repository not found on GitHub/);
+  const stalled = new Error("timed out after 120 s");
+  assert.equal(explainMissingRepository(entry, stalled), stalled);
 });
