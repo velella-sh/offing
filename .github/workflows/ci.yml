@@ -148,7 +148,7 @@ jobs:
     # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the two
     # required coverage-record shards already run the full Node 24 suite. The remaining check
     # shards select affected tests on pull requests and run the entire suite on the merge queue
-    # and main.
+    # and main. Node 22 is left out of ordinary pull requests to save runner minutes.
     name: check (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }})
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
@@ -156,7 +156,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node: [24, 22]
+        node: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[24]' || '[24,22]') }}"
         shard: [0, 1, 2]
         pr_coverage: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}"
         exclude:

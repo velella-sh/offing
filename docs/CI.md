@@ -72,7 +72,8 @@ Do not raise it to make a single change pass.
 **Always (code changes).**
 
 - Classify docs-only vs code ([`ci.yml`](../.github/workflows/ci.yml) `changes` job).
-- `npm run check` on Ubuntu with Node 24 and Node 22.
+- `npm run check` on Ubuntu with Node 24. Node 22 runs on the merge queue, `main`, and release pull
+  requests only.
 - Run only the test files a change can reach, from an import map
   ([`tools/run-tests-selection.ts`](../tools/run-tests-selection.ts)). Shared paths, configuration,
   fixtures, the registry, and the map's own code run everything.

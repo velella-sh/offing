@@ -164,7 +164,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   // Only ordinary PRs use the two required Node 24 coverage shards in place of secondary check jobs.
   assert.deepEqual(workflow.jobs.check.strategy?.matrix, {
     os: ["ubuntu-latest"],
-    node: [24, 22],
+    node: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[24]' || '[24,22]') }}",
     shard: [0, 1, 2],
     pr_coverage:
       "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}",
