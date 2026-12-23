@@ -173,6 +173,24 @@
         "url": "https://pypi.org/project/rsa/",
         "note": "At 603846b4d562a2c267f1b1c632b94bb14e9bb112, requirements.txt:93 reads \"rsa==4.0\". Ebb 0.2.2: rsa is archived on PyPI."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/django.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/django.yml:15 at this commit: `image: postgres:16`; the image tag is inside the release range container.postgres.eol-16 covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/production_deploy.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/production_deploy.yml:10 at this commit: `image: postgres:16`; the image tag is inside the release range container.postgres.eol-16 covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }

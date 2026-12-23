@@ -216,6 +216,24 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 2366d92156c0cf94c31453593368077f13c183b7, .github/workflows/main.yaml:228 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".github/workflows/main.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yaml:27 at this commit: `container: golang:1.23-alpine3.20`; the image tag is inside the release range container.golang.eol-1.25-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".github/workflows/main.yaml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yaml:42 at this commit: `container: golang:1.23-alpine3.20`; the image tag is inside the release range container.golang.eol-1.25-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }

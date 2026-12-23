@@ -93,6 +93,33 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/kustomize-pluto.yaml:66 at this commit: `- uses: actions/checkout@v3`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.alpine.eol-3.20-and-older",
+      "path": "argocd/base/repo-server.kustomize.patch.yaml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read argocd/base/repo-server.kustomize.patch.yaml:42 at this commit: `image: alpine:3.8`; the image tag is inside the release range container.alpine.eol-3.20-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": "statefulset.yaml",
+      "line": 156,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read statefulset.yaml:156 at this commit: `image: postgres:9.6`; the image tag is inside the release range container.postgres.eol-13-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.traefik.eol-3.6-and-older",
+      "path": "traefik/base/old.yaml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read traefik/base/old.yaml:55 at this commit: `- image: traefik:1.7.13`; the image tag is inside the release range container.traefik.eol-3.6-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }

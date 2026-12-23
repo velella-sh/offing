@@ -605,6 +605,24 @@
         "url": "https://www.npmjs.com/package/rimraf",
         "note": "At 879c568a2ce55b0462651fa580de7f65faae026c, package.json:370 reads \"\\\"rimraf\\\": \\\"^2.5.4\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-14-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 106,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:106 at this commit: `image: postgres:14.2`; the image tag is inside the release range container.postgres.eol-14-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-6.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 120,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:120 at this commit: `image: redis:5.0`; the image tag is inside the release range container.redis.eol-6.0-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }

@@ -84,6 +84,15 @@
         "kind": "maintainer-review",
         "note": "Read podsecurity/podsecurity-restricted.yaml:4 at this commit: `apiVersion: policy/v1beta1`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": "deployment/deployment-mysql.yaml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read deployment/deployment-mysql.yaml:56 at this commit: `- image: mysql:5.6`; the image tag is inside the release range container.mysql.eol-8.0-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }

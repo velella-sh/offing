@@ -201,6 +201,24 @@
         "kind": "maintainer-review",
         "note": "Read _archived/storage/mysql-galera/image/Dockerfile:23 at this commit: `ENV TERM linux`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "_archived/nodesjs-mongodb/web-controller-demo.yaml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read _archived/nodesjs-mongodb/web-controller-demo.yaml:17 at this commit: `- image: node:0.10.40`; the image tag is inside the release range container.node.eol-21-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-7.2",
+      "path": "web/guestbook-go/redis-master-controller.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read web/guestbook-go/redis-master-controller.yaml:22 at this commit: `image: redis:7.2`; the image tag is inside the release range container.redis.eol-7.2 covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
+      }
     }
   ]
 }
