@@ -7,6 +7,7 @@ import { startRun, type AutopilotRun } from "./autopilot/state.js";
 import { withAutopilotWorktree } from "./autopilot/worktree.js";
 import { git } from "./fix/git.js";
 import { autopilotEvidence, writeAutopilotArtifact } from "./github-action/autopilot-evidence.js";
+import { recordAutopilotOutcome } from "./github-action/autopilot-tracking.js";
 import {
   autopilotWorkspace,
   recordingFile,
@@ -89,15 +90,38 @@ async function publishWave(
     await summary(env, "- Red wave skipped. Set autopilot-open-red to true to publish a draft.");
     return;
   }
-  const runUrl =
-    env.GITHUB_SERVER_URL && env.GITHUB_RUN_ID
-      ? `\n[Workflow proof and test logs](${env.GITHUB_SERVER_URL}/${target.repository}/actions/runs/${env.GITHUB_RUN_ID}#artifacts)\n`
-      : "";
+  const url = runUrl(env, target.repository);
+  const verify = `\nVerify from outside: download the run artifact, check out \`${head}\` and run \`offing verify offing-proof.json --repo .\`.\n`;
+  const link = url ? `\n[Workflow proof and test logs](${url}#artifacts)\n` : "";
   const details = draft ? `\nStopped — ${run.stopReason ?? "verification incomplete"}.\n` : "";
   await reportPublication(
     env,
-    await reconcileAutopilotPullRequest(target, { head, draft, body: proof.body + details + runUrl }),
+    await reconcileAutopilotPullRequest(target, { head, draft, body: proof.body + details + link + verify }),
   );
+}
+
+function runUrl(env: NodeJS.ProcessEnv, repository: string): string | undefined {
+  return env.GITHUB_SERVER_URL && env.GITHUB_RUN_ID
+    ? `${env.GITHUB_SERVER_URL}/${repository}/actions/runs/${env.GITHUB_RUN_ID}`
+    : undefined;
+}
+
+/** A tracking issue that cannot be written warns and leaves the run's own result in place. */
+async function trackOutcome(
+  env: NodeJS.ProcessEnv,
+  target: Omit<PublicationTarget, "base">,
+  run: AutopilotRun,
+  report: string,
+) {
+  const url = runUrl(env, target.repository);
+  const stopped = run.state === "done" ? undefined : report + (url ? `\n\n[Workflow run](${url})` : "");
+  try {
+    const number = await recordAutopilotOutcome(target, target.wave, stopped);
+    if (number !== undefined)
+      await summary(env, `- Tracking issue — ${stopped === undefined ? "closed" : "recorded"} #${number}`);
+  } catch {
+    console.log("::warning title=Offing Autopilot tracking issue::The job needs the issues: write permission.");
+  }
 }
 
 async function reportPublication(
@@ -171,7 +195,9 @@ export async function runActionAutopilot(
       runTests,
     );
   });
-  await summary(env, reportBudget(run, budget));
+  const report = reportBudget(run, budget);
+  await summary(env, report);
+  if (target) await trackOutcome(env, target, run, report);
   await publishRun(env, target, run, location, evidence);
   requireVerifiedRun(run, location.branch);
   return true;

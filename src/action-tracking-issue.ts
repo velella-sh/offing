@@ -305,7 +305,7 @@ export function trackingIssueEventAllowed(eventName: string | undefined): boolea
   return eventName === undefined || eventName === "schedule" || eventName === "workflow_dispatch";
 }
 
-async function githubRequest(
+export async function githubRequest(
   target: TrackingIssueTarget,
   method: string,
   path: string,

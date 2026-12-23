@@ -14,6 +14,7 @@ import { createReplayDriver } from "../src/agent-drivers/replay.js";
 import { verifyProof } from "../src/proof/check.js";
 import { checkedProof } from "../src/proof/document.js";
 import { runApprovedTest, type TestLogFilter } from "../src/test-runners/run.js";
+import { runCli } from "./cli-runner.js";
 
 const exec = promisify(execFile);
 const installed = process.env.OFFING_AUTOPILOT_ACTION_BUNDLE;
@@ -109,6 +110,7 @@ async function mockGitHub(t: TestContext) {
     head: { ref: branch, repo: { full_name: repository } },
   };
   let pull: Pull | undefined;
+  let issue: { number: number; state: string; body: string; user: { login: string } } | undefined;
   const handle = async (req: IncomingMessage) => {
     assert.equal(req.headers.authorization, `Bearer ${apiToken}`);
     const endpoint = new URL(req.url ?? "", "http://127.0.0.1");
@@ -125,6 +127,16 @@ async function mockGitHub(t: TestContext) {
       assert.equal(payload.base, "main");
       pull = { state: "open", draft: payload.draft ?? false, body: payload.body ?? "", title: payload.title ?? "" };
       return { ...pull, ...references };
+    }
+    if (request === `GET /repos/${repository}/issues`) return issue ? [issue] : [];
+    if (request === `POST /repos/${repository}/issues`) {
+      assert.equal(issue, undefined, "re-runs must not create another tracking issue");
+      issue = { number: 2, state: "open", body: (await body(req)).body ?? "", user: references.user };
+      return issue;
+    }
+    if (request === `PATCH /repos/${repository}/issues/2`) {
+      assert.ok(issue);
+      return Object.assign(issue, await body(req));
     }
     assert.ok(pull);
     if (request === `PATCH /repos/${repository}/pulls/1`) {
@@ -159,7 +171,7 @@ async function mockGitHub(t: TestContext) {
   });
   const address = server.address();
   assert.ok(address && typeof address === "object");
-  return { api: `http://127.0.0.1:${address.port}`, calls, pull: () => pull };
+  return { api: `http://127.0.0.1:${address.port}`, calls, pull: () => pull, issue: () => issue };
 }
 
 async function cleanAction(folder: string) {
@@ -327,6 +339,7 @@ async function checkProof(output: Awaited<ReturnType<Awaited<ReturnType<typeof f
   const path = join(directory, "offing-proof.json");
   const raw = await readFile(path, "utf8");
   await verifyProof(path, root);
+  assert.match((await runCli(["verify", path, "--repo", root])).stdout, /Proof verified/u);
   const proof = await checkedProof(JSON.parse(raw));
   for (const name of await readdir(directory)) {
     assert.doesNotMatch(await readFile(join(directory, name), "utf8"), /fixture-(private-stdout|api-token)/u);
@@ -378,6 +391,8 @@ test("acc-autopilot-action skips red by default, publishes a draft on opt-in and
   assert.match(skipped.summary, /Red wave skipped/u);
   assert.equal(skipped.get("autopilot-pr-urls"), "[]");
   assert.equal(project.mock.pull(), undefined);
+  assert.equal(project.mock.issue()?.state, "open");
+  assert.match(project.mock.issue()?.body ?? "", /recording-exhausted[\s\S]*Budget used[\s\S]*gh workflow disable/u);
   const draft = await project.run("red", { "INPUT_AUTOPILOT-OPEN-RED": "true" }, /recording-exhausted/u);
   assert.equal(project.mock.pull()?.draft, true);
   assert.equal(draft.get("autopilot-pr-urls"), JSON.stringify([url]));
@@ -386,6 +401,7 @@ test("acc-autopilot-action skips red by default, publishes a draft on opt-in and
   assert.match(project.mock.pull()?.body ?? "", /fixture is still red/u);
   await project.run();
   assert.equal(project.mock.pull()?.draft, false);
+  assert.equal(project.mock.issue()?.state, "closed");
   await project.run("red", { "INPUT_AUTOPILOT-OPEN-RED": "true" }, /recording-exhausted/u);
   assert.equal(project.mock.pull()?.draft, true);
 });

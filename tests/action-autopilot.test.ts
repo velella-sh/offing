@@ -242,7 +242,7 @@ test("the Autopilot template, composite inputs, and v1 contract agree", async ()
   assert.ok(spec.includes("| `autopilot-pr-urls` |"));
   assert.deepEqual(template.on, { workflow_dispatch: null });
   assert.deepEqual(template.permissions, { contents: "read" });
-  assert.deepEqual(template.jobs.migrate.permissions, { contents: "write", "pull-requests": "write" });
+  assert.deepEqual(template.jobs.migrate.permissions, { contents: "write", issues: "write", "pull-requests": "write" });
   assert.equal(
     template.jobs.migrate.if,
     "github.event.repository.fork == false && github.ref_name == github.event.repository.default_branch",

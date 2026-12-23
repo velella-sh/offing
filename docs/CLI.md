@@ -611,7 +611,10 @@ The command exits `1` when any check fails.
 
 ```bash
 offing verify [path]
+offing verify <offing-proof.json> [--repo <path>]
 ```
+
+Given a proof file from an [Autopilot pull request](AUTOPILOT_ACTION.md#review-a-wave), `verify` checks it against local Git and log evidence, the same as `offing proof verify`.
 
 Checks the installed Offing release against the release manifest the package ships (`dist/src/release-manifest.json`), then says plainly what it could not check. `path` is a package root, for checking an unpacked copy; it defaults to the package that is running.
 

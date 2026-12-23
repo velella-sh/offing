@@ -20,7 +20,7 @@ Dispatch requires the GitHub Action tag `velella-sh/offing@v1` to be available.
 Use a project whose approved tests can run in the pinned offline Docker environment.
 [Review runner detection and offline dependencies](TEST_RUNNERS.md).
 
-The template gives only the migration job `contents: write` and `pull-requests: write`. The repository must also
+The template gives only the migration job `contents: write`, `issues: write` and `pull-requests: write`. The repository must also
 allow GitHub Actions to open pull requests. Use the job's GitHub Actions token so future runs can recognize its
 pull requests. Install the pinned Claude CLI shown in the template. Set the GitHub
 secret named in `agent-key-secret` and map that one secret into the Action step as
@@ -44,6 +44,19 @@ the verification verdict and the proof artifact. Leave `autopilot-open-red` at i
 `false` so stopped migrations stay out of pull requests. The run can still provide reviewable
 proof and logs for a stopped wave with edits.
 
+## When a wave does not turn green
+
+A run that ends without green tests, for example because a budget limit was reached, opens no pull request unless
+`autopilot-open-red` is `true`. It records the stop reason, test status, budget used and run limit in one issue per
+wave, titled `Offing Autopilot: wave <wave> did not turn green`. Later stopped runs update that issue, and a green run
+closes it. Without `issues: write` the run logs a warning instead.
+
+To stop the schedule, comment out `schedule:` in the workflow file, or disable the workflow:
+
+```bash
+gh workflow disable offing-autopilot.yml
+```
+
 ## Review a wave
 
 Each wave publishes to `offing/autopilot/<wave>`. When the bot still owns that branch and pull request, the next
@@ -53,11 +66,16 @@ when `autopilot-open-red` is enabled.
 
 Read the result, test claims and budget in the pull request and Job Summary. The body includes the migration proof
 or its SHA-256 and a link to the workflow artifacts. Download the proof and logs from the run, check out the
-recorded head, then run the proof verifier.
+recorded head, then verify the receipt. `offing verify` accepts the proof file and is the same check as
+`offing proof verify`.
 
 ```bash
-offing proof verify ./offing-proof.json --repo ./project
+offing verify ./offing-proof.json --repo ./project
 ```
+
+This checks the commit range, finding counts, changed-path counts and log digests. It does not scan again. To repeat
+the before and after comparison yourself, run `offing scan . --json > before.json` on the base commit, check out the
+head and run `offing receipt . --before before.json --format verify-result`.
 
 The [Action v1 contract](spec/action/v1.md#autopilot) lists the input defaults, outputs and exit behavior.
 

@@ -1,0 +1,1 @@
+- Record why an Autopilot wave did not turn green in a tracking issue, and accept an Autopilot proof file in `offing verify`. Add `issues: write` to an installed Autopilot workflow to get the issue.

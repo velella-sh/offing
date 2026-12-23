@@ -4,6 +4,7 @@ import process from "node:process";
 
 import { installedPackageRoot, ReleaseManifestError } from "../release-manifest.js";
 import { renderReleaseVerification, verifyInstalledRelease } from "../verify-release.js";
+import { command as proof } from "./proof.js";
 import { afterGates } from "./runtime.js";
 import type { CliCommand } from "./types.js";
 
@@ -22,12 +23,14 @@ function unknownFlag(args: readonly string[]): string | undefined {
 
 export const command: CliCommand = {
   name: "verify",
-  flags: ["--data-version"],
+  flags: ["--data-version", "--repo"],
   example: "offing verify",
   usage: [
     "  offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline",
+    "  offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify",
   ],
   run(args, ctx) {
+    if (args.some((arg) => arg === "--repo" || arg.endsWith(".json"))) return proof.run(["verify", ...args], ctx);
     return afterGates("verify", args, ctx, async (state) => {
       const flag = unknownFlag(state.args);
       if (flag !== undefined) return ctx.fail("usage", `verify does not take ${flag}.`, `\n${ctx.help}`);

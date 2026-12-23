@@ -315,6 +315,7 @@ complete -c offing -n '__fish_seen_subcommand_from timelapse' -l svg
 complete -c offing -n '__fish_seen_subcommand_from timelapse' -l json
 complete -c offing -n '__fish_seen_subcommand_from timelapse' -l no-animation
 complete -c offing -n '__fish_seen_subcommand_from verify' -l data-version
+complete -c offing -n '__fish_seen_subcommand_from verify' -l repo
 complete -c offing -n '__fish_seen_subcommand_from wrapped' -l year
 complete -c offing -n '__fish_seen_subcommand_from wrapped' -l svg
 complete -c offing -n '__fish_seen_subcommand_from wrapped' -l json

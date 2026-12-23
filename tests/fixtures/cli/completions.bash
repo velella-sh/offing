@@ -82,7 +82,7 @@ _offing() {
     release-gate) opts="--sbom --attestation --subject --repo --signer-workflow --trusted-root --within-days --support-until --today --no-data --json --format" ;;
     rollback-readiness) opts="--candidate --within-days --support-until --today --no-data --json --format" ;;
     timelapse) opts="--from --to --svg --json --no-animation" ;;
-    verify) opts="--data-version" ;;
+    verify) opts="--data-version --repo" ;;
     wrapped) opts="--year --svg --json --no-animation" ;;
     *) opts="" ;;
   esac
