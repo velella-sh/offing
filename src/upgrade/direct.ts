@@ -13,6 +13,7 @@ import { parseImageReference } from "../detectors/container/parse-image.js";
 import { collectLockData } from "../detectors/npm/lockfiles/index.js";
 import { collectAlignments } from "../drift/command.js";
 import { analyzeDrift, driftCollectors, type DriftCollector } from "../drift/index.js";
+import { keepVariant, published } from "../fix/dockerfile.js";
 import { isUpgradeRuntime, moveRuntimePins } from "../fix/runtime-upgrade.js";
 import {
   lockfileName,
@@ -45,6 +46,7 @@ interface Planned {
   purl: string;
   changes: FileChange[];
   refusals: string[];
+  warnings?: string[];
 }
 
 /** Names and versions reach package.json, branch names and Markdown, so both are held to a narrow alphabet. */
@@ -216,22 +218,36 @@ function sameImage(value: string, name: string): boolean {
   return [full, reference.repository, reference.repository.replace(/^library\//, "")].includes(name);
 }
 
+/**
+ * The tag for `version` with the line's variant. When Ebb lists `version` for an official image but not with that
+ * variant, such as `python:3.13-slim-buster`, the variant moves forward as `offing fix` moves it.
+ */
+function variantTag(reference: { registry: string; repository: string }, version: string, variant: string) {
+  const tag = `${version}${variant}`;
+  const { registry, repository } = reference;
+  if (registry !== "docker.io" || !variant || !published(repository, version) || published(repository, tag))
+    return { tag };
+  return keepVariant(repository, version, variant);
+}
+
 /** One `FROM` or `image:` line with the target's tag replaced, keeping a variant suffix such as `-alpine`. */
 function retag(
   line: string,
   pattern: RegExp,
   name: string,
   version: string,
-): { line: string } | "declined" | undefined {
+): { line: string; change?: string } | { reason: string } | undefined {
   const match = pattern.exec(line);
   const [, prefix = "", value = "", suffix = ""] = match ?? [];
   if (!match || !sameImage(value, name)) return undefined;
   const reference = parseImageReference(value);
   const tag = reference?.tag;
   const variant = tag === undefined ? null : RELEASE_TAG.exec(tag);
-  if (!tag || !variant || reference?.digest !== undefined) return "declined";
-  const next = version.includes("-") ? version : `${version}${variant[1] ?? ""}`;
-  return { line: `${prefix}${value.slice(0, -tag.length)}${next}${suffix}` };
+  if (!reference || !tag || !variant || reference.digest !== undefined)
+    return { reason: `names ${name} without a plain version tag; change it by hand.` };
+  const next = version.includes("-") ? { tag: version } : variantTag(reference, version, variant[1] ?? "");
+  if ("reason" in next) return { reason: `was not rewritten: ${next.reason}` };
+  return { ...next, line: `${prefix}${value.slice(0, -tag.length)}${next.tag}${suffix}` };
 }
 
 async function planImage(root: string, name: string, version: string): Promise<Planned | undefined> {
@@ -240,6 +256,7 @@ async function planImage(root: string, name: string, version: string): Promise<P
   );
   const changes: FileChange[] = [];
   const refusals: string[] = [];
+  const warnings: string[] = [];
   let found = false;
   for (const path of stdout.split("\0").sort()) {
     const pattern = DOCKERFILE.test(basename(path)) ? FROM_LINE : YAML_WITH_IMAGES.test(path) ? IMAGE_LINE : undefined;
@@ -249,15 +266,19 @@ async function planImage(root: string, name: string, version: string): Promise<P
       const next = retag(line.replace(/\r$/, ""), pattern, name, version);
       if (next === undefined) return line;
       found = true;
-      if (next !== "declined") return next.line + (line.endsWith("\r") ? "\r" : "");
-      refusals.push(`${path}:${index + 1} names ${name} without a plain version tag; change it by hand.`);
-      return line;
+      if ("reason" in next) {
+        refusals.push(`${path}:${index + 1} ${next.reason}`);
+        return line;
+      }
+      if (next.change)
+        warnings.push(`${path}:${index + 1} moves the base image from ${next.change}. Build the image before merging.`);
+      return next.line + (line.endsWith("\r") ? "\r" : "");
     });
     const after = lines.join("\n");
     if (after !== before) changes.push({ path, before, after });
   }
   const repository = name.includes("/") ? name : `library/${name}`;
-  return found ? { purl: `pkg:docker/${repository}`, changes, refusals } : undefined;
+  return found ? { purl: `pkg:docker/${repository}`, changes, refusals, warnings } : undefined;
 }
 
 /** A runtime id wins; otherwise the name must be a declared npm package or a used image, but not both. */
@@ -292,8 +313,8 @@ export async function planUpgrade(
 ): Promise<UpgradePlan> {
   if (!UPGRADE_NAME.test(name) || name.includes("..")) invalid("That is not a runtime, image or package name.");
   if (!UPGRADE_VERSION.test(version)) invalid("That is not a version such as 22, 3.13 or 5.0.0.");
-  const { purl, changes, refusals } = await planTarget(root, name, version, run);
-  const warnings = await lifecycleWarnings(purl, version, new Date().toISOString().slice(0, 10));
+  const { purl, changes, refusals, warnings: moved = [] } = await planTarget(root, name, version, run);
+  const warnings = [...moved, ...(await lifecycleWarnings(purl, version, new Date().toISOString().slice(0, 10)))];
   changes.sort((a, b) => a.path.localeCompare(b.path));
   return { name, version, changes, refusals, warnings };
 }

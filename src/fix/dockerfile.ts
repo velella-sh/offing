@@ -143,7 +143,7 @@ function nextRelease(distro: "debian" | "ubuntu", current: ImageReference): Targ
   return { tag: `${release}${slim}`, change: `${distro} ${next.from} to ${next.codename}` };
 }
 
-function published(repository: string, tag: string): boolean {
+export function published(repository: string, tag: string): boolean {
   return baseImageOf(`pkg:docker/${repository}`, tag).status === "known";
 }
 
@@ -151,7 +151,7 @@ function published(repository: string, tag: string): boolean {
  * The newer release with the same variant suffix. When that release does not publish the suffix's codename or Alpine
  * minor, the suffix moves forward to the first one it does publish.
  */
-function keepVariant(repository: string, release: string, suffix: string): Target {
+export function keepVariant(repository: string, release: string, suffix: string): Target {
   if (published(repository, `${release}${suffix}`)) return { tag: `${release}${suffix}` };
   const parts = suffix.slice(1).split("-");
   for (const [index, part] of parts.entries()) {

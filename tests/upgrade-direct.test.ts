@@ -117,6 +117,20 @@ test("an image upgrade rewrites FROM and compose lines and leaves an untagged im
   assert.equal(plan.refusals.length, 1);
 });
 
+test("an image upgrade moves a codename the target release does not publish, or leaves the line", async () => {
+  const { root } = await sample({
+    Dockerfile: "FROM python:3.8-slim-bullseye\n",
+    "old.Dockerfile": "FROM python:3.8-slim-buster\n",
+  });
+  const plan = await planUpgrade(root, "image:python", "3.13");
+  assert.deepEqual(
+    plan.changes.map(({ path, after }) => [path, after]),
+    [["Dockerfile", "FROM python:3.13-slim-bookworm\n"]],
+  );
+  assert.match(plan.warnings.join("\n"), /Dockerfile:1 moves the base image from debian bullseye to bookworm/);
+  assert.match(plan.refusals.join("\n"), /old\.Dockerfile:1 was not rewritten: .*"slim-buster"/);
+});
+
 test("a package upgrade keeps the range operator and refreshes the lockfile outside the repository", async () => {
   const { root } = await sample({
     "package.json": '{\n  "dependencies": {\n    "express": "^4.17.1"\n  }\n}\n',
