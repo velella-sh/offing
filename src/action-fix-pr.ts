@@ -13,6 +13,7 @@ import { record } from "./agent-drivers/result.js";
 import { autopilotCommitter } from "./autopilot/state.js";
 import { builtInDetectors } from "./detectors/index.js";
 import type { ScanResult } from "./domain.js";
+import type { Detector } from "./sdk.js";
 import { scanRepository } from "./engine/index.js";
 import { planFixReport, renderPatches } from "./fix/index.js";
 import type { FilePatch } from "./fix/index.js";
@@ -29,7 +30,7 @@ export const FIX_PR_BRANCH = "offing/fixes";
 export const FIX_PR_TITLE = "Offing: apply deterministic lifecycle fixes";
 
 const BOT_NAME = "github-actions[bot]";
-const BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com";
+export const BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com";
 
 export interface FixPullRequestTarget {
   /** The scanned repository root; the scan result's root is used when this is left out. */
@@ -43,6 +44,10 @@ export interface FixPullRequestTarget {
   baseBranch: string;
   /** The branch the fixes are committed to; defaults to `offing/fixes`. */
   branch?: string;
+  /** The pull request title; defaults to the fix pull request title. */
+  title?: string;
+  /** The detectors that produced the result, so the verification rescans the same way. */
+  detectors?: readonly Detector[];
   /** Add the "Scanned by Offing" line to the pull request body (default true). */
   attribution?: boolean;
   labels?: readonly string[];
@@ -80,7 +85,12 @@ interface PullRequest {
   head?: { ref?: string; repo?: { full_name?: string } };
 }
 
-async function githubRequest(target: GitHubTarget, method: string, path: string, body?: unknown): Promise<unknown> {
+export async function githubRequest(
+  target: GitHubTarget,
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<unknown> {
   const response = await fetch(`${target.apiUrl}${path}`, {
     method,
     headers: {
@@ -142,6 +152,8 @@ async function applyFixesOnBranch(root: string, branch: string, patches: FilePat
     `user.name=${BOT_NAME}`,
     "-c",
     `user.email=${BOT_EMAIL}`,
+    "-c",
+    "commit.gpgsign=false",
     "commit",
     "-q",
     "-m",
@@ -420,7 +432,7 @@ export async function publishFixPullRequest(
   if (!remote.botOwned) return protectBranch(github, existing);
   const before = await identifyScan(result);
   await applyFixesOnBranch(root, branch, plan.patches);
-  const after = await identifyScan(await scanRepository(root, builtInDetectors));
+  const after = await identifyScan(await scanRepository(root, target.detectors ?? builtInDetectors));
   const receipt = buildReceipt(before, after);
   const verification = buildVerifyResult(receipt, before, after);
   const resolved = new Set(receipt.resolved.map(({ id }) => id));
@@ -435,7 +447,9 @@ export async function publishFixPullRequest(
   });
   const artifactPath = target.artifactRoot ? await writeArtifacts(target.artifactRoot, verification, plan) : undefined;
   await pushBranch(root, branch, remote);
-  const done = await upsertFixPullRequest(github, target, branch, body, resolved.size, existing);
+  const done = await upsertFixPullRequest(github, target, branch, body, resolved.size, existing, {
+    title: target.title ?? FIX_PR_TITLE,
+  });
   const labelFailure = await applyLabels(github, done.number, target.labels);
   return {
     ...done,
@@ -479,6 +493,9 @@ function fixPublicationMessage(done: FixPullRequestOutcome): string {
 function fixPublicationFailure(message: string): string {
   if (/protected branch|branch protection|denying non-fast-forward|GH006|GH013/i.test(message)) {
     return "Branch protection rejected the fix branch update. Offing left the pull request alone.";
+  }
+  if (/create or update workflow|workflows? permission/i.test(message)) {
+    return "The token cannot change workflow files. Use a token with the workflows write permission.";
   }
   if (/\b40[13]\b|permission|not authorized|access denied/i.test(message)) {
     return "The token or checkout credentials did not grant the writes needed for the fix pull request.";

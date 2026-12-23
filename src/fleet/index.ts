@@ -85,7 +85,7 @@ interface FleetContext {
   readonly observeScan: FleetOptions["observeScan"];
 }
 
-function matches(name: string, patterns: readonly string[] = []): boolean {
+export function matches(name: string, patterns: readonly string[] = []): boolean {
   const leaf = posix.basename(name);
   return patterns.map(globToRegExp).some((pattern) => pattern.test(name) || pattern.test(leaf));
 }

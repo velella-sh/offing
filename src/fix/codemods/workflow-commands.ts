@@ -120,7 +120,7 @@ async function planFile(
     replacements.push({ start: edit.start, end: edit.end, replacement: edit.text });
     previous = edit.start;
   }
-  return patchFor(path, before, replacements);
+  return patchFor(path, before, replacements, true);
 }
 
 /** Plans literal echo migrations only; repository scripts are never executed. */

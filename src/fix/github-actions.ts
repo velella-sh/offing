@@ -43,7 +43,8 @@ function collectTargets(result: ScanResult, refuse: Refuse | undefined): Map<str
     }
     const edit = actionEdit(finding);
     if (!edit) {
-      refuse?.(finding, "The rule's replacement does not name an action and a major version.");
+      const suggestion = finding.replacement ? ` Suggested replacement: ${finding.replacement}.` : "";
+      refuse?.(finding, `The rule's replacement does not name an action and a major version.${suggestion}`);
       continue;
     }
     entry.lines.set(finding.location.line, edit);
@@ -87,12 +88,7 @@ export const githubActionsUsesFixer = defineCodemod({
         const edit = lines.get(index + 1);
         return edit ? bumpAction(line, edit.action, edit.major) : line;
       });
-      const patch = patchFor(
-        path,
-        before,
-        [...runtimeEdits, ...actionEdits(original, updated)],
-        runtimeEdits.length > 0,
-      );
+      const patch = patchFor(path, before, [...runtimeEdits, ...actionEdits(original, updated)], true);
       if (patch) patches.push(patch);
       for (const finding of findings) {
         const reason = refusalFor(finding, original, updated, lines);

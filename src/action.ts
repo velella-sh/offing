@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { appendFile, readFile, stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import process from "node:process";
 import { dirname, relative, resolve } from "node:path";
 
@@ -13,6 +13,8 @@ import {
 } from "./action-agent-review.js";
 import { runForkReview } from "./action-agent-review-fork.js";
 import { publishActionFixes } from "./action-fix-pr.js";
+import { setOutput, writeSummary } from "./action-io.js";
+import { runActionRescue } from "./action-rescue.js";
 import { runCommentCommands } from "./action-commands.js";
 import {
   highestSeverity,
@@ -107,16 +109,6 @@ function annotationCommand(annotation: GitHubAnnotation): string {
     `title=${commandProperty(annotation.title)}`,
   ].filter((value): value is string => value !== undefined);
   return `::${annotation.level} ${properties.join(",")}::${commandValue(annotation.message)}`;
-}
-
-async function setOutput(name: string, value: string): Promise<void> {
-  const output = process.env.GITHUB_OUTPUT;
-  if (output) await appendFile(output, `${name}=${value}\n`, "utf8");
-}
-
-async function writeSummary(body: string): Promise<void> {
-  const summary = process.env.GITHUB_STEP_SUMMARY;
-  if (summary) await appendFile(summary, body, "utf8");
 }
 
 /** The run page lists the uploaded report artifact, so it is the link the summary uses for the full report. */
@@ -767,6 +759,7 @@ async function main(): Promise<void> {
       return;
     }
     delete env.OFFING_ACTION_AUTOPILOT_KEY;
+    if (await runActionRescue(env, { setOutput, writeSummary })) return;
     const forkMode = env["INPUT_FORK-REVIEW-MODE"] || "off";
     if (forkMode !== "off") {
       const plan = await runForkReview(forkMode, env);

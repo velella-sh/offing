@@ -43,7 +43,7 @@ _offing() {
         rollup) _arguments '--owners' '--json' '--html' '--format' '*:path:_files' ;;
         renovate-preset) _arguments '--data-version' '*:path:_files' ;;
         dependabot-config) _arguments '--data-version' '*:path:_files' ;;
-        fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '*:path:_files' ;;
+        fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '--actions' '--pr' '*:path:_files' ;;
         check) _arguments '--fail-on' '--json' '--format' '--data-version' '*:path:_files' ;;
         check-snippet) _arguments '--path' '--project-file' '--json' '*:path:_files' ;;
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;
@@ -62,7 +62,7 @@ _offing() {
         autopilot) _arguments '--dry-run' '--prepare' '--replay' '--run-replay' '--resume' '--allow-red-baseline' '--test-only' '--container' '--undo' '--wave' '--finding' '--to' '--agent' '*:path:_files' ;;
         campaign-board) _arguments '--out' '*:path:_files' ;;
         campaign) _arguments '--fleet' '--json' '--inputs' '--hosts' '--operations' '--one-batch' '--failed' '*:path:_files' ;;
-        fleet) _arguments '--include' '--exclude' '--topic' '--repos' '--jobs' '--policy' '--gitlab' '--gitlab-url' '--include-forks' '--include-archived' '--json' '--image-lineage' '--html' '--format' '--no-cache' '--fail-on' '--progress' '--forecast-input' '--campaign-input' '--what-if-target' '--as-of' '*:path:_files' ;;
+        fleet) _arguments '--include' '--exclude' '--topic' '--repos' '--jobs' '--policy' '--gitlab' '--gitlab-url' '--include-forks' '--include-archived' '--json' '--image-lineage' '--html' '--format' '--no-cache' '--fail-on' '--progress' '--forecast-input' '--campaign-input' '--what-if-target' '--as-of' '--actions' '--pr' '*:path:_files' ;;
         hook) _arguments '--fail-on' '*:path:_files' ;;
         lineage) _arguments '--json' '--format' '--resolve-digests' '*:path:_files' ;;
         lsp) _arguments  '*:path:_files' ;;

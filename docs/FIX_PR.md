@@ -18,6 +18,17 @@ A later run updates the bot branch only when all its extra commits match the bot
 
 [Offing's dry-run workflow](https://github.com/velella-sh/offing/blob/main/.github/workflows/offing-fix-pr.yml) runs a read-only fix plan on Offing's tracked files and reports the result in the job summary. It excludes the intentionally outdated test fixtures, examples and benchmark outputs. The [recorded dogfood run](https://github.com/velella-sh/offing/actions/runs/46095880332) also exercised opening and updating one fixture PR through a local Git remote and simulated GitHub responses. Download `acc-fix-pr-evidence-1` from the run's **Artifacts** section while it is available to inspect the fixture's verification result, patch, fix plan and summary.
 
+## Rescue workflows broken by the Node 20 removal
+
+One pull request per repository, on `offing/actions-rescue`, fixes old actions, `set-output` and `save-state`, artifact v3, and end-of-life `container:` and `services:` images. What has no exact automatic fix, such as a database major or an action with no newer release, is listed as a warning with its reason.
+
+```bash
+offing fix --actions --pr                  # the checkout of the default branch
+offing fleet my-organization --actions --pr
+```
+
+Both use `GITHUB_TOKEN`, `GH_TOKEN` or `gh auth login`, and push with your Git credentials for a checkout. For an organization, or on a schedule, copy [the rescue workflow](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-actions-rescue.yml). The job's own `GITHUB_TOKEN` cannot change workflow files: create a GitHub App or fine-grained token with **Contents**, **Pull requests** and **Workflows** write access to only those repositories, and store it as `OFFING_RESCUE_TOKEN`. To rescue one repository instead, drop `actions-rescue-organization` and check the repository out with the same token first.
+
 ## Example receipt from a sandbox run
 
 A workflow run in a private GitHub sandbox built the Action from Offing commit `4a7f627c` and opened a pull request that replaced `MAINTAINER` with an authors label in `Dockerfile`. The run uploaded `offing-fix-pr-1` with the patch, fix plan, and verification result. A second run updated the same pull request. The pull request and artifact are available to sandbox members.

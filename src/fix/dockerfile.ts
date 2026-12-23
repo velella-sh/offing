@@ -2,7 +2,7 @@ import { defineCodemod } from "./kit/define.js";
 import { readFile } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 
-import { renderDiff } from "../agent-instructions.js";
+import { applyEdits, patchFor } from "./codemods/shared/edits.js";
 import { loadDataFile } from "../ebb-data.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
@@ -11,6 +11,9 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import { required } from "../required.js";
 import type { FilePatch, Refuse } from "./types.js";
 
+/** A job `container:` or `image:` line; the groups match those of FROM_LINE. */
+const JOB_IMAGE_LINE = /^(\s*(?:-\s*)?(?:image|container)\s*:\s*["']?)([^\s#"']+)(.*)$/;
+const WORKFLOW = /^\.github\/workflows\/[^/]+\.ya?ml$/i;
 const DOCKERFILE = /^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$/;
 const FROM_LINE = /^(\s*FROM\s+(?:--[^\s]+\s+)*)([^\s]+)(.*)$/i;
 /** A tag named in prose, such as `node:22` in "such as node:22"; URLs and digests do not carry a tag this matches. */
@@ -106,8 +109,8 @@ function rewriteTarget(finding: Finding, current: ImageReference): { tag: string
 }
 
 /** The tag on `line` is replaced only while the line still names the image the finding reported. */
-function rewriteFrom(line: string, edit: ImageEdit): string {
-  const match = FROM_LINE.exec(line);
+function rewriteFrom(line: string, edit: ImageEdit, pattern: RegExp): string {
+  const match = pattern.exec(line);
   const token = match?.[2];
   if (!match || token === undefined) return line;
   const image = parseImageReference(token);
@@ -130,21 +133,24 @@ function refusalFor(
   original: readonly string[],
   updated: readonly string[],
   lines: ReadonlyMap<number, ImageEdit>,
+  pattern: RegExp,
 ): string | undefined {
   const line = finding.location.line;
   if (line === undefined) return undefined;
   const edit = lines.get(line);
   if (edit === undefined) return undefined;
   const index = line - 1;
-  return updated[index] === original[index] ? lineRefusal(original[index], edit) : undefined;
+  return updated[index] === original[index] ? lineRefusal(original[index], edit, pattern) : undefined;
 }
 
 /** Why the line was left as it is, or undefined when it still carries the image the finding names. */
-function lineRefusal(line: string | undefined, edit: ImageEdit): string | undefined {
+function lineRefusal(line: string | undefined, edit: ImageEdit, pattern: RegExp): string | undefined {
   if (line === undefined) return "The finding names no line to rewrite.";
-  const match = FROM_LINE.exec(line);
+  const match = pattern.exec(line);
   const token = match?.[2];
-  if (!match || token === undefined) return "The line is not a `FROM` instruction.";
+  if (!match || token === undefined) {
+    return pattern === FROM_LINE ? "The line is not a `FROM` instruction." : "The line is not a plain image entry.";
+  }
   const image = parseImageReference(token);
   if (!image) return "The line's image reference could not be parsed.";
   if (!sameImage(image, edit.current)) return "The line no longer holds the image the finding names.";
@@ -167,13 +173,16 @@ async function scheduledRuleIds(): Promise<Set<string>> {
 }
 
 /**
- * Rewrites the tag of a Dockerfile or Containerfile `FROM` base image when the finding's rule names exactly one
- * successor tag in the same distro family. Digest-pinned images, floating lines, Compose and devcontainer images, and
+ * Rewrites the tag of a Dockerfile `FROM` base image, or of a workflow job or service image, when the finding's rule
+ * names exactly one successor tag in the same distro family. Digest-pinned images, floating lines, Compose and devcontainer images, and
  * every ambiguous case are left alone and reported through `refuse` with the reason.
  */
 export const dockerfileBaseImageFixer = defineCodemod({
   id: "dockerfile",
-  rules: [{ id: "*", detector: "container" }],
+  rules: [
+    { id: "*", detector: "container" },
+    { id: "container.*", detector: "github-actions" },
+  ],
   async plan(result, refuse) {
     const targets = await dockerfileTargets(result.findings, refuse);
     const patches: FilePatch[] = [];
@@ -185,7 +194,12 @@ export const dockerfileBaseImageFixer = defineCodemod({
   },
 });
 
-/** The Dockerfiles that carry a fixable image finding, each with the tag edit per line; unfixable findings are refused. */
+function carriesImage({ detector, ruleId, location }: Finding): boolean {
+  if (detector === "container") return DOCKERFILE.test(basename(location.path));
+  return detector === "github-actions" && ruleId.startsWith("container.") && WORKFLOW.test(location.path);
+}
+
+/** The files that carry a fixable image finding, each with the tag edit per line; unfixable findings are refused. */
 async function dockerfileTargets(
   findings: readonly Finding[],
   refuse: Refuse | undefined,
@@ -193,7 +207,7 @@ async function dockerfileTargets(
   let scheduled: Promise<Set<string>> | undefined;
   const targets = new Map<string, Targets>();
   for (const finding of findings) {
-    if (finding.detector !== "container" || !DOCKERFILE.test(basename(finding.location.path))) continue;
+    if (!carriesImage(finding)) continue;
     const current = reportedImage(finding);
     // A root filesystem or a RUN install names no FROM line; runtime pins have their own fixer.
     if (!current) continue;
@@ -250,24 +264,20 @@ async function planFile(
   if (before === undefined) return decline("The Dockerfile could not be read.");
   if (!before.endsWith("\n")) return decline("The Dockerfile does not end with a newline.");
 
+  const pattern = WORKFLOW.test(path) ? JOB_IMAGE_LINE : FROM_LINE;
   const original = before.split("\n");
-  const text = original
-    .map((line, index) => {
-      const edit = lines.get(index + 1);
-      return edit ? rewriteFrom(line, edit) : line;
-    })
-    .join("\n");
-  // renderDiff treats the text after the last newline as a line; dropping the newline keeps git apply from seeing a phantom one.
-  const patch =
-    text === before
-      ? undefined
-      : {
-          path,
-          diff: renderDiff(path, before.slice(0, -1), text.slice(0, -1)),
-        };
-  const updated = text.split("\n");
+  let offset = 0;
+  const edits = original.flatMap((line, index) => {
+    const start = offset;
+    offset += line.length + 1;
+    const edit = lines.get(index + 1);
+    const replacement = edit ? rewriteFrom(line, edit, pattern) : line;
+    return replacement === line ? [] : [{ start, end: start + line.length, replacement }];
+  });
+  const patch = patchFor(path, before, edits, true);
+  const updated = applyEdits(before, edits).split("\n");
   for (const finding of findings) {
-    const reason = refusalFor(finding, original, updated, lines);
+    const reason = refusalFor(finding, original, updated, lines, pattern);
     if (reason !== undefined) refuse?.(finding, reason);
   }
   return patch;

@@ -1,0 +1,1 @@
+- Rescue workflows broken by the Node 20 removal: `offing fix --actions --pr`, `offing fleet <organization> --actions --pr` and the Action `actions-rescue` input open one pull request per repository, and end-of-life `container:` and `services:` images in workflow jobs are now reported and fixed. (#1419)

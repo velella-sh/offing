@@ -6,7 +6,7 @@ import { severityValues } from "../domain.js";
 import { scanFleet, type FleetOptions } from "../fleet/index.js";
 import { FleetHostError } from "../fleet/host.js";
 import { parseFleetPins } from "../fleet/pins.js";
-import { fleetHostFor, githubFleetHost, validRepositoryPath } from "../fleet/remote.js";
+import { fleetHostFor, githubFleetHost, githubFleetToken, validRepositoryPath } from "../fleet/remote.js";
 import { renderRollupHtml, renderRollupText } from "../rollup.js";
 import type { CliCommand, CommandContext } from "./types.js";
 
@@ -35,6 +35,8 @@ const options = {
   "campaign-input": { type: "boolean" },
   "what-if-target": { type: "string", multiple: true },
   "as-of": { type: "string" },
+  actions: { type: "boolean" },
+  pr: { type: "boolean" },
 } as const;
 
 async function repositoryList(file: string): Promise<string[]> {
@@ -141,6 +143,30 @@ function fleetInvocation(positionals: string[], values: Flags) {
   return { namespace, pinned: false };
 }
 
+/** `--actions --pr` writes: one rescue pull request per repository, unlike every other fleet run. */
+async function rescue(namespace: string, values: Flags, ctx: CommandContext): Promise<number> {
+  if (!values.actions || !values.pr || values.gitlab || values["gitlab-url"] || !namespace) {
+    return ctx.fail("usage", "Usage: offing fleet <organization> --actions --pr (GitHub only)");
+  }
+  const token = await githubFleetToken();
+  if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
+  const { describeRescue, rescueOrganization } = await import("../actions-rescue.js");
+  const selection = await selectRepositories(values.repos, false);
+  const { results, failures } = await rescueOrganization(
+    namespace,
+    { token },
+    {
+      ...(selection.repositories ? { repositories: selection.repositories } : {}),
+      include: values.include ?? [],
+      exclude: values.exclude ?? [],
+      includeForks: values["include-forks"] ?? false,
+    },
+  );
+  for (const result of results) process.stdout.write(`${describeRescue(result)}\n`);
+  for (const { repository, reason } of failures) process.stderr.write(`${repository}: failed: ${reason}\n`);
+  return failures.length > 0 ? 1 : 0;
+}
+
 async function run(args: string[], ctx: CommandContext): Promise<number> {
   try {
     const { values, positionals } = parseFleetArgs(args);
@@ -148,6 +174,7 @@ async function run(args: string[], ctx: CommandContext): Promise<number> {
     if (!selected) {
       return ctx.fail("usage", "Usage: offing fleet <organization|group> [--gitlab] [--json | --html]");
     }
+    if (values.actions || values.pr) return await rescue(selected.namespace, values, ctx);
     const format = renderFormat(values);
     const index = severityIndex(values["fail-on"] ?? "none");
     validateEvidenceFlags(values, format);
@@ -193,6 +220,7 @@ export const command: CliCommand = {
     "  offing fleet <organization|group> --policy <file|reference> [--json | --html]",
     "  offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs",
     "  offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]",
+    "  offing fleet <organization> --actions --pr [--include <glob>] [--exclude <glob>] [--repos <file>]   # one workflow rescue pull request per repository",
     "  offing fleet --repos <file> [--json | --html]   # read public github/owner/repository@SHA pins across owners",
     "  offing fleet <organization|group> --json --forecast-input [--as-of <YYYY-MM-DD>]   # save private forecast evidence",
     "  offing fleet <organization|group> --json --campaign-input [--as-of <YYYY-MM-DD>]   # save private planning evidence",

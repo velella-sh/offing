@@ -1,0 +1,26 @@
+name: Offing workflow rescue
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+# The job token cannot change workflow files, so every write uses OFFING_RESCUE_TOKEN: a GitHub App or fine-grained
+# token with Contents, Pull requests and Workflows write access to the repositories to rescue, and nothing else.
+permissions: {}
+
+concurrency:
+  group: offing-actions-rescue
+  cancel-in-progress: false
+
+jobs:
+  rescue:
+    if: github.event.repository.fork == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: velella-sh/offing@v1 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
+        with:
+          actions-rescue: "true"
+          actions-rescue-organization: ${{ github.repository_owner }}
+          github-token: ${{ secrets.OFFING_RESCUE_TOKEN }}

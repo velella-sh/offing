@@ -14,6 +14,8 @@ import { versContains } from "@velella/ebb/vers";
 import { resolveReference, SHA_PATTERN, VERSION_PATTERN } from "./github-actions-reference.js";
 import type { ResolvedReference } from "./github-actions-reference.js";
 import { classifyDotnetVersion, setupDotnetVersions } from "./github-actions-dotnet.js";
+import { loadImageRules } from "./container/image-lifecycle.js";
+import { judgeJobImages } from "./github-actions-images.js";
 import { judgeSetupPython } from "./github-actions-runtime.js";
 import { classifyNodeVersion, setupNodeVersions } from "./github-actions-node.js";
 import type {
@@ -299,7 +301,7 @@ export function outdatedActionFinding(
 
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "2";
+  readonly version = "3";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = { directories: [".github/workflows"], fileNames: ["action.yml", "action.yaml"] };
@@ -319,6 +321,8 @@ export class GitHubActionsDetector implements Detector {
     );
     const unclassified: DetectorUnclassifiedReference[] = [];
 
+    const imageRules = workflowFiles.length > 0 ? await loadImageRules() : undefined;
+
     for (const workflowFile of workflowFiles) {
       const contents = await readFile(workflowFile, "utf8");
       const path = relativePosix(context.root, workflowFile);
@@ -331,6 +335,8 @@ export class GitHubActionsDetector implements Detector {
         pythonRules ??= await loadRuntimeRules("registry/python.json", "pkg:generic/python", "python.runtime.");
         judgeSetupPython(contents, path, pythonRules, findings, unclassified);
       }
+
+      if (imageRules) judgeJobImages(contents, path, imageRules, findings, unclassified);
 
       for (const reference of parseActionReferences(contents)) {
         const rules = rulesByAction.get(reference.action);

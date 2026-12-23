@@ -178,6 +178,8 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from fix' -l show
 complete -c offing -n '__fish_seen_subcommand_from fix' -l no-animation
 complete -c offing -n '__fish_seen_subcommand_from fix' -l data-version
+complete -c offing -n '__fish_seen_subcommand_from fix' -l actions
+complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
 complete -c offing -n '__fish_seen_subcommand_from check' -l json
 complete -c offing -n '__fish_seen_subcommand_from check' -l format
 complete -c offing -n '__fish_seen_subcommand_from check' -l data-version
@@ -269,6 +271,8 @@ complete -c offing -n '__fish_seen_subcommand_from fleet' -l forecast-input
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l campaign-input
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l what-if-target
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l as-of
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l actions
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l pr
 complete -c offing -n '__fish_seen_subcommand_from hook' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from lineage' -l json
 complete -c offing -n '__fish_seen_subcommand_from lineage' -l format

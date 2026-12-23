@@ -1,19 +1,34 @@
+import { execFile } from "node:child_process";
 import process from "node:process";
+import { promisify } from "node:util";
 
+import { githubActionsDetector } from "../detectors/github-actions.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanRepository } from "../engine/index.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
 import { applyOnBranch } from "../fix/git.js";
 import { planFixReport, renderPatches } from "../fix/index.js";
+import { githubFleetToken } from "../fleet/remote.js";
+import { OffingError } from "../offing-error.js";
 import { renderVerification, verifyFix } from "../fix/verify.js";
 import { afterGates, preScanPhase, repositoryPhase } from "./runtime.js";
 import type { ScanResult } from "../domain.js";
 import type { FilePatch, FixPlan } from "../fix/types.js";
-import type { CliCommand } from "./types.js";
+import type { CliCommand, CommandContext } from "./types.js";
 import { buildReceipt } from "../receipt.js";
 import { buildVerifyResult, identifyScan } from "../verify-result.js";
 
-const FIX_FLAGS = new Set(["--dry-run", "--branch", "--data-version", "--json", "--show", "--no-animation"]);
+const execute = promisify(execFile);
+const FIX_FLAGS = new Set([
+  "--dry-run",
+  "--branch",
+  "--data-version",
+  "--json",
+  "--show",
+  "--no-animation",
+  "--actions",
+  "--pr",
+]);
 
 /** False for an unknown flag, a second path, or a flag combination `fix` does not define. */
 function validFixArguments(args: readonly string[], positional: readonly string[]): boolean {
@@ -24,6 +39,7 @@ function validFixArguments(args: readonly string[], positional: readonly string[
     positional.length > 1 ||
     (has("--dry-run") && has("--branch")) ||
     (has("--json") && has("--show")) ||
+    (has("--pr") && (!has("--actions") || ["--dry-run", "--branch", "--json", "--show"].some(has))) ||
     (has("--no-animation") && !has("--show"))
   );
 }
@@ -48,9 +64,21 @@ async function show(run: FixRun, after: number): Promise<void> {
   );
 }
 
+/** `--actions` limits the scan, and so the fixes, to GitHub Actions workflows and action metadata. */
+function detectorsFor(args: readonly string[]) {
+  return args.includes("--actions") ? [githubActionsDetector] : builtInDetectors;
+}
+
+/** Actions with no automatic upgrade are reported with the reason, never dropped silently. */
+function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]): void {
+  if (!args.includes("--actions")) return;
+  for (const { path, line, reason } of refusals)
+    process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
+}
+
 async function fixOnBranch(run: FixRun): Promise<number> {
   const applied = await applyOnBranch(run.root, run.patches);
-  const rescanned = await scanRepository(run.root, builtInDetectors, { noCache: run.noCache });
+  const rescanned = await scanRepository(run.root, detectorsFor(run.args), { noCache: run.noCache });
   if (run.args.includes("--show")) await show(run, rescanned.findings.length);
   process.stderr.write(
     `Committed ${files(applied.files.length)} on branch ${applied.branch} (${applied.commit}). Nothing was pushed; undo with: git branch -D ${applied.branch}\n`,
@@ -58,6 +86,23 @@ async function fixOnBranch(run: FixRun): Promise<number> {
   if (run.args.includes("--json")) printVerificationResult(run.scanned, await identifyScan(rescanned));
   else process.stderr.write(renderVerification(verifyFix(run.scanned, rescanned)));
   return 0;
+}
+
+/** Publishes the rescue pull request; the token stays in the environment. */
+async function fixWithPullRequest(root: string, ctx: CommandContext): Promise<number> {
+  const { describeRescue, originRepository, rescueCheckout } = await import("../actions-rescue.js");
+  const token = await githubFleetToken();
+  if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
+  try {
+    const { stdout } = await execute("git", ["remote", "get-url", "origin"], { cwd: root });
+    const repository = originRepository(stdout.trim());
+    if (!repository) return ctx.fail("usage", "--pr needs a github.com origin remote.");
+    process.stdout.write(`${describeRescue(await rescueCheckout(root, repository, { token }))}\n`);
+    return 0;
+  } catch (error) {
+    if (error instanceof OffingError) return ctx.failError(error);
+    return ctx.fail("usage", error instanceof Error ? error.message : String(error));
+  }
 }
 
 function printVerificationResult(before: ScanResult, after: ScanResult): void {
@@ -79,14 +124,16 @@ async function fixDryRun(run: FixRun): Promise<number> {
 
 export const command: CliCommand = {
   name: "fix",
-  flags: ["--dry-run", "--show", "--no-animation", "--data-version"],
+  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr"],
   example: "offing fix . --dry-run",
   usage: [
     "  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written",
     "  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes",
     "  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch",
+    "  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images",
+    "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
   ],
-  usageSlots: [34, 35, 35.5],
+  usageSlots: [34, 35, 35.5, 35.6, 35.7],
   run(args, ctx) {
     return afterGates("fix", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
@@ -95,17 +142,22 @@ export const command: CliCommand = {
       if (pre !== undefined) return pre;
       // Patches are printed unless --branch asks for a local, reviewable commit; nothing is ever pushed.
       if (!validFixArguments(state.args, state.positional)) {
-        return ctx.fail("usage", "Usage: offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]]");
+        return ctx.fail(
+          "usage",
+          "Usage: offing fix [path] [--actions [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]]",
+        );
       }
+      if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx);
       const branch = state.args.includes("--branch");
       const json = state.args.includes("--json");
-      const scan = await scanRepository(state.pathArgument, builtInDetectors, { noCache: state.noCache });
+      const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
       const scanned = branch && json ? await identifyScan(scan) : scan;
       const plan = await planFixReport(scanned);
       if (json && !branch) {
         process.stdout.write(`${JSON.stringify({ schemaVersion: "offing.fix.v1", ...plan }, null, 2)}\n`);
         return 0;
       }
+      reportRefusals(state.args, plan.refusals);
       const patches = plan.patches.map(({ path, diff }) => ({ path, diff }));
       if (patches.length === 0) {
         if (branch && json) printVerificationResult(scanned, scanned);

@@ -44,7 +44,7 @@ _offing() {
     rollup) opts="--owners --json --html --format" ;;
     renovate-preset) opts="--data-version" ;;
     dependabot-config) opts="--data-version" ;;
-    fix) opts="--dry-run --show --no-animation --data-version" ;;
+    fix) opts="--dry-run --show --no-animation --data-version --actions --pr" ;;
     check) opts="--fail-on --json --format --data-version" ;;
     check-snippet) opts="--path --project-file --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;
@@ -70,7 +70,7 @@ _offing() {
     codemod) opts="" ;;
     config) opts="--json" ;;
     drivers) opts="" ;;
-    fleet) opts="--include --exclude --topic --repos --jobs --policy --gitlab --gitlab-url --include-forks --include-archived --json --image-lineage --html --format --no-cache --fail-on --progress --forecast-input --campaign-input --what-if-target --as-of" ;;
+    fleet) opts="--include --exclude --topic --repos --jobs --policy --gitlab --gitlab-url --include-forks --include-archived --json --image-lineage --html --format --no-cache --fail-on --progress --forecast-input --campaign-input --what-if-target --as-of --actions --pr" ;;
     hook) opts="--fail-on" ;;
     lineage) opts="--json --format --resolve-digests" ;;
     lsp) opts="" ;;

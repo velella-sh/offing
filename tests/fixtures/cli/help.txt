@@ -43,6 +43,8 @@ Usage:
   offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written
   offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
   offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
+  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
+  offing fix --actions --pr                # push the workflow fixes and open or update one pull request
   offing baseline [path] [--output <file>]
   offing check <purl> [--fail-on <severity|none>] [--json]
   offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence
@@ -100,6 +102,7 @@ Usage:
   offing fleet <organization|group> --policy <file|reference> [--json | --html]
   offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs
   offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]
+  offing fleet <organization> --actions --pr [--include <glob>] [--exclude <glob>] [--repos <file>]   # one workflow rescue pull request per repository
   offing fleet --repos <file> [--json | --html]   # read public github/owner/repository@SHA pins across owners
   offing fleet <organization|group> --json --forecast-input [--as-of <YYYY-MM-DD>]   # save private forecast evidence
   offing fleet <organization|group> --json --campaign-input [--as-of <YYYY-MM-DD>]   # save private planning evidence

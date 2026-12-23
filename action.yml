@@ -143,6 +143,17 @@ inputs:
     description: Comma-separated existing repository labels to add when creating or updating the fix pull request.
     required: false
     default: ""
+  actions-rescue:
+    description: >-
+      Instead of scanning, open or update one pull request that fixes the workflows broken by the Node 20 removal:
+      old actions, set-output and save-state, artifact v3, and job and service images. Runs only on schedule and
+      workflow_dispatch events. github-token must write contents, pull requests and workflows.
+    required: false
+    default: "false"
+  actions-rescue-organization:
+    description: Rescue every repository of this organization, one pull request each. Empty rescues the checkout.
+    required: false
+    default: ""
   autopilot:
     description: Run a guarded migration on the default branch of a non-fork repository. Accepts schedule and workflow_dispatch.
     required: false
@@ -284,6 +295,9 @@ outputs:
   fix-pr-number:
     description: Decimal number of the fix pull request opened, updated, or closed by this run, or empty if none was changed.
     value: ${{ steps.scan.outputs.fix-pr-number }}
+  rescue-pr-urls:
+    description: JSON array of workflow rescue pull request URLs changed by this run.
+    value: ${{ steps.scan.outputs.rescue-pr-urls }}
   autopilot-pr-urls:
     description: JSON array of Autopilot wave pull request URLs reported by this run.
     value: ${{ steps.scan.outputs.autopilot-pr-urls }}
@@ -329,6 +343,8 @@ runs:
         INPUT_COMMANDS: ${{ inputs.commands }}
         INPUT_FIX-PR: ${{ inputs.fix-pr }}
         INPUT_FIX-PR-LABELS: ${{ inputs.fix-pr-labels }}
+        INPUT_ACTIONS-RESCUE: ${{ inputs.actions-rescue }}
+        INPUT_ACTIONS-RESCUE-ORGANIZATION: ${{ inputs.actions-rescue-organization }}
         INPUT_AUTOPILOT: ${{ inputs.autopilot }}
         INPUT_AGENT: ${{ inputs.agent }}
         INPUT_AGENT-KEY-SECRET: ${{ inputs.agent-key-secret }}
