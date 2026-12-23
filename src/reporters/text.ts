@@ -1,5 +1,6 @@
 import type { DependencyCheck } from "../check-dependency.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
+import { omissionNote, selectByExposure } from "../exposure.js";
 import { policyViolationText } from "../policy.js";
 import type { MigrationPacket, UpgradePath } from "../migration-packet.js";
 import { REPORTER_API_VERSION, displayLocation, compare, describeData, type Reporter } from "./shared.js";
@@ -10,6 +11,8 @@ export const EMPTY_SCAN_PATH_LIST_LIMIT = 10;
 export interface TextOptions {
   /** No Offing config exists yet: lead with a short summary and the next command to run. */
   firstRun?: boolean | undefined;
+  /** Also list findings with no source usage. */
+  showAll?: boolean | undefined;
   /**
    * What a zero-finding scan checked. When omitted, uses `result.coverage`, then unclassified
    * references on the result (or reports none).
@@ -65,17 +68,19 @@ export function renderEmptyScanHelp(result: ScanResult, coverage?: ScanCoverage)
 }
 
 /** A headline, the top three findings, and the next command, for a user who has not set Offing up yet. */
-export function renderFirstRunSummary(result: ScanResult): string[] {
-  const count = result.findings.length;
-  if (count === 0) {
+export function renderFirstRunSummary(result: ScanResult, showAll?: boolean): string[] {
+  const { shown } = selectByExposure(result.findings, showAll);
+  const count = shown.length;
+  if (result.findings.length === 0) {
     return [
       "No lifecycle risks found. Offing checked this repository and it looks healthy.",
       "Next: run `offing init --personal` to check every repository before you push.",
       "",
     ];
   }
+  if (count === 0) return [];
   const lines = [`Found ${count} lifecycle risk${count === 1 ? "" : "s"}. The most urgent:`];
-  for (const finding of result.findings.slice(0, 3)) {
+  for (const finding of shown.slice(0, 3)) {
     lines.push(`  ${finding.severity.toUpperCase()} ${finding.title} (${displayLocation(finding.location)})`);
   }
   if (count > 3) lines.push(`  …and ${count - 3} more below.`);
@@ -125,12 +130,18 @@ function scanSubject(result: ScanResult): string[] {
   ];
 }
 
+/** The finding count and, when some are left out, why and how to list them. */
+function countLines(shown: number, omitted: number): string[] {
+  return [`Findings: ${shown}`, ...(omitted > 0 ? [`${omissionNote(omitted)} Use --show-all to list them.`] : [])];
+}
+
 export function renderText(result: ScanResult, options: TextOptions = {}): string {
+  const { shown, omitted } = selectByExposure(result.findings, options.showAll);
   const lines = [
-    ...(options.firstRun ? renderFirstRunSummary(result) : []),
+    ...(options.firstRun ? renderFirstRunSummary(result, options.showAll) : []),
     "Offing scan",
     ...scanSubject(result),
-    `Findings: ${result.findings.length}`,
+    ...countLines(shown.length, omitted),
     ...(result.selection?.only?.length ? [`Only: ${result.selection.only.join(", ")}`] : []),
     ...(result.selection?.exclude?.length ? [`Excluded: ${result.selection.exclude.join(", ")}`] : []),
     ...(result.data ? [describeData(result.data)] : []),
@@ -150,7 +161,7 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
     );
   }
 
-  for (const finding of result.findings) lines.push(...findingTextLines(finding));
+  for (const finding of shown) lines.push(...findingTextLines(finding));
 
   if (result.suppressions) {
     const state = result.suppressions;
@@ -175,7 +186,7 @@ export const textReporter: Reporter = {
   id: "text",
   commands: ["scan", "check", "check-snippet"],
   render(result, options = {}) {
-    return renderText(result, { firstRun: options.firstRun });
+    return renderText(result, { firstRun: options.firstRun, showAll: options.showAll });
   },
 };
 

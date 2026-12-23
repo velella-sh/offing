@@ -1,4 +1,5 @@
 import type { ScanResult } from "../domain.js";
+import { omissionNote, selectByExposure } from "../exposure.js";
 import {
   REPORTER_API_VERSION,
   displayLocation,
@@ -6,6 +7,7 @@ import {
   escapeMarkdown,
   findingOrder,
   type Reporter,
+  type ReporterOptions,
 } from "./shared.js";
 
 /** Only trusted web schemes become Markdown links; unsafe or malformed URLs stay plain text. */
@@ -26,17 +28,18 @@ function markdownSource(source: { title: string; url: string }): string {
 
 /**
  * Renders a paste-ready Markdown report with a stable table and evidence links.
- * Findings use the same deterministic location/rule ordering as the machine-readable reporters.
+ * Findings are in exposure order, with the machine-readable reporters' location/rule order breaking ties.
  * All finding-controlled text is escaped, and only HTTP(S) evidence URLs become links.
  */
-export function renderMarkdown(result: ScanResult): string {
-  const findings = [...result.findings].sort(findingOrder);
+export function renderMarkdown(result: ScanResult, options: ReporterOptions = {}): string {
+  const { shown: findings, omitted } = selectByExposure([...result.findings].sort(findingOrder), options.showAll);
   const lines = [
     "# Offing scan report",
     "",
     "- **Repository:** " + escapeMarkdown(result.root),
     "- **Scanned:** " + escapeMarkdown(result.scannedAt),
     "- **Findings:** " + findings.length,
+    ...(omitted > 0 ? ["- " + escapeMarkdown(omissionNote(omitted) + " Use --show-all to list them.")] : []),
     ...(result.data ? ["- " + escapeMarkdown(describeData(result.data))] : []),
     "",
     "## Findings",
@@ -44,7 +47,11 @@ export function renderMarkdown(result: ScanResult): string {
     "| Severity | Finding | Location | Summary | Replacement | Evidence |",
     "| --- | --- | --- | --- | --- | --- |",
     ...(findings.length === 0
-      ? ["| — | No findings | — | No lifecycle risks found. | — | — |"]
+      ? [
+          omitted > 0
+            ? "| — | Nothing listed | — | Every finding was omitted. | — | — |"
+            : "| — | No findings | — | No lifecycle risks found. | — | — |",
+        ]
       : findings.map((finding) => {
           const location = displayLocation(finding.location);
           const evidence = finding.sources.length > 0 ? finding.sources.map(markdownSource).join("<br>") : "—";

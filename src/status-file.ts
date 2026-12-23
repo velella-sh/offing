@@ -38,7 +38,7 @@ export function renderStatusFile(result: ScanResult): string {
     "## Findings",
     "",
     "```text",
-    renderCompact(result),
+    renderCompact(result, { showAll: true }),
     "```",
     "",
     "Details for one finding: `npx @velella/offing explain <finding-id>`. Migration steps: `npx @velella/offing context <finding-id>`. This file is a snapshot, not a substitute for scanning after you edit.",

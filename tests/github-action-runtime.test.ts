@@ -854,10 +854,10 @@ test("acc-ai-pr-review annotates only changed Java, Go and .NET lifecycle usage"
       line,
     ]),
     [
-      ["Demo.cs", "2"],
+      ["Demo.java", "1"],
       ["Demo.cs", "2"],
       ["demo.go", "2"],
-      ["Demo.java", "1"],
+      ["Demo.cs", "2"],
     ],
   );
   const report = JSON.parse(await readFile(join(root, ".runner", "offing-report.json"), "utf8")) as {

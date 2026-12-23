@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
 import type { Finding, SourceLocation } from "./domain.js";
+import { severityValues } from "./domain.js";
 
 const DAY_MS = 86_400_000;
 
@@ -63,7 +64,9 @@ function compareLocations(left: SourceLocation, right: SourceLocation): number {
  * Maps a finding's usage evidence to a VEX analysis state. Never guesses: when usage analysis did not run,
  * the state is `in_triage`. Reads no clock and no network.
  */
-export function exposureFromUsage(finding: Pick<Finding, "location" | "usages" | "impact" | "title">): ExposureResult {
+export function exposureFromUsage(
+  finding: Pick<Finding, "location" | "usages" | "impact" | "title" | "dependencyPath">,
+): ExposureResult {
   const declaration: ExposureLocation = { ...finding.location, role: "declaration" };
   const usageLocations = (finding.usages ?? [])
     .map((usage): ExposureLocation => ({ ...usage.location, role: "usage" }))
@@ -86,12 +89,50 @@ export function exposureFromUsage(finding: Pick<Finding, "location" | "usages" |
       detail: `${finding.title}: source usages show the component is reachable. Evidence: ${listed}.`,
     };
   }
+  // The code that uses a pulled-in package sits inside another dependency, which usage analysis never reads.
+  if (finding.dependencyPath !== undefined) {
+    return {
+      state: "in_triage",
+      locations,
+      detail: `${finding.title}: pulled in by another dependency, whose code is not analyzed. Evidence: ${listed}.`,
+    };
+  }
   return {
     state: "not_affected",
     justification: "code_not_reachable",
     locations,
     detail: `${finding.title}: usage analysis found no source usages. Evidence: ${listed}.`,
   };
+}
+
+const stateOrder: Record<VexAnalysisState, number> = { exploitable: 0, in_triage: 1, not_affected: 2 };
+
+/**
+ * Findings in the order to act on them: used in code, then not measured, then measured and unused; inside a
+ * state the earliest deadline first (none last), then the higher severity. Ties keep the order given.
+ */
+export function rankByExposure(findings: readonly Finding[]): Finding[] {
+  return findings
+    .map((finding) => ({ finding, state: stateOrder[exposureFromUsage(finding).state] }))
+    .sort(
+      ({ finding: a, state: left }, { finding: b, state: right }) =>
+        left - right ||
+        (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999") ||
+        severityValues.indexOf(b.severity) - severityValues.indexOf(a.severity),
+    )
+    .map(({ finding }) => finding);
+}
+
+/** The ranked findings a default report lists, and how many it leaves out as `not_affected`. */
+export function selectByExposure(findings: readonly Finding[], showAll = false): { shown: Finding[]; omitted: number } {
+  const ranked = rankByExposure(findings);
+  const shown = showAll ? ranked : ranked.filter((finding) => exposureFromUsage(finding).state !== "not_affected");
+  return { shown, omitted: ranked.length - shown.length };
+}
+
+/** The line every human-readable report prints when it leaves findings out. */
+export function omissionNote(omitted: number): string {
+  return `${omitted} finding${omitted === 1 ? "" : "s"} omitted: no source usage found (code_not_reachable).`;
 }
 
 function git(root: string, args: string[]): string | undefined {

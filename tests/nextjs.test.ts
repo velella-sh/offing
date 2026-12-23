@@ -69,8 +69,6 @@ function expectedFinding(rule: RegistryV2Rule, path: string, line: number, summa
     deadline: rule.deadline!,
     migration: rule.migration!,
     sources: rule.sources,
-    usages: [],
-    impact: { usageCount: 0, affectedFiles: 0, level: "none" },
   };
 }
 

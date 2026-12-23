@@ -3,7 +3,7 @@ import { slackReporter, teamsReporter } from "./chat.js";
 import { codeQualityReporter } from "./codequality.js";
 import { compactReporter } from "./compact.js";
 import { htmlReporter } from "./html.js";
-import { jsonReporter } from "./json.js";
+import { jsonReporter, vexReporter } from "./json.js";
 import { junitReporter } from "./junit.js";
 import { markdownReporter } from "./markdown.js";
 import { rdjsonReporter } from "./rdjson.js";
@@ -30,6 +30,7 @@ export const SCAN_REPORTERS: readonly Reporter[] = [
   teamsReporter,
   webhookReporter,
   mermaidReporter,
+  vexReporter,
 ];
 
 const reportersById: ReadonlyMap<string, Reporter> = new Map(SCAN_REPORTERS.map((reporter) => [reporter.id, reporter]));

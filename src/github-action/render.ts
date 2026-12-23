@@ -1,13 +1,13 @@
 import { renderAgentSection } from "../agent-pr.js";
 import type { AgentIntroducedFindings } from "../agent-pr.js";
 import { badgeState } from "../badge.js";
+import { omissionNote, selectByExposure } from "../exposure.js";
 import type { DiffResult } from "../diff.js";
 import type { DataInfo, Finding, ScanResult, Severity, SuppressionRef, SuppressionState } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { buildForecast } from "@velella/ebb/forecast";
 import { findingsAtSeverity, policyViolationText } from "../policy.js";
 import { describeData } from "../reporters.js";
-import { severityRank } from "./inputs.js";
 import { renderPrCountdown } from "./pr-countdown.js";
 import type { PullRequestCountdown } from "./pr-countdown.js";
 import type {
@@ -125,7 +125,12 @@ function renderTimeline(findings: readonly Finding[], today = new Date().toISOSt
   return lines;
 }
 
-function appendFindingTables(lines: string[], findings: readonly Finding[]): void {
+function appendFindingTables(lines: string[], all: readonly Finding[], showAll: boolean): void {
+  // Sorted by id first, so findings the exposure order ties stay deterministic.
+  const { shown: findings } = selectByExposure(
+    [...all].sort((left, right) => left.id.localeCompare(right.id)),
+    showAll,
+  );
   if (findings.length === 0) return;
 
   const counts = new Map<Severity, number>();
@@ -137,13 +142,7 @@ function appendFindingTables(lines: string[], findings: readonly Finding[]): voi
   }
   lines.push("");
 
-  const top = [...findings]
-    .sort(
-      (left, right) =>
-        (severityRank.get(right.severity) ?? 0) - (severityRank.get(left.severity) ?? 0) ||
-        left.id.localeCompare(right.id),
-    )
-    .slice(0, SUMMARY_FINDINGS);
+  const top = findings.slice(0, SUMMARY_FINDINGS);
   lines.push("| Severity | Finding | Location | Evidence |", "|---|---|---|---|");
   for (const finding of top) {
     const source = finding.sources[0];
@@ -181,15 +180,19 @@ function appendFindingSections(
   lines: string[],
   findings: readonly Finding[],
   packages: readonly PackageScanSummary[] | undefined,
+  showAll: boolean,
 ): void {
+  const { omitted } = selectByExposure(findings, showAll);
+  if (omitted > 0)
+    lines.push(`${omissionNote(omitted)} They still count toward gates; set \`show-all: true\` to list them.`, "");
   if (!packages || packages.length === 0) {
-    appendFindingTables(lines, findings);
+    appendFindingTables(lines, findings, showAll);
     return;
   }
   for (const pkg of packages) {
     lines.push(`## \`${pkg.path}\``, "");
     lines.push(`Found **${pkg.findings.length}** new lifecycle finding${pkg.findings.length === 1 ? "" : "s"}.`, "");
-    appendFindingTables(lines, pkg.findings);
+    appendFindingTables(lines, pkg.findings, showAll);
   }
 }
 
@@ -296,13 +299,16 @@ export function renderSummary(
   agent?: AgentIntroducedFindings,
   countdown?: PullRequestCountdown,
   reviewed = 0,
+  showAll = false,
 ): string {
+  // Everything a diff reports was introduced by the change, so none of it is left out.
+  const every = showAll || diff !== undefined;
   const lines = ["## Offing", "", renderOverview(findings.length + reviewed, failed, gate, diff, packages), ""];
   appendReviewedNotice(lines, reviewed);
   if (countdown) lines.push(...renderPrCountdown(countdown));
   if (agent) lines.push(...renderAgentSection(agent.findings, agent.attribution));
-  appendTimeline(lines, findings, countdown);
-  appendFindingSections(lines, findings, packages);
+  appendTimeline(lines, selectByExposure(findings, every).shown, countdown);
+  appendFindingSections(lines, findings, packages, every);
   appendDiffSection(lines, diff);
   appendUnannotatedSection(lines, unannotated);
   appendSuppressionSection(lines, suppressions);
@@ -362,8 +368,9 @@ export function renderComment(
   agent?: AgentIntroducedFindings,
   countdown?: PullRequestCountdown,
   reviewed = 0,
+  showAll = false,
 ): string {
-  const body = `${PR_COMMENT_MARKER}\n${renderSummary(findings, failed, gate, data, attribution, suppressions, diff, packages, unannotated, agent, countdown, reviewed)}`;
+  const body = `${PR_COMMENT_MARKER}\n${renderSummary(findings, failed, gate, data, attribution, suppressions, diff, packages, unannotated, agent, countdown, reviewed, showAll)}`;
   return limitPullRequestComment(body, () =>
     compactPullRequestComment(findings, failed, gate, attribution, countdown, reviewed),
   );

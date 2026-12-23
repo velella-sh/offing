@@ -12,6 +12,7 @@ import { applyRepositoryPolicy, findingsAtSeverity, lifecycleGateRules, policySu
 import { changedLines, planFixSuggestions, selectChangedAnnotations } from "./diff.js";
 import { parseAnnotations, parseGate } from "./inputs.js";
 import { annotationFor, renderBadge } from "./render.js";
+import { selectByExposure } from "../exposure.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import { runReleaseGate } from "./release-gate.js";
 import { scanInMode, type ScanOutcome } from "./scan.js";
@@ -107,7 +108,11 @@ async function planAnnotations(
     diffRange !== undefined && (scope === "changed" || options.suggestFixes === true)
       ? changedLines(root, diffRange)
       : undefined;
-  const selected = selectAnnotations(result.findings, scope, changed);
+  const selected = selectAnnotations(
+    selectByExposure(result.findings, options.showAll === true || options.mode === "diff").shown,
+    scope,
+    changed,
+  );
   const suggestions = options.suggestFixes === true && changed ? await planFixSuggestions(result, changed) : [];
   return { annotations: selected.annotated.map(annotationFor), unannotated: selected.unannotated, suggestions };
 }

@@ -63,7 +63,7 @@ test("fixture findings produce a valid CycloneDX 1.5 VEX document with evidence 
   assert.equal(vulnerabilities.length, 3);
   assert.deepEqual(
     vulnerabilities.map((entry) => entry.id),
-    ["offing:nodejs.18", "offing:npm.left-pad", "GHSA-p8p7-x288-28g6"],
+    ["GHSA-p8p7-x288-28g6", "offing:nodejs.18", "offing:npm.left-pad"],
   );
 
   const exposed = vulnerabilities.find((entry) => entry.id === "GHSA-p8p7-x288-28g6")!;

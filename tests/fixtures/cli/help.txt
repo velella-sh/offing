@@ -1,11 +1,12 @@
 Offing — local-first deprecation intelligence
 
 Usage:
-  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid>]
-  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid>]   # scan an in-memory demo project that always has findings
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # scan an in-memory demo project that always has findings
   offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
   offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias
   offing scan [path] --min-support-days <n>   # warn on lines whose support ends within n days
+  offing scan [path] --show-all   # also list findings with no source usage
   offing scan [path] --write-status
   offing scan [path] --interactive   # browse findings and open them in $EDITOR; plain text when not a terminal
   offing scan [path] --fail-on <severity|none>   # exit 1 when a finding is at or above the severity

@@ -107,6 +107,8 @@ export interface GitHubActionOptions {
    * post them as one review of `suggestion` comments. Only meaningful in diff mode.
    */
   suggestFixes?: boolean;
+  /** Annotate findings with no source usage too. */
+  showAll?: boolean;
   /** Raw `agent-authors` input: comma-separated logins whose pull requests get the agent section, or `none`. */
   agentAuthors?: string;
   /** Login of the pull request author, taken from the event. */

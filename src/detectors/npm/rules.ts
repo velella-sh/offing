@@ -10,6 +10,7 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { DetectorFinding } from "../../sdk.js";
 import { impactFor } from "../../source-usage.js";
 import { parseVers, versContains } from "@velella/ebb/vers/index";
+import { packageMentions } from "../../usage/mentions.js";
 import { usagesOwnedBy } from "../../workspaces.js";
 import { shortestDependencyPath } from "./dependency-graph.js";
 import { declarationLine, declaredDependencies } from "./manifest.js";
@@ -136,11 +137,45 @@ export function matchPackageRules(project: NpmProject, packageRules: readonly Pa
   return matched;
 }
 
+/** A configuration file at the repository root serves every project in it. */
+const sharedConfiguration = /^(?:\.[^/]*|[^/]*config[^/]*|package\.json)$/u;
+
+const mentionKey = (directory: string, name: string): string => `${directory}\0${name}`;
+
+/**
+ * The project and package pairs where the matchers found no usage but a file of that project, or a shared
+ * configuration, still names the package. Usage was not measured for those.
+ */
+export async function unmeasuredMentions(
+  root: string,
+  matched: readonly MatchedPackageRule[],
+  usagesByRule: ReadonlyMap<string, SourceUsage[]>,
+  projectDirectories: string[],
+): Promise<Set<string>> {
+  const unused = matched.filter(({ rule, project }) => {
+    const usages = usagesByRule.get(rule.id) ?? [];
+    return rule.usage?.length && usagesOwnedBy(usages, project.directory, projectDirectories).length === 0;
+  });
+  const mentions = await packageMentions(root, new Set(unused.map(({ rule }) => rule.package)));
+  return new Set(
+    unused
+      .filter(({ rule, project }) => {
+        const found = mentions.get(rule.package) ?? [];
+        return (
+          found.some(({ location }) => sharedConfiguration.test(location.path)) ||
+          usagesOwnedBy(found, project.directory, projectDirectories).length > 0
+        );
+      })
+      .map(({ rule, project }) => mentionKey(project.directory, rule.package)),
+  );
+}
+
 export function matchedRuleFinding(
   root: string,
   { rule, project, range, section, via }: MatchedPackageRule,
   usagesByRule: Map<string, SourceUsage[]>,
   projectDirectories: string[],
+  mentioned: ReadonlySet<string>,
 ): DetectorFinding {
   const resolved = [...(project.resolved.get(rule.package) ?? [])].sort(semver.compare);
   const resolvedText = resolved.length > 0 ? resolved.join(", ") : "not found in a supported lockfile";
@@ -148,6 +183,9 @@ export function matchedRuleFinding(
   const path = relativePosix(root, project.manifestPath);
   // Each project reports the usages inside its own directory; the root keeps the ones outside every workspace.
   const usages = usagesOwnedBy(required(usagesByRule.get(rule.id), "usage"), project.directory, projectDirectories);
+  // No matchers, or a mention they cannot read, means usage was not measured, not that there is none.
+  const measured =
+    Boolean(rule.usage?.length) && (usages.length > 0 || !mentioned.has(mentionKey(project.directory, rule.package)));
   return {
     id: `${rule.id}:${path}:${line}`,
     ruleId: rule.id,
@@ -164,7 +202,6 @@ export function matchedRuleFinding(
     ...(rule.deadline ? { deadline: rule.deadline } : {}),
     ...(rule.migration ? { migration: rule.migration } : {}),
     sources: rule.sources,
-    usages,
-    impact: impactFor(usages),
+    ...(measured ? { usages, impact: impactFor(usages) } : {}),
   };
 }

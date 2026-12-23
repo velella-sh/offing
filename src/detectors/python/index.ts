@@ -171,8 +171,8 @@ function packageFinding(
     ...(rule.deadline ? { deadline: rule.deadline } : {}),
     ...(rule.migration ? { migration: rule.migration } : {}),
     sources: rule.sources,
-    usages: owned,
-    impact: impactFor(owned),
+    // No matchers means usage was not measured, which is not the same as measured and unused.
+    ...(rule.usage?.length ? { usages: owned, impact: impactFor(owned) } : {}),
   };
 }
 
@@ -211,7 +211,7 @@ async function packageFindings(
 
 export class PythonDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "2";
+  readonly version = "3";
   readonly id = "python";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

@@ -187,6 +187,10 @@ Pipe the payload into your own webhook step. The URL lives in a secret, and the 
 
 Use `--format teams` with a Teams workflow URL, or `--format webhook` with any endpoint, in the same way.
 
+## What the Action lists by default
+
+In scan mode the job summary, pull request comment, and annotations rank findings by use in code and deadline, and leave out packages with no source usage, saying how many. Gates, outputs, and reports cover every finding. Set `show-all: true` to list them all. The rules are in [exposure ranking v1](spec/exposure/v1.md).
+
 ## Inputs and outputs
 
 The [v1 contract](spec/action/v1.md) defines every input and output, the exit

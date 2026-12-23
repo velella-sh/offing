@@ -35,7 +35,7 @@ const emptyScan = (): ScanResult => ({
 
 test("every registered reporter declares the contract with a unique id", () => {
   assertReporterContract();
-  assert.equal(SCAN_REPORTERS.length, 13);
+  assert.equal(SCAN_REPORTERS.length, 14);
   assert.ok(SCAN_REPORTERS.every((reporter) => reporter.apiVersion === REPORTER_API_VERSION));
   assert.equal(getScanReporter("nope"), undefined);
   assert.equal(getScanReporter("sarif")?.id, "sarif");
@@ -51,7 +51,7 @@ test("usage errors still list formats in the historical order", () => {
   assert.equal(formatExpectedList(sparse), "json");
   assert.equal(
     formatExpectedList(),
-    "text, json, markdown, junit, sarif, rdjson, codequality, compact, html, slack, teams, webhook, or mermaid",
+    "text, json, markdown, junit, sarif, rdjson, codequality, compact, html, slack, teams, webhook, mermaid, or vex",
   );
 });
 
@@ -80,6 +80,7 @@ test("scan-only extras and command gates match the pre-contract CLI rules", () =
     slack: [],
     teams: [],
     webhook: [],
+    vex: [],
   });
   assert.deepEqual(Object.fromEntries(formatCommandGates()), {
     mermaid: {

@@ -92,6 +92,7 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-within
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy
 complete -c offing -n '__fish_seen_subcommand_from scan' -l policy-online
 complete -c offing -n '__fish_seen_subcommand_from scan' -l all
+complete -c offing -n '__fish_seen_subcommand_from scan' -l show-all
 complete -c offing -n '__fish_seen_subcommand_from scan' -l by-owner
 complete -c offing -n '__fish_seen_subcommand_from scan' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from scan' -l only

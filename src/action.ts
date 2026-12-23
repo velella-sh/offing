@@ -171,6 +171,8 @@ function policyFailureNote(outcome: GitHubActionOutcome): string {
   return expired + policy;
 }
 
+const showAll = (): boolean => process.env["INPUT_SHOW-ALL"] === "true";
+
 function scanCommentBody(
   outcome: GitHubActionOutcome,
   unannotated: UnannotatedFindings | undefined,
@@ -203,6 +205,7 @@ function scanCommentBody(
     commentAgent,
     commentCountdown,
     reviewed,
+    showAll(),
   );
   const proposalNote = proposal ? `\n${renderBaselineProposal(proposal.path, proposal.baseline)}` : "";
   const forecastNote = forecast ? `\n${forecast}` : "";
@@ -241,6 +244,9 @@ function stepSummaryBody(
     packages,
     unannotated,
     agent,
+    undefined,
+    0,
+    showAll(),
   );
   const count = proposal?.baseline.findings.length ?? 0;
   const proposalNote = proposal
@@ -571,6 +577,7 @@ function policyOptionsFor(ctx: RunContext): Partial<RunOptions> {
     ...(env["INPUT_MIN-SUPPORT-DAYS"] ? { minSupportDays: Number(env["INPUT_MIN-SUPPORT-DAYS"]) } : {}),
     ...(ctx.inputAnnotations ? { annotations: ctx.inputAnnotations } : {}),
     ...(ctx.suggestFixes && ctx.diff && !ctx.fork ? { suggestFixes: true } : {}),
+    ...(showAll() ? { showAll: true } : {}),
     ...(severity ? { failOnSeverity: severity as SeverityGate } : {}),
   };
 }

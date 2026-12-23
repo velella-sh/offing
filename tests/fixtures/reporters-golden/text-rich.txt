@@ -6,11 +6,6 @@ Excluded: docker
 Data: bundled 2026.11.01, evidence reviewed through 2026-10-31 (1 day ago), stale — Ebb: https://github.com/velella-sh/ebb
 Unclassified: 2 pinned references (use JSON output for details)
 
-LOW Title b
-src/z.ts:4
-Confidence: range
-Summary b
-
 HIGH request <deprecated>
 package.json:12
 Confidence: exact
@@ -30,6 +25,11 @@ CRITICAL Title c
 Dockerfile
 Confidence: range
 Summary c
+
+LOW Title b
+src/z.ts:4
+Confidence: range
+Summary b
 
 INFO Title d
 src/z.ts:2

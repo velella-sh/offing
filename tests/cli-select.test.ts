@@ -65,7 +65,7 @@ test("--only keeps the named ecosystem and labels the JSON and text report", asy
     expected,
   );
 
-  const text = await invokeCli("scan", smoke, "--no-cache", "--only", lot);
+  const text = await invokeCli("scan", smoke, "--no-cache", "--only", lot, "--show-all");
   assert.equal(text.code, 0);
   assert.match(text.stdout, new RegExp(`Findings: ${expected.length}\\nOnly: ${lot}\\n`));
 });
