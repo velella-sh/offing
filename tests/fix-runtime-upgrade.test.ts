@@ -148,3 +148,11 @@ test("never moves below a newer pin and reports what it cannot rewrite", async (
   assert.equal(plan.refusals.length, 1);
   assert.match(after["package.json"] ?? "", />=18 <21/);
 });
+
+test("reads an ARG that a golang FROM uses, also one that names no Go release", async () => {
+  const root = await repository({ Dockerfile: "ARG GO=bookworm\nFROM golang:${GO}\n" });
+  const plan = await planRuntimeUpgrade(root, "go", DAY);
+  await rm(root, { recursive: true, force: true });
+  assert.deepEqual(plan.patches, []);
+  assert.match(plan.refusals[0]?.reason ?? "", /does not name a Go release line/);
+});

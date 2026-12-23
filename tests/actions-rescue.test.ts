@@ -208,3 +208,26 @@ test("fix --actions --pr and fleet --actions --pr publish from a github.com orig
   assert.equal(fleet.code, 1);
   assert.match(fleet.stderr, /o\/missing: failed: /);
 });
+
+test("fix --runtime refuses an unknown name, and --pr publishes the upgrade branch", async () => {
+  const { server, remote, root } = await repository();
+  await writeFile(join(root, ".nvmrc"), "18\n");
+  git(root, "add", ".");
+  git(root, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "-m", "pin");
+  git(root, "push", "-q", "origin", "HEAD:main");
+  git(root, "remote", "set-url", "origin", "https://github.com/o/r.git");
+  const env = { GITHUB_TOKEN: "t", GIT_CONFIG_GLOBAL: join(roots.at(-1) ?? "", "gitconfig") };
+  await writeFile(env.GIT_CONFIG_GLOBAL, `[url "${server}/"]\n\tinsteadOf = https://github.com/\n`);
+  stubGitHub();
+
+  assert.match((await runCli(["fix", root, "--runtime", "ruby"], { env })).stderr, /node, python, go/);
+  assert.match((await runCli(["fix", root, "--runtime", "node", "--lockfile"], { env })).stderr, /Usage/);
+  const preview = await runCli(["fix", root, "--runtime", "node"], { env });
+  assert.match(preview.stderr, /supported LTS line/);
+  assert.match(preview.stdout, /\+\+\+ b\/\.nvmrc/);
+  const published = await runCli(["fix", root, "--runtime", "node", "--pr"], { env });
+  assert.equal(published.code, 0, published.stderr);
+  assert.match(published.stdout, /o\/r: opened/);
+  assert.match(git(remote, "show", "offing/runtime-node:.nvmrc"), /^\d+$/);
+  assert.notEqual(git(remote, "show", "offing/runtime-node:.nvmrc"), "18");
+});
