@@ -137,7 +137,7 @@ npm run validate:public-repos -- --offline
 
 ## Release cold-start matrix
 
-[Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. Until publication, the workflow's public baseline is 0.1.2 for npm and native binaries. GHCR denied anonymous pulls of the 0.1.2 image. Enable `public_image` when replaying a release with an anonymously pullable image.
+[Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. The workflow's public baseline defaults to 0.1.3. No 0.1.2 image was published, so enable `public_image` only for 0.1.3 or later.
 
 | Metric | Runner and cache conditions | Ceiling |
 | --- | --- | ---: |
@@ -152,12 +152,25 @@ npm run validate:public-repos -- --offline
 The download and install samples include network variance. Compare the raw samples along with the median; do not compare local candidate acquisition times to public network download times as though they represented the same phase. Scan budgets reuse the fixture, synthetic monorepo and pinned Babel checks from `ci.yml` and apply on merge-queue runs and pushes to `main`. CI also forces both budget violations on the synthetic fixture and checks that both are reported with a failing exit status.
 
 ```bash
-node benchmarks/cold-start.ts npm @velella/offing@0.1.2 npm-public.json
+node benchmarks/cold-start.ts npm @velella/offing@0.1.3 npm-public.json
 node benchmarks/cold-start.ts npm ./candidate.tgz npm-candidate.json
 node benchmarks/cold-start.ts binary ./offing-binary binary-candidate.json
-node benchmarks/cold-start.ts docker ghcr.io/velella-sh/offing:0.1.2 docker-public.json 5000
+node benchmarks/cold-start.ts docker ghcr.io/velella-sh/offing:0.1.3 docker-public.json 5000
 # Deliberately fail the gate after recording the samples.
-node benchmarks/cold-start.ts npm @velella/offing@0.1.2 budget-failure.json 0.001
+node benchmarks/cold-start.ts npm @velella/offing@0.1.3 budget-failure.json 0.001
 ```
+
+### 0.1.3 published results
+
+[Run 51307302485](https://github.com/velella-sh/offing/actions/runs/51307302485), 2026-12-23, ref `ff6e9c3d56ffad49d2c6e9bed4d711b906f63fe2`, npm Ebb data 0.2.10. Medians of three samples of the published artifacts; the raw samples and the candidate reports are in the run's artifacts. Every median is under its ceiling.
+
+| First output, median | Ubuntu x64 | macOS arm64 | Windows x64 |
+| --- | ---: | ---: | ---: |
+| npm, after installation | 658 ms | 411 ms | 933 ms |
+| npm, cold `npx`-equivalent | 2,769 ms | 2,442 ms | 30,736 ms |
+| Standalone binary | 867 ms | 1,017 ms | 4,841 ms |
+| Linux container | 892 ms | not measured | not measured |
+
+The packaged CLI scanned pinned Babel in at most 3,042 ms with 205 MiB peak RSS.
 
 Comparable-tool observation: [Renovate #12736](https://github.com/renovatebot/renovate/issues/12736) reports a self-hosted performance regression and requests investigation (0 GitHub reactions when checked). This is one report, with no inference about wider demand.
