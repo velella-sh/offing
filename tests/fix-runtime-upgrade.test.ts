@@ -87,7 +87,10 @@ test("moves every Node.js place to one LTS line and leaves no drift", async () =
   assert.equal(after[".nvmrc"], "v24");
   assert.equal(after[".node-version"], "24\n");
   assert.match(after["package.json"] ?? "", /">=24".*\n.*"\^24".*\n.*"24"/);
-  assert.equal(after.Dockerfile, "ARG NODE_VERSION=24\nFROM node:${NODE_VERSION}-alpine\nFROM node:24-bookworm AS build\n");
+  assert.equal(
+    after.Dockerfile,
+    "ARG NODE_VERSION=24\nFROM node:${NODE_VERSION}-alpine\nFROM node:24-bookworm AS build\n",
+  );
   assert.match(after[".github/workflows/ci.yml"] ?? "", /node: \[24\]\n/);
   assert.match(after[".github/workflows/ci.yml"] ?? "", /node:\n {10}- 24\n {4}steps:/);
   assertNoDrift(drift);

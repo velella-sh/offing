@@ -549,14 +549,19 @@ async function reportFixPublication(done: FixPullRequestOutcome, reporting: Acti
   await summary(reporting, message + (done.labelFailure ? " The requested labels could not be added." : ""));
 }
 
-/** The branch, title and change set of a runtime upgrade pull request, which replaces the fixes pull request. */
-async function runtimePublication(result: ScanResult, runtime: string) {
+/** With `fix-runtime`, the runtime upgrade's branch, title and change set replace those of the fixes pull request. */
+async function withRuntime(
+  target: FixPullRequestTarget,
+  result: ScanResult,
+  runtime: string,
+): Promise<FixPullRequestTarget> {
+  if (runtime === "") return target;
   const { isUpgradeRuntime, planRuntimeUpgrade, UPGRADE_RUNTIMES } = await import("./fix/runtime-upgrade.js");
   if (!isUpgradeRuntime(runtime)) throw new Error(`fix-runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`);
   const plan = await planRuntimeUpgrade(result.root, runtime, result.asOf ?? result.scannedAt.slice(0, 10));
   console.log(plan.note);
   for (const { path, line, reason } of plan.refusals) console.log(`${path}:${line}: ${reason}`);
-  return { plan, branch: `offing/runtime-${runtime}`, title: `Offing: upgrade the ${runtime} runtime` };
+  return { ...target, plan, branch: `offing/runtime-${runtime}`, title: `Offing: upgrade the ${runtime} runtime` };
 }
 
 /** A publication failure warns and records a reason without changing the scan outcome. */
@@ -579,10 +584,7 @@ export async function publishActionFixes(
     return;
   }
   try {
-    const done = await publishFixPullRequest(
-      result,
-      runtime === "" ? target : { ...target, ...(await runtimePublication(result, runtime)) },
-    );
+    const done = await publishFixPullRequest(result, await withRuntime(target, result, runtime));
     if (done.artifactPath) await reporting.setOutput("fix-pr-artifact-path", done.artifactPath);
     if (done.number !== undefined) await reporting.setOutput("fix-pr-number", String(done.number));
     if (done.url) await reporting.setOutput("fix-pr-url", done.url);

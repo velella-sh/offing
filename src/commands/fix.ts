@@ -39,12 +39,17 @@ const FIX_FLAGS = new Set([
 function validFixArguments(args: readonly string[], positional: readonly string[]): boolean {
   const has = (flag: string): boolean => args.includes(flag);
   const unknownFlag = args.slice(1).find((argument) => argument.startsWith("-") && !FIX_FLAGS.has(argument));
-  return !(
-    unknownFlag !== undefined ||
-    positional.length > 1 ||
+  if (unknownFlag !== undefined || positional.length > 1) return false;
+  return !conflictingFlags(has);
+}
+
+/** True for two flags that cannot be combined, or one that needs another. */
+function conflictingFlags(has: (flag: string) => boolean): boolean {
+  const printed = ["--dry-run", "--branch", "--json", "--show"].some(has);
+  return (
     (has("--dry-run") && has("--branch")) ||
     (has("--json") && has("--show")) ||
-    (has("--pr") && (!(has("--actions") || has("--runtime")) || ["--dry-run", "--branch", "--json", "--show"].some(has))) ||
+    (has("--pr") && (printed || !(has("--actions") || has("--runtime")))) ||
     (has("--runtime") && ["--actions", "--lockfile", "--show"].some(has)) ||
     (has("--no-animation") && !has("--show")) ||
     (has("--lockfile") && has("--actions"))
@@ -74,6 +79,29 @@ async function show(run: FixRun, after: number): Promise<void> {
 /** `--actions` limits the scan, and so the fixes, to GitHub Actions workflows and action metadata. */
 function detectorsFor(args: readonly string[]) {
   return args.includes("--actions") ? [githubActionsDetector] : builtInDetectors;
+}
+
+function upgradeRuntime(value: string | undefined): UpgradeRuntime | undefined {
+  return value !== undefined && isUpgradeRuntime(value) ? value : undefined;
+}
+
+function usageProblem(
+  args: readonly string[],
+  positional: readonly string[],
+  runtime: UpgradeRuntime | undefined,
+): string | undefined {
+  if (!validFixArguments(args, positional))
+    return "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]";
+  if (args.includes("--runtime") && !runtime) return `--runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`;
+  return undefined;
+}
+
+/** The fixers' plan, or the runtime upgrade that replaces it, whose choice of line is said out loud. */
+async function planFor(scanned: ScanResult, runtime: UpgradeRuntime | undefined): Promise<FixPlan> {
+  if (!runtime) return planFixReport(scanned);
+  const upgrade = await planRuntimeUpgrade(scanned.root, runtime, scanned.asOf ?? scanned.scannedAt.slice(0, 10));
+  process.stderr.write(`${upgrade.note}\n`);
+  return upgrade;
 }
 
 /** Actions with no automatic upgrade are reported with the reason, never dropped silently. */
@@ -159,26 +187,15 @@ export const command: CliCommand = {
       const pre = preScanPhase(state, ctx);
       if (pre !== undefined) return pre;
       // Patches are printed unless --branch asks for a local, reviewable commit; nothing is ever pushed.
-      if (!validFixArguments(state.args, state.positional)) {
-        return ctx.fail(
-          "usage",
-          "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]",
-        );
-      }
-      const runtime = state.optionValue("--runtime");
-      if (state.args.includes("--runtime") && !isUpgradeRuntime(runtime ?? "")) {
-        return ctx.fail("usage", `--runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`);
-      }
-      const upgrade = runtime as UpgradeRuntime | undefined;
+      const upgrade = upgradeRuntime(state.optionValue("--runtime"));
+      const problem = usageProblem(state.args, state.positional, upgrade);
+      if (problem) return ctx.fail("usage", problem);
       if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx, upgrade);
       const branch = state.args.includes("--branch");
       const json = state.args.includes("--json");
       const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
       const scanned = branch && json ? await identifyScan(scan) : scan;
-      const day = scanned.asOf ?? scanned.scannedAt.slice(0, 10);
-      const planned = upgrade ? await planRuntimeUpgrade(scanned.root, upgrade, day) : undefined;
-      if (planned) process.stderr.write(`${planned.note}\n`);
-      const plan = planned ?? (await planFixReport(scanned));
+      const plan = await planFor(scanned, upgrade);
       if (state.args.includes("--lockfile")) await addTransitiveOverrides(scanned, plan);
       if (json && !branch) {
         process.stdout.write(`${JSON.stringify({ schemaVersion: "offing.fix.v1", ...plan }, null, 2)}\n`);

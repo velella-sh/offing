@@ -23,7 +23,7 @@ const COLLECTORS = { node: nodejsDriftCollector, python: pythonCollector, go: go
 
 export type UpgradeRuntime = keyof typeof COLLECTORS;
 
-export const UPGRADE_RUNTIMES = Object.keys(COLLECTORS) as UpgradeRuntime[];
+export const UPGRADE_RUNTIMES = Object.keys(COLLECTORS);
 
 export function isUpgradeRuntime(value: string): value is UpgradeRuntime {
   return Object.hasOwn(COLLECTORS, value);
@@ -119,7 +119,7 @@ const unquoted = (value: string): string => value.trim().replace(/^(["'])(.*)\1$
 function collapse(lines: string[], group: readonly number[], removed: Set<number>): void {
   const seen = new Set<string>();
   for (const index of group) {
-    const line = lines[index] as string;
+    const line = lines[index] ?? "";
     if (/\[[^\]]*\]/.test(line)) {
       lines[index] = line.replace(/\[([^\]]*)\]/, (_, list: string) => {
         const entries = new Map(list.split(",").map((item) => [unquoted(item), item.trim()]));
@@ -151,6 +151,27 @@ function fileDiff(path: string, before: string, after: string): string {
   ].join("\n");
 }
 
+/** True for a pin that already is on the line, is a floor that is left alone, or is a newer alternative. */
+function keeps(pin: RuntimePin, target: string, alternative: boolean): boolean {
+  if (pin.release === undefined || pin.release === target) return true;
+  if (pin.kind === "floor") return !RAISED_FLOORS.has(pin.source);
+  // A newer alternative stays: the list still includes the chosen line.
+  return alternative && compareReleases(pin.release, target) > 0;
+}
+
+/** The pin's line moved to `target`, or why it cannot be rewritten exactly. */
+function movedLine(
+  line: string,
+  pin: RuntimePin,
+  target: string,
+  pins: readonly RuntimePin[],
+): { line: string } | { reason: string } {
+  if (line.includes("@sha256:")) return { reason: "The image is pinned by digest." };
+  const next = respell(pin, target, pins);
+  const moved = next === undefined ? undefined : replaceValue(line, pin.raw, next);
+  return moved === undefined ? { reason: `\`${pin.raw}\` is not a single version.` } : { line: moved };
+}
+
 /** Rewrites one file's pins and returns its new contents; a pin it cannot rewrite is reported through `refuse`. */
 function rewriteFile(
   contents: string,
@@ -166,21 +187,13 @@ function rewriteFile(
     const alternative = isAlternative(pin, pins);
     const group = alternative ? (pin.group ?? pin.source) : undefined;
     if (group !== undefined) groups.set(group, [...new Set([...(groups.get(group) ?? []), index])]);
-    if (pin.release === undefined || pin.release === target) continue;
-    if (pin.kind === "floor" && !RAISED_FLOORS.has(pin.source)) continue;
-    // A newer alternative stays: the list still includes the chosen line.
-    if (alternative && compareReleases(pin.release, target) > 0) continue;
-    const line = lines[index] ?? "";
-    const next = line.includes("@sha256:") ? undefined : respell(pin, target, pins);
-    const rewritten = next === undefined ? undefined : replaceValue(line, pin.raw, next);
-    if (rewritten === undefined) {
-      refuse(
-        pin,
-        line.includes("@sha256:") ? "The image is pinned by digest." : `\`${pin.raw}\` is not a single version.`,
-      );
+    if (keeps(pin, target, alternative)) continue;
+    const moved = movedLine(lines[index] ?? "", pin, target, pins);
+    if ("reason" in moved) {
+      refuse(pin, moved.reason);
       continue;
     }
-    lines[index] = rewritten;
+    lines[index] = moved.line;
     if (group !== undefined) changed.add(group);
   }
   const removed = new Set<number>();
@@ -189,11 +202,7 @@ function rewriteFile(
 }
 
 /** Plans the one change set that moves `runtime` to one line everywhere the repository states it. */
-export async function planRuntimeUpgrade(
-  root: string,
-  runtime: UpgradeRuntime,
-  day: string,
-): Promise<RuntimeUpgrade> {
+export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, day: string): Promise<RuntimeUpgrade> {
   const pins = await COLLECTORS[runtime].collect(root);
   const highest = pins
     .filter((pin) => !isAlternative(pin, pins))

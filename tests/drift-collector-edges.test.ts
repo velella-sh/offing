@@ -100,6 +100,7 @@ test("python: dynamic and untagged images, Azure stages, and floors without a us
       kind: "pin",
       release: "3.11",
     },
+    { path: "Dockerfile", line: 1, source: "Dockerfile ARG", raw: "3.12", kind: "pin", release: "3.12" },
     {
       path: "Dockerfile",
       line: 2,

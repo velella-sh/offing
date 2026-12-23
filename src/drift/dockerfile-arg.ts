@@ -18,8 +18,8 @@ export function argImages(contents: string, images: readonly string[]): ArgImage
   const found = new Map<number, ArgImage>();
   const named = new RegExp(`^(?:docker\\.io/)?(?:library/)?(?:${images.join("|")})(?::(.*))?$`);
   for (const [index, line] of contents.split(/\r?\n/).entries()) {
-    const argument = ARG.exec(line);
-    if (argument) defaults.set(argument[1] as string, { line: index + 1, value: argument[3] as string });
+    const [, name, , value] = ARG.exec(line) ?? [];
+    if (name !== undefined && value !== undefined) defaults.set(name, { line: index + 1, value });
     const reference = FROM.exec(line)?.[1];
     if (reference === undefined) continue;
     const whole = /^\$\{?([A-Za-z_]\w*)\}?$/.exec(reference)?.[1];

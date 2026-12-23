@@ -363,7 +363,10 @@ function collectDockerfile(contents: string, path: string, pins: RuntimePin[]): 
       });
     }
   }
-  for (const { line, value } of argImages(contents, [...NODE_IMAGES].map((name) => name.replace("library/", "")))) {
+  for (const { line, value } of argImages(
+    contents,
+    [...NODE_IMAGES].map((name) => name.replace("library/", "")),
+  )) {
     const tag = value.includes(":") ? value.slice(value.lastIndexOf(":") + 1) : value;
     pins.push(makePin(path, line, `${path.slice(path.lastIndexOf("/") + 1)} ARG`, value, "pin", resolveTag(tag)));
   }

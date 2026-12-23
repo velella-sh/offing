@@ -43,7 +43,7 @@ _offing() {
         rollup) _arguments '--owners' '--json' '--html' '--format' '*:path:_files' ;;
         renovate-preset) _arguments '--data-version' '*:path:_files' ;;
         dependabot-config) _arguments '--data-version' '*:path:_files' ;;
-        fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '--actions' '--pr' '--lockfile' '*:path:_files' ;;
+        fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '--actions' '--pr' '--lockfile' '--runtime' '*:path:_files' ;;
         check) _arguments '--fail-on' '--json' '--format' '--data-version' '*:path:_files' ;;
         check-snippet) _arguments '--path' '--project-file' '--json' '*:path:_files' ;;
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;

@@ -319,6 +319,7 @@ Prints a `dependabot.yml` that groups updates for deprecated packages. It writes
 
 ```bash
 offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]
+offing fix [path] --runtime <node|python|go> [--dry-run | --branch | --pr] [--json]
 ```
 
 Prints patches for deterministic fixes; nothing is written by default. Apply the printed patches with `offing fix | git apply`.
@@ -331,6 +332,12 @@ Prints patches for deterministic fixes; nothing is written by default. Apply the
 | `--show` | Play the fix as a before-and-after view: each patch's removed lines in red, then its added lines in green, then the findings left unchanged in dim text with their reasons, ending on `12 → 3 findings`. Without `--branch` nothing is written to the repository; the "after" count comes from scanning a temporary copy with the patches applied. With `--branch` it shows what was committed. Cannot be combined with `--json`. |
 | `--no-animation` | With `--show`, print the static view instead of typing it out. Off a terminal the static view is always used. |
 | `--lockfile` | Also override transitive end-of-life npm packages and refresh the lockfile. **This runs npm, pnpm or Yarn Classic and uses the network** ([decision 0115](decisions/0115-fix-lockfile-runs-package-manager.md)). Lifecycle scripts are off and the work happens in a temporary copy of `package.json` and the lockfile. An override is added only when a newer release outside the lifecycle rule fits every parent range; otherwise the blocking parents and the dependency path are reported. Root `package.json` only, no workspaces. |
+| `--runtime <name>` | Move every version pin of `node`, `python` or `go` to one release line, instead of running the fixers. See below. |
+| `--pr` | With `--runtime` (or `--actions`), push the change and open or update one pull request. |
+
+#### Runtime upgrades
+
+`offing fix --runtime <name>` rewrites the places [`offing drift`](#drift) reads: version files, `.tool-versions`, `package.json` `engines` and `devEngines`, the `go.mod` toolchain, Dockerfile `FROM` and the `ARG` that feeds it, CI images, `setup-*` inputs and CI matrices. Node.js moves to a supported LTS line. Python and Go have no LTS, so they move to the next supported line, and the output and pull request say so. The line is never below a newer pin or floor the repository already states. `requires-python` and the `go` directive are left unchanged. A value that cannot be rewritten exactly, such as a compound range or a digest-pinned image, is listed as a warning. Check that rewritten image tags exist and run your tests before merging.
 
 ### `baseline`
 
