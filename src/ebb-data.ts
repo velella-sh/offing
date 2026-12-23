@@ -58,8 +58,14 @@ export async function bundledRules(): Promise<RegistryV2Rule[]> {
   return loaded;
 }
 
+/** Far longer than any product name or alias. */
+const MAX_PRODUCT_NAME_LENGTH = 200;
+
 export async function lookupProduct(name: string, version?: string) {
   const current = await import("@velella/ebb/lookup");
+  // Ebb's "did you mean" compares the whole name with every alias, which takes seconds on a pasted blob.
+  if (name.length > MAX_PRODUCT_NAME_LENGTH && !name.toLowerCase().startsWith("pkg:"))
+    throw new current.LookupError(`Unknown product: the name is longer than ${MAX_PRODUCT_NAME_LENGTH} characters.`);
   const result = await current.lookupProduct(name, version);
   const purl = detectorIdentity(result.product.purl);
   if (purl === result.product.purl) return result;
