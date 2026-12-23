@@ -1,1 +1,0 @@
-- Make the agent edit hook start faster by building it into one file and loading the hook installer only during setup.

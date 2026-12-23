@@ -1,1 +1,0 @@
-- Override a transitive end-of-life npm package with `offing fix --lockfile` through npm `overrides`, Yarn `resolutions` or `pnpm.overrides` with a refreshed lockfile, or report the parent range that blocks it. (#1450)

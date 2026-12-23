@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-const PACKAGE_SPEC = "offing@0.1.3";
+const PACKAGE_SPEC = "offing@0.1.4";
 const NON_DEPENDENCY_KEYS = /* @__PURE__ */ new Set([
   "name",
   "version",

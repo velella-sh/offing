@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.1.4 - 2026-12-24
+
+- Rescue workflows broken by the Node 20 removal: `offing fix --actions --pr`, `offing fleet <organization> --actions --pr` and the Action `actions-rescue` input open one pull request per repository, and end-of-life `container:` and `services:` images in workflow jobs are now reported and fixed. (#1419)
+- Record why an Autopilot wave did not turn green in a tracking issue, and accept an Autopilot proof file in `offing verify`. Add `issues: write` to an installed Autopilot workflow to get the issue.
+- List only findings that matter by default: `offing scan` text, Markdown, and compact output and the Action summary, comment, and annotations rank by use in code and deadline and leave out packages with no source usage; `--show-all` or `show-all: true` lists everything, gates and reports are unchanged, and `--format vex` exports the ranking. (#1455)
+- Make the agent edit hook start faster by building it into one file and loading the hook installer only during setup.
+- Return a suggested version and a runnable replacement command from the guard, `check_snippet` and the Claude Code, Codex and Cursor hooks. (#1435)
+- Keep the image variant when `offing fix` upgrades a base image in Dockerfiles, Compose files and Kubernetes manifests, moving to the next codename with a warning when needed. (#1445)
+- Add `offing org-dashboard` and a GitHub Pages workflow template that publish end-of-life deadlines, the forecast and progress for every repository of an organization, and record the Ebb data version in `offing fleet --json --forecast-input`.
+- Refuse a product name longer than 200 characters at once instead of spending seconds searching for a near match, so `lookup` and the `recommend_version` MCP tool answer quickly on oversized input.
+- Move every Node.js, Python or Go version pin to one LTS or supported line with `offing fix --runtime <name>` or the Action input `fix-runtime`, and read `devEngines` and Dockerfile `ARG` pins in `offing drift`.
+- Override a transitive end-of-life npm package with `offing fix --lockfile` through npm `overrides`, Yarn `resolutions` or `pnpm.overrides` with a refreshed lockfile, or report the parent range that blocks it. (#1450)
+- `offing upgrade` of an image moves a codename or Alpine variant that the new release does not publish, such as `python:3.13-slim-buster`, instead of writing a tag that does not exist. (#1445)
+- Add `offing upgrade <name> <version> [--pr]` and the Action's opt-in `/offing upgrade` comment command, which move a runtime, image or direct npm package to a version and open a ready pull request. (#1461, #1462)
+- Point the Autopilot, fix pull request, actions rescue and upgrade workflow templates at the published `velella-sh/offing@v0` tag instead of a `v1` tag that does not exist. (#957)
+- Update parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84. (#1418)
+
 ## 0.1.3 - 2026-12-22
 
 - Starting with 0.1.3, the signed Action `v0` tag follows stable 0.x releases. The Action now uses the CLI and Docker scan exit status classes (`0`–`5`) and reports findings without blocking unless a gate is configured. Set `fail-on-severity: high` explicitly to retain the old default.

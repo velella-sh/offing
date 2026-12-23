@@ -1,1 +1,0 @@
-- Add `offing upgrade <name> <version> [--pr]` and the Action's opt-in `/offing upgrade` comment command, which move a runtime, image or direct npm package to a version and open a ready pull request. (#1461, #1462)

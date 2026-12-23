@@ -14,10 +14,10 @@ against every pinned CI template and every integration example on this page.
 
 | Integration | Pattern | Matches |
 | --- | --- | --- |
-| GitHub Action and repository | `\bvelella-sh/offing\b` | `uses: velella-sh/offing@v0.1.3`, reusable workflow `uses`, GitLab component paths |
-| npm package | `@velella/offing` | `npx @velella/offing scan`, `@velella/offing@0.1.3` |
+| GitHub Action and repository | `\bvelella-sh/offing\b` | `uses: velella-sh/offing@v0.1.4`, reusable workflow `uses`, GitLab component paths |
+| npm package | `@velella/offing` | `npx @velella/offing scan`, `@velella/offing@0.1.4` |
 | CLI scan | `\boffing\s+scan\b` | `offing scan . --fail-on high`, `npx --yes @velella/offing scan` |
-| Container image | ``\bghcr\.io/velella-sh/offing(?:[:@][^\s'"`]+)?`` | `ghcr.io/velella-sh/offing:0.1.3` |
+| Container image | ``\bghcr\.io/velella-sh/offing(?:[:@][^\s'"`]+)?`` | `ghcr.io/velella-sh/offing:0.1.4` |
 
 Use the patterns on file text, not on executed output. A repository may match more than one pattern
 when it uses several integrations.
@@ -30,7 +30,7 @@ identify Offing in each platform's configuration.
 ### GitHub Actions
 
 ```yaml
-- uses: velella-sh/offing@v0.1.3
+- uses: velella-sh/offing@v0.1.4
   with:
     fail-on-severity: high
     fail-on-eol: "true"
@@ -44,7 +44,7 @@ See the [GitHub Action guide](GITHUB_ACTION.md) and
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.3
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.4
     inputs:
       fail_on_severity: high
       fail_on_eol: "true"
@@ -60,7 +60,7 @@ See the [GitLab guide](GITLAB.md) and [`templates/offing.yml`](../templates/offi
     name: Offing lifecycle scan
     image: docker:27-cli
     script:
-      - docker run --rm ghcr.io/velella-sh/offing:0.1.3 scan /workspace --fail-on high --fail-on-eol --fail-within 30
+      - docker run --rm ghcr.io/velella-sh/offing:0.1.4 scan /workspace --fail-on high --fail-on-eol --fail-within 30
 ```
 
 See the [Bitbucket Pipelines guide](BITBUCKET.md) and
@@ -73,7 +73,7 @@ steps:
   - template: integrations/azure-pipelines/offing.yml
     parameters:
       failOn: high
-      # Runs ghcr.io/velella-sh/offing:0.1.3 through Docker.
+      # Runs ghcr.io/velella-sh/offing:0.1.4 through Docker.
 ```
 
 See the [Azure Pipelines guide](AZURE_PIPELINES.md) and
@@ -82,7 +82,7 @@ See the [Azure Pipelines guide](AZURE_PIPELINES.md) and
 ### Jenkins
 
 ```groovy
-sh 'docker run --rm --network none -v "$WORKSPACE:/workspace:ro" ghcr.io/velella-sh/offing:0.1.3 scan /workspace --fail-on high'
+sh 'docker run --rm --network none -v "$WORKSPACE:/workspace:ro" ghcr.io/velella-sh/offing:0.1.4 scan /workspace --fail-on high'
 ```
 
 See the [Jenkins guide](JENKINS.md) and

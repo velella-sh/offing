@@ -1,1 +1,0 @@
-- `offing upgrade` of an image moves a codename or Alpine variant that the new release does not publish, such as `python:3.13-slim-buster`, instead of writing a tag that does not exist. (#1445)

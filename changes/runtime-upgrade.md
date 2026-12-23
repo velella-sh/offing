@@ -1,1 +1,0 @@
-- Move every Node.js, Python or Go version pin to one LTS or supported line with `offing fix --runtime <name>` or the Action input `fix-runtime`, and read `devEngines` and Dockerfile `ARG` pins in `offing drift`.

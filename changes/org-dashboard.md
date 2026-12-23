@@ -1,1 +1,0 @@
-- Add `offing org-dashboard` and a GitHub Pages workflow template that publish end-of-life deadlines, the forecast and progress for every repository of an organization, and record the Ebb data version in `offing fleet --json --forecast-input`.

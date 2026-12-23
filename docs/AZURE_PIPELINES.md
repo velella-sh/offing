@@ -7,7 +7,7 @@ description: "Run the pinned Offing Docker image from an Azure Pipelines step te
 
 Offing ships a pinned Azure Pipelines step template at
 [`integrations/azure-pipelines/offing.yml`](../integrations/azure-pipelines/offing.yml). It runs
-the published `ghcr.io/velella-sh/offing:0.1.3` image on a Docker-enabled agent (Microsoft-hosted
+the published `ghcr.io/velella-sh/offing:0.1.4` image on a Docker-enabled agent (Microsoft-hosted
 Ubuntu agents include Docker), scans the checked-out repository, and publishes JUnit results even
 when the gate fails.
 
@@ -16,7 +16,7 @@ when the gate fails.
 Copy the template into your repository and reference it from `azure-pipelines.yml`:
 
 ```yaml
-# Runs the pinned ghcr.io/velella-sh/offing:0.1.3 image through Docker.
+# Runs the pinned ghcr.io/velella-sh/offing:0.1.4 image through Docker.
 steps:
   - template: integrations/azure-pipelines/offing.yml
     parameters:

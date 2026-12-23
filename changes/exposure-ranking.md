@@ -1,1 +1,0 @@
-- List only findings that matter by default: `offing scan` text, Markdown, and compact output and the Action summary, comment, and annotations rank by use in code and deadline and leave out packages with no source usage; `--show-all` or `show-all: true` lists everything, gates and reports are unchanged, and `--format vex` exports the ranking. (#1455)
