@@ -716,19 +716,6 @@ Forecast from 2026-10-25 to 2027-10-25 (12 months)
 6-12 months
   0 affecting this repository, 2 elsewhere
 
-=== examples/image-variant-bump ===
-Weather: clear
-Forecast from 2026-10-25 to 2027-10-25 (12 months)
-
-0-3 months
-  0 affecting this repository, 18 elsewhere
-
-3-6 months
-  0 affecting this repository, 2 elsewhere
-
-6-12 months
-  0 affecting this repository, 2 elsewhere
-
 === examples/inventory ===
 Weather: clear
 Forecast from 2026-10-25 to 2027-10-25 (12 months)

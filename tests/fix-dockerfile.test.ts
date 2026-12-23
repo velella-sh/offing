@@ -249,3 +249,15 @@ test("Compose and Kubernetes manifest images are upgraded with the same variant"
   });
   assert.deepEqual(manifest.added, ["+        - image: node:22-bookworm", '+          image: "node:22-bookworm-slim"']);
 });
+
+test("every committed sample is upgraded", async () => {
+  const names = ["alpine.Dockerfile", "slim.Dockerfile", "debian.Dockerfile", "compose.yaml", "k8s/deployment.yaml"];
+  const files: Record<string, string> = {};
+  for (const name of names) {
+    const stored = `${name.replace(/\.Dockerfile$/, ".image")}.fixture`;
+    files[name] = await readFile(resolve("tests/fixtures/image-variant-bump", stored), "utf8");
+  }
+  const result = await rewritten(files);
+  assert.equal(result.added.length, names.length);
+  assert.deepEqual(result.refusals, []);
+});
