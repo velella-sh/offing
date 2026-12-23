@@ -88,6 +88,9 @@ _offing_color() {
     -e "s/ (high|critical) / ${e}[1;91m\1${e}[0m /" \
     -e "s/ (medium) / ${e}[1;93m\1${e}[0m /" \
     -e "s/^(Status: )(affected)/\1${e}[91m\2${e}[0m/" \
+    -e "s/\[(high|critical)\]/[${e}[1;91m\1${e}[0m]/" \
+    -e "s/\[(medium)\]/[${e}[1;93m\1${e}[0m]/" \
+    -e "s/^( +Replacement: )(.*)$/\1${e}[92m\2${e}[0m/" \
     -e "s/^(Replacement: )(.*)$/${e}[2m\1${e}[0m${e}[92m\2${e}[0m/" \
     -e "s/^(Status|Data|Event|Affected versions|Deadline|Sources?|ID|Rule|Location|Repository|Findings|Confidence|Detected):/${e}[2m&${e}[0m/" \
     -e "/^--- /,\${ s/^\+[^+].*/${e}[92m&${e}[0m/; s/^-[^-].*/${e}[91m&${e}[0m/; s/^@@.*/${e}[96m&${e}[0m/; }" \

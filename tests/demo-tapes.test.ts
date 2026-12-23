@@ -123,3 +123,15 @@ test("every README GIF is an existing file of the recorded release or of one lab
   });
   assert.ok(new Set(revisions.filter(Boolean)).size <= 1, "README candidate GIFs come from different builds");
 });
+
+test("the tapes behind the README GIFs share one frame, theme and font", async () => {
+  const readme = await readFile(join(root, "README.md"), "utf8");
+  const style = async (name: string) =>
+    (await readFile(join(root, `demos/${name}.tape`), "utf8"))
+      .split("\n")
+      .filter((line) => /^Set (?!Height|Framerate|TypingSpeed)/u.test(line))
+      .sort();
+  const names = [...readme.matchAll(/\/main\/docs\/[\w./-]*?([\w-]+)\.gif/gu)].map((match) => match[1] ?? "");
+  const expected = await style("guard");
+  for (const name of names) assert.deepEqual(await style(name), expected, `demos/${name}.tape`);
+});

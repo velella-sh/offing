@@ -27,13 +27,16 @@ guard() {
   payload "$1" | offing hook "$host" 2>&1 || true
 }
 
+# The tapes export the recording colors; a plain run stays plain.
+paint() { if declare -F _offing_color >/dev/null; then _offing_color; else cat; fi; }
+
 echo "Recorded replay of the $host hook payload. No model is running."
 echo
 echo "Session 1: the agent writes package.json with jade."
 answer="$(guard "$(manifest '"jade": "^1.11.0"')")"
 # Cursor answers in JSON; show the message it hands the agent.
 if [ "$host" = cursor ]; then answer="$(node -e 'console.log(JSON.parse(process.argv[1]).agent_message)' "$answer")"; fi
-printf '%s\n\n' "$answer"
+printf '%s\n\n' "$answer" | paint
 sleep 4
 
 command="$(printf '%s\n' "$answer" | sed -n 's/^ *Run: //p')"

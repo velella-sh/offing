@@ -73,13 +73,13 @@ const supplemental = [
   // Built by `bash demos/build.sh --candidate`; rebuild from the published release before claiming a version.
   ...(
     [
-      ["actions-rescue", "ef01004d93e6901e675ef58ebac2959609b8c0f9e786aa7a26c337e87a9a8649"],
-      ["eol-bot", "ff0cfb252c0ce8e78235b978ccfe1292b8148a70853c634344ef300d1d6eb04c"],
-      ["org-dashboard", "dd4a81e31948a069a14ef4cd878ba51192b75ab39afc3538a19692cf9fafddf7"],
-      ["upgrade-on-demand", "e3063f456850eab72f31504d8af7ce44d9c673b0ec6b3f0c416d61f2460e7f41"],
-      ["agents-fresh-claude-code", "5ee7c63424b0ec183e1ed8a7b9ea7c333010d6b834f7fe38a6f14895df54ddef"],
-      ["agents-fresh-codex", "dcef5815415e53d1239c67b3e9fd0020fd178f893059fad3d57c7b2b33f8ac47"],
-      ["agents-fresh-cursor", "fbd4eae15490e7d2324073a57f99e3564ffe9ff5451277f281091cd872edbde6"],
+      ["actions-rescue", "b3767fdc84f6131cd213913437ac050ab576f0d2dd547f19a4a41b2147c324b5"],
+      ["eol-bot", "75fc73a19ae671c317acfeaa682cf5a68cefe6f8ddbb942cfcd9f6cfacee886f"],
+      ["org-dashboard", "c8cbca6eb5e01e3b60c6f0d2240b26d4263a281a3733e21e72078e404ba511bf"],
+      ["upgrade-on-demand", "d06998960b9ad3ba764774af994e78d264404105833533ce044761d240742771"],
+      ["agents-fresh-claude-code", "ed1885195dc2fd2ea19850584e1ea81340ca938965d20f6a650eb2d6947dfe42"],
+      ["agents-fresh-codex", "379083afacb234bc0769ccbf4860fa946bd2f92a5c846c59cbd1d32837366ec7"],
+      ["agents-fresh-cursor", "8ddea77831940edc17b166e95e36586230ed000289a99ba03cbc341d36825128"],
     ] as const
   ).map(([name, sha256]) => ({
     path: `docs/demos/${name}.gif`,
