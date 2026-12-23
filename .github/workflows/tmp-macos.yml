@@ -9,17 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, macos-15-intel]
+        os: [macos-latest, macos-26, macos-15, macos-14]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: $/.github/actions/setup
-        with:
-          node-version: "24"
-          cache: npm
-      - run: npm run check
-        env:
-          OFFING_HOOK_LATENCY: "0"
+      - run: uname -m
