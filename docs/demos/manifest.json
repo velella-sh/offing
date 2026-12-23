@@ -1,6 +1,6 @@
 {
   "schemaVersion": "offing.demo-manifest.v1",
-  "offingVersion": "0.1.2",
+  "offingVersion": "0.1.3",
   "recordings": [
     {
       "tape": {
@@ -11,18 +11,18 @@
       "outputs": [
         {
           "path": "docs/assets/demos/forecast.gif",
-          "sha256": "2e82eda16e03d3f76b8755a07a64f3a8c936ebb41b1e56a45674c6523643b93b",
-          "bytes": 526429
+          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
+          "bytes": 504512
         },
         {
           "path": "docs/demos/forecast.gif",
-          "sha256": "2e82eda16e03d3f76b8755a07a64f3a8c936ebb41b1e56a45674c6523643b93b",
-          "bytes": 526429
+          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
+          "bytes": 504512
         },
         {
           "path": "docs/demos/forecast.mp4",
-          "sha256": "5fda102e8989571b58f79f038cdcfbb416c8e210d6b4bef99bca97e38d05e868",
-          "bytes": 1238347
+          "sha256": "d1da3b9c326df1a1e5343dbaf5874573905e8d60cc29dc7d5d5c093078f63421",
+          "bytes": 1238346
         },
         {
           "path": "docs/demos/forecast.srt",
@@ -40,13 +40,13 @@
       "outputs": [
         {
           "path": "docs/demos/guard.gif",
-          "sha256": "197f4809085e17f9e3d73254e6025550b7cdc25e9336060a0cb2d050cc41994b",
-          "bytes": 737064
+          "sha256": "33fc28d29139155d7f704a3721a23116743ec51d2a58633910dc27159ebb7938",
+          "bytes": 756389
         },
         {
           "path": "docs/demos/guard.mp4",
-          "sha256": "03cd180fc841420070693fabfcf1f04884374f10a43cd5a86b9cd16c129e2b59",
-          "bytes": 2070115
+          "sha256": "8d8089776ef1214631bb4db0384e75676c92544c396387feac86a23194e2303e",
+          "bytes": 2066964
         },
         {
           "path": "docs/demos/guard.srt",
@@ -64,8 +64,8 @@
       "outputs": [
         {
           "path": "docs/demos/agent-review.gif",
-          "sha256": "e28f41d04b4420bf81418c564f1faf1ef1a48cc4f8d279e35b2e94465dcc014e",
-          "bytes": 69620
+          "sha256": "e453f92b0456314e3907db1596dbd27dcc708165800cd288e13663223dd3bc5b",
+          "bytes": 70586
         },
         {
           "path": "docs/demos/agent-review.srt",
