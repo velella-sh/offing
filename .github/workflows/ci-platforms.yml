@@ -70,6 +70,7 @@ jobs:
             if ! git cat-file -e "refs/tags/$tag:.github/scripts/acc-ci-platforms.ts" 2>/dev/null ||
                ! git cat-file -e "refs/tags/$tag:.github/scripts/install-published.ts" 2>/dev/null; then
               supported=false
+              # shellcheck disable=SC2016 # the backticks are Markdown, not command substitution
               printf '### CI platform verification skipped\n\nTag `%s` predates the pinned CI platform acceptance checks; publish a release containing this workflow to enable published verification.\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
             fi
           else
