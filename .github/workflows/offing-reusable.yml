@@ -129,7 +129,7 @@ jobs:
           fetch-depth: ${{ inputs.mode == 'diff' && '0' || '1' }}
           persist-credentials: false
       - id: offing
-        uses: velella-sh/offing@af42440ae91a52e3480de4b47b5cd9a6de2f796e # v0.1.1
+        uses: velella-sh/offing@df3103a5ff930710bcd7cfd76154989c04e118b9 # v0.1.2
         with:
           path: ${{ inputs.path }}
           paths: ${{ inputs.paths }}
