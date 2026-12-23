@@ -41,9 +41,7 @@ export interface TerraformPlanEngineDeclaration {
 }
 
 export type TerraformPlanDeclaration =
-  | TerraformPlanCliDeclaration
-  | TerraformPlanProviderDeclaration
-  | TerraformPlanEngineDeclaration;
+  TerraformPlanCliDeclaration | TerraformPlanProviderDeclaration | TerraformPlanEngineDeclaration;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

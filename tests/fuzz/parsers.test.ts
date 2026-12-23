@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, test } from "node:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { matchingCleEvents } from "../../src/cle-ingest.js";
 import { NpmDetector } from "../../src/detectors/npm/index.js";
@@ -191,7 +191,7 @@ for (const parser of parsers) {
           throw error;
         }
       }),
-      { numRuns: parser.runs ?? RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },
+      { numRuns: parser.runs ?? RUNS, plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)] },
     );
   });
 }
@@ -209,7 +209,7 @@ for (const parser of documentParsers) {
           throw error;
         }
       }),
-      { numRuns: parser.runs ?? RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },
+      { numRuns: parser.runs ?? RUNS, plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)] },
     );
   });
 }
@@ -230,7 +230,7 @@ for (const parser of detectorParsers) {
             throw error;
           }
         }),
-        { numRuns: parser.runs ?? RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },
+        { numRuns: parser.runs ?? RUNS, plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)] },
       );
     } finally {
       // A run that fast-check stopped at the time limit can still be writing here; retry the removal.
@@ -252,7 +252,7 @@ for (const parser of sourceParsers) {
           throw error;
         }
       }),
-      { numRuns: parser.runs ?? RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },
+      { numRuns: parser.runs ?? RUNS, plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)] },
     );
   });
 }
@@ -274,7 +274,7 @@ test("CLE matching tolerates hostile input", { timeout: TEST_TIMEOUT_MS }, () =>
         assert.ok(elapsed <= SINGLE_RUN_BUDGET_MS, `CLE matching spent ${Math.round(elapsed)}ms on one input`);
       }
     }),
-    { numRuns: RUNS, interruptAfterTimeLimit: TIME_LIMIT_MS, markInterruptAsFailure: false },
+    { numRuns: RUNS, plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)] },
   );
 });
 

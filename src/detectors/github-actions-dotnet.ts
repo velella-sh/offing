@@ -68,8 +68,7 @@ export function setupDotnetVersions(contents: string): SetupDotnetVersion[] {
 
 /** The release line a `dotnet-version` entry names, as the lowest and highest version it can stand for. */
 export type DotnetVersionClass =
-  | { kind: "versions"; lowest: string; highest: string }
-  | { kind: "unclassified"; reason: string };
+  { kind: "versions"; lowest: string; highest: string } | { kind: "unclassified"; reason: string };
 
 const UNBOUNDED = 999_999;
 const LITERAL = /^(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*|\dxx))?$/i;

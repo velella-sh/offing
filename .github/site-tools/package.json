@@ -7,6 +7,6 @@
     "@axe-core/playwright": "4.14.1",
     "@velella/lateen": "0.2.8",
     "@velella/mizzen": "0.2.13",
-    "playwright": "1.65.1"
+    "playwright": "1.66.1"
   }
 }

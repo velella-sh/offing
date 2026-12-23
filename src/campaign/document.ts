@@ -20,9 +20,7 @@ export interface Batching {
 }
 
 export type Selector =
-  | { ruleId: string }
-  | { release: { product: string; line: string } }
-  | { upgradeTarget: UpgradeTarget };
+  { ruleId: string } | { release: { product: string; line: string } } | { upgradeTarget: UpgradeTarget };
 
 export interface Campaign {
   schemaVersion: "offing.campaign.v1";
@@ -36,14 +34,7 @@ export interface Campaign {
 }
 
 export type RepositoryStatus =
-  | "queued"
-  | "running"
-  | "verified"
-  | "review"
-  | "merged"
-  | "closed"
-  | "failed"
-  | "cancelled";
+  "queued" | "running" | "verified" | "review" | "merged" | "closed" | "failed" | "cancelled";
 
 export interface PlannedCheck {
   kind: "setup" | "install" | "build" | "test";

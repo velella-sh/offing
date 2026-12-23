@@ -125,8 +125,7 @@ export const MARKER_PATTERNS = Object.freeze([
 const normalize = (value: string): string => value.replace(/^\.\//, "").replace(/^\/+/, "").replace(/\/+$/, "");
 
 export type Finding =
-  | { path: string; kind: "path"; target: string; generator: string }
-  | { path: string; kind: "marker"; marker: string };
+  { path: string; kind: "path"; target: string; generator: string } | { path: string; kind: "marker"; marker: string };
 
 /** The inventory entry a path matches, or undefined. */
 export function matchGeneratedPath(filePath: string) {

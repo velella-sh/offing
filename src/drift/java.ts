@@ -423,15 +423,7 @@ function setupJavaPins(path: string, contents: string): RuntimePin[] {
 }
 
 type CandidateFileKind =
-  | "pom"
-  | "gradle"
-  | "java-version"
-  | "sdkmanrc"
-  | "tool-versions"
-  | "dockerfile"
-  | "gitlab"
-  | "circleci"
-  | "workflow";
+  "pom" | "gradle" | "java-version" | "sdkmanrc" | "tool-versions" | "dockerfile" | "gitlab" | "circleci" | "workflow";
 
 /** The reader a candidate file gets; the first rule that matches wins, so the order is the dispatch. */
 function candidateKind(name: string, path: string): CandidateFileKind | undefined {

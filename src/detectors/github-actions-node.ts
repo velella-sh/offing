@@ -121,8 +121,7 @@ export function setupNodeVersions(contents: string): SetupNodeVersion[] {
 
 /** The release line a `node-version` entry names, as the lowest and highest version it can stand for. */
 export type NodeVersionClass =
-  | { kind: "versions"; lowest: string; highest: string }
-  | { kind: "unclassified"; reason: string };
+  { kind: "versions"; lowest: string; highest: string } | { kind: "unclassified"; reason: string };
 
 const UNBOUNDED = 999_999;
 const LITERAL = /^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?$/i;

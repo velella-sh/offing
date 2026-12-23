@@ -32,8 +32,7 @@ export function distroCodenameVersion(distro: string, name: string): string | un
 }
 
 type TagClass =
-  | { kind: "versions"; lowest: string; highest: string; version: string }
-  | { kind: "unclassified"; reason: string };
+  { kind: "versions"; lowest: string; highest: string; version: string } | { kind: "unclassified"; reason: string };
 
 /** Replaces a Debian or Ubuntu codename at the start of a Docker Hub tag with its release number, so `debian:buster` reads as `debian:10`. */
 function resolveCodename(repository: string, tag: string): string {

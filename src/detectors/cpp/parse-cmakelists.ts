@@ -41,11 +41,7 @@ export interface CmakeLanguageStandardDeclaration {
 }
 
 export type CmakeCompilerComparison =
-  | "VERSION_LESS"
-  | "VERSION_LESS_EQUAL"
-  | "VERSION_EQUAL"
-  | "VERSION_GREATER_EQUAL"
-  | "VERSION_GREATER";
+  "VERSION_LESS" | "VERSION_LESS_EQUAL" | "VERSION_EQUAL" | "VERSION_GREATER_EQUAL" | "VERSION_GREATER";
 
 export interface CmakeCompilerCheckDeclaration {
   kind: "compiler-check";
@@ -61,9 +57,7 @@ export interface CmakeCompilerCheckDeclaration {
 }
 
 export type CmakeDeclaration =
-  | CmakeMinimumVersionDeclaration
-  | CmakeLanguageStandardDeclaration
-  | CmakeCompilerCheckDeclaration;
+  CmakeMinimumVersionDeclaration | CmakeLanguageStandardDeclaration | CmakeCompilerCheckDeclaration;
 
 interface Token {
   value: string;

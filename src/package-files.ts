@@ -55,8 +55,7 @@ export interface SkippedInput {
 
 /** Either the text that was read, or the limit crossing that stopped the read. */
 export type BoundedReadResult =
-  | { contents: string; skipped: undefined }
-  | { contents: undefined; skipped: SkippedInput };
+  { contents: string; skipped: undefined } | { contents: undefined; skipped: SkippedInput };
 
 /** Either the parsed JSON value, or the limit crossing that stopped the parse. */
 export type BoundedParseResult = { value: unknown; skipped: undefined } | { value: undefined; skipped: SkippedInput };

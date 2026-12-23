@@ -51,14 +51,7 @@ const IMAGE_SOURCES = new Set([
 ]);
 
 type RepositoryFileKind =
-  | "toolchain"
-  | "cargo"
-  | "tool-versions"
-  | "dockerfile"
-  | "workflow"
-  | "gitlab"
-  | "circleci"
-  | "azure";
+  "toolchain" | "cargo" | "tool-versions" | "dockerfile" | "workflow" | "gitlab" | "circleci" | "azure";
 
 interface RepositoryFile {
   path: string;

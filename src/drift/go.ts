@@ -44,15 +44,7 @@ const GO_VERSION = /^\d+\.\d+(?:\.\d+)?(?:rc\d+)?$/;
 const DOCKER_TAG = /^(\d+)\.(\d+)(?:\.\d+)?(?:rc\d+)?([-+].*)?$/;
 
 type RepositoryFileKind =
-  | "go-mod"
-  | "go-work"
-  | "go-version"
-  | "tool-versions"
-  | "dockerfile"
-  | "workflow"
-  | "gitlab"
-  | "circleci"
-  | "azure";
+  "go-mod" | "go-work" | "go-version" | "tool-versions" | "dockerfile" | "workflow" | "gitlab" | "circleci" | "azure";
 
 interface RepositoryFile {
   path: string;

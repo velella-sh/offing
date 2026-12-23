@@ -64,14 +64,7 @@ const SOURCE_GITLAB = "GitLab CI image";
 const SOURCE_CIRCLECI = "CircleCI image";
 
 type PhpFileKind =
-  | "php-version"
-  | "tool-versions"
-  | "composer"
-  | "composer-lock"
-  | "dockerfile"
-  | "workflow"
-  | "gitlab"
-  | "circleci";
+  "php-version" | "tool-versions" | "composer" | "composer-lock" | "dockerfile" | "workflow" | "gitlab" | "circleci";
 
 interface PhpFile {
   kind: PhpFileKind;

@@ -6,8 +6,7 @@ const counters = ["turns", "tokens", "costCents"] as const;
 export type BudgetUsage = Pick<Limits, (typeof counters)[number]>;
 type Stop = "invalid-usage" | "turn-active" | `${"run" | "turn"}.${keyof Limits}`;
 type Admission =
-  | { stop: Stop }
-  | { limits: Limits; check(usage: BudgetUsage): Stop | null; finish(usage: BudgetUsage): Stop | null };
+  { stop: Stop } | { limits: Limits; check(usage: BudgetUsage): Stop | null; finish(usage: BudgetUsage): Stop | null };
 
 export function createBudget(
   budget: AutopilotConfig["budget"],

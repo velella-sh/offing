@@ -248,13 +248,7 @@ export function findOpenAlertIssue(issues: readonly IssueRecord[]): IssueRecord 
 }
 
 export type ReconcileAction =
-  | "created"
-  | "commented"
-  | "closed"
-  | "none"
-  | "would-create"
-  | "would-comment"
-  | "would-close";
+  "created" | "commented" | "closed" | "none" | "would-create" | "would-comment" | "would-close";
 
 export interface ReconcileResult {
   action: ReconcileAction;

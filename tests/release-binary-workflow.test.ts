@@ -79,7 +79,7 @@ test("binaries and checksums are signed keylessly with cosign and verified befor
   const cosign = release.steps!.find((step) => step.uses?.startsWith("sigstore/cosign-installer@"));
   assert.ok(cosign, "cosign-installer is installed");
   assert.match(cosign.uses!, /^sigstore\/cosign-installer@[0-9a-f]{40}$/);
-  assert.equal(cosign.uses, "sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532");
+  assert.equal(cosign.uses, "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab");
 
   const signIndex = release.steps!.findIndex((step) => step.run?.includes("cosign sign-blob"));
   const verifyIndex = release.steps!.findIndex((step) => step.run?.includes("cosign verify-blob"));

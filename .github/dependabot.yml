@@ -5,7 +5,10 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/site-tools"
+      - "/extensions/vscode"
     schedule:
       interval: weekly
     cooldown:

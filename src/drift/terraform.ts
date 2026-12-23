@@ -50,14 +50,7 @@ const CONSTRAINT_PART = /^(>=|>|<=|<|!=|=|~>)?\s*(\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za
 const ALIGN_RELEASE = /^(\d+)\.(\d+)(?:\.(\d+))?$/;
 
 type RepositoryFileKind =
-  | "terraform-version"
-  | "tool-versions"
-  | "tf"
-  | "dockerfile"
-  | "workflow"
-  | "gitlab"
-  | "circleci"
-  | "azure";
+  "terraform-version" | "tool-versions" | "tf" | "dockerfile" | "workflow" | "gitlab" | "circleci" | "azure";
 
 interface RepositoryFile {
   path: string;

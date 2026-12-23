@@ -19,7 +19,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { detectorParsers, documentParsers, parsers, sourceParsers, type ParserEntry } from "../fuzz/parsers.js";
 
@@ -33,11 +33,8 @@ export const TEST_TIMEOUT_MS = TIME_LIMIT_MS + 60_000;
 
 export const PROPERTY_OPTIONS = {
   numRuns: RUNS,
-  interruptAfterTimeLimit: TIME_LIMIT_MS,
-  markInterruptAsFailure: false,
-  /** A failing case names its own reason — which marker went missing — not only the input. */
-  includeErrorInReport: true,
-} as const;
+  plugins: [fc.interruptAfterTimeLimit(TIME_LIMIT_MS)],
+};
 
 /** Arbitrary text for the no-crash property. */
 export const anyText = fc.string({ maxLength: 2048 });

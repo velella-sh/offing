@@ -31,10 +31,7 @@ export const MAXIMUM_LINE_LENGTH = 4096;
 export const MAXIMUM_DECLARATIONS = 5000;
 
 export type GradleDeclaration =
-  | JdkDeclaration
-  | DynamicJdkDeclaration
-  | KotlinPluginDeclaration
-  | DependencyDeclaration;
+  JdkDeclaration | DynamicJdkDeclaration | KotlinPluginDeclaration | DependencyDeclaration;
 
 interface Scanned {
   /** The source with comments replaced by spaces; line structure is unchanged. */

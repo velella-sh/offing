@@ -24,8 +24,7 @@ export const trustedAssociations = ["OWNER", "MEMBER", "COLLABORATOR"] as const;
 export type TrustedAssociation = (typeof trustedAssociations)[number];
 
 export type CommentCommand =
-  | { kind: "explain"; findingId: string }
-  | { kind: "ignore"; findingId: string; reason: string };
+  { kind: "explain"; findingId: string } | { kind: "ignore"; findingId: string; reason: string };
 
 export type CommentParse = { command: CommentCommand } | { error: string } | undefined;
 
