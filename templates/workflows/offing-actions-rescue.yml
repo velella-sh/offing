@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: velella-sh/offing@v1 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
+      - uses: velella-sh/offing@v0 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
         with:
           actions-rescue: "true"
           actions-rescue-organization: ${{ github.repository_owner }}

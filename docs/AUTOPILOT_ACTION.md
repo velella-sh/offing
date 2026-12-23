@@ -11,7 +11,7 @@ and commit the approved argument arrays in `.offing.json`.
 
 When the installed Offing package includes this template, you can copy the
 matching file from `node_modules/@velella/offing/templates/workflows/`.
-Dispatch requires the GitHub Action tag `velella-sh/offing@v1` to be available.
+The template uses `velella-sh/offing@v0`, the moving major tag of the current release line.
 
 ```json
 {"autopilot":{"tests":[["npm","test"]]}}

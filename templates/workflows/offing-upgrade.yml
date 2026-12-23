@@ -27,6 +27,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true # zizmor: ignore[artipacked] -- the upgrade publisher pushes its branch and uploads nothing.
-      - uses: velella-sh/offing@v1 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
+      - uses: velella-sh/offing@v0 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
         with:
           upgrade-command: "true"

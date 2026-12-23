@@ -1,0 +1,1 @@
+- Point the Autopilot, fix pull request, actions rescue and upgrade workflow templates at the published `velella-sh/offing@v0` tag instead of a `v1` tag that does not exist. (#957)

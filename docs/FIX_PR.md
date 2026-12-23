@@ -4,7 +4,7 @@ title: Scheduled lifecycle fix pull requests
 
 # Scheduled lifecycle fix pull requests
 
-Copy [the workflow template](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-fix-pr.yml) into `.github/workflows/`. The template targets `v1` once that Action ref is published. The feature needs an Action release that includes the [fix PR inputs and outputs](https://velella.sh/offing/spec/action/v1/). Run it from the default branch each Monday or manually through **Run workflow**.
+Copy [the workflow template](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-fix-pr.yml) into `.github/workflows/`. The template targets `v0`, the moving major tag of the current release line. The feature needs an Action release that includes the [fix PR inputs and outputs](https://velella.sh/offing/spec/action/v1/). Run it from the default branch each Monday or manually through **Run workflow**.
 
 The job needs `contents: write` for the fix branch and `pull-requests: write` for its pull request. The repository must allow GitHub Actions to create pull requests. The template checks out full history so Offing can inspect every branch-only commit. With a shallow checkout, Offing fetches the missing history before inspecting an existing fix branch.
 

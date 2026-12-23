@@ -222,7 +222,7 @@ async function installConsumerWorkflow(root: string) {
   const workflow = parse(source) as {
     jobs: { migrate: { steps: { uses?: string; with?: Record<string, string> }[] } };
   };
-  const inputs = workflow.jobs.migrate.steps.find(({ uses }) => uses === "velella-sh/offing@v1")?.with;
+  const inputs = workflow.jobs.migrate.steps.find(({ uses }) => uses === "velella-sh/offing@v0")?.with;
   assert.ok(inputs);
   return inputs;
 }

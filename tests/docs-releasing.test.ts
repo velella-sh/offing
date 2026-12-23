@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
@@ -147,4 +147,14 @@ test("every place that carries the release version agrees with package.json", as
     await read("README.md"),
     new RegExp(`velella-sh/offing@v${version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
   );
+});
+
+// A tag that was never published cannot be resolved, so the workflow fails before it starts.
+test("workflow templates use the published major Action tag", async () => {
+  const { version } = JSON.parse(await read("package.json")) as { version: string };
+  for (const name of await readdir(resolve("templates/workflows"))) {
+    const text = await read(`templates/workflows/${name}`);
+    for (const [, major] of text.matchAll(/uses: velella-sh\/offing@v(\d+)\s/g))
+      assert.equal(major, version.split(".")[0], name);
+  }
 });
