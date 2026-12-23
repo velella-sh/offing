@@ -34,6 +34,10 @@ Type "grep -A2 schedule: ../workflow.yml" Enter
 Wait+Screen@30s /cron/
 Wait@30s /❯ *$/
 Sleep 3s
+Hide
+Type "clear" Enter
+Show
+
 Type "npx @velella/offing autopilot . --agent replay --run-replay ../turns.json" Enter
 Wait+Screen@90s /Replay verified/
 Wait@90s /❯ *$/

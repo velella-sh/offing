@@ -74,7 +74,7 @@ const supplemental = [
   ...(
     [
       ["actions-rescue", "b3767fdc84f6131cd213913437ac050ab576f0d2dd547f19a4a41b2147c324b5"],
-      ["eol-bot", "75fc73a19ae671c317acfeaa682cf5a68cefe6f8ddbb942cfcd9f6cfacee886f"],
+      ["eol-bot", "be6a17cd0b5e5df841a14187f298b89ea37d9ecc635530bbd1773ad5844181b9"],
       ["org-dashboard", "c8cbca6eb5e01e3b60c6f0d2240b26d4263a281a3733e21e72078e404ba511bf"],
       ["upgrade-on-demand", "d06998960b9ad3ba764774af994e78d264404105833533ce044761d240742771"],
       ["agents-fresh-claude-code", "ed1885195dc2fd2ea19850584e1ea81340ca938965d20f6a650eb2d6947dfe42"],

@@ -32,5 +32,5 @@ Wait+Screen@10s /Status: affected/
 Wait@30s /❯ *$/
 Sleep 4
 Hide
-Type@1ms '[[ $? == 1 ]] && echo "check-demo: ok"' Enter
+Type@1ms '[[ $? == 1 ]] && clear && echo "check-demo: ok"' Enter
 Wait+Screen@10s /(?m)^check-demo: ok *$/

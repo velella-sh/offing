@@ -223,8 +223,8 @@
     },
     {
       "path": "docs/demos/eol-bot.gif",
-      "sha256": "75fc73a19ae671c317acfeaa682cf5a68cefe6f8ddbb942cfcd9f6cfacee886f",
-      "bytes": 121114,
+      "sha256": "be6a17cd0b5e5df841a14187f298b89ea37d9ecc635530bbd1773ad5844181b9",
+      "bytes": 124591,
       "kind": "candidate",
       "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
     },
