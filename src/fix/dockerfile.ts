@@ -99,6 +99,11 @@ function rewriteTarget(finding: Finding, current: ImageReference): Target {
       reason: "The rule's replacement names more than one tag; the target is ambiguous.",
     };
 
+  return releaseTarget(current, target);
+}
+
+/** The rule's tag applied to the current image: a newer release line that keeps the variant the image uses. */
+function releaseTarget(current: ImageReference, target: string): Target {
   if (current.tag === undefined) return { reason: "The image has no tag to rewrite." };
   const currentParts = RELEASE_TAG.exec(current.tag);
   const targetParts = RELEASE_TAG.exec(target);

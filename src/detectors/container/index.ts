@@ -446,7 +446,8 @@ export class ContainerDetector implements Detector {
     const inputs = await readLineageInputs(context.root);
     const found = [...inputs.documents.flatMap(candidates), ...(await manifestCandidates(context.root))];
     const rootfs = await findRootfsSnapshots(context.root);
-    if (found.length === 0 && inputs.documents.length === 0 && rootfs.length === 0) return { findings: [], unclassified: [] };
+    if (found.length === 0 && inputs.documents.length === 0 && rootfs.length === 0)
+      return { findings: [], unclassified: [] };
 
     const imageRules = await loadImageRules();
     const candidateContext = {

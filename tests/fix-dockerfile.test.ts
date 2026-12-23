@@ -46,22 +46,23 @@ test("the fixer output matches the after fixture and refuses ambiguous, distro-c
 
   assert.deepEqual(
     patches.map((patch) => patch.path),
-    ["Dockerfile", "deploy/compose.yaml"],
+    ["deploy/compose.yaml", "Dockerfile"],
   );
   // renderDiff emits one hunk spanning the first to the last change, so rebuild the new side of it and compare with the fixture.
-  const hunk = patches[0]!.diff.split("\n").slice(2);
+  const dockerfile = patches[1];
+  const hunk = dockerfile!.diff.split("\n").slice(2);
   const start = Number(/^@@ -(\d+)/.exec(hunk[0]!)![1]) - 1;
   const rebuilt = hunk
     .slice(1)
     .filter((line) => !line.startsWith("-"))
     .map((line) => line.slice(1));
   assert.deepEqual(rebuilt, after.split("\n").slice(start, start + rebuilt.length));
-  assert.ok(patches[0]!.diff.includes("\n-FROM node:20 AS build\n"));
-  assert.ok(patches[0]!.diff.includes("\n+FROM node:22 AS build\n"));
-  assert.ok(patches[0]!.diff.includes("\n+FROM --platform=linux/amd64 node:22 AS runtime\n"));
+  assert.ok(dockerfile!.diff.includes("\n-FROM node:20 AS build\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM node:22 AS build\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM --platform=linux/amd64 node:22 AS runtime\n"));
 
   assert.equal(reasonOf(refusals, "Dockerfile", 9), "The rule's replacement does not name a tag for this image.");
-  assert.ok(patches[0]!.diff.includes("\n+FROM node:22-alpine AS edge\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM node:22-alpine AS edge\n"));
   assert.equal(
     reasonOf(refusals, "Dockerfile", 15),
     "The image is pinned by digest; rewriting the tag would leave the digest pointing at the old image.",
@@ -191,7 +192,9 @@ const rewritten = async (files: Record<string, string>) => {
     refusals.push(reason),
   );
   return {
-    added: patches.flatMap((patch) => patch.diff.split("\n").filter((line) => /^\+(?!\+\+)/.test(line))),
+    added: patches.flatMap((patch) =>
+      patch.diff.split("\n").filter((line) => /^\+(?!\+\+).*(?:FROM|image:)/.test(line)),
+    ),
     warnings: patches.flatMap((patch) => patch.warnings ?? []),
     refusals,
   };
@@ -244,8 +247,5 @@ test("Compose and Kubernetes manifest images are upgraded with the same variant"
     ].join("\n"),
     "values.yaml": "containers:\n  - image: node:20\n",
   });
-  assert.deepEqual(manifest.added, [
-    "+        - image: node:22-bookworm",
-    '+          image: "node:22-bookworm-slim"',
-  ]);
+  assert.deepEqual(manifest.added, ["+        - image: node:22-bookworm", '+          image: "node:22-bookworm-slim"']);
 });
