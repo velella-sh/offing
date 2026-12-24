@@ -98,6 +98,8 @@ Recorded from the published CLI. The agent and bot recordings are replays: no mo
 <details>
 <summary>Find runtime drift</summary>
 
+Compare the code with production: `offing drift . --inventory lambda.json` prints `billing  nodejs  code 22  running 16  behind by 6 major`. See [production drift](docs/DRIFT.md#production-drift).
+
 <img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/drift.gif" width="900" alt="Terminal recording: offing drift lists every Node.js and Python pin of a repository and shows that they select releases 18 and 22">
 
 </details>

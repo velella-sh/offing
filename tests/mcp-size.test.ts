@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
@@ -111,6 +111,10 @@ test("every tool keeps its answer under 2,000 tokens on a large input, valid aga
       image_lineage: { repository_path: root },
       campaign_status: { state_path: statePath },
       stack_context: { repository_path: root },
+      production_drift: {
+        repository_path: root,
+        inventory_paths: [resolve("tests/fixtures/prod-drift/lambda/inventory.json")],
+      },
       simulate_upgrade: { repository_path: root, targets: ["nodejs@22"], as_of: "2026-01-01", effort: true },
       scan_sbom: { sbom_path: sbom },
       list_deprecations: { repository_path: root },

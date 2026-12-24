@@ -1,0 +1,4 @@
+[
+  { "cluster": { "name": "shop", "version": "1.29" } },
+  { "cluster": { "name": "other", "version": "1.31" } }
+]

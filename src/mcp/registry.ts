@@ -11,6 +11,7 @@ import { registerExplainDeprecation } from "./tools/explain-deprecation.js";
 import { registerForecastRepository } from "./tools/forecast-repository.js";
 import { registerImageLineage } from "./tools/image-lineage.js";
 import { registerListDeprecations } from "./tools/list-deprecations.js";
+import { registerProductionDrift } from "./tools/production-drift.js";
 import { registerPlanMigrations } from "./tools/plan-migrations.js";
 import { registerRecommendVersion } from "./tools/recommend-version.js";
 import { registerScanRepository } from "./tools/scan-repository.js";
@@ -41,6 +42,7 @@ export const MCP_TOOL_REGISTRARS = [
   registerSimulateUpgrade,
   registerCampaignStatus,
   registerStackContext,
+  registerProductionDrift,
 ] as const;
 
 /** Registers every MCP tool on the server. */
