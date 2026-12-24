@@ -1,0 +1,28 @@
+{
+  "refusals": [
+    {
+      "ruleId": "java.jakarta.namespace",
+      "path": "pom.xml",
+      "line": 23,
+      "reason": "`javax.servlet:jstl` has no one-to-one Jakarta artifact; choose the replacement by hand."
+    },
+    {
+      "ruleId": "java.jakarta.namespace",
+      "path": "src/main/java/app/Note.java",
+      "line": 3,
+      "reason": "`javax.annotation.*` mixes moved and unmoved annotations."
+    },
+    {
+      "ruleId": "java.jakarta.namespace",
+      "path": "src/main/java/app/Note.java",
+      "line": 14,
+      "reason": "A string names a `javax` class or property."
+    },
+    {
+      "ruleId": "java.jakarta.namespace",
+      "path": "src/main/resources/application.properties",
+      "line": 1,
+      "reason": "A resource file names a `javax` class; check it by hand."
+    }
+  ]
+}

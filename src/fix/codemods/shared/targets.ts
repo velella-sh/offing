@@ -1,6 +1,16 @@
-import type { Finding, ScanResult, Severity, SourceUsage, SourceUsageContract, UsageMatcher } from "../../../domain.js";
+import type {
+  Finding,
+  ScanResult,
+  Severity,
+  SourceLanguage,
+  SourceLocation,
+  SourceUsage,
+  SourceUsageContract,
+  UsageMatcher,
+} from "../../../domain.js";
 import { required } from "../../../required.js";
 import { analyzeSourceUsage } from "../../../source-usage.js";
+import type { Refuse } from "../../types.js";
 
 /** A rule, one usage it covers, and the finding a refusal is reported against. */
 export interface UsageTarget<Rule> {
@@ -28,6 +38,18 @@ export function syntheticFinding(
     location: usage.location,
     sources: [],
   };
+}
+
+/** Lists a place a codemod that no finding drives left as written. */
+export function refusalAt(
+  refuse: Refuse | undefined,
+  rule: { id: string; title: string; severity: Severity },
+  language: SourceLanguage,
+  location: SourceLocation,
+  reason: string,
+): void {
+  const usage = { kind: "symbol", language, symbol: rule.id, location, excerpt: "" } as const;
+  refuse?.(syntheticFinding(rule, usage, true), reason);
 }
 
 /** What one analysis pass found: the rule targets and every contract the pass read. */
