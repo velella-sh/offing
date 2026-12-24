@@ -1,6 +1,6 @@
 {
   "schemaVersion": "offing.demo-manifest.v1",
-  "offingVersion": "0.1.3",
+  "offingVersion": "0.1.4",
   "recordings": [
     {
       "tape": {
@@ -11,18 +11,18 @@
       "outputs": [
         {
           "path": "docs/assets/demos/forecast.gif",
-          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
-          "bytes": 504512
+          "sha256": "d262d5d2baa558b98ff17131cbd4344f500181c787200ff9a8c0f1f7d9b92523",
+          "bytes": 514161
         },
         {
           "path": "docs/demos/forecast.gif",
-          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
-          "bytes": 504512
+          "sha256": "d262d5d2baa558b98ff17131cbd4344f500181c787200ff9a8c0f1f7d9b92523",
+          "bytes": 514161
         },
         {
           "path": "docs/demos/forecast.mp4",
-          "sha256": "d1da3b9c326df1a1e5343dbaf5874573905e8d60cc29dc7d5d5c093078f63421",
-          "bytes": 1238346
+          "sha256": "196e28d25c8bfff880f0ee5e93fad59cee937196e97a34d4ab985ee0aac7994d",
+          "bytes": 1247763
         },
         {
           "path": "docs/demos/forecast.srt",
@@ -40,13 +40,13 @@
       "outputs": [
         {
           "path": "docs/demos/guard.gif",
-          "sha256": "33fc28d29139155d7f704a3721a23116743ec51d2a58633910dc27159ebb7938",
-          "bytes": 756389
+          "sha256": "cc41862646f817c0d7fcc086c6aa5a0a9c4a277d49abbf80363be04241bb76c8",
+          "bytes": 718068
         },
         {
           "path": "docs/demos/guard.mp4",
-          "sha256": "8d8089776ef1214631bb4db0384e75676c92544c396387feac86a23194e2303e",
-          "bytes": 2066964
+          "sha256": "4246c65ca10a25191bd9a560c5b084bcb00a3dcefae749eed204683029d3aacd",
+          "bytes": 2085806
         },
         {
           "path": "docs/demos/guard.srt",
@@ -64,8 +64,8 @@
       "outputs": [
         {
           "path": "docs/demos/agent-review.gif",
-          "sha256": "e453f92b0456314e3907db1596dbd27dcc708165800cd288e13663223dd3bc5b",
-          "bytes": 70586
+          "sha256": "e28f41d04b4420bf81418c564f1faf1ef1a48cc4f8d279e35b2e94465dcc014e",
+          "bytes": 69620
         },
         {
           "path": "docs/demos/agent-review.srt",
@@ -102,8 +102,8 @@
       "outputs": [
         {
           "path": "docs/demos/fleet.gif",
-          "sha256": "f5ad259f80bd70724738dc206a8e3108c4cc0cf347542e4fcd3dc7bb6ffcb7ff",
-          "bytes": 161493
+          "sha256": "300de8dcba3559724131b4d3faa9ca69fff3c557130fce1e2743f98c79b092ca",
+          "bytes": 374908
         }
       ]
     },
@@ -116,8 +116,8 @@
       "outputs": [
         {
           "path": "docs/demos/drift.gif",
-          "sha256": "d9f2d86be38ff750453b5bdf5b80170d9b9f461779e250900dd39085692bf32e",
-          "bytes": 88252
+          "sha256": "cf33f2d39f8a866dd2ddcd204264d7d4f4c505f4b61b652b4ba949ad88e599b2",
+          "bytes": 179937
         }
       ]
     },
@@ -130,8 +130,8 @@
       "outputs": [
         {
           "path": "docs/demos/lineage.gif",
-          "sha256": "1860490ca0dfc66cbdc22b7fd2aae250ba428555963321b607f66eb81a562835",
-          "bytes": 110937
+          "sha256": "477eaa5afb212db3d85185d5309b581d6446534ecc6493561dbdd8952ecc7439",
+          "bytes": 236328
         }
       ]
     },
@@ -144,8 +144,8 @@
       "outputs": [
         {
           "path": "docs/assets/demos/hero.gif",
-          "sha256": "c81745b515674c2fa0545a0f915e50e2fd4b79b22dcec7e0932d84c7328fe05f",
-          "bytes": 155454
+          "sha256": "3f014062b2ac0246049dd1aaf877fe466b63bda19715b3f1374ae6c1c517f9f9",
+          "bytes": 328550
         }
       ]
     }
