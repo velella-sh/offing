@@ -252,8 +252,8 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
     },
     {
       pattern: /^src\/source-files\.ts$/,
-      ecosystems: ["node-actions", "python"],
-      reason: "workflow and composite action discovery, and directories skipped in notebook discovery",
+      ecosystems: ["node", "node-actions", "python"],
+      reason: "workflow, composite action and script discovery, and directories skipped in notebook discovery",
     },
     {
       pattern: /^src\/jsonc\.ts$/,

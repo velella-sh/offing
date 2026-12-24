@@ -58,7 +58,7 @@ async function npmRuntimeFindings(
 
 export class NpmDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "2";
+  readonly version = "3";
   readonly id = "npm";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -105,6 +105,15 @@ export class NpmDetector implements Detector {
   }
 
   async analyze(context: DetectorContext): Promise<DetectorAnalysis> {
+    const { scanScripts } = await import("./scripts.js");
+    const [manifests, scripts] = await Promise.all([this.analyzeManifests(context), scanScripts(context.root)]);
+    return {
+      findings: [...manifests.findings, ...scripts.findings],
+      unclassified: [...(manifests.unclassified ?? []), ...(scripts.unclassified ?? [])],
+    };
+  }
+
+  private async analyzeManifests(context: DetectorContext): Promise<DetectorAnalysis> {
     // The scan engine checks detector inputs and its cache before it needs npm's parsers.
     const { discoverNpmWorkspaces } = await import("../../workspaces.js");
     const rootManifest = await readOptional(resolve(context.root, "package.json"));

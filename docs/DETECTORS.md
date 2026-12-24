@@ -53,6 +53,14 @@ It also reads `envlist` and `env_list` in the `[tox]` section of `tox.ini`, incl
 
 A finding points at the pin, keyword, or value's exact line. Runtime pins use the rule's severity; compatibility ranges use medium severity and report a concrete lower bound. An upper-bound-only range such as `<3.9`, an exclusion such as `!=3.9.*`, or a floating value does not establish a runtime version and produces no finding. These declarations are read in the root project and each discovered uv workspace member.
 
+## Single-file scripts
+
+The Python detector reads the [PEP 723](https://peps.python.org/pep-0723/) `# /// script` block of a `.py` file: `requires-python` and `dependencies`. Each script is its own dependency scope.
+
+The npm detector reads literal `npm:` import specifiers in JavaScript and TypeScript files, as Deno and Bun scripts write them. `jsr:` specifiers and specifiers built at run time are listed as unclassified; Offing has no lifecycle data for JSR packages.
+
+`offing fix` edits the same block or specifier. It does not replace a Python successor that has no reviewed version range, or a specifier whose version style cannot be kept. A `^` or `~` specifier moves to the lowest version the successor range allows.
+
 ## Python notebooks
 
 The Python detector also reads Jupyter, Colab, and Kaggle notebooks (`.ipynb`, nbformat 4). Cells are never executed and outputs are ignored.

@@ -1,0 +1,1 @@
+- Read PEP 723 script metadata and `npm:` imports in Deno and Bun scripts, and fix the version inside the same block. `jsr:` imports are listed as unclassified. (#1578)

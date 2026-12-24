@@ -17,6 +17,7 @@ import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
 import { discoverPythonWorkspaces, usagesOwnedBy } from "../../workspaces.js";
 
 import { notebookUsages, scanNotebooks, type NotebookScan } from "./notebooks.js";
+import { scanScripts } from "./scripts.js";
 import { scanProject, shareRootLockfile } from "./project.js";
 import { loadRules } from "./rules.js";
 import { normalizePackageName } from "./shared.js";
@@ -235,7 +236,7 @@ async function packageFindings(
 
 export class PythonDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "4";
+  readonly version = "5";
   readonly id = "python";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -274,9 +275,12 @@ export class PythonDetector implements Detector {
       if (project) projects.push(project);
     }
     const notebooks = await scanNotebooks(context.root, unclassified);
-    if (projects.length === 0 && notebooks.length === 0) return { findings: [], unclassified };
+    const scripts = await scanScripts(context.root, unclassified);
+    if (projects.length + notebooks.length + scripts.length === 0) return { findings: [], unclassified };
 
     await shareRootLockfile(context.root, projects);
+    // Added after the lockfile is shared: a script resolves its own dependencies, not the project's.
+    projects.push(...scripts);
     const rules = await loadRules();
     return {
       findings: [
