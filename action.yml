@@ -156,6 +156,13 @@ inputs:
     description: Comma-separated existing repository labels to add when creating or updating the fix pull request.
     required: false
     default: ""
+  auto-merge:
+    description: >-
+      Comma-separated fixer ids, such as runtime-pins,runtime-upgrade, whose fix pull request may auto-merge.
+      Empty leaves it to autoMerge in .offing.json; off when both are empty. GitHub auto-merge is turned on only
+      when the re-scan verdict is passed and the default branch requires a status check.
+    required: false
+    default: ""
   fix-runtime:
     description: >-
       node, python or go. Open or update one pull request on the offing/runtime-<name> branch that moves every
@@ -365,6 +372,7 @@ runs:
         INPUT_COMMANDS: ${{ inputs.commands }}
         INPUT_UPGRADE-COMMAND: ${{ inputs.upgrade-command }}
         INPUT_FIX-PR: ${{ inputs.fix-pr }}
+        INPUT_AUTO-MERGE: ${{ inputs.auto-merge }}
         INPUT_FIX-RUNTIME: ${{ inputs.fix-runtime }}
         INPUT_FIX-PR-LABELS: ${{ inputs.fix-pr-labels }}
         INPUT_ACTIONS-RESCUE: ${{ inputs.actions-rescue }}

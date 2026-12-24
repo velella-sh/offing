@@ -18,6 +18,36 @@ A later run updates the bot branch only when all its extra commits match the bot
 
 [Offing's dry-run workflow](https://github.com/velella-sh/offing/blob/main/.github/workflows/offing-fix-pr.yml) runs a read-only fix plan on Offing's tracked files and reports the result in the job summary. It excludes the intentionally outdated test fixtures, examples and benchmark outputs. The [recorded dogfood run](https://github.com/velella-sh/offing/actions/runs/46095880332) also exercised opening and updating one fixture PR through a local Git remote and simulated GitHub responses. Download `acc-fix-pr-evidence-1` from the run's **Artifacts** section while it is available to inspect the fixture's verification result, patch, fix plan and summary.
 
+## Auto-merge a verified fix
+
+Off by default. List the fixers you trust, as named in the pull request under each patch, in the workflow or in `.offing.json`. The input wins when both are set.
+
+```yaml
+with:
+  fix-pr: "true"
+  auto-merge: runtime-pins,runtime-upgrade
+  github-token: ${{ secrets.OFFING_FIX_TOKEN }}
+```
+
+```json
+{ "autoMerge": ["runtime-pins", "runtime-upgrade"] }
+```
+
+Offing turns on GitHub's auto-merge for the commit it pushed, and only when:
+
+- the re-scan resolves a finding and its verdict is `passed`, so nothing remains or is new;
+- every fixer behind the change is in the list;
+- the default branch requires at least one status check, in branch protection or a ruleset.
+
+It never calls the merge endpoint: GitHub merges only when every required check and review passes. Offing runs no tests, so make your test job a required check. A red check that is not required does not stop the merge.
+
+The repository needs **Allow auto-merge**. Use a personal access token or GitHub App token: pull requests opened with the job's `GITHUB_TOKEN` start no workflows, so their required checks never pass and nothing merges.
+
+Limits:
+
+- The re-scan does not apply `.offing.json` `ignore` or `baseline`, so suppressed findings count as new and keep auto-merge off.
+- Updating a pull request turns existing auto-merge off first. A commit someone with write access pushes afterwards merges with it until the next run turns it off.
+
 ## Upgrade a runtime in one pull request
 
 ```bash

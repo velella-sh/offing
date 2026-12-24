@@ -264,6 +264,13 @@
       "pattern": "\\S",
       "description": "Organization fleet policy path or explicit GitHub/GitLab policy reference."
     },
+    "autoMerge": {
+      "oneOf": [
+        { "type": "string", "pattern": "\\S" },
+        { "type": "array", "items": { "type": "string", "pattern": "\\S" } }
+      ],
+      "description": "Fixer ids, such as runtime-pins, whose verified fix pull request may auto-merge. Off when absent."
+    },
     "autopilot": {
       "type": "object",
       "description": "Limits for an explicitly requested Autopilot run. Reading config alone starts no processes.",

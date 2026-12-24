@@ -28,4 +28,7 @@ jobs:
       - uses: velella-sh/offing@v0 # zizmor: ignore[unpinned-uses] -- the conformance consumer path uses the published major ref.
         with:
           fix-pr: "true"
+          # Auto-merge verified fix pull requests (off by default). It needs "Allow auto-merge", a required status
+          # check on the default branch, and a github-token (PAT or App) so those checks run on the pull request.
+          # auto-merge: runtime-pins,runtime-upgrade
           fail-on-severity: none

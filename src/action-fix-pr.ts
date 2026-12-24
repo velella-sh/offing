@@ -10,6 +10,14 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 
 import { record } from "./agent-drivers/result.js";
+import {
+  autoMergeAllowList,
+  disableAutoMerge,
+  enableAutoMerge,
+  plannedFixers,
+  type AutoMergeGitHub,
+  type AutoMergeOutcome,
+} from "./action-auto-merge.js";
 import { autopilotCommitter } from "./autopilot/state.js";
 import { builtInDetectors } from "./detectors/index.js";
 import type { ScanResult } from "./domain.js";
@@ -55,6 +63,9 @@ export interface FixPullRequestTarget {
   labels?: readonly string[];
   artifactRoot?: string;
   artifactUrl?: string;
+  /** The fixer ids whose changes may be merged automatically. Empty or absent leaves auto-merge off. */
+  autoMerge?: readonly string[];
+  graphqlUrl?: string;
 }
 
 export type FixPullRequestStatus = "opened" | "updated" | "closed" | "nothing" | "protected";
@@ -67,6 +78,8 @@ export interface FixPullRequestOutcome {
   url?: string;
   artifactPath?: string;
   labelFailure?: string;
+  nodeId?: string;
+  autoMerge?: AutoMergeOutcome;
 }
 
 interface GitHubTarget {
@@ -82,6 +95,7 @@ interface PullRequest {
   html_url?: string;
   node_id?: string;
   draft?: boolean;
+  auto_merge?: { enabled_by?: { login?: string } } | null;
   user?: { login?: string };
   body?: string | null;
   head?: { ref?: string; repo?: { full_name?: string } };
@@ -105,6 +119,25 @@ export async function githubRequest(
   });
   if (!response.ok) throw new Error(`GitHub API ${method} ${path} failed with ${response.status}`);
   return response.json();
+}
+
+/** GraphQL sits beside the REST origin; GitHub Enterprise serves it under /api rather than /api/v3. */
+function githubGraphql(
+  target: GitHubTarget,
+  graphqlUrl: string | undefined,
+  query: string,
+  variables: Record<string, unknown>,
+): Promise<unknown> {
+  const url = new URL(graphqlUrl ?? target.apiUrl.replace(/\/api\/v3$/u, "/api") + "/graphql");
+  return githubRequest({ ...target, apiUrl: url.origin }, "POST", url.pathname, { query, variables });
+}
+
+function autoMergeClient(github: GitHubTarget, graphqlUrl: string | undefined): AutoMergeGitHub {
+  return {
+    repository: github.repository,
+    rest: (path) => githubRequest(github, "GET", path),
+    graphql: (query, variables) => githubGraphql(github, graphqlUrl, query, variables),
+  };
 }
 
 /** The one pull request whose head is the fixes branch, open or closed, so a re-run updates it instead of adding another. */
@@ -264,6 +297,7 @@ export async function upsertFixPullRequest(
       status: "updated",
       fixes,
       number: existing.number,
+      ...(existing.node_id ? { nodeId: existing.node_id } : {}),
       ...(existing.html_url ? { url: existing.html_url } : {}),
     };
   }
@@ -273,11 +307,12 @@ export async function upsertFixPullRequest(
     head: branch,
     base: target.baseBranch,
     body,
-  })) as { number: number; html_url?: string };
+  })) as { number: number; html_url?: string; node_id?: string };
   return {
     status: "opened",
     fixes,
     number: created.number,
+    ...(created.node_id ? { nodeId: created.node_id } : {}),
     ...(created.html_url ? { url: created.html_url } : {}),
   };
 }
@@ -305,14 +340,8 @@ async function setDraft(github: GitHubTarget, graphqlUrl: string | undefined, pu
   if (!pull.node_id) throw new Error("Missing node ID for the Autopilot pull request.");
   const operation = draft ? "convertPullRequestToDraft" : "markPullRequestReadyForReview";
   const type = draft ? "ConvertPullRequestToDraftInput" : "MarkPullRequestReadyForReviewInput";
-  const url = new URL(graphqlUrl ?? github.apiUrl.replace(/\/api\/v3$/u, "/api") + "/graphql");
-  const endpoint = { ...github, apiUrl: url.origin };
-  const response = record(
-    await githubRequest(endpoint, "POST", url.pathname, {
-      query: `mutation($input: ${type}!) { ${operation}(input: $input) { pullRequest { isDraft } } }`,
-      variables: { input: { pullRequestId: pull.node_id } },
-    }),
-  );
+  const query = `mutation($input: ${type}!) { ${operation}(input: $input) { pullRequest { isDraft } } }`;
+  const response = record(await githubGraphql(github, graphqlUrl, query, { input: { pullRequestId: pull.node_id } }));
   const changed = record(record(record(response?.data)?.[operation])?.pullRequest);
   if (changed?.isDraft !== draft) throw new Error("GitHub did not change the Autopilot pull request draft status.");
 }
@@ -415,23 +444,9 @@ async function writeArtifacts(root: string, verification: VerifyResult, plan: Fi
   return directory;
 }
 
-export async function publishFixPullRequest(
-  result: ScanResult,
-  target: FixPullRequestTarget,
-): Promise<FixPullRequestOutcome> {
+/** Commits the plan on the fixes branch, rescans, and describes the difference. Nothing leaves the runner here. */
+async function commitAndVerify(result: ScanResult, target: FixPullRequestTarget, branch: string, plan: FixPlan) {
   const root = target.root ?? result.root;
-  const branch = target.branch ?? FIX_PR_BRANCH;
-  const github: GitHubTarget = {
-    apiUrl: target.apiUrl ?? "https://api.github.com",
-    repository: target.repository,
-    token: target.token,
-  };
-  const plan = target.plan ?? (await planFixReport(result));
-  if (plan.patches.length === 0) return closeStaleFixPullRequest(github, root, branch);
-
-  const remote = await inspectRemoteBranch(root, branch);
-  const existing = await findPullRequest(github, branch);
-  if (!remote.botOwned) return protectBranch(github, existing);
   const before = await identifyScan(result);
   await applyFixesOnBranch(root, branch, plan.patches);
   const after = await identifyScan(await scanRepository(root, target.detectors ?? builtInDetectors));
@@ -448,14 +463,47 @@ export async function publishFixPullRequest(
     attribution: target.attribution ?? true,
     ...(target.artifactUrl ? { artifactUrl: target.artifactUrl } : {}),
   });
+  return { verification, body, fixes: resolved.size, head: after.identity?.commit ?? "" };
+}
+
+export async function publishFixPullRequest(
+  result: ScanResult,
+  target: FixPullRequestTarget,
+): Promise<FixPullRequestOutcome> {
+  const root = target.root ?? result.root;
+  const branch = target.branch ?? FIX_PR_BRANCH;
+  const github: GitHubTarget = {
+    apiUrl: target.apiUrl ?? "https://api.github.com",
+    repository: target.repository,
+    token: target.token,
+  };
+  const plan = target.plan ?? (await planFixReport(result));
+  if (plan.patches.length === 0) return closeStaleFixPullRequest(github, root, branch);
+
+  const remote = await inspectRemoteBranch(root, branch);
+  const existing = await findPullRequest(github, branch);
+  const merging = autoMergeClient(github, target.graphqlUrl);
+  const allowed = target.autoMerge ?? [];
+  if (!remote.botOwned) {
+    // Someone else's commits are unverified, so auto-merge this bot turned on must not carry them in.
+    await disableAutoMerge(merging, existing, allowed.length ? undefined : { bot: BOT_NAME });
+    return protectBranch(github, existing);
+  }
+  const contributed = await plannedFixers(result, plan, allowed, target.plan !== undefined);
+  const { verification, body, fixes, head } = await commitAndVerify(result, target, branch, plan);
   const artifactPath = target.artifactRoot ? await writeArtifacts(target.artifactRoot, verification, plan) : undefined;
+  // Auto-merge approved the old content; the new content has to earn it again.
+  await disableAutoMerge(merging, existing);
   await pushBranch(root, branch, remote);
-  const done = await upsertFixPullRequest(github, target, branch, body, resolved.size, existing, {
+  const done = await upsertFixPullRequest(github, target, branch, body, fixes, existing, {
     title: target.title ?? FIX_PR_TITLE,
   });
   const labelFailure = await applyLabels(github, done.number, target.labels);
+  const pull = { nodeId: done.nodeId, baseBranch: target.baseBranch };
+  const autoMerge = await enableAutoMerge(merging, pull, allowed, { verification, head, fixers: contributed });
   return {
     ...done,
+    ...(autoMerge ? { autoMerge } : {}),
     ...(artifactPath ? { artifactPath } : {}),
     ...(labelFailure ? { labelFailure } : {}),
   };
@@ -546,7 +594,17 @@ async function reportFixPublication(done: FixPullRequestOutcome, reporting: Acti
       `::warning title=Offing could not add the fix pull request labels::${reporting.commandValue(done.labelFailure)}`,
     );
   }
-  await summary(reporting, message + (done.labelFailure ? " The requested labels could not be added." : ""));
+  const merge = done.autoMerge ? ` Auto-merge ${done.autoMerge.enabled ? "on" : "off"}: ${done.autoMerge.reason}` : "";
+  if (merge) console.log(merge.trim());
+  await summary(reporting, message + (done.labelFailure ? " The requested labels could not be added." : "") + merge);
+}
+
+async function withAutoMerge(target: FixPullRequestTarget, env: Environment): Promise<FixPullRequestTarget> {
+  return {
+    ...target,
+    autoMerge: await autoMergeAllowList(env["INPUT_AUTO-MERGE"], target.root ?? "."),
+    ...(env.GITHUB_GRAPHQL_URL ? { graphqlUrl: env.GITHUB_GRAPHQL_URL } : {}),
+  };
 }
 
 /** With `fix-runtime`, the runtime upgrade's branch, title and change set replace those of the fixes pull request. */
@@ -584,7 +642,8 @@ export async function publishActionFixes(
     return;
   }
   try {
-    const done = await publishFixPullRequest(result, await withRuntime(target, result, runtime));
+    const publication = await withAutoMerge(await withRuntime(target, result, runtime), env);
+    const done = await publishFixPullRequest(result, publication);
     if (done.artifactPath) await reporting.setOutput("fix-pr-artifact-path", done.artifactPath);
     if (done.number !== undefined) await reporting.setOutput("fix-pr-number", String(done.number));
     if (done.url) await reporting.setOutput("fix-pr-url", done.url);

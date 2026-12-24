@@ -1,0 +1,1 @@
+- The Action can turn on GitHub auto-merge for a verified fix pull request: list the allowed fixers in the `auto-merge` input or `autoMerge` in `.offing.json`. It is off by default. A fix or upgrade update now turns off auto-merge that was already on before pushing new content.

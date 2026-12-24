@@ -26,6 +26,8 @@ export interface OffingConfig {
   policy?: LifecyclePolicy;
   extends?: string;
   autopilot?: AutopilotConfig;
+  /** Fixer ids whose verified fix pull requests may auto-merge. */
+  autoMerge?: string[];
   configPath?: string;
 }
 
@@ -48,6 +50,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "policy",
   "extends",
   "autopilot",
+  "autoMerge",
 ]);
 
 /**
@@ -62,7 +65,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge).`,
     );
   }
 
@@ -85,6 +88,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   );
 
   return {
+    ...parseAutoMerge(record.autoMerge, filePath),
     ...(record.$schema !== undefined ? { $schema: record.$schema } : {}),
     ...(record.schemaVersion ? { schemaVersion: CONFIG_SCHEMA_VERSION } : {}),
     ...(failOn !== undefined ? { failOn } : {}),
@@ -240,6 +244,17 @@ const BASELINE_PROBLEMS: PathListProblems = {
   badItem: (filePath) => `Invalid baseline in ${filePath}: expected array of non-empty file paths.`,
   badShape: (filePath) => `Invalid baseline in ${filePath}: expected file path or array of file paths.`,
 };
+
+const AUTO_MERGE_PROBLEMS: PathListProblems = {
+  emptyPath: (filePath) => `Invalid autoMerge in ${filePath}: a fixer id cannot be empty.`,
+  badItem: (filePath) => `Invalid autoMerge in ${filePath}: expected array of non-empty fixer ids.`,
+  badShape: (filePath) => `Invalid autoMerge in ${filePath}: expected a fixer id or an array of fixer ids.`,
+};
+
+function parseAutoMerge(value: unknown, filePath: string): Pick<OffingConfig, "autoMerge"> {
+  const autoMerge = parsePathList(value, filePath, AUTO_MERGE_PROBLEMS);
+  return autoMerge ? { autoMerge } : {};
+}
 
 /** A single path or a list of paths, trimmed. Absent stays absent. */
 function parsePathList(raw: unknown, filePath: string, problems: PathListProblems): string[] | undefined {
