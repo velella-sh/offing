@@ -97,6 +97,7 @@ The `mermaid` format prints a fenced `mermaid` block that GitHub renders nativel
 
 ```bash
 offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]
+offing drift [path] --inventory <file>... [--json] [--check] [--redact]
 ```
 
 Reports every runtime version a repository states, at its exact `path:line`, and whether the values agree. It reads repository files only: no runtime is executed and no network is used. `--align` prints a unified diff; nothing is written.

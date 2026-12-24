@@ -64,6 +64,33 @@ function functionRuntime(node: unknown, lines: LineCounter): RuntimeDeclaration 
   return properties ? literal(properties, "Runtime", lines) : undefined;
 }
 
+export interface NamedFunction {
+  name: string;
+  /** Absent when the function states no literal runtime, for example `!Ref`. */
+  runtime?: string;
+  line: number;
+}
+
+/** Functions with a literal `FunctionName`, each with its own runtime or the inherited `Globals` one. */
+export function namedFunctions(contents: string): NamedFunction[] {
+  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+  const lines = new LineCounter();
+  const document = parseDocument(contents, { lineCounter: lines, merge: false });
+  if (document.errors.length > 0 || !isMap(document.contents)) return [];
+  const inherited = globalRuntime(document.contents, lines);
+  const resources = asMap(document.contents.get("Resources", true));
+  return (resources?.items ?? []).flatMap((item) => {
+    const resource = asMap(item.value);
+    const properties = resource && isFunctionResource(resource) && asMap(resource.get("Properties", true));
+    if (!properties) return [];
+    const name = literal(properties, "FunctionName", lines);
+    if (!name) return [];
+    // A function's own `Runtime` overrides the global one even when it is not a literal.
+    const runtime = properties.has("Runtime") ? literal(properties, "Runtime", lines) : inherited;
+    return [{ name: name.value, ...(runtime ? { runtime: runtime.value } : {}), line: runtime?.line ?? name.line }];
+  });
+}
+
 /** Parse SAM and CloudFormation Runtime declarations without file, network, or process I/O. */
 export function parseTemplate(contents: string): RuntimeDeclaration[] {
   if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];

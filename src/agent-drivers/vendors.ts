@@ -28,7 +28,7 @@ const vendors: Readonly<Record<string, Vendor>> = {
     binary: "claude",
     range: "2.1.330 to <2.2.0",
     accepts: (version) => /^2\.1\.\d+$/.test(version) && Number(version.split(".")[2]) >= 330,
-    async invoke(promptFile) {
+    async invoke(promptFile, input) {
       return {
         args: [
           "--print",
@@ -43,6 +43,8 @@ const vendors: Readonly<Record<string, Vendor>> = {
           "--output-format",
           "json",
           "--no-session-persistence",
+          ...(input.model ? ["--model", input.model] : []),
+          ...(input.maxCostUsd ? ["--max-budget-usd", String(input.maxCostUsd)] : []),
         ],
         input: await readFile(promptFile, "utf8"),
       };
@@ -75,6 +77,7 @@ const vendors: Readonly<Record<string, Vendor>> = {
           "sandbox_workspace_write.exclude_tmpdir_env_var=true",
           "-c",
           "sandbox_workspace_write.exclude_slash_tmp=true",
+          ...(input.model ? ["--model", input.model] : []),
           "--json",
           "-",
         ],

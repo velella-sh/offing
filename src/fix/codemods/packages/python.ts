@@ -1,4 +1,5 @@
 import { collectPyprojectDependencies } from "../../../detectors/python/parse-pyproject.js";
+import { scriptBlock, scriptToml } from "../../../detectors/python/script-block.js";
 import { normalizePackageName, parseRequirement, parseTomlDocument } from "../../../detectors/python/shared.js";
 import type { DirectDependency } from "../../../detectors/python/types.js";
 import { applyEdits, type Edit } from "../shared/edits.js";
@@ -71,6 +72,29 @@ export function pyprojectManifestEdit(source: string, from: string, to: string, 
   const candidates = [...projectCandidates(source, from, to, vers), ...poetryCandidates(source, from, to, vers)];
   const verified = candidates.filter((edit) => {
     const after = dependencies(applyEdits(source, [edit]));
+    return after?.has(to) && !after.has(from) && after.size === before.size;
+  });
+  return verified.length === 1 ? verified : styleRefusal;
+}
+
+function scriptDependencies(source: string): Map<string, DirectDependency> | undefined {
+  const block = scriptBlock(source);
+  const project = block && parseTomlDocument(scriptToml(block));
+  if (!project) return undefined;
+  const found = new Map<string, DirectDependency>();
+  collectPyprojectDependencies("script.py", scriptToml(block), { project }, found, new Map());
+  return found;
+}
+
+/** The same swap inside a PEP 723 block, leaving every string outside it alone. */
+export function scriptManifestEdit(source: string, from: string, to: string, vers: string): Edit[] | string {
+  const before = scriptDependencies(source);
+  if (!before?.has(from)) return "The script metadata does not declare the package.";
+  if (before.has(to)) return "The successor is already declared.";
+  const rows = new Set(scriptBlock(source)?.map(({ index }) => index));
+  const verified = projectCandidates(source, from, to, vers).filter((edit) => {
+    if (!rows.has(source.slice(0, edit.start).split("\n").length - 1)) return false;
+    const after = scriptDependencies(applyEdits(source, [edit]));
     return after?.has(to) && !after.has(from) && after.size === before.size;
   });
   return verified.length === 1 ? verified : styleRefusal;

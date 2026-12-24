@@ -25,7 +25,8 @@
         "image_lineage",
         "simulate_upgrade",
         "campaign_status",
-        "stack_context"
+        "stack_context",
+        "production_drift"
       ]
     }
   }

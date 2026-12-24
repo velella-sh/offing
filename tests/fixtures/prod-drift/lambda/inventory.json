@@ -1,0 +1,8 @@
+{
+  "Functions": [
+    { "FunctionName": "billing", "Runtime": "nodejs16.x" },
+    { "FunctionName": "orders", "Runtime": "nodejs22.x" },
+    { "FunctionName": "reports", "Runtime": "python3.9" },
+    { "FunctionName": "mystery", "Runtime": "nodejs18.x" }
+  ]
+}

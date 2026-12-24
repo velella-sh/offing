@@ -1,0 +1,85 @@
+name: Offing production drift
+
+# Weekly: exports what runs in AWS, compares it with this repository, and keeps one issue with the result.
+# Set the repository variables OFFING_AWS_ROLE_ARN and OFFING_AWS_REGION, and OFFING_EKS_CLUSTER for EKS.
+# The role needs only lambda:ListFunctions and eks:DescribeCluster. For workload images, give it an EKS access
+# entry that can get and list deployments, statefulsets, daemonsets and cronjobs, and nothing else.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: offing-prod-drift
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: >-
+      github.event.repository.fork == false &&
+      github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.OFFING_AWS_ROLE_ARN }}
+          aws-region: ${{ vars.OFFING_AWS_REGION }}
+      - name: Export what is running
+        env:
+          CLUSTER: ${{ vars.OFFING_EKS_CLUSTER }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/inventory"
+          mkdir -p "$out"
+          aws lambda list-functions --output json > "$out/lambda.json"
+          if [[ -n "$CLUSTER" ]]; then
+            aws eks describe-cluster --name "$CLUSTER" --output json > "$out/eks.json"
+            aws eks update-kubeconfig --name "$CLUSTER" --kubeconfig "$RUNNER_TEMP/kubeconfig"
+            kubectl --kubeconfig "$RUNNER_TEMP/kubeconfig" get deployments,statefulsets,daemonsets,cronjobs \
+              --all-namespaces --output json > "$out/workloads.json"
+          fi
+      - name: Report drift in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Resource names are hashed in a public repository, where everyone can read the issue.
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          arguments=(drift . --check)
+          for file in "$RUNNER_TEMP"/inventory/*.json; do arguments+=(--inventory "$file"); done
+          if [[ "$PRIVATE" != "true" ]]; then arguments+=(--redact); fi
+          status=0
+          npx --yes @velella/offing@0.1.4 "${arguments[@]}" > "$RUNNER_TEMP/report.txt" || status=$?
+          if (( status > 1 )); then exit "$status"; fi
+
+          title="Offing production drift"
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "app/github-actions" \
+            --search "$title in:title" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")"
+          if [[ -z "$number" ]] && (( status == 0 )); then exit 0; fi
+
+          # Indented four spaces, so nothing an export names can render as Markdown or mention anyone.
+          {
+            echo "What the code says beside what runs. [Run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo
+            head -c 60000 "$RUNNER_TEMP/report.txt" | sed 's/^/    /'
+          } > "$RUNNER_TEMP/body.md"
+
+          if [[ -n "$number" ]]; then
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

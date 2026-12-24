@@ -1,0 +1,59 @@
+{
+  "request": {
+    "name": "production_drift",
+    "arguments": {
+      "repository_path": "<repository>",
+      "inventory_paths": [
+        "tests/fixtures/prod-drift/eks/inventory.json"
+      ]
+    }
+  },
+  "response": {
+    "schemaVersion": "offing.production-drift.v1",
+    "services": [
+      {
+        "service": "other",
+        "subject": "kubernetes",
+        "status": "unknown",
+        "code": null,
+        "running": "1.31",
+        "gap": null,
+        "evidence": [],
+        "inventory": {
+          "file": "tests/fixtures/prod-drift/eks/inventory.json",
+          "pointer": "/1/cluster/version",
+          "importer": "aws-eks"
+        },
+        "lifecycle": {
+          "status": "affected",
+          "rules": [
+            "kubernetes.amazon-eks.1-31"
+          ]
+        },
+        "reason": "No Terraform source declares a cluster with this name."
+      },
+      {
+        "service": "shop",
+        "subject": "kubernetes",
+        "status": "unknown",
+        "code": null,
+        "running": "1.29",
+        "gap": null,
+        "evidence": [],
+        "inventory": {
+          "file": "tests/fixtures/prod-drift/eks/inventory.json",
+          "pointer": "/0/cluster/version",
+          "importer": "aws-eks"
+        },
+        "lifecycle": {
+          "status": "affected",
+          "rules": [
+            "kubernetes.amazon-eks.1-30-and-older"
+          ]
+        },
+        "reason": "No Terraform source declares a cluster with this name."
+      }
+    ],
+    "unrecognized": []
+  }
+}

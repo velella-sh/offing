@@ -12,6 +12,8 @@ import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { FilePatch, Refuse } from "./types.js";
 import { isClassifierFinding, rewritePythonClassifiers } from "./codemods/shared/python-classifiers.js";
+import { patchFor, type Edit } from "./codemods/shared/edits.js";
+import { scriptBlock } from "../detectors/python/script-block.js";
 import { rewritePythonIni } from "./codemods/shared/python-ini.js";
 
 const REQUIRES_PYTHON = /^(\s*requires-python\s*=\s*)(["'])([^"']*)\2(\s*(?:#.*)?\r?)$/;
@@ -54,7 +56,8 @@ export const pythonFixer = defineCodemod({
 function pythonTargets(findings: readonly Finding[]): Map<string, Finding[]> {
   const targets = new Map<string, Finding[]>();
   for (const finding of findings) {
-    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(basename(finding.location.path))) continue;
+    const name = basename(finding.location.path);
+    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(name) && !name.endsWith(".py")) continue;
     targets.set(finding.location.path, [...(targets.get(finding.location.path) ?? []), finding]);
   }
   return targets;
@@ -97,6 +100,7 @@ async function planFile(
   if (!before.endsWith("\n")) return decline("The file does not end with a newline.");
 
   const name = basename(path);
+  if (name.endsWith(".py")) return raiseScript(path, before, findings, supported, refuse);
   if (name === "setup.cfg" || name === "tox.ini") {
     const after = rewritePythonIni(name, path, before, findings, supported, refuse);
     return after === before ? undefined : { path, diff: renderDiff(path, before.slice(0, -1), after.slice(0, -1)) };
@@ -133,6 +137,32 @@ function raisePyproject(
   }
   refuseUnchangedLines(findings, original, text.split("\n"), supported, refuse);
   return text;
+}
+
+/** Raises `requires-python` in the top-level table of a PEP 723 block. */
+function raiseScript(
+  path: string,
+  before: string,
+  findings: readonly Finding[],
+  supported: string,
+  refuse: Refuse | undefined,
+): FilePatch | undefined {
+  const block = scriptBlock(before) ?? [];
+  const lines = before.split("\n");
+  const state = { project: true };
+  const original: string[] = [];
+  const raised: string[] = [];
+  const edits: Edit[] = [];
+  for (const { index, prefix, toml } of block) {
+    state.project &&= !TABLE.test(toml);
+    original[index] = toml;
+    raised[index] = raiseLine(toml, state, supported);
+    if (raised[index] === toml) continue;
+    const start = lines.slice(0, index).join("\n").length + 1 + prefix.length;
+    edits.push({ start, end: start + toml.length, replacement: raised[index] });
+  }
+  refuseUnchangedLines(findings, original, raised, supported, refuse);
+  return patchFor(path, before, edits, true);
 }
 
 function isTable(value: unknown): value is object {

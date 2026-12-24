@@ -150,6 +150,8 @@ complete -c offing -n '__fish_seen_subcommand_from drift' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l check
 complete -c offing -n '__fish_seen_subcommand_from drift' -l runtime
 complete -c offing -n '__fish_seen_subcommand_from drift' -l align
+complete -c offing -n '__fish_seen_subcommand_from drift' -l inventory
+complete -c offing -n '__fish_seen_subcommand_from drift' -l redact
 complete -c offing -n '__fish_seen_subcommand_from upgrade-check' -l to
 complete -c offing -n '__fish_seen_subcommand_from upgrade-check' -l json
 complete -c offing -n '__fish_seen_subcommand_from upgrade-check' -l graph
@@ -169,6 +171,8 @@ complete -c offing -n '__fish_seen_subcommand_from drift' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l check
 complete -c offing -n '__fish_seen_subcommand_from drift' -l runtime
 complete -c offing -n '__fish_seen_subcommand_from drift' -l align
+complete -c offing -n '__fish_seen_subcommand_from drift' -l inventory
+complete -c offing -n '__fish_seen_subcommand_from drift' -l redact
 complete -c offing -n '__fish_seen_subcommand_from receipt' -l before
 complete -c offing -n '__fish_seen_subcommand_from receipt' -l format
 complete -c offing -n '__fish_seen_subcommand_from receipt' -l fail-on-introduced

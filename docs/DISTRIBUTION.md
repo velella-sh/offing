@@ -10,6 +10,7 @@ Where Offing is published, and where it is not. Install steps for working channe
 | --- | --- | --- |
 | npm | Published (`@velella/offing@0.1.4`) | [npmjs.com/package/@velella/offing](https://www.npmjs.com/package/@velella/offing) |
 | Docker | Published (`ghcr.io/velella-sh/offing`) | [Package](https://github.com/velella-sh/offing/pkgs/container/offing) · [Install](INSTALL.md#run-the-quickstart-with-docker) |
+| Dev Container feature | Ships with the first release after 0.1.4 (`ghcr.io/velella-sh/offing/offing`) | [Install](INSTALL.md#install-in-a-dev-container) |
 | Homebrew | Not yet; planned as a homebrew-core submission once the project meets its notability bar ([Roadmap](ROADMAP.md#after-v1--future)) | — |
 | MCP Registry | Listed (`io.github.velella-sh/offing`) | [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0/servers?search=offing) · [MCP](MCP.md#where-the-server-is-listed) |
 | Skills | Listed (`velella-sh/offing@offing`) | [skills.sh](https://skills.sh/velella-sh/offing/offing) · [Agent Skill](AGENT_SKILLS.md) |

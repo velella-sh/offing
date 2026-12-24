@@ -100,6 +100,7 @@ Usage:
   offing campaign retry <state.json> <repository|--failed> [--json]
   offing codemod test <dir>    # check a codemod and its fixtures
   offing config validate [path] [--json]
+  offing drift [path] --inventory <file>... [--json] [--check] [--redact]   # code version, running version and gap per service; repeat --inventory for each export
   offing drivers list
   offing drivers test <driver|command>
   offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line

@@ -6,6 +6,7 @@ import type { Finding } from "../../domain.js";
 import type { FilePatch, Refuse } from "../types.js";
 import { planCoordinateReplacements, reviewedSuccessors } from "./packages/coordinates.js";
 import { planManifestReplacements, standaloneSuccessor, type PackageRename } from "./packages/index.js";
+import { isSpecifierFinding } from "./packages/specifiers.js";
 import { diffFor } from "./shared/edits.js";
 import { readRepositoryFile } from "./shared/source.js";
 
@@ -93,39 +94,51 @@ export const renameCodemodsFixer = defineCodemod({
       for (const finding of compatible) refuse?.(finding, held);
       return [];
     }
-    const { edits, tracked } = renameTargets(compatible, renames, refuse);
-    const patches: FilePatch[] = [];
-    const originals = new Map<string, string[]>();
-    const updated = new Map<string, string[]>();
-    const failures = new Map<string, string>();
-    for (const [path, lines] of [...edits].sort(([a], [b]) => a.localeCompare(b))) {
-      const source = await readRepositoryFile(result.root, path);
-      if ("reason" in source) {
-        failures.set(path, source.reason);
-        continue;
-      }
-      const original = source.text.split("\n");
-      const text = original
-        .map((line, index) => {
-          const renames = lines.get(index + 1);
-          if (!renames) return line;
-          return [...renames].sort(([a], [b]) => b - a).reduce(renameSpecifier, line);
-        })
-        .join("\n");
-      originals.set(path, original);
-      updated.set(path, text.split("\n"));
-      const patch = diffFor(path, source.text, text);
-      if (patch !== undefined) patches.push(patch);
-    }
+    const imports = compatible.filter((finding) => !isSpecifierFinding(finding));
+    const { edits, tracked } = renameTargets(imports, renames, refuse);
+    const { patches, originals, updated, failures } = await rewriteImports(result.root, edits);
     refuseUnrenamed(tracked, originals, updated, failures, refuse);
-    const skippedImports = unpatchedImports(compatible, tracked, originals);
     return [
       ...patches,
-      ...(await planManifestReplacements(result, rules, renames, skippedImports, refuse)),
+      ...(await planManifestReplacements(
+        result,
+        rules,
+        renames,
+        unpatchedImports(imports, tracked, originals),
+        refuse,
+      )),
       ...(await planCoordinateReplacements(result, refuse)),
     ];
   },
 });
+
+/** The patch for each file with an import to rename, with the lines before and after for the refusals. */
+async function rewriteImports(root: string, edits: ReturnType<typeof renameTargets>["edits"]) {
+  const patches: FilePatch[] = [];
+  const originals = new Map<string, string[]>();
+  const updated = new Map<string, string[]>();
+  const failures = new Map<string, string>();
+  for (const [path, lines] of [...edits].sort(([a], [b]) => a.localeCompare(b))) {
+    const source = await readRepositoryFile(root, path);
+    if ("reason" in source) {
+      failures.set(path, source.reason);
+      continue;
+    }
+    const original = source.text.split("\n");
+    const text = original
+      .map((line, index) => {
+        const renames = lines.get(index + 1);
+        if (!renames) return line;
+        return [...renames].sort(([a], [b]) => b - a).reduce(renameSpecifier, line);
+      })
+      .join("\n");
+    originals.set(path, original);
+    updated.set(path, text.split("\n"));
+    const patch = diffFor(path, source.text, text);
+    if (patch !== undefined) patches.push(patch);
+  }
+  return { patches, originals, updated, failures };
+}
 
 /** Any known import left unchanged prevents swapping its manifest dependency. */
 function unpatchedImports(

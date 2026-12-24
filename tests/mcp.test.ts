@@ -548,6 +548,10 @@ test("every tool advertises an outputSchema, and its structured content validate
       ["image_lineage", { repository_path: root }],
       ["campaign_status", { state_path: resolve("docs/spec/campaign/conformance/valid-state.json") }],
       ["stack_context", { repository_path: root }],
+      [
+        "production_drift",
+        { repository_path: root, inventory_paths: [resolve("tests/fixtures/prod-drift/lambda/inventory.json")] },
+      ],
       ["simulate_upgrade", { repository_path: root, targets: ["nodejs@22"], as_of: "2026-01-01" }],
       ["scan_sbom", { sbom_path: resolve("examples/sbom/image.cdx.json") }],
       ["list_deprecations", { repository_path: root }],

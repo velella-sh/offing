@@ -12,7 +12,8 @@ import type { FilePatch, Refuse } from "../../types.js";
 import { patchFor, type Edit } from "../shared/edits.js";
 import { insideRepository, readRepositoryFile } from "../shared/source.js";
 import { npmManifestEdit } from "./npm.js";
-import { pyprojectManifestEdit, requirementsManifestEdit } from "./python.js";
+import { pyprojectManifestEdit, requirementsManifestEdit, scriptManifestEdit } from "./python.js";
+import { isSpecifierFinding, specifierEdit } from "./specifiers.js";
 
 export interface PackageRename {
   from: string;
@@ -39,7 +40,12 @@ function dependencyName(purl: string, type: "npm" | "pypi"): string | undefined 
   return /^(?:@[a-z0-9._-]+\/)?[a-z0-9][a-z0-9._-]*$/i.test(name) ? name : undefined;
 }
 
-function packageFormat(path: string): "npm" | "pyproject" | "requirements" | undefined {
+type Format = "npm" | "pyproject" | "requirements" | "script" | "specifier";
+
+function packageFormat(finding: Finding): Format | undefined {
+  const path = finding.location.path;
+  if (isSpecifierFinding(finding)) return "specifier";
+  if (path.endsWith(".py")) return "script";
   const name = basename(path);
   if (name === "package.json") return "npm";
   if (name === "pyproject.toml") return "pyproject";
@@ -127,21 +133,35 @@ async function editsFor(
   const { from, to, vers } = candidate;
   if (!vers) return "The Ebb rule does not name a successor version range.";
   if (finding.dependencyPath) return "The deprecated package is transitive.";
-  const reviewed = format === "npm" ? context.npm.get(finding.ruleId) : context.python.get(finding.ruleId);
+  const reviewed = registry(format) === "npm" ? context.npm.get(finding.ruleId) : context.python.get(finding.ruleId);
   if (reviewed?.from !== from || reviewed.to !== to || context.skippedImports.has(finding.id)) {
     return "The Ebb successor needs a manual migration before the dependency can be replaced.";
   }
   const path = finding.location.path;
   const source = await manifestSource(root, path);
   if ("reason" in source) return source.reason;
-  const locked = await lockRefusal(root, finding);
+  // A script has its own lockfile beside it and does not use the project's.
+  const locked = format === "script" ? await scriptLockRefusal(root, path) : await lockRefusal(root, finding);
   if (locked) return locked;
-  const edit =
-    format === "npm" ? npmManifestEdit : format === "pyproject" ? pyprojectManifestEdit : requirementsManifestEdit;
-  const edits = edit(source.text, from, to, vers);
+  const edits = editors[format](source.text, from, to, vers, path);
   if (typeof edits === "string") return edits;
   const subpath = format === "npm" ? await subpathRefusal(resolve(root, posix.dirname(path)), from) : undefined;
   return subpath ?? { before: source.text, edits };
+}
+
+const registry = (format: Format): "npm" | "pypi" => (format === "npm" || format === "specifier" ? "npm" : "pypi");
+
+const editors = {
+  npm: npmManifestEdit,
+  pyproject: pyprojectManifestEdit,
+  requirements: requirementsManifestEdit,
+  script: scriptManifestEdit,
+  specifier: specifierEdit,
+};
+
+async function scriptLockRefusal(root: string, path: string): Promise<string | undefined> {
+  const lock = await lstat(resolve(root, `${path}.lock`)).catch(() => undefined);
+  return lock ? `Cannot settle ${path}.lock offline for the successor package.` : undefined;
 }
 
 export function buildManifestPatch(
@@ -177,12 +197,12 @@ export async function planManifestReplacements(
   const manifestEdits = new Map<string, { before: string; edits: Edit[]; findings: Finding[]; changed: boolean }>();
   for (const finding of result.findings) {
     const path = finding.location.path;
-    const format = packageFormat(path);
+    const format = packageFormat(finding);
     if (!format) continue;
-    const rules = format === "npm" ? npmRules : pythonRules;
+    const rules = registry(format) === "npm" ? npmRules : pythonRules;
     const candidate = standaloneSuccessor(
       rules.find(({ id }) => id === finding.ruleId),
-      format === "npm" ? "npm" : "pypi",
+      registry(format),
     );
     if (!candidate) continue;
     const plan = await editsFor(result.root, finding, candidate, format, context);

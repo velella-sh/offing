@@ -9,6 +9,10 @@ export interface AgentRunInput {
   worktreePath: string;
   timeoutMs: number;
   allowedPaths?: readonly string[];
+  /** The model to ask for; the vendor's default when omitted. */
+  model?: string;
+  /** A spend ceiling, honored by vendors that can enforce one. */
+  maxCostUsd?: number;
 }
 
 export interface AgentUsage {

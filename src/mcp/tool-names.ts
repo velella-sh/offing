@@ -17,6 +17,7 @@ export const MCP_TOOL_NAMES = [
   "simulate_upgrade",
   "campaign_status",
   "stack_context",
+  "production_drift",
 ] as const;
 
 export type McpToolName = (typeof MCP_TOOL_NAMES)[number];
@@ -40,6 +41,7 @@ export const MCP_OUTPUT_SCHEMA_FILES = {
   simulate_upgrade: "whatif.v1.schema.json",
   campaign_status: "campaign-state.v1.schema.json",
   stack_context: "stack-context.v1.schema.json",
+  production_drift: "production-drift.v1.schema.json",
 } as const satisfies Record<McpToolName, string>;
 
 /** MCP hints shared by every tool: read-only, idempotent, closed-world, and non-destructive. */
@@ -70,6 +72,7 @@ export const MCP_TOOL_MORE_HINTS = {
   simulate_upgrade: "The complete report: offing forecast <path> --target <runtime>@<version> --effort --json.",
   stack_context:
     "Call scan_repository for complete dependency findings or use offing lookup for a release's lifecycle rules.",
+  production_drift: "The complete report: offing drift <path> --inventory <file> --json.",
   image_lineage: "The complete report: offing lineage <path> --json.",
   campaign_status: "The complete state: offing campaign status <state.json> --json.",
 } as const satisfies Record<Exclude<McpToolName, "agent_guard">, string>;

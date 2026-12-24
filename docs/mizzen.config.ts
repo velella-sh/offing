@@ -30,6 +30,9 @@ const leaderboardSource = `_data/${leaderboardName}.json`;
 const recordedEvidence = "https://github.com/velella-sh/offing/tree/main/benchmarks/agent-staleness/outputs/recorded";
 const percentage = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 2 });
 
+const repository = "https://github.com/velella-sh/offing";
+const ciRunPattern = /^https:\/\/github\.com\/velella-sh\/offing\/actions\/runs\/(\d+)$/;
+
 async function measuredLeaderboard(): Promise<Leaderboard | undefined> {
   const bytes = await readFile(new URL(leaderboardSource, import.meta.url), "utf8").catch((error: NodeJS.ErrnoException) => {
     if (error.code !== "ENOENT") throw error;
@@ -47,14 +50,17 @@ async function measuredLeaderboard(): Promise<Leaderboard | undefined> {
     !Array.isArray(data.attempts) ||
     !Array.isArray(data.arms) ||
     data.attempts.some(({ meta }) => meta.source !== "recorded") ||
-    data.arms.some(({ source }) => source !== "recorded")
+    data.arms.some(({ source, ciRuns }) => source !== "recorded" || !ciRuns?.every((url) => ciRunPattern.test(url)))
   ) {
     throw new Error("The agent leaderboard requires measured output from npm run leaderboard.");
   }
   return data.attempts.length > 0 && data.arms.length > 0 ? data : undefined;
 }
 
-function leaderboardRow({ identity, arm, fixture, attempts, completedOutputs, outputsWithFinding, interval95 }: Cohort) {
+function leaderboardRow(cohort: Cohort, offingCommit: string) {
+  const { identity, arm, fixture, attempts, completedOutputs, outputsWithFinding, interval95 } = cohort;
+  const ciRun = cohort.ciRuns?.[0] ?? "";
+  const commit = `${repository}/commit/${offingCommit}`;
   const id = createHash("sha256").update(JSON.stringify([identity, arm, fixture])).digest("hex").slice(0, 16);
   const { agent, agentVersion, model, settings } = identity;
   const options = Object.entries(settings).map(([name, value]) => `${name}=${value}`);
@@ -74,6 +80,8 @@ function leaderboardRow({ identity, arm, fixture, attempts, completedOutputs, ou
       interval: low === null || high === null ? "No estimate" : `${percentage.format(low)} to ${percentage.format(high)}`,
       label: `${agentLabel} (${setup}, ${outputsWithFinding}/${completedOutputs} scored)`,
       href: `#result-${id}`,
+      ciRun,
+      commit,
     },
     position: { file: leaderboardSource, startLine: 1, startColumn: 1, endLine: 1, endColumn: 1 },
     fieldPositions: {},
@@ -105,6 +113,7 @@ function leaderboardRowPage(
     `- Scored outputs: ${fields.completed}`,
     `- With findings: ${fields.stale}`,
     `- 95% Wilson interval: ${fields.interval}`,
+    `- [CI run](${fields.ciRun}) and [commit](${fields.commit})`,
     `- Scoring date: \`${pin.asOf}\` (Offing \`${pin.offingCommit}\`, Ebb \`${pin.ebbVersion}\`)`,
     "",
     `[View row on the leaderboard](${backUrl})`,
@@ -117,6 +126,7 @@ function leaderboardRowPage(
     `<li>Scored outputs: ${fields.completed}</li>`,
     `<li>With findings: ${fields.stale}</li>`,
     `<li>95% Wilson interval: ${escapeHtml(fields.interval)}</li>`,
+    `<li><a href="${escapeHtml(fields.ciRun)}">CI run</a> and <a href="${escapeHtml(fields.commit)}">commit</a></li>`,
     `<li>Scoring date: <code>${escapeHtml(pin.asOf)}</code> (Offing <code>${escapeHtml(pin.offingCommit)}</code>, Ebb <code>${escapeHtml(pin.ebbVersion)}</code>)</li>`,
     `</ul>`,
     `<p><a href="${escapeHtml(backUrl)}">View row on the leaderboard</a></p>`,
@@ -157,7 +167,7 @@ const leaderboard = {
   >(site: T) {
     const data = await (measured ??= measuredLeaderboard());
     if (data === undefined) return site;
-    const records = data.arms.map(leaderboardRow);
+    const records = data.arms.map((cohort) => leaderboardRow(cohort, data.pin.offingCommit));
     const collection = { name: leaderboardName, source: leaderboardSource, records };
     const indexPage = site.pages.find(({ url }) => url.endsWith("/leaderboard/"));
     const rowPages = indexPage ? records.map((row) => leaderboardRowPage(row, indexPage, data.pin)) : [];

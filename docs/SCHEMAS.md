@@ -174,6 +174,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/lineage" label="Container image lineage fields"}
 
+### Production drift
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/production-drift.v1.schema.json)
+
+::schema-table{data="publicSchemas/production-drift" label="Production drift fields"}
+
 ### MCP truncated-answer pointer
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/more.v1.schema.json)
