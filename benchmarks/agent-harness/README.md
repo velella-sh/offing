@@ -83,9 +83,23 @@ npm run leaderboard -- --check-committed
 
 `--check` compares an existing output against a fresh byte-for-byte rescore. `--check-committed` always checks the quarantined fixture snapshot and checks the public file whenever measured input directories or a public dataset are present. The fixture snapshot uses hand-written edits with its original Offing and Ebb pins. [Committed fixture evidence](../../tests/fixtures/agent-leaderboard/)
 
+## Monthly live run
+
+[The Agent leaderboard workflow](../../.github/workflows/agent-leaderboard.yml) calls real agents once a month. It stays off until the owner does all of this:
+
+1. Set `monthlyCostUsd` and `cohort` in [`live.json`](live.json). Each cohort entry names `agent` (`claude` or `codex`), `model` and `reservedCostUsd`, the most one attempt is expected to cost.
+2. Add the `AGENT_LEADERBOARD_ANTHROPIC_KEY`, `AGENT_LEADERBOARD_OPENAI_KEY` and `AGENT_LEADERBOARD_HOLDOUT` secrets. The holdout is a private task file in the public list's format. N tasks in it select the first 4N public tasks.
+3. Set the `AGENT_LEADERBOARD_ENABLED` variable to `true`.
+
+Each pair gets an equal share of the cap. A capture refuses to start when its attempts at the reserved price exceed the share, and stops when the spend reaches it. Claude Code also receives the reservation as `--max-budget-usd`. Codex reports no cost, so each of its attempts counts as the reservation; its cap is an estimate, and the provider account's own limit is the hard one. A manual dispatch spends again, so dispatch with `dry_run` unless you mean to run the month.
+
+Holdout tasks are published with the results, so write new ones before the next month. The capture records only the target file, drops an output that contains a key, and runs the `plain` and `context` setups: the vendor drivers turn hooks off.
+
+Before the pull request opens, [`verify-headline.py`](../../tools/agent-leaderboard/verify-headline.py) recounts each cohort, recomputes its interval and re-hashes each output without using the TypeScript scorer.
+
 ## Submit a new agent
 
-Open a pull request with one experiment in `benchmarks/agent-staleness/outputs/recorded/<experiment>/`. Use a directory name that identifies the agent, model, and run date. Include the generated `plan.json` and each `<arm>/<task-id>/<attempt>/` directory with `meta.json`, `result.json`, `prompt.md`, and the produced target when present. In the pull request, link the capture method and state the agent version, model, settings, starting fixture, and shared Offing and Ebb pins. Keep the raw attempt directories, including failed attempts, and remove any credentials or private data before committing evidence. If a capture contains private data, capture the experiment again using public inputs.
+Open a pull request with one experiment in `benchmarks/agent-staleness/outputs/recorded/<experiment>/`. Use a directory name that identifies the agent, model, and run date. Include the generated `plan.json` and each `<arm>/<task-id>/<attempt>/` directory with `meta.json`, `result.json`, `prompt.md`, and the produced target when present. In the pull request, link the capture method and state the agent version, model, settings, starting fixture, and shared Offing and Ebb pins. Every row of the public page links a CI run, so include `run.json` holding `{"url": "<Actions run URL>"}` for the run that captured the experiment. Keep the raw attempt directories, including failed attempts, and remove any credentials or private data before committing evidence. If a capture contains private data, capture the experiment again using public inputs.
 
 Generate the attempt directories with the replay command above. Use `source: recorded` only for a measured capture with that provenance. The `offing.agent-run.v1` metadata carries the hashes of the recording and emitted target, the attempt status, and the run's pins. Use the same scoring date, Offing revision, and Ebb version and digest as the leaderboard inputs. Include each task, arm, and repeat listed in the plan. Generate `docs/_data/agent-leaderboard.json` with `npm run leaderboard` and include it in the same PR.
 

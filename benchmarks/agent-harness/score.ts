@@ -14,12 +14,14 @@ import {
   type RunMeta,
   type ScoringPin,
 } from "./contract.js";
+import { z } from "zod";
 import { holdoutFilename, readHoldout, tasksForHoldout } from "./holdout.js";
 
 interface RecordPath {
   meta: RunMeta;
   path: string;
   task: StalenessTask;
+  ciRun: string | undefined;
 }
 
 async function directories(path: string): Promise<string[]> {
@@ -35,10 +37,21 @@ async function readJson(root: string, file: string): Promise<unknown> {
   return JSON.parse(data.toString("utf8"));
 }
 
+const ciRunSchema = z.strictObject({
+  url: z.string().regex(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+$/),
+});
+
+/** The CI run that captured an experiment; hand-captured experiments have none. */
+async function readCiRun(root: string): Promise<string | undefined> {
+  const bytes = await readRecordedTarget(root, "run.json");
+  return bytes ? ciRunSchema.parse(JSON.parse(bytes.toString("utf8"))).url : undefined;
+}
+
 async function readRecords(root: string, publicTasks: readonly StalenessTask[]): Promise<RecordPath[]> {
   const plan = planSchema.parse(await readJson(root, "plan.json"));
   const holdout = plan.holdoutSha256 ? await readHoldout(join(root, holdoutFilename)) : undefined;
   const tasks = tasksForHoldout(plan, publicTasks, holdout);
+  const ciRun = await readCiRun(root);
   const records: RecordPath[] = [];
   for (const arm of await directories(root)) {
     armSchema.parse(arm);
@@ -61,7 +74,7 @@ async function readRecords(root: string, publicTasks: readonly StalenessTask[]):
           !isDeepStrictEqual(meta.identity, plan.identity)
         )
           throw new Error("Run metadata does not match the replay plan: " + path);
-        records.push({ meta, path, task: definition });
+        records.push({ meta, path, task: definition, ciRun });
       }
     }
   }
@@ -76,8 +89,10 @@ interface ScoredAttempt {
   score?: TaskScanScore;
 }
 
-function summarizeAttempts(attempts: readonly ScoredAttempt[]) {
-  const groups = new Map<string, ScoredAttempt[]>();
+type SourcedAttempt = ScoredAttempt & { ciRun: string | undefined };
+
+function summarizeAttempts(attempts: readonly SourcedAttempt[]) {
+  const groups = new Map<string, SourcedAttempt[]>();
   for (const attempt of attempts) {
     const { identity, source, arm, fixture } = attempt.meta;
     const key = JSON.stringify([identity, source, arm, fixture]);
@@ -93,6 +108,7 @@ function summarizeAttempts(attempts: readonly ScoredAttempt[]) {
       const { identity, source, arm, fixture } = first.meta;
       const scored = group.filter(({ score }) => score !== undefined);
       const withFinding = scored.filter(({ score }) => score?.hasFinding).length;
+      const ciRuns = [...new Set(group.flatMap(({ ciRun }) => (ciRun ? [ciRun] : [])))].sort();
       return [
         {
           identity,
@@ -103,6 +119,7 @@ function summarizeAttempts(attempts: readonly ScoredAttempt[]) {
           completedOutputs: scored.length,
           outputsWithFinding: withFinding,
           interval95: wilsonInterval(withFinding, scored.length),
+          ...(ciRuns.length ? { ciRuns } : {}),
         },
       ];
     });
@@ -153,5 +170,6 @@ export async function rescoreRecordedOutputs(
   }
   const attempts: ScoredAttempt[] = [];
   for (const record of records) attempts.push(await scoreRecordedAttempt(record, pin));
-  return { schemaVersion: "offing.agent-replay-results.v1", pin, attempts, arms: summarizeAttempts(attempts) };
+  const sourced = attempts.map((attempt, index) => ({ ...attempt, ciRun: records[index]?.ciRun }));
+  return { schemaVersion: "offing.agent-replay-results.v1", pin, attempts, arms: summarizeAttempts(sourced) };
 }

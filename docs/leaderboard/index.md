@@ -12,7 +12,7 @@ How often does a coding agent pick a deprecated dependency, an end-of-life runti
 
 **No measured results yet.** Follow the [first measured run](https://github.com/velella-sh/offing/issues/996) for progress.
 
-::record-table{from="agent-leaderboard" anchor="result-" caption="Recorded outcomes by agent, model, and setup" columns='[{"field":"agent","label":"Agent and model"},{"field":"setup","label":"Setup and starting project"},{"field":"attempts","label":"Attempts","kind":"number"},{"field":"completed","label":"Scored outputs","kind":"number"},{"field":"stale","label":"With findings","kind":"number"},{"field":"ratePercent","label":"Staleness (%)","kind":"number"},{"field":"interval","label":"95% Wilson interval"}]'}
+::record-table{from="agent-leaderboard" anchor="result-" caption="Recorded outcomes by agent, model, and setup" columns='[{"field":"agent","label":"Agent and model"},{"field":"setup","label":"Setup and starting project"},{"field":"attempts","label":"Attempts","kind":"number"},{"field":"completed","label":"Scored outputs","kind":"number"},{"field":"stale","label":"With findings","kind":"number"},{"field":"ratePercent","label":"Staleness (%)","kind":"number"},{"field":"interval","label":"95% Wilson interval"},{"field":"ciRun","label":"CI run","kind":"url"},{"field":"commit","label":"Commit","kind":"url"}]'}
 
 ::bar-chart{from="agent-leaderboard" category="label" value="rate" format="percent" domain="0,1" title="Share of scored outputs with a lifecycle finding" href="href" missing="No scored outputs"}
 
@@ -21,10 +21,14 @@ How often does a coding agent pick a deprecated dependency, an end-of-life runti
 The benchmark gives agents fixed, version-free tasks that ask for one project file. Each cohort groups attempts by agent version, model, settings, starting project, and setup. The benchmark defaults to five attempts per task and setup.
 
 - **Plain** uses the task prompt.
-- **Hooks** adds Offing’s project instructions and hooks where the agent supports them.
+- **Hooks** adds Offing’s project instructions and hooks where the agent supports them. The monthly run leaves this setup out, because it turns agent hooks off.
 - **Context** adds Offing’s stack context for the starting project to the prompt.
 
 Offing scores an output as stale when it finds at least one lifecycle issue covered by its pinned rules. That includes end-of-life runtimes, deprecated dependencies, and deprecated or removed APIs where the source analyzers have evidence. The denominator is completed attempts with a scored output. Attempts without a scorable output stay in the attempt count. The 95% Wilson interval describes uncertainty in the observed share. A cohort with zero scored outputs has no estimate or interval. The benchmark includes cohorts where Offing has little effect or increases the finding rate.
+
+## Monthly run
+
+A scheduled workflow captures the cohort under an owner-approved spend cap. One task in five is written fresh each month and published only with that month’s results. A second program recounts every number from the stored attempts before the data is proposed. Each row links the CI run that captured its numbers and the scored commit.
 
 ## Limits
 

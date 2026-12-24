@@ -24,12 +24,14 @@ async function previewSite(root: string) {
   return docs;
 }
 
+const ciRun = "https://github.com/velella-sh/offing/actions/runs/123";
+
 function sampleResults(fixture: Results): Results {
   const { attempts, arms } = fixture;
   return {
     ...fixture,
     attempts: attempts.map(({ meta, ...attempt }) => ({ ...attempt, meta: { ...meta, source: "recorded" } })),
-    arms: arms.map((arm) => ({ ...arm, source: "recorded" })),
+    arms: arms.map((arm) => ({ ...arm, source: "recorded", ciRuns: [ciRun] })),
   };
 }
 
@@ -77,11 +79,14 @@ test("acc-agent-leaderboard renders measured rows, row links, and a fixture-free
   assert.ok(html.includes("0/1 scored"), "chart includes the rate denominator");
   assert.ok(html.includes("0% to 79.35%"), "table includes the Wilson interval");
   assert.ok(html.includes("record-table-sortable"), "table is sortable");
+  assert.ok(html.includes(`href="${ciRun}"`), "row links its CI run");
+  assert.match(html, /href="https:\/\/github\.com\/velella-sh\/offing\/commit\/[0-9a-f]{40}"/u, "commit link");
   const anchor = /id="(result-[a-f0-9]{16})"/u.exec(html)?.[1];
   assert.ok(anchor);
   assert.ok(html.includes(`href="#${anchor}"`));
   const rowHtml = await readFile(join(out, "leaderboard", anchor, "index.html"), "utf8");
   assert.ok(rowHtml.includes(`assets/social/leaderboard/${anchor}.png`), "row page points to social card");
   assert.ok(rowHtml.includes(`#${anchor}`), "row page links back to leaderboard anchor");
+  assert.ok(rowHtml.includes(`href="${ciRun}"`), "row page links its CI run");
   await access(join(out, "assets/social/leaderboard", `${anchor}.png`));
 });
