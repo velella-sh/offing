@@ -3,6 +3,48 @@
 import type { Entries } from "./types.js";
 
 export const HELP: Entries = {
+  "check a codemod and its fixtures": [
+    "检查一个 codemod 及其测试样例",
+    "codemod とそのフィクスチャを検査する",
+    "comprueba un codemod y sus fixtures",
+    "verifica um codemod e seus fixtures",
+    "یک codemod و نمونه‌های آزمونش را بررسی می‌کند",
+  ],
+  "post-edit hook for one detected agent host": [
+    "为一个检测到的代理宿主安装编辑后钩子",
+    "検出されたエージェントホスト 1 つに編集後フックを設定する",
+    "hook posterior a la edición para un host de agente detectado",
+    "hook pós-edição para um host de agente detectado",
+    "هوک پس از ویرایش برای یک میزبان عامل شناسایی‌شده",
+  ],
+  "show agent hook stability and availability": [
+    "显示代理钩子的稳定性和可用性",
+    "エージェントフックの安定性と利用可否を表示する",
+    "muestra la estabilidad y disponibilidad de los hooks de agente",
+    "mostra a estabilidade e a disponibilidade dos hooks de agente",
+    "پایداری و در دسترس بودن هوک‌های عامل را نشان می‌دهد",
+  ],
+  "remove managed agent hooks": [
+    "移除受管理的代理钩子",
+    "管理対象のエージェントフックを削除する",
+    "elimina los hooks de agente gestionados",
+    "remove os hooks de agente gerenciados",
+    "هوک‌های مدیریت‌شدهٔ عامل را حذف می‌کند",
+  ],
+  "check a migration proof against local Git and log evidence": [
+    "根据本地 Git 和日志证据检查迁移证明",
+    "ローカルの Git とログの証拠で移行証明を検査する",
+    "comprueba una prueba de migración con la evidencia local de Git y de los registros",
+    "verifica uma prova de migração com as evidências locais do Git e dos logs",
+    "گواه مهاجرت را با شواهد محلی Git و گزارش‌ها بررسی می‌کند",
+  ],
+  "which release line to write today (default 180 days of support)": [
+    "现在应写哪个发布线（默认要求 180 天支持期）",
+    "今書くべきリリースライン（既定はサポート 180 日）",
+    "qué línea de versiones escribir hoy (por defecto, 180 días de soporte)",
+    "qual linha de versões escrever hoje (padrão: 180 dias de suporte)",
+    "امروز کدام خط انتشار را بنویسید (پیش‌فرض 180 روز پشتیبانی)",
+  ],
   "print README markup for the published badge": [
     "打印已发布徽章的 README 标记",
     "公開済みバッジの README 用マークアップを出力する",

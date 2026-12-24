@@ -76,7 +76,11 @@ test("versions carry Ebb's age and downloads with sources, or say there is no da
   assert.equal(unknown?.purl, "pkg:npm/%40scope/absent");
   const body = renderMergeConfidence(build([]));
   assert.match(body, /\[\d+ days\]\(https:\/\/registry\.npmjs\.org\/is-number\), released 2018-07-04/);
-  assert.match(body, /downloads\]\(https:\/\/api\.npmjs\.org\//);
+  // The count must stay reproducible: its link names the measured period, not npm's moving "last-week".
+  assert.match(
+    body,
+    /downloads\]\(https:\/\/api\.npmjs\.org\/downloads\/point\/(\d{4}-\d\d-\d\d):(\d{4}-\d\d-\d\d)\/is-number\), package, \1 to \2/,
+  );
   assert.match(body, /\| not enough data \| not enough data \| \[Ebb table\]\(https:\/\/unpkg\.com\//);
 });
 

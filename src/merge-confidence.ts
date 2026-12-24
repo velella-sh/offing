@@ -120,7 +120,11 @@ function versionSignal(target: TargetVersion, asOf: string): VersionSignal {
   const release = releaseMetadata(purl, target.version, { asOf });
   if (release.status === "unknown") return { ...base, status: "unknown" };
   const { releasedAt, ageDays, source, usage } = release;
-  return { ...base, status: "known", releasedAt, ageDays, source, ...(usage ? { usage } : {}) };
+  // npm's "last-week" address moves on; the period's own address keeps answering with this count.
+  if (!usage) return { ...base, status: "known", releasedAt, ageDays, source };
+  const url = usage.source.url.replace("/point/last-week/", `/point/${usage.period.start}:${usage.period.end}/`);
+  const pinned = { ...usage, source: { ...usage.source, url } };
+  return { ...base, status: "known", releasedAt, ageDays, source, usage: pinned };
 }
 
 /** A receipt counts only when anyone can open it and it names the two commits it compared. */

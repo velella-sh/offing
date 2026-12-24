@@ -1,0 +1,1 @@
+- Link each npm download count on a fix pull request to the measured period, not to the moving "last-week" address, so the number can be reproduced.

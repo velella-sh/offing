@@ -16,7 +16,6 @@ import { runCli } from "./cli-runner.js";
 const TRANSLATED_FILES = ["src/reporters/text.ts", "src/onboarding/first-run.ts"];
 /** `renderMigrationPacketText` and `renderUpgradePath` are read by coding agents and stay English. */
 const ENGLISH_FUNCTIONS = new Set(["renderMigrationPacketText", "renderUpgradePath"]);
-const USAGE_COMMENT = /^\s+offing.*?\s+# (.*)$/;
 const SENTENCE = /[A-Za-z]{2,} [A-Za-z]{2,}/;
 
 function parse(file: string): ts.SourceFile {
@@ -30,7 +29,7 @@ function visit(node: ts.Node, each: (node: ts.Node) => boolean): void {
 const isTranslation = (node: ts.Node): node is ts.CallExpression =>
   ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "t";
 
-/** Every message the source asks for: literal `t()` arguments and the `# comment` of each `--help` line. */
+/** Every message the CLI asks for: literal `t()` arguments and the `# comment` of each rendered `--help` line. */
 function sourceMessages(): Set<string> {
   const messages = new Set<string>();
   for (const name of readdirSync("src", { recursive: true, encoding: "utf8" })) {
@@ -38,11 +37,10 @@ function sourceMessages(): Set<string> {
     visit(parse(join("src", name)), (node) => {
       const argument = isTranslation(node) ? node.arguments[0] : undefined;
       if (argument && ts.isStringLiteralLike(argument)) messages.add(argument.text);
-      const comment = ts.isStringLiteralLike(node) ? USAGE_COMMENT.exec(node.text)?.[1] : undefined;
-      if (comment) messages.add(comment);
       return true;
     });
   }
+  for (const [, comment] of renderHelp(commands).matchAll(/\s+# (.*)$/gm)) if (comment) messages.add(comment);
   return messages;
 }
 

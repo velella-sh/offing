@@ -237,7 +237,7 @@ export function renderHelp(list: readonly CliCommand[] = commands): string {
   return `${t("Offing — local-first deprecation intelligence")}
 
 ${t("Usage:")}
-${[...placed.map((entry) => entry.line), ...globalUsage].map(translateComment).join("\n")}
+${[...placed.map((entry) => entry.line), ...globalUsage].join("\n").split("\n").map(translateComment).join("\n")}
   offing --help
   offing --version
 
