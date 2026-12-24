@@ -31,6 +31,9 @@
     "*.mjs"
   ],
   "dependencyReferences": {
+    "@devcontainers/cli": [
+      ".github/scripts/verify-devcontainer-feature.ts"
+    ],
     "tinyglobby": [
       "tools/typescript-eslint-glob/package.json"
     ]

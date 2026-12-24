@@ -516,6 +516,36 @@
       "prompt": "Give me a token-bounded stack context before I start making changes to this codebase.",
       "tool": "stack_context",
       "reason": "The stack context report is intended for session start and has a fixed budget."
+    },
+    {
+      "id": "prod-running-version",
+      "prompt": "Here is my lambda list-functions export. Which functions in production run an older runtime than the code says?",
+      "tool": "production_drift",
+      "reason": "Only production drift compares a running export with the repository."
+    },
+    {
+      "id": "prod-upgrade-done",
+      "prompt": "Before we say the Node upgrade is done, check what is actually running against what the repository declares.",
+      "tool": "production_drift",
+      "reason": "Only production drift compares a running export with the repository."
+    },
+    {
+      "id": "prod-eks-gap",
+      "prompt": "Compare the EKS cluster version in Terraform with the describe-cluster export from production.",
+      "tool": "production_drift",
+      "reason": "Only production drift compares a running export with the repository."
+    },
+    {
+      "id": "prod-kubectl-gap",
+      "prompt": "I saved kubectl get deployments output; how far behind the manifests are the running images?",
+      "tool": "production_drift",
+      "reason": "Only production drift compares a running export with the repository."
+    },
+    {
+      "id": "prod-per-service",
+      "prompt": "Report the code version, running version and gap for each production service from this inventory file.",
+      "tool": "production_drift",
+      "reason": "Only production drift compares a running export with the repository."
     }
   ]
 }

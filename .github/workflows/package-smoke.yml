@@ -333,6 +333,18 @@ jobs:
             console.log(`npm scan: ${scan.findings.length} findings`);
           ' "$out/npm-scan.json"
 
+      - name: acc-devcontainer-feature
+        run: |
+          set -euo pipefail
+          tarball="$(ls "$RUNNER_TEMP"/package-smoke/*.tgz)"
+          version="$(node -p "require('./package.json').version")"
+          {
+            printf '### acc-devcontainer-feature\n\n'
+            printf -- '- Candidate tarball SHA-256 %s\n' "$(sha256sum "$tarball" | cut -d ' ' -f 1)"
+            printf -- '- Tested commit %s\n' "$GITHUB_SHA"
+            node .github/scripts/verify-devcontainer-feature.ts "$version" --tarball "$tarball"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: acc-predicted-eol (installed CLI)
         run: |
           set -euo pipefail

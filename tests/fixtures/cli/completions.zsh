@@ -33,12 +33,12 @@ _offing() {
         status-card) _arguments '--name' '*:path:_files' ;;
         glance) _arguments '--as-of' '--json' '*:path:_files' ;;
         lookup) _arguments '--json' '*:path:_files' ;;
-        drift) _arguments '--json' '--check' '--runtime' '--align' '*:path:_files' ;;
+        drift) _arguments '--json' '--check' '--runtime' '--align' '--inventory' '--redact' '*:path:_files' ;;
         upgrade-check) _arguments '--to' '--json' '--graph' '--format' '--theme' '*:path:_files' ;;
         inventory) _arguments '--format' '--json' '--fail-on' '--redact' '*:path:_files' ;;
         badge) _arguments '--snippet' '--repo' '--branch' '--shields' '*:path:_files' ;;
         diff) _arguments '--json' '--data-version' '*:path:_files' ;;
-        drift) _arguments '--json' '--check' '--runtime' '--align' '*:path:_files' ;;
+        drift) _arguments '--json' '--check' '--runtime' '--align' '--inventory' '--redact' '*:path:_files' ;;
         receipt) _arguments '--before' '--format' '--fail-on-introduced' '--json' '*:path:_files' ;;
         rollup) _arguments '--owners' '--json' '--html' '--format' '*:path:_files' ;;
         renovate-preset) _arguments '--data-version' '*:path:_files' ;;

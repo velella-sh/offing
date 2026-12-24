@@ -34,12 +34,12 @@ _offing() {
     status-card) opts="--name" ;;
     glance) opts="--as-of --json" ;;
     lookup) opts="--json" ;;
-    drift) opts="--json --check --runtime --align" ;;
+    drift) opts="--json --check --runtime --align --inventory --redact" ;;
     upgrade-check) opts="--to --json --graph --format --theme" ;;
     inventory) opts="--format --json --fail-on --redact" ;;
     badge) opts="--snippet --repo --branch --shields" ;;
     diff) opts="--json --data-version" ;;
-    drift) opts="--json --check --runtime --align" ;;
+    drift) opts="--json --check --runtime --align --inventory --redact" ;;
     receipt) opts="--before --format --fail-on-introduced --json" ;;
     rollup) opts="--owners --json --html --format" ;;
     renovate-preset) opts="--data-version" ;;

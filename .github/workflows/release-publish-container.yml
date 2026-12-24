@@ -95,6 +95,16 @@ jobs:
         if: inputs.dry_run
         run: echo "Publish stage (container) completed in dry run; image was not pushed." >> "$GITHUB_STEP_SUMMARY"
 
+  # The Dev Container feature ships to the same registry, from the same release.
+  feature:
+    uses: ./.github/workflows/release-publish-feature.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
+    permissions:
+      contents: read
+      packages: write
+    with:
+      dry_run: ${{ inputs.dry_run }}
+      release_sha: ${{ inputs.release_sha }}
+
   # SLSA Build L3 provenance for the image digest, generated in an isolated builder job and pushed
   # to the registry as an attestation. The generator must be referenced by a vX.Y.Z tag.
   provenance:
