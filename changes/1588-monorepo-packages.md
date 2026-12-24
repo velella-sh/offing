@@ -1,0 +1,1 @@
+- Read Nx, Turborepo, Cargo and Go workspaces, show how many packages each finding reaches, group reports by package, and add `scan --package <name>`. (#1588)

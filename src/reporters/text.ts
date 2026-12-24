@@ -2,6 +2,7 @@ import { effortLines } from "../effort.js";
 import type { DependencyCheck } from "../check-dependency.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
 import { omissionNote, selectByExposure } from "../exposure.js";
+import { packageGroups } from "../monorepo.js";
 import { policyViolationText } from "../policy.js";
 import type { MigrationPacket, UpgradePath } from "../migration-packet.js";
 import { REPORTER_API_VERSION, displayLocation, compare, describeData, type Reporter } from "./shared.js";
@@ -90,6 +91,19 @@ export function renderFirstRunSummary(result: ScanResult, showAll?: boolean): st
 }
 
 /** One finding's body for the text report; kept separate so `renderText` stays under the complexity ceiling. */
+function affectedPackageLines({ affectedPackages, packages }: ScanResult["findings"][number]): string[] {
+  if (affectedPackages === undefined) return [];
+  return [`Affected packages: ${affectedPackages}${packages ? ` (found in ${packages.join(", ")})` : ""}`];
+}
+
+function packageReportLines(findings: ScanResult["findings"]): string[] {
+  return packageGroups(findings).flatMap((group) => [
+    "",
+    `Package ${group.name} (${group.findings.length})`,
+    ...group.findings.map((f) => `  ${f.severity.toUpperCase()} ${f.title} — ${displayLocation(f.location)}`),
+  ]);
+}
+
 function findingTextLines(finding: ScanResult["findings"][number]): string[] {
   const lines = [
     "",
@@ -108,6 +122,7 @@ function findingTextLines(finding: ScanResult["findings"][number]): string[] {
     );
   }
   if (finding.effort) lines.push(...effortLines(finding.effort));
+  lines.push(...affectedPackageLines(finding));
   for (const usage of finding.usages ?? []) {
     const usageLine = usage.location.line ? `:${usage.location.line}` : "";
     lines.push(`Usage: ${usage.location.path}${usageLine} — ${usage.kind} ${usage.symbol}`);
@@ -164,6 +179,7 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
   }
 
   for (const finding of shown) lines.push(...findingTextLines(finding));
+  lines.push(...packageReportLines(shown));
 
   if (result.suppressions) {
     const state = result.suppressions;
@@ -234,6 +250,7 @@ export function renderFindingText(finding: ScanResult["findings"][number]): stri
       `Impact: ${finding.impact.level} (${finding.impact.usageCount} usages across ${finding.impact.affectedFiles} files)`,
     );
   }
+  lines.push(...affectedPackageLines(finding));
   if (finding.usages?.length) {
     lines.push(
       "",

@@ -106,6 +106,9 @@ function sarifResult(finding: Finding, ruleIds: readonly string[], justification
       "security-severity": SECURITY_SEVERITY[finding.severity],
       offingLifecycle: lifecycleProperties(finding),
       ...(finding.effort ? { offingEffort: finding.effort } : {}),
+      ...(finding.affectedPackages === undefined
+        ? {}
+        : { offingPackages: finding.packages ?? [], offingAffectedPackages: finding.affectedPackages }),
     },
   };
 }

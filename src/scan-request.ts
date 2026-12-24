@@ -5,6 +5,7 @@ import type { ExpiredPolicy } from "./baseline.js";
 import type { Finding, ScanResult } from "./domain.js";
 import { withEffort } from "./effort.js";
 import type { ScanOptions } from "./engine/index.js";
+import { withPackages } from "./monorepo.js";
 import { supportWarning } from "./policy.js";
 import { scanSbomFile } from "./sbom-scan.js";
 import type { ImageInput } from "./image-scan/input.js";
@@ -43,6 +44,7 @@ export async function runScanRequest(request: ScanRequest): Promise<ScanRequestO
   let result = await scanRequestInput(request);
   const today = request.today ?? new Date().toISOString().slice(0, 10);
   result = withEffort(supportWarning(result, request.minSupportDays, today));
+  if (!request.image && !request.sbom) result = await withPackages(result);
   if (!request.baselinePath) return { result, expiredFailure: false, suppressed: [] };
   const evaluated = evaluateBaseline(result, await readBaseline(resolve(request.root, request.baselinePath)), {
     today,

@@ -29,6 +29,7 @@ export const command: CliCommand = {
     "--only",
     "--exclude",
     "--kube-version",
+    "--package",
   ],
   example: "offing scan . --fail-on high",
   usage: [
@@ -47,6 +48,7 @@ export const command: CliCommand = {
     "  offing scan [path] --exclude <ecosystem|rule-prefix>   # drop matching findings; repeatable",
     "  offing scan [path] --no-cache   # bypass the scan cache and re-scan all files fresh",
     "  offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts",
+    "  offing scan [path] --package <name>   # monorepo: report one workspace package",
     "  offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned",
     "  offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM",
     "  offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead",

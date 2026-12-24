@@ -1,7 +1,10 @@
 import { withEffort } from "../../effort.js";
+import { groupScanByOwner, renderOwnerGroupsText } from "../../codeowners.js";
 import { ConfigError, loadConfig, type OffingConfig } from "../../config.js";
 import type { ScanResult } from "../../domain.js";
 import { severityValues } from "../../domain.js";
+import { artifactFlag } from "../../cli-artifact-scan.js";
+import { selectPackage, withPackages } from "../../monorepo.js";
 import { builtInDetectors } from "../../detectors/index.js";
 import { applyScanSelection, findRepositories, renderMultiScanText, scanProjects } from "../../engine/index.js";
 import { resolveLifecyclePolicy } from "../../fleet-policy/load.js";
@@ -94,6 +97,45 @@ export function failOnSeverity(state: Gated, result: ScanResult, ctx: CommandCon
   );
 }
 
+/** Monorepo counts on a repository scan, narrowed to one package by `--package`; a string is the usage error. */
+export async function scopeToPackages(state: Gated, result: ScanResult): Promise<ScanResult | string> {
+  const wanted = state.optionValue("--package");
+  const repository = !state.demo && artifactFlag(state) === undefined;
+  if (!state.args.includes("--package")) return repository ? withPackages(result) : result;
+  if (!wanted || wanted.startsWith("--") || !repository) return "--package needs a package name and a repository scan.";
+  return selectPackage(result, wanted);
+}
+
+/** One project of a multi-path scan, judged by its own repository's policy and ignores. */
+async function judgeProject(
+  state: Gated,
+  project: Awaited<ReturnType<typeof scanProjects>>["projects"][number],
+  today: string,
+  rules: ReturnType<typeof scanGateRules>,
+) {
+  const estimated = await withPackages(withEffort(project.result));
+  const selected = state.selection ? applyScanSelection(estimated, state.selection) : estimated;
+  const config = await loadConfig(project.result.root);
+  const result = await applyRepositoryPolicy(
+    selected,
+    await resolveScanLifecyclePolicy(state, project.result.root, config),
+    today,
+    rules,
+    { ignore: scanIgnorePatterns(state, config) },
+  );
+  return { ...project, findings: result.findings.length, result };
+}
+
+/** `--by-owner`: the findings grouped by the CODEOWNER of each affected file. */
+export async function printByOwner(state: Gated, result: ScanResult, ctx: CommandContext): Promise<number | undefined> {
+  const { format, json } = state;
+  if (format !== undefined && format !== "text" && format !== "json")
+    return ctx.fail("usage", "--by-owner supports --json and --format text|json only.");
+  const groups = await groupScanByOwner(result);
+  process.stdout.write(`${json ? JSON.stringify(groups, null, 2) : renderOwnerGroupsText(groups)}\n`);
+  return undefined;
+}
+
 /** Several paths, or every repository under `--all`, scanned and printed as one document. */
 export async function multiScanPhase(
   state: Gated,
@@ -103,8 +145,11 @@ export async function multiScanPhase(
   if (state.format !== undefined && state.format !== "text" && state.format !== "json") {
     return ctx.fail("usage", "Scanning several paths supports --json and --format text|json only.");
   }
-  if (state.args.includes("--baseline") || state.args.includes("--write-status")) {
-    return ctx.fail("usage", "--baseline and --write-status are not available when scanning several paths.");
+  if (["--baseline", "--write-status", "--package"].some((flag) => state.args.includes(flag))) {
+    return ctx.fail(
+      "usage",
+      "--baseline, --write-status, and --package are not available when scanning several paths.",
+    );
   }
   let found: string[] = [];
   if (allDirectory !== undefined) {
@@ -122,21 +167,7 @@ export async function multiScanPhase(
   const multi = await scanProjects(paths, builtInDetectors, { noCache: state.noCache });
   const today = scanPolicyDay(state);
   const rules = scanGateRules(state);
-  multi.projects = await Promise.all(
-    multi.projects.map(async (project) => {
-      const estimated = withEffort(project.result);
-      const selected = state.selection ? applyScanSelection(estimated, state.selection) : estimated;
-      const config = await loadConfig(project.result.root);
-      const result = await applyRepositoryPolicy(
-        selected,
-        await resolveScanLifecyclePolicy(state, project.result.root, config),
-        today,
-        rules,
-        { ignore: scanIgnorePatterns(state, config) },
-      );
-      return { ...project, findings: result.findings.length, result };
-    }),
-  );
+  multi.projects = await Promise.all(multi.projects.map((project) => judgeProject(state, project, today, rules)));
   multi.total = {
     projects: multi.projects.length,
     findings: multi.projects.reduce((sum, project) => sum + project.findings, 0),

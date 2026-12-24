@@ -369,6 +369,8 @@
               }
             }
           },
+          "packages": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Monorepo only: the workspace packages holding the declaration or a usage."},
+          "affectedPackages": {"type": "integer", "minimum": 0, "description": "Monorepo only: those packages plus every package that depends on them."},
           "effort": {
             "type": "object",
             "description": "Estimated work to clear the finding, as an hour range with reasons. The method is in docs/EFFORT.md.",

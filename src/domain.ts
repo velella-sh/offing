@@ -128,6 +128,10 @@ export interface Finding {
   impact?: MigrationImpact;
   migration?: MigrationGuidance;
   effort?: Effort;
+  /** Monorepo only: the workspace packages holding the declaration or a usage. */
+  packages?: string[];
+  /** Monorepo only: those packages plus every package that depends on them. */
+  affectedPackages?: number;
 }
 
 /** The `--only`/`--exclude` selectors that were applied to a scan. Present only when one was given. */

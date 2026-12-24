@@ -60,9 +60,20 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--write-status` | Write `OFFING_STATUS.md` at the root of the scanned repository. |
 | `--interactive` | Browse findings and open one in `$EDITOR`; falls back to plain text when stdout is not a terminal. |
 | `--by-owner` | Group findings by `CODEOWNERS` owner; files with no owner are listed as unowned. Supports `text` and `json` only. |
+| `--package <name>` | Monorepo: report one workspace package, by name or directory. See [Monorepos](#monorepos). |
 | `--no-cache` | Re-scan every file instead of using the cache. |
 
 The baseline, date, and ignore options also apply to `explain`, `context`, and `report-issue`, which scan the repository before they look up a finding.
+
+### Monorepos
+
+Offing reads workspaces from `package.json`, `pnpm-workspace.yaml`, `lerna.json`, `turbo.json`, `nx.json`, Cargo `[workspace]`, `go.work` and `[tool.uv.workspace]`, and runs no build tool. Each finding then shows `affectedPackages`: the packages that hold it plus every package that depends on them, or `0` when it sits outside every package. Reports rank by that number and group findings by package.
+
+```bash
+offing scan . --package @acme/core
+```
+
+Only declared dependencies count. An Nx edge that exists only as a source import is not read; declare it in `implicitDependencies` or `package.json`.
 
 | `--format` | Output |
 | --- | --- |

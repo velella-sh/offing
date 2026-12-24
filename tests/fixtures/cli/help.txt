@@ -33,11 +33,11 @@ Usage:
   offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report every runtime version a repository states and whether they agree
   offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]   # what a change resolved, left, or introduced; never runs a command
   offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts
+  offing scan [path] --package <name>   # monorepo: report one workspace package
   offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned
   offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM
   offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead
   offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines
-  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
   offing rollup <report.json>... [--owners <file>] [--json | --html]   # merge saved scan reports by product and owner; reads files only
   offing renovate-preset [path]   # print Renovate packageRules for replacements and runtime pins; does not edit config
   offing dependabot-config [path]   # print a dependabot.yml that groups updates for deprecated packages; does not write files
@@ -134,6 +134,7 @@ Usage:
     --attestation also requires --subject <artifact> --repo <owner/repo> --signer-workflow <workflow> --trusted-root <file>
   offing rollback-readiness <release-ref> --candidate <tag> [--within-days <days> | --support-until <date>] [--today <date>] [--no-data fail|warn|ignore] [--json | --format text|json|sarif]
     Repeat --candidate 1 to 3 times. --within-days defaults to 30.
+  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
   offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
   offing timelapse [path] [--from <YYYY-MM>] [--to <YYYY-MM>] [--svg <file>] [--json]   # month-by-month aging: files turn red as deadlines pass
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request

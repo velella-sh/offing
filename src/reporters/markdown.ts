@@ -1,5 +1,6 @@
 import type { ScanResult } from "../domain.js";
 import { omissionNote, selectByExposure } from "../exposure.js";
+import { packageGroups } from "../monorepo.js";
 import {
   REPORTER_API_VERSION,
   displayLocation,
@@ -24,6 +25,18 @@ function markdownSource(source: { title: string; url: string }): string {
   } catch {
     return title + " (" + escapeMarkdown(source.url) + ")";
   }
+}
+
+/** The monorepo's findings by package; nothing outside a monorepo. */
+function packageSection(findings: ScanResult["findings"]): string[] {
+  const groups = packageGroups(findings);
+  if (groups.length === 0) return [];
+  const rows = groups.map((group) => {
+    const most = Math.max(...group.findings.map((finding) => finding.affectedPackages ?? 0));
+    const titles = group.findings.map((finding) => escapeMarkdown(finding.title)).join("<br>");
+    return `| ${escapeMarkdown(group.name)} | ${titles} | ${most} |`;
+  });
+  return ["", "## Packages", "", "| Package | Findings | Affected packages |", "| --- | --- | --- |", ...rows];
 }
 
 /**
@@ -72,6 +85,7 @@ export function renderMarkdown(result: ScanResult, options: ReporterOptions = {}
           );
         })),
   ];
+  lines.push(...packageSection(findings));
   if (result.diagnostics.length > 0) {
     lines.push("", "## Notes", "", ...result.diagnostics.map((diagnostic) => "- " + escapeMarkdown(diagnostic)));
   }

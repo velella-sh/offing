@@ -99,6 +99,7 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from scan' -l only
 complete -c offing -n '__fish_seen_subcommand_from scan' -l exclude
 complete -c offing -n '__fish_seen_subcommand_from scan' -l kube-version
+complete -c offing -n '__fish_seen_subcommand_from scan' -l package
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l output
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l months

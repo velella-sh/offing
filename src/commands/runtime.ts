@@ -19,7 +19,6 @@ import {
 } from "../baseline.js";
 import type { ExpiredPolicy } from "../baseline.js";
 import { bundledRules } from "../ebb-data.js";
-import { groupScanByOwner, renderOwnerGroupsText } from "../codeowners.js";
 import { applyIgnore, ConfigError, loadConfig } from "../config.js";
 import type { OffingConfig } from "../config.js";
 import { configureActiveData, getActiveData } from "../ebb-data.js";
@@ -69,6 +68,8 @@ import {
   checkPolicyReference,
   scanIgnorePatterns,
   scanPolicyDay,
+  scopeToPackages,
+  printByOwner,
 } from "./internal/scan-policy.js";
 
 export type { FailureClass, Gated, Prepared };
@@ -102,6 +103,7 @@ const valueOptions = new Set([
   "--before",
   "--runtime",
   "--kube-version",
+  "--package",
 ]);
 
 let activeFail: CommandContext["fail"] | undefined;
@@ -353,6 +355,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--no-cache is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--package"),
+    rejection: "--package is only available for the scan command.",
+  },
+  {
     taken: (state) => hasSelectors(state),
     rejection: "--only and --exclude are only available for the scan command.",
   },
@@ -579,7 +585,8 @@ async function scanWithFilters(
   const ignorePatterns = scanIgnorePatterns(state, state.config);
   if (ignorePatterns.length > 0) result = applyIgnore(result, ignorePatterns);
   if (state.selection) result = applyScanSelection(result, state.selection);
-  return { result: withEffort(result), asOfValue };
+  const scoped = await scopeToPackages(state, withEffort(result));
+  return typeof scoped === "string" ? ctx.fail("usage", scoped) : { result: scoped, asOfValue };
 }
 
 async function scanInput(state: Gated): Promise<ScanResult> {
@@ -726,16 +733,6 @@ function printExplainedFinding(state: Gated, result: ScanResult, ctx: CommandCon
   const finding = result.findings.find((candidate) => candidate.id === state.findingId);
   if (!finding) return ctx.fail("data", `Finding not found: ${state.findingId}`, "", "finding-not-found");
   process.stdout.write(`${state.json ? JSON.stringify(finding, null, 2) : renderFindingText(finding)}\n`);
-  return undefined;
-}
-
-/** `--by-owner`: the findings grouped by the CODEOWNER of each affected file. */
-async function printByOwner(state: Gated, result: ScanResult, ctx: CommandContext): Promise<number | undefined> {
-  const { format, json } = state;
-  if (format !== undefined && format !== "text" && format !== "json")
-    return ctx.fail("usage", "--by-owner supports --json and --format text|json only.");
-  const groups = await groupScanByOwner(result);
-  process.stdout.write(`${json ? JSON.stringify(groups, null, 2) : renderOwnerGroupsText(groups)}\n`);
   return undefined;
 }
 

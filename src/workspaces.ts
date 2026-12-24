@@ -58,7 +58,7 @@ export function globToRegExp(pattern: string): RegExp {
   return new RegExp(`^${source}$`);
 }
 
-async function readText(path: string): Promise<string | undefined> {
+export async function readText(path: string): Promise<string | undefined> {
   try {
     return await readFile(path, "utf8");
   } catch (error) {
@@ -201,7 +201,8 @@ async function hasMarkerFile(absolute: string, markers: readonly string[]): Prom
   return false;
 }
 
-async function findDirectories(
+/** Directories under `root` that match the globs and hold one of the marker files, sorted, root excluded. */
+export async function findDirectories(
   root: string,
   markers: readonly string[],
   include: readonly string[],

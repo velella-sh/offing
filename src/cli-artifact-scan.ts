@@ -18,6 +18,7 @@ export function artifactScanProblem(state: Gated, flag: ArtifactFlag): string | 
     "--demo",
     "--all",
     "--by-owner",
+    "--package",
     "--write-status",
     "--interactive",
     ...(flag === "--image" ? ["--sbom"] : []),

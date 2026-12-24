@@ -109,7 +109,7 @@ const stateOrder: Record<VexAnalysisState, number> = { exploitable: 0, in_triage
 
 /**
  * Findings in the order to act on them: used in code, then not measured, then measured and unused; inside a
- * state the earliest deadline first (none last), then the higher severity. Ties keep the order given.
+ * state the most affected monorepo packages, then the earliest deadline (none last), then the higher severity. Ties keep the order given.
  */
 export function rankByExposure(findings: readonly Finding[]): Finding[] {
   return findings
@@ -117,6 +117,7 @@ export function rankByExposure(findings: readonly Finding[]): Finding[] {
     .sort(
       ({ finding: a, state: left }, { finding: b, state: right }) =>
         left - right ||
+        (b.affectedPackages ?? 0) - (a.affectedPackages ?? 0) ||
         (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999") ||
         severityValues.indexOf(b.severity) - severityValues.indexOf(a.severity),
     )

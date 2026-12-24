@@ -55,6 +55,15 @@ function workLine(code: string, line: number, state: WorkState): GoWorkDeclarati
   return undefined;
 }
 
+/** The directories the `use` directives of a go.work name, as written. */
+export function goWorkUses(contents: string): string[] {
+  if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
+  const code = contents.replace(/\/\/.*$/gm, "");
+  const blocks = [...code.matchAll(/^[ \t]*use[ \t]*\(([^)]*)\)/gm)].flatMap((match) => (match[1] ?? "").split("\n"));
+  const lines = [...code.matchAll(/^[ \t]*use[ \t]+([^(\s].*)$/gm)].map((match) => match[1] ?? "");
+  return [...blocks, ...lines].map((line) => line.trim().replace(/^"(.*)"$/, "$1")).filter(Boolean);
+}
+
 /** Parse supported go.work declarations without file, network, or process I/O. */
 export function parseGoWork(contents: string): GoWorkDeclaration[] {
   if (new TextEncoder().encode(contents).byteLength > MAXIMUM_INPUT_BYTES) return [];
