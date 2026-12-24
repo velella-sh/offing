@@ -2,8 +2,11 @@ import { displayLocation } from "../src/reporters/shared.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { COVERAGE_WALK_LIMIT, type ScanResult } from "../src/domain.js";
+import { COVERAGE_WALK_LIMIT, type Finding, type ScanResult } from "../src/domain.js";
 import { deriveScanCoverage, renderEmptyScanHelp, renderText } from "../src/reporters.js";
+import { renderMarkdown } from "../src/reporters/markdown.js";
+import { renderSarif } from "../src/reporters/sarif.js";
+import { renderFindingText } from "../src/reporters/text.js";
 
 const emptyScan = (overrides: Partial<ScanResult> = {}): ScanResult => ({
   schemaVersion: "offing.scan.v1",
@@ -336,4 +339,70 @@ test("a location prints its line when it has one, and its JSON pointer only with
   assert.equal(displayLocation({ path: "sbom.json", jsonPointer: "/components/0" }), "sbom.json#/components/0");
   assert.equal(displayLocation({ path: "a.txt", line: 2 }), "a.txt:2");
   assert.equal(displayLocation({ path: "a.txt" }), "a.txt");
+});
+
+const reported = (findings: Partial<Finding>[]): ScanResult => ({
+  schemaVersion: "offing.scan.v1",
+  root: "/r",
+  scannedAt: "",
+  diagnostics: [],
+  findings: findings.map((fields, index) => ({
+    id: `id-${index}`,
+    ruleId: "r",
+    detector: "d",
+    title: `title ${index}`,
+    summary: "s",
+    severity: "low",
+    confidence: "exact",
+    location: { path: `a/${index}`, line: 1 },
+    sources: [],
+    ...fields,
+  })),
+});
+
+test("text and Markdown list each package with its findings and the widest reach", () => {
+  const result = reported([
+    { packages: ["a"], affectedPackages: 2 },
+    { packages: ["a"], affectedPackages: 5 },
+    { affectedPackages: 0 },
+  ]);
+  const markdown = renderMarkdown(result, { showAll: true });
+  assert.ok(
+    markdown.includes(
+      "\n\n## Packages\n\n| Package | Findings | Affected packages |\n| --- | --- | --- |\n| a | title 1<br>title 0 | 5 |",
+    ),
+    markdown,
+  );
+  const text = renderText(result, { showAll: true });
+  assert.ok(text.includes("\nAffected packages: 5 (found in a)\n"), text);
+  assert.ok(text.includes("\nAffected packages: 0\n"), text);
+  assert.ok(text.includes("\n\nPackage a (2)\n  LOW title 1 — a/1:1\n  LOW title 0 — a/0:1"), text);
+});
+
+test("outside a monorepo no report mentions packages", () => {
+  const result = reported([{}]);
+  assert.doesNotMatch(renderMarkdown(result, { showAll: true }), /## Packages/);
+  assert.doesNotMatch(renderText(result, { showAll: true }), /Affected packages|Package /);
+  assert.doesNotMatch(renderSarif(result), /offingPackages|offingAffectedPackages/);
+});
+
+test("SARIF carries the packages and their reach", () => {
+  const sarif = JSON.parse(
+    renderSarif(reported([{ packages: ["a"], affectedPackages: 2 }, { affectedPackages: 0 }])),
+  ) as {
+    runs: { results: { properties: { offingPackages: string[]; offingAffectedPackages: number } }[] }[];
+  };
+  assert.deepEqual(
+    sarif.runs[0]?.results.map(({ properties }) => [properties.offingPackages, properties.offingAffectedPackages]),
+    [
+      [["a"], 2],
+      [[], 0],
+    ],
+  );
+});
+
+test("the one-finding text names the reach and its packages", () => {
+  const [finding] = reported([{ packages: ["a", "b"], affectedPackages: 3 }]).findings;
+  assert.ok(finding);
+  assert.ok(renderFindingText(finding).includes("\nAffected packages: 3 (found in a, b)\n"));
 });
