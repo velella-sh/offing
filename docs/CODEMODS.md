@@ -352,3 +352,42 @@ The effective shell must be exactly `bash` or `sh`. Step `shell:` overrides job 
 Refusals explain unsafe values or syntax: `%0A`, `%0D`, `%25` (case-insensitive), literal newlines, embedded quotes or backslashes, command substitution, GitHub expressions, echo options, extra shell commands or redirections, paths that could become echo options, heredocs, continuations, and folded or multiline YAML scalars. Multiline values need environment-file delimiter syntax and must be migrated manually. Simple shell variable expansion in double quotes is preserved; check that the runtime value is a single line before using the patch. No workflow or repository code is executed by detection or patch planning.
 
 See the [before and after example](../examples/codemods/workflow-commands/). The rules cite GitHub's [set-output/save-state deprecation](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/) and [set-env/add-path removal](https://github.blog/changelog/2020-11-09-github-actions-removing-set-env-and-add-path-commands-on-november-16/).
+
+## javax-jakarta
+
+Spring Boot 3 is built on Jakarta EE 9 and later, which [renamed `javax` packages to `jakarta`](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee). The `javax-jakarta` fixer runs only when the repository's `pom.xml` or Gradle scripts declare Spring Boot 3 or later and none declares Spring Boot 2, where the same edit would break the build. Raise the Spring Boot version first, then run `offing fix`. The package list follows [OpenRewrite's recipe](https://docs.openrewrite.org/recipes/java/migrate/jakarta/javaxmigrationtojakarta).
+
+| Before | After |
+| --- | --- |
+| `import javax.persistence.Entity;` | `import jakarta.persistence.Entity;` |
+| `@javax.validation.constraints.NotNull` | `@jakarta.validation.constraints.NotNull` |
+| `javax.servlet:javax.servlet-api:4.0.1` | `jakarta.servlet:jakarta.servlet-api:6.0.0` |
+
+The coordinates are those of the servlet, persistence, validation, annotation, inject, transaction, JAX-RS, JAXB, WebSocket, and JSON-P APIs. Packages the JDK still owns, such as `javax.sql`, `javax.crypto`, `javax.annotation.processing`, and `javax.transaction.xa`, stay. Java files are read with a parser; in Kotlin only `import` lines are rewritten.
+
+Listed, with the reason in `fix --json`, and left as written:
+
+- another `javax` artifact, such as `javax.servlet:jstl` or `javax.mail:mail`, a version taken from a property, or Gradle map notation;
+- `javax.annotation:javax.annotation-api` when a build file uses gRPC or protobuf, whose generated code may import `javax.annotation.Generated`;
+- `import javax.annotation.*;`, a string or a resource file that names a `javax` class, and a `javax` name outside an import in Kotlin;
+- a repository that builds with both Spring Boot 2 and 3.
+
+Gradle version catalogs and Spring Security or Hibernate API changes are not covered. No registry rule reports `javax` usage, so the patch does not add to the resolved count of a receipt. Build and test the project after applying it.
+
+## php-8
+
+Rewrites what [PHP 8.0 removed](https://www.php.net/manual/en/migration80.incompatible.php) where one spelling means the same on PHP 7.3 and on PHP 8.
+
+| Before | After |
+| --- | --- |
+| `$text{0}` | `$text[0]` |
+| `implode($parts, ",")` | `implode(",", $parts)` |
+| `(real) $value`, `is_real($value)` | `(float) $value`, `is_float($value)` |
+| `get_magic_quotes_gpc()` | `false` |
+| `restore_include_path()` | `ini_restore('include_path')` |
+| `FILTER_SANITIZE_MAGIC_QUOTES` | `FILTER_SANITIZE_ADD_SLASHES` |
+| `read_exif_data`, `imap_header`, `mbereg*`, `mbsplit` | `exif_read_data`, `imap_headerinfo`, `mb_ereg*`, `mb_split` |
+
+`implode` is reordered only when the second argument is a plain string literal and the first is not. A name the repository declares itself, such as a polyfill, is left alone. Files under `vendor/` and fixture directories are not read, and text outside `<?php ... ?>` is not changed.
+
+Listed and left as written: `create_function`, `each`, `money_format`, `convert_cyr_string`, `ezmlm_hash`, `fgetss`, `gzgetss`, `image2wbmp`, `jpeg2wbmp`, `png2wbmp`, `ldap_sort`, `hebrevc`, `__autoload`, the `(unset)` cast, and a curly brace offset inside a string. Behavior changes that keep the same syntax, such as loose comparison with strings and unparenthesized nested ternaries, are not detected. Run the project's tests on PHP 8 after applying the patch.

@@ -1,0 +1,22 @@
+{
+  "refusals": [
+    {
+      "ruleId": "php.language.php8-removal",
+      "path": "legacy.php",
+      "line": 15,
+      "reason": "`create_function` was removed: rewrite it as a closure; the code is a string."
+    },
+    {
+      "ruleId": "php.language.php8-removal",
+      "path": "legacy.php",
+      "line": 16,
+      "reason": "`each` was removed: the loop that replaces it depends on how the array pointer is used."
+    },
+    {
+      "ruleId": "php.language.php8-removal",
+      "path": "legacy.php",
+      "line": 17,
+      "reason": "A curly brace offset inside a string."
+    }
+  ]
+}

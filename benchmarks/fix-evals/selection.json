@@ -1674,6 +1674,88 @@
           "sha256": "15c1b49571d0ceadf9670f0775dbc04a92fe603199ea03f6abdf5b0622fb56fd"
         }
       ]
+    },
+    {
+      "repository": "komamitsu/spring-data-sqlite",
+      "commit": "bbf07232ae9d1f4e374eb2e3d4d11272cc37a6bb",
+      "baseline": {
+        "kind": "upstream",
+        "job": "https://github.com/komamitsu/spring-data-sqlite/actions/runs/28368960778/job/84041679350",
+        "workflow": ".github/workflows/ci.yml",
+        "checks": ["Execute Gradle 'check' task"]
+      },
+      "patches": [
+        {
+          "fixer": "javax-jakarta",
+          "paths": ["build.gradle"],
+          "sha256": "0091d7e725c4e376d7a925575fe969bd1f8e9b46ee1a42c155800d3a6ea3b7cd"
+        }
+      ]
+    },
+    {
+      "repository": "HMAHD/CureRxPro",
+      "commit": "60cbf8e411a41f91762c7b3069ca8e23f5f81bc5",
+      "baseline": {
+        "kind": "upstream",
+        "job": "https://github.com/HMAHD/CureRxPro/actions/runs/33947884035/job/101257154425",
+        "workflow": ".github/workflows/lint.yml",
+        "checks": ["Run PHP Tests"]
+      },
+      "patches": [
+        {
+          "fixer": "php-8",
+          "paths": [
+            "bin/php/pear/adodb/adodb.inc.php",
+            "bin/php/pear/adodb/pear/Auth/Container/ADOdb.php",
+            "bin/php/pear/Console/Getargs.php",
+            "bin/php/pear/File/Find.php",
+            "bin/php/pear/File/HtAccess.php",
+            "bin/php/pear/File/Passwd.php",
+            "bin/php/pear/File/PDF.php",
+            "bin/php/pear/File/Util.php",
+            "bin/php/pear/OS/Guess.php",
+            "bin/php/pear/PEAR/Autoloader.php",
+            "bin/php/pear/PEAR/Builder.php",
+            "bin/php/pear/PEAR/Command/Channels.php",
+            "bin/php/pear/PEAR/Command/Common.php",
+            "bin/php/pear/PEAR/Command/Config.php",
+            "bin/php/pear/PEAR/Common.php",
+            "bin/php/pear/PEAR/Config.php",
+            "bin/php/pear/PEAR/DependencyDB.php",
+            "bin/php/pear/PEAR/Downloader.php",
+            "bin/php/pear/PEAR/Installer.php",
+            "bin/php/pear/PEAR/PackageFile.php",
+            "bin/php/pear/PEAR/PackageFile/Generator/v1.php",
+            "bin/php/pear/PEAR/PackageFile/Generator/v2.php",
+            "bin/php/pear/PEAR/PackageFile/v1.php",
+            "bin/php/pear/PEAR/PackageFile/v2/Validator.php",
+            "bin/php/pear/PEAR/Registry.php",
+            "bin/php/pear/PHP/CodeSniffer.php",
+            "bin/php/pear/PHP/CodeSniffer/CLI.php",
+            "bin/php/pear/PHP/CodeSniffer/CommentParser/AbstractParser.php",
+            "bin/php/pear/PHP/CodeSniffer/CommentParser/CommentElement.php",
+            "bin/php/pear/PHP/CodeSniffer/Reports/Gitblame.php",
+            "bin/php/pear/PHP/CodeSniffer/Reports/Hgblame.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/MySource/Sniffs/Channels/DisallowSelfActionsSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/PEAR/Sniffs/Commenting/FileCommentSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/PEAR/Sniffs/Commenting/InlineCommentSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/PEAR/Sniffs/NamingConventions/ValidClassNameSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/PEAR/Sniffs/NamingConventions/ValidFunctionNameSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/PEAR/Sniffs/NamingConventions/ValidVariableNameSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Standards/Squiz/Sniffs/Commenting/InlineCommentSniff.php",
+            "bin/php/pear/PHP/CodeSniffer/Tokenizers/CSS.php",
+            "bin/php/pear/PHPUnit/GUI/SetupDecorator.php",
+            "bin/php/pear/Text/Wiki.php",
+            "bin/php/pear/Text/Wiki/Parse/Default/Smiley.php",
+            "bin/php/pear/Text/Wiki/Parse/Default/Wikilink.php",
+            "bin/php/pear/Text/Wiki/Render/Xhtml/Colortext.php",
+            "bin/php/pear/Text/Wiki/Render/Xhtml/Url.php",
+            "bin/php/pear/XML/Util.php",
+            "bin/php/tests/parseFile/File_Find-1.3.0__Find.php"
+          ],
+          "sha256": "bbfbc4f64328ea2485a83b7ea54e9b70b4f8b291d5dd92a5ae8548e70cdd5f35"
+        }
+      ]
     }
   ]
 }
