@@ -144,4 +144,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0121](0121-pull-request-limits.md) | Limit when and how many pull requests open | An optional `pullRequests` block; limits stop opening, never refreshing; ecosystem means detector. |
 | [0122](0122-cooldown.md) | Wait before selecting a new release | `cooldown` days in `.offing.json`; a target without an Ebb release date is not selected. |
 | [0123](0123-effort-estimate.md) | Estimate the effort of each finding as an hour range | Additive `effort` with low, likely and high hours and reasons in JSON, SARIF, plan and MCP. |
-| [0124](0124-monorepo-packages.md) | Count the packages a finding reaches in a monorepo | Additive `packages` and `affectedPackages` from declared workspace files, and `scan --package`. |
+| [0125](0125-monorepo-packages.md) | Count the packages a finding reaches in a monorepo | Additive `packages` and `affectedPackages` from declared workspace files, and `scan --package`. |
