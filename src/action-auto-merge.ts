@@ -7,6 +7,7 @@ import { record } from "./agent-drivers/result.js";
 import { loadConfig } from "./config.js";
 import type { ScanResult } from "./domain.js";
 import { fixers, planFixReport, type FixPlan } from "./fix/index.js";
+import { windowRefusal, type PullRequestWindow } from "./pull-request-limits.js";
 import { isGitCommit, type VerifyResult } from "./verify-result.js";
 
 /** The two calls auto-merge needs; the fix publisher owns the network. */
@@ -131,12 +132,13 @@ export async function disableAutoMerge(
 
 export async function enableAutoMerge(
   github: AutoMergeGitHub,
-  pull: { nodeId: string | undefined; baseBranch: string },
+  pull: { nodeId: string | undefined; baseBranch: string; window: PullRequestWindow | undefined },
   allowed: readonly string[],
   evidence: AutoMergeEvidence,
 ): Promise<AutoMergeOutcome | undefined> {
   if (allowed.length === 0) return undefined;
-  const refusal = autoMergeRefusal(allowed, evidence);
+  // An open pull request is refreshed at any hour, but it may only be set to merge inside the window.
+  const refusal = autoMergeRefusal(allowed, evidence) ?? windowRefusal(pull.window, new Date());
   if (refusal) return { enabled: false, reason: refusal };
   try {
     if (!(await requiresChecks(github, pull.baseBranch))) {

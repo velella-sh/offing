@@ -39,7 +39,8 @@ Offing turns on GitHub's auto-merge for the commit it pushed, and only when:
 
 - the re-scan resolves a finding and its verdict is `passed`, so nothing remains or is new;
 - every fixer behind the change is in the list;
-- the default branch requires at least one status check, in branch protection or a ruleset.
+- the default branch requires at least one status check, in branch protection or a ruleset;
+- the run is inside [`pullRequests.window`](#limit-when-and-how-many-pull-requests-open), when one is set.
 
 It never calls the merge endpoint: GitHub merges only when every required check and review passes. Offing runs no tests, so make your test job a required check. A red check that is not required does not stop the merge.
 
@@ -47,6 +48,7 @@ The repository needs **Allow auto-merge**. Use a personal access token or GitHub
 
 Limits:
 
+- The window limits when auto-merge is turned on. GitHub may merge later, when the checks or reviews pass.
 - The re-scan does not apply `.offing.json` `ignore` or `baseline`, so suppressed findings count as new and keep auto-merge off.
 - Updating a pull request turns existing auto-merge off first. A commit someone with write access pushes afterwards merges with it until the next run turns it off.
 

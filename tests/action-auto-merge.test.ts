@@ -22,13 +22,14 @@ async function scratch(): Promise<string> {
 
 const git = (root: string, ...args: string[]) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8" });
 
-async function repository() {
+async function repository(config?: object) {
   const root = await scratch();
   await mkdir(join(root, ".github", "workflows"), { recursive: true });
   await writeFile(
     join(root, ".github", "workflows", "ci.yml"),
     "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n",
   );
+  if (config) await writeFile(join(root, ".offing.json"), JSON.stringify(config));
   git(root, "init", "-q", "-b", "main");
   git(root, "config", "user.email", "offing@example.com");
   git(root, "config", "user.name", "Offing test");
@@ -47,11 +48,13 @@ interface Api {
   /** An open pull request that already has auto-merge on. */
   existing?: boolean;
   refusal?: string;
+  /** `.offing.json` committed on the default branch. */
+  config?: object;
 }
 
 /** Records REST paths and GraphQL operations; a merge endpoint call would fail the test. */
 async function publish(api: Api, options: Partial<FixPullRequestTarget> = {}) {
-  const { root, remote, result } = await repository();
+  const { root, remote, result } = await repository(api.config);
   const calls: string[] = [];
   const inputs: Record<string, unknown>[] = [];
   const pull = { number: 7, node_id: "PR_7", state: "open", head: { ref: "offing/fixes" }, auto_merge: {} };
@@ -130,6 +133,17 @@ test("a change outside the allow list is never auto-merged, and an empty list ch
   const off = await publish({ rules: CHECKS }, { autoMerge: [] });
   assert.equal(off.done.autoMerge, undefined);
   assert.deepEqual(off.calls, ["GET /repos/o/r/pulls", "POST /repos/o/r/pulls"]);
+});
+
+test("outside pullRequests.window an open pull request is refreshed but not set to merge", async () => {
+  const names = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  // Three days away, so the run cannot drift into the window.
+  const config = { pullRequests: { window: { days: [names[(new Date().getUTCDay() + 3) % 7]] } } };
+  const { done, calls } = await publish({ rules: CHECKS, existing: true, config });
+  assert.equal(done.autoMerge?.enabled, false);
+  assert.match(done.autoMerge?.reason ?? "", /outside pullRequests\.window/);
+  assert.ok(calls.includes("disablePullRequestAutoMerge"));
+  assert.ok(!calls.includes("enablePullRequestAutoMerge"));
 });
 
 test("GitHub refusing auto-merge keeps the pull request and reports why", async () => {

@@ -557,7 +557,8 @@ export async function publishFixPullRequest(
     title: target.title ?? FIX_PR_TITLE,
   });
   const labelFailure = await applyLabels(github, done.number, target.labels);
-  const pull = { nodeId: done.nodeId, baseBranch: target.baseBranch };
+  const window = (await loadConfig(root))?.pullRequests?.window;
+  const pull = { nodeId: done.nodeId, baseBranch: target.baseBranch, window };
   const autoMerge = await enableAutoMerge(merging, pull, allowed, { verification, head, fixers: contributed });
   return {
     ...done,
