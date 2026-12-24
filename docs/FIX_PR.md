@@ -12,7 +12,9 @@ The job needs `contents: write` for the fix branch and `pull-requests: write` fo
 - `fix-pr-labels` accepts a comma-separated list of existing labels. Successful creation and update add them alongside existing labels.
 - `fix-pr-url` and `fix-pr-number` identify the pull request opened, refreshed or closed by the current run.
 
-The pull request begins with its evidence table, then lists patches by fixer, refusals with context commands, and the receipt and `offing.verify-result.v1` document. The workflow run links the full verify JSON, patch and fix plan with refusals as one artifact. GitHub retains it for 14 days. Review the changes and run the suggested checks before merging.
+The pull request begins with its evidence table, then lists patches by fixer, refusals with context commands, and the receipt and `offing.verify-result.v1` document. The workflow run links the full verify JSON, patch and fix plan with refusals as one artifact. GitHub retains it for 14 days.
+
+The body also shows [merge confidence](spec/merge-confidence/v1.md): the age and downloads of each npm or PyPI target version, and each migration's success rate in public receipts. Every number links to its source, and a signal without data reads "not enough data". Review the changes and run the suggested checks before merging.
 
 A later run updates the bot branch only when all its extra commits match the bot's recorded author, committer and fix subject. An explicit Git lease rejects a branch changed after inspection. A human commit causes a notice on the open PR. Fork runs and rejected writes are explained in the job summary.
 

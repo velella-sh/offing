@@ -83,6 +83,7 @@
     "docs/spec/predicted-eol",
     "docs/spec/proof",
     "docs/spec/release-gate/conformance",
+    "docs/spec/merge-confidence/conformance",
     "docs/spec/exposure",
     "docs/spec/what-if",
     "docs/spec/stack-context",

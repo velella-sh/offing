@@ -29,6 +29,12 @@ import { planFixReport, renderPatches } from "./fix/index.js";
 import type { FilePatch } from "./fix/index.js";
 import { FIX_COMMIT_MESSAGE } from "./fix/git.js";
 import { FIX_PR_PATCH, FIX_PR_PLAN, renderFixPullRequestBody } from "./fix-pr-body.js";
+import {
+  buildMergeConfidence,
+  MERGE_CONFIDENCE_ARTIFACT,
+  targetVersions,
+  type MergeConfidence,
+} from "./merge-confidence.js";
 import { buildReceipt } from "./receipt.js";
 import { buildVerifyResult, identifyScan, VERIFY_RESULT_ARTIFACT, type VerifyResult } from "./verify-result.js";
 import type { FixPlan } from "./fix/index.js";
@@ -446,10 +452,16 @@ async function applyLabels(
   }
 }
 
-async function writeArtifacts(root: string, verification: VerifyResult, plan: FixPlan): Promise<string> {
+async function writeArtifacts(
+  root: string,
+  verification: VerifyResult,
+  confidence: MergeConfidence,
+  plan: FixPlan,
+): Promise<string> {
   const directory = await mkdtemp(join(root, "offing-fix-pr-"));
   await Promise.all([
     writeFile(join(directory, VERIFY_RESULT_ARTIFACT), JSON.stringify(verification, null, 2) + "\n"),
+    writeFile(join(directory, MERGE_CONFIDENCE_ARTIFACT), JSON.stringify(confidence, null, 2) + "\n"),
     writeFile(join(directory, FIX_PR_PATCH), renderPatches(plan.patches)),
     writeFile(
       join(directory, FIX_PR_PLAN),
@@ -475,6 +487,11 @@ async function commitAndVerify(result: ScanResult, target: FixPullRequestTarget,
   const receipt = buildReceipt(before, after);
   const verification = buildVerifyResult(receipt, before, after);
   const resolved = new Set(receipt.resolved.map(({ id }) => id));
+  const confidence = buildMergeConfidence({
+    asOf: result.asOf ?? (result.scannedAt.slice(0, 10) || new Date().toISOString().slice(0, 10)),
+    targets: await targetVersions(root, plan.patches),
+    receipt,
+  });
   const body = renderFixPullRequestBody({
     fixed: before.findings.filter(({ id }) => resolved.has(id)),
     patches: plan.patches,
@@ -482,10 +499,11 @@ async function commitAndVerify(result: ScanResult, target: FixPullRequestTarget,
     ...(target.plan?.note ? { note: target.plan.note } : {}),
     receipt,
     verification,
+    confidence,
     attribution: target.attribution ?? true,
     ...(target.artifactUrl ? { artifactUrl: target.artifactUrl } : {}),
   });
-  return { verification, body, fixes: resolved.size, head: after.identity?.commit ?? "" };
+  return { verification, confidence, body, fixes: resolved.size, head: after.identity?.commit ?? "" };
 }
 
 /** The outcome that ends a publication before anything is committed, or undefined when it may go on. */
@@ -528,8 +546,10 @@ export async function publishFixPullRequest(
   if (stopped) return stopped;
   const custom = target.plan !== undefined && target.plannedFrom === undefined;
   const contributed = await plannedFixers(target.plannedFrom ?? result, plan, allowed, custom);
-  const { verification, body, fixes, head } = await commitAndVerify(result, target, branch, plan);
-  const artifactPath = target.artifactRoot ? await writeArtifacts(target.artifactRoot, verification, plan) : undefined;
+  const { verification, confidence, body, fixes, head } = await commitAndVerify(result, target, branch, plan);
+  const artifactPath = target.artifactRoot
+    ? await writeArtifacts(target.artifactRoot, verification, confidence, plan)
+    : undefined;
   // Auto-merge approved the old content; the new content has to earn it again.
   await disableAutoMerge(merging, existing);
   await pushBranch(root, branch, remote);
