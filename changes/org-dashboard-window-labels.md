@@ -1,0 +1,1 @@
+- Name each forecast window of the organization dashboard chart by both ends (`3 to 6 months`): the windows do not overlap, so `Within 12 months` showed only months 6 to 12.

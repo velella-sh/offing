@@ -24,9 +24,13 @@ function page(source: string, data: Dashboard): string {
     { value: summary.scanned, label: "Scanned" },
     { value: summary.unavailable, label: "Not scanned" },
     { value: summary.findings, label: "Findings" },
-    { value: summary.withoutDeadlines, label: "Without deadlines" },
+    { value: summary.withoutDeadlines, label: "Repositories without deadlines" },
   ];
-  const chart = data.forecast.map(({ months, findings }) => ({ label: `Within ${months} months`, value: findings }));
+  // Forecast windows do not overlap, so each label names both ends.
+  const chart = data.forecast.map(({ months, findings }, index) => {
+    const from = data.forecast[index - 1]?.months;
+    return { label: from ? `${from} to ${months} months` : `Within ${months} months`, value: findings };
+  });
   return source
     .replace("stats: []", `stats: ${JSON.stringify(stats)}`)
     .replace("<!-- org-dashboard-evidence -->", `Recorded ${data.today} with Ebb data ${data.dataVersion}.`)

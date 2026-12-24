@@ -75,6 +75,9 @@ test("the CLI writes the site source once and reports progress against the previ
   const result = await runCli(["org-dashboard", fleet, "--out", first]);
   assert.equal(result.code, 0, result.stderr);
   assert.equal((await runCli(["org-dashboard", fleet, "--out", first])).code, 2);
+  const page = await readFile(join(first, "index.md"), "utf8");
+  const labels = [...page.matchAll(/"label":"([^"]*months)"/gu)].map((match) => match[1]);
+  assert.deepEqual(labels, ["Within 3 months", "3 to 6 months", "6 to 12 months"]);
   const previous = join(first, "forecast.json");
   const second = join(root, "second");
   assert.equal((await runCli(["org-dashboard", fleet, "--out", second, "--previous", previous])).code, 0);
