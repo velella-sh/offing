@@ -75,7 +75,7 @@ function stubGitHub(): void {
 
 const fixed = async (remote: string): Promise<void> => {
   const workflow = git(remote, "show", "offing/actions-rescue:.github/workflows/ci.yml");
-  assert.match(workflow, /container: node:22\n/);
+  assert.match(workflow, /container: node:24\n/);
   assert.match(workflow, /actions\/checkout@v5/);
   assert.match(workflow, /actions\/upload-artifact@v6/);
   assert.match(workflow, /GITHUB_OUTPUT/);

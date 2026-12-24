@@ -8,6 +8,8 @@ import { builtInDetectors as detectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import type { Finding, ScanResult } from "../src/domain.js";
 import { dockerfileBaseImageFixer } from "../src/fix/dockerfile.js";
+import { buildReceipt } from "../src/receipt.js";
+import { buildVerifyResult } from "../src/verify-result.js";
 
 const fixtures = resolve("tests/fixtures/fix-dockerfile");
 const temporaryRoots: string[] = [];
@@ -58,11 +60,11 @@ test("the fixer output matches the after fixture and refuses ambiguous, distro-c
     .map((line) => line.slice(1));
   assert.deepEqual(rebuilt, after.split("\n").slice(start, start + rebuilt.length));
   assert.ok(dockerfile!.diff.includes("\n-FROM node:20 AS build\n"));
-  assert.ok(dockerfile!.diff.includes("\n+FROM node:22 AS build\n"));
-  assert.ok(dockerfile!.diff.includes("\n+FROM --platform=linux/amd64 node:22 AS runtime\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM node:24 AS build\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM --platform=linux/amd64 node:24 AS runtime\n"));
 
   assert.equal(reasonOf(refusals, "Dockerfile", 9), "The rule's replacement does not name a tag for this image.");
-  assert.ok(dockerfile!.diff.includes("\n+FROM node:22-alpine AS edge\n"));
+  assert.ok(dockerfile!.diff.includes("\n+FROM node:24-alpine AS edge\n"));
   assert.equal(
     reasonOf(refusals, "Dockerfile", 15),
     "The image is pinned by digest; rewriting the tag would leave the digest pointing at the old image.",
@@ -202,16 +204,16 @@ const rewritten = async (files: Record<string, string>) => {
 
 test("a variant the new release publishes is kept without a warning", async () => {
   const result = await rewritten({ Dockerfile: "FROM node:20-bookworm-slim\n" });
-  assert.deepEqual(result.added, ["+FROM node:22-bookworm-slim"]);
+  assert.deepEqual(result.added, ["+FROM node:24-bookworm-slim"]);
   assert.deepEqual(result.warnings, []);
 });
 
 test("an unpublished codename or Alpine minor moves to the next one and warns", async () => {
   const slim = await rewritten({ Dockerfile: "FROM node:20-bullseye-slim\n" });
-  assert.deepEqual(slim.added, ["+FROM node:22-bookworm-slim"]);
+  assert.deepEqual(slim.added, ["+FROM node:24-bookworm-slim"]);
   assert.match(slim.warnings.join(), /debian bullseye to bookworm/);
   const alpine = await rewritten({ Dockerfile: "FROM node:20-alpine3.19\n" });
-  assert.deepEqual(alpine.added, ["+FROM node:22-alpine3.23"]);
+  assert.deepEqual(alpine.added, ["+FROM node:24-alpine3.23"]);
   assert.match(alpine.warnings.join(), /alpine3\.19 to alpine3\.23/);
 });
 
@@ -229,7 +231,7 @@ test("a variant with no published successor is refused", async () => {
 
 test("Compose and Kubernetes manifest images are upgraded with the same variant", async () => {
   const compose = await rewritten({ "docker-compose.yml": "services:\n  web:\n    image: node:20-alpine\n" });
-  assert.deepEqual(compose.added, ["+    image: node:22-alpine"]);
+  assert.deepEqual(compose.added, ["+    image: node:24-alpine"]);
   const manifest = await rewritten({
     "k8s/deployment.yaml": [
       "apiVersion: apps/v1",
@@ -247,7 +249,7 @@ test("Compose and Kubernetes manifest images are upgraded with the same variant"
     ].join("\n"),
     "values.yaml": "containers:\n  - image: node:20\n",
   });
-  assert.deepEqual(manifest.added, ["+        - image: node:22-bookworm", '+          image: "node:22-bookworm-slim"']);
+  assert.deepEqual(manifest.added, ["+        - image: node:24-bookworm", '+          image: "node:24-bookworm-slim"']);
 });
 
 test("every committed sample is upgraded", async () => {
@@ -260,4 +262,15 @@ test("every committed sample is upgraded", async () => {
   const result = await rewritten(files);
   assert.equal(result.added.length, names.length);
   assert.deepEqual(result.refusals, []);
+});
+
+test("a Node.js fix moves past a line with an announced end of life, so the after-scan is clean", async () => {
+  const root = await repository({ Dockerfile: "FROM node:20-alpine\n" });
+  const before = await scanRepository(root, detectors);
+  const patches = await dockerfileBaseImageFixer.plan(before);
+  assert.ok(patches[0]!.diff.includes("\n+FROM node:24-alpine"));
+  await writeFile(join(root, "Dockerfile"), "FROM node:24-alpine\n");
+  const rescan = await scanRepository(root, detectors);
+  const receipt = buildVerifyResult(buildReceipt(before, rescan), before, rescan);
+  assert.equal(receipt.verdict, "passed");
 });

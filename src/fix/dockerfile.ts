@@ -4,6 +4,8 @@ import { basename, isAbsolute, relative, resolve } from "node:path";
 
 import { applyEdits, patchFor } from "./codemods/shared/edits.js";
 import { loadDataFile } from "../ebb-data.js";
+import { imageLifecycle, loadImageRules } from "../detectors/container/image-lifecycle.js";
+import type { ImageRules } from "../detectors/container/image-lifecycle.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
 import { undatedReason } from "../cooldown.js";
@@ -80,8 +82,8 @@ function compareVersions(left: string, right: string): number {
  * names several, or names a tag for another image is ambiguous; a tag in a different distro family would change the
  * base operating system, which the rule does not cover; and an older tag is not a repair.
  */
-function rewriteTarget(finding: Finding, current: ImageReference): Target {
-  const named = [...(finding.replacement ?? "").matchAll(NAMED_TAG)].flatMap((match) => {
+function rewriteTarget(replacement: string | undefined, current: ImageReference): Target {
+  const named = [...(replacement ?? "").matchAll(NAMED_TAG)].flatMap((match) => {
     const parsed = parseImageReference(`${match[1]}:${match[2]}`);
     return parsed?.tag !== undefined && parsed.registry === current.registry && parsed.repository === current.repository
       ? [parsed.tag]
@@ -101,6 +103,26 @@ function rewriteTarget(finding: Finding, current: ImageReference): Target {
     };
 
   return releaseTarget(current, target);
+}
+
+/**
+ * A rule may name a line that already has an announced end of life, which the next scan reports as a new finding. Follow
+ * that line's own replacement while it names a newer tag. Rules decide, never the clock (decision 0010).
+ */
+function lastingTarget(current: ImageReference, first: Target, rules: ImageRules): Target {
+  let target = first;
+  while ("tag" in target) {
+    const { rule } = imageLifecycle({ ...current, tag: target.tag }, rules);
+    if (rule?.event !== "scheduled-end-of-life") break;
+    const next = rewriteTarget(rule.replacement, current);
+    if (!("tag" in next) || compareVersions(release(next.tag), release(target.tag)) <= 0) break;
+    target = next;
+  }
+  return target;
+}
+
+function release(tag: string): string {
+  return RELEASE_TAG.exec(tag)?.[1] ?? "";
 }
 
 /** The rule's tag applied to the current image: a newer release line that keeps the variant the image uses. */
@@ -248,7 +270,7 @@ async function scheduledRuleIds(): Promise<Set<string>> {
 
 /**
  * Rewrites the tag of a Dockerfile `FROM` base image, or of a Compose, Kubernetes or workflow job image, when the
- * finding's rule names exactly one successor tag, or the image is a Debian release with a successor. The variant suffix
+ * finding's rule names exactly one successor tag (moved on past a line with an announced end of life), or the image is a Debian release with a successor. The variant suffix
  * is kept. Digest-pinned images, floating lines, devcontainer images, and every ambiguous case are left alone and
  * reported through `refuse` with the reason.
  */
@@ -286,6 +308,7 @@ async function dockerfileTargets(
   refuse: Refuse | undefined,
 ): Promise<Map<string, Targets>> {
   let scheduled: Promise<Set<string>> | undefined;
+  let rules: Promise<ImageRules> | undefined;
   const targets = new Map<string, Targets>();
   for (const finding of findings) {
     if (!carriesImage(finding)) continue;
@@ -293,7 +316,7 @@ async function dockerfileTargets(
     // A root filesystem or a RUN install names no FROM line; runtime pins have their own fixer.
     if (!current) continue;
     if ((await (scheduled ??= scheduledRuleIds())).has(finding.ruleId)) continue;
-    const edit = editFor(finding, current, refuse);
+    const edit = editFor(finding, current, await (rules ??= loadImageRules()), refuse);
     if (edit === undefined) continue;
     const entry: Targets = targets.get(finding.location.path) ?? {
       lines: new Map(),
@@ -307,7 +330,12 @@ async function dockerfileTargets(
 }
 
 /** The tag edit for one finding, or undefined when it cannot be rewritten exactly; the reason is reported through `refuse`. */
-function editFor(finding: Finding, current: ImageReference, refuse: Refuse | undefined): ImageEdit | undefined {
+function editFor(
+  finding: Finding,
+  current: ImageReference,
+  rules: ImageRules,
+  refuse: Refuse | undefined,
+): ImageEdit | undefined {
   if (finding.location.line === undefined) {
     refuse?.(finding, "The finding names no line to rewrite.");
     return undefined;
@@ -319,7 +347,7 @@ function editFor(finding: Finding, current: ImageReference, refuse: Refuse | und
     );
     return undefined;
   }
-  const target = rewriteTarget(finding, current);
+  const target = lastingTarget(current, rewriteTarget(finding.replacement, current), rules);
   if ("reason" in target) {
     refuse?.(finding, target.reason);
     return undefined;

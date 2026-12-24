@@ -15,7 +15,7 @@ It walks the repository up to eight directories deep (at most 2,000 matching fil
 
 ## Automatic upgrade
 
-`offing fix` rewrites the tag in Dockerfiles, Compose files, Kubernetes manifests and workflow jobs when the rule names one successor, keeping the variant (`node:20-alpine` becomes `node:22-alpine`). When the new release does not publish that codename or Alpine minor in Ebb's image variant table, the tag moves to the next one it does publish (`node:20-bullseye-slim` becomes `node:22-bookworm-slim`), and `debian:bullseye` moves to `debian:bookworm`. Each such move is listed as a warning in the output and the fix pull request: system packages can change, so build the image before merging.
+`offing fix` rewrites the tag in Dockerfiles, Compose files, Kubernetes manifests and workflow jobs when the rule names one successor, keeping the variant (`node:20-alpine` becomes `node:24-alpine`). When the named line already has an announced end of life, as `node:22` does, the tag moves on to that line's own successor, so the fix does not introduce a new finding. When the new release does not publish that codename or Alpine minor in Ebb's image variant table, the tag moves to the next one it does publish (`node:20-bullseye-slim` becomes `node:24-bookworm-slim`), and `debian:bullseye` moves to `debian:bookworm`. Each such move is listed as a warning in the output and the fix pull request: system packages can change, so build the image before merging.
 
 ## Built images and root filesystems
 
