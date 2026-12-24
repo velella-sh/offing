@@ -46,7 +46,7 @@ Exits `0` and prints a scan result where:
 - `unclassified.count` is `0`.
 - Wall-clock duration is under the two-minute adoption goal (< 120 s) when measured after the smoke-script warm-up, and the measured time is recorded in the job summary.
 
-### `scan . --format compact`
+### `scan . --show-all --format compact`
 
 Exits `0` and prints:
 

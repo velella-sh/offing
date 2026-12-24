@@ -93,14 +93,15 @@ if (summaryPath) {
   }
 }
 
-const compact = run(["scan", ".", "--format", "compact"]);
+// The fixture has no source files, so the default report leaves the package out as unused.
+const compact = run(["scan", ".", "--show-all", "--format", "compact"]);
 expect(compact.status === 0, `scan --format compact exits 0 (got ${compact.status})`);
 const lines = compact.stdout.trimEnd().split(/\r?\n/);
 const count = /^Offing: (\d+) findings?$/.exec(lines[0] ?? "");
 expect(count?.[1] !== undefined && Number(count[1]) > 0, `the compact header counts the findings (got ${lines[0]})`);
 expect(Buffer.byteLength(compact.stdout, "utf8") <= 8192, "the compact report stays under the documented 8 KiB cap");
 expect(lines.some((line) => line.startsWith("npm.package.request.deprecated:package.json:5 package.json:5 high ")),
-  "the compact report lists the deprecated package first");
+  "the compact report lists the deprecated package");
 for (const line of lines.slice(1)) {
   if (/^\d+ more findings? omitted\b/.test(line)) continue;
   const columns = line.split(" ");
