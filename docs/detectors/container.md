@@ -42,6 +42,16 @@ Each runtime version uses the same rules as a Dockerfile `RUN` pin. Installed re
 
 For an archive, a finding's location names the member, such as `image.tar!etc/os-release` or `image.tar!usr/local/go/VERSION`. For an unpacked directory it is the path itself, such as `etc/os-release`.
 
+## System packages
+
+Packages are judged with Ebb's distribution rules (`registry/distro.json`). A rule names exact package versions, so a package is reported only when its version is one a rule lists. Everything else is listed as `no-data` among the unclassified references; `no-data` does not mean the package is supported.
+
+**Install lines.** `apt-get install` and `apt install` (`name=version`), `apk add` (`name=version`), and `yum install` (`name-version-release.elN`) in a shell-form `RUN`, reported at the line that names the package. The distribution comes from the stage's base image: `debian`, `ubuntu`, `alpine`, a `redhat/ubi*` image, or an official image whose tag names Alpine or a Debian codename. It is never guessed from the package manager. An unpinned package is `no-data`.
+
+**Image package databases.** `var/lib/dpkg/status` (and `status.d/`), `lib/apk/db/installed`, and `rpmdb.sqlite` in a root filesystem or its archive, judged against the distribution `os-release` names (`debian`, `ubuntu`, `alpine`, `rhel`). A dpkg or apk finding names the version's line; the RPM database is binary, so its finding names the file. Packages without data are summarized in one entry per database. A database is read up to 32 MiB; a larger one, or a Berkeley DB or `ndb` RPM database (RHEL 8 and earlier), is reported as unread.
+
+Not read: `dnf` and `microdnf` lines, exec-form `RUN`, and heredoc bodies.
+
 ## What it matches
 
 Docker Hub official images: `node`, `python`, `postgres`, `mysql`, and `ruby` (`node`, `library/node`, and `docker.io/library/node` are the same image). Images from other registries or organizations (`ghcr.io/acme/node`, `myorg/node`) are never matched, with one exception.
@@ -65,7 +75,7 @@ A stage alias and `scratch` have no lifecycle of their own. A stage used by a fi
 
 - An image kept on an old release line **on purpose** (for example a compatibility test against `mysql:5`) is still reported. The rule states a vendor fact; whether the old version is intended is for the repository to decide, for example with a [baseline](../../README.md).
 - An explicit distro image or the scanned image filesystem can supply OS lifecycle evidence for this detector. The [lineage report](../LINEAGE.md) also shows the implied base OS for official-image tags covered by Ebb’s reviewed variant table.
-- A `docker save` image archive is not a root filesystem, so it is not read; export or unpack the image first. Package databases (`dpkg`, `apk`, `rpm`) are not read, so a runtime installed only as a distro package without a versioned path is not detected.
+- A `docker save` image archive is not a root filesystem, so it is not read; export or unpack the image first. A runtime installed only as a distro package without a versioned path is not detected as a runtime; its package is judged as a [system package](#system-packages).
 - Only the `ubuntu`, `debian`, and `alpine` OS IDs are matched. Another distribution, or an `os-release` without a usable version, produces no OS finding.
 - For lineage, the detector reads literal `docker/build-push-action` build declarations under `.github/workflows`. Kubernetes manifests, Helm charts, Terraform, `docker buildx bake` files, and registries are outside this scan.
 - `postgres` and `mysql` upgrades need a data migration; the rule's migration guidance says so, but Offing cannot check the data.
@@ -74,7 +84,7 @@ A stage alias and `scratch` have no lifecycle of their own. A stage used by a fi
 
 The rules are in `registry/container.json` and ship in the [data bundle](../DATA.md). The Node.js and Python rules are drafted by the `container-official-images` [importer](../IMPORTERS.md) from the vendors' own schedules; the PostgreSQL, MySQL, and Ruby rules are hand-written from each vendor's lifecycle page. The Docker Official Images repository is never used to decide support status. Each rule links its vendor source and carries migration steps and verification commands (`docker build .`, `docker run --rm IMAGE ... --version`).
 
-Operating-system and runtime findings reuse the existing container and runtime registries (`registry/container.json`, `registry/nodejs.json`, `registry/python.json`, `registry/ruby.json`, `registry/php.json`, `registry/java.json`, `registry/go.json`, and `registry/dotnet.json`). Scanning a root filesystem adds no network access and no new lifecycle data.
+Operating-system and runtime findings reuse the existing container and runtime registries (`registry/container.json`, `registry/nodejs.json`, `registry/python.json`, `registry/ruby.json`, `registry/php.json`, `registry/java.json`, `registry/go.json`, and `registry/dotnet.json`). System packages use `registry/distro.json`. Scanning a root filesystem adds no network access.
 
 ## Validation
 

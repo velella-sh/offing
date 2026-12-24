@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { loadDataFile } from "../../ebb-data.js";
 import type { UnclassifiedReference } from "../../domain.js";
@@ -8,6 +9,8 @@ import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { versContains } from "@velella/ebb/vers";
 import { jdkRuleVersion, parseJdkVersion } from "../java/jdk-version.js";
+import { judgeDockerfilePackages, judgeInstalledPackages, loadDistributionRules } from "./os-packages.js";
+import type { PackageResults } from "./os-packages.js";
 import type { Runtime } from "./parse-dockerfile.js";
 import { parseImageReference } from "./parse-image.js";
 import { findRootfsSnapshots } from "./rootfs.js";
@@ -413,9 +416,30 @@ async function addLineageFindings(
   return [...result.values()];
 }
 
+/** System packages installed by Dockerfiles, and those listed in a root filesystem's database. */
+async function osPackages(
+  root: string,
+  documents: LineageInputs["documents"],
+  rootfs: readonly RootfsSnapshot[],
+): Promise<PackageResults> {
+  const rules = await loadDistributionRules();
+  const results: PackageResults[] = rootfs.flatMap(({ packages, osRelease }) =>
+    packages ? [judgeInstalledPackages(packages, osRelease?.id, rules)] : [],
+  );
+  for (const { path, kind } of documents) {
+    if (kind !== "dockerfile") continue;
+    const contents = await readFile(join(root, path), "utf8").catch(() => "");
+    results.push(judgeDockerfilePackages(contents, path, rules));
+  }
+  return {
+    findings: results.flatMap(({ findings }) => findings),
+    unclassified: results.flatMap(({ unclassified }) => unclassified),
+  };
+}
+
 export class ContainerDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "3";
+  readonly version = "4";
   readonly id = "container";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -433,9 +457,14 @@ export class ContainerDetector implements Detector {
       "node_version.h",
       "VERSION",
       "release",
+      "status",
+      "installed",
+      "rpmdb.sqlite",
+      "Packages",
+      "Packages.db",
     ],
     extensions: [".tar", ".tar.gz", ".tgz", ".yaml", ".yml"],
-    directories: [".github/workflows"],
+    directories: [".github/workflows", "var/lib/dpkg/status.d"],
   };
 
   async scan(context: DetectorContext): Promise<DetectorFinding[]> {
@@ -468,6 +497,9 @@ export class ContainerDetector implements Detector {
 
     const linked = await addLineageFindings(findings, inputs, imageRules);
     linked.push(...rootfsFindings(rootfs, rules, runtimeRules));
+    const packages = await osPackages(context.root, inputs.documents, rootfs);
+    linked.push(...packages.findings);
+    unclassified.push(...packages.unclassified);
     return { findings: linked, unclassified };
   }
 }

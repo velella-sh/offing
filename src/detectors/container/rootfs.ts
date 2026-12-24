@@ -4,6 +4,8 @@ import { basename, isAbsolute, join, relative, sep } from "node:path";
 import { createGunzip } from "node:zlib";
 
 import { parseJdkVersion } from "../java/jdk-version.js";
+import { PACKAGE_DATABASES, readPackageDatabase } from "./package-database.js";
+import type { RootfsPackageDatabase } from "./package-database.js";
 import type { Runtime } from "./parse-dockerfile.js";
 
 /**
@@ -46,6 +48,8 @@ export interface RootfsSnapshot {
   /** The parsed `os-release`, when it names an operating system. */
   osRelease?: RootfsOsRelease;
   runtimes: RootfsRuntimeEvidence[];
+  /** The system package database, when one is present. */
+  packages?: RootfsPackageDatabase;
 }
 
 const OS_RELEASE_PATHS = ["etc/os-release", "usr/lib/os-release"] as const;
@@ -53,6 +57,7 @@ const ARCHIVE_NAME = /\.(?:tar|tar\.gz|tgz)$/i;
 const MAXIMUM_ARCHIVES = 4;
 const MAXIMUM_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAXIMUM_TEXT_BYTES = 256 * 1024;
+const MAXIMUM_DATABASE_BYTES = 32 * 1024 * 1024;
 const MAXIMUM_MEMBERS = 200_000;
 const BLOCK = 512;
 
@@ -60,6 +65,8 @@ interface RootfsSource {
   readonly label: string;
   path(entry: string): string;
   read(entry: string): Promise<string | undefined>;
+  /** The whole file, or undefined when it is absent or larger than the database limit. */
+  bytes(entry: string): Promise<Buffer | undefined>;
   list(directory: string): Promise<string[] | undefined>;
 }
 
@@ -69,21 +76,26 @@ function insideRoot(root: string, target: string): boolean {
   return path.length === 0 || (path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path));
 }
 
+async function readContained(root: string, entry: string, limit: number): Promise<Buffer | undefined> {
+  try {
+    const target = await realpath(join(root, ...entry.split("/")));
+    if (!insideRoot(root, target)) return undefined;
+    const stats = await stat(target);
+    if (!stats.isFile() || stats.size > limit) return undefined;
+    return await readFile(target);
+  } catch {
+    return undefined;
+  }
+}
+
 function directorySource(root: string): RootfsSource {
   return {
     label: "",
     path: (entry) => entry,
     async read(entry) {
-      try {
-        const target = await realpath(join(root, ...entry.split("/")));
-        if (!insideRoot(root, target)) return undefined;
-        const stats = await stat(target);
-        if (!stats.isFile() || stats.size > MAXIMUM_TEXT_BYTES) return undefined;
-        return await readFile(target, "utf8");
-      } catch {
-        return undefined;
-      }
+      return (await readContained(root, entry, MAXIMUM_TEXT_BYTES))?.toString("utf8");
     },
+    bytes: (entry) => readContained(root, entry, MAXIMUM_DATABASE_BYTES),
     async list(directory) {
       try {
         const target = await realpath(join(root, ...directory.split("/")));
@@ -99,17 +111,18 @@ function directorySource(root: string): RootfsSource {
 
 interface ArchiveEntry {
   readonly type: "file" | "directory" | "symlink" | "other";
-  readonly text?: string;
+  readonly data?: Buffer;
+  /** True when the file is larger than what was kept. */
+  readonly cut?: boolean;
 }
 
 function archiveSource(label: string, entries: ReadonlyMap<string, ArchiveEntry>): RootfsSource {
   return {
     label,
     path: (entry) => `${label}!${entry}`,
-    async read(entry) {
-      return entries.get(entry)?.text;
-    },
-    async list(directory) {
+    read: (entry) => Promise.resolve(entries.get(entry)?.data?.subarray(0, MAXIMUM_TEXT_BYTES).toString("utf8")),
+    bytes: (entry) => Promise.resolve(entries.get(entry)?.cut ? undefined : entries.get(entry)?.data),
+    list(directory) {
       const prefix = directory.length === 0 ? "" : `${directory.replace(/\/+$/, "")}/`;
       const names = new Set<string>();
       for (const name of entries.keys()) {
@@ -118,7 +131,7 @@ function archiveSource(label: string, entries: ReadonlyMap<string, ArchiveEntry>
         const first = rest.split("/")[0];
         if (first !== undefined && first.length > 0) names.add(first);
       }
-      return [...names].sort((left, right) => left.localeCompare(right));
+      return Promise.resolve([...names].sort((left, right) => left.localeCompare(right)));
     },
   };
 }
@@ -190,6 +203,7 @@ async function snapshot(source: RootfsSource): Promise<RootfsSnapshot | undefine
     label: source.label,
     ...(osRelease === undefined ? {} : { osRelease }),
     runtimes: await runtimeEvidence(source),
+    ...(await readPackageDatabase(source)),
   };
 }
 
@@ -439,6 +453,12 @@ interface PendingEntry {
   size: number;
   chunks: Buffer[];
   bytes: number;
+  limit: number;
+}
+
+/** A package database is kept up to its own limit; every other file only as far as text evidence needs. */
+function keptBytes(name: string): number {
+  return PACKAGE_DATABASES.test(name) ? MAXIMUM_DATABASE_BYTES : MAXIMUM_TEXT_BYTES;
 }
 
 function entryType(flag: string): ArchiveEntry["type"] {
@@ -485,8 +505,8 @@ class TarReader {
     const take = Math.min(this.remaining, this.buffer.length);
     if (take === 0) return false;
     const pending = this.pending;
-    if (pending?.type === "file" && pending.bytes < MAXIMUM_TEXT_BYTES) {
-      const piece = this.buffer.subarray(0, Math.min(take, MAXIMUM_TEXT_BYTES - pending.bytes));
+    if (pending?.type === "file" && pending.bytes < pending.limit) {
+      const piece = this.buffer.subarray(0, Math.min(take, pending.limit - pending.bytes));
       pending.chunks.push(piece);
       pending.bytes += piece.length;
     }
@@ -506,8 +526,10 @@ class TarReader {
     }
     const flag = String.fromCharCode(header[156] ?? 0);
     const size = octal(header, 124, 12);
+    const name = METADATA_FLAGS.has(flag) ? "" : entryName(header);
     this.pending = {
-      name: METADATA_FLAGS.has(flag) ? "" : entryName(header),
+      name,
+      limit: keptBytes(name),
       type: entryType(flag),
       size,
       chunks: [],
@@ -523,8 +545,8 @@ class TarReader {
     if (!pending) return;
     const { name, type, size, chunks, bytes } = pending;
     if (name.length > 0) {
-      const text = type === "file" ? Buffer.concat(chunks).subarray(0, bytes).toString("utf8") : undefined;
-      this.entries.set(name, text === undefined ? { type } : { type, text });
+      const data = type === "file" ? Buffer.concat(chunks).subarray(0, bytes) : undefined;
+      this.entries.set(name, data === undefined ? { type } : { type, data, ...(bytes < size ? { cut: true } : {}) });
       if (this.entries.size >= MAXIMUM_MEMBERS) this.done = true;
     }
     this.padding = (BLOCK - (size % BLOCK)) % BLOCK;

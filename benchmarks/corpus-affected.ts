@@ -82,7 +82,7 @@ export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   "dart.json": ["dart"],
   "database.json": ["database"],
   "deno.json": ["deno", "node"],
-  "distro.json": [],
+  "distro.json": ["container"],
   "dotnet.json": ["dotnet", "node-actions", "container"],
   "elixir.json": ["elixir"],
   "github-actions-shas.json": ["node-actions"],
@@ -174,7 +174,7 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
     { pattern: /^src\/workspaces\.ts$/, ecosystems: ["node", "python"], reason: "workspace discovery" },
     {
       pattern: /^src\/rule-finding\.ts$/,
-      ecosystems: ["database", "deno", "dotnet", "go", "node", "node-actions", "python", "scala", "shell"],
+      ecosystems: ["container", "database", "deno", "dotnet", "go", "node", "node-actions", "python", "scala", "shell"],
       reason: "rule findings",
     },
     {

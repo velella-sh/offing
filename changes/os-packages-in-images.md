@@ -1,0 +1,1 @@
+- The container detector checks system packages: `apt-get install`, `apk add` and `yum install` lines in Dockerfiles, and the dpkg, apk and SQLite RPM databases of an image filesystem. Findings come from Ebb's distribution rules and name the exact line; a package without data is listed as `no-data`, never as safe ([#1508](https://github.com/velella-sh/offing/issues/1508)).

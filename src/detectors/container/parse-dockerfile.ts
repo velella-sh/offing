@@ -59,7 +59,7 @@ export type DockerfileDeclaration =
   | DockerfileMaintainerDeclaration
   | DockerfileLegacyEnvDeclaration;
 
-interface LogicalLine {
+export interface LogicalLine {
   text: string;
   line: number;
   spans: Array<{ start: number; line: number }>;
@@ -81,7 +81,7 @@ function heredocStarts(text: string): HereDocument[] {
   });
 }
 
-function logicalLines(contents: string): LogicalLine[] {
+export function logicalLines(contents: string): LogicalLine[] {
   const result: LogicalLine[] = [];
   let pending: LogicalLine | undefined;
   let heredocs: HereDocument[] = [];
@@ -134,7 +134,7 @@ function literalVersion(token: string): string | undefined {
   return value.length <= 64 && LITERAL_VERSION.test(value) ? value : undefined;
 }
 
-function lineAt(logical: LogicalLine, offset: number): number {
+export function lineAt(logical: LogicalLine, offset: number): number {
   for (let index = logical.spans.length - 1; index >= 0; index -= 1) {
     const span = required(logical.spans[index], "logical line span");
     if (span.start <= offset) return span.line;

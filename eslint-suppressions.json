@@ -173,11 +173,6 @@
       "count": 1
     }
   },
-  "src/detectors/container/rootfs.ts": {
-    "@typescript-eslint/require-await": {
-      "count": 2
-    }
-  },
   "src/detectors/cpp/parse-cmakelists.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1
