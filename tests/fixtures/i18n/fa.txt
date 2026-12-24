@@ -1,0 +1,25 @@
+Offing — هوشمندی محلی‌محور برای منسوخ‌شدن‌ها
+
+روش استفاده:
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # یک پروژهٔ نمایشی درون حافظه را اسکن می‌کند که همیشه یافته دارد
+  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
+  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # اسکن به گونه‌ای که وضعیت در یک تاریخ خواهد بود؛ --today نام دیگر آن است
+  offing scan [path] --min-support-days <n>   # دربارهٔ خط‌هایی که پشتیبانی‌شان تا n روز دیگر تمام می‌شود هشدار می‌دهد
+---
+1 ریسک چرخهٔ عمر پیدا شد. فوری‌ترین:
+  HIGH request is deprecated (package.json:4)
+گام بعد: `offing init --personal` را اجرا کنید تا هر مخزن پیش از push بررسی شود.
+
+اسکن Offing
+مخزن: /repository
+یافته‌ها: 1
+داده: bundled 2026.11.01، شواهد تا 2026-10-31 بازبینی شده (1 روز پیش) — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:4
+اطمینان: range
+The package is deprecated.
+جایگزین: fetch
+مهلت: 2026-12-01
+منبع: https://example.com/notice

@@ -1,3 +1,4 @@
+import { environmentLanguage, isTranslatable, LANGUAGES, setLanguage, t, takeLanguageFlag } from "./i18n.js";
 import process from "node:process";
 
 import { cliOptionArgs } from "./cli-args.js";
@@ -9,18 +10,25 @@ import { classifyError } from "./offing-error.js";
 import { runOnboarding } from "./onboarding/first-run.js";
 import { VERSION } from "./version.js";
 
-const HELP = renderHelp(commands);
+function selectLanguage(args: readonly string[], flag: string | undefined): void {
+  const name = args.find((argument) => argument !== "--debug");
+  const known = commands.some((command) => command.name === name);
+  setLanguage(isTranslatable(args, known) ? (flag ?? environmentLanguage(process.env)) : "en");
+}
 
 /** Dispatches one CLI invocation and returns its exit code. Exported so tests can drive the shipping commands in process. */
-export async function main(rawArgs: readonly string[]): Promise<number> {
+export async function main(input: readonly string[]): Promise<number> {
+  const { args: rawArgs, flag } = takeLanguageFlag(input, cliOptionArgs(input).length);
   const optionArgs = cliOptionArgs(rawArgs);
-  const ctx = createCommandContext(optionArgs, HELP, (shell) =>
+  selectLanguage(optionArgs, flag);
+  const help = renderHelp(commands);
+  const ctx = createCommandContext(optionArgs, help, (shell) =>
     isCompletionShell(shell) ? renderCompletions(shell) : undefined,
   );
   bindContext(ctx);
   const args = optionArgs.filter((argument) => argument !== "--debug");
   if (args.includes("--help") || args.includes("-h")) {
-    process.stdout.write(HELP);
+    process.stdout.write(help);
     return 0;
   }
   if (args.includes("--version") || args.includes("-v")) {
@@ -28,9 +36,16 @@ export async function main(rawArgs: readonly string[]): Promise<number> {
     return 0;
   }
   const name = args[0];
+  if (flag !== undefined && !LANGUAGES.includes(flag)) {
+    const expected = LANGUAGES.join(", ");
+    return ctx.fail(
+      "usage",
+      t("Unknown language for --lang: {value} (expected {list}).", { value: flag, list: expected }),
+    );
+  }
   if (name === undefined || name === "--as-of" || name === "--json") return runOnboarding(args, ctx);
   const command = commands.find((candidate) => candidate.name === name);
-  if (!command) return ctx.fail("usage", `Unknown command: ${name ?? ""}`, `\n${HELP}`, "unknown-command");
+  if (!command) return ctx.fail("usage", t("Unknown command: {name}", { name }), `\n${help}`, "unknown-command");
   return command.run([...args.slice(1), ...rawArgs.slice(optionArgs.length)], ctx);
 }
 

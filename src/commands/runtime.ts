@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { useKubeVersionFlag } from "../kube-target.js";
 import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
@@ -30,7 +31,7 @@ import { scanWithBuiltIns } from "../scan-builtins.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
-import { invalidConfig, renderActionable, unreadablePath, type ActionableMessage } from "../errors.js";
+import { invalidConfig, unreadablePath, type ActionableMessage } from "../errors.js";
 import { buildForecast } from "@velella/ebb/forecast";
 import { hasPersonalConfig } from "../init-personal.js";
 import { parseMinSupportDays } from "@velella/ebb/min-support";
@@ -54,7 +55,6 @@ import { STATUS_FILE_NAME, writeStatusFile } from "../status-file.js";
 import { browseFindings, canBrowse } from "../tui.js";
 import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
-import { classifyError, DEFAULT_REASONS, type ErrorCode } from "../offing-error.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
 import { artifactFlag, artifactScanProblem } from "../cli-artifact-scan.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
@@ -74,6 +74,7 @@ import {
 
 export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
+export { bindContext, createCommandContext, fail } from "./internal/failure.js";
 
 const valueOptions = new Set([
   "--baseline",
@@ -105,57 +106,6 @@ const valueOptions = new Set([
   "--kube-version",
   "--package",
 ]);
-
-let activeFail: CommandContext["fail"] | undefined;
-
-/** Remembers the context so the top-level catch can emit the same JSON error document as the command that threw. */
-export function bindContext(ctx: CommandContext): void {
-  activeFail = ctx.fail.bind(ctx);
-}
-
-/** Failure path for errors thrown outside a command handler. Uses the bound context when `main` has started. */
-export function fail(kind: FailureClass, message: string, appendix = "", reason?: ErrorCode): number {
-  if (activeFail) return activeFail(kind, message, appendix, reason);
-  process.stderr.write(`${message}\n${appendix}`);
-  return EXIT_CODES[kind];
-}
-
-export function createCommandContext(
-  rawArgs: readonly string[],
-  help: string,
-  completionScript: CommandContext["completionScript"] = () => undefined,
-): CommandContext {
-  const args = rawArgs.filter((argument) => argument !== "--debug");
-  const formatValue = args[args.indexOf("--format") + 1];
-  const jsonErrors = args.includes("--json") || (args.includes("--format") && formatValue === "json");
-  const ctx: CommandContext = {
-    jsonErrors,
-    debug: rawArgs.includes("--debug"),
-    help,
-    exitCodes: EXIT_CODES,
-    completionScript,
-    fail(kind, message, appendix = "", reason = DEFAULT_REASONS[kind]) {
-      process.stderr.write(`${message}\n${appendix}`);
-      if (jsonErrors && kind !== "policy") {
-        const document = {
-          schemaVersion: "offing.error.v1",
-          error: { code: kind, reason, exitCode: EXIT_CODES[kind], message },
-        };
-        process.stdout.write(`${JSON.stringify(document, null, 2)}\n`);
-      }
-      return EXIT_CODES[kind];
-    },
-    failActionable(kind, actionable) {
-      const rendered = renderActionable(actionable);
-      return ctx.fail(kind, rendered.message, rendered.appendix);
-    },
-    failError(error, appendix = "") {
-      const { code, kind } = classifyError(error);
-      return this.fail(kind, error instanceof Error ? error.message : String(error), appendix, code);
-    },
-  };
-  return ctx;
-}
 
 /** Optional file operands end at the next flag. A lone dash represents stdout. */
 export function optionalFileOperand(value: string | undefined): string | undefined {
@@ -250,7 +200,7 @@ async function dataPhase(
 ): Promise<ReturnType<typeof dataVersionOption> | number> {
   const dataVersion = dataVersionOption(args);
   if (dataVersion.index !== -1 && (!dataVersion.value || dataVersion.value.startsWith("-"))) {
-    return ctx.fail("usage", '--data-version needs a version, for example 2026.10.01, or "bundled".');
+    return ctx.fail("usage", t('--data-version needs a version, for example 2026.10.01, or "bundled".'));
   }
   const isUpdate = command === "data" && args[1] === "update";
   const failure = await pinnedData(command, isUpdate, activeDataPin(isUpdate, dataVersion.value, config), ctx);
@@ -283,7 +233,7 @@ export async function prepare(
   const takesFindingId = command === "explain" || command === "context" || command === "report-issue";
   const findingId = takesFindingId ? positional[0] : undefined;
   const pathArgument = command === "check" || command === "guard" ? "." : (positional[takesFindingId ? 1 : 0] ?? ".");
-  if (!useKubeVersionFlag(args)) return ctx.fail("usage", "--kube-version needs a Kubernetes version such as 1.29.");
+  if (!useKubeVersionFlag(args)) return ctx.fail("usage", t("--kube-version needs a Kubernetes version such as 1.29."));
   const demo = args.includes("--demo");
   const config = await preparedConfig(command, demo, pathArgument, ctx);
   if (typeof config === "number") return config;
@@ -414,7 +364,9 @@ export async function sharedGates(state: Prepared, ctx: CommandContext): Promise
     if (invalid.length > 0)
       return ctx.fail(
         "usage",
-        `Unknown selector: ${invalid.join(", ")}. Use an ecosystem or a rule-id prefix (for example npm.package.request).`,
+        t("Unknown selector: {list}. Use an ecosystem or a rule-id prefix (for example npm.package.request).", {
+          list: invalid.join(", "),
+        }),
         `\n${await selectorValuesSummary()}\n`,
       );
   }
@@ -435,12 +387,12 @@ type AllDirectories = ReturnType<typeof allDirectoriesOption>;
 function repositoryFlagProblem(state: Gated, all: AllDirectories, ctx: CommandContext): number | undefined {
   const { command, args, demo, positional } = state;
   if (all.index !== -1 && (command !== "scan" || !all.directory || all.directory.startsWith("-"))) {
-    return ctx.fail("usage", "--all needs a directory of repositories and is only available for the scan command.");
+    return ctx.fail("usage", t("--all needs a directory of repositories and is only available for the scan command."));
   }
-  if (demo && all.index !== -1) return ctx.fail("usage", "--all is not available with --demo.");
-  if (demo && positional.length > 0) return ctx.fail("usage", "--demo does not take a path argument.");
+  if (demo && all.index !== -1) return ctx.fail("usage", t("--all is not available with --demo."));
+  if (demo && positional.length > 0) return ctx.fail("usage", t("--demo does not take a path argument."));
   if (demo && (args.includes("--baseline") || args.includes("--write-status"))) {
-    return ctx.fail("usage", "--baseline and --write-status are not available with --demo.");
+    return ctx.fail("usage", t("--baseline and --write-status are not available with --demo."));
   }
   return undefined;
 }
@@ -466,12 +418,15 @@ export function preScanPhase(state: Gated, ctx: CommandContext): number | undefi
   if (state.command === "scan" && scanGate !== "none" && !severityValues.includes(scanGate as Severity)) {
     return ctx.fail(
       "usage",
-      `Unknown severity for --fail-on: ${scanGate} (expected none, ${severityValues.join(", ")}).`,
+      t("Unknown severity for --fail-on: {value} (expected none, {list}).", {
+        value: scanGate,
+        list: severityValues.join(", "),
+      }),
     );
   }
   const asOfValue = state.optionValue("--as-of") ?? state.optionValue("--today");
   if (asOfValue !== undefined && !isIsoDate(asOfValue)) {
-    return ctx.fail("usage", "--as-of (or --today) must be a date (YYYY-MM-DD).");
+    return ctx.fail("usage", t("--as-of (or --today) must be a date (YYYY-MM-DD)."));
   }
   return undefined;
 }
@@ -507,7 +462,7 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   const gated = await sharedGates(prepared, ctx);
   if (typeof gated === "number") return gated;
   const takesFindingId = command === "explain" || command === "context" || command === "report-issue";
-  if (takesFindingId && !gated.findingId) return ctx.fail("usage", "Missing finding ID.", `\n${ctx.help}`);
+  if (takesFindingId && !gated.findingId) return ctx.fail("usage", t("Missing finding ID."), `\n${ctx.help}`);
   const lookaheadError = checkLookahead(gated, ctx) ?? checkFailWithin(gated, ctx) ?? checkPolicyReference(gated, ctx);
   if (lookaheadError !== undefined) return lookaheadError;
   const artifact = artifactFlag(gated);
@@ -523,7 +478,7 @@ export async function runScanPipeline(command: string, args: readonly string[], 
 
 function runArtifactScan(state: Gated, artifact: ReturnType<typeof artifactFlag>, ctx: CommandContext) {
   if (artifact !== "--image" && state.args.includes("--image-pull")) {
-    return ctx.fail("usage", "--image-pull requires --image image:<ref>.");
+    return ctx.fail("usage", t("--image-pull requires --image image:<ref>."));
   }
   const problem = artifact && artifactScanProblem(state, artifact);
   return problem ? ctx.fail("usage", problem) : runScanFamily(state, ctx);
@@ -562,7 +517,7 @@ async function runScanFamily(state: Gated, ctx: CommandContext): Promise<number>
   const early = await printFindings(state, reviewed, asOfValue, ctx, sarifSuppressions);
   if (early !== undefined) return early;
   if (suppressed.expiredFailure) {
-    return ctx.fail("policy", "Failing because a baseline suppression has expired (--on-expired fail).");
+    return ctx.fail("policy", t("Failing because a baseline suppression has expired (--on-expired fail)."));
   }
   const first = reviewed.policy?.violations[0];
   return first ? ctx.fail("policy", policyViolationText(first)) : failOnSeverity(state, reviewed, ctx);
@@ -576,7 +531,7 @@ async function scanWithFilters(
   const minSupportValue = state.optionValue("--min-support-days");
   const minSupportDays = minSupportValue === undefined ? undefined : parseMinSupportDays(minSupportValue);
   if (minSupportValue !== undefined && minSupportDays === undefined) {
-    return ctx.fail("usage", "--min-support-days must be a whole number of days (0 to 3650).");
+    return ctx.fail("usage", t("--min-support-days must be a whole number of days (0 to 3650)."));
   }
   const asOfValue = state.optionValue("--as-of") ?? state.optionValue("--today");
   let result = await scanInput(state);
@@ -644,7 +599,10 @@ async function suppressFromBaselines(
   ) {
     return ctx.fail(
       "usage",
-      `--today must be a date (YYYY-MM-DD), --baseline-warn-days a whole number from 0 to 365, and --on-expired one of ${expiredPolicies.join(", ")}.`,
+      t(
+        "--today must be a date (YYYY-MM-DD), --baseline-warn-days a whole number from 0 to 365, and --on-expired one of {list}.",
+        { list: expiredPolicies.join(", ") },
+      ),
     );
   }
   let baseline: Awaited<ReturnType<typeof readBaselines>>;
@@ -708,7 +666,8 @@ async function printContextPacket(state: Gated, result: ScanResult, ctx: Command
 /** `report-issue`: the issue text, printed or written where the user can review it. */
 async function printIssueReport(state: Gated, result: ScanResult, ctx: CommandContext): Promise<number | undefined> {
   const finding = result.findings.find((candidate) => candidate.id === state.findingId);
-  if (!finding) return ctx.fail("data", `Finding not found: ${state.findingId}`, "", "finding-not-found");
+  if (!finding)
+    return ctx.fail("data", t("Finding not found: {id}", { id: state.findingId ?? "" }), "", "finding-not-found");
   try {
     const report = await createIssueReport(state.pathArgument, finding);
     const output = state.optionValue("--output");
@@ -731,7 +690,8 @@ async function printIssueReport(state: Gated, result: ScanResult, ctx: CommandCo
 /** `explain`: the one finding named on the command line, as text or as the JSON document. */
 function printExplainedFinding(state: Gated, result: ScanResult, ctx: CommandContext): number | undefined {
   const finding = result.findings.find((candidate) => candidate.id === state.findingId);
-  if (!finding) return ctx.fail("data", `Finding not found: ${state.findingId}`, "", "finding-not-found");
+  if (!finding)
+    return ctx.fail("data", t("Finding not found: {id}", { id: state.findingId ?? "" }), "", "finding-not-found");
   process.stdout.write(`${state.json ? JSON.stringify(finding, null, 2) : renderFindingText(finding)}\n`);
   return undefined;
 }
@@ -780,7 +740,7 @@ async function renderScanReport(
 
 /** Context always has a finding id by the time runScanFamily runs; this keeps TypeScript aligned. */
 function requireFindingId(findingId: string | undefined): string {
-  if (findingId === undefined) throw new Error("Missing finding ID.");
+  if (findingId === undefined) throw new Error(t("Missing finding ID."));
   return findingId;
 }
 

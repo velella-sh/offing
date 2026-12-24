@@ -1,0 +1,1 @@
+- `offing scan`, `explain`, `check`, `--help` and first-run output are available in Chinese, Japanese, Spanish, Portuguese and Persian: pass `--lang <zh|ja|es|pt|fa>` or set `LANG`. Untranslated messages stay English; JSON, SARIF, other `--format` outputs and exit codes do not change.

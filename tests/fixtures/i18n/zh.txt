@@ -1,0 +1,25 @@
+Offing — 本地优先的弃用情报
+
+用法：
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # 扫描内存中的演示项目，它总会产生发现项
+  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
+  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # 按某一日期时的状况扫描；--today 是其别名
+  offing scan [path] --min-support-days <n>   # 对支持将在 n 天内结束的版本线发出警告
+---
+发现 1 个生命周期风险。最紧急的：
+  HIGH request is deprecated (package.json:4)
+下一步：运行 `offing init --personal`，在推送前检查每个仓库。
+
+Offing 扫描
+仓库：/repository
+发现项：1
+数据：bundled 2026.11.01，依据审核截至 2026-10-31 (1 天前) — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:4
+置信度：range
+The package is deprecated.
+替代项：fetch
+截止期限：2026-12-01
+来源：https://example.com/notice

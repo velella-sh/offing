@@ -1,4 +1,5 @@
 // The hour range for one finding. The method is public (docs/EFFORT.md); change both together.
+import { t } from "./i18n.js";
 import type { Effort, EffortReason, Finding, ScanResult } from "./domain.js";
 import { fixers } from "./fix/registry.generated.js";
 import { migrationSignal } from "./merge-confidence.js";
@@ -57,12 +58,12 @@ export function withEffort(result: ScanResult): ScanResult {
 }
 
 export const effortRange = ({ lowHours, likelyHours, highHours }: Effort): string =>
-  `${lowHours} to ${highHours} hours, likely ${likelyHours}`;
+  t("{low} to {high} hours, likely {likely}", { low: lowHours, high: highHours, likely: likelyHours });
 
 /** The text reports' lines: the range, then its reasons and the method they come from. */
 export function effortLines(effort: Effort): string[] {
   return [
-    `Effort: ${effortRange(effort)}`,
-    `  because: ${effort.reasons.map((entry) => entry.detail).join("; ")} (${effort.methodUrl})`,
+    t("Effort: {range}", { range: effortRange(effort) }),
+    `  ${t("because: {reasons}", { reasons: effort.reasons.map((entry) => entry.detail).join("; ") })} (${effort.methodUrl})`,
   ];
 }

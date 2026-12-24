@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { commands } from "./commands/index.generated.js";
 import type { CliCommand } from "./commands/types.js";
 import { predictionConfidenceValues } from "./domain.js";
@@ -210,8 +211,17 @@ export function isCompletionShell(value: string | undefined): value is Completio
 
 /** The `Examples:` block of `--help`: one line per completion-catalog entry, including the historical duplicates. */
 export function renderExamples(): string {
-  return `Examples:\n${COMMANDS.map((c) => `  ${c.example}`).join("\n")}\n`;
+  return `${t("Examples:")}\n${COMMANDS.map((c) => `  ${c.example}`).join("\n")}\n`;
 }
+
+const globalUsage = [
+  "  offing --debug …   # on unexpected failures, print the stack trace",
+  "  offing --lang <en|zh|ja|es|pt|fa> …   # language of messages; the default follows LANG",
+];
+
+/** Only the `# comment` of a usage line is prose; the command itself is never translated. */
+const translateComment = (line: string): string =>
+  line.replace(/(\s+# )(.*)$/, (_, mark: string, comment: string) => mark + t(comment));
 
 /** Full `--help` text. Usage lines keep their historical positions; a command without slots is appended. */
 export function renderHelp(list: readonly CliCommand[] = commands): string {
@@ -224,11 +234,10 @@ export function renderHelp(list: readonly CliCommand[] = commands): string {
     });
   }
   placed.sort((left, right) => left.slot - right.slot);
-  return `Offing — local-first deprecation intelligence
+  return `${t("Offing — local-first deprecation intelligence")}
 
-Usage:
-${placed.map((entry) => entry.line).join("\n")}
-  offing --debug …   # on unexpected failures, print the stack trace
+${t("Usage:")}
+${[...placed.map((entry) => entry.line), ...globalUsage].map(translateComment).join("\n")}
   offing --help
   offing --version
 

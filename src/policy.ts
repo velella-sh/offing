@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { applyMinSupport, parseMinSupportDays } from "@velella/ebb/min-support";
 import { daysBetween } from "./baseline.js";
 import { matchesIgnorePattern } from "./config.js";
@@ -234,12 +235,14 @@ export async function applyRepositoryPolicy(
 }
 
 export function policyViolationText(violation: PolicyViolation): string {
-  const expired = violation.expiredException;
+  const { rule, path, findingId, predicted, expiredException: expired } = violation;
   return (
-    `Policy rule ${violation.rule} failed for ${violation.path} (${violation.findingId}).` +
-    (violation.predicted
-      ? ` Predicted date ${violation.predicted.date} (${violation.predicted.confidence} confidence).`
+    t("Policy rule {rule} failed for {path} ({id}).", { rule, path, id: findingId }) +
+    (predicted
+      ? ` ${t("Predicted date {date} ({confidence} confidence).", { date: predicted.date, confidence: predicted.confidence })}`
       : "") +
-    (expired ? ` Exception expired on ${expired.expires}: ${expired.reason}.` : "")
+    (expired
+      ? ` ${t("Exception expired on {date}: {reason}.", { date: expired.expires, reason: expired.reason })}`
+      : "")
   );
 }

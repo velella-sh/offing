@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import process from "node:process";
 
 import { checkDependency, CheckDependencyError } from "../check-dependency.js";
@@ -16,12 +17,16 @@ export const command: CliCommand = {
   run(args, ctx) {
     return afterGates("check", args, ctx, async (state) => {
       const purl = state.positional[0];
-      if (!purl) return ctx.fail("usage", "Missing package URL, for example pkg:npm/request@2.88.2.", `\n${ctx.help}`);
+      if (!purl)
+        return ctx.fail("usage", t("Missing package URL, for example pkg:npm/request@2.88.2."), `\n${ctx.help}`);
       const gate = state.optionValue("--fail-on") ?? state.config?.failOn ?? "high";
       if (gate !== "none" && !severityValues.includes(gate as Severity)) {
         return ctx.fail(
           "usage",
-          `Unknown severity for --fail-on: ${gate} (expected none, ${severityValues.join(", ")}).`,
+          t("Unknown severity for --fail-on: {value} (expected none, {list}).", {
+            value: gate,
+            list: severityValues.join(", "),
+          }),
         );
       }
       try {

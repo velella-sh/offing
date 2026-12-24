@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { EBB_DATA_URL } from "../data-text.js";
 import type { DataInfo, Finding, SourceLocation, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
@@ -72,8 +73,19 @@ export function findingOrder(left: Finding, right: Finding): number {
 
 /** One line saying which lifecycle data a result used and how fresh its evidence is. */
 export function describeData(data: DataInfo): string {
-  const age = data.ageDays === 0 ? "today" : `${data.ageDays} day${data.ageDays === 1 ? "" : "s"} ago`;
-  return `Data: ${data.source} ${data.version}, evidence reviewed through ${data.reviewedThrough} (${age})${data.stale ? ", stale" : ""} — Ebb: ${EBB_DATA_URL}`;
+  const age =
+    data.ageDays === 0
+      ? t("today")
+      : data.ageDays === 1
+        ? t("1 day ago")
+        : t("{count} days ago", { count: data.ageDays });
+  const stale = data.stale ? `, ${t("stale")}` : "";
+  const reviewed = t("Data: {source} {version}, evidence reviewed through {date}", {
+    source: data.source,
+    version: data.version,
+    date: data.reviewedThrough,
+  });
+  return `${reviewed} (${age})${stale} — Ebb: ${EBB_DATA_URL}`;
 }
 
 export const severityRank = (severity: Severity) => severityValues.indexOf(severity);

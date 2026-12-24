@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { effortLines } from "../effort.js";
 import type { DependencyCheck } from "../check-dependency.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
@@ -23,16 +24,16 @@ export interface TextOptions {
 }
 
 function formatCoverageList(values: readonly string[]): string {
-  return values.length === 0 ? "none" : values.join(", ");
+  return values.length === 0 ? t("none") : values.join(", ");
 }
 
 /** Path lists in the text report stay short; the JSON `coverage` field keeps every path. */
 function formatCoveragePaths(values: readonly string[]): string {
-  if (values.length === 0) return "none";
+  if (values.length === 0) return t("none");
   if (values.length <= EMPTY_SCAN_PATH_LIST_LIMIT) return values.join(", ");
   const shown = values.slice(0, EMPTY_SCAN_PATH_LIST_LIMIT);
   const more = values.length - EMPTY_SCAN_PATH_LIST_LIMIT;
-  return `${shown.join(", ")}, ... and ${more} more`;
+  return t("{paths}, ... and {count} more", { paths: shown.join(", "), count: more });
 }
 
 /** Ecosystems and paths implied by unclassified pins when the scan result has no coverage block. */
@@ -57,15 +58,17 @@ export function renderEmptyScanHelp(result: ScanResult, coverage?: ScanCoverage)
   const resolved = resolveCoverage(result, coverage);
   return [
     "",
-    "No lifecycle risks found.",
-    `Ecosystems detected: ${formatCoverageList(resolved.ecosystems)}`,
-    `Files read: ${formatCoveragePaths(resolved.filesRead)}`,
-    `Data version: ${result.data?.version ?? "none"}`,
-    `Unsupported files: ${formatCoveragePaths(resolved.unsupportedFiles)}`,
-    ...(resolved.truncated ? [`Coverage is partial: only the first ${COVERAGE_WALK_LIMIT} entries were checked.`] : []),
+    t("No lifecycle risks found."),
+    t("Ecosystems detected: {list}", { list: formatCoverageList(resolved.ecosystems) }),
+    t("Files read: {list}", { list: formatCoveragePaths(resolved.filesRead) }),
+    t("Data version: {version}", { version: result.data?.version ?? t("none") }),
+    t("Unsupported files: {list}", { list: formatCoveragePaths(resolved.unsupportedFiles) }),
+    ...(resolved.truncated
+      ? [t("Coverage is partial: only the first {count} entries were checked.", { count: COVERAGE_WALK_LIMIT })]
+      : []),
     "",
-    "Next: run `offing scan --demo` to see what a finding looks like.",
-    "Next: after a scan reports findings, run `offing explain <finding-id>` for details.",
+    t("Next: run `offing scan --demo` to see what a finding looks like."),
+    t("Next: after a scan reports findings, run `offing explain <finding-id>` for details."),
   ];
 }
 
@@ -75,31 +78,44 @@ export function renderFirstRunSummary(result: ScanResult, showAll?: boolean): st
   const count = shown.length;
   if (result.findings.length === 0) {
     return [
-      "No lifecycle risks found. Offing checked this repository and it looks healthy.",
-      "Next: run `offing init --personal` to check every repository before you push.",
+      t("No lifecycle risks found. Offing checked this repository and it looks healthy."),
+      t("Next: run `offing init --personal` to check every repository before you push."),
       "",
     ];
   }
   if (count === 0) return [];
-  const lines = [`Found ${count} lifecycle risk${count === 1 ? "" : "s"}. The most urgent:`];
+  const lines = [
+    count === 1
+      ? t("Found 1 lifecycle risk. The most urgent:")
+      : t("Found {count} lifecycle risks. The most urgent:", { count }),
+  ];
   for (const finding of shown.slice(0, 3)) {
     lines.push(`  ${finding.severity.toUpperCase()} ${finding.title} (${displayLocation(finding.location)})`);
   }
-  if (count > 3) lines.push(`  …and ${count - 3} more below.`);
-  lines.push("Next: run `offing init --personal` to check every repository before you push.", "");
+  if (count > 3) lines.push(`  ${t("…and {count} more below.", { count: count - 3 })}`);
+  lines.push(t("Next: run `offing init --personal` to check every repository before you push."), "");
   return lines;
+}
+
+function impactLine(impact: NonNullable<ScanResult["findings"][number]["impact"]>): string {
+  return t("Impact: {level} ({usages} usages across {files} files)", {
+    level: impact.level,
+    usages: impact.usageCount,
+    files: impact.affectedFiles,
+  });
 }
 
 /** One finding's body for the text report; kept separate so `renderText` stays under the complexity ceiling. */
 function affectedPackageLines({ affectedPackages, packages }: ScanResult["findings"][number]): string[] {
   if (affectedPackages === undefined) return [];
-  return [`Affected packages: ${affectedPackages}${packages ? ` (found in ${packages.join(", ")})` : ""}`];
+  const found = packages ? ` (${t("found in {packages}", { packages: packages.join(", ") })})` : "";
+  return [t("Affected packages: {count}", { count: affectedPackages }) + found];
 }
 
 function packageReportLines(findings: ScanResult["findings"]): string[] {
   return packageGroups(findings).flatMap((group) => [
     "",
-    `Package ${group.name} (${group.findings.length})`,
+    t("Package {name} ({count})", { name: group.name, count: group.findings.length }),
     ...group.findings.map((f) => `  ${f.severity.toUpperCase()} ${f.title} — ${displayLocation(f.location)}`),
   ]);
 }
@@ -109,25 +125,23 @@ function findingTextLines(finding: ScanResult["findings"][number]): string[] {
     "",
     `${finding.severity.toUpperCase()} ${finding.title}`,
     `${displayLocation(finding.location)}`,
-    `Confidence: ${finding.confidence}`,
+    t("Confidence: {value}", { value: finding.confidence }),
     finding.summary,
   ];
-  if (finding.dependencyPath) lines.push(`Path: ${finding.dependencyPath.join(" > ")}`);
-  if (finding.replacement) lines.push(`Replacement: ${finding.replacement}`);
-  if (finding.deadline) lines.push(`Deadline: ${finding.deadline}`);
-  if (finding.advisoryIds?.length) lines.push(`Advisories: ${finding.advisoryIds.join(", ")}`);
+  if (finding.dependencyPath) lines.push(t("Path: {value}", { value: finding.dependencyPath.join(" > ") }));
+  if (finding.replacement) lines.push(t("Replacement: {value}", { value: finding.replacement }));
+  if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
+  if (finding.advisoryIds?.length) lines.push(t("Advisories: {value}", { value: finding.advisoryIds.join(", ") }));
   if (finding.impact) {
-    lines.push(
-      `Impact: ${finding.impact.level} (${finding.impact.usageCount} usages across ${finding.impact.affectedFiles} files)`,
-    );
+    lines.push(impactLine(finding.impact));
   }
   if (finding.effort) lines.push(...effortLines(finding.effort));
   lines.push(...affectedPackageLines(finding));
   for (const usage of finding.usages ?? []) {
     const usageLine = usage.location.line ? `:${usage.location.line}` : "";
-    lines.push(`Usage: ${usage.location.path}${usageLine} — ${usage.kind} ${usage.symbol}`);
+    lines.push(t("Usage: {value}", { value: `${usage.location.path}${usageLine} — ${usage.kind} ${usage.symbol}` }));
   }
-  for (const source of finding.sources) lines.push(`Source: ${source.url}`);
+  for (const source of finding.sources) lines.push(t("Source: {url}", { url: source.url }));
   return lines;
 }
 
@@ -136,44 +150,66 @@ function policyReportLines(result: ScanResult): string[] {
 }
 
 function scanSubject(result: ScanResult): string[] {
-  if (!result.image) return [`Repository: ${result.root}`];
+  if (!result.image) return [t("Repository: {path}", { path: result.root })];
   const { target, components } = result.image;
   const systems = components.filter(({ kind }) => kind !== "package");
   const unknown = components.filter(({ status }) => status === "no-data").length;
   return [
-    `Image: ${JSON.stringify(target)}`,
-    ...systems.map(({ kind, purl, version }) => `${kind === "os" ? "OS" : "Runtime"}: ${purl}@${version}`),
-    `Components checked: ${components.length} (${unknown} without lifecycle data; use JSON for details)`,
+    t("Image: {target}", { target: JSON.stringify(target) }),
+    ...systems.map(({ kind, purl, version }) => `${kind === "os" ? "OS" : t("Runtime")}: ${purl}@${version}`),
+    t("Components checked: {count} ({unknown} without lifecycle data; use JSON for details)", {
+      count: components.length,
+      unknown,
+    }),
   ];
 }
 
 /** The finding count and, when some are left out, why and how to list them. */
 function countLines(shown: number, omitted: number): string[] {
-  return [`Findings: ${shown}`, ...(omitted > 0 ? [`${omissionNote(omitted)} Use --show-all to list them.`] : [])];
+  const note = omitted > 0 ? [`${omissionNote(omitted)} ${t("Use --show-all to list them.")}`] : [];
+  return [t("Findings: {count}", { count: shown }), ...note];
+}
+
+function unclassifiedLines(result: ScanResult): string[] {
+  const count = result.unclassified?.count ?? 0;
+  if (count === 0) return [];
+  return [
+    count === 1
+      ? t("Unclassified: 1 pinned reference (use JSON output for details)")
+      : t("Unclassified: {count} pinned references (use JSON output for details)", { count }),
+  ];
+}
+
+function baselineLine(state: NonNullable<ScanResult["suppressions"]>): string {
+  const expiring =
+    state.warnWithinDays === undefined
+      ? t("{count} expiring", { count: state.expiring.length })
+      : t("{count} expiring within {days} days", { count: state.expiring.length, days: state.warnWithinDays });
+  const values = { count: state.suppressed, expiring, expired: state.expired.length };
+  return state.suppressed === 1
+    ? t("Baseline: 1 finding suppressed, {expiring}, {expired} expired.", values)
+    : t("Baseline: {count} findings suppressed, {expiring}, {expired} expired.", values);
 }
 
 export function renderText(result: ScanResult, options: TextOptions = {}): string {
   const { shown, omitted } = selectByExposure(result.findings, options.showAll);
   const lines = [
     ...(options.firstRun ? renderFirstRunSummary(result, options.showAll) : []),
-    "Offing scan",
+    t("Offing scan"),
     ...scanSubject(result),
     ...countLines(shown.length, omitted),
-    ...(result.selection?.only?.length ? [`Only: ${result.selection.only.join(", ")}`] : []),
-    ...(result.selection?.exclude?.length ? [`Excluded: ${result.selection.exclude.join(", ")}`] : []),
+    ...(result.selection?.only?.length ? [t("Only: {list}", { list: result.selection.only.join(", ") })] : []),
+    ...(result.selection?.exclude?.length
+      ? [t("Excluded: {list}", { list: result.selection.exclude.join(", ") })]
+      : []),
     ...(result.data ? [describeData(result.data)] : []),
   ];
-  const unclassified = result.unclassified?.count ?? 0;
-  if (unclassified > 0) {
-    lines.push(
-      `Unclassified: ${unclassified} pinned reference${unclassified === 1 ? "" : "s"} (use JSON output for details)`,
-    );
-  }
+  lines.push(...unclassifiedLines(result));
 
   if (result.findings.length === 0) {
     lines.push(
       ...(result.image
-        ? ["No lifecycle findings for the observed image components."]
+        ? [t("No lifecycle findings for the observed image components.")]
         : renderEmptyScanHelp(result, options.coverage)),
     );
   }
@@ -181,18 +217,12 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
   for (const finding of shown) lines.push(...findingTextLines(finding));
   lines.push(...packageReportLines(shown));
 
-  if (result.suppressions) {
-    const state = result.suppressions;
-    lines.push(
-      "",
-      `Baseline: ${state.suppressed} finding${state.suppressed === 1 ? "" : "s"} suppressed, ${state.expiring.length} expiring${state.warnWithinDays === undefined ? "" : ` within ${state.warnWithinDays} days`}, ${state.expired.length} expired.`,
-    );
-  }
+  if (result.suppressions) lines.push("", baselineLine(result.suppressions));
 
   lines.push(...policyReportLines(result));
 
   for (const diagnostic of result.diagnostics) {
-    lines.push("", `Note: ${diagnostic}`);
+    lines.push("", t("Note: {text}", { text: diagnostic }));
   }
 
   return lines.join("\n");
@@ -210,9 +240,9 @@ export const textReporter: Reporter = {
 
 export function renderCheckText(check: DependencyCheck): string {
   const lines = [
-    "Offing check",
+    t("Offing check"),
     check.version ? `${check.purl}@${check.version}` : check.purl,
-    `Status: ${check.status}${check.severity ? ` (${check.severity})` : ""}`,
+    t("Status: {value}", { value: `${check.status}${check.severity ? ` (${check.severity})` : ""}` }),
     ...(check.data ? [describeData(check.data)] : []),
     "",
     check.message,
@@ -220,14 +250,22 @@ export function renderCheckText(check: DependencyCheck): string {
   if (check.data?.stale)
     lines.push(
       "",
-      `Warning: The lifecycle data is ${check.data.ageDays} days old (stale after 30), so this answer may miss recent changes. Run "offing data update".`,
+      t(
+        'Warning: The lifecycle data is {days} days old (stale after 30), so this answer may miss recent changes. Run "offing data update".',
+        {
+          days: check.data.ageDays,
+        },
+      ),
     );
   for (const finding of check.findings) {
     lines.push("", `${finding.severity.toUpperCase()} ${finding.title}`, finding.summary);
-    lines.push(`Event: ${finding.event}`, `Affected versions: ${finding.affectedVersions}`);
-    if (finding.replacement) lines.push(`Replacement: ${finding.replacement}`);
-    if (finding.deadline) lines.push(`Deadline: ${finding.deadline}`);
-    for (const source of finding.sources) lines.push(`Source: ${source.url}`);
+    lines.push(
+      t("Event: {value}", { value: finding.event }),
+      t("Affected versions: {value}", { value: finding.affectedVersions }),
+    );
+    if (finding.replacement) lines.push(t("Replacement: {value}", { value: finding.replacement }));
+    if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
+    for (const source of finding.sources) lines.push(t("Source: {url}", { url: source.url }));
   }
   return lines.join("\n");
 }
@@ -235,33 +273,31 @@ export function renderCheckText(check: DependencyCheck): string {
 export function renderFindingText(finding: ScanResult["findings"][number]): string {
   const lines = [
     `${finding.severity.toUpperCase()} ${finding.title}`,
-    `ID: ${finding.id}`,
-    `Rule: ${finding.ruleId}`,
-    `Location: ${displayLocation(finding.location)}`,
+    t("ID: {value}", { value: finding.id }),
+    t("Rule: {value}", { value: finding.ruleId }),
+    t("Location: {value}", { value: displayLocation(finding.location) }),
     "",
     finding.summary,
   ];
-  if (finding.dependencyPath) lines.push("", `Path: ${finding.dependencyPath.join(" > ")}`);
-  if (finding.replacement) lines.push("", `Replacement: ${finding.replacement}`);
-  if (finding.deadline) lines.push(`Deadline: ${finding.deadline}`);
-  if (finding.advisoryIds?.length) lines.push(`Advisories: ${finding.advisoryIds.join(", ")}`);
+  if (finding.dependencyPath) lines.push("", t("Path: {value}", { value: finding.dependencyPath.join(" > ") }));
+  if (finding.replacement) lines.push("", t("Replacement: {value}", { value: finding.replacement }));
+  if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
+  if (finding.advisoryIds?.length) lines.push(t("Advisories: {value}", { value: finding.advisoryIds.join(", ") }));
   if (finding.impact) {
-    lines.push(
-      `Impact: ${finding.impact.level} (${finding.impact.usageCount} usages across ${finding.impact.affectedFiles} files)`,
-    );
+    lines.push(impactLine(finding.impact));
   }
   lines.push(...affectedPackageLines(finding));
   if (finding.usages?.length) {
     lines.push(
       "",
-      "Affected usages:",
+      t("Affected usages:"),
       ...finding.usages.map((usage) => {
         const usageLine = usage.location.line ? `:${usage.location.line}` : "";
         return `- ${usage.location.path}${usageLine} — ${usage.kind} ${usage.symbol}`;
       }),
     );
   }
-  lines.push("", "Sources:", ...finding.sources.map((source) => `- ${source.title}: ${source.url}`));
+  lines.push("", t("Sources:"), ...finding.sources.map((source) => `- ${source.title}: ${source.url}`));
   return lines.join("\n");
 }
 

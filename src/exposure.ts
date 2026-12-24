@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { execFileSync } from "node:child_process";
 
 import type { Finding, SourceLocation } from "./domain.js";
@@ -133,7 +134,9 @@ export function selectByExposure(findings: readonly Finding[], showAll = false):
 
 /** The line every human-readable report prints when it leaves findings out. */
 export function omissionNote(omitted: number): string {
-  return `${omitted} finding${omitted === 1 ? "" : "s"} omitted: no source usage found (code_not_reachable).`;
+  return omitted === 1
+    ? t("1 finding omitted: no source usage found (code_not_reachable).")
+    : t("{count} findings omitted: no source usage found (code_not_reachable).", { count: omitted });
 }
 
 function git(root: string, args: string[]): string | undefined {

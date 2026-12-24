@@ -32,6 +32,8 @@ if (nodeProblem) {
   process.stdout.write(`${VERSION}\n`);
 } else if (rawArgs.length === 0) {
   try {
+    const { environmentLanguage, setLanguage } = await import("./i18n.js");
+    setLanguage(environmentLanguage(process.env));
     const { runFirstForecast } = await import("./onboarding/first-run.js");
     process.exitCode = await runFirstForecast();
   } catch (error) {

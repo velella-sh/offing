@@ -2,6 +2,7 @@
  * Actionable CLI failures: a one-line cause plus a next step. Stack traces stay behind `--debug`.
  */
 
+import { t } from "./i18n.js";
 import { ScanMemoryError } from "./usage/memory-guard.js";
 
 /** Offing's engines.node major; keep in sync with package.json. */
@@ -15,7 +16,7 @@ export interface ActionableMessage {
 
 /** Splits an actionable failure into the `fail()` message and its stderr appendix. */
 export function renderActionable(message: ActionableMessage): { message: string; appendix: string } {
-  return { message: message.cause, appendix: `Next: ${message.nextStep}\n` };
+  return { message: message.cause, appendix: `${t("Next: {step}", { step: message.nextStep })}\n` };
 }
 
 /** When the running Node.js is too old; undefined when the version is fine. */
@@ -32,19 +33,19 @@ export function unsupportedNodeVersion(version = process.versions.node): Actiona
 export function unreadablePath(path: string, problem: "missing" | "not-directory" | "unreadable"): ActionableMessage {
   if (problem === "missing") {
     return {
-      cause: `Path does not exist: ${path}`,
-      nextStep: "Pass an existing directory, or run the command from inside the repository.",
+      cause: t("Path does not exist: {path}", { path }),
+      nextStep: t("Pass an existing directory, or run the command from inside the repository."),
     };
   }
   if (problem === "not-directory") {
     return {
-      cause: `Not a directory: ${path}`,
-      nextStep: "Pass a repository directory, not a file.",
+      cause: t("Not a directory: {path}", { path }),
+      nextStep: t("Pass a repository directory, not a file."),
     };
   }
   return {
-    cause: `Cannot read path: ${path}`,
-    nextStep: "Check permissions on that path, then retry.",
+    cause: t("Cannot read path: {path}", { path }),
+    nextStep: t("Check permissions on that path, then retry."),
   };
 }
 
@@ -76,16 +77,16 @@ export function unexpectedFailure(error: unknown, debug: boolean): { message: st
   if (error instanceof ScanMemoryError) {
     return {
       message: error.message,
-      appendix: "Next: raise the limit with NODE_OPTIONS=--max-old-space-size=<megabytes>, or scan a smaller path.\n",
+      appendix: `${t("Next: raise the limit with NODE_OPTIONS=--max-old-space-size=<megabytes>, or scan a smaller path.")}\n`,
     };
   }
   const err = error instanceof Error ? error : new Error(String(error));
   const nextStep = debug
-    ? "If this looks like a bug, open an issue with the stack trace above."
-    : "Re-run with --debug to see the stack trace, then open an issue if it persists.";
+    ? t("If this looks like a bug, open an issue with the stack trace above.")
+    : t("Re-run with --debug to see the stack trace, then open an issue if it persists.");
   const stack = debug && err.stack ? `${err.stack}\n` : "";
   return {
-    message: `Offing failed unexpectedly: ${err.message}`,
-    appendix: `Next: ${nextStep}\n${stack}`,
+    message: t("Offing failed unexpectedly: {error}", { error: err.message }),
+    appendix: `${t("Next: {step}", { step: nextStep })}\n${stack}`,
   };
 }

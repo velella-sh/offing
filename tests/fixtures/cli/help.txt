@@ -144,6 +144,7 @@ Usage:
   offing watch --board [--json]   # ranked risk board across watched projects, with trend arrows
   offing wrapped [path] [--year <YYYY>] [--svg <file>] [--json]   # year-in-review cards: fixed, introduced, net, oldest ended, top owners, next deadline
   offing --debug …   # on unexpected failures, print the stack trace
+  offing --lang <en|zh|ja|es|pt|fa> …   # language of messages; the default follows LANG
   offing --help
   offing --version
 

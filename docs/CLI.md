@@ -22,6 +22,11 @@ See [Offing configuration](CONFIG.md) for `offing config validate [path] [--json
 | `--format <name>` | Choose the output format. `scan` accepts all thirteen formats below; `forecast` accepts `text`, `json`, and `mermaid`; `check` accepts `text` and `json`; `rollup` accepts `json` and `html`. |
 | `--data-version <version>` | Pin the lifecycle data for this run, for example `2026.10.01` or `bundled`. Same as `OFFING_DATA_VERSION`. Pinned data is read from disk; nothing is downloaded. |
 | `--no-cache` | Bypass the scan cache and re-read every file. Available on `scan`. Same as `OFFING_NO_CACHE=1`. |
+| `--lang <code>` | Language of messages: `en`, `zh`, `ja`, `es`, `pt`, or `fa`. The default follows `LC_ALL`, `LC_MESSAGES`, then `LANG`. See [Languages](#languages). |
+
+## Languages
+
+`--help`, the first-run forecast, and the text output of `scan`, `explain`, and `check` are translated. Messages outside that set, finding titles and summaries from the lifecycle data, and anything not yet translated stay English. `--json`, every `--format` other than `text`, and exit codes are the same in every language.
 
 ## Scanning and reporting
 

@@ -1,0 +1,25 @@
+Offing — ローカル優先の非推奨インテリジェンス
+
+使い方:
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # 必ず検出結果が出るメモリ上のデモプロジェクトをスキャンする
+  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
+  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # 指定日時点の状態としてスキャンする。--today は別名
+  offing scan [path] --min-support-days <n>   # サポートが n 日以内に終了する系列を警告する
+---
+ライフサイクル上のリスクが 1 件見つかりました。最も緊急なもの:
+  HIGH request is deprecated (package.json:4)
+次の手順: `offing init --personal` を実行すると、プッシュ前にすべてのリポジトリを検査できます。
+
+Offing スキャン
+リポジトリ: /repository
+検出結果: 1
+データ: bundled 2026.11.01、根拠の確認は 2026-10-31 まで (1 日前) — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:4
+確度: range
+The package is deprecated.
+置き換え先: fetch
+期限: 2026-12-01
+出典: https://example.com/notice

@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { execFile } from "node:child_process";
 import { readdir } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -31,9 +32,13 @@ function renderFirstRun(scan: ScanResult, forecast: RepositoryForecast, empty: b
   const upcoming = forecast.buckets.flatMap(({ events }) => events);
   const nearest = forecast.buckets[0]?.events ?? [];
   const lines = [
-    `Weather: ${forecastWeather(nearest, forecast.noData.length > 0)}`,
-    `Forecast: ${forecast.today} to ${forecast.until}`,
-    `Lifecycle findings: ${scan.findings.length}; upcoming deadlines: ${upcoming.length}; no data: ${forecast.noData.length}.`,
+    t("Weather: {value}", { value: forecastWeather(nearest, forecast.noData.length > 0) }),
+    t("Forecast: {from} to {to}", { from: forecast.today, to: forecast.until }),
+    t("Lifecycle findings: {findings}; upcoming deadlines: {upcoming}; no data: {noData}.", {
+      findings: scan.findings.length,
+      upcoming: upcoming.length,
+      noData: forecast.noData.length,
+    }),
   ];
   for (const finding of scan.findings.slice(0, 3)) {
     lines.push(`  ${finding.severity.toUpperCase()} ${singleLine(finding.title)} (${locationText(finding.location)})`);
@@ -43,16 +48,16 @@ function renderFirstRun(scan: ScanResult, forecast: RepositoryForecast, empty: b
   }
   if (empty) {
     lines.push(
-      "This folder is empty. Offing looks for manifests, lockfiles, and CI workflows.",
-      `Try the demo: ${exampleUrl}`,
+      t("This folder is empty. Offing looks for manifests, lockfiles, and CI workflows."),
+      t("Try the demo: {url}", { url: exampleUrl }),
     );
   }
-  if (!history) lines.push("Git history is not available; Offing scanned the files on disk.");
+  if (!history) lines.push(t("Git history is not available; Offing scanned the files on disk."));
   lines.push(
     "",
-    "Next: offing forecast",
-    "Next: offing init --hooks",
-    "Next: offing init --agents (add agent guard instructions)",
+    t("Next: {step}", { step: "offing forecast" }),
+    t("Next: {step}", { step: "offing init --hooks" }),
+    t("Next: offing init --agents (add agent guard instructions)"),
   );
   return `${lines.join("\n")}\n`;
 }
@@ -69,9 +74,9 @@ export async function runOnboarding(args: readonly string[], ctx: CommandContext
     asOf = values["as-of"];
     json = values.json;
   } catch {
-    return ctx.fail("usage", "Usage: offing [--as-of <YYYY-MM-DD>] [--json]");
+    return ctx.fail("usage", t("Usage: offing [--as-of <YYYY-MM-DD>] [--json]"));
   }
-  if (asOf !== undefined && !isIsoDate(asOf)) return ctx.fail("usage", "--as-of must be a date (YYYY-MM-DD).");
+  if (asOf !== undefined && !isIsoDate(asOf)) return ctx.fail("usage", t("--as-of must be a date (YYYY-MM-DD)."));
   if (json) {
     const { command } = await import("../commands/forecast.js");
     return command.run(asOf === undefined ? ["--json"] : ["--json", "--as-of", asOf], ctx, true);
@@ -111,7 +116,7 @@ async function printAutopilotPreview(scan: ScanResult): Promise<void> {
   }
   process.stdout.write(
     count === 0
-      ? "There is nothing for Autopilot to fix.\n"
-      : `Autopilot can fix ${count}; run offing autopilot . --dry-run --wave 0 to preview.\n`,
+      ? `${t("There is nothing for Autopilot to fix.")}\n`
+      : `${t("Autopilot can fix {count}; run offing autopilot . --dry-run --wave 0 to preview.", { count })}\n`,
   );
 }

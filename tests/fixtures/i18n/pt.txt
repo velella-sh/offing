@@ -1,0 +1,25 @@
+Offing — inteligência de obsolescência que prioriza o local
+
+Uso:
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # varre um projeto de demonstração em memória que sempre tem achados
+  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
+  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # varre como o mundo estará em uma data; --today é um alias
+  offing scan [path] --min-support-days <n>   # avisa sobre linhas cujo suporte termina em n dias
+---
+Encontrado 1 risco de ciclo de vida. O mais urgente:
+  HIGH request is deprecated (package.json:4)
+Próximo: execute `offing init --personal` para verificar cada repositório antes do push.
+
+Varredura do Offing
+Repositório: /repository
+Achados: 1
+Dados: bundled 2026.11.01, evidência revisada até 2026-10-31 (há 1 dia) — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:4
+Confiança: range
+The package is deprecated.
+Substituto: fetch
+Prazo: 2026-12-01
+Fonte: https://example.com/notice
