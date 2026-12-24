@@ -188,6 +188,8 @@ function apiLineEdits(
 
 /** Why the finding names no safe rewrite, decided from the finding itself. */
 function refusedReason(finding: Finding): string {
+  if (finding.ruleId.startsWith("kubernetes.helm"))
+    return "Offing does not change Helm chart versions. Choose the successor chart or a maintained repository by hand.";
   const match = DECLARATION.exec(finding.summary);
   const from = match?.[1];
   if (from === undefined) return "The finding does not name the declaration's API version.";

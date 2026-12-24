@@ -1,6 +1,6 @@
 # Kubernetes APIs
 
-The `kubernetes` detector reports API versions that the Kubernetes project says are no longer served, as declared in manifests, Helm chart templates, and kustomizations, and Helm chart dependencies that still point at the retired stable or incubator chart repositories. It is **stable**: its level is recorded as `stable` in `benchmarks/thresholds.json`, and the precision floor is enforced on the [public corpus](../VALIDATION.md#kubernetes-corpus) (thirty-six repositories, twenty-nine chosen blind). The evidence required for `stable` is in [Decision 0013](../decisions/0013-detector-maturity.md). The reasoning for API detection is in [Decision 0008](../decisions/0008-kubernetes-detector.md).
+The `kubernetes` detector reports API versions that the Kubernetes project says are no longer served, as declared in manifests, Helm chart templates, and kustomizations, and Helm chart dependencies and releases that are deprecated or still point at the retired stable or incubator chart repositories. It is **stable**: its level is recorded as `stable` in `benchmarks/thresholds.json`, and the precision floor is enforced on the [public corpus](../VALIDATION.md#kubernetes-corpus) (thirty-six repositories, twenty-nine chosen blind). The evidence required for `stable` is in [Decision 0013](../decisions/0013-detector-maturity.md). The reasoning for API detection is in [Decision 0008](../decisions/0008-kubernetes-detector.md).
 
 ## What it reads
 
@@ -10,6 +10,8 @@ The `kubernetes` detector reports API versions that the Kubernetes project says 
 | Committed `helm template` output (multi-document YAML whose documents start with `# Source: <chart>/templates/<file>`) | the same pair, read as already-rendered manifests so APIs a Capabilities-guarded template hid become findings; Helm is never run |
 | `templates/*.yaml`, `templates/*.yml` in a Helm chart (a directory with `Chart.yaml`), and any other YAML file that contains `{{` and is not helm-template output | the same pair, read as text without rendering the template |
 | `Chart.yaml` | each `dependencies[]` entry with a literal `name` and `repository` URL; `kubeVersion` is still read but not judged |
+| `helmfile.yaml`, `helmfile.yaml.gotmpl`, `helmfile.d/*.yaml` | each `releases[]` entry whose `chart` is `<repository name>/<chart>` and whose repository is declared in the same file |
+| Argo CD `Application` and `ApplicationSet` manifests | each `source` or `sources[]` entry with a `chart`, `repoURL`, and `targetRevision` |
 | `kustomization.yaml`, `kustomization.yml`, `Kustomization` | an inline patch (a block scalar) with its own `apiVersion` and `kind`, and a patch `target` with `group`, `version`, and `kind` |
 
 It walks the repository up to eight directories deep (at most 2,000 matching files) and does not follow symbolic links. It skips `.git`, `node_modules`, `vendor`, `dist`, `build`, `target`, `.venv`, `venv`, `fixtures`, `__fixtures__`, `testdata`, and a chart's nested `charts/`. Files over 1 MiB are skipped. Nothing is rendered, built, or applied, and the Kubernetes tools (including Helm) are never run.
@@ -33,6 +35,12 @@ It also reports a `Chart.yaml` dependency whose `repository` is one of the retir
 | `https://charts.helm.sh/stable`, `https://kubernetes-charts.storage.googleapis.com` | stable repository end of life (2020-11-13) |
 | `https://charts.helm.sh/incubator`, `https://kubernetes-charts-incubator.storage.googleapis.com` | incubator repository end of life (2020-11-13) |
 
+### Deprecated charts
+
+A `Chart.yaml` dependency, helmfile release, or Argo CD source is also matched by chart identity to the rules in Ebb's [`registry/helm-charts.json`](https://velella.sh/ebb/helm-charts/). The publisher is recognised by its repository URL. A rule for the whole chart matches any version; a rule for older versions matches only an exact pin it lists. A chart that is only old is not reported. A finding names the successor when the publisher named one.
+
+`offing fix` does not change chart versions: Ebb's current chart rules name no successor version, and Offing never picks one itself. It refuses each chart finding and leaves the file unchanged.
+
 Each finding carries its rule's sources, the replacement, migration steps, and suggested verification commands (`kubeconform -strict`, `kubectl apply --dry-run=server`, `helm dependency update`). For removed APIs, the rule's deadline is the date of the release announcement for the release that stopped serving the API; the Kubernetes migration guide names the release but not a date.
 
 ## What it intentionally does not judge
@@ -47,7 +55,8 @@ These produce no finding and are not guessed:
 - remote or `$(VAR)` kustomize resources, `bases`, `components`, generators, and transformers;
 - Helm `.tpl` files, `NOTES.txt`, chart `tests/`, and `kubeVersion` in `Chart.yaml` (it is read but no rule uses it yet);
 - a `Chart.yaml` dependency whose `name`, `version`, or `repository` is a Helm template action, or whose repository is a Helm alias (`@stable`): these are listed as unclassified, never guessed;
-- a dependency whose repository URL is not one of the retired URLs above (including Bitnami and other maintained repos).
+- a chart with no rule, or from a repository Ebb has no chart rules for;
+- OCI chart references, local chart paths, and a helmfile repository declared in another file.
 
 ## Known limits and false-positive boundaries
 

@@ -69,7 +69,7 @@ export interface ChartParseResult {
 const EMPTY_CHART: ChartParseResult = { kubeVersions: [], dependencies: [], unclassified: [] };
 
 /** Read a scalar string with its line; undefined when the node is not a bounded string. */
-function scalarField(node: unknown, lines: LineCounter): { value: string; line: number } | undefined {
+export function scalarField(node: unknown, lines: LineCounter): { value: string; line: number } | undefined {
   if (!isScalar(node) || !node.range) return undefined;
   const raw: unknown = node.value;
   if (typeof raw !== "string") return undefined;
@@ -86,7 +86,7 @@ function readKubeVersions(chart: YAMLMap, lines: LineCounter): KubeVersionDeclar
 }
 
 /** The first dependency field that is a template action, which keeps the dependency unclassified. */
-function templatedField(
+export function templatedField(
   fields: Array<{ value: string; line: number } | undefined>,
 ): { value: string; line: number } | undefined {
   return fields.find((field) => field?.value.includes("{{"));

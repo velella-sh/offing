@@ -1,0 +1,1 @@
+- Report deprecated Helm charts in `Chart.yaml` dependencies, helmfile releases, and Argo CD applications.

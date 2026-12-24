@@ -17,9 +17,12 @@ import type {
 } from "../../sdk.js";
 import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
 import { ruleVersion } from "./api-version.js";
+import { chartPublishers, chartPurl, chartVersion, repositoryAddress } from "./helm-charts.js";
 import { parseChart, parseTemplate } from "./parse-helm.js";
 import type { ChartDependencyDeclaration } from "./parse-helm.js";
 import { parseKustomization } from "./parse-kustomize.js";
+import { parseArgo, parseHelmfile } from "./parse-releases.js";
+import type { ReleaseParseResult } from "./parse-releases.js";
 import { MAXIMUM_INPUT_BYTES, parseManifest } from "./parse-manifest.js";
 import type { ApiDeclaration } from "./parse-manifest.js";
 
@@ -35,6 +38,9 @@ import type { ApiDeclaration } from "./parse-manifest.js";
  * become findings once someone commits that output. Nothing is rendered, built, or applied here, and
  * a declaration that still depends on the cluster or on Helm values is never reported as a finding
  * (templated dependency fields are unclassified).
+ *
+ * Chart dependencies, helmfile releases, and Argo CD sources are also matched by chart identity to the
+ * deprecated charts in `registry/helm-charts.json`.
  */
 
 const MAXIMUM_DEPTH = 8;
@@ -55,6 +61,7 @@ const SKIPPED_DIRECTORIES = new Set([
 const YAML_FILE = /\.ya?ml$/;
 const KUSTOMIZATION_FILE = /^kustomization\.ya?ml$|^Kustomization$/;
 const CHART_FILE = "Chart.yaml";
+const HELMFILE = /^helmfile\.ya?ml(?:\.gotmpl)?$|(?:^|\/)helmfile\.d\/[^/]+\.ya?ml(?:\.gotmpl)?$/;
 const PURL_PREFIX = "pkg:generic/kubernetes/";
 const HELM_REPOSITORY_PURL_PREFIX = "pkg:generic/helm-repository/";
 
@@ -70,14 +77,7 @@ export function looksLikeHelmTemplateOutput(contents: string): boolean {
 
 /** Map a Chart.yaml `repository` URL to a reviewed repository identity, or undefined when unknown. */
 export function helmRepositoryPurl(repository: string): string | undefined {
-  let hostPath: string;
-  try {
-    const url = new URL(repository.trim());
-    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
-    hostPath = `${url.host}${url.pathname}`.replace(/\/+$/, "").toLowerCase();
-  } catch {
-    return undefined;
-  }
+  const hostPath = repositoryAddress(repository);
   if (hostPath === "charts.helm.sh/stable" || hostPath === "kubernetes-charts.storage.googleapis.com") {
     return `${HELM_REPOSITORY_PURL_PREFIX}stable`;
   }
@@ -99,7 +99,8 @@ function fileCandidate(directory: string, entry: Dirent, isChart: boolean): Cand
   if (isChart && entry.name === "Chart.lock") return undefined;
   if (isChart && entry.name === CHART_FILE) return { file: join(directory, entry.name), kind: "chart" };
   if (KUSTOMIZATION_FILE.test(entry.name)) return { file: join(directory, entry.name), kind: "kustomization" };
-  if (YAML_FILE.test(entry.name)) return { file: join(directory, entry.name), kind: "manifest" };
+  if (YAML_FILE.test(entry.name) || HELMFILE.test(entry.name))
+    return { file: join(directory, entry.name), kind: "manifest" };
   return undefined;
 }
 
@@ -166,7 +167,15 @@ interface Located {
 
 interface LocatedDependency {
   path: string;
+  /** `installs` for helmfile and Argo CD. */
+  verb: "depends on" | "installs";
   dependency: ChartDependencyDeclaration;
+}
+
+/** The charts a helmfile or an Argo CD manifest installs, or undefined for any other file. */
+function releases(path: string, contents: string): ReleaseParseResult | undefined {
+  if (HELMFILE.test(path)) return parseHelmfile(contents);
+  return contents.includes("argoproj.io/") ? parseArgo(contents) : undefined;
 }
 
 /** The API declarations in one candidate file, read the way its kind requires. */
@@ -204,21 +213,23 @@ async function declarations(root: string): Promise<{
     }
     const path = relativePosix(root, file);
 
-    if (kind === "chart") {
-      const chart = parseChart(contents);
-      for (const dependency of chart.dependencies) dependencies.push({ path, dependency });
-      for (const reference of chart.unclassified) {
+    const charts = kind === "chart" ? parseChart(contents) : releases(path, contents);
+    if (charts) {
+      const verb = kind === "chart" ? "depends on" : "installs";
+      for (const dependency of charts.dependencies) dependencies.push({ path, verb, dependency });
+      for (const reference of charts.unclassified) {
         unclassified.push({
-          component: "helm-chart-dependency",
+          component: kind === "chart" ? "helm-chart-dependency" : "helm-chart-release",
           reference: reference.value,
           reason: reference.reason,
           location: { path, line: reference.line },
         });
       }
-      continue;
     }
 
-    for (const declaration of apiDeclarations(kind, contents)) apis.push({ path, declaration });
+    if (kind !== "chart" && !path.endsWith(".gotmpl")) {
+      for (const declaration of apiDeclarations(kind, contents)) apis.push({ path, declaration });
+    }
   }
   return { apis, dependencies, unclassified };
 }
@@ -275,21 +286,29 @@ function apiFindings(apis: readonly Located[], rules: ReadonlyMap<string, Regist
   return findings;
 }
 
-/** Findings for chart dependencies whose repository is a retired one. */
+/** The rule for a declared chart: its repository is retired, or the publisher deprecated the chart or this version. */
+function dependencyRule(
+  { name, version, repository }: ChartDependencyDeclaration,
+  rules: ReadonlyMap<string, RegistryV2Rule[]>,
+  publishers: ReadonlyMap<string, string>,
+): RegistryV2Rule | undefined {
+  if (!repository) return undefined;
+  const purl = helmRepositoryPurl(repository) ?? chartPurl(repository, name, publishers);
+  const candidates = rules.get(purl ?? "") ?? [];
+  const pinned = chartVersion(version);
+  const matched = pinned === undefined ? undefined : candidates.find((item) => versContains(item.vers, pinned));
+  return matched ?? candidates.find(coversEveryVersion);
+}
+
+/** Findings for chart dependencies and releases. */
 function dependencyFindings(
   dependencies: readonly LocatedDependency[],
   rules: ReadonlyMap<string, RegistryV2Rule[]>,
+  publishers: ReadonlyMap<string, string>,
 ): DetectorFinding[] {
   const findings: DetectorFinding[] = [];
-  for (const { path, dependency } of dependencies) {
-    if (!dependency.repository) continue;
-    const purl = helmRepositoryPurl(dependency.repository);
-    if (!purl) continue;
-    const candidates = rules.get(purl) ?? [];
-    const pinned = dependency.version;
-    const rule = pinned
-      ? (candidates.find((item) => versContains(item.vers, pinned)) ?? candidates.find(coversEveryVersion))
-      : candidates.find(coversEveryVersion);
+  for (const { path, verb, dependency } of dependencies) {
+    const rule = dependencyRule(dependency, rules, publishers);
     if (!rule) continue;
     const named = dependency.version ? `${dependency.name} ${dependency.version}` : dependency.name;
     report(
@@ -297,7 +316,7 @@ function dependencyFindings(
       rule,
       path,
       dependency.line,
-      `${path} depends on ${named} from ${dependency.repository}. ${rule.summary}`,
+      `${path} ${verb} ${named} from ${dependency.repository}. ${rule.summary}`,
     );
   }
   return findings;
@@ -307,7 +326,10 @@ export class KubernetesDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
   readonly id = "kubernetes";
   /** The files `scan` may read; conformance fails a scan that reads another. */
-  readonly inputs: DetectorInputs = { fileNames: ["Kustomization", "Chart.yaml"], extensions: [".yaml", ".yml"] };
+  readonly inputs: DetectorInputs = {
+    fileNames: ["Kustomization", "Chart.yaml"],
+    extensions: [".yaml", ".yml", ".gotmpl"],
+  };
 
   async scan(context: DetectorContext): Promise<DetectorFinding[]> {
     return [...(await this.analyze(context)).findings];
@@ -320,8 +342,10 @@ export class KubernetesDetector implements Detector {
     }
 
     const registry = validateRegistryV2(await loadDataFile("registry/kubernetes.json"));
-    const rules = rulesByPurl(registry.rules);
-    return { findings: [...apiFindings(apis, rules), ...dependencyFindings(dependencies, rules)], unclassified };
+    const charts = validateRegistryV2(await loadDataFile("registry/helm-charts.json")).rules;
+    const rules = rulesByPurl([...registry.rules, ...charts]);
+    const found = dependencyFindings(dependencies, rules, chartPublishers(charts));
+    return { findings: [...apiFindings(apis, rules), ...found], unclassified };
   }
 }
 
