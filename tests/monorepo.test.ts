@@ -1,17 +1,30 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { resolve } from "node:path";
-import { test } from "node:test";
+import { rm } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { after, before, test } from "node:test";
 import { promisify } from "node:util";
 
 import { goWorkUses } from "../src/detectors/go/parse-go-work.js";
 import { annotatePackages, discoverPackages, packageGroups } from "../src/monorepo.js";
 import { rankByExposure } from "../src/exposure.js";
+import { renderMarkdown } from "../src/reporters/markdown.js";
+import { renderSarif } from "../src/reporters/sarif.js";
+import { renderText } from "../src/reporters/text.js";
+import { copyFixtureTree } from "./fixture-copies.js";
 import type { Finding, ScanResult } from "../src/domain.js";
 
 const execute = promisify(execFile);
 const root = resolve(import.meta.dirname, "../..");
-const sample = (tool: string): string => resolve(root, "tests/fixtures/monorepo", tool);
+const copies: string[] = [];
+let samplesRoot = "";
+before(async () => {
+  samplesRoot = await copyFixtureTree(resolve(root, "tests/fixtures/monorepo"), copies);
+});
+after(async () => {
+  await Promise.all(copies.map((copy) => rm(copy, { recursive: true, force: true })));
+});
+const sample = (tool: string): string => join(samplesRoot, tool);
 const env = { ...process.env, OFFING_DATA_VERSION: "bundled", OFFING_NO_CACHE: "1" };
 const offing = async (...args: string[]): Promise<string> =>
   (await execute(process.execPath, [resolve(root, "dist/src/cli.js"), ...args], { env })).stdout;
@@ -102,4 +115,64 @@ test("a finding outside every package reaches none, and a dependency cycle ends"
 
 test("go.work use directives are read in both forms", () => {
   assert.deepEqual(goWorkUses('go 1.22\nuse (\n  ./a // one\n  "./b"\n)\nuse .\n'), ["./a", "./b", "."]);
+});
+
+const reported = (findings: Partial<Finding>[]): ScanResult => ({
+  schemaVersion: "offing.scan.v1",
+  root: "/r",
+  scannedAt: "",
+  diagnostics: [],
+  findings: findings.map((fields, index) => ({
+    id: `id-${index}`,
+    ruleId: "r",
+    detector: "d",
+    title: `title ${index}`,
+    summary: "s",
+    severity: "low",
+    confidence: "exact",
+    location: { path: `a/${index}`, line: 1 },
+    sources: [],
+    ...fields,
+  })),
+});
+
+test("text and Markdown list each package with its findings and the widest reach", () => {
+  const result = reported([
+    { packages: ["a"], affectedPackages: 2 },
+    { packages: ["a"], affectedPackages: 5 },
+    { affectedPackages: 0 },
+  ]);
+  const markdown = renderMarkdown(result, { showAll: true });
+  assert.ok(
+    markdown.includes(
+      "\n\n## Packages\n\n| Package | Findings | Affected packages |\n| --- | --- | --- |\n| a | title 1<br>title 0 | 5 |",
+    ),
+    markdown,
+  );
+  const text = renderText(result, { showAll: true });
+  assert.ok(text.includes("\nAffected packages: 5 (found in a)\n"), text);
+  assert.ok(text.includes("\nAffected packages: 0\n"), text);
+  assert.ok(text.includes("\n\nPackage a (2)\n  LOW title 1 — a/1:1\n  LOW title 0 — a/0:1"), text);
+});
+
+test("outside a monorepo no report mentions packages", () => {
+  const result = reported([{}]);
+  assert.doesNotMatch(renderMarkdown(result, { showAll: true }), /## Packages/);
+  assert.doesNotMatch(renderText(result, { showAll: true }), /Affected packages|Package /);
+  assert.doesNotMatch(renderSarif(result), /offingPackages|offingAffectedPackages/);
+});
+
+test("SARIF carries the packages and their reach", () => {
+  const sarif = JSON.parse(
+    renderSarif(reported([{ packages: ["a"], affectedPackages: 2 }, { affectedPackages: 0 }])),
+  ) as {
+    runs: { results: { properties: { offingPackages: string[]; offingAffectedPackages: number } }[] }[];
+  };
+  assert.deepEqual(
+    sarif.runs[0]?.results.map(({ properties }) => [properties.offingPackages, properties.offingAffectedPackages]),
+    [
+      [["a"], 2],
+      [[], 0],
+    ],
+  );
 });
