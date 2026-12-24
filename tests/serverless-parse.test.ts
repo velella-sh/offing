@@ -6,6 +6,7 @@ import { test } from "node:test";
 import {
   MAXIMUM_INPUT_BYTES as MAXIMUM_SERVERLESS_BYTES,
   MAXIMUM_LINE_LENGTH as MAXIMUM_SERVERLESS_LINE,
+  parseAppYaml,
   parseServerlessYml,
 } from "../src/detectors/serverless/parse-serverless-yml.js";
 import { MAXIMUM_INPUT_BYTES, MAXIMUM_LINE_LENGTH, parseTemplate } from "../src/detectors/serverless/parse-template.js";
@@ -263,4 +264,14 @@ test("Terraform junk, oversize, and overlong runtime values return nothing", () 
     parseTf(`resource "aws_lambda_function" "api" {\n  runtime = "${"n".repeat(MAXIMUM_TF_LINE + 1)}"\n}\n`),
     [],
   );
+});
+
+test("malformed, oversize, and non-mapping app.yaml files return nothing", () => {
+  for (const contents of [
+    "runtime: [",
+    "- runtime: python27\n",
+    "runtime: python27\n".padEnd(MAXIMUM_SERVERLESS_BYTES + 1, "#"),
+  ]) {
+    assert.deepEqual(parseAppYaml(contents), []);
+  }
 });

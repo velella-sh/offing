@@ -59,49 +59,53 @@ function asMap(node: unknown): YAMLMap | undefined {
   return isMap(node) ? node : undefined;
 }
 
-/** Parse Serverless Framework runtime declarations without file, network, or process I/O. */
-export function parseServerlessYml(contents: string): RuntimeDeclaration[] {
+/** Read a bounded YAML mapping; an oversize, malformed, or non-mapping file yields no declarations. */
+function fromYaml(
+  contents: string,
+  read: (root: YAMLMap, lines: LineCounter) => RuntimeDeclaration[],
+): RuntimeDeclaration[] {
   if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
 
   try {
     const lines = new LineCounter();
     const document = parseDocument(contents, { lineCounter: lines, merge: false });
     if (document.errors.length > 0 || !isMap(document.contents)) return [];
-
-    const declarations: RuntimeDeclaration[] = [];
-    const root = document.contents;
-
-    const provider = asMap(root.get("provider", true));
-    const providerRuntime = provider && literal(provider, "runtime", lines);
-    if (providerRuntime) declarations.push(providerRuntime);
-
-    const functions = asMap(root.get("functions", true));
-    if (!functions) return declarations;
-
-    for (const item of functions.items) {
-      const fn = asMap(item.value);
-      if (!fn) continue;
-      const runtime = literal(fn, "runtime", lines);
-      if (runtime) declarations.push(runtime);
-    }
-
-    return declarations;
+    return read(document.contents, lines);
   } catch {
     return [];
   }
 }
 
+/** The provider's runtime and each function's own. */
+function serverlessRuntimes(root: YAMLMap, lines: LineCounter): RuntimeDeclaration[] {
+  const declarations: RuntimeDeclaration[] = [];
+
+  const provider = asMap(root.get("provider", true));
+  const providerRuntime = provider && literal(provider, "runtime", lines);
+  if (providerRuntime) declarations.push(providerRuntime);
+
+  const functions = asMap(root.get("functions", true));
+  if (!functions) return declarations;
+
+  for (const item of functions.items) {
+    const fn = asMap(item.value);
+    if (!fn) continue;
+    const runtime = literal(fn, "runtime", lines);
+    if (runtime) declarations.push(runtime);
+  }
+
+  return declarations;
+}
+
+/** Parse Serverless Framework runtime declarations without file, network, or process I/O. */
+export function parseServerlessYml(contents: string): RuntimeDeclaration[] {
+  return fromYaml(contents, serverlessRuntimes);
+}
+
 /** The top-level `runtime` of an App Engine `app.yaml`. */
 export function parseAppYaml(contents: string): RuntimeDeclaration[] {
-  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
-
-  try {
-    const lines = new LineCounter();
-    const document = parseDocument(contents, { lineCounter: lines, merge: false });
-    if (document.errors.length > 0 || !isMap(document.contents)) return [];
-    const runtime = literal(document.contents, "runtime", lines);
+  return fromYaml(contents, (root, lines) => {
+    const runtime = literal(root, "runtime", lines);
     return runtime ? [{ ...runtime, platform: "gae" }] : [];
-  } catch {
-    return [];
-  }
+  });
 }
