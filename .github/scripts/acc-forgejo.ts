@@ -116,8 +116,10 @@ async function main(): Promise<void> {
 
   const sample = await repository("sample");
   const template = readFileSync(TEMPLATE, "utf8");
-  const workflow = template.replace(/https:\/\/github\.com\/velella-sh\/offing@\S+/, action);
-  assert.notEqual(workflow, template, `${TEMPLATE} has no velella-sh/offing step`);
+  const step = /https:\/\/github\.com\/velella-sh\/offing@\S+/;
+  // --action may name the reference the template already has, so check the step, not that the text changed.
+  assert.match(template, step, `${TEMPLATE} has no velella-sh/offing step`);
+  const workflow = template.replace(step, action);
   const file = join(sample, ".forgejo/workflows/offing.yml");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, workflow);
