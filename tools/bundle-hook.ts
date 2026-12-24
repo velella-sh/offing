@@ -1,12 +1,15 @@
 // Joins the edit hook into one file: a host starts a new process per edit, and resolving and linking hundreds of
 // separate modules cost more than the scan itself. Ebb stays external because it finds its data next to its own files.
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { join, relative, resolve } from "node:path";
 
 import { build, type Plugin } from "esbuild";
 
 import { builtInDetectors } from "../src/detectors/index.js";
 import { detectorCode } from "../src/engine/detect.js";
+import { required } from "../src/required.js";
 
 const outfile = resolve("dist/src/agent-hooks/bundle.js");
 
@@ -24,15 +27,20 @@ const keepInPlace: Plugin = {
 // The scan cache is keyed by each detector's source text, which bundling rewrites. The hook must share that cache.
 const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.id, detectorCode(detector)]));
 
+// Looked up as an import would be: Stryker's sandbox builds with `node_modules` only in a parent directory.
+const { resolve: resolver } = createRequire(import.meta.url);
+function licenseText(name: string, file: string): Promise<string> {
+  const paths = resolver.paths(name)?.map((directory) => join(directory, name, file));
+  return readFile(required(paths?.find(existsSync), `${name} license`), "utf8");
+}
+
 // The bundle copies these packages, so it carries their license notices.
 const notices = await Promise.all(
-  ["yaml", "smol-toml", "jsonc-parser"].map(async (name) => {
-    const license = await readFile(
-      join("node_modules", name, name === "jsonc-parser" ? "LICENSE.md" : "LICENSE"),
-      "utf8",
-    );
-    return name + "\n" + license;
-  }),
+  [
+    ["yaml", "LICENSE"],
+    ["smol-toml", "LICENSE"],
+    ["jsonc-parser", "LICENSE.md"],
+  ].map(async ([name = "", file = ""]) => name + "\n" + (await licenseText(name, file))),
 );
 
 await build({

@@ -1,3 +1,4 @@
+import { displayLocation } from "../src/reporters/shared.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -328,4 +329,11 @@ test("migration packet text omits the support date when the target line has none
     renderMigrationPacketText(packet("2030-01-01")),
     /^- Land on: New \(vers:npm\/>=2, supported until 2030-01-01\)$/m,
   );
+});
+
+test("a location prints its line when it has one, and its JSON pointer only without one", () => {
+  assert.equal(displayLocation({ path: "a.ipynb", line: 4, jsonPointer: "/cells/0/source/0" }), "a.ipynb:4");
+  assert.equal(displayLocation({ path: "sbom.json", jsonPointer: "/components/0" }), "sbom.json#/components/0");
+  assert.equal(displayLocation({ path: "a.txt", line: 2 }), "a.txt:2");
+  assert.equal(displayLocation({ path: "a.txt" }), "a.txt");
 });
