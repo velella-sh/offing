@@ -96,3 +96,19 @@ test("cooldown accepts whole days only", () => {
   assert.equal(validateConfig({ cooldown: 7 }).cooldown, 7);
   for (const cooldown of [-1, 1.5, "7", 4000]) assert.throws(() => validateConfig({ cooldown }), /Invalid cooldown/);
 });
+
+test("each dated fixer refuses with the cooldown as its reason", async (t) => {
+  // Ten years: longer than any line the fixers would move to has been out.
+  const root = await repository(t, {
+    ".offing.json": config(3650),
+    ".nvmrc": "16\n",
+    "pyproject.toml": '[project]\nname = "a"\nversion = "1.0.0"\nrequires-python = ">=3.8"\n',
+    "package.json": '{ "dependencies": { "@humanwhocodes/object-schema": "2.0.3" } }\n',
+  });
+  const plan = await planFixReport(await scanRepository(root, builtInDetectors, { noCache: true }));
+  const reasons = new Map(plan.refusals.map(({ fixer, reason }) => [fixer, reason]));
+  assert.deepEqual(plan.patches, []);
+  assert.match(reasons.get("runtime-pins") ?? "", /node \d+ is not selected: it was released on/);
+  assert.match(reasons.get("python") ?? "", /Python 3\.\d+ is not selected: it was released on/);
+  assert.match(reasons.get("codemods") ?? "", /Offing cannot check its release date/);
+});
