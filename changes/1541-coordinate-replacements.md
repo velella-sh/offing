@@ -1,1 +1,0 @@
-- Replace renamed Maven, Gradle, NuGet and Go dependencies in `offing fix` when the successor builds without code changes, such as `mysql-connector-java`, `Polly-Signed` and `streadway/amqp`. (#1541)

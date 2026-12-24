@@ -1,1 +1,0 @@
-- Run the GitHub Action in Forgejo Actions and Gitea Actions: it posts the pull request comment and an `offing` commit status with that server's API, and sends the token only to that server.

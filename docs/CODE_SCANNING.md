@@ -18,7 +18,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: velella-sh/offing@v0.1.4
+  - uses: velella-sh/offing@v0.1.5
     with:
       upload-sarif: true
 ```

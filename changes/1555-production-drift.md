@@ -1,1 +1,0 @@
-- Add `offing drift --inventory` and the `production_drift` MCP tool, which compare the version the code states with the version running on Lambda, EKS and Kubernetes, with a sample weekly workflow. (#1555)

@@ -1,1 +1,0 @@
-- Add the `cooldown` key to `.offing.json`: `fix`, `upgrade` and Autopilot select a release only when Ebb dates it at least that many days back, and say why. A target with no Ebb release date is not selected (#1523).

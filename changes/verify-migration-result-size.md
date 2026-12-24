@@ -1,1 +1,0 @@
-- Return `verifyResult` from the `verify_migration` MCP tool again when a finding is still reported, instead of dropping it at the answer size limit.

@@ -40,7 +40,7 @@ parameters:
   - name: version
     displayName: Version of the offing Docker image to run
     type: string
-    default: 0.1.4
+    default: 0.1.5
   - name: reportName
     displayName: File name of the JUnit report published to the Tests tab
     type: string

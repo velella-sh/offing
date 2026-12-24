@@ -1,1 +1,0 @@
-- Judge Kubernetes APIs against the target cluster: `--kube-version`, the Action `kube-version` input and `kubeVersion` in `.offing.json` limit `scan` and `fix` to the APIs removed by that release. A `Chart.yaml` with a bounded `kubeVersion` now does the same for its own files.

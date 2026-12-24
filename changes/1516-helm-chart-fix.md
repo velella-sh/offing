@@ -1,1 +1,0 @@
-- `offing fix` moves a deprecated `Chart.yaml` dependency to the successor chart and version that Ebb data names, and refuses it otherwise.

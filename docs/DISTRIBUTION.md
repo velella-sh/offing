@@ -8,7 +8,7 @@ Where Offing is published, and where it is not. Install steps for working channe
 
 | Channel | Status | Link |
 | --- | --- | --- |
-| npm | Published (`@velella/offing@0.1.4`) | [npmjs.com/package/@velella/offing](https://www.npmjs.com/package/@velella/offing) |
+| npm | Published (`@velella/offing@0.1.5`) | [npmjs.com/package/@velella/offing](https://www.npmjs.com/package/@velella/offing) |
 | Docker | Published (`ghcr.io/velella-sh/offing`) | [Package](https://github.com/velella-sh/offing/pkgs/container/offing) · [Install](INSTALL.md#run-the-quickstart-with-docker) |
 | Dev Container feature | Ships with the first release after 0.1.4 (`ghcr.io/velella-sh/offing/offing`) | [Install](INSTALL.md#install-in-a-dev-container) |
 | Homebrew | Not yet; planned as a homebrew-core submission once the project meets its notability bar ([Roadmap](ROADMAP.md#after-v1--future)) | — |

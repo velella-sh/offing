@@ -1,1 +1,0 @@
-- Run the agent staleness leaderboard monthly under a budget cap, recheck every number with a second program, and link each result row to its CI run and commit. (#1567)

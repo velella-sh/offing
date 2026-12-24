@@ -23,7 +23,7 @@ pipeline {
                 ;;
             esac
           fi
-          image="ghcr.io/velella-sh/offing:0.1.4"
+          image="ghcr.io/velella-sh/offing:0.1.5"
           path="${OFFING_PATH#./}"
           gate_args="--fail-on $OFFING_FAIL_ON"
           if [ "$OFFING_FAIL_ON_EOL" = "true" ] || [ "$OFFING_FAIL_ON_EOL" = "True" ]; then gate_args="$gate_args --fail-on-eol"; fi

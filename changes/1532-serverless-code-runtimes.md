@@ -1,1 +1,0 @@
-- The `serverless` detector now also reads runtimes in AWS CDK and Pulumi code (TypeScript, JavaScript, Python), `serverless.ts`, and App Engine `app.yaml`, without executing anything; a computed runtime is reported as unknown.

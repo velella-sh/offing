@@ -63,7 +63,7 @@ jobs:
           for file in "$RUNNER_TEMP"/inventory/*.json; do arguments+=(--inventory "$file"); done
           if [[ "$PRIVATE" != "true" ]]; then arguments+=(--redact); fi
           status=0
-          npx --yes @velella/offing@0.1.4 "${arguments[@]}" > "$RUNNER_TEMP/report.txt" || status=$?
+          npx --yes @velella/offing@0.1.5 "${arguments[@]}" > "$RUNNER_TEMP/report.txt" || status=$?
           if (( status > 1 )); then exit "$status"; fi
 
           title="Offing production drift"

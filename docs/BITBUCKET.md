@@ -7,7 +7,7 @@ description: "Run the pinned Offing Docker image in Bitbucket Pipelines with lif
 
 Offing ships a pinned Bitbucket Pipelines template at
 [`integrations/bitbucket/bitbucket-pipelines.yml`](../integrations/bitbucket/bitbucket-pipelines.yml).
-It runs the published Offing Docker image `ghcr.io/velella-sh/offing:0.1.4` with Bitbucket's
+It runs the published Offing Docker image `ghcr.io/velella-sh/offing:0.1.5` with Bitbucket's
 built-in `docker` service, scans the checked-out repository, and writes the JSON report before the
 severity and lifecycle gates decide the step result.
 
@@ -24,7 +24,7 @@ Copy the step into your `bitbucket-pipelines.yml`, or set the same variables in 
     script:
       - |
         docker run --rm --network none -v "$BITBUCKET_CLONE_DIR:/workspace:ro" \
-          ghcr.io/velella-sh/offing:0.1.4 scan /workspace --fail-on high --fail-on-eol --fail-within 30 --json > offing-report.json
+          ghcr.io/velella-sh/offing:0.1.5 scan /workspace --fail-on high --fail-on-eol --fail-within 30 --json > offing-report.json
 ```
 
 The template defaults `fail-on` to `high`, enables `--fail-on-eol`, and sets `--fail-within` to

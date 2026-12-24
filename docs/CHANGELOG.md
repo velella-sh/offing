@@ -9,6 +9,32 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+<a id="v0.1.5"></a>
+
+## 0.1.5 - 2026-12-24 {#v0.1.5}
+
+- The Action can turn on GitHub auto-merge for a verified fix pull request: list the allowed fixers in the `auto-merge` input or `autoMerge` in `.offing.json`. It is off by default and is turned on only inside `pullRequests.window`. A fix or upgrade update now turns off auto-merge that was already on before pushing new content.
+- Report deprecated Helm charts in `Chart.yaml` dependencies, helmfile releases, and Argo CD applications.
+- `offing fix` moves a deprecated `Chart.yaml` dependency to the successor chart and version that Ebb data names, and refuses it otherwise.
+- Limit pull requests with `pullRequests` in `.offing.json`: a time `window`, a `maxOpen` cap and `groupBy: "ecosystem"` for one pull request per ecosystem. The fix pull request, Autopilot and `offing upgrade --pr` respect them.
+- Add the `cooldown` key to `.offing.json`: `fix`, `upgrade` and Autopilot select a release only when Ebb dates it at least that many days back, and say why. A target with no Ebb release date is not selected (#1523).
+- Fix pull requests now show merge-confidence signals: the age and downloads of each npm or PyPI target version, and the success rate of each migration in public receipts, each with its source or "not enough data".
+- The `serverless` detector now also reads runtimes in AWS CDK and Pulumi code (TypeScript, JavaScript, Python), `serverless.ts`, and App Engine `app.yaml`, without executing anything; a computed runtime is reported as unknown.
+- Judge Kubernetes APIs against the target cluster: `--kube-version`, the Action `kube-version` input and `kubeVersion` in `.offing.json` limit `scan` and `fix` to the APIs removed by that release. A `Chart.yaml` with a bounded `kubeVersion` now does the same for its own files.
+- Replace renamed Maven, Gradle, NuGet and Go dependencies in `offing fix` when the successor builds without code changes, such as `mysql-connector-java`, `Polly-Signed` and `streadway/amqp`. (#1541)
+- Add `offing drift --inventory` and the `production_drift` MCP tool, which compare the version the code states with the version running on Lambda, EKS and Kubernetes, with a sample weekly workflow. (#1555)
+- Estimate the hours to clear each finding, as a low, likely and high range with reasons, in `scan`, `plan`, JSON, SARIF and MCP. (#1561)
+- Scan Jupyter, Colab and Kaggle notebooks: `%pip`, `!pip` and `%conda` installs, imports, and the kernel's Python version, with the cell and line of each finding. Cells are never executed (#1573).
+- Read PEP 723 script metadata and `npm:` imports in Deno and Bun scripts, and fix the version inside the same block. `jsr:` imports are listed as unclassified. (#1578)
+- Add `offing fix` codemods for the `javax` to `jakarta` move on Spring Boot 3 and for PHP 8 removals. (#1583)
+- Read Nx, Turborepo, Cargo and Go workspaces, show how many packages each finding reaches, group reports by package, and add `scan --package <name>`. (#1588)
+- `offing scan`, `explain`, `check`, `--help` and first-run output are available in Chinese, Japanese, Spanish, Portuguese and Persian: pass `--lang <zh|ja|es|pt|fa>` or set `LANG`. Untranslated messages stay English; JSON, SARIF, other `--format` outputs and exit codes do not change.
+- Run the agent staleness leaderboard monthly under a budget cap, recheck every number with a second program, and link each result row to its CI run and commit. (#1567)
+- Add a Dev Container feature, `ghcr.io/velella-sh/offing/offing`, that installs the CLI and can run `offing scan` when the container is created.
+- Run the GitHub Action in Forgejo Actions and Gitea Actions: it posts the pull request comment and an `offing` commit status with that server's API, and sends the token only to that server.
+- The container detector checks system packages: `apt-get install`, `apk add` and `yum install` lines in Dockerfiles, and the dpkg, apk and SQLite RPM databases of an image filesystem. Findings come from Ebb's distribution rules and name the exact line; a package without data is listed as `no-data`, never as safe ([#1508](https://github.com/velella-sh/offing/issues/1508)).
+- Return `verifyResult` from the `verify_migration` MCP tool again when a finding is still reported, instead of dropping it at the answer size limit.
+
 <a id="v0.1.4"></a>
 
 ## 0.1.4 - 2026-12-24 {#v0.1.4}

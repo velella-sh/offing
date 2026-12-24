@@ -1,1 +1,0 @@
-- Add a Dev Container feature, `ghcr.io/velella-sh/offing/offing`, that installs the CLI and can run `offing scan` when the container is created.

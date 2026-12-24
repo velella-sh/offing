@@ -58,9 +58,9 @@ severity mapping, analysis categories, and the suppression representation.
 
 ## CI pins
 
-Pin `velella-sh/offing@v0.1.4` for a fixed Action release, or resolve that tag
+Pin `velella-sh/offing@v0.1.5` for a fixed Action release, or resolve that tag
 to its full release commit SHA and record the version in a comment. Pin the CLI
-as `@velella/offing@0.1.4` and the Docker image by release tag or digest.
+as `@velella/offing@0.1.5` and the Docker image by release tag or digest.
 Starting with the 0.1.3 release, `@v0` tracks the latest stable 0.x Action release
 and can change behavior on upgrade. See the [Action contract](spec/action/v1.md)
 for gate defaults and exit statuses.

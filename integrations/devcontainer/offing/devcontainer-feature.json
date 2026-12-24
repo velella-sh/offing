@@ -1,6 +1,6 @@
 {
   "id": "offing",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "name": "Offing",
   "description": "Installs the Offing CLI, which finds deprecated and end-of-life technology in a repository.",
   "documentationURL": "https://github.com/velella-sh/offing/blob/main/docs/INSTALL.md#install-in-a-dev-container",
@@ -8,7 +8,7 @@
   "options": {
     "version": {
       "type": "string",
-      "default": "0.1.4",
+      "default": "0.1.5",
       "description": "Offing version to install from npm."
     },
     "scanOnCreate": {

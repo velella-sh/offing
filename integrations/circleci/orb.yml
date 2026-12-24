@@ -52,7 +52,7 @@ commands:
       version:
         description: Version of the offing npm package to run.
         type: string
-        default: 0.1.4
+        default: 0.1.5
     steps:
       - run:
           name: Offing scan (offing@<< parameters.version >>)
@@ -126,7 +126,7 @@ jobs:
       version:
         description: Version of the offing npm package to run.
         type: string
-        default: 0.1.4
+        default: 0.1.5
     docker:
       - image: << parameters.image >>
     steps:
