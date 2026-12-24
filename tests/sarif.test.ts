@@ -7,7 +7,7 @@ import { test } from "node:test";
 import type { DataInfo, Finding, ScanResult, Severity } from "../src/domain.js";
 import { createBaseline } from "../src/baseline.js";
 import { runGitHubAction } from "../src/github-action/run.js";
-import { renderSarif } from "../src/reporters.js";
+import { renderSarif, renderText } from "../src/reporters.js";
 import { runCli } from "./cli-runner.js";
 
 function finding(ruleId: string, path: string, line: number | undefined, severity: Severity = "high"): Finding {
@@ -217,6 +217,24 @@ test("scan and Action SARIF preserve accepted findings while leaving gates and J
   assert.equal(suppressions(expiredRun)[".nvmrc"], undefined);
   const expiredUpload = JSON.parse(await readFile(action.sarifUploadPath, "utf8")).runs[0];
   assert.deepEqual(suppressions(expiredUpload), { ".nvmrc": undefined });
+});
+
+test("an effort estimate is carried in the result properties and the text report", () => {
+  const base = finding("a.rule", "a.txt", 1, "high");
+  const effort = {
+    lowHours: 1,
+    likelyHours: 2,
+    highHours: 4,
+    affectedFiles: 1,
+    reasons: [{ factor: "codemod" as const, detail: "no codemod" }],
+    methodUrl: "https://velella.sh/offing/EFFORT/",
+  };
+  const properties = (input: Finding) =>
+    JSON.parse(renderSarif(scan([input]))).runs[0].results[0].properties as Record<string, unknown>;
+  assert.deepEqual(properties({ ...base, effort }).offingEffort, effort);
+  assert.equal("offingEffort" in properties(base), false);
+  assert.match(renderText(scan([{ ...base, effort }])), /Effort: 1 to 4 hours, likely 2\n {2}because: no codemod/);
+  assert.doesNotMatch(renderText(scan([base])), /Effort:/);
 });
 
 test("a finding without a line has no region", () => {
