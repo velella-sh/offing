@@ -151,7 +151,7 @@ test("runtime dependencies omit @vscode/tree-sitter-wasm and vendor only the gra
 
 test("the package budget applies both limits and reports the largest additions", () => {
   const files = Array.from({ length: 1_450 }, (_, index) => ({ path: `old-${index}`, size: 1 }));
-  const baseline = { size: 2_000_000, entryCount: files.length, files };
+  const baseline = { size: 2_100_000, entryCount: files.length, files };
   assert.equal(packageBudget(baseline).passed, true);
   assert.equal(packageBudget({ ...baseline, size: baseline.size + 1 }).passed, false);
   const grown = [...files, { path: "new-large-file.js", size: 123 }];
