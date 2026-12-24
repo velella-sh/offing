@@ -47,11 +47,12 @@ function quoted(text: string): string {
   return `\`${text.replace(/[`\r\n\t]+/g, " ").trim()}\``;
 }
 
-function renderBody({ name, version, changes, refusals, warnings }: UpgradePlan): string {
+function renderBody({ name, version, changes, refusals, warnings, note }: UpgradePlan): string {
   const section = (title: string, items: readonly string[]) =>
     items.length === 0 ? [] : ["", `## ${title}`, "", ...items.map((item) => `- ${quoted(item)}`)];
   return [
     `Upgrades ${quoted(name)} to ${quoted(version)}, as requested with \`offing upgrade\`.`,
+    ...(note === undefined ? [] : ["", quoted(note)]),
     ...section("Warning: this target has a lifecycle problem", warnings),
     ...section(
       "Changed files",

@@ -10,6 +10,7 @@ import { versContains } from "@velella/ebb/vers/index";
 import { applyEdits, modify, parse, type ParseError } from "jsonc-parser";
 import semver from "semver";
 
+import { unpickedReason } from "../cooldown.js";
 import { collectLockData } from "../detectors/npm/lockfiles/index.js";
 import { loadPackageRules } from "../detectors/npm/rules.js";
 import type { Finding, ScanResult } from "../domain.js";
@@ -275,7 +276,7 @@ export async function planTransitiveOverrides(
     for (const finding of findings) refuse(finding, `${reason} Path: ${finding.dependencyPath?.join(" > ")}.`);
   };
   const all = packages.flatMap(([, entry]) => entry.findings);
-  const project = await readProject(result.root);
+  const project = (await unpickedReason(result.root, "An override version")) ?? (await readProject(result.root));
   if (typeof project === "string") {
     decline(all, project);
     return [];

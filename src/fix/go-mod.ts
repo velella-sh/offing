@@ -6,6 +6,7 @@ import semver from "semver";
 
 import { parseGoMod } from "../detectors/go/parse-go-mod.js";
 import type { Finding } from "../domain.js";
+import { undatedReason } from "../cooldown.js";
 import type { FilePatch, Refuse } from "./types.js";
 
 const VERSION = /^\d+\.\d+(?:\.\d+)?$/;
@@ -110,6 +111,11 @@ export const goModFixer = defineCodemod({
   async plan(result, refuse) {
     const targets = new Map<string, Targets>();
     collectTargets(targets, result.findings, refuse);
+    const held = await undatedReason(result.root, "A newer Go release");
+    if (held !== undefined) {
+      for (const finding of [...targets.values()].flatMap((entry) => entry.findings)) refuse?.(finding, held);
+      return [];
+    }
     const patches: FilePatch[] = [];
     for (const [path, { normalized, findings }] of targets) {
       const patch = await planFile(result.root, path, normalized, findings, refuse);

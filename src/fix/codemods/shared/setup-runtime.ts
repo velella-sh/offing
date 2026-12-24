@@ -181,7 +181,7 @@ async function scalarEdit(
   if (!literalNode(node)) return "The workflow input is not a single literal runtime version.";
   const current = runtimeInputText(node) ?? "";
   const next = await target(runtime, current);
-  if (!next || next === current) return "No higher supported runtime line is known.";
+  if (!next || next === current) return target.held(runtime) ?? "No higher supported runtime line is known.";
   const [start, end] = node.range;
   const raw = contents.slice(start, end);
   const updated = current.startsWith("v") ? `v${next}` : next;

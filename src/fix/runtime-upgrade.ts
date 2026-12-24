@@ -15,6 +15,7 @@ import { nodejsDriftCollector } from "../drift/nodejs.js";
 import { pythonCollector } from "../drift/python.js";
 import type { RuntimePin } from "../drift/types.js";
 import { loadDataFile } from "../ebb-data.js";
+import { cooldownDays, cooldownReason } from "../cooldown.js";
 import { DEFAULT_MINIMUM_SUPPORT_DAYS } from "../recommend.js";
 import { lineSupported, runtimeSchedule } from "../runtime-lines.js";
 import type { FixPlan, FixRefusal } from "./types.js";
@@ -61,14 +62,18 @@ export async function upgradeTarget(
   runtime: UpgradeRuntime,
   day: string,
   highest: string | undefined,
+  cooldown = 0,
 ): Promise<string | undefined> {
   if (runtime === "go") {
+    // Ebb dates no Go release, so a cooldown leaves no Go line to select.
+    if (cooldown > 0) return undefined;
     const floor = await goFloor(day);
     return floor && highest && compareReleases(highest, floor) > 0 ? highest : floor;
   }
   const lines = (await runtimeSchedule(runtime, day)).lines
     .filter((line) => lineSupported(line, day) && (runtime !== "node" || line.lts))
     .filter((line) => highest === undefined || compareReleases(line.line, highest) >= 0)
+    .filter((line) => cooldownReason(line.line, line.start, day, cooldown) === undefined)
     .sort((a, b) => compareReleases(a.line, b.line));
   const horizon = addDays(day, DEFAULT_MINIMUM_SUPPORT_DAYS);
   return (lines.find((line) => (line.end ?? "") >= horizon) ?? lines[0])?.line;
@@ -201,6 +206,27 @@ function rewriteFile(
   return lines.filter((_, index) => !removed.has(index)).join("\n");
 }
 
+/** Why the cooldown allows `target`, and which newer lines it held back. */
+async function cooldownStory(
+  runtime: UpgradeRuntime,
+  day: string,
+  highest: string | undefined,
+  target: string | undefined,
+  cooldown: number,
+): Promise<string> {
+  if (runtime === "go") return `Ebb records no release date for Go releases (cooldown: ${cooldown} days).`;
+  const { lines } = await runtimeSchedule(runtime, day);
+  const chosen = lines.find((line) => line.line === target);
+  const held = lines
+    .filter((line) => lineSupported(line, day) && (runtime !== "node" || line.lts))
+    .filter((line) => compareReleases(line.line, target ?? highest ?? "0") > 0 || (!target && line.line === highest))
+    .flatMap((line) => cooldownReason(`${NAMES[runtime]} ${line.line}`, line.start, day, cooldown) ?? []);
+  const passed = chosen
+    ? [`${NAMES[runtime]} ${chosen.line} was released on ${chosen.start}, so it passes the ${cooldown}-day cooldown.`]
+    : [];
+  return [...passed, ...held].join(" ");
+}
+
 /** Plans the one change set that moves `runtime` to one line everywhere the repository states it. */
 export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, day: string): Promise<RuntimeUpgrade> {
   const pins = await COLLECTORS[runtime].collect(root);
@@ -209,11 +235,14 @@ export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, 
     .flatMap((pin) => (pin.release === undefined ? [] : [pin.release]))
     .sort(compareReleases)
     .at(-1);
-  const target = await upgradeTarget(runtime, day, highest);
+  const cooldown = await cooldownDays(root);
+  const target = await upgradeTarget(runtime, day, highest, cooldown);
   const name = NAMES[runtime];
+  const why = cooldown === 0 ? "" : ` ${await cooldownStory(runtime, day, highest, target, cooldown)}`;
   if (target === undefined) {
     const floor = highest === undefined ? "" : ` at or above ${highest}`;
-    return { runtime, note: `No supported ${name} line${floor} is known on ${day}.`, patches: [], refusals: [] };
+    const none = `No supported ${name} line${floor} ${cooldown === 0 ? "is known" : "can be selected"} on ${day}.`;
+    return { runtime, note: none + why, patches: [], refusals: [] };
   }
   const note =
     runtime === "node"
@@ -233,7 +262,7 @@ export async function planRuntimeUpgrade(root: string, runtime: UpgradeRuntime, 
   };
   const moved = await moveRuntimePins(root, pins, target, refuse);
   const patches = moved.map(({ path, before, after }) => ({ fixer: FIXER, path, diff: fileDiff(path, before, after) }));
-  return { runtime, target, note, patches, refusals };
+  return { runtime, target, note: note + why, patches, refusals };
 }
 
 /** Moves the pins one collector read to `target`, and returns each changed file. Writes nothing. */

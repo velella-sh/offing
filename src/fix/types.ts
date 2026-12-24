@@ -40,4 +40,6 @@ export interface FixerPatch extends FilePatch {
 export interface FixPlan {
   patches: FixerPatch[];
   refusals: FixRefusal[];
+  /** Why these versions were selected, for the pull request; set when a cooldown applies. */
+  note?: string;
 }

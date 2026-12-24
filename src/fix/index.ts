@@ -1,3 +1,4 @@
+import { cooldownDays, cooldownNote } from "../cooldown.js";
 import type { ScanResult } from "../domain.js";
 import { composePatches, labelPatch } from "./codemods/shared/edits.js";
 import { fixers } from "./registry.generated.js";
@@ -36,7 +37,9 @@ export async function planFixReport(result: ScanResult, available: Fixer[] = fix
       a.fixer.localeCompare(b.fixer) ||
       a.reason.localeCompare(b.reason),
   );
-  return { patches: composePatches(patches), refusals };
+  const days = await cooldownDays(result.root);
+  const day = result.asOf ?? result.scannedAt.slice(0, 10);
+  return { patches: composePatches(patches), refusals, ...(days === 0 ? {} : { note: cooldownNote(days, day) }) };
 }
 
 /** Plans every fixer over a scan and returns the patches ordered by file, then fixer. */

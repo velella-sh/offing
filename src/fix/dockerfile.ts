@@ -6,6 +6,7 @@ import { applyEdits, patchFor } from "./codemods/shared/edits.js";
 import { loadDataFile } from "../ebb-data.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
+import { undatedReason } from "../cooldown.js";
 import type { Finding } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { baseImageOf, codenamesOf, nextCodename } from "@velella/ebb/image-variants";
@@ -259,6 +260,11 @@ export const dockerfileBaseImageFixer = defineCodemod({
   ],
   async plan(result, refuse) {
     const targets = await dockerfileTargets(result.findings, refuse);
+    const held = await undatedReason(result.root, "A newer image tag");
+    if (held !== undefined) {
+      for (const finding of [...targets.values()].flatMap((entry) => entry.findings)) refuse?.(finding, held);
+      return [];
+    }
     const patches: FilePatch[] = [];
     for (const [path, target] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
       const patch = await planFile(result.root, path, target, refuse);

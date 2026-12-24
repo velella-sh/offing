@@ -5,6 +5,7 @@ import { isAbsolute, relative, resolve } from "node:path";
 import { patchFor } from "./codemods/shared/edits.js";
 import type { Edit } from "./codemods/shared/edits.js";
 import { isSetupRuntimeFinding, setupRuntimePlanner } from "./codemods/shared/setup-runtime.js";
+import { undatedReason } from "../cooldown.js";
 import type { Finding, ScanResult } from "../domain.js";
 import type { FilePatch, Refuse } from "./types.js";
 
@@ -25,7 +26,7 @@ interface Targets {
   runtimes: Finding[];
 }
 
-function collectTargets(result: ScanResult, refuse: Refuse | undefined): Map<string, Targets> {
+function collectTargets(result: ScanResult, refuse: Refuse | undefined, held?: string): Map<string, Targets> {
   const targets = new Map<string, Targets>();
   for (const finding of result.findings) {
     const path = finding.location.path;
@@ -39,6 +40,10 @@ function collectTargets(result: ScanResult, refuse: Refuse | undefined): Map<str
     if (!isActionRule(finding.ruleId)) continue;
     if (finding.location.line === undefined) {
       refuse?.(finding, "The finding names no line to rewrite.");
+      continue;
+    }
+    if (held !== undefined) {
+      refuse?.(finding, held);
       continue;
     }
     const edit = actionEdit(finding);
@@ -59,7 +64,7 @@ export const githubActionsUsesFixer = defineCodemod({
   id: "github-actions-uses",
   rules: ["github-actions.*", "nodejs.runtime.*", "python.runtime.*"],
   async plan(result, refuse) {
-    const targets = collectTargets(result, refuse);
+    const targets = collectTargets(result, refuse, await undatedReason(result.root, "A newer action release"));
     const planRuntime = setupRuntimePlanner(result);
 
     const patches: FilePatch[] = [];

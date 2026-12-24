@@ -13,6 +13,8 @@ import { parseImageReference } from "../detectors/container/parse-image.js";
 import { collectLockData } from "../detectors/npm/lockfiles/index.js";
 import { collectAlignments } from "../drift/command.js";
 import { analyzeDrift, driftCollectors, type DriftCollector } from "../drift/index.js";
+import { releaseMetadata } from "@velella/ebb/release-metadata";
+import { cooldownDays, cooldownReason, lineReleaseDate } from "../cooldown.js";
 import { keepVariant, published } from "../fix/dockerfile.js";
 import { isUpgradeRuntime, moveRuntimePins } from "../fix/runtime-upgrade.js";
 import {
@@ -40,6 +42,8 @@ export interface UpgradePlan {
   refusals: string[];
   /** Why the target version is a poor choice. A warning never stops the upgrade. */
   warnings: string[];
+  /** Why the target passes the cooldown; absent when none is configured. */
+  note?: string;
 }
 
 interface Planned {
@@ -305,16 +309,36 @@ async function lifecycleWarnings(purl: string, version: string, today: string): 
     .map(({ title }) => title);
 }
 
+/** When Ebb dates the target: a runtime release line, or a version of a declared npm package it covers. */
+async function targetReleaseDate(root: string, name: string, version: string, today: string) {
+  const [, kind, bare = ""] = /^(?:(npm|image):)?(.*)$/i.exec(name) ?? [];
+  const runtime = RUNTIME_ALIASES[bare.toLowerCase()] ?? bare.toLowerCase();
+  if (kind === undefined && driftCollectors.some((collector) => collector.runtime === runtime))
+    return lineReleaseDate(runtime, version, today);
+  const manifest = await readManifest(root);
+  if (kind?.toLowerCase() === "image" || manifest === undefined || declaredSections(manifest, bare).length === 0)
+    return undefined;
+  const release = releaseMetadata(`pkg:npm/${bare.replace(/^@/, "%40")}`, version.replace(/^v/i, ""), { asOf: today });
+  return release.status === "known" ? release.releasedAt : undefined;
+}
+
 export async function planUpgrade(
   root: string,
   name: string,
   version: string,
   run: PackageManagerRun = runPackageManager,
+  today: string = new Date().toISOString().slice(0, 10),
 ): Promise<UpgradePlan> {
   if (!UPGRADE_NAME.test(name) || name.includes("..")) invalid("That is not a runtime, image or package name.");
   if (!UPGRADE_VERSION.test(version)) invalid("That is not a version such as 22, 3.13 or 5.0.0.");
+  // Decided before planning, so a held target never reaches a package manager or the network.
+  const days = await cooldownDays(root);
+  const released = days === 0 ? undefined : await targetReleaseDate(root, name, version, today);
+  const held = cooldownReason(`${name} ${version}`, released, today, days);
+  if (held !== undefined) return { name, version, changes: [], refusals: [held], warnings: [] };
   const { purl, changes, refusals, warnings: moved = [] } = await planTarget(root, name, version, run);
-  const warnings = [...moved, ...(await lifecycleWarnings(purl, version, new Date().toISOString().slice(0, 10)))];
+  const warnings = [...moved, ...(await lifecycleWarnings(purl, version, today))];
   changes.sort((a, b) => a.path.localeCompare(b.path));
-  return { name, version, changes, refusals, warnings };
+  const why = `${name} ${version} was released on ${released}, so it passes the ${days}-day cooldown.`;
+  return { name, version, changes, refusals, warnings, ...(days === 0 ? {} : { note: why }) };
 }

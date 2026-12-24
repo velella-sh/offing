@@ -3,6 +3,7 @@ import type { ContainerTestResult } from "../test-runners/consumer.js";
 import process from "node:process";
 
 import { loadConfig } from "../config.js";
+import { cooldownDays, cooldownReason, lineReleaseDate } from "../cooldown.js";
 import { builtInDetectors } from "../detectors/index.js";
 import type { ScanResult } from "../domain.js";
 import { scanRepository } from "../engine/index.js";
@@ -40,6 +41,15 @@ function selectWave(plan: Plan, options: PlanOptions): Selection {
   return { wave: wave?.index ?? null, findingIds: wave?.itemIds ?? [], ...target };
 }
 
+/** A requested target the cooldown holds back stops the run before anything is selected. */
+async function requireCooledDown(root: string, { runtime, version }: UpgradeTarget, scan: ScanResult) {
+  const days = await cooldownDays(root);
+  if (days === 0) return;
+  const day = scan.asOf ?? scan.scannedAt.slice(0, 10);
+  const reason = cooldownReason(`${runtime}@${version}`, await lineReleaseDate(runtime, version, day), day, days);
+  if (reason !== undefined) throw new OffingError("invalid-argument", reason);
+}
+
 /** The detectors with a finding in the wave, sorted. */
 export async function waveEcosystems(root: string, index: number): Promise<string[]> {
   const scan = await scanRepository(root, builtInDetectors, { noCache: true });
@@ -49,6 +59,7 @@ export async function waveEcosystems(root: string, index: number): Promise<strin
 
 export async function planAutopilot(root: string, run: AutopilotRun, options: PlanOptions) {
   const scan = await scanRepository(root, builtInDetectors, { noCache: true });
+  if (options.target !== undefined) await requireCooledDown(root, options.target, scan);
   advanceRun(run, "plan");
   const plan = buildPlan(scan);
   const wave = selectWave(plan, options);
