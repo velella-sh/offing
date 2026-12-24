@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/merge-confidence.v1.schema.json",
+  "title": "Offing merge confidence v1",
+  "description": "Age and adoption of a fix pull request's target versions, and the success rate of its migrations in public receipts.",
+  "type": "object",
+  "required": ["schemaVersion", "asOf", "versions", "migrations", "receiptIndex"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "offing.merge-confidence.v1" },
+    "asOf": { "type": "string", "format": "date" },
+    "versions": { "type": "array", "items": { "$ref": "#/$defs/version" } },
+    "migrations": { "type": "array", "items": { "$ref": "#/$defs/migration" } },
+    "receiptIndex": { "type": "string", "pattern": "^https://" }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["url", "accessedAt"],
+      "properties": { "url": { "type": "string", "pattern": "^https://" }, "accessedAt": { "type": "string" } }
+    },
+    "version": {
+      "type": "object",
+      "required": ["purl", "version", "record", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "purl": { "type": "string", "pattern": "^pkg:(npm|pypi)/" },
+        "version": { "type": "string", "minLength": 1 },
+        "record": { "type": "string", "pattern": "^https://" },
+        "status": { "enum": ["known", "unknown"] },
+        "releasedAt": { "type": "string", "format": "date" },
+        "ageDays": { "type": ["integer", "null"], "minimum": 0 },
+        "source": { "$ref": "#/$defs/source" },
+        "usage": {
+          "type": "object",
+          "required": ["metric", "scope", "value", "period", "observedAt", "source"],
+          "properties": {
+            "metric": { "const": "downloads" },
+            "scope": { "enum": ["package", "version"] },
+            "value": { "type": "integer", "minimum": 0 },
+            "period": {
+              "type": "object",
+              "required": ["start", "end"],
+              "properties": { "start": { "type": "string" }, "end": { "type": "string" } }
+            },
+            "observedAt": { "type": "string" },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "required": ["rule", "passed", "total", "minimum", "status", "rate", "receipts"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": { "type": "string", "minLength": 1 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "minimum": { "const": 5 },
+        "status": { "enum": ["measured", "not-enough-data"] },
+        "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "receipts": { "type": "array", "items": { "type": "string", "pattern": "^https://" } }
+      }
+    }
+  }
+}

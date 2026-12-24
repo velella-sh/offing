@@ -249,6 +249,12 @@ for the contract and its relationship to the static doctor plan.
 
 ::schema-table{data="publicSchemas/verify-result" label="Verification result fields"}
 
+### Merge confidence
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/merge-confidence.v1.schema.json)
+
+:::schema-table{data="publicSchemas/merge-confidence" label="Merge confidence fields"}
+
 ### Migration proof
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/proof.v1.schema.json) ·

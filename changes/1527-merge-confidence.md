@@ -1,0 +1,1 @@
+- Fix pull requests now show merge-confidence signals: the age and downloads of each npm or PyPI target version, and the success rate of each migration in public receipts, each with its source or "not enough data".

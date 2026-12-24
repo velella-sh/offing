@@ -1,6 +1,12 @@
 import type { Finding } from "./domain.js";
 import type { FixerPatch, FixRefusal } from "./fix/index.js";
 import { ATTRIBUTION_LINE } from "./github-action/render.js";
+import {
+  MERGE_CONFIDENCE_ARTIFACT,
+  MERGE_CONFIDENCE_MARKER,
+  renderMergeConfidence,
+  type MergeConfidence,
+} from "./merge-confidence.js";
 import type { Receipt } from "./receipt.js";
 import { renderReceiptMarkdown } from "./receipt-markdown.js";
 import {
@@ -21,6 +27,7 @@ interface FixPullRequestBody {
   refusals: readonly FixRefusal[];
   receipt: Receipt;
   verification: VerifyResult;
+  confidence?: MergeConfidence;
   attribution: boolean;
   artifactUrl?: string;
   /** Why the change set was chosen, such as the line a runtime upgrade moves to. */
@@ -94,8 +101,9 @@ function refusalRows(refusals: readonly FixRefusal[]): string[] {
   });
 }
 
-function artifactLine(artifactUrl: string | undefined): string {
-  const files = [VERIFY_RESULT_ARTIFACT, FIX_PR_PATCH, FIX_PR_PLAN];
+function artifactLine({ artifactUrl, confidence }: FixPullRequestBody): string {
+  const signals = confidence ? [MERGE_CONFIDENCE_ARTIFACT] : [];
+  const files = [VERIFY_RESULT_ARTIFACT, ...signals, FIX_PR_PATCH, FIX_PR_PLAN];
   const labels = files.map((name) => (artifactUrl ? `[${code(name)}](${artifactUrl})` : code(name)));
   return `Workflow artifact ` + code("offing-fix-pr") + ` contains ${labels.join(", ")}.`;
 }
@@ -106,7 +114,8 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
   const heading = `## Offing lifecycle fixes\n\nThis pull request applies **${count}** deterministic lifecycle fix${count === 1 ? "" : "es"} found by Offing.`;
   const fixes = patchRows(input.patches);
   const refusals = refusalRows(input.refusals);
-  const artifact = artifactLine(input.artifactUrl);
+  const artifact = artifactLine(input);
+  const confidence = input.confidence ? renderMergeConfidence(input.confidence) : "";
   const warnings = input.patches.flatMap((patch) => patch.warnings ?? []).map((warning) => `- ${cell(warning)}`);
   const attribution = input.attribution ? ATTRIBUTION_LINE : "";
   const receipt = renderReceiptMarkdown(input.receipt).trimEnd();
@@ -121,6 +130,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
     details("Warnings", warnings, 40).join("\n"),
     details("Changes by fixer", fixes, 40).join("\n"),
     details("Refusals", refusals, 40).join("\n"),
+    confidence,
     receipt,
     verification,
     artifact,
@@ -136,6 +146,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
       input.note ?? "",
       fixRows(input, 0).join("\n"),
       details("Warnings", warnings, 40).join("\n"),
+      input.confidence ? `${MERGE_CONFIDENCE_MARKER}\nArtifact: ${code(MERGE_CONFIDENCE_ARTIFACT)}` : "",
       `<!-- offing-receipt -->\n## Offing receipt\n\nResolved ${resolved}, remaining ${remaining}, introduced ${introduced}.`,
       `The workflow artifact includes the patch. The plan lists all ${refusals.length} refusal(s).`,
       renderVerifyResultArtifactBlock().trimEnd(),
