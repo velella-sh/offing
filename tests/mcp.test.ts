@@ -134,6 +134,13 @@ test("local MCP server exposes the complete scan-to-verification workflow", asyn
     });
     assert.equal((context.structuredContent as { schemaVersion: string }).schemaVersion, "offing.context.v1");
 
+    // One ordinary finding must not push the verify result over the answer size limit.
+    const unchanged = await client.request("tools/call", {
+      name: "verify_migration",
+      arguments: { finding_id: findingId, repository_path: root },
+    });
+    assert.ok((unchanged.structuredContent as { verifyResult?: unknown }).verifyResult, "verifyResult is returned");
+
     await writeFile(workflow, "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v7\n");
     const verification = await client.request("tools/call", {
       name: "verify_migration",

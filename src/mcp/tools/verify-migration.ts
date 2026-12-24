@@ -25,6 +25,16 @@ export function registerVerifyMigration(server: McpServer, tools: OffingAgentToo
         const summary = renderReceiptMarkdown(result.receipt);
         const compact = { ...result, receipt_markdown: `${summary}\n${renderVerifyResultArtifactBlock()}` };
         if (fits(compact)) return success(compact);
+        // Guidance the session already got from explain_deprecation and create_migration_context goes before evidence.
+        const slim = {
+          ...compact,
+          remainingFindings: result.remainingFindings.map((finding) => ({
+            ...finding,
+            effort: undefined,
+            migration: undefined,
+          })),
+        };
+        if (fits(slim)) return success(slim);
         delete compact.verifyResult;
         return success({ ...compact, receipt_markdown: summary, verifyResultUnavailable: "tool-size-limit" });
       } catch (error) {
