@@ -9,3 +9,11 @@
 *.zip binary
 *.woff2 binary
 tests/fixtures/sigstore/* -text
+# Keep GitHub's language bar to TypeScript; the other files are fixtures, vendored code and tooling.
+*.js linguist-detectable=false
+*.mjs linguist-detectable=false
+*.cjs linguist-detectable=false
+*.py linguist-detectable=false
+*.sh linguist-detectable=false
+*.css linguist-detectable=false
+Dockerfile* linguist-detectable=false
