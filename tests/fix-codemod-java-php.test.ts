@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
+import { fixtureFiles } from "../src/fix/kit/fixture.js";
 import { applyPatches, cleanup, plan } from "./codemod-helpers.js";
 
 after(cleanup);
@@ -68,4 +69,17 @@ test("javax-jakarta keeps the annotation artifact that generated gRPC code needs
   const { patches, refusals } = await plan({ "build.gradle": build }, "javax-jakarta");
   assert.deepEqual(patches, []);
   assert.match(refusals[0]?.reason ?? "", /generated gRPC code/);
+});
+
+// Conformance plans in a guarded child that coverage does not see, so the same trees are planned here too.
+test("the Java and PHP fixtures plan in process", async () => {
+  for (const [id, name] of [
+    ["javax-jakarta", "spring-boot-3"],
+    ["php-8", "removals"],
+  ] as const) {
+    const before = await fixtureFiles(join("tests/fixtures/codemods", id, name, "before"), true);
+    const files = Object.fromEntries([...before].map(([path, bytes]) => [path, bytes.toString("utf8")]));
+    const { patches } = await plan(files, id);
+    assert.ok(patches.length > 0, id);
+  }
 });
