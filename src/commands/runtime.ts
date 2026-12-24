@@ -76,7 +76,7 @@ export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
 export { bindContext, createCommandContext, fail } from "./internal/failure.js";
 
-const valueOptions = new Set([
+export const valueOptions: ReadonlySet<string> = new Set([
   "--baseline",
   "--sbom",
   "--image",

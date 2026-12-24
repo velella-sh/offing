@@ -1,0 +1,1 @@
+- Refuse a mistyped or unknown option with a usage error (exit 2) in `scan`, `baseline`, `explain`, `context`, `report-issue`, `forecast`, `countdown`, `check`, `receipt`, `rollup`, `diff`, `doctor`, `data`, `capabilities`, `renovate-preset` and `dependabot-config`, instead of ignoring it and reporting different results than you asked for.

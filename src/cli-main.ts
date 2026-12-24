@@ -3,6 +3,7 @@ import process from "node:process";
 
 import { cliOptionArgs } from "./cli-args.js";
 import { commands } from "./commands/index.generated.js";
+import { unknownFlag } from "./commands/internal/unknown-flags.js";
 import { bindContext, createCommandContext, fail } from "./commands/runtime.js";
 import { isCompletionShell, renderCompletions, renderHelp } from "./completions.js";
 import { unexpectedFailure } from "./errors.js";
@@ -46,6 +47,8 @@ export async function main(input: readonly string[]): Promise<number> {
   if (name === undefined || name === "--as-of" || name === "--json") return runOnboarding(args, ctx);
   const command = commands.find((candidate) => candidate.name === name);
   if (!command) return ctx.fail("usage", t("Unknown command: {name}", { name }), `\n${help}`, "unknown-command");
+  const unknown = unknownFlag(name, args.slice(1), commands);
+  if (unknown !== undefined) return ctx.fail("usage", `Unknown option: ${unknown}. Run offing --help.`);
   return command.run([...args.slice(1), ...rawArgs.slice(optionArgs.length)], ctx);
 }
 
