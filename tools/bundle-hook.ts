@@ -1,7 +1,7 @@
 // Joins the edit hook into one file: a host starts a new process per edit, and resolving and linking hundreds of
 // separate modules cost more than the scan itself. Ebb stays external because it finds its data next to its own files.
 import { readFile } from "node:fs/promises";
-import { join, relative, resolve } from "node:path";
+import { relative, resolve } from "node:path";
 
 import { build, type Plugin } from "esbuild";
 
@@ -27,7 +27,8 @@ const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.i
 // The bundle copies these two packages, so it carries their license notices.
 const notices = await Promise.all(
   ["yaml", "smol-toml"].map(async (name) => {
-    const license = await readFile(join("node_modules", name, "LICENSE"), "utf8");
+    // Resolved from this module, not the working directory: Stryker builds its sandbox before linking node_modules.
+    const license = await readFile(new URL("../LICENSE", import.meta.resolve(name)), "utf8");
     return name + "\n" + license;
   }),
 );
