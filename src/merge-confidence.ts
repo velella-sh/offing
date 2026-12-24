@@ -134,7 +134,7 @@ function countable({ url, result }: PublicReceipt): boolean {
   );
 }
 
-function migrationSignal(rule: string, receipts: readonly PublicReceipt[]): MigrationSignal {
+export function migrationSignal(rule: string, receipts: readonly PublicReceipt[]): MigrationSignal {
   const attempted = new Map<string, PublicReceipt>();
   for (const receipt of receipts.filter(countable)) {
     const { before, after, resolved, remaining } = receipt.result;

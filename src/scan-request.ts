@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { evaluateBaseline, expiredSuppressionsFail, readBaseline } from "./baseline.js";
 import type { ExpiredPolicy } from "./baseline.js";
 import type { Finding, ScanResult } from "./domain.js";
+import { withEffort } from "./effort.js";
 import type { ScanOptions } from "./engine/index.js";
 import { supportWarning } from "./policy.js";
 import { scanSbomFile } from "./sbom-scan.js";
@@ -41,7 +42,7 @@ export interface ScanRequestOutcome {
 export async function runScanRequest(request: ScanRequest): Promise<ScanRequestOutcome> {
   let result = await scanRequestInput(request);
   const today = request.today ?? new Date().toISOString().slice(0, 10);
-  result = supportWarning(result, request.minSupportDays, today);
+  result = withEffort(supportWarning(result, request.minSupportDays, today));
   if (!request.baselinePath) return { result, expiredFailure: false, suppressed: [] };
   const evaluated = evaluateBaseline(result, await readBaseline(resolve(request.root, request.baselinePath)), {
     today,

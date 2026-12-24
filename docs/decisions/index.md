@@ -142,3 +142,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0120](0120-merge-confidence-signals.md) | Merge confidence signals on fix pull requests | Age and adoption from Ebb, success rate from reviewed public receipts, no rate below 5. |
 | [0121](0121-pull-request-limits.md) | Limit when and how many pull requests open | An optional `pullRequests` block; limits stop opening, never refreshing; ecosystem means detector. |
 | [0122](0122-cooldown.md) | Wait before selecting a new release | `cooldown` days in `.offing.json`; a target without an Ebb release date is not selected. |
+| [0123](0123-effort-estimate.md) | Estimate the effort of each finding as an hour range | Additive `effort` with low, likely and high hours and reasons in JSON, SARIF, plan and MCP. |

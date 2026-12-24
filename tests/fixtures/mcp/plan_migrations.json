@@ -26,6 +26,31 @@
           ".github/workflows/ci.yml"
         ],
         "branch": "offing/nodejs.runtime.eol-20-nodejs.r",
+        "effort": {
+          "lowHours": 0.5,
+          "likelyHours": 1,
+          "highHours": 2.5,
+          "affectedFiles": 1,
+          "reasons": [
+            {
+              "factor": "affected-files",
+              "detail": "1 affected file"
+            },
+            {
+              "factor": "breaking-apis",
+              "detail": "0 breaking APIs at 0 call sites"
+            },
+            {
+              "factor": "codemod",
+              "detail": "a codemod covers this rule and may still refuse a site"
+            },
+            {
+              "factor": "receipts",
+              "detail": "0 published receipts for this rule; 5 are needed"
+            }
+          ],
+          "methodUrl": "https://velella.sh/offing/EFFORT/"
+        },
         "wave": 0
       },
       {
@@ -38,6 +63,31 @@
           "src/index.js"
         ],
         "branch": "offing/npm.package.request.deprecated-npm.pack",
+        "effort": {
+          "lowHours": 1.5,
+          "likelyHours": 3,
+          "highHours": 5.5,
+          "affectedFiles": 2,
+          "reasons": [
+            {
+              "factor": "affected-files",
+              "detail": "2 affected files"
+            },
+            {
+              "factor": "breaking-apis",
+              "detail": "1 breaking API at 1 call site"
+            },
+            {
+              "factor": "codemod",
+              "detail": "no codemod"
+            },
+            {
+              "factor": "receipts",
+              "detail": "0 published receipts for this rule; 5 are needed"
+            }
+          ],
+          "methodUrl": "https://velella.sh/offing/EFFORT/"
+        },
         "wave": 0
       }
     ],

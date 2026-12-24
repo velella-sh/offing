@@ -84,6 +84,31 @@
     "detector": "npm",
     "advisoryIds": [
       "GHSA-p8p7-x288-28g6"
-    ]
+    ],
+    "effort": {
+      "lowHours": 1.5,
+      "likelyHours": 3,
+      "highHours": 5.5,
+      "affectedFiles": 2,
+      "reasons": [
+        {
+          "factor": "affected-files",
+          "detail": "2 affected files"
+        },
+        {
+          "factor": "breaking-apis",
+          "detail": "1 breaking API at 1 call site"
+        },
+        {
+          "factor": "codemod",
+          "detail": "no codemod"
+        },
+        {
+          "factor": "receipts",
+          "detail": "0 published receipts for this rule; 5 are needed"
+        }
+      ],
+      "methodUrl": "https://velella.sh/offing/EFFORT/"
+    }
   }
 }

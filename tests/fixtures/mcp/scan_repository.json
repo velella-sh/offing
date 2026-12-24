@@ -67,7 +67,32 @@
           }
         ],
         "detector": "github-actions",
-        "confidence": "exact"
+        "confidence": "exact",
+        "effort": {
+          "lowHours": 0.5,
+          "likelyHours": 1,
+          "highHours": 2.5,
+          "affectedFiles": 1,
+          "reasons": [
+            {
+              "factor": "affected-files",
+              "detail": "1 affected file"
+            },
+            {
+              "factor": "breaking-apis",
+              "detail": "0 breaking APIs at 0 call sites"
+            },
+            {
+              "factor": "codemod",
+              "detail": "a codemod covers this rule and may still refuse a site"
+            },
+            {
+              "factor": "receipts",
+              "detail": "0 published receipts for this rule; 5 are needed"
+            }
+          ],
+          "methodUrl": "https://velella.sh/offing/EFFORT/"
+        }
       }
     ],
     "unclassified": {
@@ -126,6 +151,11 @@
           "total": 2
         },
         {
+          "path": "findings[].effort.reasons",
+          "shown": 4,
+          "total": 8
+        },
+        {
           "path": "findings[].usages",
           "shown": 0,
           "total": 1
@@ -136,7 +166,7 @@
           "total": 1
         }
       ],
-      "estimatedTokens": 1404
+      "estimatedTokens": 1675
     }
   }
 }

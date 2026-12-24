@@ -369,6 +369,58 @@
               }
             }
           },
+          "effort": {
+            "type": "object",
+            "description": "Estimated work to clear the finding, as an hour range with reasons. The method is in docs/EFFORT.md.",
+            "required": [
+              "lowHours",
+              "likelyHours",
+              "highHours",
+              "affectedFiles",
+              "reasons", "methodUrl"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "lowHours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "likelyHours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "highHours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "affectedFiles": { "type": "integer", "minimum": 0 },
+              "methodUrl": { "type": "string" },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "factor",
+                    "detail"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "factor": {
+                      "enum": [
+                        "affected-files",
+                        "breaking-apis",
+                        "codemod",
+                        "receipts"
+                      ]
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "impact": {
             "type": "object",
             "required": [

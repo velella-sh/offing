@@ -73,6 +73,7 @@ interface Tracked {
 export const renameCodemodsFixer = defineCodemod({
   id: "codemods",
   rules: ["npm.package.*", "python.package.*"],
+  automates: [...compatibleRules, ...pythonImportRules],
   async plan(result, refuse) {
     if (result.findings.length === 0) return [];
     const npm = result.findings.some(({ ruleId }) => ruleId.startsWith("npm.package."));

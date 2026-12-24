@@ -1,3 +1,4 @@
+import { estimateEffort } from "./effort.js";
 import { severityValues, type ScanResult, type Severity } from "./domain.js";
 import type { Plan, PlanItem, PlanSummary, Wave } from "./plan.js";
 import { touchSet } from "./plan-touch-set.js";
@@ -48,6 +49,7 @@ export function buildPlan(scan: ScanResult, options?: BuildPlanOptions): Plan {
     severity: finding.severity,
     touches: touchSet(finding, context),
     branch: branchForFinding(finding.ruleId, finding.id),
+    effort: finding.effort ?? estimateEffort(finding, files),
   }));
 
   // Stable item order regardless of how the scan listed findings.

@@ -29,6 +29,8 @@ export type Refuse = (finding: Finding, reason: string) => void;
 export interface Fixer {
   id: string;
   plan(result: ScanResult, refuse?: Refuse): Promise<FilePatch[]>;
+  /** Whether the finding's rule is one this fixer declares. It may still refuse the finding. */
+  covers?(finding: Finding): boolean;
 }
 
 /** A patch together with the fixer that produced it. */

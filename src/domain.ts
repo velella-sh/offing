@@ -85,6 +85,24 @@ export interface DeprecationRule {
   migration?: MigrationGuidance;
 }
 
+/** One input of an effort estimate, with a link to how it is weighed. */
+export interface EffortReason {
+  factor: "affected-files" | "breaking-apis" | "codemod" | "receipts";
+  detail: string;
+}
+
+/** The estimated work to clear one finding: an hour range, how many files it edits, and why. */
+export interface Effort {
+  lowHours: number;
+  likelyHours: number;
+  highHours: number;
+  /** How many files the change is expected to edit; a plan item lists them in `touches`. */
+  affectedFiles: number;
+  reasons: EffortReason[];
+  /** The public method page that says how each reason is weighed. */
+  methodUrl: string;
+}
+
 /** One confirmed lifecycle risk in the scanned repository, with its evidence and location. */
 export interface Finding {
   id: string;
@@ -109,6 +127,7 @@ export interface Finding {
   usages?: SourceUsage[];
   impact?: MigrationImpact;
   migration?: MigrationGuidance;
+  effort?: Effort;
 }
 
 /** The `--only`/`--exclude` selectors that were applied to a scan. Present only when one was given. */

@@ -1,4 +1,4 @@
-import type { Severity } from "./domain.js";
+import type { Effort, Severity } from "./domain.js";
 
 /** One migration task in a plan. */
 export interface PlanItem {
@@ -12,6 +12,7 @@ export interface PlanItem {
   branch: string;
   /** Zero-based index of the wave that contains this item. */
   wave: number;
+  effort?: Effort;
 }
 
 /** Items that can run at the same time because no two of them touch the same file. */

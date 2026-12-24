@@ -1,0 +1,1 @@
+- Estimate the hours to clear each finding, as a low, likely and high range with reasons, in `scan`, `plan`, JSON, SARIF and MCP. (#1561)

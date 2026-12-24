@@ -1,3 +1,4 @@
+import { effortLines } from "./effort.js";
 import type { Plan, PlanItem } from "./plan.js";
 
 /** Message when a scan produces no tasks; empty plans still exit zero. */
@@ -5,7 +6,8 @@ export const EMPTY_PLAN_MESSAGE = "No migration tasks. The scan found nothing to
 
 function renderItem(item: PlanItem): string[] {
   const files = item.touches.join(", ");
-  return [`  ${item.severity.toUpperCase()}  ${item.title}`, `    ${files}`];
+  const effort = item.effort ? effortLines(item.effort).map((line) => `    ${line}`) : [];
+  return [`  ${item.severity.toUpperCase()}  ${item.title}`, `    ${files}`, ...effort];
 }
 
 /**

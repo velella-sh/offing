@@ -1,3 +1,4 @@
+import { effortLines } from "../effort.js";
 import type { DependencyCheck } from "../check-dependency.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
 import { omissionNote, selectByExposure } from "../exposure.js";
@@ -106,6 +107,7 @@ function findingTextLines(finding: ScanResult["findings"][number]): string[] {
       `Impact: ${finding.impact.level} (${finding.impact.usageCount} usages across ${finding.impact.affectedFiles} files)`,
     );
   }
+  if (finding.effort) lines.push(...effortLines(finding.effort));
   for (const usage of finding.usages ?? []) {
     const usageLine = usage.location.line ? `:${usage.location.line}` : "";
     lines.push(`Usage: ${usage.location.path}${usageLine} — ${usage.kind} ${usage.symbol}`);

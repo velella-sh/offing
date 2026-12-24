@@ -1,3 +1,4 @@
+import { withEffort } from "../../effort.js";
 import { ConfigError, loadConfig, type OffingConfig } from "../../config.js";
 import type { ScanResult } from "../../domain.js";
 import { severityValues } from "../../domain.js";
@@ -123,7 +124,8 @@ export async function multiScanPhase(
   const rules = scanGateRules(state);
   multi.projects = await Promise.all(
     multi.projects.map(async (project) => {
-      const selected = state.selection ? applyScanSelection(project.result, state.selection) : project.result;
+      const estimated = withEffort(project.result);
+      const selected = state.selection ? applyScanSelection(estimated, state.selection) : estimated;
       const config = await loadConfig(project.result.root);
       const result = await applyRepositoryPolicy(
         selected,

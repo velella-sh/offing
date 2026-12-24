@@ -25,6 +25,7 @@ import type { OffingConfig } from "../config.js";
 import { configureActiveData, getActiveData } from "../ebb-data.js";
 import { DataPinError } from "@velella/ebb/data-source";
 import { scanDemo } from "../demo.js";
+import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
@@ -578,7 +579,7 @@ async function scanWithFilters(
   const ignorePatterns = scanIgnorePatterns(state, state.config);
   if (ignorePatterns.length > 0) result = applyIgnore(result, ignorePatterns);
   if (state.selection) result = applyScanSelection(result, state.selection);
-  return { result, asOfValue };
+  return { result: withEffort(result), asOfValue };
 }
 
 async function scanInput(state: Gated): Promise<ScanResult> {

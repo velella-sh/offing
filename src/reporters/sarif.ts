@@ -105,6 +105,7 @@ function sarifResult(finding: Finding, ruleIds: readonly string[], justification
       confidence: finding.confidence,
       "security-severity": SECURITY_SEVERITY[finding.severity],
       offingLifecycle: lifecycleProperties(finding),
+      ...(finding.effort ? { offingEffort: finding.effort } : {}),
     },
   };
 }

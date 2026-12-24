@@ -9,8 +9,8 @@ import { InMemoryTransport } from "@modelcontextprotocol/server";
 
 import { createOffingMcpServer } from "../src/mcp.js";
 import { buildPlan } from "../src/plan-build.js";
+import { runScanRequest } from "../src/scan-request.js";
 import type { Plan } from "../src/plan.js";
-import type { ScanResult } from "../src/domain.js";
 
 interface RpcResponse {
   id: number;
@@ -101,11 +101,8 @@ test("plan_migrations returns buildPlan(scan), valid against its published schem
     assert.equal(plan.summary.items, plan.items.length);
     assert.equal(plan.summary.waves, plan.waves.length);
 
-    const scan = await client.request("tools/call", {
-      name: "scan_repository",
-      arguments: { repository_path: root },
-    });
-    const scanResult = scan.structuredContent as unknown as ScanResult;
+    // Not scan_repository: its answer is cut to the size cap, and the plan covers every finding.
+    const { result: scanResult } = await runScanRequest({ root });
     assert.deepEqual(
       plan,
       buildPlan(scanResult),

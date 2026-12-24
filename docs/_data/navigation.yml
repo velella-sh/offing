@@ -93,6 +93,8 @@ main:
         url: /MIGRATION_PACKETS/
       - title: "Migration plans"
         url: /PLAN/
+      - title: "Effort estimates"
+        url: /EFFORT/
       - title: "Capability manifest"
         url: /CAPABILITIES/
       - title: "Claude plugin"
