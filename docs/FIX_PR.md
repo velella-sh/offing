@@ -48,6 +48,32 @@ Limits:
 - The re-scan does not apply `.offing.json` `ignore` or `baseline`, so suppressed findings count as new and keep auto-merge off.
 - Updating a pull request turns existing auto-merge off first. A commit someone with write access pushes afterwards merges with it until the next run turns it off.
 
+## Limit when and how many pull requests open
+
+Add `pullRequests` to `.offing.json`. Every key is optional; without the block nothing changes.
+
+```json
+{
+  "pullRequests": {
+    "window": { "days": ["mon", "tue"], "start": "09:00", "end": "17:00", "timezone": "Europe/Berlin" },
+    "maxOpen": 3,
+    "groupBy": "ecosystem"
+  }
+}
+```
+
+The fix pull request, the weekly Autopilot and `offing upgrade --pr` (also as an issue comment) read it from the checkout.
+
+- `window`: a pull request is opened only on these `days` and from `start` up to, not including, `end`. The zone is UTC unless `timezone` names an IANA zone. A window cannot cross midnight. Schedule the workflow inside it: a run outside it opens nothing, and nothing queues it for later.
+- `maxOpen`: no pull request is opened while this many of the repository's own `offing/` branches have an open pull request.
+- `groupBy`: `all` (default) keeps one fix pull request. `ecosystem` opens one per detector that has a fix, on `offing/fixes-<detector>`, and closes the combined one. `offing upgrade` moves one target, so it is one ecosystem already.
+
+A limit only stops opening or reopening. An open pull request is still refreshed, and a stale one closed. With several fix pull requests, the `fix-pr-url` and `fix-pr-number` outputs name the first one opened or refreshed, and the artifact holds every plan.
+
+Under `ecosystem`, Autopilot runs the wave once per detector, on `offing/autopilot/<wave>-<detector>`. Each run has its own tests, proof and `budget.run`, so the cost limit applies per ecosystem. A replay recording that edits files of several ecosystems does not fit a split wave; use a live driver.
+
+After switching `groupBy` back to `all`, close the per-ecosystem pull requests yourself.
+
 ## Upgrade a runtime in one pull request
 
 ```bash

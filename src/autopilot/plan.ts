@@ -22,6 +22,8 @@ export interface PlanOptions {
   allowEmptyWave?: boolean;
   finding?: string;
   target?: UpgradeTarget;
+  /** Keeps only the wave's findings of one detector, for `pullRequests.groupBy`. */
+  ecosystem?: string;
 }
 
 function selectWave(plan: Plan, options: PlanOptions): Selection {
@@ -38,11 +40,24 @@ function selectWave(plan: Plan, options: PlanOptions): Selection {
   return { wave: wave?.index ?? null, findingIds: wave?.itemIds ?? [], ...target };
 }
 
+/** The detectors with a finding in the wave, sorted. */
+export async function waveEcosystems(root: string, index: number): Promise<string[]> {
+  const scan = await scanRepository(root, builtInDetectors, { noCache: true });
+  const selected = new Set(selectWave(buildPlan(scan), { wave: index, allowEmptyWave: true }).findingIds);
+  return [...new Set(scan.findings.filter(({ id }) => selected.has(id)).map(({ detector }) => detector))].sort();
+}
+
 export async function planAutopilot(root: string, run: AutopilotRun, options: PlanOptions) {
   const scan = await scanRepository(root, builtInDetectors, { noCache: true });
   advanceRun(run, "plan");
   const plan = buildPlan(scan);
-  const selection = selectWave(plan, options);
+  const wave = selectWave(plan, options);
+  const { ecosystem } = options;
+  const detectorOf = new Map(scan.findings.map(({ id, detector }) => [id, detector]));
+  const selection =
+    ecosystem === undefined
+      ? wave
+      : { ...wave, findingIds: wave.findingIds.filter((id) => detectorOf.get(id) === ecosystem) };
   run.selection = selection;
   const selected = new Set(selection.findingIds);
   return { scan, items: plan.items.filter((item) => selected.has(item.findingId)), selection };

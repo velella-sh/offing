@@ -19,7 +19,7 @@ const stopSchedule =
 /** One bot-owned issue per wave: opened or updated while the wave is not green, closed once it is. */
 export async function recordAutopilotOutcome(
   target: TrackingIssueTarget,
-  wave: number,
+  wave: number | string,
   stopped: string | undefined,
 ): Promise<number | undefined> {
   const marker = `<!-- offing-autopilot-tracking:${wave} -->`;

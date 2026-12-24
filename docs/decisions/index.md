@@ -139,3 +139,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0117](0117-upgrade-on-demand.md) | Upgrade on demand | `offing upgrade` and the opt-in `/offing upgrade` comment move a runtime, image or direct npm package to a named version and open a pull request. |
 | [0118](0118-image-variant-upgrade.md) | Keep the image variant when upgrading base images | Keep the tag suffix, warn on a distribution change, and judge images in Kubernetes manifests. |
 | [0119](0119-safe-auto-merge.md) | Auto-merge only through GitHub, only for verified fix pull requests | Allow list of fixer ids, off by default, gated on a passed receipt and a required check. |
+| [0120](0120-pull-request-limits.md) | Limit when and how many pull requests open | An optional `pullRequests` block; limits stop opening, never refreshing; ecosystem means detector. |

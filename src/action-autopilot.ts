@@ -1,10 +1,14 @@
-import { appendFile } from "node:fs/promises";
+import { appendFile, mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-import { reconcileAutopilotPullRequest } from "./action-fix-pr.js";
+import { githubRequest, reconcileAutopilotPullRequest } from "./action-fix-pr.js";
 import type { AutopilotConfig } from "./autopilot/limits/config.js";
+import { waveEcosystems } from "./autopilot/plan.js";
 import { runReplayLoop } from "./autopilot/replay.js";
 import { startRun, type AutopilotRun } from "./autopilot/state.js";
 import { withAutopilotWorktree } from "./autopilot/worktree.js";
+import { loadConfig } from "./config.js";
 import { git } from "./fix/git.js";
 import { autopilotEvidence, writeAutopilotArtifact } from "./github-action/autopilot-evidence.js";
 import { recordAutopilotOutcome } from "./github-action/autopilot-tracking.js";
@@ -15,10 +19,16 @@ import {
   workflowDriver,
   workflowWave,
 } from "./github-action/autopilot-inputs.js";
+import { openOffingBranches, windowRefusal } from "./pull-request-limits.js";
 
 const actionSecrets = ["OFFING_ACTION_AUTOPILOT_KEY", "INPUT_GITHUB-TOKEN", "GITHUB_TOKEN", "GH_TOKEN"];
 type Location = Awaited<ReturnType<typeof withAutopilotWorktree>>;
-type PublicationTarget = Parameters<typeof reconcileAutopilotPullRequest>[0];
+type PublicationTarget = Parameters<typeof reconcileAutopilotPullRequest>[0] & {
+  /** Every pull request this job published, for the `autopilot-pr-urls` output. */
+  urls: string[];
+  /** Holds the proof directory of each run when the wave is split. */
+  proofs?: string;
+};
 
 async function output(env: NodeJS.ProcessEnv, name: string, value: string) {
   if (env.GITHUB_OUTPUT) await appendFile(env.GITHUB_OUTPUT, `${name}=${value}\n`);
@@ -62,6 +72,7 @@ function publicationTarget(
     repository,
     token,
     wave,
+    urls: [],
     apiUrl: env.GITHUB_API_URL ?? "https://api.github.com",
     ...(env.GITHUB_GRAPHQL_URL ? { graphqlUrl: env.GITHUB_GRAPHQL_URL } : {}),
   };
@@ -80,11 +91,12 @@ async function publishWave(
     (trees) => new Set(trees.trim().split(/\r?\n/u)).size === 2,
   );
   if (!changed) {
-    if (run.state === "done") await reportPublication(env, await reconcileAutopilotPullRequest(target));
+    if (run.state === "done") await reportPublication(env, target, await reconcileAutopilotPullRequest(target));
     return;
   }
   const proof = await evidence.publish(location.tree, location.directory, run);
-  await output(env, "autopilot-artifact-path", await writeAutopilotArtifact(proof.files, env.RUNNER_TEMP));
+  const directory = await writeAutopilotArtifact(proof.files, target.proofs ?? env.RUNNER_TEMP);
+  await output(env, "autopilot-artifact-path", target.proofs ?? directory);
   const draft = run.state !== "done";
   if (draft && env["INPUT_AUTOPILOT-OPEN-RED"] !== "true") {
     await summary(env, "- Red wave skipped. Set autopilot-open-red to true to publish a draft.");
@@ -94,10 +106,8 @@ async function publishWave(
   const verify = `\nVerify from outside: download the run artifact, check out \`${head}\` and run \`offing verify offing-proof.json --repo .\`.\n`;
   const link = url ? `\n[Workflow proof and test logs](${url}#artifacts)\n` : "";
   const details = draft ? `\nStopped — ${run.stopReason ?? "verification incomplete"}.\n` : "";
-  await reportPublication(
-    env,
-    await reconcileAutopilotPullRequest(target, { head, draft, body: proof.body + details + link + verify }),
-  );
+  const proposal = { head, draft, body: proof.body + details + link + verify };
+  await reportPublication(env, target, await reconcileAutopilotPullRequest(target, proposal));
 }
 
 function runUrl(env: NodeJS.ProcessEnv, repository: string): string | undefined {
@@ -114,9 +124,10 @@ async function trackOutcome(
   report: string,
 ) {
   const url = runUrl(env, target.repository);
+  const key = target.ecosystem === undefined ? target.wave : `${target.wave}-${target.ecosystem}`;
   const stopped = run.state === "done" ? undefined : report + (url ? `\n\n[Workflow run](${url})` : "");
   try {
-    const number = await recordAutopilotOutcome(target, target.wave, stopped);
+    const number = await recordAutopilotOutcome(target, key, stopped);
     if (number !== undefined)
       await summary(env, `- Tracking issue — ${stopped === undefined ? "closed" : "recorded"} #${number}`);
   } catch {
@@ -126,10 +137,13 @@ async function trackOutcome(
 
 async function reportPublication(
   env: NodeJS.ProcessEnv,
+  target: Pick<PublicationTarget, "urls">,
   result: Awaited<ReturnType<typeof reconcileAutopilotPullRequest>>,
 ) {
-  await output(env, "autopilot-pr-urls", JSON.stringify(result.url ? [result.url] : []));
-  await summary(env, `- Pull request — ${result.status}${result.number === undefined ? "" : ` #${result.number}`}`);
+  if (result.url) target.urls.push(result.url);
+  await output(env, "autopilot-pr-urls", JSON.stringify(target.urls));
+  const detail = result.number === undefined ? (result.reason ? `: ${result.reason}` : "") : ` #${result.number}`;
+  await summary(env, `- Pull request — ${result.status}${detail}`);
 }
 
 async function publishRun(
@@ -140,7 +154,7 @@ async function publishRun(
   evidence: ReturnType<typeof autopilotEvidence>,
 ) {
   if (!target) return;
-  await output(env, "autopilot-pr-urls", "[]");
+  await output(env, "autopilot-pr-urls", JSON.stringify(target.urls));
   const base = run.checkout?.baseCommit;
   if (base) await publishWave(env, { ...target, base }, run, location, evidence);
 }
@@ -152,6 +166,43 @@ function requireVerifiedRun(run: AutopilotRun, branch: string) {
     );
   if (run.state !== "done") throw new Error(`Offing Autopilot stopped (${run.stopReason ?? "unknown"}).`);
   console.log(`Offing Autopilot verified in ${branch}.`);
+}
+
+/** With `groupBy: "ecosystem"`, closes the open wave pull requests no run of this wave replaces. */
+async function closeReplacedWaves(
+  env: NodeJS.ProcessEnv,
+  target: Omit<PublicationTarget, "base">,
+  root: string,
+  split: readonly string[],
+) {
+  const limits = (await loadConfig(root))?.pullRequests;
+  const combined = `offing/autopilot/${target.wave}`;
+  const open = await openOffingBranches(target.repository, (path) => githubRequest(target, "GET", path));
+  const base = (await git(root, ["rev-parse", "HEAD"])).trim();
+  for (const branch of open) {
+    const ecosystem = branch.startsWith(`${combined}-`) ? branch.slice(combined.length + 1) : undefined;
+    if (ecosystem === undefined && branch !== combined) continue;
+    if (ecosystem !== undefined && split.includes(ecosystem)) continue;
+    // The combined pull request stays while no replacement may be opened.
+    if (ecosystem === undefined && windowRefusal(limits?.window, new Date())) continue;
+    const stale = { ...target, base, ...(ecosystem === undefined ? {} : { ecosystem }) };
+    await reportPublication(env, stale, await reconcileAutopilotPullRequest(stale));
+  }
+}
+
+/** The ecosystems the wave is split into; `[undefined]` is one run over the whole wave. */
+async function waveSplit(
+  env: NodeJS.ProcessEnv,
+  target: Omit<PublicationTarget, "base"> | undefined,
+  root: string,
+  wave: number,
+): Promise<(string | undefined)[]> {
+  if (!target || (await loadConfig(root))?.pullRequests?.groupBy !== "ecosystem") return [undefined];
+  const split = await waveEcosystems(root, wave);
+  if (split.length === 0) return [undefined];
+  await closeReplacedWaves(env, target, root, split);
+  target.proofs = await mkdtemp(join(env.RUNNER_TEMP || tmpdir(), "offing-action-proofs-"));
+  return split;
 }
 
 export async function runActionAutopilot(
@@ -166,12 +217,34 @@ export async function runActionAutopilot(
   const driver = workflowDriver(env, key);
   const wave = workflowWave(env);
   const target = publicationTarget(env, workspace, wave);
+  const runBudget = workflowBudget(env);
+  const context = { env, key, root: workspace.root, driver, wave, runBudget, runTests, createReplay };
+  const runs: Awaited<ReturnType<typeof runWave>>[] = [];
+  for (const ecosystem of await waveSplit(env, target, workspace.root, wave))
+    runs.push(await runWave(context, target && ecosystem !== undefined ? { ...target, ecosystem } : target, ecosystem));
+  for (const { run, branch } of runs) requireVerifiedRun(run, branch);
+  return true;
+}
+
+interface WaveContext {
+  env: NodeJS.ProcessEnv;
+  key: string | undefined;
+  root: string;
+  driver: ReturnType<typeof workflowDriver>;
+  wave: number;
+  runBudget: ReturnType<typeof workflowBudget>;
+  runTests: Parameters<typeof runReplayLoop>[4];
+  createReplay: Parameters<typeof runReplayLoop>[3]["createReplay"];
+}
+
+/** One isolated run of the wave, or of its share for one ecosystem, and its publication. */
+async function runWave(context: WaveContext, share: Omit<PublicationTarget, "base"> | undefined, ecosystem?: string) {
+  const { env, key, root, driver, wave, runBudget, runTests, createReplay } = context;
   const evidence = autopilotEvidence({ ...env, OFFING_ACTION_AUTOPILOT_KEY: key }, actionSecrets);
   const run = startRun("prepare");
   const start = performance.now();
   let budget: AutopilotConfig["budget"] | undefined;
-  const runBudget = workflowBudget(env);
-  const location = await withAutopilotWorktree(workspace.root, run, async (tree, checkout) => {
+  const location = await withAutopilotWorktree(root, run, async (tree, checkout) => {
     if (env.GITHUB_SHA && env.GITHUB_SHA !== run.checkout?.baseCommit)
       throw new Error("Offing Autopilot requires the checkout to match GITHUB_SHA.");
     await runReplayLoop(
@@ -180,13 +253,13 @@ export async function runActionAutopilot(
       run,
       {
         file: driver.recording ? await recordingFile(tree, driver.recording) : "",
-        selection: { wave, allowEmptyWave: true },
+        selection: { wave, allowEmptyWave: true, ...(ecosystem === undefined ? {} : { ecosystem }) },
         allowedBaseline: new Set(),
         started: start,
         ...(driver.claude ? { claude: driver.claude } : {}),
         ...(createReplay ? { createReplay } : {}),
         runBudget,
-        ...(target ? { capture: evidence.capture, secretEnv: actionSecrets } : {}),
+        ...(share ? { capture: evidence.capture, secretEnv: actionSecrets } : {}),
         configure(config) {
           evidence.configure(config.secretEnv);
           budget = config.budget;
@@ -197,8 +270,7 @@ export async function runActionAutopilot(
   });
   const report = reportBudget(run, budget);
   await summary(env, report);
-  if (target) await trackOutcome(env, target, run, report);
-  await publishRun(env, target, run, location, evidence);
-  requireVerifiedRun(run, location.branch);
-  return true;
+  if (share) await trackOutcome(env, share, run, report);
+  await publishRun(env, share, run, location, evidence);
+  return { run, branch: location.branch };
 }

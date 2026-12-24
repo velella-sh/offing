@@ -6,6 +6,7 @@ import { parseAutopilotConfig, type AutopilotConfig } from "./autopilot/limits/c
 import type { LifecyclePolicy, PolicyException, PolicyRule, ScanResult, Severity } from "./domain.js";
 import { predictionConfidenceValues, severityValues } from "./domain.js";
 import { OffingError } from "./offing-error.js";
+import { parsePullRequestLimits, type PullRequestLimits } from "./pull-request-limits.js";
 
 export const CONFIG_FILE_NAME = ".offing.json";
 
@@ -28,6 +29,8 @@ export interface OffingConfig {
   autopilot?: AutopilotConfig;
   /** Fixer ids whose verified fix pull requests may auto-merge. */
   autoMerge?: string[];
+  /** When, how many and how grouped Offing pull requests are opened. */
+  pullRequests?: PullRequestLimits;
   configPath?: string;
 }
 
@@ -51,6 +54,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "extends",
   "autopilot",
   "autoMerge",
+  "pullRequests",
 ]);
 
 /**
@@ -65,7 +69,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, pullRequests).`,
     );
   }
 
@@ -98,6 +102,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
     ...parsePolicy(record.policy, filePath),
     ...parseFleetParent(record.extends, filePath),
     ...parseAutopilot(record.autopilot, filePath),
+    ...parsePullRequests(record.pullRequests, filePath),
   };
 }
 
@@ -109,6 +114,14 @@ function parseAutopilot(value: unknown, filePath: string): Pick<OffingConfig, "a
     const message = error instanceof Error ? error.message : String(error);
     throw new ConfigError(message + " File: " + filePath);
   }
+}
+
+function parsePullRequests(value: unknown, filePath: string): Pick<OffingConfig, "pullRequests"> {
+  if (value === undefined) return {};
+  const pullRequests = parsePullRequestLimits(value, (key, expected) => {
+    throw new ConfigError(`Invalid ${key} in ${filePath}: expected ${expected}.`);
+  });
+  return { pullRequests };
 }
 
 function parseFleetParent(value: unknown, filePath: string): Pick<OffingConfig, "extends"> {
