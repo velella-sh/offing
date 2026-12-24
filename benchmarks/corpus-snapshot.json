@@ -10,8 +10,8 @@
       "repositories": 30
     },
     "container": {
-      "findings": 1555,
-      "repositories": 245
+      "findings": 1615,
+      "repositories": 264
     },
     "cpp": {
       "findings": 276,
@@ -66,8 +66,8 @@
       "repositories": 50
     },
     "python": {
-      "findings": 1089,
-      "repositories": 233
+      "findings": 1381,
+      "repositories": 250
     },
     "ruby": {
       "findings": 506,
@@ -82,8 +82,8 @@
       "repositories": 52
     },
     "serverless": {
-      "findings": 195,
-      "repositories": 39
+      "findings": 198,
+      "repositories": 42
     },
     "shell": {
       "findings": 211,

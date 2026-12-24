@@ -84,6 +84,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 29 of src/android/build.gradle reads `        targetSdk = 33`. Independent check against the android.target-sdk.existing.default-below-35 registry rule."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/desktop_artifacts.yml",
+      "line": 71,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 84c5b2aff246392b365d73d6628529a149d6aed2, .github/workflows/desktop_artifacts.yml:71 reads `image: ubuntu:20.04`; this is inside the release line container.ubuntu.eol-20.04-and-older covers (deadline 2025-05-29). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

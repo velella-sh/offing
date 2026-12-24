@@ -51,6 +51,36 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, .github/workflows/build_with_scala_and_python_tests.yml:69 reads `python-version: [ \"3.10\", \"3.13\" ]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "examples/SparkMeasure_Jupyter_Colab_Example.ipynb",
+      "line": 544,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, examples/SparkMeasure_Jupyter_Colab_Example.ipynb:544 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "examples/SparkMeasure_Jupyter_Python_getting_started.ipynb",
+      "line": 506,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, examples/SparkMeasure_Jupyter_Python_getting_started.ipynb:506 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/SparkTaskMetricsAnalysisExample.ipynb",
+      "line": 741,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 9ab678a4d4c58128c090c87650706be926bfbc11, examples/SparkTaskMetricsAnalysisExample.ipynb:741 carries metadata.language_info.version `2.7.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

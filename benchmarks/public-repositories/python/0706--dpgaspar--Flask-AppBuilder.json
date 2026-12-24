@@ -264,6 +264,36 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 30e13dc7916167fa159452322aa00d03999970f9, .github/workflows/ci.yml:219 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 166,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At 30e13dc7916167fa159452322aa00d03999970f9, .github/workflows/ci.yml:166 reads `image: mysql:5.7`; this is inside the release line container.mysql.eol-8.0-and-older covers (deadline 2026-04-21). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-14-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 108,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 30e13dc7916167fa159452322aa00d03999970f9, .github/workflows/ci.yml:108 reads `image: postgres:14-alpine`; this is inside the release line container.postgres.eol-14-and-older covers (deadline 2026-11-12). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-14-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 30e13dc7916167fa159452322aa00d03999970f9, .github/workflows/ci.yml:50 reads `image: postgres:14-alpine`; this is inside the release line container.postgres.eol-14-and-older covers (deadline 2026-11-12). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

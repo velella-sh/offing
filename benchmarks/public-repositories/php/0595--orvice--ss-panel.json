@@ -223,6 +223,16 @@
         "url": "https://packagist.org/packages/theseer/fdomdocument",
         "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, composer.lock:5260 reads \"\\\"version\\\": \\\"1.6.6\\\",\". Ebb 0.2.2: theseer/fdomdocument is abandoned."
       }
+    },
+    {
+      "ruleId": "serverless.google-appengine-runtime.php55",
+      "path": "app.yaml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+        "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, app.yaml:3 reads `runtime: php55`; this is inside the release line serverless.google-appengine-runtime.php55 covers (deadline 2024-01-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

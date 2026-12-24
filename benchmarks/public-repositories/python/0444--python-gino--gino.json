@@ -300,6 +300,36 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 22."
       }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 132,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At 6218b902cc8a31198f1a0b42d67e689140b68c8b, .github/workflows/ci.yml:132 reads `image: mysql:8.0`; this is inside the release line container.mysql.eol-8.0-and-older covers (deadline 2026-04-21). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 234,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At 6218b902cc8a31198f1a0b42d67e689140b68c8b, .github/workflows/ci.yml:234 reads `image: mysql:5.7`; this is inside the release line container.mysql.eol-8.0-and-older covers (deadline 2026-04-21). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At 6218b902cc8a31198f1a0b42d67e689140b68c8b, .github/workflows/ci.yml:82 reads `image: mysql:8.0`; this is inside the release line container.mysql.eol-8.0-and-older covers (deadline 2026-04-21). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

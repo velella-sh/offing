@@ -263,6 +263,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/pydantic-ai-ui-security-review.lock.yml:523 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/ci.yml",
+      "line": 783,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 11025a1f395d29dbe50af2b30f7429574b9a79c1, .github/workflows/ci.yml:783 reads `image: postgres:16`; this is inside the release line container.postgres.eol-16 covers (deadline 2028-11-09). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

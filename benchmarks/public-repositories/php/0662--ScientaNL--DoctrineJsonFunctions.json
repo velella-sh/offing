@@ -153,6 +153,26 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At 4ed98112357059fb5d92508035e0504e823f110f, docker-compose.yml:55 reads \"image: postgres:16\". Ebb 0.2.2: PostgreSQL 16 reaches end of life on 2028-11-09 (deadline 2028-11-09)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/ci.yml",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/ci.yml:72 reads `image: postgres:16`; this is inside the release line container.postgres.eol-16 covers (deadline 2028-11-09). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/coverage.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 4ed98112357059fb5d92508035e0504e823f110f, .github/workflows/coverage.yml:77 reads `image: postgres:16`; this is inside the release line container.postgres.eol-16 covers (deadline 2028-11-09). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

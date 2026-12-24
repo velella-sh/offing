@@ -103,6 +103,26 @@
         "url": "https://github.com/erlang/otp/security/policy",
         "note": "Reviewed at this commit: line 1 of .tool-versions reads `elixir 1.16.3-otp-25`. Erlang/OTP 25 is outside the three newest majors in the Erlang/OTP security policy (https://github.com/erlang/otp/security/policy). The bundled rule covers OTP 25."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 10364b17b50a6801ebceaf760188182e753860ec, .github/workflows/lint-and-test.yml:101 reads `image: postgres:10`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 10364b17b50a6801ebceaf760188182e753860ec, .github/workflows/lint-and-test.yml:20 reads `image: postgres:10`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

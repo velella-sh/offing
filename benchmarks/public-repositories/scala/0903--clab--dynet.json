@@ -66,6 +66,46 @@
         "kind": "maintainer-review",
         "note": "Read docker/Dockerfile-x86_64:2 at this commit: `MAINTAINER Daniel Hershcovich`: deprecated `MAINTAINER` instruction."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/jupyter-tutorials/API.ipynb",
+      "line": 1294,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22b44958476731af4d1fdbc553626eca3a27e808, examples/jupyter-tutorials/API.ipynb:1294 carries metadata.language_info.version `3.6.2`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/jupyter-tutorials/Autobatching.ipynb",
+      "line": 404,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22b44958476731af4d1fdbc553626eca3a27e808, examples/jupyter-tutorials/Autobatching.ipynb:404 carries metadata.language_info.version `2.7.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/jupyter-tutorials/RNNs.ipynb",
+      "line": 756,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22b44958476731af4d1fdbc553626eca3a27e808, examples/jupyter-tutorials/RNNs.ipynb:756 carries metadata.language_info.version `3.6.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/jupyter-tutorials/tutorial-1-xor.ipynb",
+      "line": 836,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22b44958476731af4d1fdbc553626eca3a27e808, examples/jupyter-tutorials/tutorial-1-xor.ipynb:836 carries metadata.language_info.version `3.6.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

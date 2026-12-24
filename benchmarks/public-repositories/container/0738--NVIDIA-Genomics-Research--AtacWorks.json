@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Read setup.py:82 at this commit: `python_requires='>=3.5',` declares a runtime version the rule judges."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tutorials/tutorial1.ipynb",
+      "line": 2296,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 7081a3a786042f5c380ab6396d694c97b826e38e, tutorials/tutorial1.ipynb:2296 carries metadata.language_info.version `3.6.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tutorials/tutorial2.ipynb",
+      "line": 735,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 7081a3a786042f5c380ab6396d694c97b826e38e, tutorials/tutorial2.ipynb:735 carries metadata.language_info.version `3.6.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

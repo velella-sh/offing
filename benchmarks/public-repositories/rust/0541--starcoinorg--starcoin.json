@@ -553,6 +553,36 @@
         "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
         "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, vm2/framework/gas-schedule/Cargo.toml:9 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": "kube/manifest/do-migration/migration-seed-aws-pod.yaml",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, kube/manifest/do-migration/migration-seed-aws-pod.yaml:93 reads `image: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": "kube/manifest/do-migration/migration-seed-debug.yaml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, kube/manifest/do-migration/migration-seed-debug.yaml:9 reads `image: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": "kube/manifest/do-migration/migration-seed-do-pod.yaml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 57559ea1a32c3af5a81d84668c9d4a40511991ed, kube/manifest/do-migration/migration-seed-do-pod.yaml:28 reads `image: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

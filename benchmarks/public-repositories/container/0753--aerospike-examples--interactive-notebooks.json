@@ -57,6 +57,226 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile:20 at this commit: `ENV HOME /home/${NB_USER}` uses the legacy space-separated ENV form."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/spark/AerospikeSparkPython.ipynb",
+      "line": 1301,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/AerospikeSparkPython.ipynb:1301 carries metadata.language_info.version `3.10.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/presto/AerospikePrestoDemo.ipynb",
+      "line": 108,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/presto/AerospikePrestoDemo.ipynb:108 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/presto/AerospikePython.ipynb",
+      "line": 835,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/presto/AerospikePython.ipynb:835 carries metadata.language_info.version `3.8.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/basic_operations.ipynb",
+      "line": 623,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/basic_operations.ipynb:623 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/hello_world.ipynb",
+      "line": 315,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/hello_world.ipynb:315 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/local_cache.ipynb",
+      "line": 537,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/local_cache.ipynb:537 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/look_aside_cache.ipynb",
+      "line": 225,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/look_aside_cache.ipynb:225 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/query.ipynb",
+      "line": 368,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/query.ipynb:368 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/readme_tips.ipynb",
+      "line": 560,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/readme_tips.ipynb:560 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/simple_put_get_example.ipynb",
+      "line": 182,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/simple_put_get_example.ipynb:182 carries metadata.language_info.version `3.7.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/python/transactions_rmw_pattern.ipynb",
+      "line": 517,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/python/transactions_rmw_pattern.ipynb:517 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/readme_tips.ipynb",
+      "line": 548,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/readme_tips.ipynb:548 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/feature-store-feature-eng.ipynb",
+      "line": 2983,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/feature-store-feature-eng.ipynb:2983 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/feature-store-model-serving.ipynb",
+      "line": 998,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/feature-store-model-serving.ipynb:998 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/feature-store-model-training.ipynb",
+      "line": 3157,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/feature-store-model-training.ipynb:3157 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkH2ODemo.ipynb",
+      "line": 556,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkH2ODemo.ipynb:556 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkMLDemo.ipynb",
+      "line": 586,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkMLDemo.ipynb:586 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkMLLinearRegression.ipynb",
+      "line": 925,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkMLLinearRegression.ipynb:925 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkPythonJSONSQL.ipynb",
+      "line": 591,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkPythonJSONSQL.ipynb:591 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkPythonParquet.ipynb",
+      "line": 336,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkPythonParquet.ipynb:336 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/other_notebooks/AerospikeSparkSQLSyntaxDemo.ipynb",
+      "line": 385,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/other_notebooks/AerospikeSparkSQLSyntaxDemo.ipynb:385 carries metadata.language_info.version `3.7.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/spark/simple-load-store.ipynb",
+      "line": 956,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e582d4305974f6cadd390e2086e8550f1b3ecf7, notebooks/spark/simple-load-store.ipynb:956 carries metadata.language_info.version `3.8.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

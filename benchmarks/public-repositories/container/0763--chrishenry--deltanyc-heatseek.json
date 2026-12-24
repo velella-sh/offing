@@ -165,6 +165,66 @@
         "kind": "maintainer-review",
         "note": "Read infra/main.tf:16 at this commit: `user_data          = \"${file(\"user-data.yml\")}\"` is an interpolation-only expression."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/AEP_List_cleaner.ipynb",
+      "line": 126,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/AEP_List_cleaner.ipynb:126 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/PubAdvWebScrape.mysql.ipynb",
+      "line": 100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/PubAdvWebScrape.mysql.ipynb:100 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/bad_building_models.ipynb",
+      "line": 5351,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/bad_building_models.ipynb:5351 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/mysql.skeleton.ipynb",
+      "line": 2523,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/mysql.skeleton.ipynb:2523 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/postgres/PubAdvWebScrape.postgres.ipynb",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/postgres/PubAdvWebScrape.postgres.ipynb:93 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "JPF/postgres/postgres.skeleton.ipynb",
+      "line": 2379,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/postgres/postgres.skeleton.ipynb:2379 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

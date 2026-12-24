@@ -120,6 +120,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of xbarapp.com/go.mod at this commit: `go 1.19`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.19 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "serverless.google-appengine-runtime.go122",
+      "path": "xbarapp.com/app.yaml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+        "note": "At d624239058997c80118eaebe2e7f8331b3c765e0, xbarapp.com/app.yaml:2 reads `runtime: go122`; this is inside the release line serverless.google-appengine-runtime.go122 covers (deadline 2026-07-28). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

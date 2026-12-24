@@ -272,6 +272,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At ad916874c833d0e6868bafac472faf332ccb986f, .github/workflows/docs-build.yml:28 reads `python-version: '3.11'`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/backend-tests.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At ad916874c833d0e6868bafac472faf332ccb986f, .github/workflows/backend-tests.yml:28 reads `image: postgres:16-alpine`; this is inside the release line container.postgres.eol-16 covers (deadline 2028-11-09). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

@@ -30,6 +30,46 @@
         "kind": "maintainer-review",
         "note": "Read src/Bridge/Doctrine/composer.json:21 at this commit: `\"doctrine/cache\": \"^2.2\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.redis.eol-7.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 120,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At a5a67664958cd7bdb835629d856ca48042238df3, .github/workflows/ci.yml:120 reads `image: redis:7.2.15-bookworm`; this is inside the release line container.redis.eol-7.2 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-7.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 170,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At a5a67664958cd7bdb835629d856ca48042238df3, .github/workflows/ci.yml:170 reads `image: redis:7.2.15-bookworm`; this is inside the release line container.redis.eol-7.2 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-7.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At a5a67664958cd7bdb835629d856ca48042238df3, .github/workflows/ci.yml:20 reads `image: redis:7.2.15-bookworm`; this is inside the release line container.redis.eol-7.2 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-7.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At a5a67664958cd7bdb835629d856ca48042238df3, .github/workflows/ci.yml:70 reads `image: redis:7.2.15-bookworm`; this is inside the release line container.redis.eol-7.2 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

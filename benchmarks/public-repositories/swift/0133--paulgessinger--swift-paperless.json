@@ -3,5 +3,16 @@
   "commit": "ceb007633eab1b33e092243b332247e72489d375",
   "ecosystem": "swift",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "scripts/changelog.py",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At ceb007633eab1b33e092243b332247e72489d375, scripts/changelog.py:4 reads `# requires-python = \">=3.10\"`; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    }
+  ]
 }

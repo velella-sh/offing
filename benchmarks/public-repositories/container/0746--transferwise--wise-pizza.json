@@ -39,6 +39,36 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/test.yml line 17."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/Finding interesting segments (continuous segments).ipynb",
+      "line": 1317,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22a3d2cd0e49fff3020089f269a0ea085cd74b9d, notebooks/Finding interesting segments (continuous segments).ipynb:1317 carries metadata.language_info.version `3.10.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "notebooks/Finding interesting segments in time series.ipynb",
+      "line": 250,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22a3d2cd0e49fff3020089f269a0ea085cd74b9d, notebooks/Finding interesting segments in time series.ipynb:250 carries metadata.language_info.version `3.11.10`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "notebooks/Finding interesting segments.ipynb",
+      "line": 1897,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 22a3d2cd0e49fff3020089f269a0ea085cd74b9d, notebooks/Finding interesting segments.ipynb:1897 carries metadata.language_info.version `3.11.10`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

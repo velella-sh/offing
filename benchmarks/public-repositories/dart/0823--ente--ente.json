@@ -223,6 +223,26 @@
         "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
         "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, server/go.mod:12 reads \"github.com/aws/aws-sdk-go v1.34.13\". Ebb 0.2.2: github.com/aws/aws-sdk-go is deprecated."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "infra/ml/playground/CLIP/mobileclip_onnx.ipynb",
+      "line": 1283,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, infra/ml/playground/CLIP/mobileclip_onnx.ipynb:1283 carries metadata.language_info.version `3.12.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "infra/ml/playground/YOLOv5Face/yoloface_onnx.ipynb",
+      "line": 1085,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, infra/ml/playground/YOLOv5Face/yoloface_onnx.ipynb:1085 carries metadata.language_info.version `3.12.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

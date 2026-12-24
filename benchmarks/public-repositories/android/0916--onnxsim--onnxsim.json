@@ -936,6 +936,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 29ca92fe4817df61c381e09636151a4f545071b1, .github/workflows/sanitizer.yml:75 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": ".github/workflows/backend-integration.yml",
+      "line": 182,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 29ca92fe4817df61c381e09636151a4f545071b1, .github/workflows/backend-integration.yml:182 reads `container: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": ".github/workflows/renesas-integration.yml",
+      "line": 157,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At 29ca92fe4817df61c381e09636151a4f545071b1, .github/workflows/renesas-integration.yml:157 reads `container: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

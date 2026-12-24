@@ -102,6 +102,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 6 of Dockerfile_dev reads `ENV PYTHONUNBUFFERED 1`. Docker's LegacyKeyValueFormat build check flags the space-separated ENV form and recommends writing each assignment as key=value. (Docker build check: LegacyKeyValueFormat, https://docs.docker.com/reference/build-checks/legacy-key-value-format/)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".github/workflows/main.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At e74d202a41533c7622acbe12c793d047d44012ad, .github/workflows/main.yml:16 reads `image: postgres:12-alpine`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

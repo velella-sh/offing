@@ -53,6 +53,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 34e7660e2f195f44bb6e1b1948fb9f09502f8355, .github/workflows/test.yml:58 reads `uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".github/workflows/test.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 34e7660e2f195f44bb6e1b1948fb9f09502f8355, .github/workflows/test.yml:17 reads `image: postgres:12`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

@@ -346,6 +346,16 @@
         "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
         "note": "At 14c13e32660d44f347462caa56a919d9a8259fc7, Cargo.toml:112 declares `paste = \"1.0\"` under `[workspace.dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/python/tensorflow/sunspot_forecast_tensorflow_cnosdb.ipynb",
+      "line": 884,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 14c13e32660d44f347462caa56a919d9a8259fc7, examples/python/tensorflow/sunspot_forecast_tensorflow_cnosdb.ipynb:884 carries metadata.language_info.version `3.9.16`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

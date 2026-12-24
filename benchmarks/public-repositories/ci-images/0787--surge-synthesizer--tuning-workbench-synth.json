@@ -3,5 +3,16 @@
   "commit": "ddf9cef1afc65e6065117a273ba8e06c753f0fd7",
   "ecosystem": "ci-images",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "scripts/pywb/Waveforms.ipynb",
+      "line": 202,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At ddf9cef1afc65e6065117a273ba8e06c753f0fd7, scripts/pywb/Waveforms.ipynb:202 carries metadata.language_info.version `3.5.1`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    }
+  ]
 }

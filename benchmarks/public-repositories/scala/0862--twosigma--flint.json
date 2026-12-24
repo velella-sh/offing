@@ -12,6 +12,26 @@
         "note": "Reviewed at this commit: read line 1 of project/build.properties, which holds `sbt.version=0.13.11`; it matches the declared range of registry rule scala.sbt.eol-0.13, whose sources record an sbt 0.13.x release the sbt download page lists as end of life on 2018-11-30. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 1
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "example/Flint Example.ipynb",
+      "line": 382,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At e4d0abae03e619cc6f52fb212d33977bf5aceb52, example/Flint Example.ipynb:382 carries metadata.language_info.version `3.6.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "python/examples/weather.ipynb",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At e4d0abae03e619cc6f52fb212d33977bf5aceb52, python/examples/weather.ipynb:111 carries metadata.language_info.version `3.5.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

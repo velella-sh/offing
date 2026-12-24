@@ -121,6 +121,16 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At fa98bfb0a19f8ed27431c056caece0336ffe48ac, package.json:69 reads \"\\\"eslint\\\": \\\"^8.4.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "serverless.google-appengine-runtime.nodejs20",
+      "path": "docs/app.yaml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+        "note": "At fa98bfb0a19f8ed27431c056caece0336ffe48ac, docs/app.yaml:2 reads `runtime: nodejs20`; this is inside the release line serverless.google-appengine-runtime.nodejs20 covers (deadline 2026-04-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

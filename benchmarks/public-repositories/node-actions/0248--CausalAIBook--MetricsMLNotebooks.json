@@ -124,6 +124,586 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, .github/workflows/check-python-notebooks.yml:169 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "AC1/python-proxy-controls.ipynb",
+      "line": 692,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, AC1/python-proxy-controls.ipynb:692 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "AC2/python-debiased-ml-for-partially-linear-iv-model.ipynb",
+      "line": 597,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, AC2/python-debiased-ml-for-partially-linear-iv-model.ipynb:597 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "AC2/python-dml-401k-IV.ipynb",
+      "line": 1803,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, AC2/python-dml-401k-IV.ipynb:1803 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "AC2/python-weak-iv-experiments.ipynb",
+      "line": 184,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, AC2/python-weak-iv-experiments.ipynb:184 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "CM1/python-rct-vaccines.ipynb",
+      "line": 496,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/python-rct-vaccines.ipynb:496 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "CM2/python-colliderbias-hollywood.ipynb",
+      "line": 164,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM2/python-colliderbias-hollywood.ipynb:164 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "CM3/python-dosearch.ipynb",
+      "line": 533,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM3/python-dosearch.ipynb:533 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "CM3/python-pgmpy.ipynb",
+      "line": 533,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM3/python-pgmpy.ipynb:533 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM1/Old/inference.ipynb",
+      "line": 595,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/Old/inference.ipynb:595 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM1/Old/overfitting.ipynb",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/Old/overfitting.ipynb:111 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM1/python-ols-and-lasso-for-wage-gap-inference.ipynb",
+      "line": 816,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/python-ols-and-lasso-for-wage-gap-inference.ipynb:816 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM1/python-ols-and-lasso-for-wage-prediction.ipynb",
+      "line": 740,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/python-ols-and-lasso-for-wage-prediction.ipynb:740 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM2/python_convergence_hypothesis_double_lasso.ipynb",
+      "line": 537,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_convergence_hypothesis_double_lasso.ipynb:537 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM2/python_experiment_non_orthogonal.ipynb",
+      "line": 995,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_experiment_non_orthogonal.ipynb:995 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM2/python_linear_penalized_regs.ipynb",
+      "line": 887,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_linear_penalized_regs.ipynb:887 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM2/python_ml_for_wage_prediction.ipynb",
+      "line": 924,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_ml_for_wage_prediction.ipynb:924 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM2/python_orthogonal_orig.ipynb",
+      "line": 182,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_orthogonal_orig.ipynb:182 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM3/python-functional-approximation-by-nn-and-rf.ipynb",
+      "line": 565,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM3/python-functional-approximation-by-nn-and-rf.ipynb:565 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM4/python-dml-401k.ipynb",
+      "line": 1658,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM4/python-dml-401k.ipynb:1658 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM4/python-identification-analysis-of-401-k-example-w-dags.ipynb",
+      "line": 642,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM4/python-identification-analysis-of-401-k-example-w-dags.ipynb:642 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM4/python_debiased_ml_for_partially_linear_model_growth.ipynb",
+      "line": 387,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM4/python_debiased_ml_for_partially_linear_model_growth.ipynb:387 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM4/python_dml_inference_for_gun_ownership.ipynb",
+      "line": 943,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM4/python_dml_inference_for_gun_ownership.ipynb:943 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM5/Autoencoders.ipynb",
+      "line": 307,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM5/Autoencoders.ipynb:307 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "PM5/DoubleML_and_Feature_Engineering_with_BERT.ipynb",
+      "line": 1176,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM5/DoubleML_and_Feature_Engineering_with_BERT.ipynb:1176 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "T/CATE-estimation.ipynb",
+      "line": 2423,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/CATE-estimation.ipynb:2423 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "T/CATE-inference.ipynb",
+      "line": 1164,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/CATE-inference.ipynb:1164 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "T/T-3 Diff-in-Diff Minimum Wage Example.ipynb",
+      "line": 826,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/T-3 Diff-in-Diff Minimum Wage Example.ipynb:826 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "T/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb",
+      "line": 747,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb:747 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "T/deprecated/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb",
+      "line": 1866,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/deprecated/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb:1866 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "deprecated/CM4/python-debiased-ml-for-partially-linear-iv-model.ipynb",
+      "line": 625,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/python-debiased-ml-for-partially-linear-iv-model.ipynb:625 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "deprecated/CM4/python-dml-401k-IV.ipynb",
+      "line": 1864,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/python-dml-401k-IV.ipynb:1864 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "deprecated/CM4/python-proxy-controls.ipynb",
+      "line": 637,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/python-proxy-controls.ipynb:637 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "deprecated/CM4/python-sensitivity-analysis-with-sensmakr-and-debiased-ml.ipynb",
+      "line": 911,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/python-sensitivity-analysis-with-sensmakr-and-debiased-ml.ipynb:911 carries metadata.language_info.version `3.11.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "AC1/python-sensitivity-analysis-with-sensmakr-and-debiased-ml.ipynb",
+      "line": 1041,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, AC1/python-sensitivity-analysis-with-sensmakr-and-debiased-ml.ipynb:1041 carries metadata.language_info.version `3.12.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "CM1/python-rct-penn-precision-adj.ipynb",
+      "line": 711,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/python-rct-penn-precision-adj.ipynb:711 carries metadata.language_info.version `3.12.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "CM1/python-sim-precision-adj.ipynb",
+      "line": 392,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/python-sim-precision-adj.ipynb:392 carries metadata.language_info.version `3.12.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "PM1/python-linear-model-overfitting.ipynb",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/python-linear-model-overfitting.ipynb:93 carries metadata.language_info.version `3.12.4`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "PM2/python_heterogeneous_wage_effects.ipynb",
+      "line": 349,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/python_heterogeneous_wage_effects.ipynb:349 carries metadata.language_info.version `3.12.3`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "PM3/python-nonlinear-ml-for-wage-prediction.ipynb",
+      "line": 1425,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM3/python-nonlinear-ml-for-wage-prediction.ipynb:1425 carries metadata.language_info.version `3.12.4`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM1/Old/rct_penn.ipynb",
+      "line": 519,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/Old/rct_penn.ipynb:519 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM1/Old/rct_simulation.ipynb",
+      "line": 353,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/Old/rct_simulation.ipynb:353 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM1/Old/rct_vaccines.ipynb",
+      "line": 603,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM1/Old/rct_vaccines.ipynb:603 carries metadata.language_info.version `3.6.10`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM2/Old/colliderbias-hollywood.ipynb",
+      "line": 186,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM2/Old/colliderbias-hollywood.ipynb:186 carries metadata.language_info.version `3.8.7`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM3/Old/dagitty.ipynb",
+      "line": 722,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM3/Old/dagitty.ipynb:722 carries metadata.language_info.version `3.8.7`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "CM3/Old/dosearch.ipynb",
+      "line": 477,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, CM3/Old/dosearch.ipynb:477 carries metadata.language_info.version `3.8.7`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM1/Old/PM1_prediction.ipynb",
+      "line": 598,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM1/Old/PM1_prediction.ipynb:598 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/convergence-hypothesis-double-lasso.ipynb",
+      "line": 418,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/convergence-hypothesis-double-lasso.ipynb:418 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/heterogenous-wage-effects.ipynb",
+      "line": 229,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/heterogenous-wage-effects.ipynb:229 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/linear-penalized-regs.ipynb",
+      "line": 618,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/linear-penalized-regs.ipynb:618 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/ml-for-wage-prediction.ipynb",
+      "line": 710,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/ml-for-wage-prediction.ipynb:710 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/python-experiment-non-orthogonal.ipynb",
+      "line": 701,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/python-experiment-non-orthogonal.ipynb:701 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/python-heterogeneous-wage-effects.ipynb",
+      "line": 437,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/python-heterogeneous-wage-effects.ipynb:437 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "PM2/Old/r-notebook-experiment-on-orthogonal-learning.ipynb",
+      "line": 219,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, PM2/Old/r-notebook-experiment-on-orthogonal-learning.ipynb:219 carries metadata.language_info.version `3.8.11`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "T/deprecated/Feature_Engineering_with_BERT.ipynb",
+      "line": 731,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, T/deprecated/Feature_Engineering_with_BERT.ipynb:731 carries metadata.language_info.version `3.8.7`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "deprecated/CM4/Old/debiased-ml-for-partially-linear-iv-model-in-r.ipynb",
+      "line": 425,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/Old/debiased-ml-for-partially-linear-iv-model-in-r.ipynb:425 carries metadata.language_info.version `3.8.7`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "deprecated/CM4/Old/python-dml-401k-IV.ipynb",
+      "line": 1591,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/Old/python-dml-401k-IV.ipynb:1591 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "deprecated/CM4/Old/python-dml-401k.ipynb",
+      "line": 1558,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/Old/python-dml-401k.ipynb:1558 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "deprecated/CM4/Old/python-proxy-controls.ipynb",
+      "line": 583,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At bdf652a8cb18b4c85815330300e848ac8b7534c7, deprecated/CM4/Old/python-proxy-controls.ipynb:583 carries metadata.language_info.version `3.9.13`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

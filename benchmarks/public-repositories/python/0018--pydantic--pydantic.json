@@ -253,6 +253,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 44d5e1e8fc8198ecd0083a00a05e099aba0423ab, .github/workflows/third-party.yml:309 reads `python-version: ['3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-15",
+      "path": ".github/workflows/third-party.yml",
+      "line": 312,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 44d5e1e8fc8198ecd0083a00a05e099aba0423ab, .github/workflows/third-party.yml:312 reads `image: postgres:15.1-bullseye`; this is inside the release line container.postgres.eol-15 covers (deadline 2027-11-11). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.redis.eol-7.4",
+      "path": ".github/workflows/third-party.yml",
+      "line": 327,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+        "note": "At 44d5e1e8fc8198ecd0083a00a05e099aba0423ab, .github/workflows/third-party.yml:327 reads `image: redis:7.4-alpine`; this is inside the release line container.redis.eol-7.4 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

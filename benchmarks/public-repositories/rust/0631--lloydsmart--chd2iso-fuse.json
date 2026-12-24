@@ -12,6 +12,36 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 2 of rust-toolchain.toml reads `channel = \"1.88.0\"`. Rust 1.98 and older are no longer supported. The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.99 was released on 2026-10-01. Source: https://www.rust-lang.org/policies/security. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": ".github/workflows/_build.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At ee62c8bcd61ef24a050ab100758c8a01d7d49bef, .github/workflows/_build.yml:30 reads `image: debian:trixie`; this is inside the release line container.debian.eol-13 covers (deadline 2030-06-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": ".github/workflows/_verify-release.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At ee62c8bcd61ef24a050ab100758c8a01d7d49bef, .github/workflows/_verify-release.yml:18 reads `image: debian:trixie`; this is inside the release line container.debian.eol-13 covers (deadline 2030-06-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": ".github/workflows/ci.yml",
+      "line": 327,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At ee62c8bcd61ef24a050ab100758c8a01d7d49bef, .github/workflows/ci.yml:327 reads `image: debian:trixie`; this is inside the release line container.debian.eol-13 covers (deadline 2030-06-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

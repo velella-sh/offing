@@ -23,6 +23,16 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At e1b93b538ac875404d5fe7f7be9a3fb0dfb73a73, docker-compose.yml:12 reads \"image: postgres:17\". Ebb 0.2.2: PostgreSQL 17 reaches end of life on 2029-11-08 (deadline 2029-11-08)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-17",
+      "path": ".github/workflows/test.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At e1b93b538ac875404d5fe7f7be9a3fb0dfb73a73, .github/workflows/test.yml:22 reads `image: postgres:17`; this is inside the release line container.postgres.eol-17 covers (deadline 2029-11-08). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

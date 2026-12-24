@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read android/flutter_plugins/qrscanner_zxing/example/android/app/build.gradle:53 at the pinned commit: `targetSdkVersion 34`. This literal inside the Android Gradle block is below the Google Play target API floor for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/linux.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "At b4eca6a3888bf504cb991b1898ba8542109ded4f, .github/workflows/linux.yml:10 reads `image: ubuntu:20.04`; this is inside the release line container.ubuntu.eol-20.04-and-older covers (deadline 2025-05-29). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

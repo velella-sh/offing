@@ -144,6 +144,16 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 73b4c3a44fe7a0a3039f74a0b72822f03f7827c3, .github/workflows/create-release-and-upload-assets.yml:98 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-12",
+      "path": ".github/workflows/create-release-and-upload-assets.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/bookworm/",
+        "note": "At 73b4c3a44fe7a0a3039f74a0b72822f03f7827c3, .github/workflows/create-release-and-upload-assets.yml:43 reads `image: debian:bookworm`; this is inside the release line container.debian.eol-12 covers (deadline 2028-06-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

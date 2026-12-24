@@ -41,6 +41,16 @@
         "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
         "note": "At 435fec7f942a8563398389262f383012b8e0822b, Gemfile.lock:599 reads `rails (8.1.4)`. Rails 8.1 security support ends (deadline 2027-10-10)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".github/workflows/test.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At 435fec7f942a8563398389262f383012b8e0822b, .github/workflows/test.yml:24 reads `image: postgres:13-alpine`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

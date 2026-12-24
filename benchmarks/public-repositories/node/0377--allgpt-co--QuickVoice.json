@@ -634,6 +634,16 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, packages/eslint-config/package.json:21 reads \"\\\"eslint\\\": \\\"^9.39.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-16",
+      "path": ".github/workflows/ci.yml",
+      "line": 179,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "At b4197d79af5d3fc94efb3ef2b251bcab8de8d34c, .github/workflows/ci.yml:179 reads `image: postgres:16.15`; this is inside the release line container.postgres.eol-16 covers (deadline 2028-11-09). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

@@ -364,6 +364,16 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, compose.yml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-13",
+      "path": ".github/workflows/backup.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.debian.org/releases/trixie/",
+        "note": "At 4e15ab3cf8c124f420ba3ba17b5fd713a8e7b446, .github/workflows/backup.yml:49 reads `container: debian:trixie`; this is inside the release line container.debian.eol-13 covers (deadline 2030-06-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

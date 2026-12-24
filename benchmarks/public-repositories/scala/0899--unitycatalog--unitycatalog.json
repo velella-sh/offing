@@ -898,6 +898,106 @@
         "url": "https://pypi.org/pypi/mkdocs-material/json",
         "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, requirements-docs.txt:4 reads \"mkdocs-material==9.5.43\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "ai/integrations/gemini/gemini_databricks_example.ipynb",
+      "line": 682,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/gemini/gemini_databricks_example.ipynb:682 carries metadata.language_info.version `3.10.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "ai/integrations/gemini/gemini_example.ipynb",
+      "line": 371,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/gemini/gemini_example.ipynb:371 carries metadata.language_info.version `3.10.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/core/UnityCatalog_AI_DevLoop.ipynb",
+      "line": 2288,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/core/UnityCatalog_AI_DevLoop.ipynb:2288 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/core/UnityCatalog_Functions_Quickstart.ipynb",
+      "line": 697,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/core/UnityCatalog_Functions_Quickstart.ipynb:697 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/integrations/anthropic/anthropic_example.ipynb",
+      "line": 297,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/anthropic/anthropic_example.ipynb:297 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/integrations/autogen/autogen_example.ipynb",
+      "line": 341,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/autogen/autogen_example.ipynb:341 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/integrations/crewai/crewai_oss_example.ipynb",
+      "line": 476,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/crewai/crewai_oss_example.ipynb:476 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/integrations/langchain/langchain_oss_example.ipynb",
+      "line": 403,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/langchain/langchain_oss_example.ipynb:403 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "ai/integrations/openai/openai_example.ipynb",
+      "line": 391,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/openai/openai_example.ipynb:391 carries metadata.language_info.version `3.11.9`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.11 covers (deadline 2027-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "ai/integrations/dspy/dspy_databricks_example.ipynb",
+      "line": 322,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 2a2c4106ec6bece027000d8e88f4cbb5f1947af9, ai/integrations/dspy/dspy_databricks_example.ipynb:322 carries metadata.language_info.version `3.12.5`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }

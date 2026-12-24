@@ -31,6 +31,16 @@
         "url": "https://www.npmjs.com/package/lodash.template",
         "note": "At f571a78a10156213b0c10ed49ece337f06018ff9, package.json:23 reads \"\\\"lodash.template\\\": \\\"^4.5.0\\\",\". Ebb 0.2.2: lodash.template is deprecated."
       }
+    },
+    {
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.mysql.com/support/eol-notice.html",
+        "note": "At f571a78a10156213b0c10ed49ece337f06018ff9, .github/workflows/ci.yml:12 reads `image: mysql:5.7`; this is inside the release line container.mysql.eol-8.0-and-older covers (deadline 2026-04-21). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
+      }
     }
   ]
 }
