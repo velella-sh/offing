@@ -2,7 +2,7 @@
 
 Thanks for helping make software lifecycle changes easier to discover and migrate. You can go from picking an issue to opening a pull request in about 30 minutes; this guide shows how.
 
-Coding agents, and people working with them, should also read [AGENTS.md](AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/velella-sh/offing/discussions).
+Coding agents, and people working with them, should also read [AGENTS.md](AGENTS.md). Questions and ideas go to [the issue tracker](https://github.com/velella-sh/offing/issues): comment on the issue you are working on, or open a new one.
 
 ## Five-minute path to your first pull request
 
@@ -19,10 +19,10 @@ You need Node.js 22 or newer, git, and a GitHub account. The details for each st
 
    ```bash
    npm ci
-   npm run check
+   npm run check:fast
    ```
 
-   The check must pass before you change anything. If it fails on a clean clone, open a bug report.
+   This builds, checks the formatter and lint, and must pass before you change anything. If it fails on a clean clone, open a bug report.
 
 3. **Pick a `good first issue` and comment to claim it.** Browse [the open good first issues](https://github.com/velella-sh/offing/issues?q=is%3Aopen+label%3A%22good+first+issue%22), choose one whose **Depends on** issues are closed, and say you are taking it.
 
@@ -78,7 +78,7 @@ Requires Node.js 22 or newer. You can start developing in one click using GitHub
 Once the Codespace opens, verify everything is green:
 
 ```bash
-npm run check
+npm run check:fast
 ```
 
 For local set up:
@@ -87,7 +87,7 @@ For local set up:
 git clone https://github.com/velella-sh/offing.git
 cd offing
 npm ci
-npm run check
+npm run check:fast
 ```
 
 `npm run check` builds the project, bundles the Action, runs every test, and checks generated plugin files. It is the same gate CI runs.

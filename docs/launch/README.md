@@ -77,6 +77,6 @@ The [screenshot guide](https://velella.sh/offing/launch/screenshots/) records th
 
 ## After the launch
 
-Keep questions and corrections in the issue tracker or Discussions, and turn
+Keep questions and corrections in the issue tracker, and turn
 repeated questions into documentation or detector work. Do not promise a date
 for a detector or a rule that has no reviewed source.

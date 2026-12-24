@@ -44,4 +44,4 @@ The [five-minute path in CONTRIBUTING.md](../CONTRIBUTING.md) walks through clon
 
 ## Ask
 
-Questions and ideas belong in [GitHub Discussions](https://github.com/velella-sh/offing/discussions): **Q&A** to ask, **Ideas** to propose, and **Show and tell** to share what you built. Use issues for bugs, lifecycle rule proposals, and ecosystem requests.
+Comment on the issue you are working on, or [open a new issue](https://github.com/velella-sh/offing/issues/new/choose) for questions, ideas, bugs, lifecycle rule proposals, and ecosystem requests.
