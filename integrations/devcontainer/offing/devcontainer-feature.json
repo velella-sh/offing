@@ -1,0 +1,24 @@
+{
+  "id": "offing",
+  "version": "0.1.4",
+  "name": "Offing",
+  "description": "Installs the Offing CLI, which finds deprecated and end-of-life technology in a repository.",
+  "documentationURL": "https://github.com/velella-sh/offing/blob/main/docs/INSTALL.md#install-in-a-dev-container",
+  "licenseURL": "https://github.com/velella-sh/offing/blob/main/LICENSE",
+  "options": {
+    "version": {
+      "type": "string",
+      "default": "0.1.4",
+      "description": "Offing version to install from npm."
+    },
+    "scanOnCreate": {
+      "type": "boolean",
+      "default": false,
+      "description": "Run `offing scan` in the workspace after the container is created."
+    }
+  },
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "postCreateCommand": "/usr/local/share/offing/post-create.sh"
+}

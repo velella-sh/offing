@@ -12,7 +12,15 @@ const pins = {
   "README.md": [action],
   "docs/playbooks/github.md": [action],
   "docs/GITHUB_ACTION.md": [action, new RegExp(`(<release-commit-sha> # v)${semver}`, "g")],
-  "docs/INSTALL.md": [action, packagePin, new RegExp(`(ghcr.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/INSTALL.md": [
+    action,
+    packagePin,
+    new RegExp(`(ghcr.io/velella-sh/offing:)${semver}`, "g"),
+    new RegExp(`(ghcr\\.io/velella-sh/offing/offing:)${semver}`, "g"),
+  ],
+  "integrations/devcontainer/offing/devcontainer-feature.json": [
+    new RegExp(`("(?:version|default)": ")${semver}`, "g"),
+  ],
   "docs/DISTRIBUTION.md": [packagePin],
   "docs/GITLAB.md": [new RegExp(`(velella-sh/offing/offing@)${semver}`, "g")],
   "docs/STABILITY.md": [action, packagePin],
