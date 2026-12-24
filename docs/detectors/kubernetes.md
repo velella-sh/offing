@@ -39,7 +39,7 @@ It also reports a `Chart.yaml` dependency whose `repository` is one of the retir
 
 A `Chart.yaml` dependency, helmfile release, or Argo CD source is also matched by chart identity to the rules in Ebb's [`registry/helm-charts.json`](https://velella.sh/ebb/helm-charts/). The publisher is recognised by its repository URL. A rule for the whole chart matches any version; a rule for older versions matches only an exact pin it lists. A chart that is only old is not reported. A finding names the successor when the publisher named one.
 
-`offing fix` does not change chart versions: Ebb's current chart rules name no successor version, and Offing never picks one itself. It refuses each chart finding and leaves the file unchanged.
+`offing fix` replaces a `Chart.yaml` dependency only when the Ebb rule names one successor chart from the same publisher and a version for it (the floor of a `>=` range). It rewrites `name` and `version` and keeps the repository URL. It refuses, leaving the file unchanged, when Ebb names no successor, when the chart has a `Chart.lock`, when a `values*.yaml` of the chart configures the replaced dependency, or when the chart already depends on the successor. helmfile and Argo CD findings are never rewritten. The chart rules in the bundled data name no successor yet, so today every chart finding is refused.
 
 Each finding carries its rule's sources, the replacement, migration steps, and suggested verification commands (`kubeconform -strict`, `kubectl apply --dry-run=server`, `helm dependency update`). For removed APIs, the rule's deadline is the date of the release announcement for the release that stopped serving the API; the Kubernetes migration guide names the release but not a date.
 

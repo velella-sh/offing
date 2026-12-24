@@ -1,4 +1,5 @@
 import { defineCodemod } from "./kit/define.js";
+import { planHelmChartReplacements } from "./helm-chart.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 
@@ -10,7 +11,7 @@ import { readManifest, structuralApi, structuralEdits } from "./codemods/shared/
 import type { StructuralApi } from "./codemods/shared/kubernetes-schema.js";
 import { splitApiVersion } from "../detectors/kubernetes/api-version.js";
 import type { Finding, ScanResult } from "../domain.js";
-import type { FilePatch, Refuse } from "./types.js";
+import type { Refuse } from "./types.js";
 
 /**
  * The removed `apiVersion` values the Kubernetes deprecation guide moves with no schema change,
@@ -74,10 +75,12 @@ interface Targets {
   findings: Finding[];
 }
 
+const isChartFinding = (finding: Finding): boolean => finding.ruleId.startsWith("kubernetes.helm-chart.");
+
 function collectTargets(result: ScanResult, refuse: Refuse | undefined): Map<string, Targets> {
   const targets = new Map<string, Targets>();
   for (const finding of result.findings) {
-    if (finding.detector !== "kubernetes") continue;
+    if (finding.detector !== "kubernetes" || isChartFinding(finding)) continue;
     if (finding.location.line === undefined) {
       refuse?.(finding, "The finding names no line to rewrite.");
       continue;
@@ -106,7 +109,8 @@ export const kubernetesApiVersionFixer = defineCodemod({
   async plan(result, refuse) {
     const targets = collectTargets(result, refuse);
 
-    const patches: FilePatch[] = [];
+    const chartFindings = result.findings.filter(isChartFinding);
+    const patches = await planHelmChartReplacements({ ...result, findings: chartFindings }, refuse);
     for (const [path, { lines, findings }] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
       const decline = (reason: string) => {
         for (const finding of findings) refuse?.(finding, reason);
@@ -189,7 +193,7 @@ function apiLineEdits(
 /** Why the finding names no safe rewrite, decided from the finding itself. */
 function refusedReason(finding: Finding): string {
   if (finding.ruleId.startsWith("kubernetes.helm"))
-    return "Offing does not change Helm chart versions. Choose the successor chart or a maintained repository by hand.";
+    return "Offing does not move a chart to another repository. Choose a maintained repository by hand.";
   const match = DECLARATION.exec(finding.summary);
   const from = match?.[1];
   if (from === undefined) return "The finding does not name the declaration's API version.";

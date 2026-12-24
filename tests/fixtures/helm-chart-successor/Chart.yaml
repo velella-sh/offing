@@ -1,0 +1,8 @@
+apiVersion: v2
+name: sample
+description: A chart whose one dependency is a deprecated chart with a successor.
+version: 0.1.0
+dependencies:
+  - name: argocd-applicationset
+    version: "1.12.1"
+    repository: https://argoproj.github.io/argo-helm

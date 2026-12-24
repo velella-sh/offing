@@ -106,5 +106,5 @@ test("offing fix refuses a deprecated chart and leaves it unchanged", async () =
   const { patches, refusals } = await planFixReport(result);
   assert.deepEqual(patches, []);
   assert.equal(refusals.length, 2);
-  assert.match(refusals[0]!.reason, /does not change Helm chart versions/);
+  assert.match(refusals[0]!.reason, /names no successor chart/);
 });
