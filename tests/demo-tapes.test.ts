@@ -97,31 +97,18 @@ test("every media link on the demos page resolves to a verified manifest entry",
   assert.deepEqual([...pageLinks], []);
 });
 
-test("every README GIF is an existing file of the recorded release or of one labelled candidate", async () => {
+test("every README GIF is an existing file of the recorded release", async () => {
   await verifyDemoManifest(root);
   const readme = await readFile(join(root, "README.md"), "utf8");
-  const [released = "", candidate = ""] = readme.split("### Not yet published");
   const inventory = JSON.parse(await readFile(join(root, manifest), "utf8")) as {
     recordings: { outputs: { path: string }[] }[];
-    supplemental: { path: string; kind: string; sourceRevision: string }[];
   };
-  const gifs = (text: string) => [...text.matchAll(/\/main\/(docs\/[\w./-]+\.gif)/gu)].map((match) => match[1] ?? "");
+  const gifs = [...readme.matchAll(/\/main\/(docs\/[\w./-]+\.gif)/gu)].map((match) => match[1] ?? "");
   const recorded = new Set(inventory.recordings.flatMap(({ outputs }) => outputs.map(({ path }) => path)));
-  assert.ok(gifs(released).length > 0);
-  assert.equal(
-    gifs(readme).length,
-    [...readme.matchAll(/\.gif\b/gu)].length,
-    "README GIF outside the checked URL form",
-  );
+  assert.ok(gifs.length > 0);
+  assert.equal(gifs.length, [...readme.matchAll(/\.gif\b/gu)].length, "README GIF outside the checked URL form");
   // verifyDemoManifest ties every recording to the one `offingVersion` and to its file.
-  for (const path of gifs(released)) assert.ok(recorded.has(path), `${path} is not a release recording`);
-  const revisions = gifs(candidate).map((path) => {
-    const entry = inventory.supplemental.find((item) => item.path === path);
-    if (recorded.has(path)) return undefined;
-    assert.equal(entry?.kind, "candidate", `${path} is not a recorded candidate`);
-    return entry.sourceRevision;
-  });
-  assert.ok(new Set(revisions.filter(Boolean)).size <= 1, "README candidate GIFs come from different builds");
+  for (const path of gifs) assert.ok(recorded.has(path), `${path} is not a release recording`);
 });
 
 test("the tapes behind the README GIFs share one frame, theme and font", async () => {

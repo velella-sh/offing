@@ -33,6 +33,13 @@ const recordings = [
   { tape: "demos/drift.tape", outputs: ["docs/demos/drift.gif"] },
   { tape: "demos/lineage.tape", outputs: ["docs/demos/lineage.gif"] },
   { tape: "demos/hero.tape", outputs: ["docs/assets/demos/hero.gif"] },
+  { tape: "demos/actions-rescue.tape", outputs: ["docs/demos/actions-rescue.gif"] },
+  { tape: "demos/eol-bot.tape", outputs: ["docs/demos/eol-bot.gif"] },
+  { tape: "demos/org-dashboard.tape", outputs: ["docs/demos/org-dashboard.gif"] },
+  { tape: "demos/upgrade-on-demand.tape", outputs: ["docs/demos/upgrade-on-demand.gif"] },
+  { tape: "demos/agents-fresh-claude-code.tape", outputs: ["docs/demos/agents-fresh-claude-code.gif"] },
+  { tape: "demos/agents-fresh-codex.tape", outputs: ["docs/demos/agents-fresh-codex.gif"] },
+  { tape: "demos/agents-fresh-cursor.tape", outputs: ["docs/demos/agents-fresh-cursor.gif"] },
 ] as const;
 
 export const captionFiles = recordings.flatMap(({ tape, outputs }) =>
@@ -70,23 +77,6 @@ const supplemental = [
     kind: "candidate",
     sourceRevision: "f3fbf8cab61fe772c28ab8440fe4cbe484ce8a2d",
   },
-  // Built by `bash demos/build.sh --candidate`; rebuild from the published release before claiming a version.
-  ...(
-    [
-      ["actions-rescue", "b3767fdc84f6131cd213913437ac050ab576f0d2dd547f19a4a41b2147c324b5"],
-      ["eol-bot", "be6a17cd0b5e5df841a14187f298b89ea37d9ecc635530bbd1773ad5844181b9"],
-      ["org-dashboard", "c8cbca6eb5e01e3b60c6f0d2240b26d4263a281a3733e21e72078e404ba511bf"],
-      ["upgrade-on-demand", "d06998960b9ad3ba764774af994e78d264404105833533ce044761d240742771"],
-      ["agents-fresh-claude-code", "ed1885195dc2fd2ea19850584e1ea81340ca938965d20f6a650eb2d6947dfe42"],
-      ["agents-fresh-codex", "379083afacb234bc0769ccbf4860fa946bd2f92a5c846c59cbd1d32837366ec7"],
-      ["agents-fresh-cursor", "8ddea77831940edc17b166e95e36586230ed000289a99ba03cbc341d36825128"],
-    ] as const
-  ).map(([name, sha256]) => ({
-    path: `docs/demos/${name}.gif`,
-    sha256,
-    kind: "candidate",
-    sourceRevision: "1bc6359fb340234c96ec22b49a7ddb89b669fcf1",
-  })),
 ];
 
 const mediaPaths = new Set([...recordings.flatMap(({ outputs }) => outputs), ...supplemental.map(({ path }) => path)]);

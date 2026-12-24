@@ -1,6 +1,5 @@
 # Offing demo tape: Preview the fix for broken GitHub Actions workflows.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record actions-rescue.
 Output docs/demos/actions-rescue.gif
 
 Require node
@@ -27,8 +26,6 @@ Type@1ms 'source demos/colorize.sh && offing_demo_rescue && clear' Enter
 Wait@10s /❯ *$/
 Show
 
-Type "# Candidate build, not yet published" Enter
-Wait@30s /❯ *$/
 Type "cat .github/workflows/ci.yml" Enter
 Wait+Screen@30s /set-output/
 Wait@30s /❯ *$/

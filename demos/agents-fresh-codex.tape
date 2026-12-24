@@ -1,6 +1,5 @@
 # Offing demo tape: Replay a recorded Codex hook payload. No model or host is running.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record agents-fresh-codex.
 Output docs/demos/agents-fresh-codex.gif
 
 Require node
