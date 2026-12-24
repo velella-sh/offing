@@ -12,6 +12,7 @@ import type {
 } from "../detectors/java/jdk-version.js";
 import { parseGradle } from "../detectors/java/parse-gradle.js";
 import { parsePom } from "../detectors/java/parse-pom.js";
+import { undatedReason } from "../cooldown.js";
 import type { Finding } from "../domain.js";
 import type { FilePatch, Refuse } from "./types.js";
 
@@ -85,6 +86,11 @@ export const javaFixer = defineCodemod({
   rules: ["java.jdk.*"],
   async plan(result, refuse) {
     const targets = javaTargets(result.findings, refuse);
+    const held = await undatedReason(result.root, "A newer Java release");
+    if (held !== undefined) {
+      for (const finding of [...targets.values()].flatMap((entry) => entry.findings)) refuse?.(finding, held);
+      return [];
+    }
     const patches: FilePatch[] = [];
     for (const [path, target] of [...targets].sort(([left], [right]) => left.localeCompare(right))) {
       const patch = await planFile(result.root, path, target, refuse);

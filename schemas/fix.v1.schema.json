@@ -8,6 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": { "const": "offing.fix.v1" },
+    "note": { "type": "string", "minLength": 1, "description": "Why these versions were selected. Present when a `cooldown` applies." },
     "patches": {
       "type": "array",
       "description": "Unified diffs ordered by path, so the array pipes into `git apply` when the patches are concatenated.",

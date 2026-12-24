@@ -7,6 +7,7 @@ import { parse as parseToml } from "smol-toml";
 
 import { renderDiff } from "../agent-instructions.js";
 import { loadDataFile } from "../ebb-data.js";
+import { cooldownDays, cooldownReason, lineReleaseDate } from "../cooldown.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { FilePatch, Refuse } from "./types.js";
@@ -28,6 +29,15 @@ export const pythonFixer = defineCodemod({
     if (supported === undefined) {
       for (const finding of [...targets.values()].flat())
         refuse?.(finding, "The registry names no supported Python line for the scan date.");
+      return [];
+    }
+
+    const day = result.asOf ?? result.scannedAt.slice(0, 10);
+    const days = await cooldownDays(result.root);
+    const released = days === 0 ? undefined : await lineReleaseDate("python", supported, day);
+    const held = cooldownReason(`Python ${supported}`, released, day, days);
+    if (held !== undefined) {
+      for (const finding of [...targets.values()].flat()) refuse?.(finding, held);
       return [];
     }
 

@@ -271,6 +271,12 @@
       ],
       "description": "Fixer ids, such as runtime-pins, whose verified fix pull request may auto-merge. Off when absent."
     },
+    "cooldown": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650,
+      "description": "Days a release must have been out before fix, upgrade or Autopilot selects it. A target with no Ebb release date is not selected. Off when absent or 0."
+    },
     "autopilot": {
       "type": "object",
       "description": "Limits for an explicitly requested Autopilot run. Reading config alone starts no processes.",

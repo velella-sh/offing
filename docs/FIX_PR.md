@@ -80,3 +80,16 @@ A workflow run in a private GitHub sandbox built the Action from Offing commit `
 | 1 | 2 | 0 |
 
 The receipt was **Partially resolved**. Two notices about the future Node.js 24 end-of-life date remained in the sandbox workflows, so the verification result reported `failed`. The suggested commands were `not-run`. The workflow succeeded at opening the pull request and uploading its evidence. Review the remaining findings and run your project's checks before merging.
+
+## Cooldown
+
+`cooldown` in `.offing.json` holds back releases that are too new for `fix`, `upgrade` and Autopilot:
+
+```json
+{ "cooldown": 30 }
+```
+
+A target is selected only when Ebb dates its release at least that many days back, and the pull request says why.
+Ebb dates Node.js and Python release lines, and versions of the npm packages its release table covers. A runtime
+patch release, a Go or Java release, an image tag, an action release or a package outside the table has no date, so it
+is not selected and the refusal gives that reason. See [decision 0121](decisions/0121-cooldown.md).

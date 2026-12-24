@@ -1,4 +1,5 @@
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
+import { unpickedReason } from "../../cooldown.js";
 import { loadDataFile } from "../../ebb-data.js";
 import { defineCodemod } from "../kit/define.js";
 import type { Finding } from "../../domain.js";
@@ -85,6 +86,11 @@ export const renameCodemodsFixer = defineCodemod({
     const compatible = result.findings.filter(
       ({ ruleId }) => compatibleRules.includes(ruleId) || pythonImportRules.includes(ruleId),
     );
+    const held = await unpickedReason(result.root, "The replacement package's version");
+    if (held !== undefined) {
+      for (const finding of compatible) refuse?.(finding, held);
+      return [];
+    }
     const { edits, tracked } = renameTargets(compatible, renames, refuse);
     const patches: FilePatch[] = [];
     const originals = new Map<string, string[]>();

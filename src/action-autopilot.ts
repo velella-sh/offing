@@ -5,6 +5,7 @@ import type { AutopilotConfig } from "./autopilot/limits/config.js";
 import { runReplayLoop } from "./autopilot/replay.js";
 import { startRun, type AutopilotRun } from "./autopilot/state.js";
 import { withAutopilotWorktree } from "./autopilot/worktree.js";
+import { cooldownDays } from "./cooldown.js";
 import { git } from "./fix/git.js";
 import { autopilotEvidence, writeAutopilotArtifact } from "./github-action/autopilot-evidence.js";
 import { recordAutopilotOutcome } from "./github-action/autopilot-tracking.js";
@@ -94,9 +95,14 @@ async function publishWave(
   const verify = `\nVerify from outside: download the run artifact, check out \`${head}\` and run \`offing verify offing-proof.json --repo .\`.\n`;
   const link = url ? `\n[Workflow proof and test logs](${url}#artifacts)\n` : "";
   const details = draft ? `\nStopped — ${run.stopReason ?? "verification incomplete"}.\n` : "";
+  const days = await cooldownDays(location.tree);
+  const why =
+    days === 0
+      ? ""
+      : `\nCooldown: ${days} days, applied to the deterministic fixers. Versions the agent wrote were not checked.\n`;
   await reportPublication(
     env,
-    await reconcileAutopilotPullRequest(target, { head, draft, body: proof.body + details + link + verify }),
+    await reconcileAutopilotPullRequest(target, { head, draft, body: proof.body + why + details + link + verify }),
   );
 }
 

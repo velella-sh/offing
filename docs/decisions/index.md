@@ -140,3 +140,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0118](0118-image-variant-upgrade.md) | Keep the image variant when upgrading base images | Keep the tag suffix, warn on a distribution change, and judge images in Kubernetes manifests. |
 | [0119](0119-safe-auto-merge.md) | Auto-merge only through GitHub, only for verified fix pull requests | Allow list of fixer ids, off by default, gated on a passed receipt and a required check. |
 | [0120](0120-merge-confidence-signals.md) | Merge confidence signals on fix pull requests | Age and adoption from Ebb, success rate from reviewed public receipts, no rate below 5. |
+| [0121](0121-cooldown.md) | Wait before selecting a new release | `cooldown` days in `.offing.json`; a target without an Ebb release date is not selected. |

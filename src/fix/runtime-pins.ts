@@ -11,6 +11,7 @@ import { loadDataFile } from "../ebb-data.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { addDays } from "@velella/ebb/forecast";
+import { cooldownDays, cooldownReason, lineReleaseDate } from "../cooldown.js";
 import { DEFAULT_MINIMUM_SUPPORT_DAYS } from "../recommend.js";
 import { declarationOffset, parsePackageManifest } from "../detectors/npm/manifest.js";
 import { MISE_FILE_NAMES, parseMisePins } from "../version-files/mise.js";
@@ -122,7 +123,7 @@ export const runtimePinsFixer = defineCodemod({
     const targetFor = (pin: Pin, value: string) => resolveTarget(pin.runtime, value);
     const patches: FilePatch[] = [];
     for (const [path, entry] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
-      const patch = await planFile(result.root, path, entry, targetFor, refuse);
+      const patch = await planFile(result.root, path, entry, targetFor, resolveTarget.held, refuse);
       if (patch !== undefined) patches.push(patch);
     }
     return patches;
@@ -150,13 +151,19 @@ function runtimeTargets(findings: readonly Finding[], refuse: Refuse | undefined
   return targets;
 }
 
+type TargetFor = ((runtime: Runtime, value: string) => Promise<string | undefined>) & {
+  /** Why the cooldown held back the line this runtime would have moved to. */
+  held: (runtime: Runtime) => string | undefined;
+};
+
 /** The target version for a pin: the lowest uncovered Node.js major, or the lowest supported Python line; each registry is read once. */
-export function runtimeTarget(result: ScanResult): (runtime: Runtime, value: string) => Promise<string | undefined> {
+export function runtimeTarget(result: ScanResult): TargetFor {
   let covered: Promise<Set<number>> | undefined;
   let nodeLines: Promise<RuntimeLine[]> | undefined;
   let python: Promise<string | undefined> | undefined;
   const day = result.asOf ?? result.scannedAt.slice(0, 10);
-  return async (runtime, value) => {
+  const held = new Map<Runtime, string>();
+  const nextLine = async (runtime: Runtime, value: string) => {
     if (runtime === "node") {
       return nextSupportedNode(
         await (covered ??= coveredNodeMajors(day)),
@@ -169,6 +176,16 @@ export function runtimeTarget(result: ScanResult): (runtime: Runtime, value: str
     const current = semver.coerce(value);
     return target && current && semver.lt(current, `${target}.0`) ? target : undefined;
   };
+  const select = async (runtime: Runtime, value: string) => {
+    const next = await nextLine(runtime, value);
+    const days = next === undefined ? 0 : await cooldownDays(result.root);
+    if (next === undefined || days === 0) return next;
+    const reason = cooldownReason(`${runtime} ${next}`, await lineReleaseDate(runtime, next, day), day, days);
+    if (reason === undefined) return next;
+    held.set(runtime, reason);
+    return undefined;
+  };
+  return Object.assign(select, { held: (runtime: Runtime) => held.get(runtime) });
 }
 
 async function scheduleLines(runtime: "node" | "python", day: string): Promise<RuntimeLine[]> {
@@ -181,6 +198,7 @@ async function planFile(
   path: string,
   { lines, findings }: Targets,
   targetFor: (pin: Pin, value: string) => Promise<string | undefined>,
+  held: (runtime: Runtime) => string | undefined,
   refuse: Refuse | undefined,
 ): Promise<FilePatch | undefined> {
   const absolute = resolve(root, path);
@@ -213,7 +231,8 @@ async function planFile(
     const pin = required(lines.get(index + 1), "the pin for the finding line");
     const line = original[index] ?? "";
     const value = pin.value(line);
-    const reason = refusalReason(line, pin, value === undefined ? undefined : await targetFor(pin, value));
+    const target = value === undefined ? undefined : await targetFor(pin, value);
+    const reason = refusalReason(line, pin, target, held(pin.runtime));
     if (reason !== undefined) refuse?.(finding, reason);
   }
   return patch;
@@ -241,7 +260,7 @@ async function rewritePins(
 }
 
 /** Why the pin on `line` still holds the finding's value, or undefined when it is already past the target. */
-function refusalReason(line: string, pin: Pin, target: string | undefined): string | undefined {
+function refusalReason(line: string, pin: Pin, target: string | undefined, held?: string): string | undefined {
   if (pin.value(line) === undefined) {
     if (pin.kind === "tool") return "The tool declaration is not a single literal version.";
     if (pin.kind === "engines" && !ENGINES_NODE.test(line)) return "The file has no `engines.node` value to rewrite.";
@@ -249,6 +268,7 @@ function refusalReason(line: string, pin: Pin, target: string | undefined): stri
     return "The pin is a range, not an exact version.";
   }
   if (target === undefined) {
+    if (held !== undefined) return held;
     return pin.runtime === "node"
       ? "The rule names no supported Node.js line."
       : "No supported Python line is known for the scan date.";
