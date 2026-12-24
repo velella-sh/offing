@@ -6,14 +6,6 @@ name: Rules (changed)
 # Offline: it reads the checkout and the installed packages only. There is no secret and no write scope.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "package-lock.json"
-      - "tests/fixtures/**"
-      - "src/rule-test.ts"
-      - "tools/changed-rules.ts"
-      - ".github/workflows/rules.yml"
   pull_request:
     paths:
       - "package-lock.json"

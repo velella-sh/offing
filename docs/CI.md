@@ -44,8 +44,8 @@ updates this page in the same change as the workflow edit.
 Wall-clock time is not the only cost. A pull request also spends **runner minutes**: for each job,
 its `timeout-minutes` times the number of jobs its matrix expands to, summed over every workflow
 that can start on `pull_request`. The budget is **350 runner minutes**: the 325-minute ceiling measured on
-2026-11-04 plus the 25-minute `mutation-pr.yml` job that mutation-tests the changed lines (#2104). [`ci.yml`](../.github/workflows/ci.yml) is the largest part: six `check` shards at
-13 minutes each, the pull-request coverage jobs (46 minutes combined), the Windows cross-OS run, `docs`, and the small jobs.
+2026-11-04 plus the 25-minute `mutation-pr.yml` job that mutation-tests the changed lines (#2104). [`ci.yml`](../.github/workflows/ci.yml) is the largest part: the pull-request `check` shards,
+the coverage jobs, the Windows cross-OS run, `docs`, and the small jobs.
 
 `npm run check` runs [`tools/check-workflow-change.ts`](../tools/check-workflow-change.ts), which
 recomputes the ceiling from the workflow files and fails above the budget. It is offline: it reads
@@ -73,12 +73,12 @@ Do not raise it to make a single change pass.
 
 - Classify docs-only vs code ([`ci.yml`](../.github/workflows/ci.yml) `changes` job).
 - `npm run check` on Ubuntu with Node 24, without the test suite: the `coverage-record` shards below
-  run every test. Node 22 runs on the merge queue, `main`, and release pull
-  requests only.
+  run every test. Node 22 runs nightly and on release pull requests and
+  commits only.
 - Release pull requests run the `check` shards with tests, and only the test files a change can reach,
   from an import map ([`tools/run-tests-selection.ts`](../tools/run-tests-selection.ts)). Shared paths,
   configuration, fixtures, the registry, and the map's own code run everything.
-- The six `coverage-record` shards run the full suite between them. They use
+- The three `coverage-record` shards run the full suite between them. They use
   [coverage timings](../benchmarks/coverage-file-timings.json) from instrumented Ubuntu Node 24 runs.
   Refresh these estimates by taking the median per file from `test-times.json` in both raw V8 coverage
   archives of several recent code pull requests. A test file cannot be split across shards, so keep
@@ -157,7 +157,8 @@ for the Mizzen site, and build the site instead.
 - Do not cancel a `main` run that is the only verification left for a commit. Report cancelled
   share; keep it under 5%.
 
-**Today.** The full `ci.yml` gate still runs on `push` to `main` as a belt-and-suspenders check
+**Today.** Pushes to `main` share one concurrency group, so a burst of merges verifies the running and the
+newest commit only (release commits always run). The full `ci.yml` gate still runs on `push` to `main` as a belt-and-suspenders check
 while post-merge jobs (badges, Pages) share that workflow. Thinning `main` to side effects only
 stays a follow-up; the queue is already the landing proof.
 
@@ -176,7 +177,8 @@ stays a follow-up; the queue is already the landing proof.
 | Record full corpus | `corpus.yml` (`record`) | Twice monthly |
 | Scorecard + floor | `scorecard.yml`, `scorecard-floor.yml` | Weekly |
 | CodeQL (scheduled scan) | `codeql.yml` | Weekly (also runs on every PR and main push) |
-| Open alerts gate | `open-alerts.yml` | Push to main + daily |
+| Open alerts gate | `open-alerts.yml` | Daily |
+| Node 22 check shards | `ci.yml` | Nightly |
 | MCP listings | `mcp-listings.yml` | Weekly |
 | Label sync | `labels.yml` | Weekly + path pushes |
 
@@ -621,9 +623,9 @@ just because a later task will fold it.
 
 | File | Lane | Trigger | Purpose |
 | --- | --- | --- | --- |
-| `ci.yml` | Pull request / merge queue / main | `pull_request`, `push` to `main`, `merge_group` | Main gate: classify docs vs code, `npm run check` matrix, quality, self-scan path, and the required `ci-ok` aggregator |
+| `ci.yml` | Pull request / merge queue / main / nightly | `pull_request`, `push` to `main`, `merge_group`, nightly schedule | Main gate: classify docs vs code, `npm run check` matrix, quality, self-scan path, and the required `ci-ok` aggregator |
 | `decisions.yml` | Pull request | `pull_request` on contract paths | Fail when a public-contract change lacks a decision record |
-| `rules.yml` | Pull request / main | `pull_request` / `push` on fixture paths and `package-lock.json` | Fixture-test the rules the diff can affect |
+| `rules.yml` | Pull request | `pull_request` on fixture paths and `package-lock.json` | Fixture-test the rules the diff can affect |
 | `docs-doctor.yml` | Pull request / merge queue | `pull_request` on docs site paths; `workflow_call` from `ci.yml`; `workflow_dispatch` | `mizzen check` on the documentation site (errors fail; warnings are reported) |
 | `site-budget.yml` | Pull request / merge queue | `pull_request` on site paths; `workflow_call` from `ci.yml`; `workflow_dispatch` | Fail when the docs site exceeds size or LCP budgets |
 | `fuzz.yml` | Pull request / nightly | `pull_request` on parser paths; nightly schedule; `workflow_dispatch` | Deeper parser fuzz than the tight budget inside `npm run check` |
@@ -635,11 +637,11 @@ just because a later task will fold it.
 | `large-monorepos.yml` | Nightly | Nightly schedule; `workflow_dispatch` | Check out the five pinned large public monorepos, record scan wall time and peak RSS, publish the summary artifact |
 | `ci-health.yml` | Nightly | `workflow_run` of CI on `main`; schedules; `workflow_dispatch` | Open/close devops issues on main failures, measure CI duration, quarantine flaky tests |
 | `mutation.yml` | Nightly | Nightly schedule; `workflow_dispatch` | Mutation testing matrix (too slow for the merge gate) |
-| `corpus.yml` | Pull request / main / nightly | `pull_request` / `push` on detector paths; weekly + twice-monthly schedules; `workflow_dispatch` with `mode` (`affected` / `full` / `record`) | Affected-ecosystem signal; full public corpus validate in eight shards plus a merge job; recorded full-run PR |
+| `corpus.yml` | Pull request / nightly | `pull_request` on detector paths; weekly + twice-monthly schedules; `workflow_dispatch` with `mode` (`affected` / `full` / `record`) | Affected-ecosystem signal; full public corpus validate in eight shards plus a merge job; recorded full-run PR |
 | `scorecard.yml` | Nightly | Weekly schedule; `branch_protection_rule`; `workflow_dispatch` | OpenSSF Scorecard publish + SARIF upload |
 | `scorecard-floor.yml` | Nightly | Weekly schedule (after Scorecard); `workflow_dispatch` | Alert when the published Scorecard score is below the QUALITY.md floor |
 | `codeql.yml` | Pull request / main / nightly | Every `pull_request`; `push` to `main`; weekly schedule; `workflow_dispatch` | CodeQL analysis of every proposed change and `main` |
-| `open-alerts.yml` | Push to main | Push to `main`; daily schedule; `workflow_dispatch` | Fail on any open code-scanning or Dependabot alert on `main` that `tools/open-alerts-baseline.json` does not accept |
+| `open-alerts.yml` | Nightly | Daily schedule; `workflow_dispatch` | Fail on any open code-scanning or Dependabot alert on `main` that `tools/open-alerts-baseline.json` does not accept |
 | `mcp-listings.yml` | Nightly | Weekly schedule; `workflow_dispatch` | Compare tracked MCP directory listings to `server.json` |
 | `publish.yml` | Release | `workflow_call` from `release.yml` | package smoke and MCP Registry (the npm publish itself is in `release.yml`) |
 | `gitlab-sync.yml` | Release | `v*` tags; `workflow_dispatch` | Push the release commit and tags to the GitLab CI/CD Catalog project |

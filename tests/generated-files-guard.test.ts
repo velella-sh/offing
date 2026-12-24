@@ -206,20 +206,17 @@ test("described findings name the regeneration command and the inventory", () =>
   );
 });
 
-test("ci.yml runs the guard on pull requests and ci-ok requires it", () => {
+test("ci.yml runs the guard on pull requests in the changes job, which ci-ok requires", () => {
   const workflow = parse(readFileSync(workflowPath, "utf8")) as {
-    jobs: Record<string, { if?: string; needs?: string[] | string; steps?: { run?: string }[] }>;
+    jobs: Record<string, { needs?: string[]; steps?: { if?: string; run?: string }[] }>;
   };
-  const job = workflow.jobs["generated-files"];
-  assert.ok(job, "generated-files is missing from ci.yml");
-  assert.match(job.if ?? "", /pull_request/);
-  assert.match(job.if ?? "", /merge_group/);
-  const commands = (job.steps ?? []).map((step) => step.run ?? "").join("\n");
-  assert.match(commands, /tools\/check-generated-files\.ts/);
-
-  const needs = workflow.jobs["ci-ok"]?.needs;
-  const list = Array.isArray(needs) ? needs : needs === undefined ? [] : [needs];
-  assert.ok(list.includes("generated-files"), "ci-ok must depend on generated-files");
+  const guard = (workflow.jobs["changes"]?.steps ?? []).find((step) =>
+    step.run?.includes("tools/check-generated-files.ts"),
+  );
+  assert.ok(guard, "the changes job does not run the guard");
+  assert.match(guard.if ?? "", /pull_request/);
+  assert.match(guard.if ?? "", /merge_group/);
+  assert.ok(workflow.jobs["ci-ok"]?.needs?.includes("changes"), "ci-ok must depend on changes");
 });
 
 test("the command refuses an edit to a Release time output unless --release is given", () => {

@@ -164,7 +164,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   // Only ordinary PRs use the two required Node 24 coverage shards in place of secondary check jobs.
   assert.deepEqual(workflow.jobs.check.strategy?.matrix, {
     os: ["ubuntu-latest"],
-    node: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[24]' || '[24,22]') }}",
+    node: "${{ fromJSON((github.event_name == 'schedule' || startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.head_commit.message, 'chore: release')) && '[24,22]' || '[24]') }}",
     shard: [0, 1, 2],
     pr_coverage:
       "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}",
@@ -215,7 +215,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.equal(workflow.jobs.check.if, "needs.changes.outputs.docs_only != 'true'");
   assert.equal(record.if, `github.event_name == 'pull_request' && ${workflow.jobs.check.if}`);
   assert.equal(record["runs-on"], "ubuntu-latest");
-  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2]);
   const recordSetup = record.steps.find((step) => step.uses === "$/.github/actions/setup");
   assert.deepEqual(recordSetup?.with, { "node-version": "24", cache: "npm" });
   const raw = record.steps.find((step) => step.name === "Record raw V8 coverage");
@@ -223,7 +223,7 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.match(String(raw.run), /run-tests\.ts/);
   const rawEnv = raw.env as Record<string, string>;
   assert.equal(rawEnv.OFFING_TEST_SHARD, "${{ matrix.shard }}");
-  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "6");
+  assert.equal(rawEnv.OFFING_TEST_SHARD_COUNT, "3");
   assert.ok(rawEnv.OFFING_TEST_COVERAGE_DIRECTORY);
   assert.equal(rawEnv.OFFING_AFFECTED_FILES, undefined);
 
@@ -245,8 +245,8 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   assert.ok(replay);
   assert.match(String(replay.run), /replay-v8-coverage\.ts/);
   // Every recorded shard is replayed: a missing one would silently lower the measured coverage.
-  assert.match(String(replay.run), /for shard in 0 1 2 3 4 5; do/);
-  assert.match(String(replay.run), /offing-coverage-\{0,1,2,3,4,5\}/);
+  assert.match(String(replay.run), /for shard in 0 1 2; do/);
+  assert.match(String(replay.run), /offing-coverage-\{0,1,2\}/);
 
   const collect = coverageNamed(/Run the suite once with coverage/i);
   assert.ok(collect);

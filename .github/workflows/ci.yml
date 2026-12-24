@@ -2,22 +2,26 @@ name: CI
 
 # The repository ruleset on main requires the merge queue and the ci-ok check from this
 # workflow. merge_group is the landing proof; pull_request is feedback; push to main is
-# post-merge (and still re-runs the gate until a follow-up thins it). See MAINTAINERS.md.
+# post-merge (and still re-runs the gate until a follow-up thins it). The nightly schedule adds
+# the Node 22 shards. See MAINTAINERS.md.
 
 on:
   pull_request:
   push:
     branches: [main]
   merge_group:
+  schedule:
+    - cron: "17 2 * * *" # Nightly: the only run of Node 22 outside a release.
 
 permissions:
   contents: read
 
 concurrency:
   # Pull requests share one group per number so a newer push supersedes the older run.
-  # Push and merge_group key on the commit SHA so a burst of merges never cancels (or
-  # replaces while pending) another commit's verification — the only proof that commit has.
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  # Pushes to main share one group: one run executes and one waits, and a newer push replaces the
+  # waiting one, so a burst of merges does not queue a full run per commit. A running one is never
+  # cancelled. Release commits, merge_group and the schedule key on the SHA and are never replaced.
+  group: "ci-${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'chore: release') && github.ref) || github.sha }}"
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -117,27 +121,15 @@ jobs:
             echo "docs_only=$docs_only"
             echo "site=$site"
           } >> "$GITHUB_STEP_SUMMARY"
-
-  # Refuses a pull request that commits a build output back into the tree. The list and the marker
-  # convention come from docs/generated-files.md. It runs on every pull request, including a
-  # documentation-only one, because that is where a stray generated file usually lands.
-  generated-files:
-    name: generated-files
-    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          # The guard diffs the change set against the base commit.
-          fetch-depth: 0
-          persist-credentials: false
+      # Refuses a pull request that commits a build output back into the tree. The list and the marker
+      # convention come from docs/generated-files.md. It runs on documentation-only changes too,
+      # because that is where a stray generated file usually lands.
       - uses: $/.github/actions/setup
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         with:
           install: false
       - name: Refuse newly committed generated files
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           # Only the release pull request may edit CHANGELOG.md; everything else adds a fragment under changes/.
@@ -148,7 +140,7 @@ jobs:
     # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the
     # coverage-record shards already run the full Node 24 suite, so this job runs no tests there.
     # Release pull requests, the merge queue and main run the check shards with tests.
-    # Node 22 is left out of ordinary pull requests to save runner minutes.
+    # Node 22 runs for releases and nightly only, to save runners.
     name: check (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }})
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
@@ -156,7 +148,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[24]' || '[24,22]') }}"
+        node: "${{ fromJSON((github.event_name == 'schedule' || startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.head_commit.message, 'chore: release')) && '[24,22]' || '[24]') }}"
         shard: [0, 1, 2]
         pr_coverage: "${{ fromJSON(github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore: release') && '[true]' || '[false]') }}"
         exclude:
@@ -330,6 +322,9 @@ jobs:
   # rest of its test shard down with it. Re-running this job alone costs about a minute.
   hook-latency:
     name: hook-latency
+    # Shows red but does not fail the run or ci-ok: a shared runner misses the budget at random.
+    # The release pack still enforces it.
+    continue-on-error: true
     needs: changes
     if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
@@ -358,10 +353,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2]
     runs-on: ubuntu-latest
     # Above the per-file test timeout in tools/run-tests.ts, so a hung file is named before the job is cancelled.
-    timeout-minutes: 7
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -381,7 +376,7 @@ jobs:
       - name: Record raw V8 coverage
         env:
           OFFING_TEST_SHARD: "${{ matrix.shard }}"
-          OFFING_TEST_SHARD_COUNT: "6"
+          OFFING_TEST_SHARD_COUNT: "3"
           OFFING_TEST_COVERAGE_DIRECTORY: ${{ runner.temp }}/offing-coverage
         run: node tools/run-tests.ts
       - name: Compress the raw coverage ranges
@@ -533,11 +528,11 @@ jobs:
         run: |
           # Use the exact compiled sources from the same run that recorded the ranges.
           tar --zstd --extract --file="$RUNNER_TEMP/offing-coverage/offing-coverage-0/offing-coverage-dist.tar.zst"
-          for shard in 0 1 2 3 4 5; do
+          for shard in 0 1 2; do
             directory="$RUNNER_TEMP/offing-coverage/offing-coverage-$shard"
             tar --zstd --extract --file="$directory/offing-coverage.tar.zst" --directory="$directory"
           done
-          node tools/replay-v8-coverage.ts "$RUNNER_TEMP"/offing-coverage/offing-coverage-{0,1,2,3,4,5}
+          node tools/replay-v8-coverage.ts "$RUNNER_TEMP"/offing-coverage/offing-coverage-{0,1,2}
       - *coverage-floors
       - *coverage-diff
 
@@ -778,7 +773,7 @@ jobs:
     if: always()
     # Site budget and docs doctor are called above when a queued change touches site files.
     # Lighthouse runs in pages.yml against the Pages build artifact.
-    needs: [changes, generated-files, check, hook-latency, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
+    needs: [changes, check, hook-latency, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -2,8 +2,8 @@ name: Open alerts
 
 # Fails when a code-scanning or Dependabot alert is open on main that tools/open-alerts-baseline.json
 # does not accept (issue #2070). The baseline holds the alerts open when this gate was added; it may
-# only shrink. The failed run links each new alert. It runs after every push to main, daily, and on
-# demand, because Dependabot alerts appear on their own schedule, not on a push.
+# only shrink. The failed run links each new alert. It runs daily and on demand, not on each push,
+# because Dependabot alerts appear on their own schedule.
 #
 # What this job cannot see:
 # - Alerts on pull request branches and other branches: the requests ask for refs/heads/main only.
@@ -20,8 +20,6 @@ name: Open alerts
 # It is deliberately not a required status check: a red run opens follow-up work, as in docs/CI.md.
 
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: "23 5 * * *" # Daily, 05:23 UTC
   workflow_dispatch:

@@ -8,13 +8,6 @@ on:
   schedule:
     - cron: "23 5 * * 2"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "package-lock.json"
-      - "benchmarks/data-replay*"
-      - ".github/workflows/data-replay.yml"
 
 permissions:
   contents: read

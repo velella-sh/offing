@@ -244,10 +244,9 @@ const workflowText = await readFile(resolve(".github/workflows/rules.yml"), "utf
 const workflow = parse(workflowText) as Workflow;
 const workflowJob = workflow.jobs.rules!;
 
-test("the rules workflow runs on pushes to main and on pull requests for fixture and Ebb changes only", () => {
-  assert.deepEqual(Object.keys(workflow.on), ["push", "pull_request"]);
-  assert.deepEqual(workflow.on.pull_request!.paths, workflow.on.push!.paths);
-  assert.deepEqual(workflow.on.push!.paths, [
+test("the rules workflow runs on pull requests for fixture and Ebb changes only", () => {
+  assert.deepEqual(Object.keys(workflow.on), ["pull_request"]);
+  assert.deepEqual(workflow.on.pull_request!.paths, [
     "package-lock.json",
     "tests/fixtures/**",
     "src/rule-test.ts",
