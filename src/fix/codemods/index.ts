@@ -4,6 +4,7 @@ import { loadDataFile } from "../../ebb-data.js";
 import { defineCodemod } from "../kit/define.js";
 import type { Finding } from "../../domain.js";
 import type { FilePatch, Refuse } from "../types.js";
+import { planCoordinateReplacements, reviewedSuccessors } from "./packages/coordinates.js";
 import { planManifestReplacements, standaloneSuccessor, type PackageRename } from "./packages/index.js";
 import { diffFor } from "./shared/edits.js";
 import { readRepositoryFile } from "./shared/source.js";
@@ -72,8 +73,8 @@ interface Tracked {
  */
 export const renameCodemodsFixer = defineCodemod({
   id: "codemods",
-  rules: ["npm.package.*", "python.package.*"],
-  automates: [...compatibleRules, ...pythonImportRules],
+  rules: ["npm.package.*", "python.package.*", ...Object.keys(reviewedSuccessors)],
+  automates: [...compatibleRules, ...pythonImportRules, ...Object.keys(reviewedSuccessors)],
   async plan(result, refuse) {
     if (result.findings.length === 0) return [];
     const npm = result.findings.some(({ ruleId }) => ruleId.startsWith("npm.package."));
@@ -118,7 +119,11 @@ export const renameCodemodsFixer = defineCodemod({
     }
     refuseUnrenamed(tracked, originals, updated, failures, refuse);
     const skippedImports = unpatchedImports(compatible, tracked, originals);
-    return [...patches, ...(await planManifestReplacements(result, rules, renames, skippedImports, refuse))];
+    return [
+      ...patches,
+      ...(await planManifestReplacements(result, rules, renames, skippedImports, refuse)),
+      ...(await planCoordinateReplacements(result, refuse)),
+    ];
   },
 });
 
