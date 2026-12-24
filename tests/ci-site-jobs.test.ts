@@ -62,3 +62,18 @@ test("ci.yml runs the site jobs only in the queue when the change touches site f
   assert.ok(list.includes("site-budget"), "ci-ok must depend on site-budget");
   assert.ok(list.includes("docs-doctor"), "ci-ok must depend on docs-doctor");
 });
+
+// Docker resolves the digest and ignores the tag, so take both from the same release when bumping.
+test("package-smoke runs the Playwright image of the locked Playwright version", () => {
+  const lock = JSON.parse(readFileSync(resolve(".github/site-tools/package-lock.json"), "utf8")) as {
+    packages: Record<string, { version: string }>;
+  };
+  const version = lock.packages["node_modules/playwright"]?.version;
+  const source = readFileSync(resolve(".github/workflows/package-smoke.yml"), "utf8");
+  const tags = [...source.matchAll(/mcr\.microsoft\.com\/playwright(\S*)@sha256:[0-9a-f]{64}/g)];
+  assert.deepEqual(
+    tags.map((match) => match[1]),
+    [`:v${version}-noble`],
+    "update the image tag and digest in package-smoke.yml to match site-tools",
+  );
+});

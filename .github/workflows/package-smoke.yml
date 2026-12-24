@@ -841,7 +841,7 @@ jobs:
             --mount "type=bind,src=$tools,dst=/tools,readonly" \
             --mount "type=bind,src=$site,dst=/site,readonly" \
             --mount "type=bind,src=$evidence,dst=/out" \
-            mcr.microsoft.com/playwright@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579 \
+            mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 \
             node .github/scripts/check-campaign-demo.ts /tools /site /out
           printf -- '- The production demo route passed the WCAG axe audit, forced-colors and keyboard checks, and Lateen desktop and mobile visual comparison.\n' >> "$GITHUB_STEP_SUMMARY"
 
