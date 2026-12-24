@@ -255,7 +255,8 @@ test("action metadata packages the scan and report upload as a reusable action",
     metadata.runs?.steps?.some(
       (step) =>
         step.uses === UPLOAD_ARTIFACT &&
-        step.if === "always() && inputs.upload-report == 'true' && steps.scan.outputs.report-path != ''",
+        step.if ===
+          "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-report == 'true' && steps.scan.outputs.report-path != ''",
     ),
   );
 });
@@ -594,7 +595,10 @@ test("badge upload is opt-in and skips scans that produced no endpoint", async (
   assert.equal(action.outputs["badge-path"]?.value, "${{ steps.scan.outputs.badge-path }}");
   assert.equal(action.runs.steps[0]?.env?.["INPUT_UPLOAD-BADGE"], "${{ inputs.upload-badge }}");
   const upload = action.runs.steps.find((step) => step.name === "Upload README badge endpoint");
-  assert.equal(upload?.if, "always() && inputs.upload-badge == 'true' && steps.scan.outputs.badge-path != ''");
+  assert.equal(
+    upload?.if,
+    "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-badge == 'true' && steps.scan.outputs.badge-path != ''",
+  );
   assert.equal(upload?.uses, UPLOAD_ARTIFACT);
   assert.equal(upload?.with?.path, "${{ steps.scan.outputs.badge-path }}\n${{ steps.scan.outputs.badge-svg-path }}\n");
   assert.equal(action.outputs["badge-svg-path"]?.value, "${{ steps.scan.outputs.badge-svg-path }}");
@@ -1140,7 +1144,10 @@ test("acc-ai-pr-review verifies bot committers and posts opt-in head-pinned revi
   };
   const upload = meta.runs.steps.find((step) => step.name === "Upload agent migration packets");
   assert.equal(upload?.uses, UPLOAD_ARTIFACT);
-  assert.equal(upload?.if, "always() && steps.scan.outputs.agent-packet-path != ''");
+  assert.equal(
+    upload?.if,
+    "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.agent-packet-path != ''",
+  );
   assert.equal(upload?.with?.name, "offing-agent-migration-packets-${{ github.run_attempt }}");
   assert.equal(upload?.with?.path, "${{ steps.scan.outputs.agent-packet-path }}");
   assert.equal(upload?.with?.["retention-days"], 14);

@@ -232,7 +232,10 @@ test("the action uploads one calendar artifact when its file was written", async
   );
   assert.equal(uploads.length, 1);
   assert.match(uploads[0].uses, /^actions\/upload-artifact@/);
-  assert.equal(uploads[0].if, "always() && steps.scan.outputs.forecast-calendar-path != ''");
+  assert.equal(
+    uploads[0].if,
+    "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.forecast-calendar-path != ''",
+  );
   assert.equal(uploads[0].with.path, "${{ steps.scan.outputs.forecast-calendar-path }}");
   assert.equal(uploads[0].with["if-no-files-found"], "warn");
 });

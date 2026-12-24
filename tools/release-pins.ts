@@ -18,6 +18,8 @@ const pins = {
   "docs/STABILITY.md": [action, packagePin],
   "templates/offing.yml": [new RegExp(`(    version:\\n      description:[^\\n]+\\n      default: )${semver}`, "g")],
   "templates/workflows/offing.yml": [action],
+  "templates/forgejo/offing.yml": [action],
+  "docs/FORGEJO.md": [action],
   "integrations/bitbucket/bitbucket-pipelines.yml": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
   "integrations/azure-pipelines/offing.yml": [
     new RegExp(`(  - name: version\\n    displayName: [^\\n]+\\n    type: string\\n    default: )${semver}`, "g"),

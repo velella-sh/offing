@@ -1,0 +1,31 @@
+# Offing lifecycle scan for Forgejo Actions and Gitea Actions, including Codeberg.
+# Copy to .forgejo/workflows/offing.yml (Forgejo) or .gitea/workflows/offing.yml (Gitea).
+# Offing comments on the pull request and sets the "offing" commit status with this server's API.
+
+name: Offing
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  lifecycle:
+    # Use a label your runner offers. The job needs a Linux container engine for `container`.
+    runs-on: ubuntu-latest
+    container: node:24-bookworm
+    steps:
+      # Full URLs, because these servers resolve a short `uses:` against their own action mirror.
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: https://github.com/velella-sh/offing@v0.1.4
+        with:
+          fail-on-severity: high
+          fail-on-eol: "true"
+          fail-within: "30"
+          pr-comment: "true"
+          upload-report: "false"

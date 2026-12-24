@@ -40,6 +40,11 @@ identify Offing in each platform's configuration.
 See the [GitHub Action guide](GITHUB_ACTION.md) and
 [`templates/workflows/offing.yml`](../templates/workflows/offing.yml).
 
+### Forgejo Actions and Gitea Actions
+
+See the [Forgejo and Gitea guide](FORGEJO.md) and
+[`templates/forgejo/offing.yml`](../templates/forgejo/offing.yml).
+
 ### GitLab CI/CD
 
 ```yaml

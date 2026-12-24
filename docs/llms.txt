@@ -25,6 +25,7 @@ Three commands cover most agent use: `npx @velella/offing check pkg:npm/left-pad
 - [Bitbucket Pipelines](https://velella.sh/offing/BITBUCKET/): run the pinned Offing Docker image with lifecycle gates, image scanning, and JSON report artifacts.
 - [Azure Pipelines](https://velella.sh/offing/AZURE_PIPELINES/): run the pinned Offing Docker step template with lifecycle gates, image scanning, and JUnit reports.
 - [Jenkins](https://velella.sh/offing/JENKINS/): run the pinned Offing Docker image from a Jenkinsfile with lifecycle gates, image scanning, and JUnit reports.
+- [Forgejo and Gitea](https://velella.sh/offing/FORGEJO/): run the Offing Action in Forgejo and Gitea Actions with a pull request comment and commit status.
 - [Integration detection](https://velella.sh/offing/INTEGRATIONS/): detection regexes and platform snippets for tools that recognize Offing in CI configuration.
 - [Hooks](https://velella.sh/offing/HOOKS/): a Git pre-push hook that scans before every push, a Claude Code PreToolUse hook that blocks deprecated package installs, a Cursor rule, and a Copilot instructions file that make the agent check a dependency with Offing before adding it.
 - [Capability manifest](https://velella.sh/offing/CAPABILITIES/): how a tool or agent discovers what Offing can do, programmatically.

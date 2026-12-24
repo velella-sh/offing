@@ -41,6 +41,7 @@ test("the published detection patterns cover each Offing token and are shown in 
 test("every pinned CI template and documented integration example matches a detection pattern", async () => {
   const templates = [
     "templates/workflows/offing.yml",
+    "templates/forgejo/offing.yml",
     "templates/offing.yml",
     "integrations/bitbucket/bitbucket-pipelines.yml",
     "integrations/azure-pipelines/offing.yml",

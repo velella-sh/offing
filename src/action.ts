@@ -44,6 +44,7 @@ import { createBaseline, daysBetween } from "./baseline.js";
 import type { Baseline, ExpiredPolicy } from "./baseline.js";
 import { configureActiveData } from "./ebb-data.js";
 import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
+import { detectForge, keepTokenOnForge, postForgeStatus } from "./forge.js";
 
 /** The branch the onboarding app opens its pull request from. */
 const ONBOARDING_BRANCH = "offing/onboarding";
@@ -116,7 +117,8 @@ function reportUrl(): string | undefined {
   const server = process.env.GITHUB_SERVER_URL;
   const repository = process.env.GITHUB_REPOSITORY;
   const runId = process.env.GITHUB_RUN_ID;
-  return process.env["INPUT_UPLOAD-REPORT"] === "true" && server && repository && runId
+  // Forgejo and Gitea get no report artifact, so there is nothing to link.
+  return !detectForge(process.env) && process.env["INPUT_UPLOAD-REPORT"] === "true" && server && repository && runId
     ? `${server}/${repository}/actions/runs/${runId}`
     : undefined;
 }
@@ -288,7 +290,10 @@ async function postComment(body: string, ctx: RunContext, forecastOnly = false):
 async function readCountdown(outcome: GitHubActionOutcome, ctx: RunContext): Promise<PullRequestCountdown | undefined> {
   const pr = ctx.event.pull_request;
   const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repository, GITHUB_RUN_ID: runId } = ctx.env;
-  const receipt = server && repository && runId ? `${server}/${repository}/actions/runs/${runId}#artifacts` : undefined;
+  const receipt =
+    !detectForge(ctx.env) && server && repository && runId
+      ? `${server}/${repository}/actions/runs/${runId}#artifacts`
+      : undefined;
   try {
     const { countdown, receiptPath } = await preparePullRequestCountdown(
       outcome,
@@ -382,6 +387,12 @@ async function postFixSuggestions(
   if (process.env["INPUT_SUGGEST-FIXES"] !== "true" || outcome.suggestions.length === 0) return;
   // A fork's token is read-only and the runner already said so; there is nothing to post.
   if (isForkPullRequest(event)) return;
+  if (detectForge(process.env)) {
+    console.log(
+      "::notice title=Offing fix suggestions skipped::Forgejo and Gitea review comments use a different API.",
+    );
+    return;
+  }
   try {
     const pullRequest = event.pull_request?.number;
     const token = process.env["INPUT_GITHUB-TOKEN"];
@@ -724,6 +735,8 @@ async function reportOutcome(
     writeSummary,
     commandValue,
   });
+  const head = ctx.event.pull_request?.head?.sha;
+  if (!ctx.fork) await postForgeStatus(ctx.env, head, outcome.result.findings.length, !!renderFailure(outcome));
   await updateTrackingIssue(outcome);
   warnAboutStaleData(outcome);
   console.log(runSummary(outcome, ctx.diff, ctx.scanPaths?.length, proposal));
@@ -747,6 +760,7 @@ async function publishForecast(outcome: RunOutcome, ctx: RunContext, months?: nu
 async function main(): Promise<void> {
   try {
     const env: Env = process.env;
+    keepTokenOnForge(env);
     if ((env.INPUT_AUTOPILOT ?? env.OFFING_ACTION_AUTOPILOT) === "true") {
       const { runActionAutopilot } = await import("./action-autopilot.js");
       await runActionAutopilot(env);
