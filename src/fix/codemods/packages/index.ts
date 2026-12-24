@@ -47,7 +47,7 @@ function packageFormat(path: string): "npm" | "pyproject" | "requirements" | und
   return undefined;
 }
 
-async function manifestSource(root: string, path: string): Promise<{ text: string } | { reason: string }> {
+export async function manifestSource(root: string, path: string): Promise<{ text: string } | { reason: string }> {
   const reason = "The dependency manifest is missing or uses a symbolic link.";
   const absolute = insideRepository(root, path);
   if (!absolute || posix.isAbsolute(path) || path.includes("\\") || path.split("/").includes("..")) return { reason };
@@ -144,7 +144,7 @@ async function editsFor(
   return subpath ?? { before: source.text, edits };
 }
 
-function buildManifestPatch(
+export function buildManifestPatch(
   path: string,
   { before, edits, findings, changed }: { before: string; edits: Edit[]; findings: Finding[]; changed: boolean },
   refuse: Refuse | undefined,
