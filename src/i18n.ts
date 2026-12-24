@@ -1,13 +1,14 @@
 // CLI message catalog. The English sentence is the key, so an untranslated message falls back to English.
-import { es } from "./i18n/es.js";
-import { fa } from "./i18n/fa.js";
-import { ja } from "./i18n/ja.js";
-import { pt } from "./i18n/pt.js";
-import { zh } from "./i18n/zh.js";
+import { HELP } from "./i18n/help.js";
+import { MESSAGES } from "./i18n/messages.js";
 
 export type Catalog = Readonly<Record<string, string>>;
 
-export const CATALOGS = { zh, ja, es, pt, fa } satisfies Record<string, Catalog>;
+const entries = Object.entries({ ...HELP, ...MESSAGES });
+const column = (index: 0 | 1 | 2 | 3 | 4): Catalog =>
+  Object.fromEntries(entries.map(([message, translations]) => [message, translations[index]]));
+
+export const CATALOGS = { zh: column(0), ja: column(1), es: column(2), pt: column(3), fa: column(4) };
 export const LANGUAGES = ["en", ...Object.keys(CATALOGS)];
 
 let active: Catalog = {};
