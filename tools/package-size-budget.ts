@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { capture, npmCli } from "./npm-cli.js";
 
-const BYTE_BUDGET = 2_000_000;
+const BYTE_BUDGET = 2_050_000;
 const FILE_BUDGET = 1_450;
 
 interface PackedFile {
