@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { after, test } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
@@ -105,16 +105,20 @@ test("every tool keeps its answer under 2,000 tokens on a large input, valid aga
       batch: Math.floor(index / state.batching.size) + 1,
     }));
     await writeFile(statePath, JSON.stringify({ ...state, repositories }));
+    const running = join(root, "lambda.json");
+    const Functions = Array.from({ length: 200 }, (_, index) => ({
+      FunctionName: `fn-${index}`,
+      Runtime: "nodejs16.x",
+    }));
+    await writeFile(running, JSON.stringify({ Functions }));
+
     // Declared for every tool, so a new tool cannot be added without a large input here.
     const calls = {
       scan_repository: { repository_path: root },
       image_lineage: { repository_path: root },
       campaign_status: { state_path: statePath },
       stack_context: { repository_path: root },
-      production_drift: {
-        repository_path: root,
-        inventory_paths: [resolve("tests/fixtures/prod-drift/lambda/inventory.json")],
-      },
+      production_drift: { repository_path: root, inventory_paths: [running] },
       simulate_upgrade: { repository_path: root, targets: ["nodejs@22"], as_of: "2026-01-01", effort: true },
       scan_sbom: { sbom_path: sbom },
       list_deprecations: { repository_path: root },

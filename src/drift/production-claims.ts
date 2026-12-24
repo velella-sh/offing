@@ -1,8 +1,4 @@
-/**
- * What a repository says it deploys under a given name: Lambda runtimes in Terraform and SAM/CloudFormation, EKS
- * cluster versions in Terraform, and container images in Kubernetes manifests. Only literal values are claims.
- * Files are parsed, never evaluated or executed.
- */
+/** What a repository says it deploys under a name. Only literal values are claims; nothing is evaluated. */
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 

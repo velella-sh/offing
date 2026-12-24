@@ -1,8 +1,4 @@
-/**
- * Production drift: what an inventory export says is running, beside what the repository says it deploys. A service is
- * paired with a repository value only by name; anything less certain is `unknown` with the reason, never guessed.
- * Reads the named exports and repository files only: no network, no commands.
- */
+/** Running versions beside declared ones. Services pair by name only; anything less certain is `unknown`. */
 import { readFile, stat } from "node:fs/promises";
 
 import { inventoryImporters, parseExport, runInventory } from "../inventory/index.js";
