@@ -6,6 +6,7 @@ import { parseAutopilotConfig, type AutopilotConfig } from "./autopilot/limits/c
 import type { LifecyclePolicy, PolicyException, PolicyRule, ScanResult, Severity } from "./domain.js";
 import { predictionConfidenceValues, severityValues } from "./domain.js";
 import { OffingError } from "./offing-error.js";
+import { parseKubeVersion } from "./kube-release.js";
 import { parsePullRequestLimits, type PullRequestLimits } from "./pull-request-limits.js";
 
 export const CONFIG_FILE_NAME = ".offing.json";
@@ -31,6 +32,8 @@ export interface OffingConfig {
   autoMerge?: string[];
   /** When, how many and how grouped Offing pull requests are opened. */
   pullRequests?: PullRequestLimits;
+  /** The Kubernetes version of the target cluster, such as `1.29`. */
+  kubeVersion?: string;
   configPath?: string;
 }
 
@@ -55,6 +58,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "autopilot",
   "autoMerge",
   "pullRequests",
+  "kubeVersion",
 ]);
 
 /**
@@ -69,7 +73,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, pullRequests).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, pullRequests, kubeVersion).`,
     );
   }
 
@@ -103,6 +107,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
     ...parseFleetParent(record.extends, filePath),
     ...parseAutopilot(record.autopilot, filePath),
     ...parsePullRequests(record.pullRequests, filePath),
+    ...parseKubeSetting(record.kubeVersion, filePath),
   };
 }
 
@@ -114,6 +119,13 @@ function parseAutopilot(value: unknown, filePath: string): Pick<OffingConfig, "a
     const message = error instanceof Error ? error.message : String(error);
     throw new ConfigError(message + " File: " + filePath);
   }
+}
+
+function parseKubeSetting(value: unknown, filePath: string): Pick<OffingConfig, "kubeVersion"> {
+  if (value === undefined) return {};
+  if (typeof value !== "string" || !parseKubeVersion(value))
+    throw new ConfigError(`Invalid kubeVersion in ${filePath}: expected a Kubernetes version such as "1.29".`);
+  return { kubeVersion: value };
 }
 
 function parsePullRequests(value: unknown, filePath: string): Pick<OffingConfig, "pullRequests"> {

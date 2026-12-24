@@ -9,7 +9,7 @@ The `kubernetes` detector reports API versions that the Kubernetes project says 
 | `*.yaml`, `*.yml` | the top-level `apiVersion` and `kind` of each `---`-separated document, including `kind: List` dumps (`kubectl get -o yaml`), when both are literal |
 | Committed `helm template` output (multi-document YAML whose documents start with `# Source: <chart>/templates/<file>`) | the same pair, read as already-rendered manifests so APIs a Capabilities-guarded template hid become findings; Helm is never run |
 | `templates/*.yaml`, `templates/*.yml` in a Helm chart (a directory with `Chart.yaml`), and any other YAML file that contains `{{` and is not helm-template output | the same pair, read as text without rendering the template |
-| `Chart.yaml` | each `dependencies[]` entry with a literal `name` and `repository` URL; `kubeVersion` is still read but not judged |
+| `Chart.yaml` | each `dependencies[]` entry with a literal `name` and `repository` URL; a literal `kubeVersion` sets the [target version](#target-cluster-version) for that chart's files |
 | `helmfile.yaml`, `helmfile.yaml.gotmpl`, `helmfile.d/*.yaml` | each `releases[]` entry whose `chart` is `<repository name>/<chart>` and whose repository is declared in the same file |
 | Argo CD `Application` and `ApplicationSet` manifests | each `source` or `sources[]` entry with a `chart`, `repoURL`, and `targetRevision` |
 | `kustomization.yaml`, `kustomization.yml`, `Kustomization` | an inline patch (a block scalar) with its own `apiVersion` and `kind`, and a patch `target` with `group`, `version`, and `kind` |
@@ -43,6 +43,16 @@ A `Chart.yaml` dependency, helmfile release, or Argo CD source is also matched b
 
 Each finding carries its rule's sources, the replacement, migration steps, and suggested verification commands (`kubeconform -strict`, `kubectl apply --dry-run=server`, `helm dependency update`). For removed APIs, the rule's deadline is the date of the release announcement for the release that stopped serving the API; the Kubernetes migration guide names the release but not a date.
 
+## Target cluster version
+
+Every removed-API finding states the release that stopped serving the API. With a target version, `offing scan` and `offing fix` report and fix only the APIs removed in that release or an earlier one. The first of these that is set wins:
+
+1. `--kube-version 1.29` on `offing scan` and `offing fix`, the Action's `kube-version` input, or the `OFFING_KUBE_VERSION` environment variable;
+2. `"kubeVersion": "1.29"` in `.offing.json`;
+3. the `kubeVersion` of the nearest `Chart.yaml` above the file, read as the newest release the constraint allows (`>=1.19.0-0 <1.22.0-0` means 1.21).
+
+With none of them, or with an open-ended or unreadable chart constraint, every removed API is reported. Only rules that name a removal release are judged.
+
 ## What it intentionally does not judge
 
 These produce no finding and are not guessed:
@@ -53,7 +63,7 @@ These produce no finding and are not guessed:
 - `ownerReferences`, CRD `names.kind` and version names, and non-List nested structures below the top level of a document;
 - an API version outside the `vN`, `vNalphaM`, or `vNbetaM` form;
 - remote or `$(VAR)` kustomize resources, `bases`, `components`, generators, and transformers;
-- Helm `.tpl` files, `NOTES.txt`, chart `tests/`, and `kubeVersion` in `Chart.yaml` (it is read but no rule uses it yet);
+- Helm `.tpl` files, `NOTES.txt`, chart `tests/`;
 - a `Chart.yaml` dependency whose `name`, `version`, or `repository` is a Helm template action, or whose repository is a Helm alias (`@stable`): these are listed as unclassified, never guessed;
 - a chart with no rule, or from a repository Ebb has no chart rules for;
 - OCI chart references, local chart paths, and a helmfile repository declared in another file.

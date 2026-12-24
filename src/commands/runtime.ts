@@ -1,3 +1,4 @@
+import { useKubeVersionFlag } from "../kube-target.js";
 import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
 import { stat, writeFile } from "node:fs/promises";
@@ -99,6 +100,7 @@ const valueOptions = new Set([
   "--report-base-url",
   "--before",
   "--runtime",
+  "--kube-version",
 ]);
 
 let activeFail: CommandContext["fail"] | undefined;
@@ -278,6 +280,7 @@ export async function prepare(
   const takesFindingId = command === "explain" || command === "context" || command === "report-issue";
   const findingId = takesFindingId ? positional[0] : undefined;
   const pathArgument = command === "check" || command === "guard" ? "." : (positional[takesFindingId ? 1 : 0] ?? ".");
+  if (!useKubeVersionFlag(args)) return ctx.fail("usage", "--kube-version needs a Kubernetes version such as 1.29.");
   const demo = args.includes("--demo");
   const config = await preparedConfig(command, demo, pathArgument, ctx);
   if (typeof config === "number") return config;

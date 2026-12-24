@@ -6,6 +6,7 @@ Usage:
   offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
   offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias
   offing scan [path] --min-support-days <n>   # warn on lines whose support ends within n days
+  offing scan [path] --kube-version <1.29>   # report only the Kubernetes APIs removed by that cluster version
   offing scan [path] --show-all   # also list findings with no source usage
   offing scan [path] --write-status
   offing scan [path] --interactive   # browse findings and open them in $EDITOR; plain text when not a terminal
@@ -14,7 +15,6 @@ Usage:
   offing scan [path] --only <ecosystem|rule-prefix>   # keep only matching findings; repeatable
   offing scan [path] --exclude <ecosystem|rule-prefix>   # drop matching findings; repeatable
   offing scan [path] --no-cache   # bypass the scan cache and re-scan all files fresh
-  offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts
   offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] [--svg [--animate] | --timeline | --json | --format mermaid]   # what reaches end of life next, by horizon
   offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] --ics [file] [--force]   # export the forecast as a calendar
   offing countdown [path] [--as-of <YYYY-MM-DD>] [--limit <n>] [--json] [--once] [--no-animation]   # live countdown to each dated deadline
@@ -32,12 +32,12 @@ Usage:
   offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report runtime versions that disagree; --align prints a patch and writes nothing
   offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report every runtime version a repository states and whether they agree
   offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]   # what a change resolved, left, or introduced; never runs a command
+  offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts
   offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned
   offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM
   offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead
   offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines
   offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
-  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
   offing rollup <report.json>... [--owners <file>] [--json | --html]   # merge saved scan reports by product and owner; reads files only
   offing renovate-preset [path]   # print Renovate packageRules for replacements and runtime pins; does not edit config
   offing dependabot-config [path]   # print a dependabot.yml that groups updates for deprecated packages; does not write files
@@ -45,9 +45,9 @@ Usage:
   offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
   offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
   offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
+  offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version
   offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request
-  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line
   offing baseline [path] [--output <file>]
   offing check <purl> [--fail-on <severity|none>] [--json]
   offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence
@@ -102,6 +102,7 @@ Usage:
   offing config validate [path] [--json]
   offing drivers list
   offing drivers test <driver|command>
+  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line
   offing fleet <organization|group> --policy <file|reference> [--json | --html]
   offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs
   offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]
@@ -133,6 +134,7 @@ Usage:
     --attestation also requires --subject <artifact> --repo <owner/repo> --signer-workflow <workflow> --trusted-root <file>
   offing rollback-readiness <release-ref> --candidate <tag> [--within-days <days> | --support-until <date>] [--today <date>] [--no-data fail|warn|ignore] [--json | --format text|json|sarif]
     Repeat --candidate 1 to 3 times. --within-days defaults to 30.
+  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
   offing timelapse [path] [--from <YYYY-MM>] [--to <YYYY-MM>] [--svg <file>] [--json]   # month-by-month aging: files turn red as deadlines pass
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline

@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { getActiveData } from "../ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data-status";
 import { staleDataWarning } from "../data-text.js";
+import { applyKubeTarget } from "../kube-target.js";
 import type { DataInfo, Finding, ScanResult, UnclassifiedReference } from "../domain.js";
 import type { ScanFileSystem } from "../file-system.js";
 import { nodeFileSystem } from "../node-file-system.js";
@@ -188,7 +189,8 @@ export async function scanRepositoryFindings(
   // The bundled resolver is lazy. Read a required registry even when the detector cache is warm.
   await active.read("registry/nodejs.json");
   const { analyses } = await analyzeRepository(scanWorkspace(root, {}), detectors, active.info.version);
-  return { findings: sortFindings(analyses.flatMap((analysis) => analysis.findings)) };
+  const findings = sortFindings(analyses.flatMap((analysis) => analysis.findings));
+  return { findings: await applyKubeTarget(resolve(root), findings) };
 }
 
 export async function cachedRepositoryFindings(
@@ -208,7 +210,7 @@ export async function cachedRepositoryFindings(
     noCache: false,
     getFileHash: fileHashReader(root, nodeFileSystem),
   });
-  return analyses && sortFindings(analyses.flatMap(({ findings }) => findings));
+  return analyses && applyKubeTarget(resolve(root), sortFindings(analyses.flatMap(({ findings }) => findings)));
 }
 
 /** Runs the detectors over a repository and returns the sorted, deduplicated findings. */
@@ -227,7 +229,7 @@ export async function scanRepository(
     root: workspace.context.root,
     scannedAt: workspace.context.scannedAt,
     detectors,
-    findings,
+    findings: await applyKubeTarget(workspace.context.root, findings),
     references,
     repoFiles,
     fileSystem: workspace.fileSystem,

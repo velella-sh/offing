@@ -98,6 +98,7 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l by-owner
 complete -c offing -n '__fish_seen_subcommand_from scan' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from scan' -l only
 complete -c offing -n '__fish_seen_subcommand_from scan' -l exclude
+complete -c offing -n '__fish_seen_subcommand_from scan' -l kube-version
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l output
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l months
@@ -185,6 +186,7 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l actions
 complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
 complete -c offing -n '__fish_seen_subcommand_from fix' -l lockfile
 complete -c offing -n '__fish_seen_subcommand_from fix' -l runtime
+complete -c offing -n '__fish_seen_subcommand_from fix' -l kube-version
 complete -c offing -n '__fish_seen_subcommand_from check' -l json
 complete -c offing -n '__fish_seen_subcommand_from check' -l format
 complete -c offing -n '__fish_seen_subcommand_from check' -l data-version

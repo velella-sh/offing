@@ -33,6 +33,7 @@ const FIX_FLAGS = new Set([
   "--pr",
   "--lockfile",
   "--runtime",
+  "--kube-version",
 ]);
 
 /** False for an unknown flag, a second path, or a flag combination `fix` does not define. */
@@ -172,13 +173,24 @@ async function fixDryRun(run: FixRun): Promise<number> {
 
 export const command: CliCommand = {
   name: "fix",
-  flags: ["--dry-run", "--show", "--no-animation", "--data-version", "--actions", "--pr", "--lockfile", "--runtime"],
+  flags: [
+    "--dry-run",
+    "--show",
+    "--no-animation",
+    "--data-version",
+    "--actions",
+    "--pr",
+    "--lockfile",
+    "--runtime",
+    "--kube-version",
+  ],
   example: "offing fix . --dry-run",
   usage: [
     "  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written",
     "  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes",
     "  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch",
     "  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network",
+    "  offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version",
     "  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images",
     "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
     "  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line",

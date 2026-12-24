@@ -25,7 +25,7 @@ _offing() {
     drivers) opts="list test" ;;
     policy) opts="validate explain pull" ;;
     proof) opts="verify" ;;
-    scan) opts="--demo --sbom --image --image-pull --json --format --baseline --baseline-warn-days --on-expired --today --write-status --interactive --fail-on --lookahead --fail-on-eol --fail-within --policy --policy-online --all --show-all --by-owner --data-version --only --exclude" ;;
+    scan) opts="--demo --sbom --image --image-pull --json --format --baseline --baseline-warn-days --on-expired --today --write-status --interactive --fail-on --lookahead --fail-on-eol --fail-within --policy --policy-online --all --show-all --by-owner --data-version --only --exclude --kube-version" ;;
     baseline) opts="--output --data-version" ;;
     forecast) opts="--months --as-of --today --svg --animate --timeline --json --format --data-version --ics --force --target --effort --no-predicted --min-confidence --fleet --by --card --theme --digest --previous --owners --gitlab --gitlab-url" ;;
     forecast) opts="--months --as-of --today --timeline --json --format --data-version" ;;
@@ -44,7 +44,7 @@ _offing() {
     rollup) opts="--owners --json --html --format" ;;
     renovate-preset) opts="--data-version" ;;
     dependabot-config) opts="--data-version" ;;
-    fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile --runtime" ;;
+    fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile --runtime --kube-version" ;;
     check) opts="--fail-on --json --format --data-version" ;;
     check-snippet) opts="--path --project-file --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;

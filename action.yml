@@ -53,6 +53,12 @@ inputs:
       what the data already marks.
     required: false
     default: ""
+  kube-version:
+    description: >-
+      Kubernetes version of the target cluster, such as 1.29. Only the APIs removed by it are reported and fixed.
+      Empty uses kubeVersion in .offing.json, then each chart's kubeVersion.
+    required: false
+    default: ""
   release-gate-days:
     description: Block release when a supported component reaches its lifecycle deadline by this many days from today in UTC.
     required: false
@@ -349,6 +355,7 @@ runs:
         INPUT_BASELINE-WARN-DAYS: ${{ inputs.baseline-warn-days }}
         INPUT_ON-EXPIRED: ${{ inputs.on-expired }}
         INPUT_MIN-SUPPORT-DAYS: ${{ inputs.min-support-days }}
+        OFFING_KUBE_VERSION: ${{ inputs.kube-version }}
         INPUT_FAIL-ON-SEVERITY: ${{ inputs.fail-on-severity }}
         INPUT_FAIL-ON-EOL: ${{ inputs.fail-on-eol }}
         INPUT_FAIL-WITHIN: ${{ inputs.fail-within }}

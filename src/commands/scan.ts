@@ -28,6 +28,7 @@ export const command: CliCommand = {
     "--data-version",
     "--only",
     "--exclude",
+    "--kube-version",
   ],
   example: "offing scan . --fail-on high",
   usage: [
@@ -36,6 +37,7 @@ export const command: CliCommand = {
     "  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]",
     "  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias",
     "  offing scan [path] --min-support-days <n>   # warn on lines whose support ends within n days",
+    "  offing scan [path] --kube-version <1.29>   # report only the Kubernetes APIs removed by that cluster version",
     "  offing scan [path] --show-all   # also list findings with no source usage",
     "  offing scan [path] --write-status",
     "  offing scan [path] --interactive   # browse findings and open them in $EDITOR; plain text when not a terminal",
