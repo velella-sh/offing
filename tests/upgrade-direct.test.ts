@@ -273,6 +273,27 @@ test("the command opens a pull request with --pr, and leaves a branch with other
   }
 });
 
+test("the command reports a pull request limit and pushes nothing", async () => {
+  // A window on every day but today.
+  const today = (new Date().getUTCDay() + 6) % 7;
+  const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].filter((_, index) => index !== today);
+  const config = JSON.stringify({ pullRequests: { window: { days } } });
+  const { root, origin } = await sample({ ...nodeFiles, ".offing.json": config });
+  git(root, "remote", "set-url", "origin", "https://github.com/o/r.git");
+  git(root, "config", `url.${origin}.insteadOf`, "https://github.com/o/r.git");
+  const token = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = "t";
+  try {
+    await withFetch(fakeGitHub("write").fetchImpl, async () => {
+      assert.deepEqual(await cli(["node", "24", root, "--pr"]), { code: 1, failure: "" });
+    });
+    assert.equal(git(origin, "branch", "--format=%(refname:short)"), "main");
+  } finally {
+    if (token === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = token;
+  }
+});
+
 test("an upgrade comment that cannot be planned replies with the reason", async () => {
   const { root } = await sample({ "README.md": "nothing to upgrade\n" });
   const { outcome, requests } = await comment(root, "write");
