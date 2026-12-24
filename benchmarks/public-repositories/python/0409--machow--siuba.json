@@ -204,6 +204,176 @@
         "url": "https://pypi.org/project/bleach/",
         "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, requirements-dev.txt:10 reads \"bleach==4.1.0\". Ebb 0.2.2: bleach is deprecated on PyPI."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/backends.ipynb",
+      "line": 537,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/backends.ipynb:537 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/developer/sql-translators.ipynb",
+      "line": 473,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/developer/sql-translators.ipynb:473 reads `\"version\": \"3.6.9\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/draft-old-pages/intro_sql_basic.ipynb",
+      "line": 1100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/draft-old-pages/intro_sql_basic.ipynb:1100 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/draft-old-pages/intro_sql_interm.ipynb",
+      "line": 878,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/draft-old-pages/intro_sql_interm.ipynb:878 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/examples.ipynb",
+      "line": 59,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/examples.ipynb:59 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/key_features.ipynb",
+      "line": 1570,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, docs/key_features.ipynb:1570 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/architecture/003-fast-mutate.ipynb",
+      "line": 488,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/architecture/003-fast-mutate.ipynb:488 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/architecture/004-user-defined-functions.ipynb",
+      "line": 700,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/architecture/004-user-defined-functions.ipynb:700 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/architecture/005-spec-series-methods.ipynb",
+      "line": 969,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/architecture/005-spec-series-methods.ipynb:969 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/architecture/006-autocompletion.ipynb",
+      "line": 799,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/architecture/006-autocompletion.ipynb:799 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/architecture/007-how-pandas-groupby-works.ipynb",
+      "line": 932,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/architecture/007-how-pandas-groupby-works.ipynb:932 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/case-iris-select.ipynb",
+      "line": 662,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/case-iris-select.ipynb:662 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/examples-dplyr-funcs.ipynb",
+      "line": 1911,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-dplyr-funcs.ipynb:1911 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/examples-postgres.ipynb",
+      "line": 2055,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-postgres.ipynb:2055 reads `\"version\": \"3.6.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/examples-siu.ipynb",
+      "line": 702,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-siu.ipynb:702 reads `\"version\": \"3.8.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/examples-sql.ipynb",
+      "line": 296,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-sql.ipynb:296 reads `\"version\": \"3.6.7\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/examples-varspec.ipynb",
+      "line": 182,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-varspec.ipynb:182 reads `\"version\": \"3.8.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

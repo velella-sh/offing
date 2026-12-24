@@ -21,6 +21,16 @@
         "kind": "maintainer-review",
         "note": "Read pyproject.toml:16 at this commit: `python = \"^3.6\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/blog_examples.ipynb",
+      "line": 200,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 7fafb3bd5d26a2ec7dea98b6edfb392658e589ea, examples/blog_examples.ipynb:200 reads `\"version\": \"3.8.0\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

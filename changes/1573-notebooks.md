@@ -1,0 +1,1 @@
+- Scan Jupyter, Colab and Kaggle notebooks: `%pip`, `!pip` and `%conda` installs, imports, and the kernel's Python version, with the cell and line of each finding. Cells are never executed (#1573).

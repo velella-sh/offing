@@ -31,6 +31,56 @@
         "url": "https://pypi.org/project/google-generativeai/",
         "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, requirements.txt:6 reads \"google-generativeai==0.7.2\". Ebb 0.2.2: google-generativeai is deprecated on PyPI."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/final_results/official_erratic_failure_results.ipynb",
+      "line": 528,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, notebooks/final_results/official_erratic_failure_results.ipynb:528 reads `\"version\": \"3.10.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/final_results/official_pusht_results.ipynb",
+      "line": 809,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, notebooks/final_results/official_pusht_results.ipynb:809 reads `\"version\": \"3.10.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/final_results/official_real_world_results.ipynb",
+      "line": 146,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, notebooks/final_results/official_real_world_results.ipynb:146 reads `\"version\": \"3.10.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/final_results/official_task_progression_failure_results.ipynb",
+      "line": 599,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, notebooks/final_results/official_task_progression_failure_results.ipynb:599 reads `\"version\": \"3.10.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "notebooks/final_results/official_video_results.ipynb",
+      "line": 2639,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6dc89ca4cb30f75ce834811c2d1b31f7ffadf7b5, notebooks/final_results/official_video_results.ipynb:2639 reads `\"version\": \"3.10.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read setup.py:157, which holds `python_requires=\">=3.10.9\",`; it matches the declared range of registry rule python.runtime.eol-3.10-and-older, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/notebook.ipynb",
+      "line": 399,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e305a735708fd277f5a8e9fd36954492aba28f1, examples/notebook.ipynb:399 reads `\"version\": \"3.10.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/notebook_zh.ipynb",
+      "line": 400,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 0e305a735708fd277f5a8e9fd36954492aba28f1, examples/notebook_zh.ipynb:400 reads `\"version\": \"3.10.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

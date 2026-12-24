@@ -60,6 +60,66 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, .github/workflows/ci.yml:23 reads `python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\"]`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/1_fitted_q_iteration_fqi.ipynb",
+      "line": 949,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/1_fitted_q_iteration_fqi.ipynb:949 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/2_deep_q_network_dqn_components.ipynb",
+      "line": 745,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/2_deep_q_network_dqn_components.ipynb:745 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/3_deep_q_network_dqn_update.ipynb",
+      "line": 944,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/3_deep_q_network_dqn_update.ipynb:944 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/solutions/1_fitted_q_iteration_fqi.ipynb",
+      "line": 889,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/solutions/1_fitted_q_iteration_fqi.ipynb:889 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/solutions/2_deep_q_network_dqn_components.ipynb",
+      "line": 742,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/solutions/2_deep_q_network_dqn_components.ipynb:742 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "notebooks/solutions/3_deep_q_network_dqn_update.ipynb",
+      "line": 922,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 200ecf4f86866917799535b93d0d4d80370fcdaf, notebooks/solutions/3_deep_q_network_dqn_update.ipynb:922 reads `\"version\": \"3.13.6\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

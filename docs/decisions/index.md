@@ -22,6 +22,7 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0013](0013-detector-maturity.md) | Detector maturity levels and the evidence to move between them | Use three levels — `experimental`, `beta`, and `stable` — with fixed evidence floors (fixtures, corpus size, precision, recall) to move between them. |
 | [0014](0014-ci-images-detector.md) | Detect retired CI runner images | Add a `ci-images` detector that reports only image lifecycle risks the platform's authoritative documentation explicitly states. |
 | [0015](0015-corpus-fetch-strategy.md) | Corpus fetch strategy: sparse checkout, concurrency 16 | Default the public-repository corpus to sparse checkout at concurrency 16, with cache invalidation keyed to detector input declarations. |
+| [0123](0123-notebook-scanning.md) | Read notebooks as their own dependency scope | Parse `.ipynb` without executing it; imports declare nothing; the cell is a `jsonPointer`. |
 
 ## Data and contracts
 

@@ -84,6 +84,16 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/update-readme.yml line 18."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "example/example_nusacrowd.ipynb",
+      "line": 1037,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 597e4e6cf16792324252c139617b135fc6e1b898, example/example_nusacrowd.ipynb:1037 reads `\"version\": \"3.10.4\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

@@ -40,6 +40,56 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, .github/workflows/test.yaml:27 reads `python-version: \"3.13\"`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "examples/deploying_on_aws.ipynb",
+      "line": 392,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, examples/deploying_on_aws.ipynb:392 reads `\"version\": \"3.12.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.12 reaches end of life in 2028-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "examples/genai_toolkit_getting_started.ipynb",
+      "line": 677,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, examples/genai_toolkit_getting_started.ipynb:677 reads `\"version\": \"3.12.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.12 reaches end of life in 2028-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "examples/text_to_sql.ipynb",
+      "line": 583,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, examples/text_to_sql.ipynb:583 reads `\"version\": \"3.12.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.12 reaches end of life in 2028-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "examples/multi_agent.ipynb",
+      "line": 355,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, examples/multi_agent.ipynb:355 reads `\"version\": \"3.13.3\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": "examples/tracing101.ipynb",
+      "line": 1117,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 30dea91b9a5197395747b1e41079cefda7691efd, examples/tracing101.ipynb:1117 reads `\"version\": \"3.13.3\"` in metadata.language_info, the Python that last ran the notebook. Python 3.13 reaches end of life in 2029-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

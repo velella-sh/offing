@@ -75,6 +75,96 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.6 to actions/setup-python at .github/workflows/publish.yaml line 18."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV图像分割Mask2Former.ipynb",
+      "line": 361,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV图像分割Mask2Former.ipynb:361 reads `\"version\": \"3.6.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV图像分类resnet50.ipynb",
+      "line": 342,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV图像分类resnet50.ipynb:342 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV图像分类swinTransformer.ipynb",
+      "line": 343,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV图像分类swinTransformer.ipynb:343 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV图像检测YoloX.ipynb",
+      "line": 423,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV图像检测YoloX.ipynb:423 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV图像自监督训练-MAE.ipynb",
+      "line": 405,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV图像自监督训练-MAE.ipynb:405 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV多目标跟踪.ipynb",
+      "line": 413,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV多目标跟踪.ipynb:413 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV度量学习resnet50.ipynb",
+      "line": 328,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV度量学习resnet50.ipynb:328 reads `\"version\": \"3.6.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV自监督训练-dino.ipynb",
+      "line": 386,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV自监督训练-dino.ipynb:386 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "docs/source/tutorials/EasyCV自监督训练-moco.ipynb",
+      "line": 394,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV自监督训练-moco.ipynb:394 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

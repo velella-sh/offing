@@ -267,6 +267,36 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 48dbafd39003b9de177b8d314795e45797555850, tox.ini:3 reads `envlist = py39, py310, py311, py312, py313, pypy3, flake8`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tests/_data_notebook/markdown_test.ipynb",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 48dbafd39003b9de177b8d314795e45797555850, tests/_data_notebook/markdown_test.ipynb:32 reads `\"version\": \"3.8.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tests/_data_notebook/test.ipynb",
+      "line": 97,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 48dbafd39003b9de177b8d314795e45797555850, tests/_data_notebook/test.ipynb:97 reads `\"version\": \"3.8.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tests/_invalid_data_notebook/invalid.ipynb",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 48dbafd39003b9de177b8d314795e45797555850, tests/_invalid_data_notebook/invalid.ipynb:29 reads `\"version\": \"3.6.4\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

@@ -53,6 +53,16 @@ It also reads `envlist` and `env_list` in the `[tox]` section of `tox.ini`, incl
 
 A finding points at the pin, keyword, or value's exact line. Runtime pins use the rule's severity; compatibility ranges use medium severity and report a concrete lower bound. An upper-bound-only range such as `<3.9`, an exclusion such as `!=3.9.*`, or a floating value does not establish a runtime version and produces no finding. These declarations are read in the root project and each discovered uv workspace member.
 
+## Python notebooks
+
+The Python detector also reads Jupyter, Colab, and Kaggle notebooks (`.ipynb`, nbformat 4). Cells are never executed and outputs are ignored.
+
+- `%pip install`, `!pip install`, `python -m pip install`, `%conda install`, and `!conda install` in code cells declare dependencies. Conda packages are matched to rules by name. Variables, paths, URLs, requirement files, and `%%bash` or other non-Python cells are not read.
+- Imports and calls in code cells are usage evidence, for the notebook's own installs and for the project's declarations. An import alone declares nothing.
+- `metadata.language_info.version` is reported as the runtime that last ran the notebook. It is at most `medium` severity, because it is not a pin. Colab usually records no version.
+
+Each notebook is its own dependency scope. A finding's `location` has the notebook's line and a `jsonPointer` such as `/cells/2/source/0`; its summary names the cell and line. Files over 10 MiB or not readable as nbformat 4 are listed as unclassified. Directories named `fixtures`, `__fixtures__`, `testdata`, `vendor`, and `.ipynb_checkpoints` are skipped.
+
 ## Ruby detector layout
 
 Moved to [Detector layouts: Ruby detector layout](detectors/authoring-layouts.md#ruby-detector-layout).

@@ -16,12 +16,14 @@ import { analyzeSourceUsage, impactFor } from "../../source-usage.js";
 import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
 import { discoverPythonWorkspaces, usagesOwnedBy } from "../../workspaces.js";
 
+import { notebookUsages, scanNotebooks, type NotebookScan } from "./notebooks.js";
 import { scanProject, shareRootLockfile } from "./project.js";
 import { loadRules } from "./rules.js";
 import { normalizePackageName } from "./shared.js";
 import type {
   Declaration,
   DirectDependency,
+  NotebookLocation,
   ProjectScan,
   PythonPackageRule,
   PythonRule,
@@ -61,7 +63,7 @@ export function staysOnScheduledLine(declaration: { kind: string; value: string 
     return false;
   const pair = versionPair(declaration.value);
   if (!pair || pair[0] !== line[0] || pair[1] !== line[1]) return false;
-  return declaration.kind === "pinned runtime" || /(?:<|==)/.test(declaration.value);
+  return declaration.kind !== "compatibility range" || /(?:<|==)/.test(declaration.value);
 }
 
 /** True when a version is inside a rule's VERS range. A version the scheme cannot read is not a match. */
@@ -108,28 +110,43 @@ function coveredVersion(declaration: Declaration, rule: PythonRuntimeRule): numb
   return line && staysOnScheduledLine(declaration, line) ? line : undefined;
 }
 
+function cellNote(notebook: NotebookLocation | undefined): string {
+  return notebook?.cell ? ` Notebook cell ${notebook.cell}, line ${notebook.cellLine}.` : "";
+}
+
+function pointerOf(notebook: NotebookLocation | undefined): { jsonPointer?: string } {
+  return notebook ? { jsonPointer: notebook.jsonPointer } : {};
+}
+
 function runtimeFinding(
   root: string,
   declaration: Declaration,
   rule: PythonRuntimeRule,
   version: number[],
 ): DetectorFinding {
-  const severity: Severity = declaration.kind === "pinned runtime" ? rule.severity : "medium";
+  // A notebook's kernel records its last run, not a pin, so it never exceeds medium.
+  const kernelSeverity = rule.severity === "low" ? "low" : "medium";
+  const severity: Severity =
+    declaration.kind === "pinned runtime"
+      ? rule.severity
+      : declaration.kind === "notebook kernel"
+        ? kernelSeverity
+        : "medium";
   const path = relativePosix(root, declaration.path);
   const finding: DetectorFinding = {
     id: `${rule.id}:${path}:${declaration.line}${declaration.identity ? `:${declaration.identity}` : ""}`,
     ruleId: rule.id,
     title: rule.title,
-    summary: `${declaration.kind} ${declaration.value} includes Python ${version.join(".")}. ${rule.summary}`,
+    summary: `${declaration.kind} ${declaration.value} includes Python ${version.join(".")}. ${rule.summary}${cellNote(declaration.notebook)}`,
     severity,
-    location: { path, line: declaration.line },
+    location: { path, line: declaration.line, ...pointerOf(declaration.notebook) },
     ...(rule.replacement ? { replacement: rule.replacement } : {}),
     ...(rule.deadline ? { deadline: rule.deadline } : {}),
     ...(rule.migration ? { migration: rule.migration } : {}),
     sources: rule.sources,
   };
   const pin =
-    declaration.kind === "pinned runtime"
+    declaration.kind === "pinned runtime" || declaration.kind === "notebook kernel"
       ? /^(?:python[-_ ]*)?(\d+\.\d+(?:\.\d+)?)$/i.exec(declaration.value)?.[1]
       : undefined;
   return withForecastVersion(finding, pin ?? version.join("."));
@@ -160,11 +177,12 @@ function packageFinding(
     id: `${rule.id}:${relativePosix(root, dependency.path)}:${dependency.line}`,
     ruleId: rule.id,
     title: rule.title,
-    summary: `${dependency.name} is declared as ${dependency.constraint || "unconstrained"}; resolved: ${resolved.length > 0 ? resolved.join(", ") : "not found in a supported lockfile"}. ${rule.summary}`,
+    summary: `${dependency.name} is declared as ${dependency.constraint || "unconstrained"}; resolved: ${resolved.length > 0 ? resolved.join(", ") : "not found in a supported lockfile"}. ${rule.summary}${cellNote(dependency.notebook)}`,
     severity: rule.severity,
     location: {
       path: relativePosix(root, dependency.path),
       line: dependency.line,
+      ...pointerOf(dependency.notebook),
     },
     ...(rule.replacement ? { replacement: rule.replacement } : {}),
     ...(rule.requires ? { requires: rule.requires } : {}),
@@ -180,29 +198,35 @@ async function packageFindings(
   root: string,
   rules: readonly PythonRule[],
   projects: ProjectScan[],
+  notebooks: NotebookScan[],
 ): Promise<DetectorFinding[]> {
+  const scopes = [...projects, ...notebooks.map((notebook) => notebook.project)];
   const matchedPackageRules = rules.filter(
     (rule): rule is PythonPackageRule =>
       rule.kind === "package" &&
-      projects.some(
+      scopes.some(
         (project) => project.dependencies.has(normalizePackageName(rule.package)) && coversDependency(rule, project),
       ),
   );
-  const usageAnalyses = await analyzeSourceUsage(
-    root,
-    matchedPackageRules.map((rule) => ({ id: rule.id, matchers: rule.usage ?? [] })),
-  );
+  const contracts = matchedPackageRules.map((rule) => ({ id: rule.id, matchers: rule.usage ?? [] }));
+  const usageAnalyses = await analyzeSourceUsage(root, contracts);
   const usages = new Map(usageAnalyses.map((analysis) => [analysis.contractId, analysis.usages]));
+  for (const [id, found] of await notebookUsages(notebooks, contracts))
+    required(usages.get(id), "usage").push(...found);
   const projectDirectories = projects.map((project) => project.directory);
 
   const findings: DetectorFinding[] = [];
-  for (const project of projects) {
+  for (const project of scopes) {
     for (const rule of matchedPackageRules) {
       const dependency = project.dependencies.get(normalizePackageName(rule.package));
       if (!dependency || !coversDependency(rule, project)) continue;
       const resolved = [...(project.resolved.get(dependency.name) ?? [])].sort();
       // Each project reports the usages inside its own directory; the root keeps the ones outside every member.
-      const owned = usagesOwnedBy(required(usages.get(rule.id), "usage"), project.directory, projectDirectories);
+      // A notebook is its own scope: it owns the usages in its own cells.
+      const all = required(usages.get(rule.id), "usage");
+      const owned = projects.includes(project)
+        ? usagesOwnedBy(all, project.directory, projectDirectories)
+        : all.filter((usage) => usage.location.path === project.directory);
       findings.push(packageFinding(root, rule, dependency, resolved, owned));
     }
   }
@@ -211,10 +235,11 @@ async function packageFindings(
 
 export class PythonDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "3";
+  readonly version = "4";
   readonly id = "python";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
+    extensions: [".ipynb"],
     fileNames: [
       "pyproject.toml",
       ".python-version",
@@ -248,14 +273,15 @@ export class PythonDetector implements Detector {
       const project = await scanProject(context.root, directory, unclassified);
       if (project) projects.push(project);
     }
-    if (projects.length === 0) return { findings: [], unclassified };
+    const notebooks = await scanNotebooks(context.root, unclassified);
+    if (projects.length === 0 && notebooks.length === 0) return { findings: [], unclassified };
 
     await shareRootLockfile(context.root, projects);
     const rules = await loadRules();
     return {
       findings: [
-        ...runtimeFindings(context.root, rules, projects),
-        ...(await packageFindings(context.root, rules, projects)),
+        ...runtimeFindings(context.root, rules, [...projects, ...notebooks.map((notebook) => notebook.project)]),
+        ...(await packageFindings(context.root, rules, projects, notebooks)),
       ],
       unclassified,
     };

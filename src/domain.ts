@@ -38,7 +38,7 @@ export interface SourceLocation {
   path: string;
   line?: number;
   column?: number;
-  /** JSON Pointer to an SBOM component when there is no source line. */
+  /** JSON Pointer to an SBOM component, or to the source line of a notebook cell. */
   jsonPointer?: string;
 }
 

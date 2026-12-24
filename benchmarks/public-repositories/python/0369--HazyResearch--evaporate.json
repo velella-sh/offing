@@ -3,5 +3,26 @@
   "commit": "59eda5d34415f71ffb3a72bb902e1505d1f59e83",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "demo.ipynb",
+      "line": 371,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 59eda5d34415f71ffb3a72bb902e1505d1f59e83, demo.ipynb:371 reads `\"version\": \"3.8.18\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "example.ipynb",
+      "line": 218,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 59eda5d34415f71ffb3a72bb902e1505d1f59e83, example.ipynb:218 reads `\"version\": \"3.8.18\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    }
+  ]
 }

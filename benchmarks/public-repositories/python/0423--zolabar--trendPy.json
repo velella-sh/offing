@@ -12,6 +12,26 @@
         "kind": "maintainer-review",
         "note": "Read runtime.txt:1 at this commit: `python-3.8.13`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "example.ipynb",
+      "line": 1679,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 117f2086f5e1ff6fb3535187ce16c2c62f527e33, example.ipynb:1679 reads `\"version\": \"3.11.5\"` in metadata.language_info, the Python that last ran the notebook. Python 3.11 reaches end of life in 2027-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "trendpy_webapp.ipynb",
+      "line": 210,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 117f2086f5e1ff6fb3535187ce16c2c62f527e33, trendpy_webapp.ipynb:210 reads `\"version\": \"3.11.5\"` in metadata.language_info, the Python that last ran the notebook. Python 3.11 reaches end of life in 2027-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

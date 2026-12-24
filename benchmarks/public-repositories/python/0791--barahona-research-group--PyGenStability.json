@@ -215,6 +215,106 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, tox.ini:9 reads `py{311,312,313}`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "docs/source/examples/example.ipynb",
+      "line": 285,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, docs/source/examples/example.ipynb:285 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_1_undirected_sbm.ipynb",
+      "line": 152,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_1_undirected_sbm.ipynb:152 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_3_directed.ipynb",
+      "line": 212,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_3_directed.ipynb:212 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_4_constructors.ipynb",
+      "line": 174,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_4_constructors.ipynb:174 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_5_hypergraph.ipynb",
+      "line": 390,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_5_hypergraph.ipynb:390 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_6_signed.ipynb",
+      "line": 350,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_6_signed.ipynb:350 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/Example_7_data_clustering.ipynb",
+      "line": 243,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_7_data_clustering.ipynb:243 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/real_examples/powergrid/Example_powergrid.ipynb",
+      "line": 211,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/real_examples/powergrid/Example_powergrid.ipynb:211 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "examples/real_examples/protein/Example_protein.ipynb",
+      "line": 85386,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/real_examples/protein/Example_protein.ipynb:85386 reads `\"version\": \"3.10.8\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "examples/Example_2_multiscale.ipynb",
+      "line": 234,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b08d0dc6a9eadc2cc4b70321196e0e9f57d56741, examples/Example_2_multiscale.ipynb:234 reads `\"version\": \"3.11.11\"` in metadata.language_info, the Python that last ran the notebook. Python 3.11 reaches end of life in 2027-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

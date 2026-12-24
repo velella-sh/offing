@@ -12,6 +12,16 @@
         "kind": "maintainer-review",
         "note": "Read requirements.txt:14 at this commit: `typing`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "latencies/visualize_latencies.ipynb",
+      "line": 294,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At c12a1a71e16f8433f3f32e2bc5840f1d5f04099e, latencies/visualize_latencies.ipynb:294 reads `\"version\": \"3.10.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

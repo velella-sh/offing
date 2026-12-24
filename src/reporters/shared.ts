@@ -52,7 +52,7 @@ export interface Reporter {
 
 /** Formatter for reports that display a finding's file and position together. */
 export function displayLocation(location: SourceLocation): string {
-  if (location.jsonPointer) return `${location.path}#${location.jsonPointer}`;
+  if (location.jsonPointer && !location.line) return `${location.path}#${location.jsonPointer}`;
   return location.line ? `${location.path}:${location.line}` : location.path;
 }
 

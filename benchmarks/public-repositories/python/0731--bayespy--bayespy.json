@@ -76,6 +76,36 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 76db9211526ce448cb0f4ccb778c640da9763ce9, .github/workflows/pypi.yml:17 reads `python-version: '3.14'`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "doc/source/examples/maximum_likelihood.ipynb",
+      "line": 373,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 76db9211526ce448cb0f4ccb778c640da9763ce9, doc/source/examples/maximum_likelihood.ipynb:373 reads `\"version\": \"3.5.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "doc/source/examples/multinomial.ipynb",
+      "line": 511,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 76db9211526ce448cb0f4ccb778c640da9763ce9, doc/source/examples/multinomial.ipynb:511 reads `\"version\": \"3.5.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "doc/source/examples/regression.ipynb",
+      "line": 466,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 76db9211526ce448cb0f4ccb778c640da9763ce9, doc/source/examples/regression.ipynb:466 reads `\"version\": \"3.5.1\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

@@ -3,5 +3,16 @@
   "commit": "52118e8f12006b593955c237369f2f90e471ced2",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "demo/inference_demo.ipynb",
+      "line": 136,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 52118e8f12006b593955c237369f2f90e471ced2, demo/inference_demo.ipynb:136 reads `\"version\": \"3.7.7\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    }
+  ]
 }

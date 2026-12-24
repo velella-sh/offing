@@ -31,6 +31,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 6902e511de407ee604ab2add7ef10be27d50de34, pyproject.toml:12 reads `requires-python = \">=3.11,<3.13\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "notebooks/test-coral-validation.ipynb",
+      "line": 376,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 6902e511de407ee604ab2add7ef10be27d50de34, notebooks/test-coral-validation.ipynb:376 reads `\"version\": \"3.11.9\"` in metadata.language_info, the Python that last ran the notebook. Python 3.11 reaches end of life in 2027-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

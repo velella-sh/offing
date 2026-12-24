@@ -24,10 +24,13 @@ const keepInPlace: Plugin = {
 // The scan cache is keyed by each detector's source text, which bundling rewrites. The hook must share that cache.
 const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.id, detectorCode(detector)]));
 
-// The bundle copies these two packages, so it carries their license notices.
+// The bundle copies these packages, so it carries their license notices.
 const notices = await Promise.all(
-  ["yaml", "smol-toml"].map(async (name) => {
-    const license = await readFile(join("node_modules", name, "LICENSE"), "utf8");
+  ["yaml", "smol-toml", "jsonc-parser"].map(async (name) => {
+    const license = await readFile(
+      join("node_modules", name, name === "jsonc-parser" ? "LICENSE.md" : "LICENSE"),
+      "utf8",
+    );
     return name + "\n" + license;
   }),
 );
@@ -40,6 +43,8 @@ await build({
   format: "esm",
   external: ["@velella/ebb", "@velella/ebb/*"],
   plugins: [keepInPlace],
+  // `jsonc-parser` ships a UMD `main` whose relative requires do not survive bundling.
+  mainFields: ["module", "main"],
   define: { OFFING_DETECTOR_CODE: JSON.stringify(hashes) },
   // Keeps the release tarball, which adds release-manifest.json, within its size budget.
   minify: true,

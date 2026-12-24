@@ -30,6 +30,46 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.7 to actions/setup-python at .github/workflows/lint.yml line 17."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "demo/vis_skeleton.ipynb",
+      "line": 107,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2bf3a6b08e2e8dec744692d64efdb187fd6719a, demo/vis_skeleton.ipynb:107 reads `\"version\": \"3.8.5\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "demo/visualize_heatmap_volume.ipynb",
+      "line": 372,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2bf3a6b08e2e8dec744692d64efdb187fd6719a, demo/visualize_heatmap_volume.ipynb:372 reads `\"version\": \"3.7.11\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/extract_diving48_skeleton/diving48_example.ipynb",
+      "line": 144,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2bf3a6b08e2e8dec744692d64efdb187fd6719a, examples/extract_diving48_skeleton/diving48_example.ipynb:144 reads `\"version\": \"3.8.5\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/inference_speed.ipynb",
+      "line": 195,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f2bf3a6b08e2e8dec744692d64efdb187fd6719a, examples/inference_speed.ipynb:195 reads `\"version\": \"3.8.5\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

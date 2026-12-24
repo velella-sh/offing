@@ -90,6 +90,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 3af806dad3cd9bfed4804f20bb787a134a057617, tox.ini:2 reads `envlist = flake8, pydocstyle, py310, py311, py312, py313`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/investigation-of-text-to-q-text-setup.ipynb",
+      "line": 468,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3af806dad3cd9bfed4804f20bb787a134a057617, notebooks/investigation-of-text-to-q-text-setup.ipynb:468 reads `\"version\": \"2.7.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/pageview-statistics.ipynb",
+      "line": 262,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3af806dad3cd9bfed4804f20bb787a134a057617, notebooks/pageview-statistics.ipynb:262 reads `\"version\": \"3.6.9\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

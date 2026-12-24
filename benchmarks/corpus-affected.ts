@@ -137,6 +137,7 @@ export const FIXTURE_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = {
     ),
   ),
   "github-actions": ["node-actions"],
+  notebooks: ["python"],
   "version-files": ["deno", "elixir", "java", "node", "php", "python", "ruby", "terraform"],
 };
 
@@ -251,8 +252,8 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
     },
     {
       pattern: /^src\/source-files\.ts$/,
-      ecosystems: ["node-actions"],
-      reason: "workflow and composite action discovery",
+      ecosystems: ["node-actions", "python"],
+      reason: "workflow and composite action discovery, and directories skipped in notebook discovery",
     },
     {
       pattern: /^src\/jsonc\.ts$/,

@@ -342,6 +342,146 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, .github/workflows/tests.yml:151 reads `python-version: ['3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/Convert_NASA_Data_to_Orion_Format.ipynb",
+      "line": 589,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/Convert_NASA_Data_to_Orion_Format.ipynb:589 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/Convert_UCR_Data_to_Orion_Format.ipynb",
+      "line": 693,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/Convert_UCR_Data_to_Orion_Format.ipynb:693 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/Evaluating_an_Orion_Pipeline.ipynb",
+      "line": 384,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/Evaluating_an_Orion_Pipeline.ipynb:384 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/Orion_on_Custom_Data.ipynb",
+      "line": 418,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/Orion_on_Custom_Data.ipynb:418 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/Orion_with_Multivariate_Input.ipynb",
+      "line": 496,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/Orion_with_Multivariate_Input.ipynb:496 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/pipelines/aer.ipynb",
+      "line": 805,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/aer.ipynb:805 reads `\"version\": \"3.10.14\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/pipelines/chronos2.ipynb",
+      "line": 823,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/chronos2.ipynb:823 reads `\"version\": \"3.10.18\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/pipelines/cisco.ipynb",
+      "line": 677,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/cisco.ipynb:677 reads `\"version\": \"3.10.18\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/pipelines/units.ipynb",
+      "line": 644,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/units.ipynb:644 reads `\"version\": \"3.10.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "tutorials/tulog/Tulog.ipynb",
+      "line": 1358,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/tulog/Tulog.ipynb:1358 reads `\"version\": \"3.10.15\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": "tutorials/pipelines/timesfm.ipynb",
+      "line": 882,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/timesfm.ipynb:882 reads `\"version\": \"3.11.11\"` in metadata.language_info, the Python that last ran the notebook. Python 3.11 reaches end of life in 2027-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tutorials/pipelines/azure.ipynb",
+      "line": 218,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/azure.ipynb:218 reads `\"version\": \"3.8.16\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tutorials/pipelines/lstm_dynamic_threshold.ipynb",
+      "line": 674,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/lstm_dynamic_threshold.ipynb:674 reads `\"version\": \"3.8.16\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "tutorials/pipelines/matrixprofile.ipynb",
+      "line": 659,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/matrixprofile.ipynb:659 reads `\"version\": \"3.7.16\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

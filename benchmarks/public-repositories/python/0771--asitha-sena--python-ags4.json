@@ -88,6 +88,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, .github/workflows/test-package.yml:18 reads `python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', ' 3.14']`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "notebooks/Plot_locations_and_create_strip_log.ipynb",
+      "line": 452,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, notebooks/Plot_locations_and_create_strip_log.ipynb:452 reads `\"version\": \"3.9.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

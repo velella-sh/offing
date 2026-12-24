@@ -75,6 +75,46 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.10 to actions/setup-python at .github/workflows/deploy-modal.yml line 39."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "batch_demo.ipynb",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b314a28a84d388755237de90d9f336f951b291b3, batch_demo.ipynb:54 reads `\"version\": \"3.12.4\"` in metadata.language_info, the Python that last ran the notebook. Python 3.12 reaches end of life in 2028-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": "single_demo.ipynb",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b314a28a84d388755237de90d9f336f951b291b3, single_demo.ipynb:52 reads `\"version\": \"3.12.4\"` in metadata.language_info, the Python that last ran the notebook. Python 3.12 reaches end of life in 2028-10. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "external/DLKcat/DeeplearningApproach/Code/model/fomat_catpred_for_dlkcat.ipynb",
+      "line": 212,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b314a28a84d388755237de90d9f336f951b291b3, external/DLKcat/DeeplearningApproach/Code/model/fomat_catpred_for_dlkcat.ipynb:212 reads `\"version\": \"3.8.10\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "external/DLKcat/DeeplearningApproach/Code/model/format_catpred_data.ipynb",
+      "line": 116,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b314a28a84d388755237de90d9f336f951b291b3, external/DLKcat/DeeplearningApproach/Code/model/format_catpred_data.ipynb:116 reads `\"version\": \"3.8.10\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

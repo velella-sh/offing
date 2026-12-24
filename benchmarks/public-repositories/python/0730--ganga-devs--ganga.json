@@ -159,6 +159,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, .github/workflows/ci_push_testing.yml:143 reads `python-version: 3.11`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ganga/GangaCore/test/GPI/Notebook/Test.ipynb",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, ganga/GangaCore/test/GPI/Notebook/Test.ipynb:43 reads `\"version\": \"2.7.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }

@@ -3,5 +3,16 @@
   "commit": "3578e33e4284b582c58da9b3e7e0ec5e37c29c3f",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "examples/quickstart/quickstart.ipynb",
+      "line": 544,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At 3578e33e4284b582c58da9b3e7e0ec5e37c29c3f, examples/quickstart/quickstart.ipynb:544 reads `\"version\": \"3.7.2\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    }
+  ]
 }

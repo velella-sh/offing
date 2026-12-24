@@ -21,8 +21,9 @@ export interface Declaration {
   path: string;
   line: number;
   value: string;
-  kind: "compatibility range" | "pinned runtime" | "Trove classifier";
+  kind: "compatibility range" | "pinned runtime" | "notebook kernel" | "Trove classifier";
   identity?: string;
+  notebook?: NotebookLocation;
 }
 
 export interface DirectDependency {
@@ -30,6 +31,7 @@ export interface DirectDependency {
   path: string;
   line: number;
   constraint: string;
+  notebook?: NotebookLocation;
 }
 
 export type ResolvedVersions = Map<string, Set<string>>;
@@ -43,3 +45,10 @@ export interface ProjectScan {
 }
 
 export type UnknownRecord = Record<string, unknown>;
+
+/** Where a notebook declares something: a JSON Pointer, and the 1-based cell and line unless it is metadata. */
+export interface NotebookLocation {
+  jsonPointer: string;
+  cell?: number;
+  cellLine?: number;
+}

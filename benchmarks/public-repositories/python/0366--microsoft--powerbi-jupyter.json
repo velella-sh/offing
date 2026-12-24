@@ -23,6 +23,26 @@
         "url": "https://www.npmjs.com/package/rimraf",
         "note": "At b929f2fc4e280017add902d126dece0ec107018d, package.json:85 reads \"\\\"rimraf\\\": \\\"^2.6.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "demo/Embed Power BI report demo.ipynb",
+      "line": 519,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b929f2fc4e280017add902d126dece0ec107018d, demo/Embed Power BI report demo.ipynb:519 reads `\"version\": \"3.10.9\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": "demo/Visualize with Power BI demo.ipynb",
+      "line": 312,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "At b929f2fc4e280017add902d126dece0ec107018d, demo/Visualize with Power BI demo.ipynb:312 reads `\"version\": \"3.10.11\"` in metadata.language_info, the Python that last ran the notebook. Python 3.10 reached end of life on 2026-10-01. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
+      }
     }
   ]
 }
