@@ -19,11 +19,8 @@ interface Evidence {
 }
 
 export interface Claim {
-  /** A Lambda function name, an EKS cluster name, or `<namespace>/<kind>/<name>` for a workload. */
   name: string;
-  /** `lambda`, `eks`, or the Docker Hub repository of an image. */
   subject: string;
-  /** The value as written; absent when the repository states it in a form Offing does not resolve. */
   value?: string;
   evidence: Evidence;
 }
@@ -101,7 +98,6 @@ function overriddenImages(contents: string): string[] {
   });
 }
 
-/** The value an RFC 6901 pointer names inside `document`. */
 export function valueAt(document: unknown, pointer: string): unknown {
   return pointer
     .split("/")
@@ -110,13 +106,11 @@ export function valueAt(document: unknown, pointer: string): unknown {
     .reduce<unknown>(field, document);
 }
 
-/** The tag of the image reference at `pointer`, as written. */
 export function imageTag(document: unknown, pointer: string): string | undefined {
   const reference = valueAt(document, pointer);
   return typeof reference === "string" ? parseImageReference(reference)?.tag : undefined;
 }
 
-/** Repository manifests read through the inventory importer, so both sides name workloads and images alike. */
 function manifestClaims(contents: string, path: string): Claim[] {
   const claims: Claim[] = [];
   for (const document of parseAllDocuments(contents, { merge: false })) {
@@ -151,7 +145,6 @@ function claimsIn(contents: string, path: string): Claim[] {
   return manifestClaims(contents, path);
 }
 
-/** Every deployment claim under `root`. A file that does not parse states nothing. */
 export async function repositoryClaims(root: string): Promise<Claim[]> {
   const claims: Claim[] = [];
   const overridden = new Set<string>();

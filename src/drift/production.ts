@@ -10,18 +10,13 @@ import type { DriftReport } from "./types.js";
 
 export interface ProductionService {
   service: string;
-  /** The runtime, `kubernetes`, or image repository compared; the lifecycle PURL when nothing is compared. */
   subject: string;
   status: "match" | "behind" | "ahead" | "unknown";
   code: string | null;
   running: string | null;
-  /** How far production is from the code, at the first part that differs. */
   gap: { unit: "major" | "minor" | "patch"; distance: number } | null;
-  /** Where the repository states the code version. */
   evidence: { path: string; line: number; source: string }[];
-  /** Where the export states the running version. */
   inventory: { file: string; pointer: string; importer: string };
-  /** The lifecycle check of the running version. */
   lifecycle: { status: string; rules: string[] };
   reason?: string;
 }
@@ -66,7 +61,6 @@ function compare(code: string, running: string): Pick<ProductionService, "status
   return { status: "match", gap: null };
 }
 
-/** The repository side of one service: the single version it states, or why there is not one. */
 type CodeSide =
   { code: string; evidence: ProductionService["evidence"] } | { reason: string; evidence: Claim["evidence"][] };
 
@@ -80,7 +74,6 @@ function single(values: { value: string | undefined; evidence: Claim["evidence"]
   return { code, evidence };
 }
 
-/** The runtime pins in the one directory named after the function. */
 function directoryPins(service: string, runtime: string, drift: DriftReport): CodeSide {
   const pins = (drift.runtimes.find((entry) => entry.runtime === runtime)?.pins ?? []).filter(
     (pin) => pin.kind === "pin",
@@ -192,7 +185,6 @@ async function readExport(file: string): Promise<unknown> {
   return parseExport(await readFile(file, "utf8"));
 }
 
-/** A workload also has an item for its `apiVersion`; it stands for the workload only when nothing else does. */
 function comparable(results: readonly InventoryResult[]): InventoryResult[] {
   const key = ({ item }: InventoryResult) => `${item.file}\u0000${item.resource}`;
   const isApi = ({ item }: InventoryResult) => item.pointer.endsWith("/apiVersion");
@@ -200,7 +192,6 @@ function comparable(results: readonly InventoryResult[]): InventoryResult[] {
   return results.filter((result) => !isApi(result) || !versioned.has(key(result)));
 }
 
-/** Pairs every service the exports name with what the repository under `root` says about it. Deterministic. */
 export async function productionDrift(root: string, inventory: readonly string[]): Promise<ProductionDriftReport> {
   const documents = new Map<string, unknown>();
   for (const file of inventory) documents.set(file, await readExport(file));
