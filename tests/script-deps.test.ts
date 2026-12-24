@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
+import { validateRegistryV2 } from "@velella/ebb/registry";
 
 import { importSpecifiers } from "../src/detectors/npm/specifiers.js";
 import { npmDetector } from "../src/detectors/npm/index.js";
@@ -11,6 +12,7 @@ import { pythonDetector } from "../src/detectors/python/index.js";
 import { scriptBlock } from "../src/detectors/python/script-block.js";
 import { scriptManifestEdit } from "../src/fix/codemods/packages/python.js";
 import { applyEdits, type Edit } from "../src/fix/codemods/shared/edits.js";
+import { getActiveData } from "../src/ebb-data.js";
 import { scanRepository } from "../src/engine/index.js";
 import { planFixReport, renderPatches } from "../src/fix/index.js";
 
@@ -65,6 +67,23 @@ test("a successor swap stays inside the script block", () => {
   const after = applyEdits(PYTHON.replace("sklearn==0.0", "old==1.0"), edits as Edit[]);
   assert.match(after, /#   "new==2\.0",/);
   assert.match(after, /print\("sklearn==0\.0"\)/);
+});
+
+test("fix swaps a script dependency unless the script has its own lockfile", async (context) => {
+  const data = await getActiveData();
+  const read = data.readSync.bind(data);
+  const registry = validateRegistryV2(structuredClone(read("registry/python.json")));
+  const sklearn = registry.rules.find(({ id }) => id === "python.package.sklearn.deprecated");
+  assert.ok(sklearn?.replacements?.[0]);
+  sklearn.replacements[0].vers = "vers:pypi/2.0";
+  context.mock.method(data, "readSync", (path: string) => (path === "registry/python.json" ? registry : read(path)));
+  const script = '# /// script\n# dependencies = ["sklearn==1.0"]\n# ///\n';
+  const root = await repository(context, { "free.py": script, "locked.py": script, "locked.py.lock": "" });
+
+  const { plan } = await fix(root);
+  assert.equal(await readFile(join(root, "free.py"), "utf8"), script.replace("sklearn==1.0", "scikit-learn==2.0"));
+  assert.equal(await readFile(join(root, "locked.py"), "utf8"), script);
+  assert.match(plan.refusals.map(({ reason }) => reason).join("\n"), /locked\.py\.lock/);
 });
 
 test("only one closed script block counts", () => {
