@@ -14,6 +14,16 @@ on:
         type: string
         required: false
         default: ""
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test the candidate only; do not push to ghcr.io
+        type: boolean
+        default: true
+      release_sha:
+        description: Release commit to publish from; empty uses the selected branch
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -40,6 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           npm run build
+          mkdir -p "$RUNNER_TEMP/feature-candidate"
           npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/feature-candidate"
           version="$(node -p "require('./package.json').version")"
           node .github/scripts/verify-devcontainer-feature.ts "$version" --tarball "$RUNNER_TEMP"/feature-candidate/*.tgz |
