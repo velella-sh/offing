@@ -1,4 +1,4 @@
-# 0121: Wait before selecting a new release
+# 0122: Wait before selecting a new release
 
 ## Context
 

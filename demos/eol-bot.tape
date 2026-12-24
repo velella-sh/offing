@@ -1,6 +1,5 @@
 # Offing demo tape: Replay a recorded migration the way the weekly bot runs it.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record eol-bot.
 Output docs/demos/eol-bot.gif
 
 Require node
@@ -28,7 +27,7 @@ Type@1ms 'source demos/colorize.sh && offing_demo_autopilot && cp "$OLDPWD/templ
 Wait@10s /❯ *$/
 Show
 
-Type "# Candidate build, recorded replay. No model is running." Enter
+Type "# Recorded replay. No model is running." Enter
 Wait@30s /❯ *$/
 Type "grep -A2 schedule: ../workflow.yml" Enter
 Wait+Screen@30s /cron/

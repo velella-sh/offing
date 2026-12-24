@@ -1,6 +1,5 @@
 # Offing demo tape: Replay a recorded Claude Code hook payload. No model or host is running.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record agents-fresh-claude-code.
 Output docs/demos/agents-fresh-claude-code.gif
 
 Require node

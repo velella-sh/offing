@@ -79,7 +79,7 @@ Lifecycle data comes from [Ebb](https://github.com/velella-sh/ebb), an open data
 
 ## Demos
 
-Recorded from the published CLI:
+Recorded from the published CLI. The agent and bot recordings are replays: no model or agent host is running.
 
 <details>
 <summary>Guard a package install</summary>
@@ -109,56 +109,52 @@ Recorded from the published CLI:
 
 </details>
 
-### Not yet published
-
-These recordings come from a candidate build of the next release, not from the npm package. The agent and bot recordings are replays: no model or agent host is running.
-
 <details>
 <summary>Rescue GitHub Actions workflows</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/actions-rescue.gif" width="900" alt="Terminal recording of a candidate build: offing fix --actions --dry-run previews new action versions, a new job image and a replacement for set-output">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/actions-rescue.gif" width="900" alt="Terminal recording: offing fix --actions --dry-run previews new action versions, a new job image and a replacement for set-output">
 
 </details>
 
 <details>
 <summary>The weekly migration bot (recorded replay)</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/eol-bot.gif" width="900" alt="Terminal recording of a candidate build: a recorded autopilot replay migrates a sample project and runs its tests, with no model">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/eol-bot.gif" width="900" alt="Terminal recording: a recorded autopilot replay migrates a sample project and runs its tests, with no model">
 
 </details>
 
 <details>
 <summary>Organization dashboard</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/org-dashboard.gif" width="900" alt="Terminal recording of a candidate build: offing org-dashboard exports dashboard data from a sample Fleet recording">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/org-dashboard.gif" width="900" alt="Terminal recording: offing org-dashboard exports dashboard data from a sample Fleet recording">
 
 </details>
 
 <details>
 <summary>Upgrade on demand</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/upgrade-on-demand.gif" width="900" alt="Terminal recording of a candidate build: offing upgrade nodejs 24 --dry-run previews the changed version pins">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/upgrade-on-demand.gif" width="900" alt="Terminal recording: offing upgrade nodejs 24 --dry-run previews the changed version pins">
 
 </details>
 
 <details>
 <summary>Agent hook replay for Claude Code</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-claude-code.gif" width="900" alt="Terminal recording of a candidate build: a replayed Claude Code hook payload reports jade and returns a fix command">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-claude-code.gif" width="900" alt="Terminal recording: a replayed Claude Code hook payload reports jade and returns a fix command">
 
 </details>
 
 <details>
 <summary>Agent hook replay for Codex</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-codex.gif" width="900" alt="Terminal recording of a candidate build: a replayed Codex hook payload reports jade and returns a fix command">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-codex.gif" width="900" alt="Terminal recording: a replayed Codex hook payload reports jade and returns a fix command">
 
 </details>
 
 <details>
 <summary>Agent hook replay for Cursor</summary>
 
-<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-cursor.gif" width="900" alt="Terminal recording of a candidate build: a replayed Cursor hook payload reports jade and returns a fix command">
+<img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/demos/agents-fresh-cursor.gif" width="900" alt="Terminal recording: a replayed Cursor hook payload reports jade and returns a fix command">
 
 </details>
 

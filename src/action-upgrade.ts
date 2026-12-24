@@ -48,6 +48,7 @@ export async function upgradeReply(options: UpgradeCommentOptions): Promise<stri
       identity: { name: "github-actions[bot]", email: BOT_EMAIL },
     });
     if (done.status === "protected") return `\`${done.branch}\` has commits Offing did not make, so it was left alone.`;
+    if (done.status === "deferred") return `No pull request was opened to upgrade ${target}: ${done.reason}`;
     return [`Pull request ${done.status} to upgrade ${target}: ${done.url ?? done.branch}`, "", ...notes(plan)].join(
       "\n",
     );

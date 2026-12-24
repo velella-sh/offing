@@ -19,6 +19,8 @@ import {
   type AutoMergeOutcome,
 } from "./action-auto-merge.js";
 import { autopilotCommitter } from "./autopilot/state.js";
+import { loadConfig } from "./config.js";
+import { openingRefusal, openOffingBranches, windowRefusal } from "./pull-request-limits.js";
 import { builtInDetectors } from "./detectors/index.js";
 import type { ScanResult } from "./domain.js";
 import type { Detector } from "./sdk.js";
@@ -62,6 +64,8 @@ export interface FixPullRequestTarget {
   title?: string;
   /** A change set planned by the caller, such as a runtime upgrade, instead of the fixers' own. */
   plan?: FixPlan & { note?: string };
+  /** The part of the result `plan` was made from by the built-in fixers, when `plan` is one ecosystem's share. */
+  plannedFrom?: ScanResult;
   /** The detectors that produced the result, so the verification rescans the same way. */
   detectors?: readonly Detector[];
   /** Add the "Scanned by Offing" line to the pull request body (default true). */
@@ -74,7 +78,7 @@ export interface FixPullRequestTarget {
   graphqlUrl?: string;
 }
 
-export type FixPullRequestStatus = "opened" | "updated" | "closed" | "nothing" | "protected";
+export type FixPullRequestStatus = "opened" | "updated" | "closed" | "nothing" | "protected" | "deferred";
 
 export interface FixPullRequestOutcome {
   status: FixPullRequestStatus;
@@ -86,6 +90,8 @@ export interface FixPullRequestOutcome {
   labelFailure?: string;
   nodeId?: string;
   autoMerge?: AutoMergeOutcome;
+  /** Why a pull request limit stopped a new pull request. */
+  reason?: string;
 }
 
 interface GitHubTarget {
@@ -282,6 +288,17 @@ async function closeStaleFixPullRequest(
   return { status: "nothing", fixes: 0 };
 }
 
+/** Why the `pullRequests` limits of the checkout forbid opening this pull request; an open one is always refreshed. */
+export async function limitRefusal(
+  github: GitHubTarget,
+  root: string,
+  existing: PullRequest | undefined,
+): Promise<string | undefined> {
+  if (existing?.state === "open") return undefined;
+  const limits = (await loadConfig(root))?.pullRequests;
+  return openingRefusal(limits, github.repository, (path) => githubRequest(github, "GET", path));
+}
+
 /** Updates (or reopens) the fix pull request for the branch, or opens a new one. */
 export async function upsertFixPullRequest(
   github: GitHubTarget,
@@ -366,6 +383,8 @@ interface AutopilotPullRequestTarget extends GitHubTarget {
   baseBranch: string;
   base: string;
   wave: number;
+  /** Set when `pullRequests.groupBy` splits the wave. */
+  ecosystem?: string;
   graphqlUrl?: string;
 }
 
@@ -374,7 +393,8 @@ export async function reconcileAutopilotPullRequest(
   target: AutopilotPullRequestTarget,
   proposal?: { head: string; draft: boolean; body: string },
 ): Promise<FixPullRequestOutcome> {
-  const branch = `offing/autopilot/${target.wave}`;
+  const suffix = target.ecosystem === undefined ? "" : `-${target.ecosystem}`;
+  const branch = `offing/autopilot/${target.wave}${suffix}`;
   const existing = await findPullRequest(target, branch);
   if (!proposal && existing?.state !== "open") return { status: "nothing", fixes: 0 };
   const remote = await inspectRemoteBranch(target.root, branch, ownedAutopilotCommit, target.base);
@@ -382,9 +402,11 @@ export async function reconcileAutopilotPullRequest(
     return protectBranch(target, existing);
   }
   if (!proposal) return closeAutopilotPull(target, existing);
+  const tracked = reusableAutopilotPull(existing, proposal.draft);
+  const reason = await limitRefusal(target, target.root, tracked);
+  if (reason) return { status: "deferred", fixes: 0, reason };
   if (existing?.state === "open" && proposal.draft) await setDraft(target, target.graphqlUrl, existing, true);
   await pushBranch(target.root, branch, remote, proposal.head);
-  const tracked = reusableAutopilotPull(existing, proposal.draft);
   const outcome = await upsertFixPullRequest(
     target,
     target,
@@ -393,7 +415,7 @@ export async function reconcileAutopilotPullRequest(
     0,
     tracked,
     {
-      title: `Offing Autopilot: wave ${target.wave}`,
+      title: `Offing Autopilot: wave ${target.wave}${suffix && ` (${target.ecosystem})`}`,
       draft: proposal.draft,
     },
   );
@@ -484,6 +506,24 @@ async function commitAndVerify(result: ScanResult, target: FixPullRequestTarget,
   return { verification, confidence, body, fixes: resolved.size, head: after.identity?.commit ?? "" };
 }
 
+/** The outcome that ends a publication before anything is committed, or undefined when it may go on. */
+async function publicationStop(
+  github: GitHubTarget,
+  root: string,
+  remote: RemoteBranch,
+  existing: PullRequest | undefined,
+  merging: AutoMergeGitHub,
+  allowed: readonly string[],
+): Promise<FixPullRequestOutcome | undefined> {
+  if (!remote.botOwned) {
+    // Someone else's commits are unverified, so auto-merge this bot turned on must not carry them in.
+    await disableAutoMerge(merging, existing, allowed.length ? undefined : { bot: BOT_NAME });
+    return protectBranch(github, existing);
+  }
+  const reason = await limitRefusal(github, root, existing?.merged_at ? undefined : existing);
+  return reason ? { status: "deferred", fixes: 0, reason } : undefined;
+}
+
 export async function publishFixPullRequest(
   result: ScanResult,
   target: FixPullRequestTarget,
@@ -502,12 +542,10 @@ export async function publishFixPullRequest(
   const existing = await findPullRequest(github, branch);
   const merging = autoMergeClient(github, target.graphqlUrl);
   const allowed = target.autoMerge ?? [];
-  if (!remote.botOwned) {
-    // Someone else's commits are unverified, so auto-merge this bot turned on must not carry them in.
-    await disableAutoMerge(merging, existing, allowed.length ? undefined : { bot: BOT_NAME });
-    return protectBranch(github, existing);
-  }
-  const contributed = await plannedFixers(result, plan, allowed, target.plan !== undefined);
+  const stopped = await publicationStop(github, root, remote, existing, merging, allowed);
+  if (stopped) return stopped;
+  const custom = target.plan !== undefined && target.plannedFrom === undefined;
+  const contributed = await plannedFixers(target.plannedFrom ?? result, plan, allowed, custom);
   const { verification, confidence, body, fixes, head } = await commitAndVerify(result, target, branch, plan);
   const artifactPath = target.artifactRoot
     ? await writeArtifacts(target.artifactRoot, verification, confidence, plan)
@@ -527,6 +565,71 @@ export async function publishFixPullRequest(
     ...(artifactPath ? { artifactPath } : {}),
     ...(labelFailure ? { labelFailure } : {}),
   };
+}
+
+const FIX_BRANCH = /^offing\/fixes(?:-[a-z0-9._-]+)?$/i;
+
+/** One pull request, or with `pullRequests.groupBy: "ecosystem"` one per detector that has a fix. */
+export async function publishGroupedFixes(
+  result: ScanResult,
+  target: FixPullRequestTarget,
+): Promise<FixPullRequestOutcome[]> {
+  const root = target.root ?? result.root;
+  const limits = (await loadConfig(root))?.pullRequests;
+  // A runtime upgrade is one ecosystem already.
+  if (target.plan || limits?.groupBy !== "ecosystem") return [await publishFixPullRequest(result, target)];
+  const groups = await ecosystemPlans(result);
+  const artifactRoot =
+    target.artifactRoot && groups.length
+      ? await mkdtemp(join(target.artifactRoot, "offing-fix-prs-"))
+      : target.artifactRoot;
+  const outcomes = await closeOtherFixPullRequests(
+    result,
+    target,
+    groups.map(({ branch }) => branch),
+    windowRefusal(limits.window, new Date()) === undefined,
+  );
+  const start = (await git(root, ["rev-parse", "--abbrev-ref", "HEAD"])).trim();
+  const original = start === "HEAD" ? (await git(root, ["rev-parse", "HEAD"])).trim() : start;
+  for (const { ecosystem, branch, plannedFrom, plan } of groups) {
+    const title = `${target.title ?? FIX_PR_TITLE} (${ecosystem})`;
+    const share = { ...target, branch, title, plan, plannedFrom, ...(artifactRoot ? { artifactRoot } : {}) };
+    const done = await publishFixPullRequest(result, share);
+    outcomes.push(artifactRoot && done.artifactPath ? { ...done, artifactPath: artifactRoot } : done);
+    // Every group starts from the same commit, not from the previous group's branch.
+    await git(root, ["checkout", "-q", original]);
+  }
+  return outcomes.length ? outcomes : [{ status: "nothing", fixes: 0 }];
+}
+
+async function ecosystemPlans(result: ScanResult) {
+  const groups = [];
+  for (const ecosystem of [...new Set(result.findings.map(({ detector }) => detector))].sort()) {
+    const plannedFrom = { ...result, findings: result.findings.filter(({ detector }) => detector === ecosystem) };
+    const plan = await planFixReport(plannedFrom);
+    if (plan.patches.length) groups.push({ ecosystem, branch: `${FIX_PR_BRANCH}-${ecosystem}`, plannedFrom, plan });
+  }
+  return groups;
+}
+
+/** Closes open fix pull requests no group replaces. The combined one stays while no replacement may be opened. */
+async function closeOtherFixPullRequests(
+  result: ScanResult,
+  target: FixPullRequestTarget,
+  wanted: readonly string[],
+  mayOpen: boolean,
+): Promise<FixPullRequestOutcome[]> {
+  const root = target.root ?? result.root;
+  const apiUrl = target.apiUrl ?? "https://api.github.com";
+  const github = { apiUrl, repository: target.repository, token: target.token };
+  const open = await openOffingBranches(github.repository, (path) => githubRequest(github, "GET", path));
+  const outcomes: FixPullRequestOutcome[] = [];
+  for (const branch of open) {
+    if (!FIX_BRANCH.test(branch) || wanted.includes(branch)) continue;
+    if (branch === FIX_PR_BRANCH && wanted.length && !mayOpen) continue;
+    outcomes.push(await closeStaleFixPullRequest(github, root, branch));
+  }
+  return outcomes;
 }
 
 type Environment = Record<string, string | undefined>;
@@ -550,6 +653,8 @@ function fixPublicationSkip(env: Environment, baseBranch: string, fork: boolean)
 
 function fixPublicationMessage(done: FixPullRequestOutcome): string {
   switch (done.status) {
+    case "deferred":
+      return `Offing opened no fix pull request: ${done.reason}`;
     case "protected":
       return "Offing left the fix branch alone because it could not verify that every commit was bot-owned.";
     case "nothing":
@@ -642,6 +747,15 @@ async function withRuntime(
   return { ...target, plan, branch: `offing/runtime-${runtime}`, title: `Offing: upgrade the ${runtime} runtime` };
 }
 
+/** The outputs name one pull request: the first that was opened or updated. */
+async function setFixOutputs(outcomes: FixPullRequestOutcome[], reporting: ActionReporting): Promise<void> {
+  const done = outcomes.find(({ status }) => status === "opened" || status === "updated") ?? outcomes[0];
+  if (!done) return;
+  if (done.artifactPath) await reporting.setOutput("fix-pr-artifact-path", done.artifactPath);
+  if (done.number !== undefined) await reporting.setOutput("fix-pr-number", String(done.number));
+  if (done.url) await reporting.setOutput("fix-pr-url", done.url);
+}
+
 /** A publication failure warns and records a reason without changing the scan outcome. */
 export async function publishActionFixes(
   result: ScanResult,
@@ -663,11 +777,9 @@ export async function publishActionFixes(
   }
   try {
     const publication = await withAutoMerge(await withRuntime(target, result, runtime), env);
-    const done = await publishFixPullRequest(result, publication);
-    if (done.artifactPath) await reporting.setOutput("fix-pr-artifact-path", done.artifactPath);
-    if (done.number !== undefined) await reporting.setOutput("fix-pr-number", String(done.number));
-    if (done.url) await reporting.setOutput("fix-pr-url", done.url);
-    await reportFixPublication(done, reporting);
+    const outcomes = await publishGroupedFixes(result, publication);
+    await setFixOutputs(outcomes, reporting);
+    for (const done of outcomes) await reportFixPublication(done, reporting);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.log(`::warning title=Offing could not publish the fix pull request::${reporting.commandValue(message)}`);

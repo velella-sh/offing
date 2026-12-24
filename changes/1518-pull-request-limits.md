@@ -1,0 +1,1 @@
+- Limit pull requests with `pullRequests` in `.offing.json`: a time `window`, a `maxOpen` cap and `groupBy: "ecosystem"` for one pull request per ecosystem. The fix pull request, Autopilot and `offing upgrade --pr` respect them.

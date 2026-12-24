@@ -1,6 +1,5 @@
 # Offing demo tape: Export an organization dashboard from a recorded Fleet result.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record org-dashboard.
 Output docs/demos/org-dashboard.gif
 
 Require node
@@ -27,7 +26,7 @@ Type@1ms 'source demos/colorize.sh && offing_demo_copy demos/org-dashboard && cl
 Wait@10s /❯ *$/
 Show
 
-Type "# Candidate build, sample recording of two repositories" Enter
+Type "# Sample recording of two repositories" Enter
 Wait@30s /❯ *$/
 Type "npx @velella/offing org-dashboard fleet.json --out site && ls site site/_data" Enter
 Wait+Screen@30s /repositories.json/

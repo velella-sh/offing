@@ -1,6 +1,5 @@
 # Offing demo tape: Move a runtime to the version you pick.
-# Candidate recording
-# Render with bash demos/build.sh --candidate.
+# Record with OFFING_VERSION set and bash demos/build.sh --record upgrade-on-demand.
 Output docs/demos/upgrade-on-demand.gif
 
 Require node
@@ -27,8 +26,6 @@ Type@1ms 'source demos/colorize.sh && offing_demo_copy examples/drift/nodejs && 
 Wait@10s /❯ *$/
 Show
 
-Type "# Candidate build, not yet published" Enter
-Wait@30s /❯ *$/
 Type "npx @velella/offing upgrade nodejs 24 --dry-run" Enter
 Wait+Screen@30s /\+24/
 Wait@30s /❯ *$/

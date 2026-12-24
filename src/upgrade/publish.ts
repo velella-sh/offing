@@ -6,6 +6,7 @@ import {
   findPullRequest,
   githubRequest,
   inspectRemoteBranch,
+  limitRefusal,
   pushBranch,
   upsertFixPullRequest,
 } from "../action-fix-pr.js";
@@ -25,10 +26,12 @@ export interface UpgradeTarget {
 }
 
 export interface UpgradePullRequest {
-  status: "opened" | "updated" | "protected";
+  status: "opened" | "updated" | "protected" | "deferred";
   branch: string;
   number?: number;
   url?: string;
+  /** Why a pull request limit stopped a new pull request. */
+  reason?: string;
 }
 
 /** Writes the planned files. A path that is no longer a regular file is refused, so nothing is written through a link. */
@@ -108,6 +111,8 @@ export async function publishUpgrade(plan: UpgradePlan, target: UpgradeTarget): 
   const remote = await inspectRemoteBranch(target.root, branch, (commit) => commit.endsWith(`\t${title}`));
   if (!remote.botOwned) return { status: "protected", branch };
   const existing = await findPullRequest(api, branch);
+  const reason = await limitRefusal(api, target.root, existing?.merged_at ? undefined : existing);
+  if (reason) return { status: "deferred", branch, reason };
   await commitAndPush(target, plan.changes, title, () => pushBranch(target.root, branch, remote));
   const { number, url, status } = await upsertFixPullRequest(
     api,

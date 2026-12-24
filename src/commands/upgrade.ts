@@ -24,7 +24,11 @@ async function openPullRequest(root: string, plan: UpgradePlan, ctx: CommandCont
   );
   const repository = urls.map((url) => originRepository(url)).find(Boolean);
   if (!repository) return ctx.fail("usage", "--pr needs a github.com origin remote.");
-  const { status, branch, url } = await publishUpgrade(plan, { root, repository, token });
+  const { status, branch, url, reason } = await publishUpgrade(plan, { root, repository, token });
+  if (status === "deferred") {
+    process.stderr.write(`No pull request was opened: ${reason}\n`);
+    return 1;
+  }
   if (status === "protected")
     return ctx.fail("usage", `${branch} has commits Offing did not make; review or delete it first.`);
   process.stdout.write(`Pull request ${status}: ${url ?? branch}\n`);

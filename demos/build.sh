@@ -255,7 +255,7 @@ done
 render_guard_agent "$build_dir/agent"
 mv -- "$build_dir/agent/guard-agent.mp4" docs/demos/guard-agent.mp4
 
-for name in fleet drift lineage hero; do
+for name in fleet drift lineage hero actions-rescue eol-bot org-dashboard upgrade-on-demand agents-fresh-claude-code agents-fresh-codex agents-fresh-cursor; do
   vhs "demos/$name.tape"
 done
 

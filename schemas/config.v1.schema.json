@@ -277,6 +277,37 @@
       "maximum": 3650,
       "description": "Days a release must have been out before fix, upgrade or Autopilot selects it. A target with no Ebb release date is not selected. Off when absent or 0."
     },
+    "pullRequests": {
+      "type": "object",
+      "description": "When, how many and how grouped Offing pull requests are opened.",
+      "additionalProperties": false,
+      "properties": {
+        "window": {
+          "type": "object",
+          "description": "Pull requests are opened only inside this window.",
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] }
+            },
+            "start": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+            "end": { "type": "string", "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$" },
+            "timezone": { "type": "string", "pattern": "\\S", "description": "IANA time zone; UTC when absent." }
+          }
+        },
+        "maxOpen": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "No pull request is opened while this many Offing pull requests are open."
+        },
+        "groupBy": {
+          "enum": ["all", "ecosystem"],
+          "description": "One pull request for all fixes (default), or one per ecosystem."
+        }
+      }
+    },
     "autopilot": {
       "type": "object",
       "description": "Limits for an explicitly requested Autopilot run. Reading config alone starts no processes.",

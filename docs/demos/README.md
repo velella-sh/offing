@@ -35,9 +35,9 @@ These are recorded from the published CLI against repository fixtures.
 - [Runtime drift](drift.gif): every Node.js and Python pin of the drifted fixture, with Node.js pins selecting releases 18 and 22.
 - [Image lineage](lineage.gif): each container base image of the gallery example with its end-of-life date.
 
-## Candidate recordings
+## Actions, bot, dashboard, upgrade and agent hooks
 
-These come from a candidate packed with `npm pack`, not from a published release. Rebuild them all with `bash demos/build.sh --candidate`. After the release, record each with `--record <name>`.
+These are recorded from the published CLI.
 
 - [Actions rescue](actions-rescue.gif): previews the workflow fixes on a sample workflow.
 - [Weekly bot](eol-bot.gif): a recorded autopilot replay with tests in pinned Docker. No model is running.
@@ -55,7 +55,7 @@ The [tape](https://github.com/velella-sh/offing/blob/main/demos/first-run.tape) 
 
 ## Release recording manifest
 
-The [manifest](manifest.json) records the npm version and the tape, caption, and media digests for the release-built forecast, guard, Codex guard, pinned review, Fleet, drift, lineage and README hero recordings. Every file in `docs/demos/` and `docs/assets/demos/` is checked against the inventory, apart from this guide, the manifest, and the empty directory marker. All GIFs must be smaller than 3 MB.
+The [manifest](manifest.json) records the npm version and the tape, caption, and media digests for the release-built forecast, guard, Codex guard, pinned review, Fleet, drift, lineage, README hero, actions rescue, weekly bot, dashboard, upgrade and agent hook recordings. Every file in `docs/demos/` and `docs/assets/demos/` is checked against the inventory, apart from this guide, the manifest, and the empty directory marker. All GIFs must be smaller than 3 MB.
 
 The inventory also records supplemental media by exact file and source commit. The seven historical README recordings of baseline, check, explain, fix, lookup, scan, and setup preserve the bytes from [the original recording change](https://github.com/velella-sh/offing/commit/08709fe36c752c64a3310599a1ea913dbc4a158b). The Autopilot GIF shows the [source replay](https://github.com/velella-sh/offing/commit/b821f1ce170475aea318e7e72dc93a1c1af700ee), and the first-run GIF uses the candidate described above. These files carry their own provenance in the manifest. Regenerating the manifest rejects a supplemental file whose bytes differ from its recorded source. Regenerate a released export against the published CLI before claiming its package version.
 

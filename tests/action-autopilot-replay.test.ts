@@ -100,14 +100,14 @@ async function body(req: IncomingMessage) {
   };
 }
 
-async function mockGitHub(t: TestContext) {
+async function mockGitHub(t: TestContext, expected = branch) {
   const calls: string[] = [];
   const references = {
     number: 1,
     node_id: "PR_fixture",
     html_url: url,
     user: { login: "github-actions[bot]" },
-    head: { ref: branch, repo: { full_name: repository } },
+    head: { ref: expected, repo: { full_name: repository } },
   };
   let pull: Pull | undefined;
   let issue: { number: number; state: string; body: string; user: { login: string } } | undefined;
@@ -117,13 +117,15 @@ async function mockGitHub(t: TestContext) {
     const request = `${req.method} ${endpoint.pathname}`;
     calls.push(request);
     if (request === `GET /repos/${repository}/pulls`) {
-      assert.equal(endpoint.searchParams.get("head"), `fixture:${branch}`);
+      const head = endpoint.searchParams.get("head");
+      // Without a head this is the listing of open pull requests that the limits and grouping read.
+      if (head !== null) assert.equal(head, `fixture:${expected}`);
       return pull ? [{ ...pull, ...references }] : [];
     }
     if (request === `POST /repos/${repository}/pulls`) {
       assert.equal(pull, undefined, "re-runs must not create another pull request");
       const payload = await body(req);
-      assert.equal(payload.head, branch);
+      assert.equal(payload.head, expected);
       assert.equal(payload.base, "main");
       pull = { state: "open", draft: payload.draft ?? false, body: payload.body ?? "", title: payload.title ?? "" };
       return { ...pull, ...references };
@@ -260,7 +262,7 @@ async function seedRepo(root: string, bare: string) {
   await git(root, "push", "-q", "origin", "main");
 }
 
-async function fixture(t: TestContext) {
+async function fixture(t: TestContext, expected = branch) {
   const folder = await mkdtemp(join(tmpdir(), "offing-action-replay-test-"));
   const root = join(folder, "consumer");
   const bare = join(folder, "origin.git");
@@ -271,7 +273,7 @@ async function fixture(t: TestContext) {
   await git(root, "add", ".github/workflows/offing-autopilot.yml");
   await commit(root, "Fixture", "Install the Autopilot consumer template");
   await git(root, "push", "-q", "origin", "main");
-  const mock = await mockGitHub(t);
+  const mock = await mockGitHub(t, expected);
   const bundle = await cleanAction(folder);
   const consumer = await consumerEnvironment(bundle ? join(folder, "action/action.yml") : resolve("action.yml"));
   const payload = { repository: { fork: false, default_branch: "main", full_name: repository } };
@@ -329,7 +331,7 @@ async function fixture(t: TestContext) {
     const get = (name: string) => outputs.find((line) => line.startsWith(name + "="))?.slice(name.length + 1);
     return { get, summary: await readFile(summary, "utf8").catch(() => "") };
   }
-  const remoteHead = () => git(root, "ls-remote", "origin", `refs/heads/${branch}`);
+  const remoteHead = () => git(root, "ls-remote", "origin", `refs/heads/${expected}`);
   return { root, bare, event, payload, mock, run, remoteHead };
 }
 
@@ -423,4 +425,23 @@ test("acc-autopilot-action reports the applied turn cap and keeps a later human 
   assert.match(protectedRun.summary, /Pull request — protected/u);
   assert.equal(await project.remoteHead(), prior);
   assert.ok(project.mock.calls.includes(`POST /repos/${repository}/issues/1/comments`));
+});
+
+test("groupBy ecosystem publishes the wave on one branch per ecosystem", async (t) => {
+  const consumer = await fixture(t, `${branch}-npm`);
+  const config = { autopilot: { tests: [command], secretEnv: ["FIXTURE_SECRET"] } };
+  await writeFile(
+    join(consumer.root, ".offing.json"),
+    JSON.stringify({ ...config, pullRequests: { groupBy: "ecosystem" } }),
+  );
+  await commit(consumer.root, "Fixture", "Group by ecosystem");
+  await git(consumer.root, "push", "-q", "origin", "main");
+
+  const output = await consumer.run();
+  assert.notEqual(await consumer.remoteHead(), "");
+  assert.equal(consumer.mock.pull()?.title, "Offing Autopilot: wave 0 (npm)");
+  assert.equal(output.get("autopilot-pr-urls"), JSON.stringify([url]));
+  const proofs = output.get("autopilot-artifact-path");
+  assert.ok(proofs);
+  assert.equal((await readdir(proofs)).length, 1);
 });
