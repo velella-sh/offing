@@ -1,75 +1,124 @@
+---
+title: "شروع سریع"
+description: "پنج مرحلهٔ کپی و اجرا، از اولین اسکن تا baseline در CI. به Node.js نسخهٔ ۲۲ یا جدیدتر و یک مخزن برای اسکن نیاز دارید. همهٔ دستورها محلی اجرا می‌شوند و چیزی آپلود نمی‌شود."
+source_sha256: f958794b78a254fc440dd286c237ced0acbfca55d71c4662589904cc6eeee47b
+---
+
 # شروع سریع
 
-این صفحه ترجمهٔ فارسی مسیر شروع کار با Offing است. دستورها را همان‌طور که نوشته شده‌اند اجرا کنید؛ خروجی نمونه پس از هر مرحله آمده است.
+پنج مرحلهٔ کپی و اجرا، از اولین اسکن تا baseline در CI. به Node.js نسخهٔ ۲۲ یا جدیدتر و یک مخزن برای اسکن نیاز دارید. همهٔ دستورها محلی اجرا می‌شوند و چیزی آپلود نمی‌شود.
 
-## ۱. اجرای اولین اسکن
+> [!NOTE]
+> اسکن‌ها محلی اجرا می‌شوند و چیزی آپلود نمی‌کنند. ممکن است <bdi>`npx`</bdi> پیش از شروع اسکن، Offing و وابستگی‌هایش را دانلود کند.
 
-پیش‌نیاز: Node.js نسخهٔ ۲۲ یا جدیدتر. نیازی به نصب نیست:
+## ۱. اجرای Offing بدون پیکربندی
+
+در پوشه‌ای که می‌خواهید اسکن شود، اجرا کنید:
 
 ```bash
-npx @velella/offing scan .
+npx --yes @velella/offing
 ```
 
-خروجی، یک خط برای هر یافته با شدت، مکان دقیق فایل و جایگزین پیشنهادی است. اگر مخزن تمیز باشد، `No lifecycle risks found.` چاپ می‌شود. برای خروجی ماشین‌خوان `--json` و برای یک خط خلاصه به ازای هر یافته `--format compact` را اضافه کنید.
+به زیردستور نیازی نیست. Offing پوشهٔ جاری را اسکن می‌کند و مهم‌ترین یافته‌ها و مهلت‌های پیش روی چرخهٔ عمر را چاپ می‌کند. پس از نصب، فایل‌های مخزن مانند manifestها، lockfileها، workflowها و فایل‌های منبع، به‌همراه دادهٔ محلی چرخهٔ عمر Ebb را می‌خواند. اجرای اول هرگز سؤالی نمی‌پرسد، فایلی نمی‌نویسد و از شبکه استفاده نمی‌کند. اگر تاریخچهٔ Git در دسترس نباشد، باز هم فایل‌های روی دیسک را اسکن می‌کند. برای گزارش کامل با شناسهٔ یافته‌ها، جایگزین‌ها و شواهد، <bdi>`npx --yes @velella/offing scan .`</bdi> را اجرا کنید. برای پیش‌بینی ساختاریافته بدون راهنمای قدم بعدی از <bdi>`npx --yes @velella/offing --json`</bdi> استفاده کنید.
+
+اگر موج اول Autopilot codemodهای آفلاین تأییدشده داشته باشد، پیش‌بینی با تعداد آن‌ها پایان می‌یابد. برای دیدن اینکه کدام یافته‌ها ویرایش قطعی در دسترس دارند، <bdi>`npx --yes @velella/offing autopilot . --dry-run --wave 0`</bdi> را اجرا کنید. پیش‌نمایش از فایل‌های فعلی استفاده می‌کند و نه پچی اعمال می‌کند و نه تستی اجرا می‌کند. اگر این موج اصلاح آفلاینی نداشته باشد، پیش‌بینی می‌گوید چیزی برای اصلاح توسط Autopilot وجود ندارد و دستور پیش‌نمایش را نشان نمی‌دهد.
+
+اجرای بدون زیردستور به Offing نسخهٔ 0.1.2 یا جدیدتر نیاز دارد. برای امتحان آن پیش از انتشار از یک checkout از Offing استفاده کنید.
+
+### امتحان دمو
+
+از یک checkout از [Offing](https://github.com/velella-sh/offing) اجرا کنید:
+
+```bash
+npm ci
+npm run example --silent -- demo --as-of 2026-10-25
+```
+
+اجراکنندهٔ نمونه، دمو را در یک پوشهٔ موقت کپی می‌کند و Offing را آنجا بدون زیردستور اجرا می‌کند. تاریخ ثابت خروجی را تکرارپذیر می‌کند:
+
+```text
+Weather: clear
+Forecast: 2026-10-25 to 2027-10-25
+Lifecycle findings: 5; upcoming deadlines: 0; no data: 0.
+  HIGH Unsupported actions/checkout runtime (.github/workflows/ci.yml:9)
+  MEDIUM Node.js 18 is end-of-life (package.json:5)
+  MEDIUM Node.js 19 is end-of-life (package.json:5)
+Git history is not available; Offing scanned the files on disk.
+
+Next: offing forecast
+Next: offing init --hooks
+Next: offing init --agents (add agent guard instructions)
+```
+
+### حجم دانلود بار اول
+
+روی macOS arm64 با Node.js 22.23.1 و npm 10.9.8، نصب <bdi>`npx`</bdi> با کش خالی از بستهٔ منتشرشدهٔ <bdi>`@velella/offing@0.1.1`</bdi> در مجموع **5,208,351 بایت فشرده** (حدود 5.21 MB) در ۱۲ tarball بسته، شامل وابستگی‌ها، دانلود کرد. این عدد فرادادهٔ registry و سربار پروتکل را در بر نمی‌گیرد؛ اندازهٔ دقیق ممکن است با پلتفرم و نسخهٔ وابستگی‌ها فرق کند. برای اندازه‌گیری دوباره از checkout پروژهٔ Offing، <bdi>`npm run benchmark:first-run -- --npx-size`</bdi> را اجرا کنید.
+
+### زمان تا اولین پیش‌بینی
+
+یک اجرای آزمایشی انتشار روی runnerهای میزبانی‌شده، نسخهٔ نامزد <bdi>`velella-offing-0.1.1.tgz`</bdi> از کامیت <bdi>`b2597c58488f`</bdi> را روی snapshotهای پین‌شدهٔ Koa، Sample Project و Bubble Tea نصب کرد. هر یک از ۱۸ نمونه از یک کش تازهٔ npm استفاده کرد. نسخهٔ نامزد از یک tarball محلی آمده بود، پس بازهٔ دانلود tarball وابستگی‌های آن از registry را اندازه می‌گیرد. گزارش همچنین کل مرحلهٔ نصب npm را که شامل دانلودهاست و زمان از پایان نصب تا اولین پیش‌بینی را ثبت می‌کند. [شواهد زمان‌بندی نسخهٔ نامزد](https://github.com/velella-sh/offing/actions/runs/47486225925)
+
+| runner میزبانی‌شده | Node.js 22.23.5 | Node.js 24.22.3 |
+| --- | ---: | ---: |
+| Linux x64 | 1.827–3.242 s | 2.473–3.047 s |
+| macOS arm64 | 4.417–5.481 s | 4.145–5.283 s |
+| Windows x64 | 6.079–7.797 s | 7.131–8.078 s |
+
+هر ۱۸ نمونه در این اجرای آزمایشی در بودجهٔ 10 ثانیه‌ای ماندند. همین کنترل وقتی نمونه‌ای از بودجه بیرون بزند هم زمان‌ها را نگه می‌دارد، همان‌طور که در اجرای قبلی Windows روی Node.js 22 رخ داد. [شواهد زمان‌بندی قبلی](https://github.com/velella-sh/offing/actions/runs/46086052323)
+
+بنچمارک هفتگی یک نسخهٔ منتشرشدهٔ دقیق را از npm نصب می‌کند، پس بازهٔ دانلود tarball آن خود Offing را هم پوشش می‌دهد. نسخهٔ منتشرشدهٔ <bdi>`@velella/offing@0.1.1`</bdi> روی پنج جفت runner نصب شد، اما اجرای بدون زیردستورش هیچ پیش‌بینی‌ای چاپ نکرد. job مربوط به Node.js 24 روی macOS لغو شد. بودجهٔ اولین پیش‌بینی برای نسخهٔ منتشرشده هنوز تأیید نشده است. [شواهد زمان‌بندی نسخهٔ منتشرشدهٔ 0.1.1](https://github.com/velella-sh/offing/actions/runs/46466927361) · [اجراهای هفتگی First minute](https://github.com/velella-sh/offing/actions/workflows/first-minute.yml)
 
 ## ۲. بررسی یک وابستگی پیش از افزودن
 
-یک بسته یا اکشن را با Package URL بررسی کنید، بدون اسکن مخزن:
-
 ```bash
 npx @velella/offing check pkg:npm/request@2.88.2
-npx @velella/offing check pkg:github/actions/checkout@v4 --json
 ```
 
-پاسخ `no-data` یعنی Offing قاعده‌ای برای این بسته ندارد، نه اینکه سالم است. برای کشف بدون نسخه، `version-dependent` نشان می‌دهد که نتیجه به نسخه بستگی دارد.
+این دستور مشکل چرخهٔ عمر، جایگزین و شواهد را چاپ می‌کند. وقتی قاعده‌ای در سطح <bdi>`--fail-on`</bdi> (پیش‌فرض <bdi>`high`</bdi>) یا بالاتر اعمال شود با کد <bdi>`1`</bdi> و در غیر این صورت با <bdi>`0`</bdi> خارج می‌شود. <bdi>`no-data`</bdi> یعنی Offing قاعده‌ای برای این بسته ندارد، نه اینکه امن است.
 
-## ۳. دیدن شواهد و مسیر مهاجرت
+## ۳. خواندن شواهد یک یافته
 
-شناسهٔ یک یافته را از خروجی مرحلهٔ ۱ بردارید و جزئیاتش را ببینید:
+از اسکن کامل یک یافتهٔ پشتیبانی‌شده انتخاب کنید. برای مرور منبع و زمینهٔ مهاجرت آن، انجام یک ویرایش محلی و تأیید نتیجه پیش از راه‌اندازی CI، [تأیید یک ویرایش محلی](../../RECEIPTS.md#verify-one-local-edit) را دنبال کنید. این دستورالعمل از CLI نصب‌شده استفاده می‌کند و شواهدش را بیرون از checkout شما نگه می‌دارد. اگر اسکن هیچ یافتهٔ پشتیبانی‌شده‌ای ندارد که بتوانید به آن رسیدگی کنید، همین‌جا متوقف شوید.
 
-```bash
-npx @velella/offing explain '<finding-id>' .
-```
+## ۴. افزودن بررسی به CI
 
-برای دادن زمینهٔ ساختاریافته به یک ایجنت کدنویس:
-
-```bash
-npx @velella/offing context '<finding-id>' . --json
-```
-
-Offing دستورهای تأیید را پیشنهاد می‌دهد و هرگز خودش اجرا نمی‌کند.
-
-## ۴. افزودن به CI
-
-اکشن را در یک workflow قرار دهید تا هر pull request بررسی شود:
+فایل <bdi>`.github/workflows/offing.yml`</bdi> را بسازید:
 
 ```yaml
+name: Offing
+
+on:
+  pull_request:
+
 permissions:
   contents: read
 
-steps:
-  - uses: actions/checkout@v7
-  - uses: velella-sh/offing@v0.1.1
-    with:
-      fail-on-severity: high
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: velella-sh/offing@v0.1.1
+        with:
+          fail-on-severity: high
 ```
 
-برای مدل تهدید خود می‌توانید به‌جای تگ نسخه، SHA کامل کامیت را پین کنید. راهنمای کامل در [GitHub Action](../../GITHUB_ACTION.md) است.
+این اکشن pull request را annotate می‌کند، می‌تواند SARIF را در code scanning آپلود کند و با یافته‌ای در شدت انتخابی یا بالاتر job را fail می‌کند. برای ورودی‌ها، مجوزها و artifactها [راهنمای GitHub Action](../../GITHUB_ACTION.md) را ببینید.
 
-## ۵. ساختن baseline
+## ۵. افزودن baseline
 
-یافته‌های موجود و پذیرفته‌شده را ثبت کنید تا گزارش‌های بعدی فقط پس‌رفت‌های جدید را نشان دهند:
+یافته‌هایی را که از قبل می‌شناسید بپذیرید و سپس فقط پس‌رفت‌های جدید را گزارش کنید:
 
 ```bash
 npx @velella/offing baseline .
 npx @velella/offing scan . --baseline .offing-baseline.json
 ```
 
-فایل baseline را در مخزن کامیت کنید. یافته‌های baseline به‌طور پیش‌فرض پنهان می‌شوند و با `--on-expired resurface` دوباره ظاهر می‌شوند.
+<bdi>`.offing-baseline.json`</bdi> را کامیت کنید. اکشن با <bdi>`baseline: .offing-baseline.json`</bdi> همین فایل را می‌خواند.
 
 ## قدم بعدی
 
-- [README فارسی](README.md)
-- [ماتریس سازگاری](../../COMPATIBILITY.md)
-- [راهنمای MCP محلی](../../MCP.md)
-- [Agent Skill](../../AGENT_SKILLS.md)
+- [نصب Offing از همهٔ کانال‌ها](../../INSTALL.md)
+- [استفاده با ایجنت](../../AGENT_SKILLS.md) از طریق Agent Skill یا [سرور MCP محلی](../../MCP.md)
+- [قواعد چرخهٔ عمر](../../RULES.md) و [سیاست شواهد](../../../CONTRIBUTING.md#evidence-policy)
+- [مشارکت](../../../CONTRIBUTING.md)

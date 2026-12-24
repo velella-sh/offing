@@ -143,6 +143,9 @@ jobs:
           # Only the release pull request may edit CHANGELOG.md; everything else adds a fragment under changes/.
           RELEASE: "${{ (startsWith(github.event.pull_request.title, 'chore: release') || startsWith(github.event.merge_group.head_commit.message, 'chore: release')) && '1' || '' }}"
         run: node tools/check-generated-files.ts --base "$BASE_SHA" ${RELEASE:+--release}
+      # Here and not in the test job, which a documentation-only pull request skips.
+      - name: Report stale translations
+        run: node tools/check-translations.ts
 
   check:
     # Keep the Node 24 reference shard for Linux-only gates. On ordinary pull requests the

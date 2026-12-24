@@ -13,6 +13,8 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/hero.gif" width="900" alt="Terminal recording: npx @velella/offing scan . reports the deprecated request package and an end-of-life Node.js range with file, line, replacement and sources, then offing fix . --dry-run previews the patch"></p>
 
+<p align="center"><a href="https://velella.sh/offing/i18n/zh/">中文</a> · <a href="https://velella.sh/offing/i18n/ja/">日本語</a> · <a href="https://velella.sh/offing/i18n/es/">Español</a> · <a href="https://velella.sh/offing/i18n/pt/">Português</a> · <a href="https://velella.sh/offing/i18n/fa/">فارسی</a></p>
+
 **Vulnerability scanners tell you what is exploitable today. Offing tells you what stops working next.**
 
 Runtimes, packages and GitHub Actions get end-of-life dates and deprecation notices. Nobody reads those notices, so the first sign is a red CI run on the deadline. Offing reads your repository, finds every dependency on a deadline, and points at the exact file and line with the date, the source and the replacement.

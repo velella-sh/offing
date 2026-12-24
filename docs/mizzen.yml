@@ -112,6 +112,18 @@ defaults:
     values:
       lang: fa
       dir: rtl
+  - path: i18n/es
+    values:
+      lang: es
+  - path: i18n/ja
+    values:
+      lang: ja
+  - path: i18n/pt
+    values:
+      lang: pt
+  - path: i18n/zh
+    values:
+      lang: zh-Hans
 social: {}
 theme:
   name: "@velella/lateen"

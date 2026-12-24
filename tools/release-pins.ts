@@ -10,6 +10,11 @@ const action = new RegExp(`(velella-sh/offing@v)${semver}`, "g");
 const packagePin = new RegExp(`(@velella/offing@)${semver}`, "g");
 const pins = {
   "README.md": [action],
+  "docs/i18n/es/README.md": [action],
+  "docs/i18n/fa/README.md": [action],
+  "docs/i18n/ja/README.md": [action],
+  "docs/i18n/pt/README.md": [action],
+  "docs/i18n/zh/README.md": [action],
   "docs/playbooks/github.md": [action],
   "docs/GITHUB_ACTION.md": [action, new RegExp(`(<release-commit-sha> # v)${semver}`, "g")],
   "docs/INSTALL.md": [

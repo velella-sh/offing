@@ -7,6 +7,7 @@ Start with the affected source or documentation and its tests. Use the relevant 
 CI rejects a pull request that edits a generated or release-time file, so these rules save a failed run:
 
 - **Never edit `CHANGELOG.md`.** Add one fragment file under `changes/` instead (see [changes/README.md](changes/README.md)). Only the release pull request, whose title starts with `chore: release`, changes `CHANGELOG.md`.
+- **A change to `README.md` or `docs/QUICKSTART.md` also updates its translations** under `docs/i18n/` (`es`, `fa`, `ja`, `pt`, `zh`) and their `source_sha256`. CI fails while one is stale; `node tools/check-translations.ts` lists them with the new hash.
 - **Never commit a generated file** (`docs/llms-full.txt`, `dist/action/index.js`, `docs/sitemap.xml`, and the rest of the build-time list in [docs/generated-files.md](docs/generated-files.md)). Change the source and regenerate locally.
 - **A pull request that changes `.github/workflows/**` needs a `## Workflow changes` section in its body**, with `- Reason:` and `- Budget effect:` lines (the runner-minute effect on pull-request runs). CI fails without it. Use [.github/pull_request_template.md](.github/pull_request_template.md) even when you create the pull request from the command line (`gh pr create --body-file`, not a bare `--body`).
 - **Run `npm run check` before you open the pull request.** It is the same gate CI runs.
