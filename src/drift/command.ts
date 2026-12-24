@@ -3,10 +3,15 @@ import { resolve } from "node:path";
 
 import { renderDiff } from "../agent-instructions.js";
 import { analyzeDrift, driftCollectors } from "./index.js";
+import { productionDrift, renderProductionDrift } from "./production.js";
+import { redactResource } from "../inventory/command.js";
 import type { DriftCollector, DriftReport, RuntimeDrift, RuntimePin } from "./types.js";
 import { OffingError } from "../offing-error.js";
 
-const USAGE = "Usage: offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]";
+const USAGE = [
+  "Usage: offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]",
+  "       offing drift [path] --inventory <file> [--inventory <file>]... [--json] [--check] [--redact]",
+].join("\n");
 
 interface DriftOptions {
   path: string;
@@ -14,6 +19,8 @@ interface DriftOptions {
   check: boolean;
   runtime?: string;
   align?: string;
+  inventory: string[];
+  redact: boolean;
 }
 
 class DriftUsageError extends OffingError {
@@ -23,21 +30,40 @@ class DriftUsageError extends OffingError {
   }
 }
 
+const SWITCHES = new Map<string, "json" | "check" | "redact">([
+  ["--json", "json"],
+  ["--check", "check"],
+  ["--redact", "redact"],
+]);
+
+const VALUE_FLAGS = new Map<string, (options: DriftOptions, value: string) => void>([
+  ["--runtime", (options, value) => (options.runtime = value)],
+  ["--align", (options, value) => (options.align = value)],
+  ["--inventory", (options, value) => options.inventory.push(value)],
+]);
+
+function checkCombination(options: DriftOptions): void {
+  if (options.align !== undefined && options.runtime === undefined)
+    throw new DriftUsageError("--align requires --runtime.");
+  if (options.inventory.length > 0 && options.runtime !== undefined)
+    throw new DriftUsageError("--inventory cannot be combined with --runtime or --align.");
+  if (options.redact && options.inventory.length === 0) throw new DriftUsageError("--redact requires --inventory.");
+}
+
 function parseOptions(args: string[]): DriftOptions {
-  const options: DriftOptions = { path: ".", json: false, check: false };
+  const options: DriftOptions = { path: ".", json: false, check: false, inventory: [], redact: false };
   let positioned = false;
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
     if (argument === undefined) continue;
-    if (argument === "--json") {
-      options.json = true;
-    } else if (argument === "--check") {
-      options.check = true;
-    } else if (argument === "--runtime" || argument === "--align") {
+    const flag = SWITCHES.get(argument);
+    const assign = VALUE_FLAGS.get(argument);
+    if (flag) {
+      options[flag] = true;
+    } else if (assign) {
       const value = args[index + 1];
       if (value === undefined || value.startsWith("-")) throw new DriftUsageError(`${argument} needs a value.`);
-      if (argument === "--runtime") options.runtime = value;
-      else options.align = value;
+      assign(options, value);
       index += 1;
     } else if (argument.startsWith("-")) {
       throw new DriftUsageError(`Unknown option: ${argument}`);
@@ -48,8 +74,7 @@ function parseOptions(args: string[]): DriftOptions {
       positioned = true;
     }
   }
-  if (options.align !== undefined && options.runtime === undefined)
-    throw new DriftUsageError("--align requires --runtime.");
+  checkCombination(options);
   return options;
 }
 
@@ -174,6 +199,17 @@ async function renderAlign(root: string, report: DriftReport, release: string): 
   return 0;
 }
 
+/** Exit 1 with `--check` when production differs from the code; 2 when an export was not recognized. */
+async function renderProduction(options: DriftOptions): Promise<number> {
+  const report = await productionDrift(resolve(options.path), options.inventory);
+  if (options.redact) {
+    for (const entry of report.services) entry.service = redactResource(entry.service);
+  }
+  process.stdout.write(`${options.json ? JSON.stringify(report, null, 2) : renderProductionDrift(report)}\n`);
+  if (report.unrecognized.length > 0) return 2;
+  return options.check && report.services.some(({ status }) => status === "behind" || status === "ahead") ? 1 : 0;
+}
+
 /** `offing drift`: reports every runtime version a repository states and whether its pins agree. Reads files only. */
 export async function driftCommand(args: string[]): Promise<number> {
   let options: DriftOptions;
@@ -185,6 +221,16 @@ export async function driftCommand(args: string[]): Promise<number> {
       return 2;
     }
     throw error;
+  }
+
+  if (options.inventory.length > 0) {
+    try {
+      return await renderProduction(options);
+    } catch (error) {
+      if (!(error instanceof OffingError) || error.code !== "invalid-argument") throw error;
+      process.stderr.write(`${error.message}\n`);
+      return 2;
+    }
   }
 
   const collectors =

@@ -103,6 +103,10 @@
     {
       "name": "stack_context",
       "description": "Summarize observed runtime pins, reviewed support dates, and packages or APIs to avoid at session start."
+    },
+    {
+      "name": "production_drift",
+      "description": "Compare the version the repository states with the version running on Lambda, EKS or Kubernetes, from a local inventory export. Reads no network."
     }
   ],
   "authentication": {

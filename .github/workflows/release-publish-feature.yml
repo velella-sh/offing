@@ -1,0 +1,102 @@
+# Release stage: test, publish, and re-test the Dev Container feature.
+# A dry run tests the candidate, then pushes nothing.
+name: Release publish Dev Container feature
+
+on:
+  workflow_call:
+    inputs:
+      dry_run:
+        description: Test the candidate only; do not push to ghcr.io
+        type: boolean
+        required: true
+      release_sha:
+        description: Commit to check out for a post-publish run; empty uses the default branch
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # Default branch first: ref: workflow_run.head_sha is a Dangerous-Workflow untrusted checkout.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the release commit
+        if: inputs.release_sha != ''
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: git checkout --detach "$RELEASE_SHA"
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Build a clean container from the candidate package
+        run: |
+          set -euo pipefail
+          npm run build
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/feature-candidate"
+          version="$(node -p "require('./package.json').version")"
+          node .github/scripts/verify-devcontainer-feature.ts "$version" --tarball "$RUNNER_TEMP"/feature-candidate/*.tgz |
+            tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: candidate
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: feature-release
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the release commit
+        if: inputs.release_sha != ''
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: git checkout --detach "$RELEASE_SHA"
+      - name: Publish the feature
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-devcontainer-feature.sh "ghcr.io/$GITHUB_REPOSITORY/offing"
+
+  verify:
+    needs: publish
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the release commit
+        if: inputs.release_sha != ''
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: git checkout --detach "$RELEASE_SHA"
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: Build a clean container from the published feature
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          node .github/scripts/verify-devcontainer-feature.ts "$version" \
+            --published "ghcr.io/$GITHUB_REPOSITORY/offing:$version" | tee -a "$GITHUB_STEP_SUMMARY"

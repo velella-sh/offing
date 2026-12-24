@@ -129,6 +129,12 @@
       "name": "Read stack context",
       "description": "Summarize observed runtime pins, reviewed support dates, and packages or APIs to avoid at session start.",
       "tags": ["runtime", "lifecycle", "session", "mcp"]
+    },
+    {
+      "id": "production_drift",
+      "name": "Compare the code with production",
+      "description": "Compare the version the repository states with the version running on Lambda, EKS or Kubernetes, from a local inventory export. Reads no network.",
+      "tags": ["drift", "inventory", "runtime", "mcp"]
     }
   ]
 }

@@ -12,12 +12,21 @@ const pins = {
   "README.md": [action],
   "docs/playbooks/github.md": [action],
   "docs/GITHUB_ACTION.md": [action, new RegExp(`(<release-commit-sha> # v)${semver}`, "g")],
-  "docs/INSTALL.md": [action, packagePin, new RegExp(`(ghcr.io/velella-sh/offing:)${semver}`, "g")],
+  "docs/INSTALL.md": [
+    action,
+    packagePin,
+    new RegExp(`(ghcr.io/velella-sh/offing:)${semver}`, "g"),
+    new RegExp(`(ghcr\\.io/velella-sh/offing/offing:)${semver}`, "g"),
+  ],
+  "integrations/devcontainer/offing/devcontainer-feature.json": [
+    new RegExp(`("(?:version|default)": ")${semver}`, "g"),
+  ],
   "docs/DISTRIBUTION.md": [packagePin],
   "docs/GITLAB.md": [new RegExp(`(velella-sh/offing/offing@)${semver}`, "g")],
   "docs/STABILITY.md": [action, packagePin],
   "templates/offing.yml": [new RegExp(`(    version:\\n      description:[^\\n]+\\n      default: )${semver}`, "g")],
   "templates/workflows/offing.yml": [action],
+  "templates/workflows/offing-prod-drift.yml": [packagePin],
   "integrations/bitbucket/bitbucket-pipelines.yml": [new RegExp(`(ghcr\\.io/velella-sh/offing:)${semver}`, "g")],
   "integrations/azure-pipelines/offing.yml": [
     new RegExp(`(  - name: version\\n    displayName: [^\\n]+\\n    type: string\\n    default: )${semver}`, "g"),

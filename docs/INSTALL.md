@@ -123,6 +123,22 @@ On Apple Silicon, pass `--platform linux/amd64` because the image is published f
 
 **Verify.** `docker run --rm ghcr.io/velella-sh/offing:latest --version` prints the image's CLI version. A scan of a mounted repo returns the same finding schema as npm.
 
+## Install in a Dev Container
+
+One line in `devcontainer.json` installs the CLI in a Dev Container or Codespace. The feature ships with the first release after 0.1.4:
+
+```json
+{
+  "features": {
+    "ghcr.io/velella-sh/offing/offing:0.1.4": { "scanOnCreate": true }
+  }
+}
+```
+
+Options: `version` (the Offing version from npm; the default is the feature's own release) and `scanOnCreate` (run `offing scan` once the container is created; off by default). The feature pulls in the Node.js feature it needs.
+
+**Verify.** `offing --version` inside the container prints that version.
+
 ## Standalone binaries
 
 Each GitHub Release attaches binaries that need no Node.js. Download the asset for your OS, make it executable, and run it like the npm CLI. Details: [Releasing — standalone binaries](RELEASING.md#standalone-binaries).

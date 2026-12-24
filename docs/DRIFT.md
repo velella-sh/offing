@@ -7,7 +7,7 @@ description: "Check runtime drift from repository files alone: drift checks neve
 
 `offing drift` finds every place a repository states a runtime version — version files, manifests, container images, and CI configuration — and reports, with exact locations, when the values disagree. A Dockerfile on Node.js 18, CI on 20, and `.nvmrc` on 22 is one line of output instead of three files to compare by hand.
 
-Every command in this page reads repository files only. Drift checks never run a runtime, execute a repository's tools, or use the network. `--align` prints a patch and never writes it.
+Every command in this page reads repository files and the exports you name, and nothing else. Drift checks never run a runtime, execute a repository's tools, or use the network. `--align` prints a patch and never writes it.
 
 ```bash
 offing drift . --check
@@ -20,6 +20,37 @@ offing drift . --runtime ruby --align 3.4
 Each runtime block lists every value with its `path:line`, the file or field it came from, the value as written, and the release line it resolves to. A value that cannot be resolved offline is reported too, with the reason. When the `pin` values select more than one release, the block says `DRIFT`. A `floor` is a minimum the project supports; when a floor is above the lowest pinned release that applies to it, the block says `FLOOR CONFLICT`. A floor that names a directory is checked against the pins that apply to that directory, not against every pin.
 
 `--check` exits `1` when any runtime drifted or has a floor conflict. `--align <release>` requires `--runtime`, prints a unified diff for the pins it can rewrite, lists refused pins on stderr, and never writes a file. It refuses floors and ranges, and each collector documents the files it can rewrite.
+
+## Production drift
+
+`--inventory` compares what the repository says it deploys with what an export says is running. Offing reads the export file only; you run the cloud or cluster command.
+
+```bash
+aws lambda list-functions --output json > lambda.json
+offing drift . --inventory lambda.json
+```
+
+```text
+billing  nodejs  code 22  running 16  behind by 6 major  [serverless.aws-lambda.nodejs16.x]  (services/billing/.nvmrc:1)
+```
+
+Repeat `--inventory` for each export: [`aws eks describe-cluster`](INVENTORY.md) and `kubectl get ... -o json` work the same way. Each line has the service, what was compared, the code version, the running version, the gap, the lifecycle rules of the running version, and where the repository states the code version. `--check` exits `1` when production is behind or ahead of the code, `2` when an export is not recognized. `--json` prints [`offing.production-drift.v1`](../schemas/production-drift.v1.schema.json). `--redact` hashes service names; file paths stay as they are.
+
+A service is paired by name only:
+
+| Running | Repository source |
+| --- | --- |
+| Lambda function | Terraform `aws_lambda_function` with a literal `function_name`, or a `template.yaml` function with a literal `FunctionName`. Without either, the version files and manifests in the one directory named after the function |
+| EKS cluster version | Terraform `aws_eks_cluster` `name` and `version`, or the `terraform-aws-modules/eks/aws` module |
+| Kubernetes workload image | A manifest with the same kind, name, and namespace (a manifest without a namespace matches any) and the same Docker Hub image |
+
+Anything else is `unknown` with the reason: no source names the service, sources disagree, a value is not a literal, a kustomization rewrites the image, the image comes from a private registry, or the export is of another kind (node groups, nodes, databases, hosts). Container-image Lambda functions have no runtime and are not listed. Versions are compared at the precision both sides state, so a manifest on `node:22` agrees with a running `node:22.3.1`.
+
+### Weekly report
+
+Copy [`templates/workflows/offing-prod-drift.yml`](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-prod-drift.yml) to `.github/workflows/`. It assumes a read-only AWS role through OIDC, exports Lambda and, when `OFFING_EKS_CLUSTER` is set, EKS, and keeps one issue with the result.
+
+Agents get the same report from the `production_drift` [MCP tool](MCP.md).
 
 ## Adding a collector
 
