@@ -175,7 +175,8 @@ interface LocatedDependency {
 /** The charts a helmfile or an Argo CD manifest installs, or undefined for any other file. */
 function releases(path: string, contents: string): ReleaseParseResult | undefined {
   if (HELMFILE.test(path)) return parseHelmfile(contents);
-  return contents.includes("argoproj.io/") ? parseArgo(contents) : undefined;
+  // A cheap skip before parsing; parseArgo checks the `apiVersion` group itself.
+  return contents.includes("argoproj") ? parseArgo(contents) : undefined;
 }
 
 /** The API declarations in one candidate file, read the way its kind requires. */
