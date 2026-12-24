@@ -23,3 +23,5 @@ A parser returns each literal declaration and nothing else. Quotes around a valu
 | `malformed/main.tf` | An unterminated string (line 2). No partial declaration, no error. |
 
 These forms are not read: `template.json`, `serverless.yaml`, `serverless.ts`, `serverless.js`, and `*.tf.json`. Container-image functions (`PackageType: Image`, `image:`, `image_uri`) have no runtime declaration. CloudFormation intrinsics, parameter defaults, and Serverless Framework `${...}` values are dynamic even when a default sits inside the interpolation. Terraform `var`, `local`, and interpolations are dynamic. Nested Terraform map keys that happen to be named `runtime` or `node_version` (environment variables, tags, `app_settings`) are not declarations. `linux_fx_version` on the legacy `azurerm_function_app` resource is not the `application_stack` form. Azure `application_stack` is read only when it sits directly inside `site_config`.
+
+`formats/` holds one sample per source format (CDK and Pulumi in TypeScript and Python, `serverless.ts`, `app.yaml`, and a `function.json` that declares no runtime). The expected lines are in `tests/serverless.test.ts`.

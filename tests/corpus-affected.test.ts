@@ -40,6 +40,7 @@ test("a shared-file change runs the ecosystems that depend on it", () => {
     "python",
     "ruby",
     "rust",
+    "serverless",
     "swift",
   ]);
   assert.deepEqual(names(["src/engine.ts"]), [...CORPUS_ECOSYSTEMS]);

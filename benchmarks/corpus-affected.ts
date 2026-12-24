@@ -158,7 +158,20 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
     },
     {
       pattern: /^src\/source-usage\.ts$|^src\/usage\//,
-      ecosystems: ["android", "dart", "dotnet", "go", "java", "node", "php", "python", "ruby", "rust", "swift"],
+      ecosystems: [
+        "android",
+        "dart",
+        "dotnet",
+        "go",
+        "java",
+        "node",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "serverless",
+        "swift",
+      ],
       reason: "source usage mapping",
     },
     {

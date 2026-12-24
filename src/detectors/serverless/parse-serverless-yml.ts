@@ -23,7 +23,7 @@ export interface RuntimeDeclaration {
   /** One-based line of the `runtime` value. */
   line: number;
   /** The cloud whose runtime ids apply, when the declaration says so: AWS and Cloud Functions share some ids. */
-  platform?: "aws" | "gcp";
+  platform?: "aws" | "gcp" | "gae";
   /**
    * Azure App Service / Functions `application_stack` field that produced this pin
    * (`node`, `python`, `java`, `dotnet`, `powershell`). Used to build the matching Package URL.
@@ -86,6 +86,21 @@ export function parseServerlessYml(contents: string): RuntimeDeclaration[] {
     }
 
     return declarations;
+  } catch {
+    return [];
+  }
+}
+
+/** The top-level `runtime` of an App Engine `app.yaml`. */
+export function parseAppYaml(contents: string): RuntimeDeclaration[] {
+  if (Buffer.byteLength(contents, "utf8") > MAXIMUM_INPUT_BYTES) return [];
+
+  try {
+    const lines = new LineCounter();
+    const document = parseDocument(contents, { lineCounter: lines, merge: false });
+    if (document.errors.length > 0 || !isMap(document.contents)) return [];
+    const runtime = literal(document.contents, "runtime", lines);
+    return runtime ? [{ ...runtime, platform: "gae" }] : [];
   } catch {
     return [];
   }

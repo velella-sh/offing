@@ -14,6 +14,7 @@ import { malformedInputCheck } from "../src/conformance/checks/malformed.js";
 import { zeroFindingsCheck } from "../src/conformance/checks/zero.js";
 import { runDetectorConformance } from "../src/conformance/index.js";
 import { builtInDetectors } from "../src/detectors/index.js";
+import { parseCode } from "../src/detectors/serverless/parse-code.js";
 import { ServerlessDetector, candidatePurls, serverlessDetector } from "../src/detectors/serverless/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { createMigrationPacket, validateMigrationPacket } from "../src/migration-packet.js";
@@ -300,4 +301,84 @@ test("candidatePurls narrows to one cloud when the platform is known", () => {
   assert.deepEqual(candidatePurls("java11", "gcp"), ["pkg:generic/google-cloud-functions-runtime/java11"]);
   assert.deepEqual(candidatePurls("java11", "aws"), ["pkg:generic/aws-lambda-runtime/java11"]);
   assert.equal(candidatePurls("java11").length, 2);
+});
+
+test("reads CDK, Pulumi, serverless.ts and app.yaml samples at their exact lines without running them", async () => {
+  const analysis = await serverlessDetector.analyze({ root: resolve(fixtures, "formats") });
+  assert.deepEqual(
+    analysis.findings.map((finding) => `${finding.location.path}:${finding.location.line} ${finding.ruleId}`),
+    [
+      "app.yaml:2 serverless.google-appengine-runtime.python38",
+      "cdk_stack.py:3 serverless.aws-lambda.python3.8",
+      "cdk-stack.ts:4 serverless.aws-lambda.python3.8",
+      "cdk-stack.ts:6 serverless.aws-lambda.nodejs14.x",
+      "cdk-stack.ts:7 serverless.aws-lambda.ruby2.7",
+      "pulumi_main.py:3 serverless.aws-lambda.python3.8",
+      "pulumi_main.py:4 serverless.aws-lambda.python3.7",
+      "pulumi.ts:4 serverless.aws-lambda.nodejs14.x",
+      "pulumi.ts:5 serverless.aws-lambda.nodejs12.x",
+      "pulumi.ts:6 serverless.google-cloud-functions.nodejs14",
+      "pulumi.ts:7 serverless.google-cloud-functions.python38",
+      "serverless.ts:6 serverless.aws-lambda.nodejs14.x",
+      "serverless.ts:8 serverless.aws-lambda.python3.8",
+    ],
+  );
+  assert.deepEqual(
+    analysis.unclassified.map(({ location, reference }) => `${location.path}:${location.line} ${reference}`),
+    [
+      "cdk_stack.py:4 chosen",
+      "cdk-stack.ts:8 props.runtime",
+      "pulumi.ts:8 `nodejs${major}.x`",
+      "serverless.ts:9 process.env.RUNTIME",
+    ],
+  );
+});
+
+test("maps CDK and Pulumi Runtime members to runtime identifiers", async () => {
+  const read = async (sdk: string, member: string) =>
+    (await parseCode("a.ts", `import * as x from "${sdk}";\nconst runtime = { runtime: x.Runtime.${member} };\n`))
+      .declarations[0]?.value;
+  const cdk = async (member: string) => read("aws-cdk-lib", member);
+  const pulumi = async (member: string) => read("@pulumi/aws", member);
+  assert.deepEqual(
+    await Promise.all(
+      [
+        "NODEJS_8_10",
+        "NODEJS",
+        "JAVA_8_CORRETTO",
+        "JAVA_17",
+        "DOTNET_CORE_2_1",
+        "DOTNET_6",
+        "GO_1_X",
+        "PROVIDED_AL2",
+        "NODEJS_LATEST",
+        "FROM_IMAGE",
+      ].map(cdk),
+    ),
+    [
+      "nodejs8.10",
+      "nodejs",
+      "java8.al2",
+      "java17",
+      "dotnetcore2.1",
+      "dotnet6",
+      "go1.x",
+      "provided.al2",
+      undefined,
+      undefined,
+    ],
+  );
+  assert.deepEqual(
+    await Promise.all(["NodeJS20dX", "Java8AL2", "Dotnetcore3d1", "Go1dx", "CustomAL2", "CustomRuntime"].map(pulumi)),
+    ["nodejs20.x", "java8.al2", "dotnetcore3.1", "go1.x", "provided.al2", "provided"],
+  );
+});
+
+test("a source file that imports neither CDK nor Pulumi is not read for runtimes", async () => {
+  const root = await repository({
+    "plain.ts": 'new Function("x", { runtime: "nodejs14.x" });\n',
+    "broken.ts": 'import "aws-cdk-lib";\nnew Function({ runtime: "nodejs14.x" \n',
+    "function.json": '{ "bindings": [], "runtime": "nodejs14" }\n',
+  });
+  assert.deepEqual(await serverlessDetector.analyze({ root }), { findings: [], unclassified: [] });
 });

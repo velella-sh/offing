@@ -126,6 +126,13 @@ const CASES: readonly RoundTripCase[] = [
     markers: ({ version }) => [version],
   },
   {
+    name: "parseAppYaml",
+    file: ({ version }) => `runtime: ${version}\n`,
+    names: "aws",
+    versions: RUNTIMES,
+    markers: ({ version }) => [version],
+  },
+  {
     name: "parseTemplate (serverless)",
     file: ({ version }) => `Globals:\n  Function:\n    Runtime: ${version}\n`,
     names: "aws",

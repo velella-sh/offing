@@ -102,7 +102,7 @@ import {
 import { parseBuildProperties } from "../../src/detectors/scala/parse-build-properties.js";
 import { parseBuildSbt } from "../../src/detectors/scala/parse-build-sbt.js";
 import { parseScalaVersion } from "../../src/detectors/scala/parse-scala-version.js";
-import { parseServerlessYml } from "../../src/detectors/serverless/parse-serverless-yml.js";
+import { parseAppYaml, parseServerlessYml } from "../../src/detectors/serverless/parse-serverless-yml.js";
 import { parseTemplate as parseTemplateServerless } from "../../src/detectors/serverless/parse-template.js";
 import { parseTf } from "../../src/detectors/serverless/parse-tf.js";
 import { parseManagedKubernetes } from "../../src/detectors/terraform/kubernetes.js";
@@ -243,6 +243,7 @@ export const parsers: readonly ParserEntry[] = [
   { name: "parseBuildSbt", parse: parseBuildSbt },
   { name: "parseScalaVersion", parse: parseScalaVersion },
   { name: "parseServerlessYml", parse: parseServerlessYml },
+  { name: "parseAppYaml", parse: parseAppYaml },
   { name: "parseTemplate (serverless)", parse: parseTemplateServerless },
   { name: "parseTf", parse: parseTf },
   { name: "parseManagedKubernetes", parse: parseManagedKubernetes },
