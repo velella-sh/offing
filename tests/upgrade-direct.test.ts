@@ -16,6 +16,13 @@ after(async () => {
   await Promise.all(roots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
+test("the upgrade workflow template can reply on an issue", async () => {
+  const template = await readFile("templates/workflows/offing-upgrade.yml", "utf8");
+  for (const permission of ["contents", "pull-requests", "issues"]) {
+    assert.match(template, new RegExp(`^      ${permission}: write\\b`, "m"), permission);
+  }
+});
+
 async function directory(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "offing-upgrade-test-"));
   roots.push(root);

@@ -148,7 +148,7 @@ inputs:
     description: >-
       Run /offing upgrade <name> <version> comments on issues and pull requests, for commenters with write access:
       change the pins and open a pull request against the default branch, which the workflow must check out. Needs
-      the contents: write and pull-requests: write permissions on the job.
+      the contents: write and pull-requests: write permissions on the job, and issues: write to reply on an issue.
     required: false
     default: "false"
   fix-pr:

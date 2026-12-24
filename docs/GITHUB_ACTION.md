@@ -344,6 +344,7 @@ Comment text is untrusted input. Offing reads the first line that starts with `/
 
 `/offing upgrade <name> <version>` on an issue or pull request opens a ready pull request that moves a runtime, image or direct npm package to that version (see [`offing upgrade`](CLI.md#upgrade) for what each one changes). It is a separate opt-in, `upgrade-command: "true"`, because it pushes a branch. Copy [offing-upgrade.yml](../templates/workflows/offing-upgrade.yml); it needs its own workflow, since it must check out the default branch, not the pull request head.
 
+- The job needs `contents: write` and `pull-requests: write`, and `issues: write` to reply to a command on an issue.
 - Only a commenter GitHub reports as having `write` or `admin` permission on the repository can run it. Anyone else is skipped and logged as a notice.
 - The comment is untrusted input: exactly a name and a version from a narrow alphabet are read, and neither reaches a shell.
 - A target the lifecycle data marks end of life is upgraded with a warning.

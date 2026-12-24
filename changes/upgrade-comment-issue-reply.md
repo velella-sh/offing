@@ -1,0 +1,1 @@
+- Grant `issues: write` in the `offing-upgrade.yml` workflow template, so a `/offing upgrade` comment on an issue gets its reply instead of a 403 warning. (#1463)
