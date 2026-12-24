@@ -111,6 +111,51 @@
         "kind": "maintainer-review",
         "note": "Read ec2-asg-dynamic-target-tracking/template.yaml:89 at this commit: `Runtime: python3.8`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ec2-spot-history-notebook/ec2-spot-historic-prices.ipynb",
+      "line": 627,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read ec2-spot-history-notebook/ec2-spot-historic-prices.ipynb:627 at this commit: the notebook metadata states `\"version\": \"3.6.10\"`; Python 3.6 is past end of life."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-deepar/sagemaker-deepar.ipynb",
+      "line": 591,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-deepar/sagemaker-deepar.ipynb:591 at this commit: the notebook metadata states `\"version\": \"3.6.13\"`; Python 3.6 is past end of life."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-image-classification/sagemaker-image-classification.ipynb",
+      "line": 694,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-image-classification/sagemaker-image-classification.ipynb:694 at this commit: the notebook metadata states `\"version\": \"3.6.13\"`; Python 3.6 is past end of life."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-xgboost/sagemaker-xgboost.ipynb",
+      "line": 873,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read ec2-spot-sagemaker-managed-spot-training/sagemaker-built-in-xgboost/sagemaker-xgboost.ipynb:873 at this commit: the notebook metadata states `\"version\": \"3.6.13\"`; Python 3.6 is past end of life."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": "ec2-spot-sagemaker-managed-spot-training/sagemaker-custom-tensorflow/tensorflow_bring_your_own.ipynb",
+      "line": 669,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read ec2-spot-sagemaker-managed-spot-training/sagemaker-custom-tensorflow/tensorflow_bring_your_own.ipynb:669 at this commit: the notebook metadata states `\"version\": \"3.6.13\"`; Python 3.6 is past end of life."
+      }
     }
   ]
 }
