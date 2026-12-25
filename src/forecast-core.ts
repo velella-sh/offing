@@ -69,7 +69,8 @@ function ebbProduct({ component, reference }: UnclassifiedReference): { name: st
   if (candidate === undefined) return { name: component };
   try {
     const parsed = parsePurl(candidate);
-    return { name: parsed.name, purl: purlIdentity(parsed) };
+    const name = parsed.namespace === undefined ? parsed.name : `${parsed.namespace}/${parsed.name}`;
+    return { name, purl: purlIdentity(parsed) };
   } catch {
     return { name: component };
   }

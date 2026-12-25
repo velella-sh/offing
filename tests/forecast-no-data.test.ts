@@ -66,6 +66,7 @@ test("forecast reports unclassified components and unknown npm packages with loc
     .filter((line) => line.startsWith("    Request a rule in Ebb: "))
     .map((line) => new URL(line.slice("    Request a rule in Ebb: ".length)));
   assert.equal(requestUrls.length, 3);
+  assert.equal(requestUrls[0]?.searchParams.get("title"), "data: add @example/workspace-unknown");
   assert.equal(requestUrls[2]?.searchParams.get("template"), "new-product.yml");
   assert.equal(requestUrls[2]?.searchParams.get("title"), "data: add unknown-package");
   assert.equal(requestUrls[2]?.searchParams.get("purl"), "pkg:npm/unknown-package");
