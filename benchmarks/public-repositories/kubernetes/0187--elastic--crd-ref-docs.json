@@ -32,6 +32,24 @@
       }
     },
     {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/build.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/build.yml:17 at this commit: `go-version: 1.25.x`; the declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/release.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:19 at this commit: `go-version: \"1.25\"`; the declaration matches the rule's affected range."
+      }
+    },
+    {
       "ruleId": "go.runtime.end-of-support-1.20-and-older",
       "path": "test/go.mod",
       "line": 3,
