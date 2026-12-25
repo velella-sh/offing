@@ -149,6 +149,9 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
     join(directory, "2026-W48.json"),
     JSON.stringify({ date: "2026-11-27", github: { stars: 500 }, npm: { downloads: 300 } }),
   );
+  // A count older than 35 days is not reported as current.
+  await mkdir(join(directory, "ci-usage"), { recursive: true });
+  await writeFile(join(directory, "ci-usage/2026-10.json"), JSON.stringify({ date: "2026-10-01", count: 3 }));
   const result = await collectReadiness(
     { date: "2026-11-26", milestone: 2, commit, site: { directory, run: "123" } },
     async (input) => {

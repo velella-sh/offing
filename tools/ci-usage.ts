@@ -31,8 +31,7 @@ export async function countCiUsage(
   date: string,
   token: string,
   fetcher: Fetcher = defaultFetch,
-  pause: (milliseconds: number) => Promise<unknown> = (milliseconds) =>
-    new Promise((done) => setTimeout(done, milliseconds)),
+  pause: () => Promise<unknown> = () => new Promise((done) => setTimeout(done, 7000)),
 ) {
   const headers = { Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" };
   const read = (url: string, accept: string) => fetcher(url, { ...headers, Accept: accept });
@@ -44,10 +43,8 @@ export async function countCiUsage(
       const url = `${API}search/code?q=${encodeURIComponent(query)}&per_page=100&page=${page}`;
       let response: Awaited<ReturnType<Fetcher>>;
       let attempts = 0;
-      // The limit is shared with other workflow tokens, so a 429 can arrive even on the first request.
       do {
-        // A retry waits out the whole one-minute window.
-        await pause(attempts ? 65_000 : 7000);
+        await pause();
         response = await read(url, "application/vnd.github+json");
       } while (response.status === 429 && ++attempts < 6);
       if (response.status !== 200)

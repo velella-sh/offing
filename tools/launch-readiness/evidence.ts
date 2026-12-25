@@ -132,6 +132,8 @@ async function readCiUsage(directory: string, date: string) {
     .reverse()) {
     const value = object(JSON.parse(await readFile(join(directory, "ci-usage", name), "utf8")));
     if (!isDate(value.date) || value.date > date) continue;
+    // Taken by hand once a month, so an older count turns the row amber instead of passing as current.
+    if (Date.parse(date) - Date.parse(value.date) > 35 * 86_400_000) return undefined;
     const found = count(value.count);
     if (found === undefined) return undefined;
     return { name, month: value.date.slice(0, 7), count: found, atLeast: value.lowerBound === true };

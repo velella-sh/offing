@@ -42,7 +42,7 @@ Each snapshot records the distinct public repositories whose `.github/workflows`
 
 The monthly number in the [launch readiness report](LAUNCH_READINESS.md): public repositories outside `velella-sh` and `arminazimi` whose `.github/workflows` use the Action (`velella-sh/offing@…`, including its reusable workflow) or the npm package `@velella/offing`. `tools/ci-usage.ts` searches GitHub code for both names, reads each matching workflow, and counts a repository only when a line that is not a comment uses one of them.
 
-[Launch metrics](../.github/workflows/metrics.yml) records it in the first weekly run of a month that succeeds, as `metrics/ci-usage/YYYY-MM.json`. To take it by hand, run `npm run build` and then `node dist/tools/ci-usage.js` with `GITHUB_TOKEN` or `GH_TOKEN` set.
+A maintainer takes it once a month: run `npm run build`, then `node dist/tools/ci-usage.js` with their own `GITHUB_TOKEN` or `GH_TOKEN`, and commit `metrics/ci-usage/YYYY-MM.json`. It is not scheduled, because GitHub refuses code search to the workflow token with HTTP 429. The report shows `unavailable` once the newest count is more than 35 days old.
 
 Limits: GitHub code search covers default branches of indexed public repositories, serves at most 1,000 results per query (the file then says `lowerBound`), and shows configuration rather than runs. A wrapper script or composite action that calls Offing outside `.github/workflows` is not seen. A failed request records nothing, so a month is never undercounted by an error.
 
