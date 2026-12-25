@@ -223,7 +223,7 @@ function readMaskedAction(contents: string, open: number, taken: number): Masked
 }
 
 /** Replace every `{{ ... }}` with a marker, keeping line count; undefined when one is unterminated. */
-function maskActions(contents: string): { masked: string; actions: Action[] } | undefined {
+function maskActions(contents: string, preserve = false): { masked: string; actions: Action[] } | undefined {
   const actions: Action[] = [];
   let masked = "";
   let line = 0;
@@ -241,7 +241,8 @@ function maskActions(contents: string): { masked: string; actions: Action[] } | 
     const action = readMaskedAction(contents, open, actions.length);
     if (!action) return undefined;
     if (!action.comment) actions.push({ text: action.text, line });
-    masked += (action.comment ? "" : MARKER) + "\n".repeat(action.newlines);
+    if (action.comment) masked += "\n".repeat(action.newlines);
+    else masked += preserve ? contents.slice(open, action.end) : MARKER + "\n".repeat(action.newlines);
     line += action.newlines;
     index = action.end;
   }
@@ -304,6 +305,16 @@ function literalValue(raw: string): string | undefined {
   if (/^[&*!|>%@`,[\]{}"']/.test(text)) return undefined;
   const plain = text.replace(/\s+#.*$/, "").trim();
   return plain.length > 0 ? plain : undefined;
+}
+
+/** Template lines with Helm comments stripped and define/block bodies blanked, preserving line numbers. */
+export function visibleTemplateLines(contents: string): string[] | undefined {
+  const result = maskActions(contents, true);
+  if (!result) return undefined;
+  const lines = result.masked.split(/\r\n|\n|\r/);
+  const guarded = guardByLine(result.actions, lines.length - 1);
+  if (!guarded) return undefined;
+  return lines.map((line, index) => (guarded[index] ? "" : line));
 }
 
 interface Candidate {

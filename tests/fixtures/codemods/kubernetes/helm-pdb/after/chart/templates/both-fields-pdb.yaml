@@ -1,0 +1,11 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "both.fullname" . }}
+spec:
+  selector:
+    matchLabels: {}
+    matchExpressions:
+      - key: app
+        operator: Exists
+  maxUnavailable: 1

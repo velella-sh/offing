@@ -1,0 +1,10 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "aligned.fullname" . }}
+spec:
+  selector:
+    matchExpressions:
+    - key: app
+      operator: Exists
+  maxUnavailable: 1

@@ -2,6 +2,7 @@ import { defineCodemod } from "./kit/define.js";
 import { readFile } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 
+import { findNodeAtLocation, parseTree, type ParseError } from "jsonc-parser";
 import semver from "semver";
 import { parse as parseToml } from "smol-toml";
 
@@ -19,6 +20,8 @@ import { rewritePythonIni } from "./codemods/shared/python-ini.js";
 const REQUIRES_PYTHON = /^(\s*requires-python\s*=\s*)(["'])([^"']*)\2(\s*(?:#.*)?\r?)$/;
 const BOUND = /^\s*(>=|<=|<)\s*(\d+(?:\.\d+){0,2})\s*$/;
 const TABLE = /^\s*\[([^\]]+)\]\s*(?:#.*)?\r?$/;
+const NOTEBOOK_KERNEL_POINTER = "/metadata/language_info/version";
+const NOTEBOOK_KERNEL_VERSION = /^\d+\.\d+(?:\.\d+)?$/;
 
 /** Raises Python compatibility floors and tox environments and removes obsolete Trove classifiers. */
 export const pythonFixer = defineCodemod({
@@ -57,7 +60,8 @@ function pythonTargets(findings: readonly Finding[]): Map<string, Finding[]> {
   const targets = new Map<string, Finding[]>();
   for (const finding of findings) {
     const name = basename(finding.location.path);
-    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(name) && !name.endsWith(".py")) continue;
+    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(name) && !name.endsWith(".py") && !/\.ipynb$/i.test(name))
+      continue;
     targets.set(finding.location.path, [...(targets.get(finding.location.path) ?? []), finding]);
   }
   return targets;
@@ -101,6 +105,7 @@ async function planFile(
 
   const name = basename(path);
   if (name.endsWith(".py")) return raiseScript(path, before, findings, supported, refuse);
+  if (/\.ipynb$/i.test(name)) return raiseNotebook(path, before, findings, supported, refuse);
   if (name === "setup.cfg" || name === "tox.ini") {
     const after = rewritePythonIni(name, path, before, findings, supported, refuse);
     return after === before ? undefined : { path, diff: renderDiff(path, before.slice(0, -1), after.slice(0, -1)) };
@@ -137,6 +142,39 @@ function raisePyproject(
   }
   refuseUnchangedLines(findings, original, text.split("\n"), supported, refuse);
   return text;
+}
+
+/** Raises `metadata.language_info.version` in a notebook without touching its cells or layout. */
+function raiseNotebook(
+  path: string,
+  before: string,
+  findings: readonly Finding[],
+  supported: string,
+  refuse: Refuse | undefined,
+): FilePatch | undefined {
+  const kernel = findings.filter(({ location }) => location.jsonPointer === NOTEBOOK_KERNEL_POINTER);
+  for (const finding of findings.filter(({ location }) => location.jsonPointer !== NOTEBOOK_KERNEL_POINTER))
+    refuse?.(finding, "Only the notebook kernel metadata is rewritten; edit notebook cells by hand.");
+  if (kernel.length === 0) return undefined;
+  const errors: ParseError[] = [];
+  const root = parseTree(before, errors, { disallowComments: true });
+  const node = root ? findNodeAtLocation(root, ["metadata", "language_info", "version"]) : undefined;
+  if (errors.length > 0 || !root || !node) {
+    for (const finding of kernel) refuse?.(finding, "The notebook has no readable metadata.language_info.version.");
+    return undefined;
+  }
+  if (node.type !== "string" || typeof node.value !== "string" || !NOTEBOOK_KERNEL_VERSION.test(node.value)) {
+    for (const finding of kernel) refuse?.(finding, "The notebook kernel version is not a literal Python version.");
+    return undefined;
+  }
+  const current = semver.coerce(node.value);
+  if (!current || !semver.lt(current, `${supported}.0`)) {
+    for (const finding of kernel)
+      refuse?.(finding, "The notebook kernel version is not below the supported Python line.");
+    return undefined;
+  }
+  const edit: Edit = { start: node.offset, end: node.offset + node.length, replacement: JSON.stringify(supported) };
+  return patchFor(path, before, [edit], true);
 }
 
 /** Raises `requires-python` in the top-level table of a PEP 723 block. */

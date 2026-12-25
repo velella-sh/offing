@@ -6,13 +6,38 @@ import { join, resolve } from "node:path";
 import { parsedClassifierLists } from "../src/detectors/python/classifiers.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
-import { fixers, planFixReport } from "../src/fix/index.js";
+import type { Finding, ScanResult } from "../src/domain.js";
+import { fixers, planFixReport, pythonFixer } from "../src/fix/index.js";
 import { testCases } from "../src/fix/kit/conformance.js";
-import { classifyFixCoverage, coverageTable } from "../tools/codemod-coverage.js";
+import {
+  causesTable,
+  classifyCoverage,
+  classifyFixCoverage,
+  combineCauses,
+  coverageTable,
+} from "../tools/codemod-coverage.js";
 import { applyPatches, cleanup, repository } from "./codemod-helpers.js";
 
 const day = "2026-11-27T00:00:00.000Z";
 const scan = (root: string) => scanRepository(root, builtInDetectors, { scannedAt: day, noCache: true });
+
+function notebookFinding(path: string): Finding {
+  return {
+    id: `python.runtime.eol-3.9-and-older:${path}:1`,
+    ruleId: "python.runtime.eol-3.9-and-older",
+    detector: "python",
+    title: "Python 3.9 and older are end-of-life",
+    summary: "notebook kernel 3.9 includes Python 3.9.",
+    severity: "high",
+    confidence: "exact",
+    location: { path, line: 1, jsonPointer: "/metadata/language_info/version" },
+    sources: [],
+  };
+}
+
+function scanOf(root: string, findings: Finding[]): ScanResult {
+  return { schemaVersion: "offing.scan.v1", root, scannedAt: day, findings, diagnostics: [] };
+}
 
 for (const id of ["action-runtime", "github-actions-uses", "kubernetes", "python", "runtime-pins"]) {
   test(`${id} plans the pinned before, after and refusal cases`, async () => {
@@ -38,6 +63,149 @@ test("coverage attributes refused and missing patches to distinct rules", async 
   assert.deepEqual(counts.get("nodejs.runtime.eol-20"), { patched: 1, refused: 0, unfixed: 0 });
   assert.deepEqual(counts.get("python.runtime.eol-3.9-and-older"), { patched: 0, refused: 1, unfixed: 1 });
   assert.match(coverageTable(counts), /\| `python\.runtime\.eol-3\.9-and-older` \| 0 \| 1 \| 1 \|\n\| `nodejs/);
+});
+
+function notebook(version: string, source: string[] = []): string {
+  return `${JSON.stringify(
+    {
+      cells: source.length
+        ? [
+            {
+              cell_type: "code",
+              execution_count: null,
+              metadata: {},
+              outputs: [],
+              source,
+            },
+          ]
+        : [],
+      metadata: {
+        kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
+        language_info: { name: "python", version },
+      },
+      nbformat: 4,
+      nbformat_minor: 4,
+    },
+    null,
+    1,
+  )}\n`;
+}
+
+test("notebook kernel version is raised and a cell runtime declaration is refused", async (t) => {
+  t.after(cleanup);
+  const root = await repository({ "analysis.ipynb": notebook("3.9.5", ["%conda install python=3.9\n"]) });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 1);
+  assert.match(plan.patches[0]?.diff ?? "", /"version": "3\.11"/);
+  assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
+});
+
+test("notebook fixer refuses unreadable and non-literal kernel metadata", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "broken.ipynb": "not json\n",
+    "numeric.ipynb": `${JSON.stringify({ metadata: { language_info: { name: "python", version: "three" } } })}\n`,
+  });
+  const plan = await planFixReport(scanOf(root, [notebookFinding("broken.ipynb"), notebookFinding("numeric.ipynb")]), [
+    pythonFixer,
+  ]);
+  assert.equal(plan.patches.length, 0);
+  assert.ok(plan.refusals.some(({ path, reason }) => path === "broken.ipynb" && /no readable metadata/.test(reason)));
+  assert.ok(
+    plan.refusals.some(({ path, reason }) => path === "numeric.ipynb" && /not a literal Python version/.test(reason)),
+  );
+});
+
+test("notebook cell runtime without kernel metadata is refused without a patch", async (t) => {
+  t.after(cleanup);
+  const notebook = {
+    cells: [
+      {
+        cell_type: "code",
+        execution_count: null,
+        metadata: {},
+        outputs: [],
+        source: ["%conda install python=3.9\n"],
+      },
+    ],
+    metadata: {},
+    nbformat: 4,
+    nbformat_minor: 4,
+  };
+  const root = await repository({ "cell.ipynb": `${JSON.stringify(notebook)}\n` });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 0);
+  assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
+});
+
+test("upper-case notebook extension is fixed and a scheduled line is refused", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "ANALYSIS.IPYNB": notebook("3.9.5"),
+    "current.ipynb": notebook("3.11.5"),
+  });
+  const plan = await planFixReport(await scan(root));
+  assert.deepEqual(
+    plan.patches.map(({ path }) => path),
+    ["ANALYSIS.IPYNB"],
+  );
+  assert.ok(
+    plan.refusals.some(
+      ({ path, reason }) => path === "current.ipynb" && /not below the supported Python line/.test(reason),
+    ),
+  );
+});
+
+test("coverage cause table escapes backslashes and pipes", () => {
+  const table = causesTable(new Map([["a\\b | c", { findings: 1, rules: new Set(["rule"]) }]]));
+  assert.equal(
+    table,
+    ["| Cause | Findings | Rules |", "| --- | ---: | --- |", "| a\\\\b \\| c | 1 | `rule` |"].join("\n"),
+  );
+});
+
+test("deeply nested flow selector is refused without crashing", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "chart/Chart.yaml": "apiVersion: v2\nname: nested\nversion: 0.1.0\n",
+    "chart/templates/pdb.yaml": [
+      "apiVersion: policy/v1beta1",
+      "kind: PodDisruptionBudget",
+      "metadata:",
+      '  name: {{ include "nested.fullname" . }}',
+      "spec:",
+      `  selector: [${"a: ".repeat(2000)}`,
+      "  maxUnavailable: 1",
+      "",
+    ].join("\n"),
+  });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 0);
+  assert.ok(plan.refusals.some(({ reason }) => /every pod/.test(reason)));
+});
+
+test("coverage groups transitive findings and combines causes across reports", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "package.json": JSON.stringify({ dependencies: { "web-kit": "^1.0.0" } }),
+    "package-lock.json": JSON.stringify({
+      lockfileVersion: 3,
+      packages: {
+        "": { dependencies: { "web-kit": "^1.0.0" } },
+        "node_modules/web-kit": { version: "1.0.0", dependencies: { request: "^2.88.0" } },
+        "node_modules/request": { version: "2.88.2" },
+      },
+    }),
+  });
+  const first = (await classifyCoverage(await scan(root))).causes;
+  const cause = "transitive dependency (declared only in a lockfile)";
+  const row = first.get(cause);
+  assert.ok(row);
+  assert.ok(row.findings >= 1);
+  assert.ok([...row.rules].some((id) => id.startsWith("npm.package.request.")));
+  const combined = combineCauses([first, first]);
+  assert.equal(combined.get(cause)?.findings, row.findings * 2);
+  assert.deepEqual([...(combined.get(cause)?.rules ?? [])], [...row.rules]);
 });
 
 test("setup expressions stay unclassified and cannot produce a runtime edit", async (t) => {

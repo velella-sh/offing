@@ -1,0 +1,11 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "multiline.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+      {{- /*
+      app: not-a-real-label
+      */}}
+  maxUnavailable: 1

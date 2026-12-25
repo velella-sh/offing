@@ -1,0 +1,130 @@
+{
+  "refusals": [
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/anchor-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/block-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/comment-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/comment-value-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/commented-separator-pdb.yaml",
+      "line": 10,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/define-pdb.yaml",
+      "line": 13,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/empty-pdb.yaml",
+      "line": 2,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/empty-with-sibling-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/flow-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/flow-merge-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/if-else-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/if-else-selector-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/inline-comment-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/inline-nindent-zero-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-alias-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-null-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/multiline-comment-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/nindent-outside-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/no-output-actions-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/null-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    }
+  ]
+}

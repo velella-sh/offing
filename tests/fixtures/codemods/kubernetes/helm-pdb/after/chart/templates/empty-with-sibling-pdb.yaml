@@ -1,0 +1,8 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sibling.fullname" . }}
+spec:
+  selector:
+    matchLabels: {}
+{{- include "app.maxUnavailable" . | nindent 2 }}

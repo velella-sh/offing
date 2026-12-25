@@ -3,8 +3,10 @@ import { planHelmChartReplacements } from "./helm-chart.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 
+import { parseDocument } from "yaml";
+
 import { looksLikeHelmTemplateOutput } from "../detectors/kubernetes/index.js";
-import { parseTemplate } from "../detectors/kubernetes/parse-helm.js";
+import { parseTemplate, visibleTemplateLines } from "../detectors/kubernetes/parse-helm.js";
 import { patchFor } from "./codemods/shared/edits.js";
 import type { Edit } from "./codemods/shared/edits.js";
 import { readManifest, structuralApi, structuralEdits } from "./codemods/shared/kubernetes-schema.js";
@@ -158,7 +160,7 @@ function apiEdits(
   for (const [index, line] of before.split("\n").entries()) {
     const edit = targets.get(index + 1);
     if (edit) {
-      const changed = apiLineEdits(edit, line, index + 1, offset, helm, template, manifest);
+      const changed = apiLineEdits(edit, line, index + 1, offset, helm, template, manifest, before);
       if (typeof changed === "string") {
         for (const finding of findings.filter(({ location }) => location.line === index + 1))
           refuse?.(finding, changed);
@@ -177,17 +179,211 @@ function apiLineEdits(
   helm: boolean,
   template: ReturnType<typeof parseTemplate>,
   manifest: ReturnType<typeof readManifest> | undefined,
+  contents: string,
 ): Edit[] | string {
   const match = API_VERSION_LINE.exec(line);
   if (!match) return "The line is not an `apiVersion` declaration.";
   if (match[2] !== edit.from) return "The line no longer carries the API version the finding names.";
   if (helm && (line.includes("{{") || !template.some(({ line, value }) => line === number && value === edit.from)))
     return "The Helm apiVersion is not an unambiguous literal declaration.";
-  if (helm && edit.structural) return "The Helm resource needs a spec migration. Review the migration packet.";
+  if (helm && edit.structural) {
+    const helmReason = helmStructuralReason(contents, number, edit.structural, template);
+    if (helmReason !== undefined) return helmReason;
+  }
   const schema = edit.structural && manifest ? structuralEdits(manifest, number, edit.structural) : [];
   if (typeof schema === "string") return schema;
   const start = offset + (match[1]?.length ?? 0);
   return [{ start, end: start + edit.from.length, replacement: edit.to }, ...schema];
+}
+
+/** Why a structural Kubernetes edit cannot be applied to a Helm template, or undefined when it can. */
+function helmStructuralReason(
+  before: string,
+  number: number,
+  structural: NonNullable<ApiEdit["structural"]>,
+  template: ReturnType<typeof parseTemplate>,
+): string | undefined {
+  if (structural.kind !== "PodDisruptionBudget")
+    return "The Helm resource needs a spec migration. Review the migration packet.";
+  const declaration = template.find((item) => item.line === number);
+  if (declaration?.resource !== structural.kind) return "The Helm resource kind does not match the finding.";
+  return helmSelectorNonEmpty(before, number, declaration.kindLine)
+    ? undefined
+    : "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet.";
+}
+
+/** True when the template keeps a literal or templated, non-empty selector under its top-level spec. */
+function helmSelectorNonEmpty(contents: string, apiLine: number, kindLine: number): boolean {
+  const lines = visibleTemplateLines(contents);
+  if (!lines) return false;
+  const earliest = Math.min(apiLine, kindLine);
+  const start = previousDocument(lines, earliest - 2);
+  const end = nextDocument(lines, Math.max(apiLine, kindLine));
+  const spec = findSpec(lines, start, end);
+  if (spec === undefined) return false;
+  let found = false;
+  for (let index = spec + 1; index < end; index++) {
+    const line = lines[index] ?? "";
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("{{")) continue;
+    const indent = leadingSpaces(line);
+    if (indent === 0) break;
+    const selector = /^(\s*)selector:\s*(.*)$/.exec(line);
+    if (!selector) continue;
+    found = true;
+    const rest = (selector[2] ?? "").replace(/#.*$/, "").trim();
+    const nonEmpty = rest === "" ? selectorHasEntry(lines, index, indent, end) : inlineSelectorNonEmpty(rest);
+    if (!nonEmpty) return false;
+  }
+  return found;
+}
+
+function previousDocument(lines: readonly string[], before: number): number {
+  for (let index = before; index >= 0; index--) if (/^---(?:\s+#.*|\s*)$/.test(lines[index] ?? "")) return index + 1;
+  return 0;
+}
+
+function nextDocument(lines: readonly string[], start: number): number {
+  for (let index = start; index < lines.length; index++)
+    if (/^---(?:\s+#.*|\s*)$/.test(lines[index] ?? "")) return index;
+  return lines.length;
+}
+
+function findSpec(lines: readonly string[], start: number, end: number): number | undefined {
+  for (let index = start; index < end; index++) if (/^spec:\s*(?:#.*)?$/.test(lines[index] ?? "")) return index;
+  return undefined;
+}
+
+/** A one-line flow selector is accepted only when its YAML map has a non-empty selector field. */
+function inlineSelectorNonEmpty(rest: string): boolean {
+  if (rest.includes("{{")) return false;
+  const value = parseFlowValue(rest);
+  if (!isRecord(value)) return false;
+  const labels = value.matchLabels;
+  const expressions = value.matchExpressions;
+  return (
+    (isRecord(labels) && Object.keys(labels).length > 0) ||
+    (Array.isArray(expressions) && expressions.some((item) => !isEmptyValue(item)))
+  );
+}
+
+function parseFlowValue(value: string): unknown {
+  try {
+    const document = parseDocument(value, { merge: true, prettyErrors: false });
+    if (document.errors.length > 0) return undefined;
+    return document.toJS();
+  } catch {
+    return undefined;
+  }
+}
+
+interface SelectorField {
+  indent: number;
+  hasEntry: boolean;
+}
+
+type SelectorStep = { kind: "continue"; field?: SelectorField } | { kind: "break" } | { kind: "non-empty" };
+
+function selectorHasEntry(lines: readonly string[], selector: number, indent: number, end: number): boolean {
+  let field: SelectorField | undefined;
+  for (let index = selector + 1; index < end; index++) {
+    const line = lines[index] ?? "";
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    if (trimmed.startsWith("{{") && isSelectorControl(trimmed)) return false;
+    const step = selectorStep(line, trimmed, indent, field);
+    if (step.kind === "break") break;
+    if (step.kind === "non-empty") return true;
+    field = step.field;
+  }
+  return field?.hasEntry ?? false;
+}
+
+function selectorStep(line: string, trimmed: string, indent: number, field: SelectorField | undefined): SelectorStep {
+  if (trimmed.startsWith("{{")) {
+    const owner = templateFieldOwner(line, trimmed, field);
+    if (owner) owner.hasEntry = true;
+    return { kind: "continue", ...(field ? { field } : {}) };
+  }
+  const lineIndent = leadingSpaces(line);
+  if (lineIndent <= indent) return { kind: "break" };
+  if (field && belongsToField(field, lineIndent, trimmed)) {
+    if (isNonEmptyYamlEntry(trimmed)) field.hasEntry = true;
+    return { kind: "continue", field };
+  }
+  if (field?.hasEntry) return { kind: "non-empty" };
+  const key = /^(matchLabels|matchExpressions)\s*:\s*(.*)$/.exec(trimmed);
+  if (!key) return { kind: "continue" };
+  const rest = (key[2] ?? "").replace(/#.*$/, "").trim();
+  const hasEntry =
+    rest === "" ? false : rest.includes("{{") ? templateValueInside(rest, lineIndent) : isNonEmptyYamlEntry(rest);
+  return {
+    kind: "continue",
+    field: { indent: lineIndent, hasEntry },
+  };
+}
+
+function belongsToField(field: SelectorField, lineIndent: number, trimmed: string): boolean {
+  return lineIndent > field.indent || (lineIndent === field.indent && trimmed.startsWith("-"));
+}
+
+/** Template control or comment actions do not write a selector entry; value actions such as `include` do. */
+function templateFieldOwner(
+  line: string,
+  trimmed: string,
+  field: SelectorField | undefined,
+): SelectorField | undefined {
+  if (!field || isTemplateDirective(trimmed)) return undefined;
+  const explicit = templateIndent(trimmed);
+  if (explicit !== undefined) return explicit > field.indent ? field : undefined;
+  return leadingSpaces(line) > field.indent ? field : undefined;
+}
+
+function templateValueInside(value: string, fieldIndent: number): boolean {
+  if (isTemplateDirective(value)) return false;
+  const indent = templateIndent(value);
+  return indent === undefined || indent > fieldIndent;
+}
+
+function templateIndent(value: string): number | undefined {
+  const match = /\b(?:n?indent)\s+(\d+)\b/.exec(value)?.[1];
+  return match === undefined ? undefined : Number(match);
+}
+
+function isTemplateDirective(trimmed: string): boolean {
+  return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block|break|continue)\b|\/\*|\$[\w.]+(?:\s*)?:?=)/.test(
+    trimmed,
+  );
+}
+
+/** Branching inside a selector means another branch could render an empty selector. */
+function isSelectorControl(trimmed: string): boolean {
+  return /^\{\{-?\s*(?:if|else|with|range)\b/.test(trimmed);
+}
+
+/** A YAML value has selector entries unless it is an empty, scalar, or empty-merge value. */
+function isNonEmptyYamlEntry(value: string): boolean {
+  if (value.includes("{{")) return !isTemplateDirective(value);
+  return hasYamlEntries(parseFlowValue(value));
+}
+
+function hasYamlEntries(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some((item) => !isEmptyValue(item));
+  return isRecord(value) && Object.keys(value).length > 0;
+}
+
+function isEmptyValue(value: unknown): boolean {
+  if (Array.isArray(value)) return value.length === 0;
+  if (isRecord(value)) return Object.keys(value).length === 0;
+  return value === null || value === undefined || value === "";
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function leadingSpaces(line: string): number {
+  return /^\s*/.exec(line)?.[0]?.length ?? 0;
 }
 
 /** Why the finding names no safe rewrite, decided from the finding itself. */

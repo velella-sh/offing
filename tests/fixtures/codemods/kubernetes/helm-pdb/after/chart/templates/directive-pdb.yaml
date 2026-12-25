@@ -1,0 +1,11 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "directive.fullname" . }}
+spec:
+{{- with .Values.pdb }}
+  selector:
+    matchLabels:
+      app: {{ .Values.app }}
+  maxUnavailable: 1
+{{- end }}
