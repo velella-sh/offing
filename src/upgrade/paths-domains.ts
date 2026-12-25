@@ -3,7 +3,7 @@ import { bundledCompatibilityTables, type CompatibilityRow, type CompatibilityTa
 import { normalizePurl, parsePurl, parseVersLenient, purlIdentity, versionScheme } from "@velella/ebb/purl";
 import { SCHEMES_BY_PURL_TYPE } from "@velella/ebb/registry";
 
-import type { UpgradePathComponent } from "./upgrade-paths.js";
+import type { UpgradePathComponent } from "./paths-types.js";
 
 export interface Domain {
   readonly purl: string;

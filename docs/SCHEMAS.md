@@ -162,6 +162,18 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/stack-context" label="Stack context fields"}
 
+### Support optimizer
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/support-optimizer.v1.schema.json)
+
+::schema-table{data="publicSchemas/support-optimizer" label="Support optimizer fields"}
+
+### Upgrade paths
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/upgrade-paths.v1.schema.json)
+
+::schema-table{data="publicSchemas/upgrade-paths" label="Upgrade paths fields"}
+
 ### Stack inventory
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/inventory.v1.schema.json)

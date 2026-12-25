@@ -1,7 +1,7 @@
 // Enumerates compatible tuples within the state budget and ranks them.
 import { at, compareText, rangeMatches } from "./engine-util.js";
 import type { ComponentEntry } from "./support-components.js";
-import type { SupportOptimizerTuple } from "./support-optimizer.js";
+import type { SupportOptimizerTuple } from "./support-types.js";
 import { applicableRows, type CompiledRows } from "./support-rows.js";
 import { activeInterval, diffDays, type Candidate, type Interval } from "./support-windows.js";
 

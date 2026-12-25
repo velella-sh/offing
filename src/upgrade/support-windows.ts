@@ -8,7 +8,7 @@ import type {
   SupportOptimizerUnknown,
   SupportOptimizerUnknownReason,
   SupportOptimizerWindow,
-} from "./support-optimizer.js";
+} from "./support-types.js";
 
 export interface Interval {
   readonly start: string;

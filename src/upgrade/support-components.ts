@@ -19,7 +19,7 @@ import type {
   SupportOptimizerResult,
   SupportOptimizerUnknown,
   SupportOptimizerUnknownReason,
-} from "./support-optimizer.js";
+} from "./support-types.js";
 import type { ActiveRow } from "./support-rows.js";
 import { candidateFor, type Candidate, type WindowQuery } from "./support-windows.js";
 

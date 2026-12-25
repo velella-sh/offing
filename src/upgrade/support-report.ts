@@ -6,7 +6,7 @@ import type {
   SupportOptimizerTuple,
   SupportOptimizerUnknown,
   SupportOptimizerUnknownReason,
-} from "./support-optimizer.js";
+} from "./support-types.js";
 
 const EVIDENCE_GAP_REASONS: ReadonlySet<SupportOptimizerUnknownReason> = new Set([
   "unknown-release-line",

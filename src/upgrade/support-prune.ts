@@ -1,7 +1,7 @@
 // Removes candidates no compatibility row can admit, before the tuple search.
 import { rangeMatches } from "./engine-util.js";
 import type { ComponentEntry } from "./support-components.js";
-import type { SupportOptimizerConflict, SupportOptimizerUnknown } from "./support-optimizer.js";
+import type { SupportOptimizerConflict, SupportOptimizerUnknown } from "./support-types.js";
 import { applicableRows, type ActiveRow, type CompiledRequirement, type CompiledRows } from "./support-rows.js";
 import type { Candidate } from "./support-windows.js";
 

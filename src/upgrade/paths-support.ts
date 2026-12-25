@@ -5,18 +5,14 @@ import { parseVersLenient, versContains } from "@velella/ebb/purl";
 
 import { at, rangeMatches } from "./engine-util.js";
 import { identityOf, type Domain } from "./paths-domains.js";
-import {
-  optimizeSupport,
-  type SupportOptimizerOptions,
-  type SupportOptimizerUnknown,
-  type SupportOptimizerWindow,
-} from "./support-optimizer.js";
+import { optimizeSupport } from "./support-optimizer.js";
+import type { SupportOptimizerOptions, SupportOptimizerUnknown, SupportOptimizerWindow } from "./support-types.js";
 import type {
   UpgradePathBlocker,
   UpgradePathBlockerReason,
   UpgradePathEvidence,
   UpgradePathSource,
-} from "./upgrade-paths.js";
+} from "./paths-types.js";
 
 const ALWAYS: readonly SupportOptimizerWindow[] = [{ from: "1000-01-01", to: "9999-12-30" }];
 

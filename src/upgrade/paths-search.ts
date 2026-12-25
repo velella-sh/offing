@@ -9,7 +9,7 @@ import type {
   UpgradePathSimultaneousChange,
   UpgradePathSource,
   UpgradePathStep,
-} from "./upgrade-paths.js";
+} from "./paths-types.js";
 
 // Same pre-release shape compat.ts treats as unstable.
 const PRERELEASE = /(?:\d[-.]?(?:alpha|beta|preview|pre|dev|rc|a|b)\d*)(?:[-.+]|$)|\d-[A-Za-z]/i;
