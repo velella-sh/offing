@@ -33,7 +33,16 @@ export function devEngineEntries(contents: string, section: "runtime" | "package
   });
 }
 
-/** Apply Ebb's Deno and Bun runtime rules to tool versions declared by devEngines. */
+/** The top-level packageManager is a single name@version string, unlike devEngines.packageManager. */
+function bunPackageManager(contents: string): DevEngine[] {
+  if (!contents.includes('"packageManager"') && !contents.includes("\\")) return [];
+  const field = member(readJsonLines(contents, { comments: false }), "packageManager");
+  if (field?.value.kind !== "string" || !field.value.value.startsWith("bun@")) return [];
+  const version = field.value.value.slice("bun@".length);
+  return semver.valid(version) ? [{ name: "bun", version, line: field.keyLine }] : [];
+}
+
+/** Apply Ebb's Deno and Bun runtime rules to devEngines and packageManager pins. */
 export async function otherDevEngineFindings(
   path: string,
   contents: string,
@@ -42,8 +51,9 @@ export async function otherDevEngineFindings(
   const runtimes = devEngineEntries(contents, "runtime").filter(({ name }) => name !== "node" && name !== "nodejs");
   const managers = devEngineEntries(contents, "packageManager");
   const entries = [
-    ...runtimes.map((entry) => ({ ...entry, section: "runtime" })),
-    ...managers.map((entry) => ({ ...entry, section: "packageManager" })),
+    ...runtimes.map((entry) => ({ ...entry, section: "devEngines.runtime" })),
+    ...managers.map((entry) => ({ ...entry, section: "devEngines.packageManager" })),
+    ...bunPackageManager(contents).map((entry) => ({ ...entry, section: "packageManager" })),
   ];
   const findings: DetectorFinding[] = [];
   const rules = entries.some(({ name }) => name === "bun" || name === "deno")
@@ -58,8 +68,7 @@ export async function otherDevEngineFindings(
       continue;
     }
     const rule = candidates.find((candidate) => versContains(candidate.vers, exact));
-    if (rule)
-      findings.push(ruleFinding(rule, path, line, `devEngines.${section} pins ${name} ${version}. ${rule.summary}`));
+    if (rule) findings.push(ruleFinding(rule, path, line, `${section} pins ${name} ${version}. ${rule.summary}`));
   }
   return findings;
 }

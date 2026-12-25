@@ -58,7 +58,7 @@ async function npmRuntimeFindings(
 
 export class NpmDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "3";
+  readonly version = "4";
   readonly id = "npm";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

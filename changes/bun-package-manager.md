@@ -1,0 +1,1 @@
+- Report end-of-life Bun versions pinned in the top-level `packageManager` field of `package.json`.

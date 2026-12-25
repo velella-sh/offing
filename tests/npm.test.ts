@@ -346,6 +346,25 @@ test("an open range with an ended floor reports ended releases and omits schedul
   );
 });
 
+test("packageManager reports only the top-level Bun pin at its declaration", async () => {
+  const fixtures = await copyFixtureTree(resolve("tests/fixtures/npm/bun-package-manager"), temporaryRoots);
+  const detector = new NpmDetector();
+  const findings = await detector.scan({ root: resolve(fixtures, "match") });
+  assert.deepEqual(
+    findings.map(({ ruleId, location }) => [ruleId, location.path, location.line]),
+    [["deno.bun.runtime.eol-1.0", "package.json", 3]],
+  );
+  assert.match(findings[0]?.summary ?? "", /^packageManager pins bun 1\.0\.0\./);
+  assert.deepEqual(await detector.scan({ root: resolve(fixtures, "clean") }), []);
+});
+
+test("packageManager ignores other managers, non-string values and non-exact Bun versions", async () => {
+  for (const packageManager of ["pnpm@1.0.0", { name: "bun", version: "1.0.0" }, "bun@^1.0.0", "bun@latest"]) {
+    const root = await repository({ "package.json": JSON.stringify({ packageManager }) });
+    assert.deepEqual(await new NpmDetector().analyze({ root }), { findings: [], unclassified: [] });
+  }
+});
+
 test("engines.node fixtures: concrete EOL pin is reported; lookalikes are not", async () => {
   const positive = await new NpmDetector().scan({ root: resolve(enginesFixtures, "positive") });
   assert.deepEqual(
