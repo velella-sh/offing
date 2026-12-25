@@ -3,6 +3,7 @@ import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { versContains } from "@velella/ebb/purl";
+import semver from "semver";
 
 import { required } from "../../required.js";
 import type { ImageReference } from "./parse-image.js";
@@ -76,7 +77,12 @@ function resolveCodename(repository: string, tag: string): string {
 }
 
 /** The versions a tag can stand for, or why it cannot be read as a release line. */
-function classifyTag(tag: string | undefined, digest: string | undefined, extraVariant?: RegExp): TagClass {
+function classifyTag(
+  tag: string | undefined,
+  digest: string | undefined,
+  extraVariant?: RegExp,
+  displayTag: string | undefined = tag,
+): TagClass {
   if (tag === undefined) {
     return {
       kind: "unclassified",
@@ -86,13 +92,13 @@ function classifyTag(tag: string | undefined, digest: string | undefined, extraV
     };
   }
   const match = TAG_VERSION.exec(tag);
-  if (!match) return { kind: "unclassified", reason: `the tag "${tag}" does not name a release line` };
+  if (!match) return { kind: "unclassified", reason: `the tag "${displayTag ?? tag}" does not name a release line` };
   const [, major, minor, patch, suffix] = match;
   if (
     suffix !== undefined &&
     !suffix.split("-").every((part) => VARIANT.test(part) || extraVariant?.test(part) === true)
   ) {
-    return { kind: "unclassified", reason: `the tag "${tag}" has a suffix Offing does not recognize` };
+    return { kind: "unclassified", reason: `the tag "${displayTag ?? tag}" has a suffix Offing does not recognize` };
   }
   const lowest = `${major}.${minor ?? "0"}.${patch ?? "0"}`;
   const highest = `${major}.${minor ?? UNBOUNDED}.${patch ?? UNBOUNDED}`;
@@ -179,6 +185,18 @@ export async function loadImageRules(): Promise<ImageRules> {
   };
 }
 
+function ruleOverlapsTag(vers: string, lowest: string, highest: string): boolean {
+  if (vers.startsWith("vers:semver/")) {
+    const range = vers.slice("vers:semver/".length).replaceAll("|", " ").trim();
+    try {
+      return semver.intersects(range, `>=${lowest} <=${highest}`);
+    } catch {
+      // Fall back to endpoint checks for constraints semver cannot parse.
+    }
+  }
+  return versContains(vers, lowest) || versContains(vers, highest);
+}
+
 export interface ImageLifecycleResult {
   rule?: RegistryV2Rule;
   version?: string;
@@ -204,6 +222,7 @@ export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageL
     resolvedTag === undefined ? undefined : runtimeTag(image, resolvedTag),
     image.digest,
     tagVariant(image),
+    image.tag,
   );
   if (tag.kind === "unclassified") return { reason: tag.reason };
   const extra: Array<{ rule: RegistryV2Rule; version: string }> = [];
@@ -223,7 +242,7 @@ export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageL
   const extraField = extra.length > 0 ? { extra } : {};
   const rule = candidates.find((item) => versContains(item.vers, tag.lowest) && versContains(item.vers, tag.highest));
   if (rule) return { rule, version: tag.version, ...extraField };
-  if (candidates.some((item) => versContains(item.vers, tag.lowest) || versContains(item.vers, tag.highest))) {
+  if (candidates.some((item) => ruleOverlapsTag(item.vers, tag.lowest, tag.highest))) {
     return {
       reason: `the tag "${image.tag}" is a floating release line that spans supported and unsupported versions`,
       ...extraField,

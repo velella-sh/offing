@@ -6,7 +6,7 @@
         "container"
       ],
       "name": "Container base images",
-      "reads": "`Dockerfile`, `*.Dockerfile`, `Containerfile`, `compose.yaml`, `docker-compose.yml`: base images of official `node`, `python`, `postgres`, `mysql`, and `ruby`",
+      "reads": "`Dockerfile`, `*.Dockerfile`, `Containerfile`, `compose.yaml`, `docker-compose.yml`: base images of official `node`, `python`, `postgres`, `mysql`, `ruby`, `elixir`, `denoland/deno`, and `oven/bun`",
       "reports": "Image release lines that are end of life. Variables, `latest`, and floating tags are listed as unclassified, never guessed. See [Container base images](detectors/container.md)"
     },
     {

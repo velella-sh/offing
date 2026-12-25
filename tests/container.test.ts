@@ -221,6 +221,39 @@ test("a floating tag that spans supported and unsupported versions is unclassifi
   );
 });
 
+test("floating Elixir and Deno major tags are unclassified, and the written tag is named", async () => {
+  const root = await repository({
+    Dockerfile: [
+      "FROM elixir:1",
+      "FROM elixir:1-alpine",
+      "FROM denoland/deno:2",
+      "FROM denoland/deno:alpine-2",
+      "FROM denoland/deno:alpine-latest",
+      "",
+    ].join("\n"),
+  });
+  const analysis = await containerDetector.analyze({ root });
+  assert.deepEqual(analysis.findings, []);
+  assert.deepEqual(
+    analysis.unclassified?.map(({ location, reference, reason }) => [location.line, reference, reason]),
+    [
+      [1, "elixir:1", 'the tag "1" is a floating release line that spans supported and unsupported versions'],
+      [
+        2,
+        "elixir:1-alpine",
+        'the tag "1-alpine" is a floating release line that spans supported and unsupported versions',
+      ],
+      [3, "denoland/deno:2", 'the tag "2" is a floating release line that spans supported and unsupported versions'],
+      [
+        4,
+        "denoland/deno:alpine-2",
+        'the tag "alpine-2" is a floating release line that spans supported and unsupported versions',
+      ],
+      [5, "denoland/deno:alpine-latest", 'the tag "alpine-latest" does not name a release line'],
+    ],
+  );
+});
+
 test("reports the deprecated MAINTAINER instruction and the legacy ENV form, including inside ONBUILD", async () => {
   const root = await repository({
     Dockerfile: [

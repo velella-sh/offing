@@ -48,7 +48,7 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   elixir: ["elixir"],
   "github-actions": ["node-actions"],
   "github-actions-dotnet": ["node-actions", "dotnet"],
-  "github-actions-images": ["node-actions"],
+  "github-actions-images": ["node-actions", "container", "elixir", "deno", "dotnet"],
   "github-actions-node": ["node-actions", "node"],
   "github-actions-reference": ["node-actions"],
   "github-actions-runtime": ["node-actions", "python"],
