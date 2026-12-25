@@ -16,7 +16,12 @@ export interface SetupNodeVersion {
 }
 
 export type SetupRuntime = "node" | "python";
-const SETUP_INPUT = {
+/** The action of a setup step and the `with` input that holds its version. */
+export interface SetupInput {
+  action: RegExp;
+  key: string;
+}
+const SETUP_INPUT: Record<SetupRuntime, SetupInput> = {
   node: { action: /^actions\/setup-node@/i, key: "node-version" },
   python: { action: /^actions\/setup-python@/i, key: "python-version" },
 };
@@ -30,14 +35,14 @@ export function runtimeInputText(node: Node): string | undefined {
   return undefined;
 }
 
-/** The `node-version` node of a `actions/setup-node` step, or undefined for any other step. */
-function setupRuntimeInput(step: unknown, runtime: SetupRuntime): Scalar | undefined {
+/** The version node of a matching setup step, or undefined for any other step. */
+function setupRuntimeInput(step: unknown, input: SetupInput): Scalar | undefined {
   if (!isMap(step)) return undefined;
   const uses = step.get("uses");
-  if (typeof uses !== "string" || !SETUP_INPUT[runtime].action.test(uses)) return undefined;
+  if (typeof uses !== "string" || !input.action.test(uses)) return undefined;
   const inputs = step.get("with", true);
   if (!isMap(inputs)) return undefined;
-  const version = inputs.get(SETUP_INPUT[runtime].key, true);
+  const version = inputs.get(input.key, true);
   return version && isScalar(version) ? version : undefined;
 }
 
@@ -64,8 +69,9 @@ interface WorkflowInput {
 
 export function setupRuntimeInputs(
   contents: string,
-  runtime: SetupRuntime,
+  runtime: SetupRuntime | SetupInput,
 ): { lines: LineCounter; inputs: WorkflowInput[]; anchored: boolean } {
+  const input = typeof runtime === "string" ? SETUP_INPUT[runtime] : runtime;
   const lines = new LineCounter();
   const document = parseDocument(contents, { lineCounter: lines, prettyErrors: false, keepSourceTokens: true });
   const inputs: WorkflowInput[] = [];
@@ -78,7 +84,7 @@ export function setupRuntimeInputs(
     if (!isSeq(steps)) continue;
     const matrix = jobMatrix(job.value);
     for (const step of steps.items) {
-      const version = setupRuntimeInput(step, runtime);
+      const version = setupRuntimeInput(step, input);
       if (!version) continue;
       const list = matrixList(job.value, version);
       const restrictions = matrix?.has("include") === true || matrix?.has("exclude") === true;
@@ -101,7 +107,7 @@ export function setupRuntimeInputs(
   return { lines, inputs, anchored };
 }
 
-export function setupRuntimeVersions(contents: string, runtime: SetupRuntime): SetupNodeVersion[] {
+export function setupRuntimeVersions(contents: string, runtime: SetupRuntime | SetupInput): SetupNodeVersion[] {
   const { lines, inputs } = setupRuntimeInputs(contents, runtime);
   const versions: SetupNodeVersion[] = [];
   for (const { version, list } of inputs) {
