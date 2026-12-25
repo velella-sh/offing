@@ -68,7 +68,7 @@ export interface Fetcher {
   (url: string, headers?: Record<string, string>): Promise<{ status: number; text: string }>;
 }
 
-const defaultFetch: Fetcher = async (url, headers = {}) => {
+export const defaultFetch: Fetcher = async (url, headers = {}) => {
   const response = await fetch(url, { headers: { "User-Agent": "offing-adoption-metrics", ...headers } });
   return { status: response.status, text: await response.text() };
 };

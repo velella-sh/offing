@@ -124,6 +124,21 @@ export async function countMilestoneIssues(milestone: number, fetcher: typeof fe
   return countOpenIssues({ milestone: String(milestone) }, fetcher);
 }
 
+async function readCiUsage(directory: string, date: string) {
+  const names = await readdir(join(directory, "ci-usage")).catch(() => []);
+  for (const name of names
+    .filter((file) => /^\d{4}-\d{2}\.json$/.test(file))
+    .sort()
+    .reverse()) {
+    const value = object(JSON.parse(await readFile(join(directory, "ci-usage", name), "utf8")));
+    if (!isDate(value.date) || value.date > date) continue;
+    const found = count(value.count);
+    if (found === undefined) return undefined;
+    return { name, month: value.date.slice(0, 7), count: found, atLeast: value.lowerBound === true };
+  }
+  return undefined;
+}
+
 export async function readAdoption(directory: string, date: string, commit: string) {
   const names = (await readdir(directory))
     .filter((name) => /^\d{4}-W\d{2}\.json$/.test(name))
@@ -140,18 +155,24 @@ export async function readAdoption(directory: string, date: string, commit: stri
     const npm = object(metric.npm);
     const npmDependents = count(npm.dependents);
     const range = isDate(npm.start) && isDate(npm.end) ? ` (${npm.start} to ${npm.end})` : "";
+    const usage = await readCiUsage(directory, date);
     const measures = {
       Stars: count(github.stars),
       Forks: count(github.forks),
       [npmDependents === undefined ? "Dependents" : "npm dependents"]: npmDependents ?? count(github.dependents),
       [`npm downloads${range}`]: count(npm.downloads),
-      "Public workflow usage": count(github.publicWorkflowUsage),
+      [`Outside repositories with Offing in CI${usage ? ` (${usage.month}${usage.atLeast ? ", lower bound" : ""})` : ""}`]:
+        usage?.count,
     };
     return {
       measures: Object.entries(measures).map(([name, value]) => `${name} ${value ?? "unavailable"}`),
       complete: Object.values(measures).every((value) => value !== undefined),
       date: metric.date,
-      evidence: `${repository}/blob/${commit}/metrics/${name}`,
+      evidence: [
+        `${repository}/blob/${commit}/metrics/${name}`,
+        ...(usage ? [`${repository}/blob/${commit}/metrics/ci-usage/${usage.name}`] : []),
+        `${repository}/blob/${commit}/docs/ADOPTION.md#outside-repositories-in-ci`,
+      ],
     };
   }
   throw new Error("No dated launch-metrics snapshot was available for the observation date.");

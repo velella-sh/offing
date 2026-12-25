@@ -18,7 +18,7 @@ Offing has no telemetry and never will: a scan does not phone home, and nothing 
 | `preCommitRepositories` | Repositories whose `.pre-commit-config.yaml` lists the Offing hook |
 | `gitlabComponentRepositories` | Repositories whose `.gitlab-ci.yml` references Offing |
 
-Repositories owned by the project (`arminazimi/*`) are left out, so dogfooding does not inflate the number. The three counts are reported separately and may overlap when one repository uses more than one integration; add them as an upper bound and compare them as a trend, not as a precise population.
+Repositories owned by the project (`velella-sh/*`) are left out, so dogfooding does not inflate the number. The three counts are reported separately and may overlap when one repository uses more than one integration; add them as an upper bound and compare them as a trend, not as a precise population.
 
 Teams on Azure DevOps are outside these counts by construction: their pipelines live on `dev.azure.com`, which GitHub code search cannot see. The [Azure Pipelines step template](../integrations/azure-pipelines/offing.yml) serves them the same scan-and-gate the other integrations provide; counting its use would need a metric of its own, not an extension of the code-search ones above.
 
@@ -37,6 +37,14 @@ Each snapshot records the distinct public repositories whose `.github/workflows`
 3. **Calendar-month boundaries**: A repository adopting the Action near the end of one month and keeping it for a few days into the next counts as two consecutive months despite brief duration; conversely, an installation spanning 30 days entirely within one calendar month requires a subsequent month's snapshot to register as repeat use.
 4. **Renames and migrations**: A repository renamed between months is treated as a departure and a new arrival rather than repeat use.
 5. **Configuration vs. execution**: Public code search observes workflow configuration files, not private workflow run histories or execution success.
+
+## Outside repositories in CI
+
+The monthly number in the [launch readiness report](LAUNCH_READINESS.md): public repositories outside `velella-sh` and `arminazimi` whose `.github/workflows` use the Action (`velella-sh/offing@…`, including its reusable workflow) or the npm package `@velella/offing`. `tools/ci-usage.ts` searches GitHub code for both names, reads each matching workflow, and counts a repository only when a line that is not a comment uses one of them.
+
+[Launch metrics](../.github/workflows/metrics.yml) records it in the first weekly run of a month that succeeds, as `metrics/ci-usage/YYYY-MM.json`. To take it by hand, run `npm run build` and then `node dist/tools/ci-usage.js` with `GITHUB_TOKEN` or `GH_TOKEN` set.
+
+Limits: GitHub code search covers default branches of indexed public repositories, serves at most 1,000 results per query (the file then says `lowerBound`), and shows configuration rather than runs. A wrapper script or composite action that calls Offing outside `.github/workflows` is not seen. A failed request records nothing, so a month is never undercounted by an error.
 
 ## Supporting signals
 
