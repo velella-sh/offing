@@ -23,6 +23,7 @@ Requires Node.js 22 or newer.
 ```bash
 npm ci                # install
 npm run check         # build, Action bundle, tests, plugin checks, evals — must pass before every PR
+npm run check:quiet   # same check, full log in a temp file, short summary on screen (--log <path> keeps it elsewhere)
 npm test              # tests only
 npm run check:fast    # quick local loop: format, lint, affected tests; does not replace check
 npm run dev -- scan   # run the CLI from source
