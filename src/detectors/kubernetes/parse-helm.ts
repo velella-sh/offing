@@ -306,6 +306,17 @@ function literalValue(raw: string): string | undefined {
   return plain.length > 0 ? plain : undefined;
 }
 
+/** Template lines with Helm comments and define/block bodies blanked, preserving line numbers. */
+export function visibleTemplateLines(contents: string): string[] | undefined {
+  const result = maskActions(contents);
+  if (!result) return undefined;
+  const original = contents.split(/\r\n|\n|\r/);
+  const masked = result.masked.split(/\r\n|\n|\r/);
+  const guarded = guardByLine(result.actions, masked.length - 1);
+  if (!guarded) return undefined;
+  return original.map((line, index) => (guarded[index] || !masked[index]?.trim() ? "" : line));
+}
+
 interface Candidate {
   value: string | undefined;
   line: number;

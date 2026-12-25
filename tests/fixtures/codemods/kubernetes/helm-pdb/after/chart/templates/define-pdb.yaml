@@ -1,0 +1,19 @@
+{{- define "helper" }}
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: not-rendered
+spec:
+  selector:
+    matchExpressions:
+      - key: app
+        operator: Exists
+{{- end }}
+---
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "real.fullname" . }}
+spec:
+  selector: {}
+  maxUnavailable: 1

@@ -14,6 +14,7 @@ import {
   MAXIMUM_NESTING,
   parseChart,
   parseTemplate,
+  visibleTemplateLines,
 } from "../src/detectors/kubernetes/parse-helm.js";
 import {
   MAXIMUM_ENTRIES,
@@ -28,6 +29,23 @@ async function fixture(caseName: string, ...file: string[]): Promise<string> {
 
 const summary = (contents: string) =>
   parseManifest(contents).map(({ value, resource, line, kindLine }) => ({ value, resource, line, kindLine }));
+
+test("visible template lines blank Helm comments and define bodies while keeping line numbers", () => {
+  const source = [
+    '{{- define "x" }}',
+    "spec:",
+    "{{- end }}",
+    "{{- /*",
+    "matchLabels: {}",
+    "*/}}",
+    "apiVersion: v1",
+    "",
+  ].join("\n");
+  const lines = visibleTemplateLines(source);
+  assert.ok(lines);
+  assert.deepEqual(lines.slice(1, 6), ["", "", "", "", ""]);
+  assert.equal(lines[6], "apiVersion: v1");
+});
 
 test("reads apiVersion and kind from every document of a multi-document file", async () => {
   assert.deepEqual(summary(await fixture("positive", "manifests", "web.yaml")), [

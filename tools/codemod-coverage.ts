@@ -114,7 +114,7 @@ export function coverageTable(counts: Counts): string {
   ].join("\n");
 }
 
-function combineCauses(reports: Causes[]): Causes {
+export function combineCauses(reports: Causes[]): Causes {
   const total: Causes = new Map();
   for (const report of reports) {
     for (const [cause, entry] of report) {

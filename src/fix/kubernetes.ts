@@ -6,7 +6,7 @@ import { isAbsolute, relative, resolve } from "node:path";
 import { isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { looksLikeHelmTemplateOutput } from "../detectors/kubernetes/index.js";
-import { parseTemplate } from "../detectors/kubernetes/parse-helm.js";
+import { parseTemplate, visibleTemplateLines } from "../detectors/kubernetes/parse-helm.js";
 import { patchFor } from "./codemods/shared/edits.js";
 import type { Edit } from "./codemods/shared/edits.js";
 import { readManifest, structuralApi, structuralEdits } from "./codemods/shared/kubernetes-schema.js";
@@ -207,14 +207,15 @@ function helmStructuralReason(
     return "The Helm resource needs a spec migration. Review the migration packet.";
   const declaration = template.find((item) => item.line === number);
   if (declaration?.resource !== structural.kind) return "The Helm resource kind does not match the finding.";
-  const lines = before.split(/\r\n|\n|\r/);
-  return helmSelectorNonEmpty(lines, number, declaration.kindLine)
+  return helmSelectorNonEmpty(before, number, declaration.kindLine)
     ? undefined
     : "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet.";
 }
 
 /** True when the template keeps a literal or templated, non-empty selector under its top-level spec. */
-function helmSelectorNonEmpty(lines: readonly string[], apiLine: number, kindLine: number): boolean {
+function helmSelectorNonEmpty(contents: string, apiLine: number, kindLine: number): boolean {
+  const lines = visibleTemplateLines(contents);
+  if (!lines) return false;
   const earliest = Math.min(apiLine, kindLine);
   const start = previousDocument(lines, earliest - 2);
   const end = nextDocument(lines, Math.max(apiLine, kindLine));
@@ -284,8 +285,7 @@ function selectorHasEntry(lines: readonly string[], selector: number, indent: nu
 
 function selectorStep(line: string, trimmed: string, indent: number, field: SelectorField | undefined): SelectorStep {
   if (trimmed.startsWith("{{")) {
-    if (field && belongsToField(field, leadingSpaces(line), trimmed) && isNonEmptyYamlEntry(trimmed))
-      field.hasEntry = true;
+    if (field && !isTemplateDirective(trimmed)) field.hasEntry = true;
     return { kind: "continue", ...(field ? { field } : {}) };
   }
   const lineIndent = leadingSpaces(line);

@@ -8,7 +8,13 @@ import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { fixers, planFixReport } from "../src/fix/index.js";
 import { testCases } from "../src/fix/kit/conformance.js";
-import { causesTable, classifyFixCoverage, coverageTable } from "../tools/codemod-coverage.js";
+import {
+  causesTable,
+  classifyCoverage,
+  classifyFixCoverage,
+  combineCauses,
+  coverageTable,
+} from "../tools/codemod-coverage.js";
 import { applyPatches, cleanup, repository } from "./codemod-helpers.js";
 
 const day = "2026-11-27T00:00:00.000Z";
@@ -99,6 +105,30 @@ test("coverage cause table escapes backslashes and pipes", () => {
     table,
     ["| Cause | Findings | Rules |", "| --- | ---: | --- |", "| a\\\\b \\| c | 1 | `rule` |"].join("\n"),
   );
+});
+
+test("coverage groups transitive findings and combines causes across reports", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "package.json": JSON.stringify({ dependencies: { "web-kit": "^1.0.0" } }),
+    "package-lock.json": JSON.stringify({
+      lockfileVersion: 3,
+      packages: {
+        "": { dependencies: { "web-kit": "^1.0.0" } },
+        "node_modules/web-kit": { version: "1.0.0", dependencies: { request: "^2.88.0" } },
+        "node_modules/request": { version: "2.88.2" },
+      },
+    }),
+  });
+  const first = (await classifyCoverage(await scan(root))).causes;
+  const cause = "transitive dependency (declared only in a lockfile)";
+  const row = first.get(cause);
+  assert.ok(row);
+  assert.ok(row.findings >= 1);
+  assert.ok([...row.rules].some((id) => id.startsWith("npm.package.request.")));
+  const combined = combineCauses([first, first]);
+  assert.equal(combined.get(cause)?.findings, row.findings * 2);
+  assert.deepEqual([...(combined.get(cause)?.rules ?? [])], [...row.rules]);
 });
 
 test("setup expressions stay unclassified and cannot produce a runtime edit", async (t) => {
