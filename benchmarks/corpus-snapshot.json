@@ -26,7 +26,7 @@
       "repositories": 61
     },
     "deno": {
-      "findings": 92,
+      "findings": 99,
       "repositories": 72
     },
     "dotnet": {
@@ -34,7 +34,7 @@
       "repositories": 79
     },
     "elixir": {
-      "findings": 114,
+      "findings": 115,
       "repositories": 37
     },
     "github-actions": {

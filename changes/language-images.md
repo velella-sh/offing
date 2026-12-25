@@ -1,1 +1,1 @@
-- Report end-of-life Elixir, Deno and Bun base images.
+- Report end-of-life Elixir, Deno and Bun base images, including Elixir OTP and Deno/Bun image variants.

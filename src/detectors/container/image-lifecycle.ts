@@ -22,17 +22,38 @@ const MICROSOFT_REGISTRY = "mcr.microsoft.com";
 const DOTNET_IMAGES = new Set(
   ["sdk", "aspnet", "runtime", "runtime-deps"].flatMap((name) => [`dotnet/${name}`, `dotnet/core/${name}`]),
 );
+interface RuntimeImage {
+  file: string;
+  rules: ReadonlyArray<{ purl: string; prefix: string }>;
+  /** Leading tag variants these images publish before the version (`denoland/deno:alpine-1.46.3`). */
+  stripPrefix?: RegExp;
+  /** Extra suffix parts these images publish after the version (`elixir:1.16.3-otp-26.2.5-alpine`). */
+  variant?: RegExp;
+}
+
 /** Official language images whose tags name a runtime release line, judged with that runtime's rules. */
-const RUNTIME_IMAGES: Readonly<Record<string, { file: string; purl: string; prefix: string; variant?: RegExp }>> = {
+const RUNTIME_IMAGES: Readonly<Record<string, RuntimeImage>> = {
   "library/elixir": {
     file: "registry/elixir.json",
-    purl: "pkg:generic/elixir",
-    prefix: "elixir.runtime.",
+    rules: [
+      { purl: "pkg:generic/elixir", prefix: "elixir.runtime." },
+      { purl: "pkg:generic/erlang", prefix: "elixir.erlang." },
+    ],
     variant: /^(?:otp|\d+(?:\.\d+)*)$/,
   },
-  "denoland/deno": { file: "registry/deno.json", purl: "pkg:generic/deno", prefix: "deno.runtime." },
-  "oven/bun": { file: "registry/deno.json", purl: "pkg:generic/bun", prefix: "deno.bun.runtime." },
+  "denoland/deno": {
+    file: "registry/deno.json",
+    rules: [{ purl: "pkg:generic/deno", prefix: "deno.runtime." }],
+    stripPrefix: /^(?:alpine|debian|ubuntu|distroless|bin)-/,
+    variant: /^distroless$/,
+  },
+  "oven/bun": {
+    file: "registry/deno.json",
+    rules: [{ purl: "pkg:generic/bun", prefix: "deno.bun.runtime." }],
+    variant: /^distroless$/,
+  },
 };
+const OTP_SUFFIX = /-otp-(\d+(?:\.\d+){0,2})(?:-|$)/;
 const TAG_VERSION = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-(.+))?$/;
 const UNBOUNDED = 999_999;
 
@@ -85,6 +106,24 @@ function tagVariant(image: ImageReference): RegExp | undefined {
   return RUNTIME_IMAGES[image.repository]?.variant;
 }
 
+function runtimeTag(image: ImageReference, tag: string): string {
+  if (image.registry !== "docker.io") return tag;
+  const prefix = RUNTIME_IMAGES[image.repository]?.stripPrefix;
+  return prefix === undefined ? tag : tag.replace(prefix, "");
+}
+
+function otpBounds(tag: string): { lowest: string; highest: string; version: string } | undefined {
+  const match = OTP_SUFFIX.exec(tag);
+  if (!match) return undefined;
+  const version = required(match[1], "OTP version");
+  const [major, minor, patch] = version.split(".");
+  return {
+    version,
+    lowest: `${major}.${minor ?? "0"}.${patch ?? "0"}`,
+    highest: `${major}.${minor ?? UNBOUNDED}.${patch ?? UNBOUNDED}`,
+  };
+}
+
 function rulesByRepository(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
   const map = new Map<string, RegistryV2Rule[]>();
   for (const rule of rules) {
@@ -123,8 +162,8 @@ export async function loadImageRules(): Promise<ImageRules> {
   const rules = rulesByRepository(all);
   const runtimeRules: RegistryV2Rule[] = [];
   for (const [repository, image] of Object.entries(RUNTIME_IMAGES)) {
-    const matching = (registries.get(image.file) ?? []).filter(
-      (rule) => rule.purl === image.purl && rule.id.startsWith(image.prefix),
+    const matching = (registries.get(image.file) ?? []).filter((rule) =>
+      image.rules.some((source) => rule.purl === source.purl && rule.id.startsWith(source.prefix)),
     );
     if (matching.length === 0) continue;
     rules.set(repository, matching);
@@ -139,32 +178,50 @@ export async function loadImageRules(): Promise<ImageRules> {
   };
 }
 
-export function imageLifecycle(
-  image: ImageReference,
-  rules: ImageRules,
-): {
+export interface ImageLifecycleResult {
   rule?: RegistryV2Rule;
   version?: string;
+  extra?: ReadonlyArray<{ rule: RegistryV2Rule; version: string }>;
   reason?: string;
-} {
+}
+
+export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageLifecycleResult {
   const candidates = rulesFor(image, rules);
   if (!candidates) return {};
-  const tag = classifyTag(
+  const resolvedTag =
     image.registry === "docker.io" && image.tag !== undefined
       ? resolveCodename(image.repository, image.tag)
-      : image.tag,
+      : image.tag;
+  const tag = classifyTag(
+    resolvedTag === undefined ? undefined : runtimeTag(image, resolvedTag),
     image.digest,
     tagVariant(image),
   );
   if (tag.kind === "unclassified") return { reason: tag.reason };
+  const extra: Array<{ rule: RegistryV2Rule; version: string }> = [];
+  const otp =
+    image.registry === "docker.io" && image.repository === "library/elixir" && resolvedTag !== undefined
+      ? otpBounds(resolvedTag)
+      : undefined;
+  if (otp) {
+    const otpRule = candidates.find(
+      (item) =>
+        item.id.startsWith("elixir.erlang.") &&
+        versContains(item.vers, otp.lowest) &&
+        versContains(item.vers, otp.highest),
+    );
+    if (otpRule) extra.push({ rule: otpRule, version: otp.version });
+  }
+  const extraField = extra.length > 0 ? { extra } : {};
   const rule = candidates.find((item) => versContains(item.vers, tag.lowest) && versContains(item.vers, tag.highest));
-  if (rule) return { rule, version: tag.version };
+  if (rule) return { rule, version: tag.version, ...extraField };
   if (candidates.some((item) => versContains(item.vers, tag.lowest) || versContains(item.vers, tag.highest))) {
     return {
       reason: `the tag "${image.tag}" is a floating release line that spans supported and unsupported versions`,
+      ...extraField,
     };
   }
-  return {};
+  return extraField;
 }
 
 const OS_REPOSITORIES = new Set(["library/debian", "library/ubuntu", "library/alpine"]);

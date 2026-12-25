@@ -46,9 +46,11 @@ export function judgeJobImages(
   for (const { value, line } of declaredImages(contents)) {
     const image = parseImageReference(value);
     if (!image) continue;
-    const { rule, reason } = imageLifecycle(image, rules);
-    if (rule) findings.push(ruleFinding(rule, path, line, `${path} uses ${value}. ${rule.summary}`));
-    else if (reason && rulesFor(image, rules)) {
+    const { rule, extra, reason } = imageLifecycle(image, rules);
+    for (const found of [...(rule ? [rule] : []), ...(extra ?? []).map((entry) => entry.rule)]) {
+      findings.push(ruleFinding(found, path, line, `${path} uses ${value}. ${found.summary}`));
+    }
+    if (reason && rulesFor(image, rules)) {
       unclassified.push({ component: image.repository, reference: value, reason, location: { path, line } });
     }
   }

@@ -9,7 +9,7 @@
     {
       "ecosystems": ["container"],
       "name": "Container base images",
-      "coverage": "`FROM` lines in Dockerfiles and Containerfiles and `services.*.image` in Compose files, for Docker Hub official images with a vendor lifecycle. See [Container base images](detectors/container.md)."
+      "coverage": "`FROM` lines in Dockerfiles and Containerfiles and `services.*.image` in Compose files, for Docker Hub images with a vendor lifecycle, including the official Elixir, Deno and Bun over their runtime rules. See [Container base images](detectors/container.md)."
     },
     {
       "ecosystems": ["dotnet"],

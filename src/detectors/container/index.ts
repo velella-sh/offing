@@ -234,7 +234,7 @@ interface CandidateContext extends ImageRules {
 }
 
 interface CandidateResult {
-  finding?: DetectorFinding;
+  findings?: DetectorFinding[];
   unclassified?: Omit<UnclassifiedReference, "detector">;
 }
 
@@ -296,7 +296,7 @@ function analyzeRuntimeCandidate(
   );
   if (!rule) return {};
   const summary = `${candidate.path} installs ${candidate.runtime} ${candidate.value}. ${rule.summary}`;
-  return { finding: withForecastVersion(candidateFinding(rule, location, summary, true), candidate.value) };
+  return { findings: [withForecastVersion(candidateFinding(rule, location, summary, true), candidate.value)] };
 }
 
 function analyzeMarkerCandidate(
@@ -310,7 +310,7 @@ function analyzeMarkerCandidate(
     candidate.kind === "maintainer"
       ? `${candidate.path} uses the deprecated MAINTAINER instruction. ${rule.summary}`
       : `${candidate.path} sets ${candidate.key} with the legacy "ENV key value" form. ${rule.summary}`;
-  return { finding: candidateFinding(rule, location, summary, false) };
+  return { findings: [candidateFinding(rule, location, summary, false)] };
 }
 
 function analyzeDynamicImage(
@@ -337,25 +337,22 @@ function analyzeImage(candidate: ImageCandidate, location: Location, context: Ca
   const image = parseImageReference(candidate.value);
   if (!image) return {};
   const lifecycle = imageLifecycle(image, context);
-  if (lifecycle.rule) {
-    return {
-      finding: withForecastVersion(
-        candidateFinding(
-          lifecycle.rule,
-          location,
-          `${candidate.path} uses ${candidate.value}. ${lifecycle.rule.summary}`,
-          true,
-        ),
-        lifecycle.version,
-      ),
-    };
+  const findings: DetectorFinding[] = [];
+  for (const { rule, version } of [
+    ...(lifecycle.rule ? [{ rule: lifecycle.rule, version: lifecycle.version }] : []),
+    ...(lifecycle.extra ?? []),
+  ]) {
+    const summary = `${candidate.path} uses ${candidate.value}. ${rule.summary}`;
+    findings.push(withForecastVersion(candidateFinding(rule, location, summary, true), version));
   }
-  if (lifecycle.reason && rulesFor(image, context)) {
-    return {
-      unclassified: { component: image.repository, reference: candidate.value, reason: lifecycle.reason, location },
-    };
-  }
-  return {};
+  const unclassified =
+    lifecycle.reason && rulesFor(image, context)
+      ? { component: image.repository, reference: candidate.value, reason: lifecycle.reason, location }
+      : undefined;
+  return {
+    ...(findings.length > 0 ? { findings } : {}),
+    ...(unclassified ? { unclassified } : {}),
+  };
 }
 
 function analyzeCandidate(candidate: Candidate, context: CandidateContext): CandidateResult {
@@ -439,7 +436,7 @@ async function osPackages(
 
 export class ContainerDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "4";
+  readonly version = "5";
   readonly id = "container";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -491,7 +488,7 @@ export class ContainerDetector implements Detector {
 
     for (const candidate of found) {
       const result = analyzeCandidate(candidate, candidateContext);
-      if (result.finding) findings.push(result.finding);
+      if (result.findings) findings.push(...result.findings);
       if (result.unclassified) unclassified.push(result.unclassified);
     }
 
