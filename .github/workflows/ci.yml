@@ -592,6 +592,12 @@ jobs:
           path: ${{ runner.temp }}/reproducible-${{ runner.os }}.json
           retention-days: 1
           if-no-files-found: error
+      # The Action itself on this runner, built from the source under test. It runs after the tarball record,
+      # so the rebuilt bundle cannot change what was hashed.
+      - name: Build the Action bundle
+        run: npm run build:action --silent
+      - name: acc-action-v1
+        uses: $/.github/actions/action-conformance
 
   # Documentation-only pull requests skip the test matrix and run these checks instead.
   docs:
