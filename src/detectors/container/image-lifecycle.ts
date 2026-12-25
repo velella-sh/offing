@@ -40,6 +40,7 @@ const RUNTIME_IMAGES: Readonly<Record<string, RuntimeImage>> = {
       { purl: "pkg:generic/elixir", prefix: "elixir.runtime." },
       { purl: "pkg:generic/erlang", prefix: "elixir.erlang." },
     ],
+    stripPrefix: /^otp-(?=\d)/,
     variant: /^(?:otp|\d+(?:\.\d+){0,3})$/,
   },
   "denoland/deno": {
