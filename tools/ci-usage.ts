@@ -40,9 +40,14 @@ export async function countCiUsage(
   for (const query of QUERIES) {
     // Code search serves at most 1,000 results and allows about ten requests a minute.
     for (let page = 1; page <= 10; page++) {
-      await pause();
       const url = `${API}search/code?q=${encodeURIComponent(query)}&per_page=100&page=${page}`;
-      const response = await read(url, "application/vnd.github+json");
+      let response: Awaited<ReturnType<Fetcher>>;
+      let attempts = 0;
+      // The limit is shared with other workflow tokens, so a 429 can arrive even on the first request.
+      do {
+        await pause();
+        response = await read(url, "application/vnd.github+json");
+      } while (response.status === 429 && ++attempts < 6);
       if (response.status !== 200)
         throw new Error(`GitHub code search returned HTTP ${response.status}: ${response.text.slice(0, 300)}`);
       const body = searchPage.parse(JSON.parse(response.text));

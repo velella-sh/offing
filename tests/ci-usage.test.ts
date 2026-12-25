@@ -37,6 +37,19 @@ test("counts each outside repository once and skips the project's own", async ()
   assert.equal(result.lowerBound, false);
 });
 
+test("a rate-limited search is retried", async () => {
+  let calls = 0;
+  const empty = JSON.stringify({ total_count: 0, incomplete_results: false, items: [] });
+  const result = await countCiUsage(
+    "2026-12-25",
+    "token",
+    async () => (++calls === 1 ? { status: 429, text: "" } : { status: 200, text: empty }),
+    async () => {},
+  );
+  assert.equal(result.count, 0);
+  assert.equal(calls, 3);
+});
+
 test("a failed search records nothing instead of a smaller count", async () => {
   await assert.rejects(
     countCiUsage(
