@@ -28,10 +28,32 @@ export interface PlanSummary {
   bySeverity: Record<Severity, number>;
 }
 
+/** Where a pinned runtime should move before its release line ends, and how to get there. */
+export interface PlanUpgrade {
+  runtime: string;
+  /** The version as the repository pins it, and the file that pins it. */
+  current: string;
+  file: string;
+  /** The day support for the current line ends. */
+  deadline: string;
+  target?: string;
+  /** Exclusive day the target's documented support ends. */
+  supportedUntil?: string;
+  /** Versions to move through, ending at the target; empty when no route is known. */
+  path: string[];
+  /** False when evidence is missing: the target and path are then not proven to be the best. */
+  complete: boolean;
+  reason: string;
+  /** Source URLs behind the deadline and the target. */
+  evidence: string[];
+}
+
 /** A migration plan: independent waves of tasks, plus the tasks themselves. */
 export interface Plan {
   schema: "offing.plan.v1";
   waves: Wave[];
   items: PlanItem[];
   summary: PlanSummary;
+  /** Present only when a pinned Node.js or Python line has ended or ends soon. */
+  upgrades?: PlanUpgrade[];
 }

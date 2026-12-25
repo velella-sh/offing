@@ -16,7 +16,7 @@ npx @velella/offing plan "$demo" --json
 npx @velella/offing plan "$demo" --wave 0
 ```
 
-The JSON form is the versioned `offing.plan.v1` document. The local MCP tool `plan_migrations` returns the same object. Offing builds the plan and stops: it does not create branches, worktrees, or agent sessions, and it never runs a migration command.
+The JSON form is the versioned `offing.plan.v1` document. The local MCP tool `plan_migrations` returns the same object without `upgrades`. Offing builds the plan and stops: it does not create branches, worktrees, or agent sessions, and it never runs a migration command.
 
 ## Touch sets
 
@@ -37,3 +37,22 @@ npm run --silent example -- demo plan --json | node examples/plan-dispatch/dispa
 ```
 
 A host that wants parallel sessions creates each printed worktree itself, then runs the `migrate-finding` prompt in that tree with the task's finding id. See [Local MCP server](MCP.md) for the prompt and [Migration packets](MIGRATION_PACKETS.md) for the context each session receives.
+
+## Runtime upgrades
+
+When a repository pins a Node.js or Python release line that has ended, or ends within 180 days, `offing plan` also
+states the deadline, the target version and the path, with the source URLs behind them. The JSON form carries them in
+the optional `upgrades` array:
+
+```text
+Runtime upgrades
+  nodejs 18.19.0 (.nvmrc): support ends 2025-04-30
+    Target: 26.0.0, supported until 2029-04-30
+    Path: 18.19.0 -> 26.0.0
+    Evidence: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json
+```
+
+The command stays offline: the candidate versions are the first release of each line in Ebb's bundled data, and the
+target is the one with the longest documented support ([support optimizer](spec/support-optimizer/v1.md),
+[upgrade paths](spec/upgrade-paths/v1.md)). When the evidence is incomplete (`complete: false`), the text says that
+the result may not be the best route. The MCP tool `plan_migrations` does not include `upgrades`.

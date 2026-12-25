@@ -1,5 +1,5 @@
 import { effortLines } from "./effort.js";
-import type { Plan, PlanItem } from "./plan.js";
+import type { Plan, PlanItem, PlanUpgrade } from "./plan.js";
 
 /** Message when a scan produces no tasks; empty plans still exit zero. */
 export const EMPTY_PLAN_MESSAGE = "No migration tasks. The scan found nothing to plan.";
@@ -10,12 +10,29 @@ function renderItem(item: PlanItem): string[] {
   return [`  ${item.severity.toUpperCase()}  ${item.title}`, `    ${files}`, ...effort];
 }
 
+function renderUpgrade(upgrade: PlanUpgrade): string[] {
+  const route =
+    upgrade.path.length === 0
+      ? "    No route found."
+      : `    ${upgrade.complete ? "Path" : "Possible path"}: ${[upgrade.current, ...upgrade.path].join(" -> ")}`;
+  return [
+    `  ${upgrade.runtime} ${upgrade.current} (${upgrade.file}): support ends ${upgrade.deadline}`,
+    upgrade.target === undefined
+      ? `    No target: ${upgrade.reason}`
+      : `    Target: ${upgrade.target}, supported until ${upgrade.supportedUntil}`,
+    route,
+    ...(upgrade.complete ? [] : ["    Evidence is incomplete, so this may not be the best route."]),
+    ...upgrade.evidence.map((url) => `    Evidence: ${url}`),
+  ];
+}
+
 /**
  * Render a plan as plain text: one section per wave with severity, title, and touched files.
  * When `wave` is set, only that zero-based wave is printed.
  */
 export function renderPlanText(plan: Plan, wave?: number): string {
-  if (plan.summary.items === 0) return EMPTY_PLAN_MESSAGE;
+  const upgrades = plan.upgrades ? ["", "Runtime upgrades", ...plan.upgrades.flatMap(renderUpgrade)] : [];
+  if (plan.summary.items === 0) return [EMPTY_PLAN_MESSAGE, ...upgrades].join("\n");
 
   const waves = wave === undefined ? plan.waves : plan.waves.filter((entry) => entry.index === wave);
   const byId = new Map(plan.items.map((item) => [item.id, item]));
@@ -31,5 +48,5 @@ export function renderPlanText(plan: Plan, wave?: number): string {
     lines.push("");
   }
 
-  return lines.join("\n").trimEnd();
+  return [lines.join("\n").trimEnd(), ...upgrades].join("\n");
 }

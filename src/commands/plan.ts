@@ -5,6 +5,8 @@ import { scanRepository } from "../engine/index.js";
 import { buildPlan } from "../plan-build.js";
 import type { Plan } from "../plan.js";
 import { renderPlanText } from "../plan-render.js";
+import { planUpgrades } from "../plan-upgrade.js";
+import { readRuntimePins } from "../upgrade/target-lifecycle.js";
 import type { Gated } from "./runtime.js";
 import { afterGates, preScanPhase, repositoryPhase } from "./runtime.js";
 import type { CliCommand, CommandContext } from "./types.js";
@@ -57,7 +59,12 @@ export const command: CliCommand = {
       if (pre !== undefined) return pre;
       const flags = planWaveFlag(state, ctx);
       if (typeof flags === "number") return flags;
-      const plan = buildPlan(await scanRepository(state.pathArgument, builtInDetectors, { noCache: state.noCache }));
+      const scan = await scanRepository(state.pathArgument, builtInDetectors, { noCache: state.noCache });
+      const upgrades = await planUpgrades(
+        await readRuntimePins(scan.root, { markAmbiguous: true }),
+        scan.scannedAt.slice(0, 10),
+      );
+      const plan = { ...buildPlan(scan), ...(upgrades.length === 0 ? {} : { upgrades }) };
       const outOfRange = planWaveRangeFailure(plan, flags.wave, ctx);
       if (outOfRange !== undefined) return outOfRange;
       if (state.json) {
