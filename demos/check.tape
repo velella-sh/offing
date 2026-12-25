@@ -28,7 +28,7 @@ Type "clear" Enter
 Show
 
 Type "npx @velella/ebb check pkg:npm/request@2.88.2" Enter
-Wait+Screen@10s /Status: affected/
+Wait+Screen@10s /: deprecated/
 Wait@30s /❯ *$/
 Sleep 4
 Hide

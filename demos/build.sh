@@ -125,7 +125,7 @@ check_guard_agent_manifest_drift() (
 check_tapes() {
     local tape name output status_file prompt_check smoke_tape
     # VHS fails on an unmet Wait, but cannot see Bash exit statuses itself.
-    # The check and guard tapes assert their own expected exit code of 1.
+    # The check, lookup, and guard tapes assert their own expected exit code of 1.
     for tape in "$@"; do
       name=${tape##*/}
       if [[ $name == guard-agent.tape ]]; then
@@ -153,7 +153,7 @@ check_tapes() {
       fi
       status_file="$build_dir/${name%.tape}.status"
       prompt_check=''
-      if [[ $name != guard.tape && $name != check.tape ]]; then
+      if [[ $name != guard.tape && $name != check.tape && $name != lookup.tape ]]; then
         # Expand the status and destination in the recorded shell.
         # shellcheck disable=SC2016
         prompt_check='status=$?; if (( status != 0 )); then printf "%s\n" "$status" > "$OFFING_DEMO_ERROR"; fi'

@@ -100,7 +100,15 @@ _offing_color() {
     -e "s#( |^|\()(\.?[A-Za-z0-9_./-]+:[0-9]+)#\1${e}[96m\2${e}[0m#g"
 }
 
+# Ebb comes from the locked dependency, so a recording does not download it.
+demo_ebb="$PWD/node_modules/@velella/ebb/dist/src/bin.js"
+
 npx() {
+  if [[ ${1:-} == @velella/ebb ]]; then
+    shift
+    node "$demo_ebb" "$@"
+    return
+  fi
   if [[ ${1:-} != @velella/offing ]]; then
     command npx "$@"
     return

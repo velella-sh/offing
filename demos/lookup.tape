@@ -30,3 +30,6 @@ Show
 Type "npx @velella/ebb check node 18" Enter
 Wait@30s /❯ *$/
 Sleep 4
+Hide
+Type@1ms '[[ $? == 1 ]] && clear && echo "lookup-demo: ok"' Enter
+Wait+Screen@10s /(?m)^lookup-demo: ok *$/
