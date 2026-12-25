@@ -49,6 +49,15 @@
         "url": "https://packagist.org/packages/deeplcom/deepl-php",
         "note": "At 0633cdc97ffd6c74e6f3fd32d1c1e6c0364739eb, composer.json:20 reads \"\\\"deeplcom/deepl-php\\\": \\\"^1.12\\\",\". Ebb 0.2.2: deeplcom/deepl-php is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/phpstan.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/phpstan.yml:21 at this commit: `php-version: '8.2'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

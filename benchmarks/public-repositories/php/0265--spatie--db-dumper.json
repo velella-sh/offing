@@ -3,5 +3,33 @@
   "commit": "c968c8c93d4532caa6cab82ae56df10fbbdef9c6",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [8.3, 8.4, 8.5]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [8.3, 8.4, 8.5]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.5",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [8.3, 8.4, 8.5]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    }
+  ]
 }

@@ -23,6 +23,24 @@
         "url": "https://github.com/elixir-lang/elixir/security/policy",
         "note": "Reviewed at this commit: line 1 of .tool-versions reads `elixir 1.14.0`. Elixir 1.14 is outside the five most recent supported minor branches in the Elixir security policy (https://github.com/elixir-lang/elixir/security/policy). The bundled rule covers the 1.14 line."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-24",
+      "path": ".github/workflows/main.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yml:27 at this commit: `otp-version: \"24.2.1\"`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/main.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yml:28 at this commit: `elixir-version: \"1.14.0\"`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

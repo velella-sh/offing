@@ -182,6 +182,15 @@
         "url": "https://www.npmjs.com/package/@opentelemetry/sdk-trace-base",
         "note": "At 993bcd10b8d1e649b2688d7751aabbdeed3e1515, package.json:77 reads \"\\\"@opentelemetry/sdk-trace-base\\\": \\\"^1.18.1\\\",\". Ebb 0.2.2: @opentelemetry/sdk-trace-base is deprecated."
       }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": ".github/workflows/ci.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:82 at this commit: `deno-version: v1.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

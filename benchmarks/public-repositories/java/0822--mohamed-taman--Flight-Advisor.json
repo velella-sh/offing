@@ -30,6 +30,15 @@
         "note": "Reviewed at this commit: read pom.xml:61, which holds `<java.version>22</java.version>`; it matches the declared range of registry rule java.jdk.end-of-support-22-24, whose sources record a non-LTS JDK feature release the Oracle Java SE Support Roadmap lists as superseded. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 61
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-22-24",
+      "path": ".github/workflows/maven.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/maven.yml:27 at this commit: `java-version: '22'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

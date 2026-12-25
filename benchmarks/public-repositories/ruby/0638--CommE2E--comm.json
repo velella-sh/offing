@@ -1021,6 +1021,51 @@
         "url": "https://www.npmjs.com/package/@react-navigation/native",
         "note": "At 5a41815bf14eeff05c1515c5cd03ebf06fd109f4, native/package.json:72 reads \"\\\"@react-navigation/native\\\": \\\"^6.0.13\\\",\". Ebb 0.2.2: @react-navigation/native majors 5–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/android_ci.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/android_ci.yml:74 at this commit: `ruby-version: '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/android_release.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/android_release.yml:39 at this commit: `ruby-version: '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/ios_ci.yml",
+      "line": 97,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ios_ci.yml:97 at this commit: `ruby-version: '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/ios_release.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ios_release.yml:63 at this commit: `ruby-version: '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/macos_ci.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/macos_ci.yml:52 at this commit: `ruby-version: '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

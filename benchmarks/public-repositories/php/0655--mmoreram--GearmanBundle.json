@@ -22,6 +22,33 @@
         "url": "https://packagist.org/packages/doctrine/annotations",
         "note": "At c4e800089116919174c6a1ebc0e175f292915a1d, composer.json:28 reads \"\\\"doctrine/annotations\\\": \\\"^1.5 || ^2.0\\\",\". Ebb 0.2.2: doctrine/annotations is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:11 at this commit: `php-version: ['7.4','8.0','8.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/test.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:11 at this commit: `php-version: ['7.4','8.0','8.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/test.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:11 at this commit: `php-version: ['7.4','8.0','8.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

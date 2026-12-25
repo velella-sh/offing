@@ -50,6 +50,24 @@
         "url": "https://packagist.org/packages/composer/package-versions-deprecated",
         "note": "At c7f91421d46614405969627ba671f33e14c9792a, drop-ins/wp-memcached/composer.lock:232 reads \"\\\"version\\\": \\\"1.11.99.5\\\",\". Ebb 0.2.2: composer/package-versions-deprecated is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/copilot-setup-steps.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/copilot-setup-steps.yml:42 at this commit: `php-version: 8.4`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/core-tests.yml",
+      "line": 118,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/core-tests.yml:118 at this commit: `php-version: 8.0`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -63,6 +63,24 @@
         "url": "https://github.com/erlang/otp/security/policy",
         "note": "Reviewed at this commit: line 2 of .tool-versions reads `erlang 25.3.1`. Erlang/OTP 25 is outside the three newest majors in the Erlang/OTP security policy (https://github.com/erlang/otp/security/policy). The bundled rule covers OTP 25."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/elixir.yaml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/elixir.yaml:35 at this commit: `otp: [\"25.0.4\"] # Define the OTP version [required]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/elixir.yaml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/elixir.yaml:36 at this commit: `elixir: [\"1.14.1\"] # Define the elixir version [required]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

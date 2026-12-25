@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 12 of Dockerfile reads `FROM alpine:3.19`, an Alpine release line past its end-of-life."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/release.yml",
+      "line": 165,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:165 at this commit: `go-version: 1.25.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

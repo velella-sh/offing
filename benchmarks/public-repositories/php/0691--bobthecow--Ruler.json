@@ -21,6 +21,33 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/php.yml:24 at this commit: `- uses: actions/checkout@v3`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/php.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:18 at this commit: `- '7.4'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/php.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:19 at this commit: `- '8.0'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/php.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:20 at this commit: `- '8.1'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

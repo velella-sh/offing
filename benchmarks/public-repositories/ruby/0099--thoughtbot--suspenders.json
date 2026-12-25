@@ -21,6 +21,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .ruby-version reads `3.2.2`, a Ruby 3.2 pin. The Ruby maintenance branches page marks Ruby 3.2 as end of life (security maintenance ended 2026-04-01). Maintainers later raised the pin in https://github.com/thoughtbot/suspenders/commit/6df98d3e7dac5fa95612424f75039d6e35e1f0cb."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/main.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yml:17 at this commit: `- '3.1.4'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/main.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/main.yml:18 at this commit: `- '3.2.2'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -12,6 +12,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/quality-assurance.yaml:17 at this commit: `- uses: actions/checkout@v2`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/quality-assurance.yaml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/quality-assurance.yaml:13 at this commit: `php: [ '8.0' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

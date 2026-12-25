@@ -116,6 +116,42 @@
         "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
         "note": "At 95618469799295e2c0fec980805a2dfbb818816b, go.mod:25 reads \"github.com/mattn/go-sqlite3 v2.0.3+incompatible\". Ebb 0.2.2: github.com/mattn/go-sqlite3 versions retracted by its author."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.21",
+      "path": ".github/workflows/ci.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:12 at this commit: `goVer: [1.21, 1.22, 1.23]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.22",
+      "path": ".github/workflows/ci.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:12 at this commit: `goVer: [1.21, 1.22, 1.23]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.22",
+      "path": ".github/workflows/release.yml",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:41 at this commit: `go-version: 1.22`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/ci.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:12 at this commit: `goVer: [1.21, 1.22, 1.23]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

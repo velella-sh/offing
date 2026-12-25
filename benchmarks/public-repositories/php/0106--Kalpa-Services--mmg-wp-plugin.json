@@ -75,6 +75,33 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 14 of composer.json reads `\"php\": \"7.4\"` under config.platform. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/phpcs.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/phpcs.yml:26 at this commit: `php-version: '7.4'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/phpunit.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/phpunit.yml:24 at this commit: `php-version: '7.4'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/release.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:48 at this commit: `php-version: \"7.4\"`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

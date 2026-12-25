@@ -39,6 +39,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.20`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.20 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.20-and-older",
+      "path": ".github/workflows/gotest.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/gotest.yml:18 at this commit: `go-version: 1.19`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

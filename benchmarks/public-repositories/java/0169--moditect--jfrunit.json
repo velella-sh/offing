@@ -133,6 +133,42 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At b676511be0506a8653358060eb2fdb4fe27873a3, .github/workflows/trigger.yml:58 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-12-16",
+      "path": ".github/workflows/build.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/build.yml:23 at this commit: `java-version: 16`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-12-16",
+      "path": ".github/workflows/release.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:34 at this commit: `java-version: 16`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-12-16",
+      "path": ".github/workflows/trigger.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/trigger.yml:27 at this commit: `java-version: 16`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-12-16",
+      "path": ".github/workflows/trigger.yml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/trigger.yml:55 at this commit: `java-version: 16`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }
