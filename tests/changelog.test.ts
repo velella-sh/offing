@@ -133,7 +133,11 @@ test("the default start is the latest release tag, not a data release tag", asyn
       );
     git("init", "-q");
     git("commit", "-q", "--allow-empty", "-m", "feat: before the release");
+    // Real releases tag a bundle commit on a side branch, one commit off the main line.
+    git("checkout", "-q", "--detach");
+    git("commit", "-q", "--allow-empty", "-m", "chore(release): add the Action bundle");
     git("tag", "v0.1.0");
+    git("checkout", "-q", "-");
     git("commit", "-q", "--allow-empty", "-m", "feat: after the release");
     git("tag", "data-v2026.01.01");
     git("commit", "-q", "--allow-empty", "-m", "feat: after the data release");

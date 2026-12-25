@@ -11,7 +11,7 @@
 // generated ones. It deletes the fragments it used and leaves Unreleased empty. Review the result for
 // duplicates before committing. Nothing here uses the network.
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -135,6 +135,15 @@ function git(...args: string[]): string {
   return execFileSync("git", args, { encoding: "utf8" });
 }
 
+/** Release tags sit one bundle commit off `main`, so `git describe` cannot reach them: match the tag or its parent. */
+function latestReleaseTag(to: string): string {
+  const reachable = (commit: string) => spawnSync("git", ["merge-base", "--is-ancestor", commit, to]).status === 0;
+  const tags = git("-c", "versionsort.suffix=-", "tag", "--list", "v[0-9]*.*.*", "--sort=-v:refname").split("\n");
+  const latest = tags.find((tag) => tag && (reachable(tag) || reachable(`${tag}^`)));
+  if (!latest) throw new Error("No release tag (vX.Y.Z) precedes this commit. Pass --from.");
+  return latest;
+}
+
 function option(name: string): string | undefined {
   const index = process.argv.indexOf(name);
   return index >= 0 ? process.argv[index + 1] : undefined;
@@ -142,7 +151,7 @@ function option(name: string): string | undefined {
 
 function main(): void {
   const to = option("--to") ?? "HEAD";
-  const from = option("--from") ?? git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*", to).trim();
+  const from = option("--from") ?? latestReleaseTag(to);
   const subjects = git("log", "--no-merges", "--format=%s", `${from}..${to}`).split("\n");
   const { bullets, skipped } = entries(subjects);
   for (const subject of skipped) process.stderr.write(`Not a conventional commit, left out: ${subject}\n`);
