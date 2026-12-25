@@ -149,6 +149,9 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
     join(directory, "2026-W48.json"),
     JSON.stringify({ date: "2026-11-27", github: { stars: 500 }, npm: { downloads: 300 } }),
   );
+  // A count older than 35 days is not reported as current.
+  await mkdir(join(directory, "ci-usage"), { recursive: true });
+  await writeFile(join(directory, "ci-usage/2026-10.json"), JSON.stringify({ date: "2026-10-01", count: 3 }));
   const result = await collectReadiness(
     { date: "2026-11-26", milestone: 2, commit, site: { directory, run: "123" } },
     async (input) => {
@@ -174,13 +177,19 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
   assert.equal(checks.get("Adoption")?.status, "amber");
   assert.match(
     checks.get("Adoption")?.observed ?? "",
-    /Stars 0 .* Forks 1 .* npm dependents 0 .* npm downloads 7 .* Public workflow usage unavailable/,
+    /Stars 0 .* Forks 1 .* npm dependents 0 .* npm downloads 7 .* Outside repositories with Offing in CI unavailable/,
   );
   assert.deepEqual(checks.get("Adoption")?.evidence, [
     `https://github.com/velella-sh/offing/blob/${commit}/metrics/2026-W47.json`,
+    `https://github.com/velella-sh/offing/blob/${commit}/docs/ADOPTION.md#outside-repositories-in-ci`,
   ]);
   assertReadinessParity(renderReadiness(result), JSON.stringify(result));
 });
+
+async function ciUsageFixture(directory: string) {
+  await mkdir(join(directory, "ci-usage"), { recursive: true });
+  await writeFile(join(directory, "ci-usage/2026-11.json"), JSON.stringify({ date: "2026-11-02", count: 0 }));
+}
 
 const timingMatrix = [
   ["ubuntu", "linux"],
@@ -306,11 +315,11 @@ test("reports exact release verification and a complete zero adoption snapshot",
         stars: 0,
         forks: 0,
         dependents: 0,
-        publicWorkflowUsage: 0,
       },
       npm: { downloads: 0, start: "2026-11-18", end: "2026-11-24" },
     }),
   );
+  await ciUsageFixture(directory);
   const input = { commit, date: "2026-11-27", milestone: 2, version: "0.1.1" };
   const result = await collectReadiness(input, releaseFixture(7.8, false, "skipped"), directory);
   assert.equal(result.release?.version, "0.1.1");
@@ -319,7 +328,7 @@ test("reports exact release verification and a complete zero adoption snapshot",
   assert.equal(checks.get("Adoption")?.status, "green");
   assert.match(
     checks.get("Adoption")?.observed ?? "",
-    /Dependents 0 .* npm downloads \(2026-11-18 to 2026-11-24\) 0 .* Public workflow usage 0/,
+    /Dependents 0 .* npm downloads \(2026-11-18 to 2026-11-24\) 0 .* Outside repositories with Offing in CI \(2026-11\) 0/,
   );
   assert.equal(checks.get("Cold install")?.status, "amber");
   assert.equal(checks.get("Scorecard")?.status, "amber");
@@ -441,12 +450,13 @@ test("acc-launch-readiness reports complete, failing and unavailable recorded ev
     timing,
     demoRoot,
   };
+  await ciUsageFixture(directory);
   const snapshot = join(directory, "2026-W48.json");
   await writeFile(
     snapshot,
     JSON.stringify({
       date: "2026-11-27",
-      github: { stars: 9, forks: 1, dependents: 0, publicWorkflowUsage: 0 },
+      github: { stars: 9, forks: 1, dependents: 0 },
       npm: { downloads: 15 },
     }),
   );

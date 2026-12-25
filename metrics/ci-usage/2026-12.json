@@ -1,0 +1,11 @@
+{
+  "month": "2026-12",
+  "date": "2026-12-25",
+  "count": 0,
+  "lowerBound": false,
+  "repositories": [],
+  "queries": [
+    "\"velella-sh/offing\" path:.github/workflows",
+    "\"@velella/offing\" path:.github/workflows"
+  ]
+}

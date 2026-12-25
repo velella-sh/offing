@@ -148,7 +148,7 @@ export async function collectReadiness(input: ReadinessInput, fetcher: typeof fe
         "Adoption",
         adoption?.complete ? "green" : "amber",
         adoption ? `Snapshot ${adoption.date} · ${adoption.measures.join(" · ")}` : "Dated snapshot unavailable",
-        [adoption?.evidence ?? `${repository}/tree/${input.commit}/metrics`],
+        adoption?.evidence ?? [`${repository}/tree/${input.commit}/metrics`],
       ),
       release.scorecard,
       release.provenance,

@@ -15,6 +15,10 @@ Directories without an anonymous public source for an Offing listing count are o
 
 The [2026-W44 snapshot](2026-W44.json) uses the [2026-10-28 adoption snapshot](adoption/2026-10-28.json) for GitHub totals and registry presence, plus the [npm API for 2026-10-21 through 2026-10-27](https://api.npmjs.org/downloads/point/2026-10-21:2026-10-27/@velella/offing).
 
+## Outside repositories in CI
+
+`ci-usage/YYYY-MM.json` is the monthly count of outside repositories that run Offing in CI. [Method and limits](../docs/ADOPTION.md#outside-repositories-in-ci).
+
 ## Roadmap baseline
 
 The [2026-11-26 roadmap baseline](roadmap-baseline.json) records zero stars and zero forks. It preserves the dated [2026-W48 collection](https://github.com/velella-sh/offing/blob/0c72b8860a6f6d06b588e09a212d3ba7846e746c/metrics/2026-W48.json) if the weekly file is updated. The public launch observation has its own date and file.
