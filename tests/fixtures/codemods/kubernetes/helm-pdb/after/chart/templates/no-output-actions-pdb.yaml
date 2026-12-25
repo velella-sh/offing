@@ -1,0 +1,13 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "no-output.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+      {{- $unused := "label" }}
+      {{- range .Values.labels }}
+      {{- break }}
+      {{- continue }}
+      {{- end }}
+  maxUnavailable: 1

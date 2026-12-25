@@ -343,7 +343,9 @@ function templateIndent(value: string): number | undefined {
 }
 
 function isTemplateDirective(trimmed: string): boolean {
-  return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block)\b|\/\*)/.test(trimmed);
+  return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block|break|continue)\b|\/\*|\$[\w.]+(?:\s*)?:?=)/.test(
+    trimmed,
+  );
 }
 
 /** A YAML value has selector entries unless it is an empty, scalar, or anchored/tagged empty value. */

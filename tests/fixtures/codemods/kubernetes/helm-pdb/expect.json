@@ -80,6 +80,12 @@
     },
     {
       "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/no-output-actions-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
       "path": "chart/templates/null-pdb.yaml",
       "line": 1,
       "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."

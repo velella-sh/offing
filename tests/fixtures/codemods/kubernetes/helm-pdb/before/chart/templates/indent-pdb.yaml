@@ -1,0 +1,9 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "indent.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+{{- include "indent.labels" . | indent 6 }}
+  maxUnavailable: 1
