@@ -1,0 +1,13 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "branches.fullname" . }}
+spec:
+  selector:
+    {{- if .Values.labels }}
+    matchLabels:
+      app: {{ .Values.app }}
+    {{- else }}
+    matchLabels: {}
+    {{- end }}
+  maxUnavailable: 1

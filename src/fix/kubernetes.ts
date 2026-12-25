@@ -221,6 +221,7 @@ function helmSelectorNonEmpty(contents: string, apiLine: number, kindLine: numbe
   const end = nextDocument(lines, Math.max(apiLine, kindLine));
   const spec = findSpec(lines, start, end);
   if (spec === undefined) return false;
+  let found = false;
   for (let index = spec + 1; index < end; index++) {
     const line = lines[index] ?? "";
     const trimmed = line.trim();
@@ -229,11 +230,12 @@ function helmSelectorNonEmpty(contents: string, apiLine: number, kindLine: numbe
     if (indent === 0) break;
     const selector = /^(\s*)selector:\s*(.*)$/.exec(line);
     if (!selector) continue;
+    found = true;
     const rest = (selector[2] ?? "").replace(/#.*$/, "").trim();
-    if (rest === "") return selectorHasEntry(lines, index, indent, end);
-    return inlineSelectorNonEmpty(rest);
+    const nonEmpty = rest === "" ? selectorHasEntry(lines, index, indent, end) : inlineSelectorNonEmpty(rest);
+    if (!nonEmpty) return false;
   }
-  return false;
+  return found;
 }
 
 function previousDocument(lines: readonly string[], before: number): number {
@@ -288,6 +290,7 @@ function selectorHasEntry(lines: readonly string[], selector: number, indent: nu
     const line = lines[index] ?? "";
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
+    if (trimmed.startsWith("{{") && isSelectorControl(trimmed)) return false;
     const step = selectorStep(line, trimmed, indent, field);
     if (step.kind === "break") break;
     if (step.kind === "non-empty") return true;
@@ -351,6 +354,11 @@ function isTemplateDirective(trimmed: string): boolean {
   return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block|break|continue)\b|\/\*|\$[\w.]+(?:\s*)?:?=)/.test(
     trimmed,
   );
+}
+
+/** Branching inside a selector means another branch could render an empty selector. */
+function isSelectorControl(trimmed: string): boolean {
+  return /^\{\{-?\s*(?:if|else|with|range)\b/.test(trimmed);
 }
 
 /** A YAML value has selector entries unless it is an empty, scalar, or empty-merge value. */
