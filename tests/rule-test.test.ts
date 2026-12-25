@@ -161,4 +161,5 @@ test("the command exits 0 on a pass, 1 on a failure, and 2 on an unknown rule", 
 
   assert.equal((await run(["rules", "test"])).code, 2);
   assert.equal((await run(["rules", "test", "--json"])).code, 2);
+  assert.equal((await run(["rules", "lint"])).code, 2, "lint moved to Ebb");
 });
