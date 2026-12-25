@@ -500,7 +500,7 @@ fixture, fails here.
 
 **Fix.** Correct the detector or the fixture directories; see [RULES.md](RULES.md) for the fixture contract.
 When the rule itself is wrong, fix it in [Ebb](https://github.com/velella-sh/ebb). New fixtures are scaffolded
-with `offing new-rule`.
+with `offing new-fixtures`.
 
 ### Workflow lint runs after merge (`Workflow lint`)
 

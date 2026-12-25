@@ -80,37 +80,6 @@ test("scan --json matches scan.v1.schema.json and rejects undeclared properties"
   });
 });
 
-test("check --json matches check.v1.schema.json and rejects undeclared properties", async () => {
-  const scanSchema = await loadSchema("scan.v1.schema.json");
-  const checkSchema = await loadSchema("check.v1.schema.json");
-  const validate = createValidator(checkSchema, [scanSchema]);
-
-  // Affected package check (exits 1)
-  const result = await runCli("check", "pkg:npm/request", "--json");
-  assert.equal(result.code, 1);
-  const parsed = JSON.parse(result.stdout);
-
-  assert.equal(validate(parsed), true, JSON.stringify(validate.errors));
-  assert.equal(parsed.schemaVersion, "offing.check.v1");
-  assert.equal(parsed.status, "affected");
-
-  // Top-level undeclared property rejected
-  assertAdditionalPropertiesRejected(validate, parsed);
-
-  // Nested finding undeclared property rejected
-  assertAdditionalPropertiesRejected(validate, parsed, (doc) => {
-    (doc.findings as Array<Record<string, unknown>>)[0]!.undeclaredFindingProperty = "disallowed";
-    return doc;
-  });
-
-  // Non-affected package check (exits 0)
-  const okResult = await runCli("check", "pkg:npm/express", "--json");
-  assert.equal(okResult.code, 0);
-  const okParsed = JSON.parse(okResult.stdout);
-  assert.equal(validate(okParsed), true, JSON.stringify(validate.errors));
-  assert.equal(okParsed.schemaVersion, "offing.check.v1");
-});
-
 test("explain --json matches finding.v1.schema.json and rejects undeclared properties", async () => {
   const findingSchema = await loadSchema("finding.v1.schema.json");
   const validate = createValidator(findingSchema);

@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: Escáner local de fin de vida y obsolescencia para tu repositorio.
-source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
+source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -65,7 +65,7 @@ Después, previsualiza la corrección sin escribir nada: `npx --yes @velella/off
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ver qué está terminando en este repositorio              | `npx @velella/offing scan .`                                                                                                                                                                                  |
 | Ver qué termina en los próximos doce meses               | `npx @velella/offing forecast .`                                                                                                                                                                              |
-| Comprobar una dependencia antes de añadirla              | `npx @velella/offing check pkg:npm/request@2.88.2`                                                                                                                                                            |
+| Comprobar una dependencia antes de añadirla              | `npx @velella/ebb check pkg:npm/request@2.88.2`                                                                                                                                                            |
 | Frenar el código obsoleto antes de hacer push            | `npx @velella/offing init --hooks --dry-run` muestra una vista previa del hook de Git                                                                                                                         |
 | Controlar cada pull request                              | la [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) de abajo                                                                                                                                         |
 | Mantener honesto a tu agente de programación             | `npx skills add velella-sh/offing` ([Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)) o el [servidor MCP local](https://velella.sh/offing/MCP/) (también [`llms.txt`](https://velella.sh/offing/llms.txt)) |

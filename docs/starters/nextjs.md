@@ -19,8 +19,8 @@ A copy-paste setup that checks the Node.js runtime, the Next.js version, and Git
 Use a supported Next.js major (Active LTS) and Node.js 22 or later before you turn the gate on. Check a candidate with:
 
 ```bash
-npx @velella/offing check pkg:npm/next@16.0.0
-npx @velella/offing check pkg:generic/nodejs@22.0.0
+npx @velella/ebb check pkg:npm/next@16.0.0
+npx @velella/ebb check pkg:generic/nodejs@22.0.0
 ```
 
 ## 1. Pull-request workflow
@@ -66,7 +66,7 @@ An empty baseline (as in the kit) fails CI on any high or critical finding. Add 
 So coding agents check before they add a package, Action, or runtime, copy the Cursor files from [`examples/starters/nextjs/.cursor/`](https://github.com/velella-sh/offing/tree/main/examples/starters/nextjs/.cursor):
 
 1. `.cursor/mcp.json` — local MCP server for `@velella/offing@0.1.1`
-2. `.cursor/rules/offing.mdc` — always-on rule that calls `check_dependency` first
+2. `.cursor/rules/offing.mdc` — always-on rule that runs `ebb check` first
 
 Restart Cursor and enable the `offing` server under Settings → MCP. Other hosts use the same instruction text under [`examples/agents/`](https://github.com/velella-sh/offing/tree/main/examples/agents); see [AGENT_SKILLS.md](../AGENT_SKILLS.md).
 

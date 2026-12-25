@@ -28,7 +28,7 @@ test("the site stack guide and sample exist and name Offing", async () => {
     assert.match(text, /Offing/i, label);
   }
 
-  assert.match(sample, /offing check/, "the sample tells agents to check before adding deps");
+  assert.match(sample, /ebb check/, "the sample tells agents to check before adding deps");
 });
 
 test("every offing subcommand in the sample appears in the CLI usage text", async () => {
@@ -36,8 +36,8 @@ test("every offing subcommand in the sample appears in the CLI usage text", asyn
   const help = renderHelp(commands);
 
   const subcommands = [...new Set(offingSubcommandsIn(sample))];
-  assert.ok(subcommands.length >= 2, "the sample should reference at least check and scan");
-  assert.deepEqual(subcommands.sort(), ["check", "scan"]);
+  assert.ok(subcommands.length >= 1, "the sample should reference at least scan");
+  assert.deepEqual(subcommands.sort(), ["scan"]);
 
   for (const subcommand of subcommands) {
     assert.ok(help.includes(`offing ${subcommand}`), `CLI HELP should document \`offing ${subcommand}\``);

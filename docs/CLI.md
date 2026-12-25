@@ -239,32 +239,6 @@ Plays a month-by-month time-lapse of how lifecycle findings age in a repository.
 
 On a terminal the frames play within six seconds. Off a terminal, under `CI`, or with `--no-animation`, the same content prints as static text. The SVG keeps the final frame under `prefers-reduced-motion` and avoids `<script>`, `<foreignObject>`, and external references so it survives GitHub's sanitizer. [Showcase](SHOWCASE.md) shows the play and [timelapse.tape](https://github.com/velella-sh/offing/blob/main/demos/timelapse.tape) records it.
 
-### `lookup`
-
-```bash
-offing lookup <product> [version] [--json]
-```
-
-Resolves a product and optional version against the bundled lifecycle rules and prints the support status, end-of-life date, and evidence. A name made of several words is allowed, as in `offing lookup node 18`. An unknown product exits `2` with suggestions.
-
-| Flag | What it does |
-| --- | --- |
-| `--json` | Print the structured lookup result. |
-
-### `recommend`
-
-```bash
-offing recommend <product|purl> [--min-days <n>] [--as-of <YYYY-MM-DD>] [--json]
-```
-
-Says which release line to write today, from the bundled lifecycle data only. Pass a product name as `lookup` accepts it (`node`, `python`, `postgres`) or a Package URL (`pkg:docker/library/node`, `pkg:githubactions/actions/checkout`). A release line qualifies when the data does not mark it ended and its end date is at least `--min-days` away (default `180`). The newest qualifying line is recommended; the others are listed as alternatives, and `avoid` lists lines that ended or end sooner, each with its date. The command never says "latest" and never uses the network, so the answer is limited to what the data covers. `status: "no-data"` means Offing has no data for the product, which is not a statement that any version is safe. Output is `offing.recommend.v1`; the same answer is the `recommend_version` MCP tool.
-
-| Flag | What it does |
-| --- | --- |
-| `--min-days <n>` | Days a line must stay supported. Default `180`. |
-| `--as-of <date>` | Answer for this date instead of today, so the result is repeatable. |
-| `--json` | Print the structured `offing.recommend.v1` document. |
-
 ### `upgrade`
 
 ```
@@ -390,21 +364,6 @@ Use `--json` for the versioned graph, `--format mermaid` for a flowchart, or
 references. [Container image lineage](LINEAGE.md)
 
 ## Supply-chain checks
-
-### `check`
-
-```bash
-offing check <purl> [--fail-on <severity|none>] [--json]
-```
-
-Checks one Package URL against the bundled lifecycle rules and prints the status, replacement, and evidence.
-
-| Flag | What it does |
-| --- | --- |
-| `--fail-on <severity\|none>` | Exit `1` when the package is affected at or above this severity. Default: the config's `failOn`, else `high`. |
-| `--json` | Print the structured check result. |
-
-An unused package is not reported as safe: `no-data` means Offing has no rule for it.
 
 ### `check-snippet`
 
@@ -575,10 +534,10 @@ offing new-detector <id> [--ecosystem <slug>]
 
 Creates a detector skeleton. It is for contributors: run it from a checkout after `npm run build`, or it exits `2`.
 
-### `new-rule`
+### `new-fixtures`
 
 ```bash
-offing new-rule <id> [--ecosystem <slug>]
+offing new-fixtures <id> [--ecosystem <slug>]
 ```
 
 Adds a rule and its match and clean fixtures to `registry/<ecosystem>.json`. It is for contributors and needs a checkout after `npm run build`.
@@ -586,11 +545,10 @@ Adds a rule and its match and clean fixtures to `registry/<ecosystem>.json`. It 
 ### `rules`
 
 ```bash
-offing rules lint [file...]
 offing rules test <id>
 ```
 
-`lint` checks lifecycle rules for problems before CI does; with no files it checks the whole registry. `test` runs one rule against `tests/fixtures/<id>/match` and `tests/fixtures/<id>/clean`. Both exit `1` when a rule has a problem or a fixture fails.
+`test` runs one rule against `tests/fixtures/<id>/match` and `tests/fixtures/<id>/clean`. It exits `1` when a fixture fails.
 
 ## Reading findings
 
@@ -711,7 +669,7 @@ Each failure also carries one stable reason code, written as `error.reason` in t
 | `invalid-config` | `usage` | The repository configuration file cannot be read or is invalid. |
 | `invalid-data-version` | `usage` | `--data-version` is not a data version. |
 | `unknown-command` | `usage` | The command name is not one Offing has. |
-| `scaffold-failed` | `usage` | `new-rule` or `new-detector` could not create its files: an invalid id, a taken name, an existing file, or no contributor checkout. |
+| `scaffold-failed` | `usage` | `new-fixtures` or `new-detector` could not create its files: an invalid id, a taken name, an existing file, or no contributor checkout. |
 | `finding-not-found` | `data` | A finding ID matches no finding in the scan. |
 | `finding-not-observed` | `data` | A finding ID was not observed earlier in this MCP session. |
 | `data-unavailable` | `data` | A pinned data version or bundle is not available or does not verify. |

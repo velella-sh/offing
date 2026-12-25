@@ -2,7 +2,7 @@
 # zsh completion for offing. Save it as _offing in a directory on $fpath, or: source <(offing completions zsh)
 _offing() {
   local -a commands
-  commands=('scan' 'baseline' 'forecast' 'forecast' 'countdown' 'plan' 'status-card' 'glance' 'lookup' 'drift' 'upgrade-check' 'inventory' 'badge' 'diff' 'drift' 'receipt' 'rollup' 'renovate-preset' 'dependabot-config' 'fix' 'check' 'check-snippet' 'guard' 'usage' 'mcp' 'data' 'watch' 'init' 'setup' 'new-detector' 'new-rule' 'rules' 'explain' 'context' 'doctor' 'report-issue' 'capabilities' 'completions' 'attest' 'autopilot' 'campaign-board' 'campaign' 'codemod' 'config' 'drivers' 'fleet' 'hook' 'lineage' 'lsp' 'migrate' 'org-dashboard' 'policy' 'prompt' 'proof' 'recommend' 'release-gate' 'rollback-readiness' 'timelapse' 'upgrade' 'verify' 'wrapped')
+  commands=('scan' 'baseline' 'forecast' 'forecast' 'countdown' 'plan' 'status-card' 'glance' 'drift' 'upgrade-check' 'inventory' 'badge' 'diff' 'drift' 'receipt' 'rollup' 'renovate-preset' 'dependabot-config' 'fix' 'check-snippet' 'guard' 'usage' 'mcp' 'data' 'watch' 'init' 'setup' 'new-detector' 'new-fixtures' 'rules' 'explain' 'context' 'doctor' 'report-issue' 'capabilities' 'completions' 'attest' 'autopilot' 'campaign-board' 'campaign' 'codemod' 'config' 'drivers' 'fleet' 'hook' 'lineage' 'lsp' 'migrate' 'org-dashboard' 'policy' 'prompt' 'proof' 'release-gate' 'rollback-readiness' 'timelapse' 'upgrade' 'verify' 'wrapped')
   if (( CURRENT == 2 )); then
     compadd -a commands -- --help --version
     return
@@ -32,7 +32,6 @@ _offing() {
         plan) _arguments '--json' '--wave' '--data-version' '*:path:_files' ;;
         status-card) _arguments '--name' '*:path:_files' ;;
         glance) _arguments '--as-of' '--json' '*:path:_files' ;;
-        lookup) _arguments '--json' '*:path:_files' ;;
         drift) _arguments '--json' '--check' '--runtime' '--align' '--inventory' '--redact' '*:path:_files' ;;
         upgrade-check) _arguments '--to' '--json' '--graph' '--format' '--theme' '*:path:_files' ;;
         inventory) _arguments '--format' '--json' '--fail-on' '--redact' '*:path:_files' ;;
@@ -44,7 +43,6 @@ _offing() {
         renovate-preset) _arguments '--data-version' '*:path:_files' ;;
         dependabot-config) _arguments '--data-version' '*:path:_files' ;;
         fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '--actions' '--pr' '--lockfile' '--runtime' '--kube-version' '*:path:_files' ;;
-        check) _arguments '--fail-on' '--json' '--format' '--data-version' '*:path:_files' ;;
         check-snippet) _arguments '--path' '--project-file' '--json' '*:path:_files' ;;
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;
         usage) _arguments '--file' '--json' '*:path:_files' ;;
@@ -52,7 +50,7 @@ _offing() {
         init) _arguments '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '*:path:_files' ;;
         setup) _arguments '--yes' '--dry-run' '*:path:_files' ;;
         new-detector) _arguments '--ecosystem' '*:path:_files' ;;
-        new-rule) _arguments '--ecosystem' '*:path:_files' ;;
+        new-fixtures) _arguments '--ecosystem' '*:path:_files' ;;
         rules) _arguments  '*:path:_files' ;;
         explain) _arguments '--json' '--data-version' '*:path:_files' ;;
         context) _arguments '--json' '--data-version' '*:path:_files' ;;
@@ -69,7 +67,6 @@ _offing() {
         migrate) _arguments '--agent' '--driver' '--from-refusals' '--replay' '--timeout-ms' '*:path:_files' ;;
         org-dashboard) _arguments '--out' '--previous' '*:path:_files' ;;
         prompt) _arguments '--format' '--symbol' '*:path:_files' ;;
-        recommend) _arguments '--min-days' '--as-of' '--json' '*:path:_files' ;;
         release-gate) _arguments '--sbom' '--attestation' '--subject' '--repo' '--signer-workflow' '--trusted-root' '--within-days' '--support-until' '--today' '--no-data' '--json' '--format' '*:path:_files' ;;
         rollback-readiness) _arguments '--candidate' '--within-days' '--support-until' '--today' '--no-data' '--json' '--format' '*:path:_files' ;;
         timelapse) _arguments '--from' '--to' '--svg' '--json' '--no-animation' '*:path:_files' ;;

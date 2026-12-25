@@ -163,13 +163,11 @@ test("no tool, resource, or prompt changes the repository tree", async () => {
       explain_deprecation: { finding_id: findingId, repository_path: root },
       create_migration_context: { finding_id: findingId, repository_path: root },
       verify_migration: { finding_id: findingId, repository_path: root },
-      check_dependency: { purl: "pkg:npm/request@2.88.2" },
       check_upgrade: { path: root, target: "php@8.4" },
       check_snippet: { path: "Dockerfile", content: "FROM node:16\n" },
       agent_guard: { schemaVersion: "offing.agent-guard.request.v1", purl: "pkg:npm/request@2.88.2" },
       forecast_repository: { repository_path: root, as_of: "2026-10-29" },
       plan_migrations: { repository_path: root },
-      recommend_version: { product: "node", as_of: "2026-01-01" },
     } satisfies Record<(typeof MCP_TOOL_NAMES)[number], Record<string, unknown>>;
     assert.deepEqual(Object.keys(calls).sort(), [...MCP_TOOL_NAMES].sort(), "every tool must be exercised here");
 

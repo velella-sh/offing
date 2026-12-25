@@ -35,7 +35,6 @@ const legacyOrder: readonly { name: string; flags?: readonly string[] }[] = [
   { name: "plan" },
   { name: "status-card" },
   { name: "glance" },
-  { name: "lookup" },
   { name: "drift" },
   { name: "upgrade-check" },
   { name: "inventory" },
@@ -47,7 +46,6 @@ const legacyOrder: readonly { name: string; flags?: readonly string[] }[] = [
   { name: "renovate-preset" },
   { name: "dependabot-config" },
   { name: "fix" },
-  { name: "check" },
   { name: "check-snippet" },
   { name: "guard" },
   { name: "usage" },
@@ -57,7 +55,7 @@ const legacyOrder: readonly { name: string; flags?: readonly string[] }[] = [
   { name: "init" },
   { name: "setup" },
   { name: "new-detector" },
-  { name: "new-rule" },
+  { name: "new-fixtures" },
   { name: "rules" },
   { name: "explain" },
   { name: "context" },
@@ -180,7 +178,7 @@ const fish = (): string => {
       (command) =>
         `complete -c offing -n '__fish_seen_subcommand_from ${command.name}' -a '${subcommandWords(command, false)}'`,
     ),
-    `complete -c offing -n '__fish_seen_subcommand_from scan check' -l fail-on -x -a '${severities}'`,
+    `complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-on -x -a '${severities}'`,
     `complete -c offing -n '__fish_seen_subcommand_from scan' -l format -x -a '${formats}'`,
     `complete -c offing -n '__fish_seen_subcommand_from forecast' -l format -x -a '${formats}'`,
     `complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -x -a '${confidences}'`,
@@ -189,7 +187,7 @@ const fish = (): string => {
       flags
         .filter(
           (flag) =>
-            !(flag === "--fail-on" && (name === "scan" || name === "check")) &&
+            !(flag === "--fail-on" && name === "scan") &&
             !(flag === "--format" && name === "scan") &&
             !(flag === "--min-confidence" && name === "forecast") &&
             !(flag === "--on-expired" && name === "scan"),

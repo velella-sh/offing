@@ -4,11 +4,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import type { DependencyCheck } from "../src/check-dependency.js";
 import type { Finding, ScanResult, Severity } from "../src/domain.js";
 import type { MigrationPacket } from "../src/migration-packet.js";
 import {
-  renderCheckText,
   renderFindingText,
   renderFirstRunSummary,
   renderHtml,
@@ -134,40 +132,6 @@ const long: ScanResult = {
   findings: [{ ...lean("long", "high", "a.ts"), summary: "<&>".repeat(1500), replacement: "x" }],
 };
 
-const check: DependencyCheck = {
-  schemaVersion: "offing.check.v1",
-  purl: "pkg:npm/request",
-  version: "2.88.2",
-  status: "affected",
-  severity: "high",
-  message: "request is deprecated.",
-  data,
-  findings: [
-    {
-      ruleId: "npm.request",
-      ecosystem: "npm",
-      event: "deprecated",
-      severity: "high",
-      title: "request",
-      summary: "Deprecated.",
-      replacement: "fetch",
-      deadline: "2026-12-31",
-      affectedVersions: "vers:npm/*",
-      sources: [source],
-    },
-    {
-      ruleId: "npm.request2",
-      ecosystem: "npm",
-      event: "deprecated",
-      severity: "low",
-      title: "request two",
-      summary: "Again.",
-      affectedVersions: "vers:npm/<3",
-      sources: [],
-    },
-  ],
-};
-
 const packet: MigrationPacket = {
   schemaVersion: "offing.context.v1",
   generatedAt: "2026-11-01T00:00:00.000Z",
@@ -208,15 +172,6 @@ const cases: Record<string, () => string> = {
       },
     }),
   "text-single.txt": () => renderText(single),
-  "check.txt": () => renderCheckText(check),
-  "check-bare.txt": () =>
-    renderCheckText({
-      schemaVersion: "offing.check.v1",
-      purl: "pkg:npm/x",
-      status: "no-data",
-      findings: [],
-      message: "None.",
-    }),
   "finding.txt": () => renderFindingText(full),
   "finding-bare.txt": () => renderFindingText(lean("b", "low", "a.ts")),
   "packet.txt": () => renderMigrationPacketText(packet),

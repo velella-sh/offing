@@ -13,19 +13,12 @@ const guardPath = resolve("integrations/claude-code/pre-install-guard.mts");
 const purls = (entries: Array<{ purl: string }>) => entries.map((entry) => entry.purl).sort();
 
 const affectedRequest = {
-  status: "affected",
+  decision: "block" as const,
+  reason: "request is deprecated (high; blocking threshold: info).",
   purl: "pkg:npm/request",
   version: "2.88.2",
-  findings: [
-    {
-      title: "request is deprecated",
-      severity: "high",
-      event: "deprecated",
-      summary: "No new changes are expected.",
-      replacement: "Native fetch or a maintained HTTP client",
-      sources: [{ url: "https://www.npmjs.com/package/request" }],
-    },
-  ],
+  replacement: "Native fetch or a maintained HTTP client",
+  source: "https://www.npmjs.com/package/request",
 };
 
 test("shell segments split on &&, ||, and ; outside quotes", () => {
@@ -80,7 +73,7 @@ test("an affected package produces a PreToolUse deny with reason and replacement
     (purl) =>
       purl.endsWith("/request")
         ? { check: affectedRequest }
-        : { check: { status: "no-data", purl: "pkg:npm/express", findings: [] } },
+        : { check: { decision: "warn" as const, reason: "No lifecycle data.", purl: "pkg:npm/express" } },
   );
   assert.ok(output);
   assert.equal(output.hookSpecificOutput.hookEventName, "PreToolUse");
@@ -96,7 +89,7 @@ test("an affected package produces a PreToolUse deny with reason and replacement
 test("safe installs, missing rules, check errors, and timeouts do not block", async () => {
   assert.equal(
     await guard.run({ tool_name: "Bash", tool_input: { command: "npm install express@4.18.0" } }, () => ({
-      check: { status: "no-data", purl: "pkg:npm/express", findings: [] },
+      check: { decision: "warn" as const, reason: "No lifecycle data.", purl: "pkg:npm/express" },
     })),
     undefined,
   );
@@ -108,7 +101,7 @@ test("safe installs, missing rules, check errors, and timeouts do not block", as
   );
   assert.equal(
     await guard.run({ tool_name: "Bash", tool_input: { command: "npm install request@2.88.2" } }, () => ({
-      error: "offing check timed out",
+      error: "offing guard timed out",
     })),
     undefined,
   );

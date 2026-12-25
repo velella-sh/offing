@@ -63,7 +63,7 @@ These come from the pinned public corpus in `benchmarks/public-repositories/`, s
 | The agent edits files outside the packet | The packet's affected-file set is the scope; a broader edit has no Offing evidence behind it | Revert the extra edits, or open a follow-up issue for them |
 | The agent bumps a version but the finding remains | The rule keys on the declaration, a range, or a runtime file the bump did not touch | Rescan, read the new location, repeat from step 2 |
 | Tests pass, finding gone, behavior changed | The packet lists behavioral constraints for a reason; tests may not cover them | Read the constraints against the diff before merging |
-| `no-data` from `check_dependency` for a replacement | Offing has no rule for it | Treat as unknown, not safe; pick the replacement the packet cites |
+| `no-data` from `ebb check` for a replacement | Ebb has no rule for it | Treat as unknown, not safe; pick the replacement the packet cites |
 | The agent runs a suggested command that fails or is destructive | Suggested commands depend on project setup | Review commands first; Offing only suggests them |
 | A finding keeps returning in CI | It was never fixed, or the baseline expired | Use `--baseline` only for findings you accept on purpose, with `--on-expired fail` so acceptance cannot rot |
 | The finding ID is stale | IDs come from a specific scan | Rescan and select the finding again |

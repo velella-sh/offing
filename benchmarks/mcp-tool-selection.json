@@ -152,42 +152,6 @@
       "reason": "Confirm a fix for a finding seen earlier."
     },
     {
-      "id": "dep-is-deprecated",
-      "prompt": "Is the request package deprecated?",
-      "tool": "check_dependency",
-      "reason": "One package, no repository."
-    },
-    {
-      "id": "dep-before-add",
-      "prompt": "Before I add lodash 4.17.21, check whether it is still maintained.",
-      "tool": "check_dependency",
-      "reason": "One package before it is added."
-    },
-    {
-      "id": "dep-action",
-      "prompt": "Can I safely depend on actions/upload-artifact@v3?",
-      "tool": "check_dependency",
-      "reason": "One GitHub Action."
-    },
-    {
-      "id": "dep-purl",
-      "prompt": "Is pkg:npm/moment@2.29.4 affected by any lifecycle rule?",
-      "tool": "check_dependency",
-      "reason": "One Package URL."
-    },
-    {
-      "id": "dep-old-version",
-      "prompt": "We want to pull in an old version of moment. What's its status?",
-      "tool": "check_dependency",
-      "reason": "The status of one package version."
-    },
-    {
-      "id": "dep-pypi",
-      "prompt": "Check one dependency for me: celery 5.0.0 on PyPI.",
-      "tool": "check_dependency",
-      "reason": "One dependency."
-    },
-    {
       "id": "upgrade-php",
       "prompt": "Can this project move to PHP 8.4? Tell me what blocks it.",
       "tool": "check_upgrade",
@@ -306,36 +270,6 @@
       "prompt": "Coordinate the migration: give me one item per finding, the paths it touches, and its wave.",
       "tool": "plan_migrations",
       "reason": "One item per finding, in waves."
-    },
-    {
-      "id": "recommend-node",
-      "prompt": "Which Node.js version should I pin in the Dockerfile today?",
-      "tool": "recommend_version",
-      "reason": "A line to write."
-    },
-    {
-      "id": "recommend-python",
-      "prompt": "What version of Python do you recommend for a new service?",
-      "tool": "recommend_version",
-      "reason": "A line to write."
-    },
-    {
-      "id": "recommend-postgres",
-      "prompt": "I'm writing a CI workflow. Which PostgreSQL major is still supported?",
-      "tool": "recommend_version",
-      "reason": "A supported line to write."
-    },
-    {
-      "id": "recommend-engines",
-      "prompt": "Pick a Node release line for package.json engines that stays supported for at least a year.",
-      "tool": "recommend_version",
-      "reason": "A line that stays supported."
-    },
-    {
-      "id": "recommend-ruby",
-      "prompt": "Instead of guessing from memory, which Ruby version should we write into the Gemfile?",
-      "tool": "recommend_version",
-      "reason": "A line to write."
     },
     {
       "id": "agent-guard-dependency",

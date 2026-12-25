@@ -10,7 +10,7 @@ export function registerListDeprecations(server: McpServer, tools: OffingAgentTo
     name: "list_deprecations",
     title: "List deprecations",
     description:
-      "Call when you need an overview of a repository's lifecycle findings before planning a change: one entry per finding with its id, rule, severity, and location. Runs a fresh local scan with no network. Returns offing.deprecations.v1. Pass an id to explain_deprecation for the full evidence. Deprecated: prefer Ebb; kept one release.",
+      "Call when you need an overview of a repository's lifecycle findings before planning a change: one entry per finding with its id, rule, severity, and location. Runs a fresh local scan with no network. Returns offing.deprecations.v1. Pass an id to explain_deprecation for the full evidence.",
     inputSchema: z.object(repositoryInput),
     async handler(context, { repository_path }) {
       try {

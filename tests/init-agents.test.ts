@@ -34,7 +34,7 @@ test("the section carries the same instructions as the hand-configured examples"
   assert.equal(example, `# Offing dependency check\n\n${DEPENDENCY_CHECK_INSTRUCTIONS}`);
   assert.ok(AGENT_SECTION.startsWith(SECTION_BEGIN) && AGENT_SECTION.endsWith(SECTION_END));
   assert.match(AGENT_SECTION, /## Offing dependency check/);
-  assert.match(AGENT_SECTION, /check_dependency/);
+  assert.match(AGENT_SECTION, /npx @velella\/ebb check/);
 });
 
 test("a new or empty file gets just the section", () => {

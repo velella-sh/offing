@@ -38,13 +38,6 @@ export const HELP: Entries = {
     "verifica uma prova de migração com as evidências locais do Git e dos logs",
     "گواه مهاجرت را با شواهد محلی Git و گزارش‌ها بررسی می‌کند",
   ],
-  "which release line to write today (default 180 days of support)": [
-    "现在应写哪个发布线（默认要求 180 天支持期）",
-    "今書くべきリリースライン（既定はサポート 180 日）",
-    "qué línea de versiones escribir hoy (por defecto, 180 días de soporte)",
-    "qual linha de versões escrever hoje (padrão: 180 dias de suporte)",
-    "امروز کدام خط انتشار را بنویسید (پیش‌فرض 180 روز پشتیبانی)",
-  ],
   "print README markup for the published badge": [
     "打印已发布徽章的 README 标记",
     "公開済みバッジの README 用マークアップを出力する",
@@ -339,13 +332,6 @@ export const HELP: Entries = {
     "rastreia imagens base de contêineres",
     "imageهای پایهٔ کانتینر را ردیابی می‌کند",
   ],
-  "support status, end-of-life date, and evidence for a product": [
-    "某产品的支持状态、生命周期终止日期及依据",
-    "製品のサポート状況、サポート終了日、根拠",
-    "estado de soporte, fecha de fin de vida y evidencia de un producto",
-    "situação de suporte, data de fim de vida e evidência de um produto",
-    "وضعیت پشتیبانی، تاریخ پایان عمر و شواهد یک محصول",
-  ],
   "create match/clean fixtures for a rule Ebb defines": [
     "为 Ebb 定义的规则创建 match/clean 测试样例",
     "Ebb が定義するルール用の match/clean フィクスチャを作成する",
@@ -394,13 +380,6 @@ export const HELP: Entries = {
     "combina informes de escaneo guardados por producto y propietario; solo lee archivos",
     "combina relatórios de varredura salvos por produto e proprietário; apenas lê arquivos",
     "گزارش‌های ذخیره‌شدهٔ اسکن را بر پایهٔ محصول و مالک ادغام می‌کند؛ فقط فایل می‌خواند",
-  ],
-  "check lifecycle rules for problems before CI does; exits 1 on any problem": [
-    "在 CI 之前检查生命周期规则的问题；发现任何问题时以 1 退出",
-    "CI より先にライフサイクルルールの問題を検査する。問題があれば終了コード 1",
-    "busca problemas en las reglas de ciclo de vida antes que CI; sale con 1 ante cualquier problema",
-    "verifica problemas nas regras de ciclo de vida antes do CI; sai com 1 em qualquer problema",
-    "قواعد چرخهٔ عمر را پیش از CI بررسی می‌کند؛ با هر مشکلی با کد 1 خارج می‌شود",
   ],
   "run a rule against tests/fixtures/<id>/match and clean; exits 1 on a failed fixture": [
     "对 tests/fixtures/<id>/match 和 clean 运行规则；样例失败时以 1 退出",

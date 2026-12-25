@@ -28,8 +28,8 @@ Evidence: https://www.npmjs.com/package/request
 
 - **Trust the hook first.** Codex does not run plugin hooks until you review them: enabling the plugin does not trust its hooks. Run `/hooks` in Codex and trust the Offing hook. Trust is tied to the hook's contents, so a plugin update asks again.
 - **It never blocks or edits files.** It warns and cites sources; you and Codex decide what to do. If the check cannot run, the hook says so instead of staying silent, and the patch is unaffected.
-- **It is local.** It runs `offing check` from the same pinned release as the MCP server; no repository content leaves your machine. A package with no rule produces no output, which is absence of evidence, not a safety claim.
-- **If hooks are off** (`[features] hooks = false`) or you do not trust the hook, the Skill still tells Codex to call the `check_dependency` tool before adding a dependency.
+- **It is local.** It runs `offing guard --protocol` from the same pinned release as the MCP server; no repository content leaves your machine. A package with no rule produces no output, which is absence of evidence, not a safety claim.
+- **If hooks are off** (`[features] hooks = false`) or you do not trust the hook, the Skill still tells Codex to run `npx @velella/ebb check` before adding a dependency.
 
 The script is generated from `integrations/dependency-guard/guard.ts`, shared with the Claude plugin. Set `OFFING_CHECK_COMMAND` to use another Offing command, for example a local build.
 

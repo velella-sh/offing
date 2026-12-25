@@ -1,5 +1,0 @@
-Offing check
-pkg:npm/x
-Status: no-data
-
-None.

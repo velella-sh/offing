@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: 面向代码仓库的本地优先生命周期终止（EOL）与弃用扫描器。
-source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
+source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -65,7 +65,7 @@ Source: https://www.npmjs.com/package/request
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 查看本仓库中有什么即将到期           | `npx @velella/offing scan .`                                                                                                                                                                          |
 | 查看未来十二个月内有什么到期         | `npx @velella/offing forecast .`                                                                                                                                                                      |
-| 在添加某个依赖之前先检查它           | `npx @velella/offing check pkg:npm/request@2.88.2`                                                                                                                                                    |
+| 在添加某个依赖之前先检查它           | `npx @velella/ebb check pkg:npm/request@2.88.2`                                                                                                                                                    |
 | 在推送之前拦住已弃用的代码           | `npx @velella/offing init --hooks --dry-run` 预览 Git 钩子                                                                                                                                            |
 | 为每个拉取请求设置门禁               | 下面的 [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/)                                                                                                                                      |
 | 让你的编程智能体保持可靠             | `npx skills add velella-sh/offing`（[Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)）或[本地 MCP 服务器](https://velella.sh/offing/MCP/)（另有 [`llms.txt`](https://velella.sh/offing/llms.txt)） |

@@ -21,7 +21,6 @@ export { renderSarif } from "./reporters/sarif.js";
 export { REPORTER_API_VERSION, describeData } from "./reporters/shared.js";
 export {
   deriveScanCoverage,
-  renderCheckText,
   renderEmptyScanHelp,
   renderFindingText,
   renderFirstRunSummary,

@@ -245,7 +245,6 @@ globalThis.fetch = function (input, ...rest) { record("fetch " + input); return 
     ["scan", project, "--json"],
     ["scan", project, "--format", "sarif"],
     ["scan", project, "--format", "rdjson"],
-    ["check", "pkg:npm/request@2.88.2"],
     ["explain", findingId, project],
     ["context", findingId, project],
     ["baseline", project, "--output", join(logDirectory, "baseline.json")],

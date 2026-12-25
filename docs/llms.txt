@@ -2,15 +2,15 @@
 
 > Offing is local-first deprecation intelligence for software repositories. It finds end-of-life and deprecated runtimes, packages, and GitHub Actions at exact file locations, backs every claim with an authoritative source, and produces migration context for humans and coding agents. It runs on your machine through a CLI, a local MCP server, a GitHub Action, and Agent Skills; scans never use the network and need no account.
 
-Before adding a dependency, check it: call the `check_dependency` MCP tool or run `npx @velella/offing check <purl>`. A `no-data` answer means Offing has no rule for the package, not that it is safe. The full text of every page below is in [llms-full.txt](https://velella.sh/offing/llms-full.txt).
+Before adding a dependency, check it: run `npx @velella/ebb check <purl>`. A `no-data` answer means Ebb has no rule for the package, not that it is safe. The full text of every page below is in [llms-full.txt](https://velella.sh/offing/llms-full.txt).
 
-Three commands cover most agent use: `npx @velella/offing check pkg:npm/left-pad@1.0.0` before adding a dependency, which prints a status (`affected` or `no-data`) with its source; `npx @velella/offing scan` in a repository, which prints each lifecycle risk with its file, line, and source; and `npx --yes @velella/offing mcp`, which starts the local MCP server over stdio for an agent host.
+Three commands cover most agent use: `npx @velella/ebb check pkg:npm/left-pad@1.0.0` before adding a dependency, which prints a status (`affected` or `no-data`) with its source; `npx @velella/offing scan` in a repository, which prints each lifecycle risk with its file, line, and source; and `npx --yes @velella/offing mcp`, which starts the local MCP server over stdio for an agent host.
 
 ## Use Offing
 
 - [Quickstart](https://velella.sh/offing/QUICKSTART/): five copy-paste steps from the first local scan to a baseline gate in CI.
 - [90-second demo](https://velella.sh/offing/DEMO/): scan, explain, build migration context, and verify on a small repository.
-- [Local MCP server](https://velella.sh/offing/MCP/): the tools, resources, prompt, and output schemas an agent can use, including `check_dependency`.
+- [Local MCP server](https://velella.sh/offing/MCP/): the tools, resources, prompt, and output schemas an agent can use.
 - [Runtime drift](https://velella.sh/offing/DRIFT/): `offing drift` reports every runtime version a repository states, whether those versions agree, and the patch that aligns them.
 - [Inventory](https://velella.sh/offing/INVENTORY/): `offing inventory` reads the JSON or text exports that cloud and cluster tools already produce and reports end-of-life runtimes, engines, cluster versions, images, and operating systems, each with the exact pointer the claim rests on; it never calls a cloud API.
 - [MCP discovery](https://velella.sh/offing/.well-known/mcp.json): stdio server metadata, npm package, and tool list for agents that probe `/.well-known/mcp.json`.

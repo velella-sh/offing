@@ -8,7 +8,6 @@ complete -c offing -n __fish_use_subcommand -a countdown
 complete -c offing -n __fish_use_subcommand -a plan
 complete -c offing -n __fish_use_subcommand -a status-card
 complete -c offing -n __fish_use_subcommand -a glance
-complete -c offing -n __fish_use_subcommand -a lookup
 complete -c offing -n __fish_use_subcommand -a drift
 complete -c offing -n __fish_use_subcommand -a upgrade-check
 complete -c offing -n __fish_use_subcommand -a inventory
@@ -20,7 +19,6 @@ complete -c offing -n __fish_use_subcommand -a rollup
 complete -c offing -n __fish_use_subcommand -a renovate-preset
 complete -c offing -n __fish_use_subcommand -a dependabot-config
 complete -c offing -n __fish_use_subcommand -a fix
-complete -c offing -n __fish_use_subcommand -a check
 complete -c offing -n __fish_use_subcommand -a check-snippet
 complete -c offing -n __fish_use_subcommand -a guard
 complete -c offing -n __fish_use_subcommand -a usage
@@ -30,7 +28,7 @@ complete -c offing -n __fish_use_subcommand -a watch
 complete -c offing -n __fish_use_subcommand -a init
 complete -c offing -n __fish_use_subcommand -a setup
 complete -c offing -n __fish_use_subcommand -a new-detector
-complete -c offing -n __fish_use_subcommand -a new-rule
+complete -c offing -n __fish_use_subcommand -a new-fixtures
 complete -c offing -n __fish_use_subcommand -a rules
 complete -c offing -n __fish_use_subcommand -a explain
 complete -c offing -n __fish_use_subcommand -a context
@@ -54,7 +52,6 @@ complete -c offing -n __fish_use_subcommand -a org-dashboard
 complete -c offing -n __fish_use_subcommand -a policy
 complete -c offing -n __fish_use_subcommand -a prompt
 complete -c offing -n __fish_use_subcommand -a proof
-complete -c offing -n __fish_use_subcommand -a recommend
 complete -c offing -n __fish_use_subcommand -a release-gate
 complete -c offing -n __fish_use_subcommand -a rollback-readiness
 complete -c offing -n __fish_use_subcommand -a timelapse
@@ -72,7 +69,7 @@ complete -c offing -n '__fish_seen_subcommand_from config' -a 'validate'
 complete -c offing -n '__fish_seen_subcommand_from drivers' -a 'list test'
 complete -c offing -n '__fish_seen_subcommand_from policy' -a 'validate explain pull'
 complete -c offing -n '__fish_seen_subcommand_from proof' -a 'verify'
-complete -c offing -n '__fish_seen_subcommand_from scan check' -l fail-on -x -a 'info low medium high critical none'
+complete -c offing -n '__fish_seen_subcommand_from scan' -l fail-on -x -a 'info low medium high critical none'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l format -x -a 'text json sarif rdjson compact html mermaid'
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l format -x -a 'text json sarif rdjson compact html mermaid'
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -x -a 'low medium high'
@@ -145,7 +142,6 @@ complete -c offing -n '__fish_seen_subcommand_from plan' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from status-card' -l name
 complete -c offing -n '__fish_seen_subcommand_from glance' -l as-of
 complete -c offing -n '__fish_seen_subcommand_from glance' -l json
-complete -c offing -n '__fish_seen_subcommand_from lookup' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l check
 complete -c offing -n '__fish_seen_subcommand_from drift' -l runtime
@@ -192,9 +188,6 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
 complete -c offing -n '__fish_seen_subcommand_from fix' -l lockfile
 complete -c offing -n '__fish_seen_subcommand_from fix' -l runtime
 complete -c offing -n '__fish_seen_subcommand_from fix' -l kube-version
-complete -c offing -n '__fish_seen_subcommand_from check' -l json
-complete -c offing -n '__fish_seen_subcommand_from check' -l format
-complete -c offing -n '__fish_seen_subcommand_from check' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l path
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l project-file
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l json
@@ -224,7 +217,7 @@ complete -c offing -n '__fish_seen_subcommand_from init' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from setup' -l yes
 complete -c offing -n '__fish_seen_subcommand_from setup' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from new-detector' -l ecosystem
-complete -c offing -n '__fish_seen_subcommand_from new-rule' -l ecosystem
+complete -c offing -n '__fish_seen_subcommand_from new-fixtures' -l ecosystem
 complete -c offing -n '__fish_seen_subcommand_from explain' -l json
 complete -c offing -n '__fish_seen_subcommand_from explain' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from context' -l json
@@ -301,9 +294,6 @@ complete -c offing -n '__fish_seen_subcommand_from policy' -l today
 complete -c offing -n '__fish_seen_subcommand_from prompt' -l format
 complete -c offing -n '__fish_seen_subcommand_from prompt' -l symbol
 complete -c offing -n '__fish_seen_subcommand_from proof' -l repo
-complete -c offing -n '__fish_seen_subcommand_from recommend' -l min-days
-complete -c offing -n '__fish_seen_subcommand_from recommend' -l as-of
-complete -c offing -n '__fish_seen_subcommand_from recommend' -l json
 complete -c offing -n '__fish_seen_subcommand_from release-gate' -l sbom
 complete -c offing -n '__fish_seen_subcommand_from release-gate' -l attestation
 complete -c offing -n '__fish_seen_subcommand_from release-gate' -l subject

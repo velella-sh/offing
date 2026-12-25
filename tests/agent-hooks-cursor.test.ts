@@ -253,7 +253,7 @@ test("the init command merges hooks and prints added and updated rule results", 
   assert.equal(updated.status, 0, updated.stderr);
   assert.match(updated.stdout, /Updated \.cursor\/hooks\.json/);
   assert.match(updated.stdout, /Updated the Offing section in \.cursor\/rules\/offing\.mdc/);
-  assert.match(await readFile(join(updateRoot, CURSOR_RULES_FILE), "utf8"), /check_dependency/);
+  assert.match(await readFile(join(updateRoot, CURSOR_RULES_FILE), "utf8"), /npx @velella\/ebb check/);
 });
 
 test("end to end: writing FROM node:16 audits on stderr with exit 0 (Cursor cannot feed the agent)", async () => {

@@ -101,7 +101,7 @@ test("a link to a missing page stops the build with a clear message, and a chang
 });
 
 test("the index tells agents what matters most, and states the limit that matters most", () => {
-  assert.match(index, /check_dependency/);
-  assert.match(index, /`no-data` answer means Offing has no rule for the package, not that it is safe/);
+  assert.match(index, /npx @velella\/ebb check/);
+  assert.match(index, /`no-data` answer means Ebb has no rule for the package, not that it is safe/);
   assert.match(index, /scans never use the network/);
 });

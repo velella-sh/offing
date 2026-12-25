@@ -90,7 +90,7 @@ test("scan --format junit writes the report and other commands reject the format
     const { stdout } = await runCli(["scan", root, "--format", "junit"]);
     assert.ok(stdout.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
     assert.ok(stdout.includes("<testsuites "));
-    const check = await runCli(["check", "pkg:npm/request", "--format", "junit"]);
+    const check = await runCli(["check-snippet", "--path", "Dockerfile", "--format", "junit"]);
     assert.equal(check.code, 2);
     const explain = await runCli(["explain", "x", root, "--format", "junit"]);
     assert.equal(explain.code, 2);

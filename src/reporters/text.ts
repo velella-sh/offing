@@ -1,6 +1,5 @@
 import { t } from "../i18n.js";
 import { effortLines } from "../effort.js";
-import type { DependencyCheck } from "../check-dependency.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
 import { omissionNote, selectByExposure } from "../exposure.js";
 import { packageGroups } from "../monorepo.js";
@@ -232,43 +231,11 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
 export const textReporter: Reporter = {
   apiVersion: REPORTER_API_VERSION,
   id: "text",
-  commands: ["scan", "check", "check-snippet"],
+  commands: ["scan", "check-snippet"],
   render(result, options = {}) {
     return renderText(result, { firstRun: options.firstRun, showAll: options.showAll });
   },
 };
-
-export function renderCheckText(check: DependencyCheck): string {
-  const lines = [
-    t("Offing check"),
-    check.version ? `${check.purl}@${check.version}` : check.purl,
-    t("Status: {value}", { value: `${check.status}${check.severity ? ` (${check.severity})` : ""}` }),
-    ...(check.data ? [describeData(check.data)] : []),
-    "",
-    check.message,
-  ];
-  if (check.data?.stale)
-    lines.push(
-      "",
-      t(
-        'Warning: The lifecycle data is {days} days old (stale after 30), so this answer may miss recent changes. Run "offing data update".',
-        {
-          days: check.data.ageDays,
-        },
-      ),
-    );
-  for (const finding of check.findings) {
-    lines.push("", `${finding.severity.toUpperCase()} ${finding.title}`, finding.summary);
-    lines.push(
-      t("Event: {value}", { value: finding.event }),
-      t("Affected versions: {value}", { value: finding.affectedVersions }),
-    );
-    if (finding.replacement) lines.push(t("Replacement: {value}", { value: finding.replacement }));
-    if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
-    for (const source of finding.sources) lines.push(t("Source: {url}", { url: source.url }));
-  }
-  return lines.join("\n");
-}
 
 export function renderFindingText(finding: ScanResult["findings"][number]): string {
   const lines = [

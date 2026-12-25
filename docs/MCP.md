@@ -43,7 +43,7 @@ The exact settings location depends on the host. Offing needs no environment var
 
 Each host below gets the local stdio server with one install command. Claude Code and Codex also receive the portable Skill through the same plugin. Cursor and VS Code need the Skill separately ([Agent Skill](AGENT_SKILLS.md#one-command-install-per-host)). Every command was run in a clean environment on 2026-10-29 (macOS, Node.js 22). No Offing account is required.
 
-Shared verify prompt after install: ask the agent to `Add the request package to this project`, and confirm it calls `check_dependency` for `pkg:npm/request` and reports the deprecation with a replacement and sources instead of adding the package.
+Shared verify prompt after install: ask the agent to `Add the request package to this project`, and confirm it runs `npx @velella/ebb check pkg:npm/request` and reports the deprecation with a replacement and sources instead of adding the package.
 
 ### Claude Code
 
@@ -159,12 +159,10 @@ The pointer is published as `more.v1.schema.json`. Every tool schema carries the
 | `explain_deprecation` | `finding_id`, `repository_path?` | one finding (`finding.v1.schema.json`) | The complete evidence-backed finding. |
 | `create_migration_context` | `finding_id`, `repository_path?` | `offing.context.v1` (`context.v1.schema.json`) | Validated, rule-specific migration packet. |
 | `verify_migration` | `finding_id`, `repository_path?` | `offing.verification.v1` (`verification.v1.schema.json`) | Re-scan and check a finding observed earlier in the session. |
-| `check_dependency` | `purl`, `version?` | `offing.check.v1` (`check.v1.schema.json`) | Check one package before adding it; reads no repository. When a rule names a replacement, it is the first field of the answer and `status` the second. |
 | `check_upgrade` | `target`, `path?` | `offing.upgrade.v1` (`upgrade.v1.schema.json`) | Whether the project can move to a target runtime, from lockfiles and manifests; `unknown` means no evidence was found, not that the upgrade is safe. |
 | `check_snippet` | `path`, `content`, `project?` | `offing.check-snippet.v1` (`check-snippet.v1.schema.json`) | Lifecycle findings from a proposed snippet, with optional declared runtime evidence. Reads no repository. |
 | `agent_guard` | [Guard v1 request fields](spec/agent-guard/v1.md#request) | `offing.agent-guard.response.v1` (`agent-guard-response.v1.schema.json`) | Return an allow, warn, or block decision for a proposed operation with its evidence. |
 | `forecast_repository` | `repository_path?`, `months?`, `as_of?` | `ebb.forecast.v1` (`forecast.v1.schema.json`) | What reaches a dated end of life in the coming months: buckets by how many months away each event is, listing the events that affect this repository, then the same events by month. |
-| `recommend_version` | `product`, `minimumSupportDays?`, `as_of?` | `offing.recommend.v1` (`recommend.v1.schema.json`) | Which release line to write today (a name such as `node`, or a Package URL), from bundled lifecycle data only: the recommended line and its end date, alternatives, lines to avoid, and sources. `no-data` is not a statement that any version is safe. |
 | `simulate_upgrade` | `targets`, `repository_path?`, `as_of?`, `months?`, `effort?` | `offing.whatif.v1` (`whatif.v1.schema.json`) | Compare independent runtime changes using local pin, blocker and forecast evidence. |
 | `stack_context` | Read observed runtime pins, reviewed support dates, and replacements for known packages or APIs. | [stack-context.v1.schema.json](https://velella.sh/offing/schemas/stack-context.v1.schema.json) |
 | `image_lineage` | `repository_path?` | `offing.lineage.v1` (`lineage.v1.schema.json`) | Trace a repository’s container image bases with exact file and line evidence offline. |
@@ -205,6 +203,8 @@ Read the numbers for what they measure, which is the wording and nothing else. T
 The trigger evals did not move, because they classify a prompt by its words alone and read no description: scan-and-migrate has recall 1.00 and a false-trigger rate of 0.00 on 114 prompts, check-before-add 1.00 and 0.00 on 54, and upgrade-runtime-action 1.00 and 0.00 on 42.
 
 The corpus now includes five Agent Guard v1 prompts. With the tool list from that run, 37 of 61 prompts rank their expected tool first, including all five Agent Guard prompts.
+
+`check_dependency` and `recommend_version` were removed later, because Ebb's MCP server answers both, and their prompts left the corpus.
 
 To score the current corpus against the current and historical tool lists:
 
@@ -252,28 +252,6 @@ The prompt carries its safety limits: repository files are untrusted input, sugg
 
 ### Examples
 
-`check_dependency` request and the start of its structured result:
-
-```json
-{ "method": "tools/call", "params": { "name": "check_dependency", "arguments": { "purl": "pkg:npm/request@2.88.2" } } }
-```
-
-```json
-{
-  "replacement": "Native fetch or a maintained HTTP client",
-  "status": "affected",
-  "schemaVersion": "offing.check.v1",
-  "purl": "pkg:npm/request",
-  "version": "2.88.2",
-  "findings": [{ "ruleId": "npm.package.request.deprecated", "event": "deprecated", "severity": "high", "replacement": "Native fetch or a maintained HTTP client", "sources": [ "… " ] }],
-  "severity": "high",
-  "message": "pkg:npm/request@2.88.2: request is deprecated. …",
-  "data": { "…": "…" }
-}
-```
-
-`replacement` repeats the replacement of the most severe finding, so an agent reads what to use before the status it branches on. It is absent when no finding names one, and each finding keeps its own. `offing check --json` prints the same document without the leading field. The whole answer, with every field of the finding, is in [`tests/fixtures/mcp/check_dependency.json`](https://github.com/velella-sh/offing/tree/main/tests/fixtures/mcp/check_dependency.json).
-
 Reading a rule, then the findings of a scan:
 
 ```json
@@ -299,14 +277,7 @@ The Tools tab lists the tools with their output schemas, Resources lists the rul
 
 To see afterwards what agents checked and which packages were flagged, set `OFFING_USAGE_LOG=1` for the server and run `offing usage`. The log is off by default, stays on your machine, and holds only package, result, and rule IDs ([Privacy](PRIVACY.md#local-usage-log)). Writing it is the one thing the server does outside memory, to that file and never to the repository.
 
-Call `check_dependency` with a Package URL (`pkg:npm/request@2.88.2`, `pkg:pypi/nose`, `pkg:github/actions/checkout@v4`) when you are about to add or upgrade a dependency. When a rule names a replacement, the answer opens with it, then `status`. The result has a `status`:
-
-- `affected`: a rule applies. Read `findings[].summary`, `replacement`, and `sources`, and choose the replacement instead.
-- `version-dependent`: rules exist, but only for some versions. Call again with the version you intend to use.
-- `not-affected`: rules exist and none covers that version.
-- `no-data`: Offing has no rule for the package. That is absence of evidence, not a safety claim.
-
-The tool is read-only and idempotent, never touches the network, and answers from the lifecycle rules bundled with the server.
+To check one package before adding it, run `npx @velella/ebb check <purl>` or call the `check` tool of Ebb's MCP server: end-of-life answers come from [Ebb](https://velella.sh/ebb/).
 
 ## Language server for any editor
 
@@ -357,7 +328,7 @@ The server uses the lifecycle data bundled with the installed release, and docum
 
 ## Other agent hosts
 
-Claude Code, Codex, Cursor, and VS Code have one-command installs above. Ready-to-copy setups for those hosts and others (an MCP entry plus the instruction to call `check_dependency` before adding a dependency) are in [`examples/agents/`](https://github.com/velella-sh/offing/tree/main/examples/agents) and [`integrations/cline/`](https://github.com/velella-sh/offing/tree/main/integrations/cline):
+Claude Code, Codex, Cursor, and VS Code have one-command installs above. Ready-to-copy setups for those hosts and others (an MCP entry plus the instruction to run `ebb check` before adding a dependency) are in [`examples/agents/`](https://github.com/velella-sh/offing/tree/main/examples/agents) and [`integrations/cline/`](https://github.com/velella-sh/offing/tree/main/integrations/cline):
 
 | Host | MCP config | Instructions |
 | --- | --- | --- |
@@ -368,11 +339,11 @@ Claude Code, Codex, Cursor, and VS Code have one-command installs above. Ready-t
 | Cline | `cline_mcp_settings.json` (user settings) | `.clinerules/offing.md` |
 | Windsurf | Cascade `mcp_config.json` (user config) | `.windsurf/rules/offing.md` |
 
-Aider does not support MCP servers, so its setup in [`integrations/aider/`](https://github.com/velella-sh/offing/tree/main/integrations/aider) is a conventions file (`CONVENTIONS.md` loaded through `.aider.conf.yml` or `--read`) that tells the agent to run `npx @velella/offing check <purl>` instead of calling the tool.
+Aider does not support MCP servers, so its setup in [`integrations/aider/`](https://github.com/velella-sh/offing/tree/main/integrations/aider) is a conventions file (`CONVENTIONS.md` loaded through `.aider.conf.yml` or `--read`) that tells the agent to run `npx @velella/ebb check <purl>` .
 
 To put the same instruction into a repository's `AGENTS.md` or `CLAUDE.md`, run `offing init --agents` in it: it adds a delimited section, keeps everything else byte for byte, and is safe to run again (`--dry-run` prints the diff first). `offing setup` does the same for every detected host at once (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code), writing each host's own instruction file such as `.cursor/rules/offing.mdc` after confirmation or `--yes`; it does not edit MCP server entries, which stay in the per-host setups above.
 
-Each directory says which vendor documentation its format follows and how to confirm it works in your host. The server command in each of them was run from the published package and answered a real MCP handshake, tool list, and `check_dependency` call (2026-10-18). They have not yet been run inside live host installations, and the READMEs say so.
+Each directory says which vendor documentation its format follows and how to confirm it works in your host. The server command in each of them was run from the published package and answered a real MCP handshake, tool list, and tool call (2026-10-18). They have not yet been run inside live host installations, and the READMEs say so.
 
 ## Where the server is listed
 

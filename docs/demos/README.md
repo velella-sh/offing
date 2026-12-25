@@ -85,7 +85,7 @@ The build turns the timed caption cues in the tapes into SRT files. The hosted r
 [Codex replay](https://github.com/velella-sh/offing/blob/main/demos/SCRIPT.md)
 uses a digest-pinned Docker renderer and preserves the recorded prompt, refusal,
 and fallback. The published 0.1.1 CLI predates the Codex write hook, so the
-released-package replay validates the finding with `offing check` and uses
+released-package replay validates the finding with `ebb check` and uses
 the original recording for the refusal text. Rebuild just that MP4 with
 `OFFING_VERSION=0.1.1 bash demos/build.sh --record guard-agent`.
 

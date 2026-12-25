@@ -22,18 +22,12 @@ Work in this order when you change dependencies or site content.
 Check the dependency with Offing **before** you edit `Gemfile`, `package.json`, or workflow `uses:` pins.
 
 ```bash
-npx @velella/offing check pkg:rubygems/jekyll@4.3.4
-npx @velella/offing check pkg:npm/typescript@5.4.5
-npx @velella/offing check pkg:github/actions/checkout@v4
+npx @velella/ebb check pkg:rubygems/jekyll@4.3.4
+npx @velella/ebb check pkg:npm/typescript@5.4.5
+npx @velella/ebb check pkg:github/actions/checkout@v4
 ```
 
-Or, if the CLI is on your `PATH` as `offing`:
-
-```bash
-offing check pkg:rubygems/jekyll@4.3.4
-```
-
-- If the result is `affected`, prefer the replacement Offing names and cite its evidence links. Do not add the dependency without telling the user why.
+- If the result is `affected`, prefer the replacement Ebb names and cite its evidence links. Do not add the dependency without telling the user why.
 - `version-dependent` means the answer depends on the version — call again with the version you intend to lock.
 - `no-data` means Offing has no rule for that package; it is **not** a claim that the package is safe.
 

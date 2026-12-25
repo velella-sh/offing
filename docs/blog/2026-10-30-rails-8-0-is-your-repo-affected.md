@@ -19,7 +19,7 @@ npx @velella/offing scan
 Look for rule `ruby.gem.rails-8.0.scheduled-end-of-life`. To check a Package URL:
 
 ```bash
-npx @velella/offing check pkg:gem/rails@8.0
+npx @velella/ebb check pkg:gem/rails@8.0
 ```
 
 ## Migration steps

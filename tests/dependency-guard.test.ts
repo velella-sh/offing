@@ -145,32 +145,24 @@ test("only affected dependencies produce a warning, and a failing check is repor
     },
   };
   const affected = {
-    status: "affected",
+    decision: "block" as const,
+    reason: "request is deprecated (high; blocking threshold: info).",
     purl: "pkg:npm/request",
     version: "2.88.2",
-    findings: [
-      {
-        title: "request is deprecated",
-        severity: "high",
-        event: "deprecated",
-        summary: "No new changes are expected.",
-        replacement: "Native fetch",
-        deadline: "2020-02-11",
-        sources: [{ url: "https://www.npmjs.com/package/request" }],
-      },
-    ],
+    replacement: "Native fetch",
+    source: "https://www.npmjs.com/package/request",
   };
   const output = guard.run(payload, (purl) =>
     purl.endsWith("/request")
       ? { check: affected }
       : purl.endsWith("/left-pad")
         ? { error: "offline" }
-        : { check: { status: "no-data", purl: "pkg:npm/express", findings: [] } },
+        : { check: { decision: "warn" as const, reason: "No lifecycle data.", purl: "pkg:npm/express" } },
   );
   assert.ok(output);
   assert.match(output.systemMessage, /1 deprecated dependency/);
   const context = output.hookSpecificOutput.additionalContext;
-  assert.match(context, /pkg:npm\/request@2\.88\.2 — request is deprecated \(high, deprecated\)/);
+  assert.match(context, /pkg:npm\/request@2\.88\.2 — request is deprecated \(high\)\./);
   assert.match(context, /Replacement: Native fetch\./);
   assert.match(context, /Evidence: https:\/\/www\.npmjs\.com\/package\/request/);
   assert.match(context, /could not check: pkg:npm\/left-pad: offline/);
@@ -180,7 +172,7 @@ test("only affected dependencies produce a warning, and a failing check is repor
         tool_name: "Edit",
         tool_input: { file_path: "package.json", old_string: "", new_string: '"express": "^4.0.0"' },
       },
-      () => ({ check: { status: "no-data", purl: "pkg:npm/express", findings: [] } }),
+      () => ({ check: { decision: "warn" as const, reason: "No lifecycle data.", purl: "pkg:npm/express" } }),
     ),
     undefined,
   );
@@ -200,10 +192,10 @@ function runHook(
 }
 
 test("OFFING_CHECK_COMMAND accepts quoted, JSON-array, and space-separated forms", () => {
-  // A stand-in CLI that answers "check" with an affected status, so the test needs no network or built output.
+  // A stand-in CLI that answers "guard" with a block decision, so the test needs no network or built output.
   const standIn = [
-    'if (process.argv[2] !== "check") process.exit(2);',
-    'process.stdout.write(JSON.stringify({ status: "affected", purl: "pkg:npm/request", version: "2.88.2", findings: [{ title: "request is deprecated", severity: "high", event: "deprecated", summary: "No new changes are expected.", sources: [{ url: "https://example.test/request" }] }] }));',
+    'if (process.argv[2] !== "guard") process.exit(2);',
+    'process.stdout.write(JSON.stringify({ decision: "block", reason: "request is deprecated (high).", source: "https://example.test/request" }));',
   ].join("\n");
   const spaced = mkdtempSync(join(tmpdir(), "offing guard "));
   const plain = mkdtempSync(join(tmpdir(), "offing-guard-"));

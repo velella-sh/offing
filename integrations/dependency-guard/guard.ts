@@ -2,7 +2,7 @@
 // Offing dependency guard for coding-agent hooks.
 //
 // Reads a hook payload on stdin (an edit or write of a file), finds the dependencies that edit ADDED to a
-// manifest or workflow, asks `offing check` about each one, and prints a warning that cites the
+// manifest or workflow, asks `offing guard --protocol` about each one, and prints a warning that cites the
 // evidence. It never blocks and never edits anything: a hook that fails or finds nothing exits 0 quietly.
 // The check runs locally against the lifecycle rules bundled with the pinned Offing release.
 
@@ -14,19 +14,14 @@ import { pathToFileURL } from "node:url";
 // Replaced with the exact release when the plugin package is generated.
 const PACKAGE_SPEC = "__OFFING_PACKAGE__";
 
+/** An Agent Guard v1 answer, plus the dependency it was asked about. */
 interface Check {
-  status: string;
+  decision: "allow" | "warn" | "block";
+  reason: string;
+  replacement?: string;
+  source?: string;
   purl: string;
   version?: string;
-  findings?: Array<{
-    title: string;
-    severity: string;
-    event: string;
-    summary: string;
-    replacement?: string;
-    deadline?: string;
-    sources: Array<{ url: string }>;
-  }>;
 }
 type CheckResult = { check: Check; error?: never } | { error: string; check?: never };
 
@@ -247,6 +242,14 @@ function parseCheckCommand(value: string): string[] {
   return words;
 }
 
+// With the gate at "info", "block" means exactly "a lifecycle rule affects this version".
+const GATE = "info";
+
+function guardRequest(purl: string, version?: string) {
+  const target = version ? `${purl}@${version}` : purl;
+  return JSON.stringify({ schemaVersion: "offing.agent-guard.request.v1", purl: target, context: { failOn: GATE } });
+}
+
 function checkCommand() {
   const override = process.env.OFFING_CHECK_COMMAND;
   const words = override ? parseCheckCommand(override) : [];
@@ -261,8 +264,8 @@ function shellWord(word: string) {
 
 function runCheck(purl: string, version?: string): CheckResult {
   const [command = "npx", ...args] = checkCommand().map(shellWord);
-  const target = version ? `${purl}@${version}` : purl;
-  const result = spawnSync(command, [...args, "check", target, "--json", "--fail-on", "none"], {
+  const result = spawnSync(command, [...args, "guard", "--protocol"], {
+    input: guardRequest(purl, version),
     encoding: "utf8",
     timeout: 45_000,
     shell: process.platform === "win32",
@@ -270,24 +273,21 @@ function runCheck(purl: string, version?: string): CheckResult {
   if (result.status !== 0)
     return {
       error:
-        (result.stderr || result.error?.message || "offing check failed").trim().split("\n")[0] ??
-        "offing check failed",
+        (result.stderr || result.error?.message || "offing guard failed").trim().split("\n")[0] ??
+        "offing guard failed",
     };
   try {
-    return { check: JSON.parse(result.stdout) };
+    return { check: { ...JSON.parse(result.stdout), purl, ...(version ? { version } : {}) } };
   } catch {
-    return { error: "offing check returned unreadable output" };
+    return { error: "offing guard returned unreadable output" };
   }
 }
 
 export function warningFor(check: Check) {
-  const top = check.findings?.[0];
-  if (!top) throw new Error("Missing finding");
   const subject = check.version ? `${check.purl}@${check.version}` : check.purl;
-  const lines = [`Offing: ${subject} — ${top.title} (${top.severity}, ${top.event}).`, top.summary];
-  if (top.replacement) lines.push(`Replacement: ${top.replacement}.`);
-  if (top.deadline) lines.push(`Deadline: ${top.deadline}.`);
-  for (const source of top.sources.slice(0, 2)) lines.push(`Evidence: ${source.url}`);
+  const lines = [`Offing: ${subject} — ${check.reason.replace(`; blocking threshold: ${GATE}`, "")}`];
+  if (check.replacement) lines.push(`Replacement: ${check.replacement}.`);
+  if (check.source) lines.push(`Evidence: ${check.source}`);
   return lines.join("\n");
 }
 
@@ -314,7 +314,7 @@ export function run(payload: Payload, runner = runCheck) {
   for (const { purl, version } of added) {
     const { check, error } = runner(purl, version);
     if (error) problems.push(`${purl}: ${error}`);
-    else if (check?.status === "affected") warnings.push(warningFor(check));
+    else if (check?.decision === "block") warnings.push(warningFor(check));
   }
   if (warnings.length === 0 && problems.length === 0) return undefined;
   const note = problems.length > 0 ? [`Offing could not check: ${problems.join("; ")}.`] : [];

@@ -71,11 +71,6 @@
       "count": 1
     }
   },
-  "src/commands/check.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 2
-    }
-  },
   "src/commands/glance.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1
@@ -92,17 +87,12 @@
       "count": 1
     }
   },
-  "src/commands/lookup.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
   "src/commands/new-detector.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1
     }
   },
-  "src/commands/new-rule.ts": {
+  "src/commands/new-fixtures.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1
     }
@@ -118,11 +108,6 @@
     },
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 5
-    }
-  },
-  "src/commands/rules.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
     }
   },
   "src/commands/runtime.ts": {

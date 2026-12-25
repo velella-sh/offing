@@ -125,17 +125,6 @@ parseJson("offing.capabilities.v1", capabilities, "the manifest");
 expect(Array.isArray(capabilities.ecosystems) && capabilities.ecosystems.some((ecosystem) => ecosystem.id === "npm"),
   "the manifest ships the npm ecosystem");
 
-const checkPurl = "pkg:npm/request@2.88.2";
-const check = run(["check", checkPurl]);
-expect(check.status === 1, `check exits 1 for a high-severity affected rule (got ${check.status})`);
-expect(check.stdout.includes("Status: affected (high)"), "check reports Status: affected (high)");
-expect(check.stdout.split(/\r?\n/).includes("Source: https://www.npmjs.com/package/request"), "check names the evidence source");
-
-const checkJson = jsonOf(run(["check", checkPurl, "--json"]), ["check", checkPurl, "--json"], 1);
-parseJson("offing.check.v1", checkJson, "the JSON check");
-expect(checkJson.status === "affected" && (checkJson.findings ?? []).some((finding) => finding.severity === "high"),
-  "the JSON check reports an affected high finding");
-
 const dataStatus = run(["data", "status"]);
 expect(dataStatus.status === 0 && dataStatus.stdout.includes("Source: bundled"), "the quickstart works on bundled data");
 

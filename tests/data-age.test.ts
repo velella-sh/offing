@@ -15,7 +15,7 @@ import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data";
 import { BUNDLE_FILE, cachedBundleDirectory, configureActiveData, SIGNATURE_FILE } from "@velella/ebb/data";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
-import { renderCheckText, renderSarif, renderText } from "../src/reporters.js";
+import { renderSarif, renderText } from "../src/reporters.js";
 import { runCli } from "./cli-runner.js";
 
 const VERSION = ebbPackage.version;
@@ -106,11 +106,6 @@ test("data older than 30 days is flagged everywhere a result is shown", async ()
 
   const check = await checkDependency("pkg:npm/request@2.88.2");
   assert.equal(check.data!.stale, true);
-  assert.match(renderCheckText(check), /Data: pinned .+, stale(?: — Ebb: https:\/\/github\.com\/velella-sh\/ebb)?\n/);
-  assert.match(
-    renderCheckText(check),
-    /Warning: The lifecycle data is \d+ days old \(stale after 30\), so this answer may miss recent changes\. Run "offing data update"\./,
-  );
 
   const list = await new OffingAgentTools().list(root);
   assert.deepEqual(list.data, result.data);
@@ -119,8 +114,6 @@ test("data older than 30 days is flagged everywhere a result is shown", async ()
 test("fresh data produces no warning on any surface", async () => {
   const check = await checkDependency("pkg:npm/request@2.88.2");
   assert.equal(check.data!.stale, false);
-  assert.doesNotMatch(renderCheckText(check), /Warning|stale/);
-  assert.match(renderCheckText(check), /^Data: bundled /m);
 });
 
 test("SARIF records which data was used without anything that changes with the calendar", async () => {
@@ -143,8 +136,6 @@ test("the CLI and the Action carry the data information too", async () => {
   });
   const json = JSON.parse(scanned.stdout) as { data: { source: string } };
   assert.equal(json.data.source, "bundled");
-  const checked = await runCli(["check", "pkg:npm/express", "--json"]);
-  assert.equal(JSON.parse(checked.stdout).data.source, "bundled");
 
   const summary = join(await scratch("summary"), "summary.md");
   await writeFile(summary, "");

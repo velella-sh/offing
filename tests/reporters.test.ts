@@ -195,7 +195,7 @@ test("a scan with findings does not print the empty-scan help", () => {
 
 test("the json reporter is offered to every command that emits a scan document", async () => {
   const { jsonReporter } = await import("../src/reporters/json.js");
-  assert.deepEqual(jsonReporter.commands, ["scan", "check", "check-snippet", "receipt"]);
+  assert.deepEqual(jsonReporter.commands, ["scan", "check-snippet", "receipt"]);
 });
 
 test("formatExpectedList joins ids with commas and a final 'or'", async () => {
@@ -292,7 +292,7 @@ test("text output names each selector independently and the text reporter passes
   assert.match(excludeText, /^Excluded: npm, pip$/m);
   assert.doesNotMatch(excludeText, /Only/);
 
-  assert.deepEqual(textReporter.commands, ["scan", "check", "check-snippet"]);
+  assert.deepEqual(textReporter.commands, ["scan", "check-snippet"]);
   const finding = {
     id: "f",
     ruleId: "r",

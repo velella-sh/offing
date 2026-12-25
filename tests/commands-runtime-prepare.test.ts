@@ -109,9 +109,9 @@ test("prepare: the finding-id commands take the id and keep the path second", as
   assert.ok(isPrepared(missingPath));
   assert.equal(missingPath.pathArgument, ".");
 
-  const check = await prepare("check", [".", "--json"], context());
+  const check = await prepare("guard", ["npm", "--json"], context());
   assert.ok(isPrepared(check));
-  assert.equal(check.pathArgument, ".", "check always scans the working directory");
+  assert.equal(check.pathArgument, ".", "guard always scans the working directory");
   assert.equal(check.findingId, undefined);
 });
 

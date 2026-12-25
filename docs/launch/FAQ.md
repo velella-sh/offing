@@ -18,12 +18,12 @@ lists what other commands and integrations read, write, and send.
 
 ## What does `no-data` mean?
 
-Offing has no lifecycle rules for the package. Use the project's
+Ebb has no lifecycle rules for the package. Use the project's
 own support or release information to assess it. This example uses a
-fictional package to show `Status: no-data` with bundled data.
+fictional package to show a `no-data` result.
 
 ```bash
-offing check pkg:npm/@example/offing-no-data@1.0.0 --data-version bundled
+npx @velella/ebb check pkg:npm/@example/offing-no-data@1.0.0
 ```
 
 ## How do I report a false positive?

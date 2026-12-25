@@ -130,7 +130,7 @@ test("an unknown selector is a usage error that lists valid values", async () =>
 });
 
 test("--only and --exclude are only available for the scan command", async () => {
-  const result = await invokeCli("check", "pkg:npm/request@2.88.2", "--only", "npm");
+  const result = await invokeCli("check-snippet", "--path", "Dockerfile", "--only", "npm");
   assert.equal(result.code, 2);
   assert.match(result.stderr, /only available for the scan command/);
 });

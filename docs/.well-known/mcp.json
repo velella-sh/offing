@@ -57,10 +57,6 @@
       "description": "Re-scan locally and check whether a finding observed earlier in this MCP session is gone. Suggested project commands are returned but never executed."
     },
     {
-      "name": "check_dependency",
-      "description": "Check one package, and optionally one version, against Offing's lifecycle rules before adding it. Pass a Package URL such as pkg:npm/request@2.88.2. no-data means Offing has no rule for the package, not that it is safe."
-    },
-    {
       "name": "check_upgrade",
       "description": "Answer from repository files whether a project can move to a target runtime. An unknown verdict means no evidence was found, not that the upgrade is safe."
     },
@@ -79,10 +75,6 @@
     {
       "name": "plan_migrations",
       "description": "Run a fresh local scan and return a migration plan: waves of independent tasks a coordinating agent can hand to other agents."
-    },
-    {
-      "name": "recommend_version",
-      "description": "Say which release line of a runtime, image, GitHub Action, or package to write today, from Offing's bundled lifecycle data only. Never says latest and reads no network."
     },
     {
       "name": "scan_sbom",

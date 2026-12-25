@@ -97,7 +97,7 @@ test("scan --format markdown writes the report and other commands reject the for
     const { stdout } = await runCli(["scan", root, "--format", "markdown"]);
     assert.ok(stdout.startsWith("# Offing scan report"));
     assert.ok(stdout.includes("| Severity | Finding | Location | Summary | Replacement | Evidence |"));
-    const check = await runCli(["check", "pkg:npm/request", "--format", "markdown"]);
+    const check = await runCli(["check-snippet", "--path", "Dockerfile", "--format", "markdown"]);
     assert.equal(check.code, 2);
     const explain = await runCli(["explain", "x", root, "--format", "markdown"]);
     assert.equal(explain.code, 2);

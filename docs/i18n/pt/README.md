@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: Scanner local de fim de vida e depreciação para o seu repositório.
-source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
+source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -65,7 +65,7 @@ Depois, veja a prévia da correção sem gravar nada: `npx --yes @velella/offing
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ver o que está chegando ao fim neste repositório     | `npx @velella/offing scan .`                                                                                                                                                                                     |
 | Ver o que termina nos próximos doze meses            | `npx @velella/offing forecast .`                                                                                                                                                                                 |
-| Verificar uma dependência antes de adicioná-la       | `npx @velella/offing check pkg:npm/request@2.88.2`                                                                                                                                                               |
+| Verificar uma dependência antes de adicioná-la       | `npx @velella/ebb check pkg:npm/request@2.88.2`                                                                                                                                                               |
 | Barrar código depreciado antes do push               | `npx @velella/offing init --hooks --dry-run` mostra a prévia do hook do Git                                                                                                                                      |
 | Colocar um gate em cada pull request                 | a [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) abaixo                                                                                                                                               |
 | Manter seu agente de código honesto                  | `npx skills add velella-sh/offing` ([Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)) ou o [servidor MCP local](https://velella.sh/offing/MCP/) (também [`llms.txt`](https://velella.sh/offing/llms.txt)) |

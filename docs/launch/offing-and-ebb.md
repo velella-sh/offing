@@ -13,7 +13,7 @@ Try the [guard example](https://velella.sh/offing/launch/guard-in-one-command/) 
 package directly.
 
 ```bash
-offing check pkg:npm/request@2.88.2 --data-version bundled
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
 The result points to the [npm notice](https://www.npmjs.com/package/request).

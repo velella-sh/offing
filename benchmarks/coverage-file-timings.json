@@ -417,7 +417,7 @@
     "tests/multi-path.test.ts": 753,
     "tests/mutation-baseline.test.ts": 223,
     "tests/mutation-changed.test.ts": 22,
-    "tests/new-rule.test.ts": 1035,
+    "tests/new-fixtures.test.ts": 1035,
     "tests/nextjs.test.ts": 1404,
     "tests/no-telemetry.test.ts": 4418,
     "tests/nodejs-symbol-rules.test.ts": 342,

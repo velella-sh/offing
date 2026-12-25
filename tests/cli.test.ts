@@ -131,7 +131,7 @@ test("CLI scan --demo scans an in-memory fixture without shipping a manifest", a
     ],
   );
 
-  const invalidUsage = await runFailing(["check", "--demo", "pkg:npm/request@2.88.2"]);
+  const invalidUsage = await runFailing(["check-snippet", "--demo", "--path", "Dockerfile"]);
   assert.equal(invalidUsage.code, 2);
   assert.match(invalidUsage.stderr, /--demo is only available for the scan command/);
 

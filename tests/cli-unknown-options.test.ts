@@ -24,7 +24,7 @@ test("a mistyped option is a usage error, not a silently different result", asyn
       ["dependabot-config", "--bogus"],
       ["capabilities", "--bogus"],
       ["data", "status", "--bogus"],
-      ["check", "pkg:npm/request@2.88.2", "--bogus"],
+      ["rollup", "--bogus"],
     ]) {
       const { code, stderr } = await runCli(args);
       assert.equal(code, 2, args.join(" "));

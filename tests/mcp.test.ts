@@ -156,43 +156,6 @@ test("local MCP server exposes the complete scan-to-verification workflow", asyn
     assert.equal(verificationContent.verified, true);
     assert.equal(verificationContent.commandsExecuted, false);
     assert.deepEqual(verificationContent.remainingFindings, []);
-    const dependency = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "pkg:npm/request@2.88.2" },
-    });
-    const dependencyContent = dependency.structuredContent as {
-      schemaVersion: string;
-      status: string;
-      severity: string;
-      findings: Array<{ ruleId: string; replacement?: string; sources: unknown[] }>;
-    };
-    assert.equal(dependencyContent.schemaVersion, "offing.check.v1");
-    assert.equal(dependencyContent.status, "affected");
-    assert.equal(dependencyContent.findings[0]!.ruleId, "npm.package.request.deprecated");
-    assert.ok(dependencyContent.findings[0]!.replacement);
-    const checkSchema = JSON.parse(await readFile(resolve("schemas/check.v1.schema.json"), "utf8")) as {
-      required: string[];
-    };
-    for (const key of checkSchema.required) assert.ok(key in dependencyContent, `missing ${key}`);
-
-    const versioned = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "pkg:github/actions/checkout", version: "v5" },
-    });
-    assert.equal((versioned.structuredContent as { status: string }).status, "not-affected");
-
-    const noData = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "pkg:npm/offing-no-review-fixture" },
-    });
-    assert.equal((noData.structuredContent as { status: string }).status, "no-data");
-
-    const invalid = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "request" },
-    });
-    assert.equal(invalid.isError, true);
-
     const verificationSchema = JSON.parse(await readFile(resolve("schemas/verification.v1.schema.json"), "utf8")) as {
       required: string[];
       properties: Record<string, unknown>;
@@ -565,8 +528,6 @@ test("every tool advertises an outputSchema, and its structured content validate
       ["explain_deprecation", { finding_id: findingId, repository_path: root }],
       ["create_migration_context", { finding_id: findingId, repository_path: root }],
       ["verify_migration", { finding_id: findingId, repository_path: root }],
-      ["check_dependency", { purl: "pkg:npm/request@2.88.2" }],
-      ["check_dependency", { purl: "pkg:npm/offing-no-review-fixture" }],
       ["check_upgrade", { path: root, target: "php@8.4" }],
       ["check_snippet", { path: "Dockerfile", content: "FROM node:16\n" }],
       [
@@ -580,8 +541,6 @@ test("every tool advertises an outputSchema, and its structured content validate
       ["agent_guard", { schemaVersion: "offing.agent-guard.request.v1", purl: "pkg:npm/request@2.88.2" }],
       ["forecast_repository", { repository_path: root, as_of: "2026-10-29" }],
       ["plan_migrations", { repository_path: root }],
-      ["recommend_version", { product: "node", as_of: "2026-01-01" }],
-      ["recommend_version", { product: "no-such-product-anywhere" }],
     ];
     for (const [name, args] of calls) {
       const result = await client.request("tools/call", { name, arguments: args });
@@ -614,39 +573,6 @@ test("check_snippet reports explicit project runtime evidence without reading th
       findings[0]?.summary ?? "",
       /17 at build\.gradle\.kts:1 \(rule applies\)\. Removed from: 15\.0\.0\.$/u,
     );
-  } finally {
-    await client.close();
-  }
-});
-
-test("check_dependency answers with the replacement first and the status second", async () => {
-  const client = await connectTestClient();
-  try {
-    const affected = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "pkg:npm/request@2.88.2" },
-    });
-    const answer = affected.structuredContent as Record<string, unknown>;
-    // The order an agent reads: what to use, then the status it branches on, then the rest of the check.
-    assert.deepEqual(Object.keys(answer).slice(0, 3), ["replacement", "status", "schemaVersion"]);
-    assert.equal(answer.status, "affected");
-    assert.equal(answer.replacement, (answer.findings as Array<{ replacement?: string }>)[0]?.replacement);
-    assert.ok(answer.replacement);
-    assert.equal(
-      (affected.content as Array<{ text: string }>)[0]?.text,
-      JSON.stringify(answer, null, 2),
-      "the JSON text keeps the same order",
-    );
-
-    const unknown = await client.request("tools/call", {
-      name: "check_dependency",
-      arguments: { purl: "pkg:npm/offing-no-review-fixture" },
-    });
-    const noData = unknown.structuredContent as Record<string, unknown>;
-    assert.equal(Object.keys(noData)[0], "status", "no replacement is known, so the status leads");
-    assert.equal("replacement" in noData, false);
-    // No other field moved or went missing: after `status` the check document keeps its own order.
-    assert.deepEqual(Object.keys(noData), ["status", "schemaVersion", "purl", "findings", "message", "data"]);
   } finally {
     await client.close();
   }
@@ -692,7 +618,10 @@ test("the finding schema is the item schema of the scan result", async () => {
 test("a failed tool call returns an error, not structured content", async () => {
   const client = await connectTestClient();
   try {
-    const result = await client.request("tools/call", { name: "check_dependency", arguments: { purl: "request" } });
+    const result = await client.request("tools/call", {
+      name: "explain_deprecation",
+      arguments: { finding_id: "no-such-finding" },
+    });
     assert.equal(result.isError, true);
     assert.equal("structuredContent" in result, false);
   } finally {
