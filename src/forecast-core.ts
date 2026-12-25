@@ -1,6 +1,7 @@
 import type { LifecycleScan } from "@velella/ebb/domain";
 import { buildForecast } from "@velella/ebb/forecast";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
+import { parsePurl, purlIdentity } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import type { SourceLocation, UnclassifiedReference } from "./domain.js";
@@ -60,6 +61,32 @@ export function locationText({ path, line }: SourceLocation): string {
   return line === undefined ? singleLine(path) : `${singleLine(path)}:${line}`;
 }
 
+const EBB_NEW_PRODUCT_FORM = "https://github.com/velella-sh/ebb/issues/new";
+
+/** Product name and PURL for a no-data entry; some detectors put the PURL in `component`. */
+function ebbProduct({ component, reference }: UnclassifiedReference): { name: string; purl?: string } {
+  const candidate = component.startsWith("pkg:") ? component : reference.startsWith("pkg:") ? reference : undefined;
+  if (candidate === undefined) return { name: component };
+  try {
+    const parsed = parsePurl(candidate);
+    const name = parsed.namespace === undefined ? parsed.name : `${parsed.namespace}/${parsed.name}`;
+    return { name, purl: purlIdentity(parsed) };
+  } catch {
+    return { name: component };
+  }
+}
+
+/** Prefilled Ebb new-product form link for one component with no lifecycle rule. */
+function ebbRequestUrl(entry: UnclassifiedReference): string {
+  const { name, purl } = ebbProduct(entry);
+  const query = new URLSearchParams({
+    template: "new-product.yml",
+    title: `data: add ${name}`,
+  });
+  if (purl !== undefined) query.set("purl", purl);
+  return `${EBB_NEW_PRODUCT_FORM}?${query.toString()}`;
+}
+
 /** Render the affected events by horizon with the original locations and explicit data gaps. */
 export function renderForecastText(forecast: RepositoryForecast): string {
   const lines = [
@@ -82,9 +109,11 @@ export function renderForecastText(forecast: RepositoryForecast): string {
 
   if (forecast.noData.length > 0) {
     lines.push("", "No data");
-    for (const { component, reference, reason, location } of forecast.noData) {
+    for (const entry of forecast.noData) {
+      const { component, reference, reason, location } = entry;
       lines.push(
         `  ${singleLine(component)} (${singleLine(reference)}) at ${locationText(location)}: ${singleLine(reason)}`,
+        `    Request a rule in Ebb: ${ebbRequestUrl(entry)}`,
       );
     }
   }

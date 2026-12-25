@@ -61,5 +61,31 @@ test("forecast reports unclassified components and unknown npm packages with loc
     text.stdout,
     /^No data\n[\s\S]*unknown-package \(pkg:npm\/unknown-package\) at package\.json:7: no lifecycle rule/m,
   );
+  const requestUrls = text.stdout
+    .split("\n")
+    .filter((line) => line.startsWith("    Request a rule in Ebb: "))
+    .map((line) => new URL(line.slice("    Request a rule in Ebb: ".length)));
+  assert.equal(requestUrls.length, 3);
+  assert.equal(requestUrls[0]?.searchParams.get("title"), "data: add @example/workspace-unknown");
+  assert.equal(requestUrls[2]?.searchParams.get("template"), "new-product.yml");
+  assert.equal(requestUrls[2]?.searchParams.get("title"), "data: add unknown-package");
+  assert.equal(requestUrls[2]?.searchParams.get("purl"), "pkg:npm/unknown-package");
+  assert.equal(requestUrls[1]?.searchParams.get("purl"), null);
+  for (const url of requestUrls) {
+    assert.equal(url.origin + url.pathname, "https://github.com/velella-sh/ebb/issues/new");
+  }
   assert.deepEqual(await runCli(args, { env: { NO_COLOR: undefined } }), text);
+});
+
+test("forecast links a no-data entry whose component is a PURL", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "offing-forecast-purl-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, "environment.yml"), "dependencies:\n  - python=3\n");
+  const result = await runCli(["forecast", root, "--as-of", "2026-10-25", "--data-version", "bundled"]);
+  assert.equal(result.code, 0, result.stderr);
+  const line = result.stdout.split("\n").find((entry) => entry.startsWith("    Request a rule in Ebb: "));
+  assert.ok(line, result.stdout);
+  const url = new URL(line.slice("    Request a rule in Ebb: ".length));
+  assert.equal(url.searchParams.get("title"), "data: add python");
+  assert.equal(url.searchParams.get("purl"), "pkg:generic/python");
 });

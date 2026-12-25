@@ -327,6 +327,7 @@ Forecast from 2026-10-25 to 2027-10-25 (12 months)
 
 No data
   library/php (php:8.3-fpm) at Dockerfile:1: the tag "8.3-fpm" has a suffix Offing does not recognize
+    Request a rule in Ebb: https://github.com/velella-sh/ebb/issues/new?template=new-product.yml&title=data%3A+add+library%2Fphp
 
 === examples/drift/python ===
 Weather: clear
