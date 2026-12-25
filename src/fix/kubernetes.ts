@@ -3,7 +3,7 @@ import { planHelmChartReplacements } from "./helm-chart.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 
-import { isMap, isScalar, isSeq, parseDocument } from "yaml";
+import { parseDocument } from "yaml";
 
 import { looksLikeHelmTemplateOutput } from "../detectors/kubernetes/index.js";
 import { parseTemplate, visibleTemplateLines } from "../detectors/kubernetes/parse-helm.js";
@@ -256,15 +256,20 @@ function findSpec(lines: readonly string[], start: number, end: number): number 
 function inlineSelectorNonEmpty(rest: string): boolean {
   if (rest.includes("{{")) return false;
   const document = parseFlowYaml(rest);
-  if (!document || document.errors.length > 0 || !isMap(document.contents)) return false;
-  const labels = document.contents.get("matchLabels", true);
-  const expressions = document.contents.get("matchExpressions", true);
-  return (isMap(labels) && labels.items.length > 0) || (isSeq(expressions) && expressions.items.length > 0);
+  if (!document || document.errors.length > 0) return false;
+  const value: unknown = document.toJS();
+  if (!isRecord(value)) return false;
+  const labels = value.matchLabels;
+  const expressions = value.matchExpressions;
+  return (
+    (isRecord(labels) && Object.keys(labels).length > 0) ||
+    (Array.isArray(expressions) && expressions.some((item) => !isEmptyValue(item)))
+  );
 }
 
 function parseFlowYaml(value: string): ReturnType<typeof parseDocument> | undefined {
   try {
-    return parseDocument(value, { merge: false, prettyErrors: false });
+    return parseDocument(value, { merge: true, prettyErrors: false });
   } catch {
     return undefined;
   }
@@ -348,21 +353,27 @@ function isTemplateDirective(trimmed: string): boolean {
   );
 }
 
-/** A YAML value has selector entries unless it is an empty, scalar, or anchored/tagged empty value. */
+/** A YAML value has selector entries unless it is an empty, scalar, or empty-merge value. */
 function isNonEmptyYamlEntry(value: string): boolean {
   if (value.includes("{{")) return !isTemplateDirective(value);
   const document = parseFlowYaml(value);
   if (!document || document.errors.length > 0) return false;
-  const content: unknown = document.contents;
-  if (isMap(content)) return content.items.length > 0;
-  if (isSeq(content)) return content.items.some((item) => !isEmptyYamlNode(item));
-  return false;
+  return hasYamlEntries(document.toJS());
 }
 
-function isEmptyYamlNode(node: unknown): boolean {
-  if (isMap(node)) return node.items.length === 0;
-  if (isSeq(node)) return node.items.length === 0;
-  return isScalar(node) && (node.value === null || node.value === undefined || node.value === "");
+function hasYamlEntries(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some((item) => !isEmptyValue(item));
+  return isRecord(value) && Object.keys(value).length > 0;
+}
+
+function isEmptyValue(value: unknown): boolean {
+  if (Array.isArray(value)) return value.length === 0;
+  if (isRecord(value)) return Object.keys(value).length === 0;
+  return value === null || value === undefined || value === "";
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function leadingSpaces(line: string): number {

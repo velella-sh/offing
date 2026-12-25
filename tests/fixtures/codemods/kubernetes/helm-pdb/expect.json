@@ -56,6 +56,12 @@
     },
     {
       "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/flow-merge-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
       "path": "chart/templates/inline-comment-empty-pdb.yaml",
       "line": 1,
       "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
@@ -63,6 +69,12 @@
     {
       "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
       "path": "chart/templates/inline-nindent-zero-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-empty-pdb.yaml",
       "line": 1,
       "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
     },
