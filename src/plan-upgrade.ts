@@ -17,67 +17,94 @@ const RUNTIMES = [
 
 const full = (version: string): string => [...version.split("."), "0", "0"].slice(0, 3).join(".");
 
+type Runtime = (typeof RUNTIMES)[number];
+type Line = Awaited<ReturnType<typeof runtimeSchedule>>["lines"][number];
+
+const compareIn = (runtime: string) => {
+  const scheme = versionScheme(runtime === "python" ? "pypi" : "semver");
+  return (left: string, right: string) => scheme.compare(left, right);
+};
+
+/** The lowest exact pin of a runtime: it is the one whose support ends first. */
+function lowestPin(pins: readonly RuntimePin[], { runtime, parts }: Runtime) {
+  const compare = compareIn(runtime);
+  return pins
+    .filter((entry) => entry.runtime === runtime && !entry.ambiguous)
+    .map((entry) => ({ path: entry.path, version: entry.normalized.replace(/^v/u, "") }))
+    .filter(({ version }) => /^\d+(\.\d+){0,2}$/u.test(version) && version.split(".").length >= parts)
+    .sort((left, right) => compare(full(left.version), full(right.version)))[0];
+}
+
+/** Ranks the releases from the current one on, then routes to the best of them. */
+function route(purl: string, current: string, versions: readonly string[], asOf: string) {
+  const support = optimizeSupport({
+    asOf,
+    minDays: DEFAULT_MINIMUM_SUPPORT_DAYS,
+    components: [{ purl, versions, current }],
+  });
+  const target = support.best?.versions[0]?.version;
+  if (target === undefined) return { target, path: [], complete: false, reason: support.reason };
+  const found = upgradePaths({
+    asOf,
+    components: [{ purl, versions }],
+    start: { [purl]: current },
+    target: { [purl]: target },
+  });
+  const path = found.paths[0]?.steps.flatMap((step) => step.to.map(({ version }) => version)) ?? [];
+  return {
+    target,
+    supportedUntil: support.best?.window.end,
+    path,
+    complete: support.complete && found.complete,
+    reason: path.length > 0 ? support.reason : found.reason,
+  };
+}
+
+async function sourceUrls(registry: string, ruleIds: readonly string[]): Promise<string[]> {
+  const { rules } = validateRegistryV2(await loadDataFile(registry));
+  const sources = ruleIds.flatMap((id) => rules.find((rule) => rule.id === id)?.sources ?? []);
+  return [...new Set(sources.map(({ url }) => url))];
+}
+
+async function upgradeFor(entry: Runtime, pins: readonly RuntimePin[], asOf: string): Promise<PlanUpgrade | undefined> {
+  const { runtime, key, purl, registry, parts } = entry;
+  const pin = lowestPin(pins, entry);
+  if (!pin) return undefined;
+  const { lines } = await runtimeSchedule(key, asOf);
+  const own = lines.find(({ line }) => line === pin.version.split(".").slice(0, parts).join("."));
+  const horizon = new Date(Date.parse(asOf) + DEFAULT_MINIMUM_SUPPORT_DAYS * 86_400_000).toISOString().slice(0, 10);
+  if (own?.end === undefined || own.end >= horizon) return undefined;
+
+  const current = full(pin.version);
+  const compare = compareIn(runtime);
+  const published = lines.filter(({ start }: Line) => start !== undefined && start <= asOf);
+  const later = published.map(({ line }) => full(line)).filter((version) => compare(version, current) >= 0);
+  const { target, supportedUntil, path, complete, reason } = route(
+    purl,
+    current,
+    [...new Set([current, ...later])],
+    asOf,
+  );
+  const cited = published.filter(({ line }) => full(line) === target).map(({ ruleId }) => ruleId);
+  return {
+    runtime,
+    current: pin.version,
+    file: pin.path,
+    deadline: own.end,
+    ...(target === undefined ? {} : { target }),
+    ...(supportedUntil === undefined ? {} : { supportedUntil }),
+    path,
+    complete,
+    reason,
+    evidence: await sourceUrls(registry, [own.ruleId, ...cited]),
+  };
+}
+
 /**
  * The target release and route for each pinned runtime whose line has ended or ends inside the support horizon.
  * The published versions are the first release of each line in Ebb's bundled data, so this reads no network.
  */
 export async function planUpgrades(pins: readonly RuntimePin[], asOf: string): Promise<PlanUpgrade[]> {
-  const horizon = new Date(Date.parse(asOf) + DEFAULT_MINIMUM_SUPPORT_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const upgrades: PlanUpgrade[] = [];
-  for (const { runtime, key, purl, registry, parts } of RUNTIMES) {
-    const scheme = versionScheme(runtime === "python" ? "pypi" : "semver");
-    // The lowest exact pin is the one whose support ends first.
-    const pin = pins
-      .filter((entry) => entry.runtime === runtime && !entry.ambiguous)
-      .map((entry) => ({ ...entry, version: entry.normalized.replace(/^v/u, "") }))
-      .filter(({ version }) => /^\d+(\.\d+){0,2}$/u.test(version) && version.split(".").length >= parts)
-      .sort((left, right) => scheme.compare(full(left.version), full(right.version)))[0];
-    if (!pin) continue;
-    const current = full(pin.version);
-    const { lines } = await runtimeSchedule(key, asOf);
-    const ownLine = lines.find(({ line }) => line === pin.version.split(".").slice(0, parts).join("."));
-    if (ownLine?.end === undefined || ownLine.end >= horizon) continue;
-
-    const published = lines.filter(({ start }) => start !== undefined && start <= asOf);
-    const versions = [current, ...published.map(({ line }) => full(line))].filter(
-      (version) => scheme.compare(version, current) >= 0,
-    );
-    const support = optimizeSupport({
-      asOf,
-      minDays: DEFAULT_MINIMUM_SUPPORT_DAYS,
-      components: [{ purl, versions: [...new Set(versions)], current }],
-    });
-    const target = support.best?.versions[0]?.version;
-    const route =
-      target === undefined
-        ? undefined
-        : upgradePaths({
-            asOf,
-            components: [{ purl, versions: [...new Set(versions)] }],
-            start: { [purl]: current },
-            target: { [purl]: target },
-          });
-    const path = route?.paths[0];
-
-    const rules = validateRegistryV2(await loadDataFile(registry)).rules;
-    const ruleIds = [
-      ownLine.ruleId,
-      ...published.filter(({ line }) => full(line) === target).map(({ ruleId }) => ruleId),
-    ];
-    const evidence = ruleIds.flatMap((id) => rules.find((rule) => rule.id === id)?.sources ?? []).map(({ url }) => url);
-
-    upgrades.push({
-      runtime,
-      current: pin.version,
-      file: pin.path,
-      deadline: ownLine.end,
-      ...(target === undefined ? {} : { target }),
-      ...(support.best === null || support.best === undefined ? {} : { supportedUntil: support.best.window.end }),
-      path: path?.steps.map((step) => step.to[0]!.version) ?? [],
-      complete: support.complete && route?.complete === true,
-      reason: path ? support.reason : (route?.reason ?? support.reason),
-      evidence: [...new Set(evidence)],
-    });
-  }
-  return upgrades;
+  const upgrades = await Promise.all(RUNTIMES.map((entry) => upgradeFor(entry, pins, asOf)));
+  return upgrades.filter((upgrade): upgrade is PlanUpgrade => upgrade !== undefined);
 }

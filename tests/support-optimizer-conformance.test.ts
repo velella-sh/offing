@@ -3,7 +3,11 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { optimizeSupport, type SupportOptimizerOptions, type SupportOptimizerResult } from "../src/upgrade/support-optimizer.js";
+import {
+  optimizeSupport,
+  type SupportOptimizerOptions,
+  type SupportOptimizerResult,
+} from "../src/upgrade/support-optimizer.js";
 
 const directory = "docs/spec/support-optimizer/conformance";
 

@@ -1,21 +1,11 @@
-import {
-  bundledCompatibilityTables,
-  createCompatibilityReader,
-  type CompatibilityRow,
-  type CompatibilityTable,
-  type EvidenceFilter,
-} from "@velella/ebb/compat";
-import { supportedVersions } from "@velella/ebb";
-import { normalizePurl, parsePurl, purlIdentity } from "@velella/ebb/purl";
-import { SCHEMES_BY_PURL_TYPE, type RegistryV2Rule } from "@velella/ebb/registry";
-import { sourcesOf } from "@velella/ebb";
-import {
-  optimizeSupport,
-  type SupportOptimizerComponent,
-  type SupportOptimizerOptions,
-  type SupportOptimizerWindow,
-} from "./support-optimizer.js";
-import { parseVersLenient, versContains, versionScheme } from "@velella/ebb/purl";
+import type { CompatibilityTable, EvidenceFilter } from "@velella/ebb/compat";
+import type { RegistryV2Rule } from "@velella/ebb/registry";
+
+import { isNonEmptyList } from "./engine-util.js";
+import { buildDomains, byIdentity, type Domain } from "./paths-domains.js";
+import { checkTargets, jointChanges, rankPaths, search, selectionsOf } from "./paths-search.js";
+import { classifySupport, compatibilityChecker, supportAllows, type TupleContext } from "./paths-support.js";
+import type { SupportOptimizerUnknown, SupportOptimizerWindow } from "./support-optimizer.js";
 
 /** A cited source behind a transition restriction, permission or compatibility row. */
 export interface UpgradePathSource {
@@ -191,62 +181,82 @@ export interface UpgradePathsResult {
 }
 
 const DEFAULT_MAX_STATES = 10_000;
-// Same pre-release shape compat.ts treats as unstable.
-const PRERELEASE = /(?:\d[-.]?(?:alpha|beta|preview|pre|dev|rc|a|b)\d*)(?:[-.+]|$)|\d-[A-Za-z]/i;
-const ALWAYS: readonly SupportOptimizerWindow[] = [{ from: "1000-01-01", to: "9999-12-30" }];
 
-interface Domain {
-  readonly purl: string;
-  readonly component: UpgradePathComponent;
-  readonly start: string;
-  readonly target: string | undefined;
-  readonly versions: readonly string[];
-  readonly compare: (left: string, right: string) => number;
-}
-
-interface Edge {
-  readonly tuple: readonly string[];
-  readonly changed: readonly number[];
-  readonly permission?: UpgradePathSource;
-}
-
-interface State {
-  readonly tuple: readonly string[];
-  readonly touched: ReadonlySet<number>;
-  readonly parent?: State;
-  readonly edge?: Edge;
-}
-
-function identityOf(purl: string): string {
-  return purlIdentity(parsePurl(normalizePurl(purl)));
-}
-
-function byIdentity(record: Readonly<Record<string, string>>, label: string): Map<string, string> {
-  if (!record || typeof record !== "object" || Array.isArray(record)) {
-    throw new TypeError(`options.${label} must be an object keyed by PURL.`);
+/** Applies the defaults and rejects a query with no components or no state budget. */
+function resolveQuery(options: UpgradePathsOptions) {
+  if (!options || typeof options !== "object") throw new TypeError("upgradePaths requires an options object.");
+  if (!isNonEmptyList(options.components)) {
+    throw new TypeError("upgradePaths requires at least one component in options.components.");
   }
-  const result = new Map<string, string>();
-  for (const [purl, version] of Object.entries(record)) {
-    if (typeof version !== "string" || version.trim() === "") {
-      throw new TypeError(`options.${label} versions must be non-empty strings.`);
-    }
-    result.set(identityOf(purl), version);
+  const maxStates = options.maxStates ?? DEFAULT_MAX_STATES;
+  if (!Number.isSafeInteger(maxStates) || maxStates < 1) {
+    throw new RangeError("options.maxStates must be a positive integer.");
   }
-  return result;
+  return {
+    asOf: options.asOf ?? new Date().toISOString().slice(0, 10),
+    allowUnsupportedIntermediates: options.allowUnsupportedIntermediates === true,
+    maxStates,
+    evidence: options.evidence ?? "all",
+    scope: options.scope ?? "runtime",
+    observedAt: options.observedAt ?? null,
+  };
 }
 
-function replaceAt(tuple: readonly string[], index: number, version: string): string[] {
-  const next = [...tuple];
-  next[index] = version;
-  return next;
+/** Blocked transitions, one per reason and pair, in a stable order. */
+function blockerLog() {
+  const blockers = new Map<string, UpgradePathBlocker>();
+  return {
+    block: (blocker: UpgradePathBlocker): void => {
+      const pair = blocker.pair.map((s) => `${s.purl}@${s.version}`).join("|");
+      blockers.set(`${blocker.reason}|${pair}`, blocker);
+    },
+    sorted: (): UpgradePathBlocker[] =>
+      [...blockers.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, value]) => value),
+  };
 }
 
-function releaseLine(version: string, segment: "major" | "minor"): string {
-  return version
-    .replace(/^v/i, "")
-    .split(/[^0-9]+/)
-    .slice(0, segment === "major" ? 1 : 2)
-    .join(".");
+function statusOf(found: boolean, exhausted: boolean, gaps: boolean): UpgradePathsResult["status"] {
+  if (found) return "found";
+  if (exhausted) return "budget-exhausted";
+  return gaps ? "insufficient-evidence" : "no-route";
+}
+
+function reasonOf(status: UpgradePathsResult["status"], paths: readonly UpgradePath[], maxStates: number): string {
+  return {
+    found: `Found a route in ${paths[0]?.stepCount} step(s).`,
+    "no-route": "No permitted sequence of documented transitions reaches the target.",
+    "insufficient-evidence": "No evidenced route reaches the target; missing evidence could hide one.",
+    "budget-exhausted": `Search stopped at the budget of ${maxStates} states before reaching the target.`,
+  }[status];
+}
+
+function startSupportOf(
+  domains: readonly Domain[],
+  unsupported: ReadonlyMap<string, SupportOptimizerUnknown>,
+): UpgradePathsResult["startSupport"] {
+  return domains.map(({ purl, start: version }) => {
+    const entry = unsupported.get(`${purl}@${version}`);
+    if (!entry) return { purl, version, support: "supported" };
+    return { purl, version, support: entry.reason === "support-ended" ? "expired" : "unknown" };
+  });
+}
+
+function tupleContext(
+  options: UpgradePathsOptions,
+  { asOf, evidence, scope, observedAt, allowUnsupportedIntermediates }: ReturnType<typeof resolveQuery>,
+  domains: readonly Domain[],
+  tables: readonly CompatibilityTable[],
+  block: TupleContext["block"],
+): TupleContext {
+  const shared: TupleContext["shared"] = {
+    asOf,
+    evidence,
+    scope,
+    ...(observedAt === null ? {} : { observedAt }),
+    ...(options.rules === undefined ? {} : { rules: options.rules }),
+  };
+  const unsupported = classifySupport(domains, shared);
+  return { domains, shared, tables, unsupported, allowUnsupported: allowUnsupportedIntermediates, block };
 }
 
 /**
@@ -256,414 +266,44 @@ function releaseLine(version: string, segment: "major" | "minor"): string {
  * behavior. Queries stay offline and never edit a repository.
  */
 export function upgradePaths(options: UpgradePathsOptions): UpgradePathsResult {
-  if (!options || typeof options !== "object") throw new TypeError("upgradePaths requires an options object.");
-  if (!Array.isArray(options.components) || options.components.length === 0) {
-    throw new TypeError("upgradePaths requires at least one component in options.components.");
-  }
-  const maxStates = options.maxStates ?? DEFAULT_MAX_STATES;
-  if (!Number.isSafeInteger(maxStates) || maxStates < 1) {
-    throw new RangeError("options.maxStates must be a positive integer.");
-  }
-  const asOf = options.asOf ?? new Date().toISOString().slice(0, 10);
-  const evidence = options.evidence ?? "all";
-  const scope = options.scope ?? "runtime";
-  const observedAt = options.observedAt ?? null;
-  const allowUnsupported = options.allowUnsupportedIntermediates === true;
+  const query = resolveQuery(options);
+  const { maxStates } = query;
   const start = byIdentity(options.start, "start");
   const target = byIdentity(options.target, "target");
-
-  const purls = options.components.map((component) => identityOf(component.purl));
-  const known = new Set(purls);
-  if (known.size !== purls.length) throw new TypeError("upgradePaths components must be unique.");
-  for (const purl of [...start.keys(), ...target.keys()]) {
-    if (!known.has(purl)) throw new TypeError(`${purl} is in start or target but not in components.`);
-  }
-
-  const subjectOf = new Map<CompatibilityRow, string>();
-  const tables = (options.tables ?? bundledCompatibilityTables()).map((table) => ({
-    ...table,
-    rows: table.rows.filter((row) => {
-      const subject = identityOf(row.subject);
-      if (!known.has(subject)) return false;
-      subjectOf.set(row, subject);
-      return true;
-    }),
-  }));
-  const reader = createCompatibilityReader(tables);
-  const shared: Omit<SupportOptimizerOptions, "components" | "minDays"> = {
-    asOf,
-    evidence,
-    scope,
-    ...(observedAt === null ? {} : { observedAt }),
-    ...(options.rules === undefined ? {} : { rules: options.rules }),
+  const { domains, tables } = buildDomains(options.components, start, target, options.tables);
+  const log = blockerLog();
+  const tuples = tupleContext(options, query, domains, tables, log.block);
+  const context = {
+    domains,
+    maxStates,
+    block: log.block,
+    supportAllows: (tuple: readonly string[]) => supportAllows(tuples, tuple),
+    compatible: compatibilityChecker(tuples),
+    joint: jointChanges(domains, options.simultaneous ?? []),
   };
+  const published = checkTargets(domains, log.block);
+  const origin = { tuple: domains.map((domain) => domain.start), touched: new Set<number>() };
+  const { goals, visitedStates, exhausted } = search(context, origin, published);
+  const paths = rankPaths(context, goals);
 
-  const domains: Domain[] = options.components
-    .map((component) => {
-      const purl = identityOf(component.purl);
-      const from = start.get(purl);
-      if (from === undefined) throw new TypeError(`options.start is missing ${purl}.`);
-      if (!Array.isArray(component.versions) || component.versions.length === 0) {
-        throw new TypeError(`Component ${purl} versions must be a non-empty array of strings.`);
-      }
-      const row = [...subjectOf].find(([, subject]) => subject === purl)?.[0];
-      const scheme = row
-        ? parseVersLenient(row.subjectVers).scheme
-        : (SCHEMES_BY_PURL_TYPE[parsePurl(purl).type]?.[0] ?? "semver");
-      const compare = (left: string, right: string) => versionScheme(scheme).compare(left, right);
-      return {
-        purl,
-        component,
-        start: from,
-        target: target.get(purl),
-        versions: [...new Set([...component.versions, from])].sort(compare),
-        compare,
-      };
-    })
-    .sort((left, right) => (left.purl < right.purl ? -1 : 1));
-
-  const selections = (tuple: readonly string[]): UpgradePathSelection[] =>
-    domains.map((domain, index) => ({ purl: domain.purl, version: tuple[index]! }));
-
-  const blockers = new Map<string, UpgradePathBlocker>();
-  const block = (blocker: UpgradePathBlocker): void => {
-    blockers.set(`${blocker.reason}|${blocker.pair.map((s) => `${s.purl}@${s.version}`).join("|")}`, blocker);
-  };
-
-  // Support of every release, classified once by the shared optimizer.
-  const classified = optimizeSupport({
-    ...shared,
-    minDays: 0,
-    maxStates: 1,
-    tables: [],
-    components: domains.map(
-      ({ purl, versions, component }): SupportOptimizerComponent => ({
-        purl,
-        versions,
-        ...(component.windows === undefined ? {} : { windows: component.windows }),
-      }),
-    ),
-  });
-  const unsupported = new Map(classified.unknown.map((entry) => [`${entry.purl}@${entry.version}`, entry]));
-
-  const supportSources = (purl: string, version: string): UpgradePathSource[] => {
-    const rules = options.rules === undefined ? {} : { rules: options.rules };
-    const line = supportedVersions(purl, { asOf, ...rules }).lines.find((entry) => {
-      try {
-        return versContains(entry.vers, version);
-      } catch {
-        return false;
-      }
-    });
-    if (!line?.ruleId) return [];
-    return sourcesOf(line.ruleId, { asOf, ...rules }).sources.map(({ url, title, accessedAt }) => ({
-      url,
-      title,
-      ...(accessedAt === undefined ? {} : { accessedAt }),
-    }));
-  };
-
-  /** Releases a step enters must be supported; releases kept from the start are tolerated. */
-  const supportAllows = (tuple: readonly string[]): boolean => {
-    let allowed = true;
-    domains.forEach((domain, index) => {
-      const version = tuple[index]!;
-      if (version === domain.start) return;
-      const entry = unsupported.get(`${domain.purl}@${version}`);
-      if (!entry || allowUnsupported) return;
-      allowed = false;
-      const reason: UpgradePathBlockerReason =
-        entry.reason === "support-ended"
-          ? "expired"
-          : entry.reason === "not-yet-supported" || entry.reason === "no-active-window"
-            ? "unsupported"
-            : "unknown-support";
-      block({
-        reason,
-        pair: [{ purl: domain.purl, version }],
-        detail: entry.detail,
-        sources:
-          reason === "expired" && domain.component.windows === undefined ? supportSources(domain.purl, version) : [],
-      });
-    });
-    return allowed;
-  };
-
-  const compatibility = new Map<string, UpgradePathEvidence[] | null>();
-  /** Returns the rows that admit the tuple, or null and records the blocking pairs. */
-  const compatible = (tuple: readonly string[]): UpgradePathEvidence[] | null => {
-    const key = tuple.join("\u0000");
-    const cached = compatibility.get(key);
-    if (cached !== undefined) return cached;
-    const verdict = optimizeSupport({
-      ...shared,
-      minDays: 0,
-      tables,
-      components: domains.map(({ purl }, index) => ({
-        purl,
-        versions: [tuple[index]!],
-        windows: { [tuple[index]!]: ALWAYS },
-      })),
-    });
-    const version = new Map(domains.map((domain, index) => [domain.purl, tuple[index]!]));
-    const admitted = verdict.ranked.length > 0;
-    const proof: UpgradePathEvidence[] = [];
-    let explained = false;
-    for (const [subject, subjectVersion] of version) {
-      const rows = reader
-        .requirementsOf(subject, subjectVersion)
-        .filter(
-          (row) =>
-            (evidence === "all" || row.kind === evidence) && (scope === "*" || (row.scope ?? "runtime") === scope),
-        );
-      const documented = rows.filter((row) => row.kind === "documented");
-      for (const row of documented.length ? documented : rows) {
-        const failed = row.requires.filter((requirement) => {
-          const other = version.get(identityOf(requirement.purl));
-          return other === undefined || !versContains(parseVersLenient(requirement.vers), other);
-        });
-        const detail = `${subject}@${subjectVersion} requires ${row.requires.map((r) => `${r.purl} ${r.vers}`).join(" and ")}.`;
-        if (failed.length === 0) proof.push({ detail, source: row.source });
-        if (admitted) continue;
-        for (const requirement of failed) {
-          const purl = identityOf(requirement.purl);
-          const other = version.get(purl);
-          explained = true;
-          block({
-            reason: other === undefined ? "missing-evidence" : "incompatible",
-            pair: [
-              { purl: subject, version: subjectVersion },
-              ...(other === undefined ? [] : [{ purl, version: other }]),
-            ],
-            detail,
-            sources: [row.source],
-          });
-        }
-      }
-    }
-    if (!admitted && !explained) {
-      for (const entry of verdict.unknown) {
-        block({
-          reason: "missing-evidence",
-          pair: [{ purl: entry.purl, version: entry.version }],
-          detail: entry.detail,
-          sources: [],
-        });
-      }
-    }
-    const result = admitted ? proof : null;
-    compatibility.set(key, result);
-    return result;
-  };
-
-  const forward = (index: number, tuple: readonly string[]): string[] => {
-    const domain = domains[index]!;
-    const current = tuple[index]!;
-    return domain.versions.filter((version) => {
-      if (domain.compare(version, current) <= 0) return false;
-      if (domain.target !== undefined && domain.compare(version, domain.target) > 0) return false;
-      if (version !== domain.target && PRERELEASE.test(version)) return false;
-      const rule = domain.component.noSkip;
-      if (!rule) return true;
-      const skipped = domain.versions.find((other) => {
-        const line = releaseLine(other, rule.segment);
-        return (
-          !PRERELEASE.test(other) &&
-          domain.compare(other, current) > 0 &&
-          domain.compare(other, version) < 0 &&
-          line !== releaseLine(current, rule.segment) &&
-          line !== releaseLine(version, rule.segment)
-        );
-      });
-      if (skipped === undefined) return true;
-      block({
-        reason: "jump-restricted",
-        pair: [
-          { purl: domain.purl, version: current },
-          { purl: domain.purl, version },
-        ],
-        detail: `${domain.purl} may not skip a ${rule.segment} release; ${version} skips ${skipped}.`,
-        sources: [rule.source],
-      });
-      return false;
-    });
-  };
-
-  const joint = (options.simultaneous ?? []).map((change) => ({
-    source: change.source,
-    indexes: change.purls.map((purl) => {
-      const index = domains.findIndex((domain) => domain.purl === identityOf(purl));
-      if (index < 0) throw new TypeError(`Simultaneous change names unknown component ${purl}.`);
-      return index;
-    }),
-  }));
-
-  function* neighbors(tuple: readonly string[]): Generator<Edge> {
-    for (let index = 0; index < domains.length; index++) {
-      for (const version of forward(index, tuple)) yield { tuple: replaceAt(tuple, index, version), changed: [index] };
-    }
-    for (const change of joint) {
-      let partial: (readonly string[])[] = [tuple];
-      for (const index of change.indexes) {
-        const versions = forward(index, tuple);
-        partial = partial.flatMap((next) => versions.map((version) => replaceAt(next, index, version)));
-      }
-      for (const next of partial) yield { tuple: next, changed: change.indexes, permission: change.source };
-    }
-  }
-
-  let published = true;
-  for (const domain of domains) {
-    if (domain.target === undefined) continue;
-    const pair = [{ purl: domain.purl, version: domain.target }];
-    if (!domain.component.versions.includes(domain.target)) {
-      published = false;
-      block({
-        reason: "unpublished-target",
-        pair,
-        detail: `${domain.target} is not in the supplied published versions of ${domain.purl}.`,
-        sources: [],
-      });
-    } else if (domain.compare(domain.target, domain.start) < 0) {
-      block({
-        reason: "downgrade",
-        pair,
-        detail: `Upgrade paths only move forward from ${domain.start}.`,
-        sources: [],
-      });
-    }
-  }
-
-  const reached = (tuple: readonly string[]) =>
-    domains.every((domain, index) => domain.target === undefined || tuple[index] === domain.target);
-
-  const origin: State = { tuple: domains.map((domain) => domain.start), touched: new Set() };
-  const seen = new Set([`${origin.tuple.join("\u0000")}|`]);
-  const queue: State[] = [origin];
-  const goals: State[] = [];
-  let visitedStates = 0;
-  let exhausted = false;
-  // Breadth-first over (tuple, touched components): the first goal per touched set is its shortest route.
-  search: for (let head = 0; head < queue.length; head++) {
-    const state = queue[head]!;
-    visitedStates++;
-    if (reached(state.tuple)) {
-      goals.push(state);
-      continue;
-    }
-    if (!published) break;
-    for (const edge of neighbors(state.tuple)) {
-      const touched = new Set([...state.touched, ...edge.changed]);
-      const key = `${edge.tuple.join("\u0000")}|${[...touched].sort((a, b) => a - b).join(",")}`;
-      if (seen.has(key)) continue;
-      // Evaluate both checks so every failure of a rejected transition is explained.
-      const supported = supportAllows(edge.tuple);
-      if (compatible(edge.tuple) === null || !supported) continue;
-      if (seen.size >= maxStates) {
-        exhausted = true;
-        break search;
-      }
-      seen.add(key);
-      queue.push({ tuple: edge.tuple, touched, parent: state, edge });
-    }
-  }
-  // Goals already queued when the budget ran out are still valid routes.
-  if (exhausted) {
-    for (const state of queue.slice(visitedStates)) if (reached(state.tuple)) goals.push(state);
-  }
-
-  const toPath = (goal: State): Omit<UpgradePath, "objectives"> => {
-    const steps: UpgradePathStep[] = [];
-    for (let state = goal; state.parent && state.edge; state = state.parent) {
-      const from = state.parent.tuple;
-      const edge = state.edge;
-      const jumps = edge.changed.flatMap((index) => {
-        const rule = domains[index]!.component.noSkip;
-        return rule
-          ? [{ detail: `${domains[index]!.purl} skips no ${rule.segment} release.`, source: rule.source }]
-          : [];
-      });
-      steps.unshift({
-        from: selections(from),
-        to: selections(state.tuple),
-        changes: edge.changed.map((index) => ({
-          purl: domains[index]!.purl,
-          from: from[index]!,
-          to: state.tuple[index]!,
-        })),
-        evidence: [
-          ...compatible(state.tuple)!,
-          ...jumps,
-          ...(edge.permission ? [{ detail: "Documented joint change.", source: edge.permission }] : []),
-        ],
-      });
-    }
-    return {
-      stepCount: steps.length,
-      changedComponents: [...goal.touched].sort((a, b) => a - b).map((index) => domains[index]!.purl),
-      steps,
-    };
-  };
-
-  // Goals are in breadth-first, canonical neighbor order, so stable sorting keeps ties deterministic.
-  const paths: UpgradePath[] = [];
-  if (goals.length) {
-    const depth = (state: State): number => (state.parent ? 1 + depth(state.parent) : 0);
-    const rank = (first: (state: State) => number, then: (state: State) => number) =>
-      [...goals].sort((a, b) => first(a) - first(b) || then(a) - then(b))[0]!;
-    const size = (state: State) => state.touched.size;
-    const quickest = rank(depth, size);
-    const narrowest = rank(size, depth);
-    if (quickest === narrowest) paths.push({ objectives: ["shortest", "fewest-changes"], ...toPath(quickest) });
-    else {
-      paths.push({ objectives: ["shortest"], ...toPath(quickest) });
-      paths.push({ objectives: ["fewest-changes"], ...toPath(narrowest) });
-    }
-  }
-
-  const sortedBlockers = [...blockers.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, value]) => value);
-  const gaps = sortedBlockers.some((entry) =>
+  const blockers = log.sorted();
+  const gaps = blockers.some((entry) =>
     ["missing-evidence", "unknown-support", "unpublished-target"].includes(entry.reason),
   );
-  const status: UpgradePathsResult["status"] = paths.length
-    ? "found"
-    : exhausted
-      ? "budget-exhausted"
-      : gaps
-        ? "insufficient-evidence"
-        : "no-route";
-  const reason = {
-    found: `Found a route in ${paths[0]?.stepCount} step(s).`,
-    "no-route": "No permitted sequence of documented transitions reaches the target.",
-    "insufficient-evidence": "No evidenced route reaches the target; missing evidence could hide one.",
-    "budget-exhausted": `Search stopped at the budget of ${maxStates} states before reaching the target.`,
-  }[status];
-
+  const status = statusOf(paths.length > 0, exhausted, gaps);
   return {
     schemaVersion: "offing.upgrade-paths.v1",
     query: {
-      asOf,
-      start: selections(origin.tuple),
+      ...query,
+      start: selectionsOf(domains, origin.tuple),
       target: domains.flatMap(({ purl, target: version }) => (version === undefined ? [] : [{ purl, version }])),
-      allowUnsupportedIntermediates: allowUnsupported,
-      maxStates,
-      evidence,
-      scope,
-      observedAt,
     },
     status,
-    reason,
+    reason: reasonOf(status, paths, maxStates),
     complete: !exhausted && !gaps,
-    startSupport: domains.map(({ purl, start: version }) => {
-      const entry = unsupported.get(`${purl}@${version}`);
-      return {
-        purl,
-        version,
-        support: !entry ? "supported" : entry.reason === "support-ended" ? "expired" : "unknown",
-      };
-    }),
+    startSupport: startSupportOf(domains, tuples.unsupported),
     paths,
-    blockers: sortedBlockers,
+    blockers,
     visitedStates,
   };
 }

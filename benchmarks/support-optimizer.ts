@@ -24,7 +24,9 @@ export interface SupportOptimizerBenchmark {
 
 /** Measure the bounded search against the frozen exhaustive oracle fixture. */
 export function measureSupportOptimizer(iterations = 25): SupportOptimizerBenchmark {
-  const fixture = JSON.parse(readFileSync("benchmarks/fixtures/support-optimizer-oracle.json", "utf8")) as OracleFixture;
+  const fixture = JSON.parse(
+    readFileSync("benchmarks/fixtures/support-optimizer-oracle.json", "utf8"),
+  ) as OracleFixture;
   for (let index = 0; index < 3; index++) optimizeSupport(fixture.input);
   const durations: number[] = [];
   let result: ReturnType<typeof optimizeSupport> | undefined;
