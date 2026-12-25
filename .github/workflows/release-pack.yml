@@ -15,6 +15,34 @@ permissions:
   contents: read
 
 jobs:
+  # The suite runs beside `pack`, sharded as on pull requests; a failure in either fails this workflow.
+  test:
+    name: test (shard ${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Run this shard of the suite
+        env:
+          OFFING_HOOK_LATENCY: "0"
+          OFFING_TEST_SHARD: "${{ matrix.shard }}"
+          OFFING_TEST_SHARD_COUNT: "3"
+        run: node tools/run-tests.ts
   pack:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,6 +72,8 @@ jobs:
       - name: Pack and check the exact release candidate
         env:
           OFFING_HOOK_LATENCY: "0"
+          # The `test` jobs above run every test.
+          OFFING_CHECK_TESTS: "0"
           OFFING_VERIFY_ACTION_BUNDLE: ${{ !inputs.dry_run && '1' || '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/offing-candidate"

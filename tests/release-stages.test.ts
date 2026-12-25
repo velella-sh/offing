@@ -213,6 +213,15 @@ test("release publication and consumer workflows wire the same opt-in lifecycle 
   assert.equal(steps[latencyIndex]?.["continue-on-error"], undefined);
   assert.equal(steps[packIndex]?.env?.OFFING_HOOK_LATENCY, "0");
   assert.equal(steps[packIndex]?.if, undefined);
+  // The pack skips the suite only because the shard jobs of the same workflow run all of it.
+  assert.equal(steps[packIndex]?.env?.OFFING_CHECK_TESTS, "0");
+  const { test: shards } = pack.jobs;
+  assert.equal(shards.if, undefined);
+  assert.equal(shards["continue-on-error"], undefined);
+  const run = shards.steps.find((step: { run?: string }) => step.run === "node tools/run-tests.ts");
+  assert.equal(run?.env?.OFFING_TEST_SHARD, "${{ matrix.shard }}");
+  assert.equal(run?.env?.OFFING_TEST_SHARD_COUNT, String(shards.strategy.matrix.shard.length));
+  assert.deepEqual(shards.strategy.matrix.shard, [0, 1, 2]);
   assert.deepEqual(release.jobs["first-minute"].needs, ["npm-candidate"]);
   assert.match(release.jobs["first-minute"].if, /!cancelled\(\).*needs\.npm-candidate\.result == 'success'/);
   assert.doesNotMatch(release.jobs["first-minute"].if, /dry_run/);
