@@ -223,7 +223,7 @@ function helmSelectorNonEmpty(lines: readonly string[], apiLine: number, kindLin
   for (let index = spec + 1; index < end; index++) {
     const line = lines[index] ?? "";
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
+    if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("{{")) continue;
     const indent = leadingSpaces(line);
     if (indent === 0) break;
     const selector = /^(\s*)selector:\s*(.*)$/.exec(line);
@@ -261,22 +261,55 @@ function inlineSelectorNonEmpty(rest: string): boolean {
   return (isMap(labels) && labels.items.length > 0) || (isSeq(expressions) && expressions.items.length > 0);
 }
 
+interface SelectorField {
+  indent: number;
+  hasEntry: boolean;
+}
+
+type SelectorStep = { kind: "continue"; field?: SelectorField } | { kind: "break" } | { kind: "non-empty" };
+
 function selectorHasEntry(lines: readonly string[], selector: number, indent: number, end: number): boolean {
+  let field: SelectorField | undefined;
   for (let index = selector + 1; index < end; index++) {
     const line = lines[index] ?? "";
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
-    if (leadingSpaces(line) <= indent) break;
-    if (/^\{\{-?\s*(?:end|else|if|with|range)\b/.test(trimmed)) continue;
-    const labels = /^(?:matchLabels|matchExpressions)\s*:\s*(.*)$/.exec(trimmed);
-    if (labels) {
-      const rest = (labels[1] ?? "").replace(/#.*$/, "").trim();
-      if (rest === "") continue;
-      return !/^(\{\s*\}|\[\s*\]|null|~)$/.test(rest);
-    }
-    return true;
+    const step = selectorStep(line, trimmed, indent, field);
+    if (step.kind === "break") break;
+    if (step.kind === "non-empty") return true;
+    field = step.field;
   }
-  return false;
+  return field?.hasEntry ?? false;
+}
+
+function selectorStep(line: string, trimmed: string, indent: number, field: SelectorField | undefined): SelectorStep {
+  if (trimmed.startsWith("{{")) {
+    if (field && !isTemplateDirective(trimmed) && leadingSpaces(line) > field.indent) field.hasEntry = true;
+    return { kind: "continue", ...(field ? { field } : {}) };
+  }
+  const lineIndent = leadingSpaces(line);
+  if (lineIndent <= indent) return { kind: "break" };
+  if (field && lineIndent > field.indent) {
+    if (!isEmptySelectorValue(trimmed)) field.hasEntry = true;
+    return { kind: "continue", field };
+  }
+  if (field?.hasEntry) return { kind: "non-empty" };
+  const key = /^(matchLabels|matchExpressions)\s*:\s*(.*)$/.exec(trimmed);
+  if (!key) return { kind: "continue" };
+  const rest = (key[2] ?? "").replace(/#.*$/, "").trim();
+  return {
+    kind: "continue",
+    field: { indent: lineIndent, hasEntry: rest !== "" && !isEmptySelectorValue(rest) },
+  };
+}
+
+/** Template control or comment actions do not write a selector entry; value actions such as `include` do. */
+function isTemplateDirective(trimmed: string): boolean {
+  return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block)\b|\/\*)/.test(trimmed);
+}
+
+function isEmptySelectorValue(value: string): boolean {
+  return /^(?:-\s*)?(?:\{\s*\}|\[\s*\]|null|~)$/.test(value);
 }
 
 function leadingSpaces(line: string): number {
