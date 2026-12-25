@@ -43,7 +43,8 @@ export async function countCiUsage(
       await pause();
       const url = `${API}search/code?q=${encodeURIComponent(query)}&per_page=100&page=${page}`;
       const response = await read(url, "application/vnd.github+json");
-      if (response.status !== 200) throw new Error(`GitHub code search returned HTTP ${response.status}.`);
+      if (response.status !== 200)
+        throw new Error(`GitHub code search returned HTTP ${response.status}: ${response.text.slice(0, 300)}`);
       const body = searchPage.parse(JSON.parse(response.text));
       lowerBound ||= body.incomplete_results || body.total_count > 1000;
       for (const hit of body.items) {
