@@ -33,18 +33,50 @@ function tally(counts: Counts, rule: string): Counters {
   return entry;
 }
 
-/** Attribute a proposed patch to one finding at a time, so nearby edits never count as its fix. */
-export async function classifyFixCoverage(scan: ScanResult, plan: Plan = planFixReport): Promise<Counts> {
+export interface CauseCount {
+  findings: number;
+  rules: Set<string>;
+}
+
+export type Causes = Map<string, CauseCount>;
+
+export interface Coverage {
+  counts: Counts;
+  causes: Causes;
+}
+
+/** Classify every finding, grouping those with no proposed patch by the reason they stayed uncovered. */
+export async function classifyCoverage(scan: ScanResult, plan: Plan = planFixReport): Promise<Coverage> {
   const counts: Counts = new Map();
+  const causes: Causes = new Map();
   const ambient = new Set((await plan({ ...scan, findings: [] })).patches.map(patchKey));
   for (const finding of scan.findings) {
     const row = tally(counts, finding.ruleId);
     const { patches, refusals } = await plan({ ...scan, findings: [finding] });
+    const refusal = refusals.find(({ findingId }) => findingId === finding.id);
     if (patches.some((patch) => addressesFinding(finding, patch.path) && !ambient.has(patchKey(patch)))) row.patched++;
-    else if (refusals.some(({ findingId }) => findingId === finding.id)) row.refused++;
-    else row.unfixed++;
+    else if (refusal) {
+      row.refused++;
+      tallyCause(causes, finding, refusal.reason);
+    } else {
+      row.unfixed++;
+      tallyCause(causes, finding, "no automatic fixer");
+    }
   }
-  return counts;
+  return { counts, causes };
+}
+
+function tallyCause(causes: Causes, finding: Finding, reason: string): void {
+  const cause = finding.dependencyPath?.length ? "transitive dependency (declared only in a lockfile)" : reason;
+  const row = causes.get(cause) ?? { findings: 0, rules: new Set<string>() };
+  row.findings++;
+  row.rules.add(finding.ruleId);
+  causes.set(cause, row);
+}
+
+/** Attribute a proposed patch to one finding at a time, so nearby edits never count as its fix. */
+export async function classifyFixCoverage(scan: ScanResult, plan: Plan = planFixReport): Promise<Counts> {
+  return (await classifyCoverage(scan, plan)).counts;
 }
 
 function patchKey(patch: FixerPatch): string {
@@ -82,13 +114,46 @@ export function coverageTable(counts: Counts): string {
   ].join("\n");
 }
 
+function combineCauses(reports: Causes[]): Causes {
+  const total: Causes = new Map();
+  for (const report of reports) {
+    for (const [cause, entry] of report) {
+      const row = total.get(cause) ?? { findings: 0, rules: new Set<string>() };
+      row.findings += entry.findings;
+      for (const rule of entry.rules) row.rules.add(rule);
+      total.set(cause, row);
+    }
+  }
+  return total;
+}
+
+function escapeCell(value: string): string {
+  return value.replace(/\|/g, "\\|");
+}
+
+export function causesTable(causes: Causes): string {
+  const ranked = [...causes].sort(([left], [right]) => left.localeCompare(right));
+  ranked.sort(([, left], [, right]) => right.findings - left.findings);
+  return [
+    "| Cause | Findings | Rules |",
+    "| --- | ---: | --- |",
+    ...ranked.map(
+      ([cause, row]) =>
+        `| ${escapeCell(cause)} | ${row.findings} | ${[...row.rules]
+          .sort()
+          .map((rule) => `\`${rule}\``)
+          .join(", ")} |`,
+    ),
+  ].join("\n");
+}
+
 interface Build {
   scanRepository: typeof scanRepository;
   builtInDetectors: typeof builtInDetectors;
   planFixReport: Plan;
 }
 
-async function baselineBuild(path: string): Promise<Build> {
+async function loadBuild(path: string, label: string): Promise<Build> {
   const readModule = async (file: string): Promise<unknown> => {
     const module: unknown = await import(pathToFileURL(resolve(path, "src", file)).href);
     return module;
@@ -103,7 +168,7 @@ async function baselineBuild(path: string): Promise<Build> {
     !hasExport(detectors, "builtInDetectors") ||
     !hasExport(fix, "planFixReport")
   )
-    throw new Error("The baseline dist directory is missing its engine, detectors, or fix planner.");
+    throw new Error(`The ${label} dist directory is missing its engine, detectors, or fix planner.`);
   return {
     scanRepository: engine.scanRepository,
     builtInDetectors: detectors.builtInDetectors,
@@ -123,6 +188,7 @@ async function run(argv: string[]) {
     options: {
       cache: { type: "string" },
       baseline: { type: "string" },
+      build: { type: "string" },
       output: { type: "string" },
       repo: { type: "string", multiple: true },
       detector: { type: "string", multiple: true },
@@ -153,12 +219,14 @@ async function run(argv: string[]) {
   });
   if (missing.length > 0) throw new Error(describeMissingEntries(missing));
 
-  const build = { scanRepository, builtInDetectors, planFixReport };
-  const base = values.baseline ? await baselineBuild(values.baseline) : undefined;
+  const build = values.build
+    ? await loadBuild(values.build, "measured")
+    : { scanRepository, builtInDetectors, planFixReport };
+  const base = values.baseline ? await loadBuild(values.baseline, "baseline") : undefined;
   const settings = { scannedAt, noCache: true };
-  async function measure(config: Build, path: string) {
+  async function measure(config: Build, path: string): Promise<Coverage> {
     const detectors = config.builtInDetectors.filter(({ id }) => selected.size === 0 || selected.has(id));
-    return classifyFixCoverage(await config.scanRepository(path, detectors, settings), config.planFixReport);
+    return classifyCoverage(await config.scanRepository(path, detectors, settings), config.planFixReport);
   }
   const concurrency = resolveCorpusConcurrency(
     values.concurrency ? ["--concurrency", values.concurrency] : [],
@@ -167,7 +235,7 @@ async function run(argv: string[]) {
   const reports = await inBatches(repositories, concurrency, async (entry) => {
     const root = corpusCachePath(cache, entry);
     try {
-      const before = base ? await measure(base, root) : new Map<string, Counters>();
+      const before: Coverage = base ? await measure(base, root) : { counts: new Map(), causes: new Map() };
       return { before, after: await measure(build, root) };
     } catch (error) {
       throw new Error(`Unable to measure ${entry.repository}@${entry.commit}`, { cause: error });
@@ -178,9 +246,18 @@ async function run(argv: string[]) {
     `Pinned checkouts measured on ${day}: ${repositories.length} of ${corpus.repositories.length}.`,
     `Detectors: ${selected.size > 0 ? [...selected].sort().join(", ") : "all"}.`,
     ...(markers.size > 0 ? [`Additional accepted sparse markers: ${[...markers].sort().join(", ")}.`] : []),
-    ...(base ? ["## Baseline", coverageTable(combine(reports.map(({ before }) => before)))] : []),
+    ...(base
+      ? [
+          "## Baseline",
+          coverageTable(combine(reports.map(({ before }) => before.counts))),
+          "### Uncovered by cause",
+          causesTable(combineCauses(reports.map(({ before }) => before.causes))),
+        ]
+      : []),
     "## Current",
-    coverageTable(combine(reports.map(({ after }) => after))),
+    coverageTable(combine(reports.map(({ after }) => after.counts))),
+    "### Uncovered by cause",
+    causesTable(combineCauses(reports.map(({ after }) => after.causes))),
   ];
   const output = sections.join("\n\n") + "\n";
   if (values.output) await writeFile(values.output, output);

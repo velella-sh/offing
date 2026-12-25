@@ -158,7 +158,7 @@ function apiEdits(
   for (const [index, line] of before.split("\n").entries()) {
     const edit = targets.get(index + 1);
     if (edit) {
-      const changed = apiLineEdits(edit, line, index + 1, offset, helm, template, manifest);
+      const changed = apiLineEdits(edit, line, index + 1, offset, helm, template, manifest, before);
       if (typeof changed === "string") {
         for (const finding of findings.filter(({ location }) => location.line === index + 1))
           refuse?.(finding, changed);
@@ -177,17 +177,91 @@ function apiLineEdits(
   helm: boolean,
   template: ReturnType<typeof parseTemplate>,
   manifest: ReturnType<typeof readManifest> | undefined,
+  contents: string,
 ): Edit[] | string {
   const match = API_VERSION_LINE.exec(line);
   if (!match) return "The line is not an `apiVersion` declaration.";
   if (match[2] !== edit.from) return "The line no longer carries the API version the finding names.";
   if (helm && (line.includes("{{") || !template.some(({ line, value }) => line === number && value === edit.from)))
     return "The Helm apiVersion is not an unambiguous literal declaration.";
-  if (helm && edit.structural) return "The Helm resource needs a spec migration. Review the migration packet.";
+  if (helm && edit.structural) {
+    const helmReason = helmStructuralReason(contents, number, edit.structural, template);
+    if (helmReason !== undefined) return helmReason;
+  }
   const schema = edit.structural && manifest ? structuralEdits(manifest, number, edit.structural) : [];
   if (typeof schema === "string") return schema;
   const start = offset + (match[1]?.length ?? 0);
   return [{ start, end: start + edit.from.length, replacement: edit.to }, ...schema];
+}
+
+/** Why a structural Kubernetes edit cannot be applied to a Helm template, or undefined when it can. */
+function helmStructuralReason(
+  before: string,
+  number: number,
+  structural: NonNullable<ApiEdit["structural"]>,
+  template: ReturnType<typeof parseTemplate>,
+): string | undefined {
+  if (structural.kind !== "PodDisruptionBudget")
+    return "The Helm resource needs a spec migration. Review the migration packet.";
+  const declaration = template.find((item) => item.line === number);
+  if (declaration?.resource !== structural.kind) return "The Helm resource kind does not match the finding.";
+  const lines = before.split(/\r\n|\n|\r/);
+  return helmSelectorNonEmpty(lines, number, declaration.kindLine)
+    ? undefined
+    : "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet.";
+}
+
+/** True when the template keeps a literal or templated, non-empty selector under its top-level spec. */
+function helmSelectorNonEmpty(lines: readonly string[], apiLine: number, kindLine: number): boolean {
+  const end = nextDocument(lines, apiLine);
+  const spec = findSpec(lines, kindLine, end);
+  if (spec === undefined) return false;
+  for (let index = spec + 1; index < end; index++) {
+    const line = lines[index] ?? "";
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const indent = leadingSpaces(line);
+    if (indent === 0) break;
+    const selector = /^(\s*)selector:\s*(.*)$/.exec(line);
+    if (!selector) continue;
+    const rest = (selector[2] ?? "").replace(/#.*$/, "").trim();
+    if (rest === "") return selectorHasEntry(lines, index, indent, end);
+    return !rest.startsWith("{{") && !/^(\{\s*\}|\[\s*\]|null|~)$/.test(rest);
+  }
+  return false;
+}
+
+function nextDocument(lines: readonly string[], start: number): number {
+  for (let index = start; index < lines.length; index++)
+    if (/^---(?:\s+#.*|\s*)$/.test(lines[index] ?? "")) return index;
+  return lines.length;
+}
+
+function findSpec(lines: readonly string[], kindLine: number, end: number): number | undefined {
+  for (let index = kindLine; index < end; index++) if (/^spec:\s*(?:#.*)?$/.test(lines[index] ?? "")) return index;
+  return undefined;
+}
+
+function selectorHasEntry(lines: readonly string[], selector: number, indent: number, end: number): boolean {
+  for (let index = selector + 1; index < end; index++) {
+    const line = lines[index] ?? "";
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    if (leadingSpaces(line) <= indent) break;
+    if (/^\{\{-?\s*(?:end|else|if|with|range)\b/.test(trimmed)) continue;
+    const labels = /^(?:matchLabels|matchExpressions)\s*:\s*(.*)$/.exec(trimmed);
+    if (labels) {
+      const rest = (labels[1] ?? "").replace(/#.*$/, "").trim();
+      if (rest === "") continue;
+      return !/^(\{\s*\}|\[\s*\]|null|~)$/.test(rest);
+    }
+    return true;
+  }
+  return false;
+}
+
+function leadingSpaces(line: string): number {
+  return /^\s*/.exec(line)?.[0]?.length ?? 0;
 }
 
 /** Why the finding names no safe rewrite, decided from the finding itself. */

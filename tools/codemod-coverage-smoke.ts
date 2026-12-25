@@ -12,9 +12,11 @@ const fixtures = resolve("tests/fixtures/codemods");
 const cases = [
   "runtime-pins/public-toolchain",
   "python/public-packaging-config",
+  "python/notebook-kernel",
   "github-actions-uses/public-runtime-matrix",
   "action-runtime/idempotency",
   "kubernetes/public-api-migrations",
+  "kubernetes/helm-pdb",
   "kubernetes/api-manual-cases",
 ];
 

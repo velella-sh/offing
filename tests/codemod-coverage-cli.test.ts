@@ -84,6 +84,8 @@ test("a run over one cached checkout writes the baseline and current tables to a
     day,
     "--baseline",
     dist,
+    "--build",
+    dist,
     "--output",
     output,
   ]);
@@ -94,6 +96,15 @@ test("a run over one cached checkout writes the baseline and current tables to a
     "| `python.runtime.eol-3.9-and-older` | 0 | 1 | 1 |",
     "| `nodejs.runtime.eol-20` | 1 | 0 | 0 |",
   ]);
+  const causes = [
+    "### Uncovered by cause",
+    [
+      "| Cause | Findings | Rules |",
+      "| --- | ---: | --- |",
+      "| no automatic fixer | 1 | `python.runtime.eol-3.9-and-older` |",
+      "| The python_requires constraint needs a single literal lower bound. | 1 | `python.runtime.eol-3.9-and-older` |",
+    ].join("\n"),
+  ].join("\n\n");
   assert.equal(
     await readFile(output, "utf8"),
     [
@@ -102,8 +113,10 @@ test("a run over one cached checkout writes the baseline and current tables to a
       "Detectors: all.",
       "## Baseline",
       current,
+      causes,
       "## Current",
       current,
+      causes,
     ].join("\n\n") + "\n",
   );
 });
@@ -140,6 +153,15 @@ test("selected detectors and accepted sparse markers are named and their counts 
       "Additional accepted sparse markers: sparse:older-declarations.",
       "## Current",
       table(["| `python.runtime.eol-3.9-and-older` | 0 | 1 | 1 |", "| `nodejs.runtime.eol-20` | 2 | 0 | 0 |"]),
+      [
+        "### Uncovered by cause",
+        [
+          "| Cause | Findings | Rules |",
+          "| --- | ---: | --- |",
+          "| no automatic fixer | 1 | `python.runtime.eol-3.9-and-older` |",
+          "| The python_requires constraint needs a single literal lower bound. | 1 | `python.runtime.eol-3.9-and-older` |",
+        ].join("\n"),
+      ].join("\n\n"),
     ].join("\n\n") + "\n",
   );
 });

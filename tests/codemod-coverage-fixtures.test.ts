@@ -40,6 +40,32 @@ test("coverage attributes refused and missing patches to distinct rules", async 
   assert.match(coverageTable(counts), /\| `python\.runtime\.eol-3\.9-and-older` \| 0 \| 1 \| 1 \|\n\| `nodejs/);
 });
 
+test("notebook kernel version is raised and a cell runtime declaration is refused", async (t) => {
+  t.after(cleanup);
+  const notebook = {
+    cells: [
+      {
+        cell_type: "code",
+        execution_count: null,
+        metadata: {},
+        outputs: [],
+        source: ["%conda install python=3.9\n"],
+      },
+    ],
+    metadata: {
+      kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
+      language_info: { name: "python", version: "3.9.5" },
+    },
+    nbformat: 4,
+    nbformat_minor: 4,
+  };
+  const root = await repository({ "analysis.ipynb": `${JSON.stringify(notebook, null, 1)}\n` });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 1);
+  assert.match(plan.patches[0]?.diff ?? "", /"version": "3\.11"/);
+  assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
+});
+
 test("setup expressions stay unclassified and cannot produce a runtime edit", async (t) => {
   t.after(cleanup);
   const root = await repository({
