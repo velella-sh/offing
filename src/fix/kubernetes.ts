@@ -3,7 +3,7 @@ import { planHelmChartReplacements } from "./helm-chart.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 
-import { isMap, isSeq, parseDocument } from "yaml";
+import { isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { looksLikeHelmTemplateOutput } from "../detectors/kubernetes/index.js";
 import { parseTemplate } from "../detectors/kubernetes/parse-helm.js";
@@ -284,13 +284,14 @@ function selectorHasEntry(lines: readonly string[], selector: number, indent: nu
 
 function selectorStep(line: string, trimmed: string, indent: number, field: SelectorField | undefined): SelectorStep {
   if (trimmed.startsWith("{{")) {
-    if (field && !isTemplateDirective(trimmed) && leadingSpaces(line) > field.indent) field.hasEntry = true;
+    if (field && belongsToField(field, leadingSpaces(line), trimmed) && isNonEmptyYamlEntry(trimmed))
+      field.hasEntry = true;
     return { kind: "continue", ...(field ? { field } : {}) };
   }
   const lineIndent = leadingSpaces(line);
   if (lineIndent <= indent) return { kind: "break" };
-  if (field && lineIndent > field.indent) {
-    if (!isEmptySelectorValue(trimmed)) field.hasEntry = true;
+  if (field && belongsToField(field, lineIndent, trimmed)) {
+    if (isNonEmptyYamlEntry(trimmed)) field.hasEntry = true;
     return { kind: "continue", field };
   }
   if (field?.hasEntry) return { kind: "non-empty" };
@@ -299,8 +300,12 @@ function selectorStep(line: string, trimmed: string, indent: number, field: Sele
   const rest = (key[2] ?? "").replace(/#.*$/, "").trim();
   return {
     kind: "continue",
-    field: { indent: lineIndent, hasEntry: rest !== "" && !isEmptySelectorValue(rest) },
+    field: { indent: lineIndent, hasEntry: rest !== "" && isNonEmptyYamlEntry(rest) },
   };
+}
+
+function belongsToField(field: SelectorField, lineIndent: number, trimmed: string): boolean {
+  return lineIndent > field.indent || (lineIndent === field.indent && trimmed.startsWith("-"));
 }
 
 /** Template control or comment actions do not write a selector entry; value actions such as `include` do. */
@@ -308,8 +313,21 @@ function isTemplateDirective(trimmed: string): boolean {
   return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block)\b|\/\*)/.test(trimmed);
 }
 
-function isEmptySelectorValue(value: string): boolean {
-  return /^(?:-\s*)?(?:\{\s*\}|\[\s*\]|null|~)$/.test(value);
+/** A YAML value has selector entries unless it is an empty, scalar, or anchored/tagged empty value. */
+function isNonEmptyYamlEntry(value: string): boolean {
+  if (value.includes("{{")) return !isTemplateDirective(value);
+  const document = parseDocument(value, { merge: false, prettyErrors: false });
+  if (document.errors.length > 0) return false;
+  const content: unknown = document.contents;
+  if (isMap(content)) return content.items.length > 0;
+  if (isSeq(content)) return content.items.some((item) => !isEmptyYamlNode(item));
+  return false;
+}
+
+function isEmptyYamlNode(node: unknown): boolean {
+  if (isMap(node)) return node.items.length === 0;
+  if (isSeq(node)) return node.items.length === 0;
+  return isScalar(node) && (node.value === null || node.value === undefined || node.value === "");
 }
 
 function leadingSpaces(line: string): number {
