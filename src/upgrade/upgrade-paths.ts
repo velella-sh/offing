@@ -3,7 +3,7 @@ import type { CompatibilityTable } from "@velella/ebb/compat";
 import { buildDomains, byIdentity, type Domain } from "./paths-domains.js";
 import { checkTargets, jointChanges, rankPaths, search, selectionsOf } from "./paths-search.js";
 import { classifySupport, compatibilityChecker, supportAllows, type TupleContext } from "./paths-support.js";
-import type { SupportOptimizerUnknown, SupportOptimizerWindow } from "./support-optimizer.js";
+import type { SupportOptimizerUnknown } from "./support-types.js";
 
 export type * from "./paths-types.js";
 import type { UpgradePathsOptions, UpgradePath, UpgradePathBlocker, UpgradePathsResult } from "./paths-types.js";
