@@ -61,5 +61,17 @@ test("forecast reports unclassified components and unknown npm packages with loc
     text.stdout,
     /^No data\n[\s\S]*unknown-package \(pkg:npm\/unknown-package\) at package\.json:7: no lifecycle rule/m,
   );
+  const requestUrls = text.stdout
+    .split("\n")
+    .filter((line) => line.startsWith("    Request a rule in Ebb: "))
+    .map((line) => new URL(line.slice("    Request a rule in Ebb: ".length)));
+  assert.equal(requestUrls.length, 3);
+  assert.equal(requestUrls[2]?.searchParams.get("template"), "new-product.yml");
+  assert.equal(requestUrls[2]?.searchParams.get("title"), "data: add unknown-package");
+  assert.equal(requestUrls[2]?.searchParams.get("purl"), "pkg:npm/unknown-package");
+  assert.equal(requestUrls[1]?.searchParams.get("purl"), null);
+  for (const url of requestUrls) {
+    assert.equal(url.origin + url.pathname, "https://github.com/velella-sh/ebb/issues/new");
+  }
   assert.deepEqual(await runCli(args, { env: { NO_COLOR: undefined } }), text);
 });

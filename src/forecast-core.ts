@@ -60,6 +60,18 @@ export function locationText({ path, line }: SourceLocation): string {
   return line === undefined ? singleLine(path) : `${singleLine(path)}:${line}`;
 }
 
+const EBB_NEW_PRODUCT_FORM = "https://github.com/velella-sh/ebb/issues/new";
+
+/** Prefilled Ebb new-product form link for one component with no lifecycle rule. */
+function ebbRequestUrl({ component, reference }: UnclassifiedReference): string {
+  const query = new URLSearchParams({
+    template: "new-product.yml",
+    title: `data: add ${component}`,
+  });
+  if (reference.startsWith("pkg:")) query.set("purl", reference);
+  return `${EBB_NEW_PRODUCT_FORM}?${query.toString()}`;
+}
+
 /** Render the affected events by horizon with the original locations and explicit data gaps. */
 export function renderForecastText(forecast: RepositoryForecast): string {
   const lines = [
@@ -82,9 +94,11 @@ export function renderForecastText(forecast: RepositoryForecast): string {
 
   if (forecast.noData.length > 0) {
     lines.push("", "No data");
-    for (const { component, reference, reason, location } of forecast.noData) {
+    for (const entry of forecast.noData) {
+      const { component, reference, reason, location } = entry;
       lines.push(
         `  ${singleLine(component)} (${singleLine(reference)}) at ${locationText(location)}: ${singleLine(reason)}`,
+        `    Request a rule in Ebb: ${ebbRequestUrl(entry)}`,
       );
     }
   }
