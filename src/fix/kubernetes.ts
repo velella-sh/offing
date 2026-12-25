@@ -255,9 +255,7 @@ function findSpec(lines: readonly string[], start: number, end: number): number 
 /** A one-line flow selector is accepted only when its YAML map has a non-empty selector field. */
 function inlineSelectorNonEmpty(rest: string): boolean {
   if (rest.includes("{{")) return false;
-  const document = parseFlowYaml(rest);
-  if (!document || document.errors.length > 0) return false;
-  const value: unknown = document.toJS();
+  const value = parseFlowValue(rest);
   if (!isRecord(value)) return false;
   const labels = value.matchLabels;
   const expressions = value.matchExpressions;
@@ -267,9 +265,11 @@ function inlineSelectorNonEmpty(rest: string): boolean {
   );
 }
 
-function parseFlowYaml(value: string): ReturnType<typeof parseDocument> | undefined {
+function parseFlowValue(value: string): unknown {
   try {
-    return parseDocument(value, { merge: true, prettyErrors: false });
+    const document = parseDocument(value, { merge: true, prettyErrors: false });
+    if (document.errors.length > 0) return undefined;
+    return document.toJS();
   } catch {
     return undefined;
   }
@@ -356,9 +356,7 @@ function isTemplateDirective(trimmed: string): boolean {
 /** A YAML value has selector entries unless it is an empty, scalar, or empty-merge value. */
 function isNonEmptyYamlEntry(value: string): boolean {
   if (value.includes("{{")) return !isTemplateDirective(value);
-  const document = parseFlowYaml(value);
-  if (!document || document.errors.length > 0) return false;
-  return hasYamlEntries(document.toJS());
+  return hasYamlEntries(parseFlowValue(value));
 }
 
 function hasYamlEntries(value: unknown): boolean {

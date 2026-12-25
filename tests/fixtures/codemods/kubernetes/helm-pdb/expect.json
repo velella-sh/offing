@@ -74,7 +74,19 @@
     },
     {
       "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-alias-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
       "path": "chart/templates/merge-empty-pdb.yaml",
+      "line": 1,
+      "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
+    },
+    {
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "chart/templates/merge-null-pdb.yaml",
       "line": 1,
       "reason": "An empty or ambiguous PodDisruptionBudget selector can select every pod in policy/v1. Review the migration packet."
     },
