@@ -6,7 +6,8 @@ import { join, resolve } from "node:path";
 import { parsedClassifierLists } from "../src/detectors/python/classifiers.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
-import { fixers, planFixReport } from "../src/fix/index.js";
+import type { Finding, ScanResult } from "../src/domain.js";
+import { fixers, planFixReport, pythonFixer } from "../src/fix/index.js";
 import { testCases } from "../src/fix/kit/conformance.js";
 import {
   causesTable,
@@ -19,6 +20,24 @@ import { applyPatches, cleanup, repository } from "./codemod-helpers.js";
 
 const day = "2026-11-27T00:00:00.000Z";
 const scan = (root: string) => scanRepository(root, builtInDetectors, { scannedAt: day, noCache: true });
+
+function notebookFinding(path: string): Finding {
+  return {
+    id: `python.runtime.eol-3.9-and-older:${path}:1`,
+    ruleId: "python.runtime.eol-3.9-and-older",
+    detector: "python",
+    title: "Python 3.9 and older are end-of-life",
+    summary: "notebook kernel 3.9 includes Python 3.9.",
+    severity: "high",
+    confidence: "exact",
+    location: { path, line: 1, jsonPointer: "/metadata/language_info/version" },
+    sources: [],
+  };
+}
+
+function scanOf(root: string, findings: Finding[]): ScanResult {
+  return { schemaVersion: "offing.scan.v1", root, scannedAt: day, findings, diagnostics: [] };
+}
 
 for (const id of ["action-runtime", "github-actions-uses", "kubernetes", "python", "runtime-pins"]) {
   test(`${id} plans the pinned before, after and refusal cases`, async () => {
@@ -78,6 +97,44 @@ test("notebook kernel version is raised and a cell runtime declaration is refuse
   const plan = await planFixReport(await scan(root));
   assert.equal(plan.patches.length, 1);
   assert.match(plan.patches[0]?.diff ?? "", /"version": "3\.11"/);
+  assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
+});
+
+test("notebook fixer refuses unreadable and non-literal kernel metadata", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "broken.ipynb": "not json\n",
+    "numeric.ipynb": `${JSON.stringify({ metadata: { language_info: { name: "python", version: "three" } } })}\n`,
+  });
+  const plan = await planFixReport(scanOf(root, [notebookFinding("broken.ipynb"), notebookFinding("numeric.ipynb")]), [
+    pythonFixer,
+  ]);
+  assert.equal(plan.patches.length, 0);
+  assert.ok(plan.refusals.some(({ path, reason }) => path === "broken.ipynb" && /no readable metadata/.test(reason)));
+  assert.ok(
+    plan.refusals.some(({ path, reason }) => path === "numeric.ipynb" && /not a literal Python version/.test(reason)),
+  );
+});
+
+test("notebook cell runtime without kernel metadata is refused without a patch", async (t) => {
+  t.after(cleanup);
+  const notebook = {
+    cells: [
+      {
+        cell_type: "code",
+        execution_count: null,
+        metadata: {},
+        outputs: [],
+        source: ["%conda install python=3.9\n"],
+      },
+    ],
+    metadata: {},
+    nbformat: 4,
+    nbformat_minor: 4,
+  };
+  const root = await repository({ "cell.ipynb": `${JSON.stringify(notebook)}\n` });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 0);
   assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
 });
 
