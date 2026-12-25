@@ -29,7 +29,8 @@ The first line summarizes the nearest range:
 The **No data** section lists declarations the scan could not classify and direct npm dependencies
 in the root or its workspaces that have no rule in the active data. Each entry gives its reason and
 location, including the declaration line for npm dependencies, and a prefilled link to Ebb's
-new-product form. Opening the link sends nothing automatically. The forecast covers dated events and the gaps Offing identified.
+new-product form. Offing sends nothing until you open the link; opening it sends the prefilled
+values to GitHub. The forecast covers dated events and the gaps Offing identified.
 
 | Option | Effect |
 | --- | --- |

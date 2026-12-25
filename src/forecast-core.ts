@@ -1,6 +1,7 @@
 import type { LifecycleScan } from "@velella/ebb/domain";
 import { buildForecast } from "@velella/ebb/forecast";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
+import { parsePurl, purlIdentity } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import type { SourceLocation, UnclassifiedReference } from "./domain.js";
@@ -62,13 +63,26 @@ export function locationText({ path, line }: SourceLocation): string {
 
 const EBB_NEW_PRODUCT_FORM = "https://github.com/velella-sh/ebb/issues/new";
 
+/** Product name and PURL for a no-data entry; some detectors put the PURL in `component`. */
+function ebbProduct({ component, reference }: UnclassifiedReference): { name: string; purl?: string } {
+  const candidate = component.startsWith("pkg:") ? component : reference.startsWith("pkg:") ? reference : undefined;
+  if (candidate === undefined) return { name: component };
+  try {
+    const parsed = parsePurl(candidate);
+    return { name: parsed.name, purl: purlIdentity(parsed) };
+  } catch {
+    return { name: component };
+  }
+}
+
 /** Prefilled Ebb new-product form link for one component with no lifecycle rule. */
-function ebbRequestUrl({ component, reference }: UnclassifiedReference): string {
+function ebbRequestUrl(entry: UnclassifiedReference): string {
+  const { name, purl } = ebbProduct(entry);
   const query = new URLSearchParams({
     template: "new-product.yml",
-    title: `data: add ${component}`,
+    title: `data: add ${name}`,
   });
-  if (reference.startsWith("pkg:")) query.set("purl", reference);
+  if (purl !== undefined) query.set("purl", purl);
   return `${EBB_NEW_PRODUCT_FORM}?${query.toString()}`;
 }
 
