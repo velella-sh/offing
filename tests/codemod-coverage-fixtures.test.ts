@@ -8,7 +8,7 @@ import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { fixers, planFixReport } from "../src/fix/index.js";
 import { testCases } from "../src/fix/kit/conformance.js";
-import { classifyFixCoverage, coverageTable } from "../tools/codemod-coverage.js";
+import { causesTable, classifyFixCoverage, coverageTable } from "../tools/codemod-coverage.js";
 import { applyPatches, cleanup, repository } from "./codemod-helpers.js";
 
 const day = "2026-11-27T00:00:00.000Z";
@@ -40,30 +40,65 @@ test("coverage attributes refused and missing patches to distinct rules", async 
   assert.match(coverageTable(counts), /\| `python\.runtime\.eol-3\.9-and-older` \| 0 \| 1 \| 1 \|\n\| `nodejs/);
 });
 
+function notebook(version: string, source: string[] = []): string {
+  return `${JSON.stringify(
+    {
+      cells: source.length
+        ? [
+            {
+              cell_type: "code",
+              execution_count: null,
+              metadata: {},
+              outputs: [],
+              source,
+            },
+          ]
+        : [],
+      metadata: {
+        kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
+        language_info: { name: "python", version },
+      },
+      nbformat: 4,
+      nbformat_minor: 4,
+    },
+    null,
+    1,
+  )}\n`;
+}
+
 test("notebook kernel version is raised and a cell runtime declaration is refused", async (t) => {
   t.after(cleanup);
-  const notebook = {
-    cells: [
-      {
-        cell_type: "code",
-        execution_count: null,
-        metadata: {},
-        outputs: [],
-        source: ["%conda install python=3.9\n"],
-      },
-    ],
-    metadata: {
-      kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
-      language_info: { name: "python", version: "3.9.5" },
-    },
-    nbformat: 4,
-    nbformat_minor: 4,
-  };
-  const root = await repository({ "analysis.ipynb": `${JSON.stringify(notebook, null, 1)}\n` });
+  const root = await repository({ "analysis.ipynb": notebook("3.9.5", ["%conda install python=3.9\n"]) });
   const plan = await planFixReport(await scan(root));
   assert.equal(plan.patches.length, 1);
   assert.match(plan.patches[0]?.diff ?? "", /"version": "3\.11"/);
   assert.ok(plan.refusals.some(({ reason }) => /Only the notebook kernel metadata/.test(reason)));
+});
+
+test("upper-case notebook extension is fixed and a scheduled line is refused", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "ANALYSIS.IPYNB": notebook("3.9.5"),
+    "current.ipynb": notebook("3.11.5"),
+  });
+  const plan = await planFixReport(await scan(root));
+  assert.deepEqual(
+    plan.patches.map(({ path }) => path),
+    ["ANALYSIS.IPYNB"],
+  );
+  assert.ok(
+    plan.refusals.some(
+      ({ path, reason }) => path === "current.ipynb" && /not below the supported Python line/.test(reason),
+    ),
+  );
+});
+
+test("coverage cause table escapes backslashes and pipes", () => {
+  const table = causesTable(new Map([["a\\b | c", { findings: 1, rules: new Set(["rule"]) }]]));
+  assert.equal(
+    table,
+    ["| Cause | Findings | Rules |", "| --- | ---: | --- |", "| a\\\\b \\| c | 1 | `rule` |"].join("\n"),
+  );
 });
 
 test("setup expressions stay unclassified and cannot produce a runtime edit", async (t) => {

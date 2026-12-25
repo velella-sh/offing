@@ -60,7 +60,7 @@ function pythonTargets(findings: readonly Finding[]): Map<string, Finding[]> {
   const targets = new Map<string, Finding[]>();
   for (const finding of findings) {
     const name = basename(finding.location.path);
-    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(name) && !name.endsWith(".py") && !name.endsWith(".ipynb"))
+    if (!["pyproject.toml", "setup.cfg", "tox.ini"].includes(name) && !name.endsWith(".py") && !/\.ipynb$/i.test(name))
       continue;
     targets.set(finding.location.path, [...(targets.get(finding.location.path) ?? []), finding]);
   }
@@ -105,7 +105,7 @@ async function planFile(
 
   const name = basename(path);
   if (name.endsWith(".py")) return raiseScript(path, before, findings, supported, refuse);
-  if (name.endsWith(".ipynb")) return raiseNotebook(path, before, findings, supported, refuse);
+  if (/\.ipynb$/i.test(name)) return raiseNotebook(path, before, findings, supported, refuse);
   if (name === "setup.cfg" || name === "tox.ini") {
     const after = rewritePythonIni(name, path, before, findings, supported, refuse);
     return after === before ? undefined : { path, diff: renderDiff(path, before.slice(0, -1), after.slice(0, -1)) };
@@ -168,7 +168,11 @@ function raiseNotebook(
     return undefined;
   }
   const current = semver.coerce(node.value);
-  if (!current || !semver.lt(current, `${supported}.0`)) return undefined;
+  if (!current || !semver.lt(current, `${supported}.0`)) {
+    for (const finding of kernel)
+      refuse?.(finding, "The notebook kernel version is not below the supported Python line.");
+    return undefined;
+  }
   const edit: Edit = { start: node.offset, end: node.offset + node.length, replacement: JSON.stringify(supported) };
   return patchFor(path, before, [edit], true);
 }

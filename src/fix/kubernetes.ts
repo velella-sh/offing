@@ -3,6 +3,8 @@ import { planHelmChartReplacements } from "./helm-chart.js";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 
+import { isMap, isSeq, parseDocument } from "yaml";
+
 import { looksLikeHelmTemplateOutput } from "../detectors/kubernetes/index.js";
 import { parseTemplate } from "../detectors/kubernetes/parse-helm.js";
 import { patchFor } from "./codemods/shared/edits.js";
@@ -213,8 +215,10 @@ function helmStructuralReason(
 
 /** True when the template keeps a literal or templated, non-empty selector under its top-level spec. */
 function helmSelectorNonEmpty(lines: readonly string[], apiLine: number, kindLine: number): boolean {
-  const end = nextDocument(lines, apiLine);
-  const spec = findSpec(lines, kindLine, end);
+  const earliest = Math.min(apiLine, kindLine);
+  const start = previousDocument(lines, earliest - 2);
+  const end = nextDocument(lines, Math.max(apiLine, kindLine));
+  const spec = findSpec(lines, start, end);
   if (spec === undefined) return false;
   for (let index = spec + 1; index < end; index++) {
     const line = lines[index] ?? "";
@@ -226,9 +230,14 @@ function helmSelectorNonEmpty(lines: readonly string[], apiLine: number, kindLin
     if (!selector) continue;
     const rest = (selector[2] ?? "").replace(/#.*$/, "").trim();
     if (rest === "") return selectorHasEntry(lines, index, indent, end);
-    return !rest.startsWith("{{") && !/^(\{\s*\}|\[\s*\]|null|~)$/.test(rest);
+    return inlineSelectorNonEmpty(rest);
   }
   return false;
+}
+
+function previousDocument(lines: readonly string[], before: number): number {
+  for (let index = before; index >= 0; index--) if (/^---(?:\s+#.*|\s*)$/.test(lines[index] ?? "")) return index + 1;
+  return 0;
 }
 
 function nextDocument(lines: readonly string[], start: number): number {
@@ -237,9 +246,19 @@ function nextDocument(lines: readonly string[], start: number): number {
   return lines.length;
 }
 
-function findSpec(lines: readonly string[], kindLine: number, end: number): number | undefined {
-  for (let index = kindLine; index < end; index++) if (/^spec:\s*(?:#.*)?$/.test(lines[index] ?? "")) return index;
+function findSpec(lines: readonly string[], start: number, end: number): number | undefined {
+  for (let index = start; index < end; index++) if (/^spec:\s*(?:#.*)?$/.test(lines[index] ?? "")) return index;
   return undefined;
+}
+
+/** A one-line flow selector is accepted only when its YAML map has a non-empty selector field. */
+function inlineSelectorNonEmpty(rest: string): boolean {
+  if (rest.includes("{{")) return false;
+  const document = parseDocument(rest, { merge: false, prettyErrors: false });
+  if (document.errors.length > 0 || !isMap(document.contents)) return false;
+  const labels = document.contents.get("matchLabels", true);
+  const expressions = document.contents.get("matchExpressions", true);
+  return (isMap(labels) && labels.items.length > 0) || (isSeq(expressions) && expressions.items.length > 0);
 }
 
 function selectorHasEntry(lines: readonly string[], selector: number, indent: number, end: number): boolean {

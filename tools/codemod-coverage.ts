@@ -128,7 +128,7 @@ function combineCauses(reports: Causes[]): Causes {
 }
 
 function escapeCell(value: string): string {
-  return value.replace(/\|/g, "\\|");
+  return value.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 }
 
 export function causesTable(causes: Causes): string {
