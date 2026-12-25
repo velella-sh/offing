@@ -18,7 +18,6 @@ test("a mistyped option is a usage error, not a silently different result", asyn
       ["scan", root, "--format=json"],
       ["baseline", root, "--bogus"],
       ["forecast", root, "--month", "3"],
-      ["countdown", root, "--onse"],
       ["doctor", "--bogus"],
       ["renovate-preset", "--bogus"],
       ["dependabot-config", "--bogus"],
@@ -40,7 +39,6 @@ test("documented and shared options are still accepted", () => {
     ["scan", ".", "--no-cache", "--ignore", "a", "--min-support-days", "-5", "--kube-version", "1.29"],
     ["explain", "id", "--as-of", "2026-01-01", "--only", "npm"],
     ["report-issue", "id", "--output", "-"],
-    ["countdown", ".", "--today", "2026-01-01", "--once"],
     ["forecast", ".", "--min-confidence=high", "--target=nodejs@24"],
     ["diff", "a..b", "--demo"], // refused by the shared gate, with its own message
   ] as [string, ...string[]][]) {

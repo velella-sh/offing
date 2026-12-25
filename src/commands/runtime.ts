@@ -411,7 +411,7 @@ export async function repositoryPhase(state: Gated, ctx: CommandContext): Promis
   return undefined;
 }
 
-/** Scan severity gate syntax and `--as-of` / `--today`, checked before forecast, countdown, plan, fix, and the scan family. */
+/** Scan severity gate syntax and `--as-of` / `--today`, checked before forecast, plan, fix, and the scan family. */
 export function preScanPhase(state: Gated, ctx: CommandContext): number | undefined {
   const scanGate = state.optionValue("--fail-on") ?? state.config?.failOn ?? "none";
   if (state.command === "scan" && scanGate !== "none" && !severityValues.includes(scanGate as Severity)) {

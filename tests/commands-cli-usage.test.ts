@@ -138,23 +138,6 @@ test("forecast: --svg wins over --format mermaid and the plain and JSON renders 
   assert.doesNotMatch(text.stdout, /^<svg|^```mermaid/);
 });
 
-test("glance: a missing --as-of value and a second path fail with the usage line", async () => {
-  const root = await nodeRepository();
-  const other = await repository("glance-b");
-  for (const args of [["--as-of"], [root, other], ["--as-of", root, other]]) {
-    const run = await runCli(["glance", ...args]);
-    assert.equal(run.code, 2, args.join(" "));
-    assert.match(run.stderr, /Usage: offing glance/);
-  }
-});
-
-test("glance: --json on a scanned path stays a facts document", async () => {
-  const root = await nodeRepository();
-  const run = await runCli(["glance", root, "--json", "--as-of", "2026-10-25"]);
-  assert.equal(run.code, 0, run.stderr);
-  assert.equal(JSON.parse(run.stdout).asOf, "2026-10-25");
-});
-
 test("plan: unknown flags, a missing path pair, and a bare --wave fail as usage", async () => {
   const root = await nodeRepository();
   const other = await repository("plan-b");

@@ -5,7 +5,7 @@ description: "Every command runs locally. Scans read repository files and bundle
 
 # CLI reference
 
-`offing --help` prints every command with an example. This page is the readable version of the same reference: what each command does, which flags it takes, and the exit codes a script or agent can rely on. Passing `--help` anywhere prints the command list again.
+`offing --help` prints the three main jobs, `scan`, `fix` and `guard`; `offing --help --all` prints every command with an example. This page is the readable version of the same reference: what each command does, which flags it takes, and the exit codes a script or agent can rely on. Passing `--help` after a command name prints the full list too.
 
 Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan uses the network. Only `data update` and the Skill install in `setup --yes` download anything; see [Privacy](PRIVACY.md).
 
@@ -15,7 +15,7 @@ See [Offing configuration](CONFIG.md) for `offing config validate [path] [--json
 
 | Option | What it does |
 | --- | --- |
-| `-h`, `--help` | Print the command list and exit `0`. |
+| `-h`, `--help` | Print the three main jobs and exit `0`; with `--all` or after a command, print every command. |
 | `-v`, `--version` | Print the package version and exit `0`. |
 | `--debug` | On an unexpected failure (`internal`, exit `5`), print the stack trace to stderr. |
 | `--json` | Print a machine-readable document where the command supports one. Same as `--format json` for `scan`, `check`, and `forecast`. |
@@ -140,52 +140,6 @@ Lists dated end-of-life events in 3-, 6-, and 12-month ranges, with a weather su
 
 The SVG has no script and no external references, so it is safe to commit and embed as an image. [Showcase](SHOWCASE.md) covers embedding it in a README and refreshing it on a schedule.
 
-### `countdown`
-
-```bash
-offing countdown [path] [--as-of <YYYY-MM-DD>] [--limit <n>] [--json] [--once] [--no-animation]
-```
-
-Prints a live countdown to every dated lifecycle deadline that affects the repository: one row per subject, soonest first. Each row carries a bar scaled to the remaining time in a two-year window and the time left until 00:00 UTC on the deadline.
-
-| Flag | What it does |
-| --- | --- |
-| `--as-of <YYYY-MM-DD>` | Count down from 00:00 UTC on this date instead of now. |
-| `--limit <n>` | How many deadlines to show. Whole number of at least `1`; default `10`. |
-| `--json` | Print the rows in an `ebb.countdown.v1` document, with `subject`, `deadline`, `remainingSeconds`, `ruleId`, and `location` for each. |
-| `--once` | Print one frame and exit. |
-| `--no-animation` | Print one static frame instead of animating on a terminal. |
-
-Bars are green while more than 180 days remain, yellow from 30 to 180, red under 30, and dim once the deadline has passed. The command looks 24 months ahead, the span a full bar represents. On a terminal the frame redraws once per second for six seconds and stops on the final frame; Ctrl-C clears the timer and exits `130`. Off a terminal, with `--once`, or with `--no-animation` it prints one static frame. `--json` always prints one document, and its deadline dates match `forecast --json` for the same `--as-of`.
-
-### `status-card`
-
-```bash
-offing status-card [path] [--name <label>]
-```
-
-Prints a static SVG summary of the scan: finding counts, the next end of life, and the age of the lifecycle data.
-
-| Flag | What it does |
-| --- | --- |
-| `--name <label>` | Repository label shown on the card. Defaults to the directory name. |
-
-### `glance`
-
-```bash
-offing glance [path] [--as-of <YYYY-MM-DD>] [--json]
-```
-
-Prints a one-screen summary of the repository's lifecycle state, laid out like `neofetch`: the Offing mark on the left and the facts on the right — the repository name (from the git remote, or the folder), every detected ecosystem with its maturity level, findings by severity as colored blocks, the next deadline, the oldest ended item, and the lifecycle data version and age. The severity counts match `scan --json` for the same path.
-
-| Flag | What it does |
-| --- | --- |
-| `[path]` | Repository path. Default `.`. |
-| `--as-of <YYYY-MM-DD>` | Read the state as of this date instead of today. |
-| `--json` | Print the facts as an `offing.glance.v1` document, without the mark. |
-
-Below 80 terminal columns the mark is dropped and the facts keep the full width. On a terminal the severity blocks are colored; `NO_COLOR` turns that off. [Showcase](SHOWCASE.md) shows the card and [glance.tape](https://github.com/velella-sh/offing/blob/main/demos/glance.tape) records it.
-
 ### `prompt`
 
 ```bash
@@ -201,43 +155,6 @@ Prints a short shell prompt segment such as `⏳2` when the repository has lifec
 | `--symbol <s>` | Symbol before the count. Default `⏳`; `--symbol EOL:` gives ASCII. |
 
 [Prompt guide](PROMPT.md) has copy-paste snippets for Starship, oh-my-zsh, Powerlevel10k, fish, and bash.
-
-### `wrapped`
-
-```bash
-offing wrapped [path] [--year <YYYY>] [--svg <file>] [--json]
-```
-
-Prints a year-in-review of lifecycle findings for a Git repository: how many were fixed, how many were introduced, the net change, the longest-ended item still present, the top three CODEOWNERS owners by fixed findings (skipped when there is no CODEOWNERS file), and the next deadline in the coming year. Fixed and introduced counts match `offing diff <base>..<head> --json` for the same refs. The base is the last commit before 1 January of the year (or the first commit when none exists); the head is `HEAD`, or the last commit of that year when reviewing a past year. Scans read git objects only; the working tree is never modified.
-
-| Flag | What it does |
-| --- | --- |
-| `[path]` | Repository path. Default `.`. |
-| `--year <YYYY>` | Calendar year to review. Default: the current UTC year. |
-| `--svg <file>` | Write one 1200×630 summary card to this path instead of playing the terminal cards. Cannot be combined with `--json`. |
-| `--json` | Print the `offing.wrapped.v1` document. |
-| `--no-animation` | Print every card at once, even on a terminal. |
-
-On a terminal the cards play one at a time within six seconds. Off a terminal, or with `--no-animation`, the same content prints as static text. When the repository has no commit before the year, the command says so and compares against the first commit. [Showcase](SHOWCASE.md) shows the cards and [wrapped.tape](https://github.com/velella-sh/offing/blob/main/demos/wrapped.tape) records them.
-
-### `timelapse`
-
-```bash
-offing timelapse [path] [--from <YYYY-MM>] [--to <YYYY-MM>] [--svg <file>] [--json]
-```
-
-Plays a month-by-month time-lapse of how lifecycle findings age in a repository. The repository is scanned once; each month is projected with the same as-of logic as `scan --as-of` on that month's last day. Files that carry a finding whose deadline has been reached turn red, and a running count of appeared findings updates with each frame. Defaults cover this UTC month through 23 months ahead (24 frames).
-
-| Flag | What it does |
-| --- | --- |
-| `[path]` | Repository path. Default `.`. |
-| `--from <YYYY-MM>` | First month to show. Default: the current UTC month. |
-| `--to <YYYY-MM>` | Last month to show. Default: 23 months after `--from`. |
-| `--svg <file>` | Write a 1200×630 CSS-keyframe animation of the same frames. Cannot be combined with `--json`. |
-| `--json` | Print an array of `{ month, findings, files }`. |
-| `--no-animation` | Print every frame at once, even on a terminal. |
-
-On a terminal the frames play within six seconds. Off a terminal, under `CI`, or with `--no-animation`, the same content prints as static text. The SVG keeps the final frame under `prefers-reduced-motion` and avoids `<script>`, `<foreignObject>`, and external references so it survives GitHub's sanitizer. [Showcase](SHOWCASE.md) shows the play and [timelapse.tape](https://github.com/velella-sh/offing/blob/main/demos/timelapse.tape) records it.
 
 ### `upgrade`
 

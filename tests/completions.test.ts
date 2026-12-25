@@ -25,7 +25,7 @@ test("the CLI prints a completion script per shell and rejects anything else", (
 });
 
 test("--help carries one example per command", () => {
-  const { stdout } = run("--help");
+  const { stdout } = run("--help", "--all");
   assert.match(stdout, /Examples:/);
   for (const { example } of COMMANDS) assert.ok(stdout.includes(example), example);
 });

@@ -2,7 +2,7 @@
 # zsh completion for offing. Save it as _offing in a directory on $fpath, or: source <(offing completions zsh)
 _offing() {
   local -a commands
-  commands=('scan' 'baseline' 'forecast' 'forecast' 'countdown' 'plan' 'status-card' 'glance' 'drift' 'upgrade-check' 'inventory' 'badge' 'diff' 'drift' 'receipt' 'rollup' 'renovate-preset' 'dependabot-config' 'fix' 'check-snippet' 'guard' 'usage' 'mcp' 'data' 'watch' 'init' 'setup' 'new-detector' 'new-fixtures' 'rules' 'explain' 'context' 'doctor' 'report-issue' 'capabilities' 'completions' 'attest' 'autopilot' 'campaign-board' 'campaign' 'codemod' 'config' 'drivers' 'fleet' 'hook' 'lineage' 'lsp' 'migrate' 'org-dashboard' 'policy' 'prompt' 'proof' 'release-gate' 'rollback-readiness' 'timelapse' 'upgrade' 'verify' 'wrapped')
+  commands=('scan' 'baseline' 'forecast' 'forecast' 'plan' 'drift' 'upgrade-check' 'inventory' 'badge' 'diff' 'drift' 'receipt' 'rollup' 'renovate-preset' 'dependabot-config' 'fix' 'check-snippet' 'guard' 'usage' 'mcp' 'data' 'watch' 'init' 'setup' 'new-detector' 'new-fixtures' 'rules' 'explain' 'context' 'doctor' 'report-issue' 'capabilities' 'completions' 'attest' 'autopilot' 'campaign-board' 'campaign' 'codemod' 'config' 'drivers' 'fleet' 'hook' 'lineage' 'lsp' 'migrate' 'org-dashboard' 'policy' 'prompt' 'proof' 'release-gate' 'rollback-readiness' 'upgrade' 'verify')
   if (( CURRENT == 2 )); then
     compadd -a commands -- --help --version
     return
@@ -28,10 +28,7 @@ _offing() {
         baseline) _arguments '--output' '--data-version' '*:path:_files' ;;
         forecast) _arguments '--months' '--as-of' '--today' '--svg' '--animate' '--timeline' '--json' '--format' '--data-version' '--ics' '--force' '--target' '--effort' '--no-predicted' '--min-confidence' '--fleet' '--by' '--card' '--theme' '--digest' '--previous' '--owners' '--gitlab' '--gitlab-url' '*:path:_files' ;;
         forecast) _arguments '--months' '--as-of' '--today' '--timeline' '--json' '--format' '--data-version' '*:path:_files' ;;
-        countdown) _arguments '--as-of' '--limit' '--json' '--once' '--no-animation' '--no-cache' '--data-version' '*:path:_files' ;;
         plan) _arguments '--json' '--wave' '--data-version' '*:path:_files' ;;
-        status-card) _arguments '--name' '*:path:_files' ;;
-        glance) _arguments '--as-of' '--json' '*:path:_files' ;;
         drift) _arguments '--json' '--check' '--runtime' '--align' '--inventory' '--redact' '*:path:_files' ;;
         upgrade-check) _arguments '--to' '--json' '--graph' '--format' '--theme' '*:path:_files' ;;
         inventory) _arguments '--format' '--json' '--fail-on' '--redact' '*:path:_files' ;;
@@ -69,10 +66,8 @@ _offing() {
         prompt) _arguments '--format' '--symbol' '*:path:_files' ;;
         release-gate) _arguments '--sbom' '--attestation' '--subject' '--repo' '--signer-workflow' '--trusted-root' '--within-days' '--support-until' '--today' '--no-data' '--json' '--format' '*:path:_files' ;;
         rollback-readiness) _arguments '--candidate' '--within-days' '--support-until' '--today' '--no-data' '--json' '--format' '*:path:_files' ;;
-        timelapse) _arguments '--from' '--to' '--svg' '--json' '--no-animation' '*:path:_files' ;;
         upgrade) _arguments '--dry-run' '--pr' '*:path:_files' ;;
         verify) _arguments '--data-version' '--repo' '*:path:_files' ;;
-        wrapped) _arguments '--year' '--svg' '--json' '--no-animation' '*:path:_files' ;;
   esac
 }
 compdef _offing offing

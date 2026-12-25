@@ -8,7 +8,7 @@
 //   node dist/tools/examples.js <example> [command ...]
 //
 //   node dist/tools/examples.js gallery/kubernetes scan
-//   node dist/tools/examples.js gallery countdown --as-of 2026-10-25
+//   node dist/tools/examples.js gallery forecast --as-of 2026-10-25
 //   node dist/tools/examples.js drift/java drift --runtime java
 //   node dist/tools/examples.js codemods/dockerfile-legacy fix
 //

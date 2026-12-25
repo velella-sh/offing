@@ -11,6 +11,14 @@
   <a href="https://github.com/velella-sh/ebb"><img alt="EOL data by Ebb" src="https://raw.githubusercontent.com/velella-sh/offing/main/brand/badges/eol-data-by-ebb.svg"></a>
   <!-- <a href="https://skills.sh/velella-sh/offing/offing"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/offing"></a></p> -->
 
+**Three jobs:** find what is ending, fix it, and keep new deprecations out.
+
+| Job | Run |
+| --- | --- |
+| Find what reaches end of life | `npx @velella/offing scan .` |
+| Preview the fix, nothing is written | `npx @velella/offing fix . --dry-run` |
+| Stop a deprecated package before it is installed | `npx @velella/offing guard npm install <package>` |
+
 <p align="center"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/hero.gif" width="900" alt="Terminal recording: npx @velella/offing scan . reports the deprecated request package and an end-of-life Node.js range with file, line, replacement and sources, then offing fix . --dry-run previews the patch"></p>
 
 <p align="center"><a href="https://velella.sh/offing/i18n/zh/">中文</a> · <a href="https://velella.sh/offing/i18n/ja/">日本語</a> · <a href="https://velella.sh/offing/i18n/es/">Español</a> · <a href="https://velella.sh/offing/i18n/pt/">Português</a> · <a href="https://velella.sh/offing/i18n/fa/">فارسی</a></p>

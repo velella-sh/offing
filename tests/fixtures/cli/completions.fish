@@ -4,10 +4,7 @@ complete -c offing -n __fish_use_subcommand -a scan
 complete -c offing -n __fish_use_subcommand -a baseline
 complete -c offing -n __fish_use_subcommand -a forecast
 complete -c offing -n __fish_use_subcommand -a forecast
-complete -c offing -n __fish_use_subcommand -a countdown
 complete -c offing -n __fish_use_subcommand -a plan
-complete -c offing -n __fish_use_subcommand -a status-card
-complete -c offing -n __fish_use_subcommand -a glance
 complete -c offing -n __fish_use_subcommand -a drift
 complete -c offing -n __fish_use_subcommand -a upgrade-check
 complete -c offing -n __fish_use_subcommand -a inventory
@@ -54,10 +51,8 @@ complete -c offing -n __fish_use_subcommand -a prompt
 complete -c offing -n __fish_use_subcommand -a proof
 complete -c offing -n __fish_use_subcommand -a release-gate
 complete -c offing -n __fish_use_subcommand -a rollback-readiness
-complete -c offing -n __fish_use_subcommand -a timelapse
 complete -c offing -n __fish_use_subcommand -a upgrade
 complete -c offing -n __fish_use_subcommand -a verify
-complete -c offing -n __fish_use_subcommand -a wrapped
 complete -c offing -n __fish_use_subcommand -l help
 complete -c offing -n __fish_use_subcommand -l version
 complete -c offing -n '__fish_seen_subcommand_from completions' -a 'bash zsh fish'
@@ -129,19 +124,9 @@ complete -c offing -n '__fish_seen_subcommand_from forecast' -l timeline
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l json
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l format
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l data-version
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l as-of
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l limit
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l json
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l once
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l no-animation
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l no-cache
-complete -c offing -n '__fish_seen_subcommand_from countdown' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from plan' -l json
 complete -c offing -n '__fish_seen_subcommand_from plan' -l wave
 complete -c offing -n '__fish_seen_subcommand_from plan' -l data-version
-complete -c offing -n '__fish_seen_subcommand_from status-card' -l name
-complete -c offing -n '__fish_seen_subcommand_from glance' -l as-of
-complete -c offing -n '__fish_seen_subcommand_from glance' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l check
 complete -c offing -n '__fish_seen_subcommand_from drift' -l runtime
@@ -313,16 +298,7 @@ complete -c offing -n '__fish_seen_subcommand_from rollback-readiness' -l today
 complete -c offing -n '__fish_seen_subcommand_from rollback-readiness' -l no-data
 complete -c offing -n '__fish_seen_subcommand_from rollback-readiness' -l json
 complete -c offing -n '__fish_seen_subcommand_from rollback-readiness' -l format
-complete -c offing -n '__fish_seen_subcommand_from timelapse' -l from
-complete -c offing -n '__fish_seen_subcommand_from timelapse' -l to
-complete -c offing -n '__fish_seen_subcommand_from timelapse' -l svg
-complete -c offing -n '__fish_seen_subcommand_from timelapse' -l json
-complete -c offing -n '__fish_seen_subcommand_from timelapse' -l no-animation
 complete -c offing -n '__fish_seen_subcommand_from upgrade' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from upgrade' -l pr
 complete -c offing -n '__fish_seen_subcommand_from verify' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from verify' -l repo
-complete -c offing -n '__fish_seen_subcommand_from wrapped' -l year
-complete -c offing -n '__fish_seen_subcommand_from wrapped' -l svg
-complete -c offing -n '__fish_seen_subcommand_from wrapped' -l json
-complete -c offing -n '__fish_seen_subcommand_from wrapped' -l no-animation
