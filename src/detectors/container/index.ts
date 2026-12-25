@@ -19,7 +19,13 @@ import { candidateFiles } from "../kubernetes/index.js";
 import { relativePosix } from "../../paths.js";
 import { parseManifestImages } from "./parse-manifest.js";
 import { required } from "../../required.js";
-import { distroCodenameVersion, imageLifecycle, loadImageRules, rulesFor } from "./image-lifecycle.js";
+import {
+  distroCodenameVersion,
+  imageLifecycle,
+  lifecycleMatches,
+  loadImageRules,
+  rulesFor,
+} from "./image-lifecycle.js";
 import type { ImageRules } from "./image-lifecycle.js";
 import { readLineageInputs, type LineageDocument, type LineageInputs } from "../../lineage/inputs.js";
 import type { RootfsOsRelease, RootfsSnapshot } from "./rootfs.js";
@@ -338,10 +344,7 @@ function analyzeImage(candidate: ImageCandidate, location: Location, context: Ca
   if (!image) return {};
   const lifecycle = imageLifecycle(image, context);
   const findings: DetectorFinding[] = [];
-  for (const { rule, version } of [
-    ...(lifecycle.rule ? [{ rule: lifecycle.rule, version: lifecycle.version }] : []),
-    ...(lifecycle.extra ?? []),
-  ]) {
+  for (const { rule, version } of lifecycleMatches(lifecycle)) {
     const summary = `${candidate.path} uses ${candidate.value}. ${rule.summary}`;
     findings.push(withForecastVersion(candidateFinding(rule, location, summary, true), version));
   }

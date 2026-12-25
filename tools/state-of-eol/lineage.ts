@@ -1,4 +1,4 @@
-import { imageLifecycle, loadImageRules } from "../../src/detectors/container/image-lifecycle.js";
+import { imageLifecycle, lifecycleMatches, loadImageRules } from "../../src/detectors/container/image-lifecycle.js";
 import { parseImageReference } from "../../src/detectors/container/parse-image.js";
 import { buildImageLineage, type ImageChain } from "../../src/lineage/index.js";
 import type { LineageDocument } from "../../src/lineage/inputs.js";
@@ -12,9 +12,10 @@ function hasDirectEnd(document: LineageDocument, rules: Rules, asOf: string): bo
     if (stage.parent !== undefined) return false;
     const image = parseImageReference(stage.resolved);
     if (!image) return false;
-    const { rule } = imageLifecycle(image, rules);
-    const date = rule ? datedSupport(rule) : undefined;
-    return date !== undefined && date <= asOf;
+    return lifecycleMatches(imageLifecycle(image, rules)).some(({ rule }) => {
+      const date = datedSupport(rule);
+      return date !== undefined && date <= asOf;
+    });
   });
 }
 

@@ -5,6 +5,7 @@ import { reportLifecycleEvent, type ReportLifecycleEvent } from "../lifecycle-ev
 import {
   imageLifecycle,
   isOfficialApplicationImage,
+  lifecycleMatches,
   loadImageRules,
   type ImageRules,
 } from "../detectors/container/image-lifecycle.js";
@@ -125,7 +126,9 @@ function classify(
   image: ImageReference,
   context: GraphContext,
 ): Pick<LineageLink, "status" | "ruleId" | "deadline" | "reason"> {
-  const { rule, reason } = imageLifecycle(image, context.rules);
+  const lifecycle = imageLifecycle(image, context.rules);
+  const rule = lifecycleMatches(lifecycle)[0]?.rule;
+  const { reason } = lifecycle;
   if (rule)
     return {
       status: reportLifecycleEvent(rule.event),

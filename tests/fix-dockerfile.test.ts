@@ -112,8 +112,16 @@ test("a workflow job image judged by a runtime rule is refused instead of skippe
   const root = await repository({
     ".github/workflows/ci.yml": [
       "jobs:",
-      "  build:",
+      "  elixir:",
       "    container: elixir:1.14.3-alpine",
+      "    steps:",
+      "      - run: echo ok",
+      "  otp:",
+      "    container: elixir:1.16.3-otp-26.2.5-alpine",
+      "    steps:",
+      "      - run: echo ok",
+      "  dotnet:",
+      "    container: mcr.microsoft.com/dotnet/sdk:8.0",
       "    steps:",
       "      - run: echo ok",
       "",
@@ -124,7 +132,11 @@ test("a workflow job image judged by a runtime rule is refused instead of skippe
     refusals.push(reason),
   );
   assert.deepEqual(patches, []);
-  assert.deepEqual(refusals, ["The rule's replacement does not name a tag for this image."]);
+  assert.deepEqual(refusals, [
+    "The rule's replacement does not name a tag for this image.",
+    "The rule's replacement does not name a tag for this image.",
+    "The rule's replacement does not name a tag for this image.",
+  ]);
 });
 
 test("a replacement that names more than one tag is refused", async () => {

@@ -195,6 +195,16 @@ test("a floating latest consumer has no confirmed producer or lifecycle finding"
   }
 });
 
+test("lineage reports an Elixir OTP-only image with its Erlang/OTP rule", async () => {
+  const root = await mkdtemp(join(tmpdir(), "offing-lineage-elixir-otp-"));
+  roots.push(root);
+  await writeFile(join(root, "Dockerfile"), "FROM elixir:1.16.3-otp-26.2.5-alpine\n");
+  const result = await repositoryLineage(root);
+  const link = result.chains.find(({ path }) => path === "Dockerfile")?.links[0];
+  assert.equal(link?.ruleId, "elixir.erlang.eol-26");
+  assert.equal(link?.status, "end-of-life");
+});
+
 test("quoted ARG defaults and OCI source labels retain Dockerfile boundaries", () => {
   const build = parseDockerfileBuild(
     [

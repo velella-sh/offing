@@ -185,6 +185,13 @@ export interface ImageLifecycleResult {
   reason?: string;
 }
 
+export function lifecycleMatches(
+  result: ImageLifecycleResult,
+): ReadonlyArray<{ rule: RegistryV2Rule; version: string }> {
+  const primary = result.rule && result.version !== undefined ? [{ rule: result.rule, version: result.version }] : [];
+  return [...primary, ...(result.extra ?? [])];
+}
+
 export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageLifecycleResult {
   const candidates = rulesFor(image, rules);
   if (!candidates) return {};

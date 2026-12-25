@@ -31,7 +31,14 @@ const OS_TAG = /^([a-z]+|\d+(?:\.\d+)?)(-slim)?$/;
 const ALPINE = /^alpine(\d+)\.(\d+)$/;
 /** shortcut: how far ahead a pinned Alpine minor is searched; raise it if Ebb lists releases further apart. */
 const ALPINE_LOOKAHEAD = 20;
-const WORKFLOW_IMAGE_RULE_PREFIXES = ["container.", "elixir.runtime.", "deno.runtime.", "deno.bun.runtime."];
+const WORKFLOW_IMAGE_RULE_PREFIXES = [
+  "container.",
+  "dotnet.runtime.",
+  "elixir.runtime.",
+  "elixir.erlang.",
+  "deno.runtime.",
+  "deno.bun.runtime.",
+];
 
 interface ImageEdit {
   /** The reference the finding reported, parsed from its summary. */
@@ -284,10 +291,7 @@ export const dockerfileBaseImageFixer = defineCodemod({
   id: "dockerfile",
   rules: [
     { id: "*", detector: "container" },
-    { id: "container.*", detector: "github-actions" },
-    { id: "elixir.runtime.*", detector: "github-actions" },
-    { id: "deno.runtime.*", detector: "github-actions" },
-    { id: "deno.bun.runtime.*", detector: "github-actions" },
+    ...WORKFLOW_IMAGE_RULE_PREFIXES.map((prefix) => ({ id: `${prefix}*`, detector: "github-actions" })),
   ],
   async plan(result, refuse) {
     const targets = await dockerfileTargets(result.findings, refuse);
