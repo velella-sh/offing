@@ -32,7 +32,7 @@ integration paths and do not make the command fail.
 
 ## Compatibility matrix
 
-Matrix version: **2026-10-15 / v1**
+Matrix version: **2026-12-25 / v1**
 
 | Surface | Combination | Status | Notes |
 | --- | --- | --- | --- |
@@ -41,8 +41,8 @@ Matrix version: **2026-10-15 / v1**
 | CLI | Node.js 24 on Linux | Supported | Part of the CI matrix next to Node.js 22. |
 | CLI | Node.js 22+ on Windows | Supported | The full check runs on Windows in CI on every pull request. |
 | GitHub Actions | Ubuntu runner | Supported | Composite Action, annotations, baselines, severity gate, and JSON artifact. |
-| GitHub Actions | macOS runner | Experimental | Expected to work through `bash`; not yet in the required runner matrix. |
-| GitHub Actions | Windows runner | Unsupported | The current composite Action requires `bash`. Use the CLI explicitly if available. |
+| GitHub Actions | macOS runner | Supported | CI runs the Action conformance check on `macos-latest` in the merge queue and on `main`. Autopilot and test-gated fixes need Docker, which hosted macOS runners do not provide. |
+| GitHub Actions | Windows runner | Supported | CI runs the Action conformance check on `windows-latest` on every pull request, using the runner's Git Bash. `image:`, Autopilot and test-gated fixes need Linux containers: use an Ubuntu runner for them. |
 | GitLab CI | Linux runner using the CLI | Experimental | Doctor detects `GITLAB_CI` and `CI_PROJECT_DIR`; a Catalog component is not published yet. |
 | MCP | Local stdio host | Supported | No HTTP listener, account, credential, or hosted Offing service. |
 | Agent Skill | skills.sh / skills CLI monorepo discovery | Supported | `velella-sh/offing` discovers and installs `offing`. |

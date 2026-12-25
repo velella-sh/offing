@@ -85,6 +85,8 @@ Do not raise it to make a single change pass.
   each one under about 90 seconds there. The `coverage-pr` job combines the raw V8 ranges
   before Node assigns LCOV branch IDs, then enforces the coverage floors and diff.
 - `npm run check` on Windows with Node 24 (path and line-ending bugs before merge).
+- The Action conformance check on that Windows runner, with the bundle built from the source under
+  test; `main` and the merge queue run it on macOS too.
 - Quality gate against `origin/main`, dependency audit, Action cold-start budget, generated docs
   and data checks, coverage floors and per-file coverage diff — on the Linux Node 24 job.
 - Dogfood the Action against this repository's baseline on that same job.
