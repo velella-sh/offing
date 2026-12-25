@@ -9,7 +9,7 @@ import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { DetectorFinding } from "../../sdk.js";
 import { impactFor } from "../../source-usage.js";
-import { parseVers, versContains } from "@velella/ebb/vers/index";
+import { parseVers, versContains } from "@velella/ebb/purl";
 import { packageMentions } from "../../usage/mentions.js";
 import { usagesOwnedBy } from "../../workspaces.js";
 import { shortestDependencyPath } from "./dependency-graph.js";

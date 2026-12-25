@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test, type TestContext } from "node:test";
 import { promisify } from "node:util";
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveData } from "@velella/ebb/data";
 import { parse } from "yaml";
 import { parseGitHubForecastInput } from "../src/forecast-tool/remote/input.js";
 import { readLineageInputs } from "../src/lineage/inputs.js";

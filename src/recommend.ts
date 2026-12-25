@@ -5,8 +5,8 @@ import { OffingError } from "./offing-error.js";
 import { lookupProduct } from "./ebb-data.js";
 import { LookupError } from "@velella/ebb/lookup";
 import type { LookupFinding } from "@velella/ebb/lookup";
-import { parseVersLenient, versionScheme } from "@velella/ebb/vers";
-import type { VersConstraint } from "@velella/ebb/vers";
+import { parseVersLenient, versionScheme } from "@velella/ebb/purl";
+import type { VersConstraint } from "@velella/ebb/purl";
 
 export const RECOMMEND_SCHEMA_VERSION = "offing.recommend.v1" as const;
 

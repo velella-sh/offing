@@ -4,7 +4,7 @@ import { basename, dirname, join, posix, resolve, sep } from "node:path";
 
 import { parsePurl } from "@velella/ebb/purl";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVers } from "@velella/ebb/vers/index";
+import { parseVers } from "@velella/ebb/purl";
 
 import type { Finding, ScanResult } from "../../../domain.js";
 import { loadDataFile } from "../../../ebb-data.js";

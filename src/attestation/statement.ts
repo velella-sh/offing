@@ -3,14 +3,8 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { basename } from "node:path";
 
-import {
-  canonicalJson,
-  computeContentDigest,
-  DATA_SIGNER,
-  REQUIRED_BUNDLE_PATHS,
-  sha256Hex,
-} from "@velella/ebb/data-bundle";
-import type { ActiveData } from "@velella/ebb/data-source";
+import { canonicalJson, computeContentDigest, DATA_SIGNER, REQUIRED_BUNDLE_PATHS, sha256Hex } from "@velella/ebb/data";
+import type { ActiveData } from "@velella/ebb/data";
 import type { ReportLifecycleEvent } from "../lifecycle-event.js";
 
 import { OffingError } from "../offing-error.js";

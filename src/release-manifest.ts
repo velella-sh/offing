@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 
-import { verifyArtifactSignature } from "@velella/ebb/data-signature";
-import type { VerifiedSigner } from "@velella/ebb/data-signature";
+import { verifyArtifactSignature } from "@velella/ebb/data";
+import type { VerifiedSigner } from "@velella/ebb/data";
 import { findPackageFileSync } from "./package-files.js";
 import { OffingError } from "./offing-error.js";
 

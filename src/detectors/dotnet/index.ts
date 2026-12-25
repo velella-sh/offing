@@ -11,7 +11,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import { ruleFinding } from "../../rule-finding.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseGlobalJson } from "./parse-global-json.js";
 import { parseMsbuild } from "./parse-msbuild.js";
 import type { MsbuildDeclarations } from "./parse-msbuild.js";

@@ -39,7 +39,9 @@ async function compatibleRenames(
   ids: readonly string[] = compatibleRules,
 ): Promise<ReadonlyMap<string, PackageRename>> {
   const { rules } =
-    ecosystem === "npm" ? await import("@velella/ebb/data/npm") : await import("@velella/ebb/data/python");
+    ecosystem === "npm"
+      ? await import("@velella/ebb/data/ecosystems/npm")
+      : await import("@velella/ebb/data/ecosystems/python");
   const renames = new Map<string, PackageRename>();
   for (const id of ids) {
     const reviewed = standaloneSuccessor(

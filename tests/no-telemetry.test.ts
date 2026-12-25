@@ -13,7 +13,9 @@ const approved = new Map([
   ["action-tracking-issue.ts", ["fetch"]],
   // Campaign requests require explicit host or operations approval at the command boundary.
   ["campaign/host-http.ts", ["fetch"]],
-  ["commands/data.ts", ["@velella/ebb/data-update", "node:http"]],
+  ["commands/data.ts", ["@velella/ebb/data", "node:http"]],
+  // Loads Ebb's data module before the planner's network guard; it downloads nothing.
+  ["fix/kit/worker.ts", ["@velella/ebb/data"]],
   ["fleet/http.ts", ["fetch"]],
   // Anonymous registry lookup occurs only through offing lineage --resolve-digests.
   ["lineage/registry.ts", ["fetch"]],
@@ -21,7 +23,16 @@ const approved = new Map([
 ]);
 const networkGlobals = /^(fetch|WebSocket|XMLHttpRequest|EventSource|sendBeacon|WebTransport)$/;
 const networkModules =
-  /^(?:(?:node:)?(?:http|https|http2|net|tls|dgram|dns)(?:\/promises)?|undici|node-fetch|axios|got|superagent|@velella\/ebb\/data-update)(?:\/|$)/;
+  /^(?:(?:node:)?(?:http|https|http2|net|tls|dgram|dns)(?:\/promises)?|undici|node-fetch|axios|got|superagent)(?:\/|$)/;
+// "@velella/ebb/data" holds both offline reads and the updater, so only the names that can download count.
+const ebbDownloads = /^(updateData|latestDataRelease)$/;
+
+function downloadsEbbData(node: ts.StringLiteralLike): boolean {
+  if (node.text !== "@velella/ebb/data" || !isRuntimeModule(node)) return false;
+  const bindings = ts.isImportDeclaration(node.parent) ? node.parent.importClause?.namedBindings : undefined;
+  if (!bindings || !ts.isNamedImports(bindings)) return !ts.isImportDeclaration(node.parent);
+  return bindings.elements.some((name) => !name.isTypeOnly && ebbDownloads.test((name.propertyName ?? name.name).text));
+}
 
 function isRuntimeModule(node: ts.StringLiteralLike): boolean {
   const parent = node.parent;
@@ -42,6 +53,7 @@ function networkReferences(source: ts.SourceFile): string[] {
     if (ts.isStringLiteralLike(node) && networkModules.test(node.text) && isRuntimeModule(node)) {
       references.push(node.text);
     }
+    if (ts.isStringLiteralLike(node) && downloadsEbbData(node)) references.push(node.text);
     if (ts.isStringLiteralLike(node) && ts.isElementAccessExpression(node.parent) && networkGlobals.test(node.text)) {
       references.push(node.text);
     }

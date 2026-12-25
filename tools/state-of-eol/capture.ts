@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 import { isMap, parseDocument } from "yaml";
 import type { ScanResult } from "../../src/domain.js";
 import { classifyNodeVersion, setupRuntimeVersions } from "../../src/detectors/github-actions-node.js";

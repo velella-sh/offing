@@ -3,11 +3,11 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
-import { serializeDataBundle } from "@velella/ebb/data-bundle";
-import { resolveActiveData } from "@velella/ebb/data-source";
-import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data-update";
+import { serializeDataBundle } from "@velella/ebb/data";
+import { resolveActiveData } from "@velella/ebb/data";
+import { DataUpdateError, compareBundleVersions, latestDataRelease, updateData } from "@velella/ebb/data";
 import { renderDataUpdateText } from "../src/data-text.js";
-import { VERSION } from "@velella/ebb/version";
+import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
 import { updatePinnedData } from "../src/commands/data.js";
 import { runCli } from "./cli-runner.js";
 import {
@@ -20,6 +20,8 @@ import {
   fixtureServer,
   publishNewest,
 } from "./data-update-fixture.js";
+
+const VERSION = ebbPackage.version;
 
 test("an update downloads, verifies, stores, and activates the newest bundle", async () => {
   const fixture = await fixtureServer();

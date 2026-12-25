@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { ConfigError } from "../src/config.js";
-import { DataPinError } from "@velella/ebb/data-source";
+import { DataPinError } from "@velella/ebb/data";
 import { EbbError } from "@velella/ebb/errors";
 import {
   classifyError,

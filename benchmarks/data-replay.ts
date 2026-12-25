@@ -21,14 +21,16 @@ import {
   computeContentDigest,
   serializeDataBundle,
   sha256Hex,
-} from "@velella/ebb/data-bundle";
-import { BUNDLE_FILE, configureActiveData, SIGNATURE_FILE } from "@velella/ebb/data-source";
+} from "@velella/ebb/data";
+import { BUNDLE_FILE, configureActiveData, SIGNATURE_FILE } from "@velella/ebb/data";
 import { scanRepository } from "../src/engine/index.js";
-import { VERSION } from "@velella/ebb/version";
+import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
 import { ensureCorpusCacheEntry, resolveCorpusCacheDir } from "./corpus-cache.js";
 import { inBatches, resolveCorpusConcurrency } from "./corpus-harness.js";
 import { fetchWith, isCheckoutUsable, resolveFetchStrategy } from "./corpus-fetch.js";
 import { parseOutputPath } from "./corpus-report.js";
+
+const VERSION = ebbPackage.version;
 
 const exec = promisify(execFile);
 

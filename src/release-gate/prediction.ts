@@ -1,8 +1,8 @@
-import type { EolPrediction } from "@velella/ebb/predict";
+import type { EolPrediction } from "@velella/ebb/forecast";
 import { formatPurl, parsePurl, purlIdentity } from "@velella/ebb/purl";
 import { isIsoDate } from "@velella/ebb/registry";
 import type { SbomFamily } from "@velella/ebb/sbom";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { z } from "zod";
 import { reportPrediction } from "../predicted/presentation.js";
 

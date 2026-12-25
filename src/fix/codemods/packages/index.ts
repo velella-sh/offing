@@ -105,7 +105,7 @@ const reviewedPythonRules = [
 ];
 
 async function reviewedPython(): Promise<ReadonlyMap<string, PackageRename>> {
-  const { rules } = await import("@velella/ebb/data/python");
+  const { rules } = await import("@velella/ebb/data/ecosystems/python");
   const renames = new Map<string, PackageRename>();
   for (const id of reviewedPythonRules) {
     const candidate = standaloneSuccessor(

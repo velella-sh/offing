@@ -6,7 +6,7 @@ import { stat, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { resolve } from "node:path";
 
-import { applyAsOf } from "@velella/ebb/as-of";
+import { applyAsOf } from "@velella/ebb/forecast";
 import {
   DEFAULT_WARN_DAYS,
   createBaseline,
@@ -23,7 +23,7 @@ import { bundledRules } from "../ebb-data.js";
 import { applyIgnore, ConfigError, loadConfig } from "../config.js";
 import type { OffingConfig } from "../config.js";
 import { configureActiveData, getActiveData } from "../ebb-data.js";
-import { DataPinError } from "@velella/ebb/data-source";
+import { DataPinError } from "@velella/ebb/data";
 import { scanDemo } from "../demo.js";
 import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
@@ -34,7 +34,7 @@ import { applyScanSelection } from "../engine/index.js";
 import { invalidConfig, unreadablePath, type ActionableMessage } from "../errors.js";
 import { buildForecast } from "@velella/ebb/forecast";
 import { hasPersonalConfig } from "../init-personal.js";
-import { parseMinSupportDays } from "@velella/ebb/min-support";
+import { parseMinSupportDays } from "@velella/ebb/forecast";
 import { applyRepositoryPolicy, policySuppressedFindings, policyViolationText, supportWarning } from "../policy.js";
 import { createMigrationPacket } from "../migration-packet.js";
 import { readPinnedRuntimes } from "../runtime-pin.js";

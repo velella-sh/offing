@@ -5,9 +5,9 @@ import {
   getActiveDataSync as getCurrent,
   type ActiveData,
   type DataSourceOptions,
-} from "@velella/ebb/data-source";
+} from "@velella/ebb/data";
 import { detectorIdentity } from "./runtime-identity.js";
-import { dataStatusFrom } from "@velella/ebb/data-status";
+import { dataStatusFrom } from "@velella/ebb/data";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 
 export { DataPinError };

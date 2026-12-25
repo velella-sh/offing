@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
-import { changedFiles, inspectChanges, inspectFile, LARGE_DATA_BYTES } from "../tools/check-ebb-duplication.js";
+import {
+  changedFiles,
+  inspectChanges,
+  inspectFile,
+  internalImport,
+  LARGE_DATA_BYTES,
+} from "../tools/check-ebb-duplication.js";
 
 const generator = resolve("dist/tools/check-ebb-duplication.js");
 
@@ -94,4 +100,18 @@ test("the command exits cleanly when no changes duplicate Ebb", async () => {
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test("every Ebb import in the repository uses an official entry point", async () => {
+  const files = git(process.cwd(), "ls-files", "*.ts", "*.tsx", "*.js", "*.mjs", "*.cjs")
+    .split("\n")
+    // This file and the checker quote blocked specifiers; dist/ holds built bundles.
+    .filter((file) => file !== "" && !file.includes("check-ebb-duplication") && !file.startsWith("dist/"));
+  const found: string[] = [];
+  for (const file of files) {
+    const specifier = internalImport(file, await readFile(file, "utf8"));
+    if (specifier !== undefined) found.push(`${file}: ${specifier}`);
+  }
+  assert.deepEqual(found, []);
+  assert.equal(internalImport("tests/x.ts", 'import "@velella/ebb/vers/index";'), "@velella/ebb/vers/index");
 });

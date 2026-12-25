@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
 import { PythonDetector, staysOnScheduledLine } from "../src/detectors/python/index.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 
 const temporaryRoots: string[] = [];
 

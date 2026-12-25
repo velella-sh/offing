@@ -2,8 +2,8 @@ import { spawnSync } from "node:child_process";
 import http from "node:http";
 import process from "node:process";
 
-import { DataUpdateError, updateData } from "@velella/ebb/data-update";
-import type { DataUpdateOptions } from "@velella/ebb/data-update";
+import { DataUpdateError, updateData } from "@velella/ebb/data";
+import type { DataUpdateOptions } from "@velella/ebb/data";
 import { getDataStatus } from "../ebb-data.js";
 
 import { renderDataStatusText, renderDataUpdateText } from "../data-text.js";

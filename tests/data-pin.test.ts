@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, afterEach, test } from "node:test";
 
-import { VERSION } from "@velella/ebb/version";
-import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
-import type { DataBundle } from "@velella/ebb/data-bundle";
+import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
+import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data";
+import type { DataBundle } from "@velella/ebb/data";
 import {
   ACTIVE_FILE,
   BUNDLE_FILE,
@@ -16,7 +16,7 @@ import {
   DataPinError,
   resolveActiveData,
   SIGNATURE_FILE,
-} from "@velella/ebb/data-source";
+} from "@velella/ebb/data";
 import { configureActiveData, getActiveData } from "../src/ebb-data.js";
 import { enrichSbomFile } from "../src/sbom/enrich.js";
 import { repositoryPredictions } from "../src/predicted/forecast.js";
@@ -24,9 +24,11 @@ import { checkDependency } from "../src/check-dependency.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { restoreFixtureNames } from "../src/fixture-names.js";
-import { dataStatusFrom } from "@velella/ebb/data-status";
+import { dataStatusFrom } from "@velella/ebb/data";
 import { renderDataStatusText } from "../src/data-text.js";
 import { runCli } from "./cli-runner.js";
+
+const VERSION = ebbPackage.version;
 
 const roots: string[] = [];
 const signer = {

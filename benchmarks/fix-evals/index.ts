@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { configureActiveData, getActiveDataSync } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveDataSync } from "@velella/ebb/data";
 
 import { fixers } from "../../src/fix/index.js";
 import { readBounded } from "../../src/forecast-tool/remote/body.js";

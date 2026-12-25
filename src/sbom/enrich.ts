@@ -5,7 +5,10 @@ import { enrichSbom } from "@velella/ebb/sbom";
 
 import { OffingError } from "../offing-error.js";
 
-export async function enrichSbomFile(path: string, enrich: typeof enrichSbom = enrichSbom) {
+export async function enrichSbomFile(
+  path: string,
+  enrich: typeof enrichSbom = enrichSbom,
+): Promise<ReturnType<typeof enrichSbom>["document"]> {
   let input: unknown;
   try {
     input = JSON.parse(await readFile(path, "utf8"));

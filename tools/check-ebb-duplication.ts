@@ -33,13 +33,9 @@ const SOURCE_ROOTS = ["src/", "tools/"];
 const DATA_ROOTS = ["src/", "tools/", "schemas/", "data/", "registry/"];
 const DATE_PATTERN = /\b20\d{2}-\d{2}-\d{2}\b/g;
 const IMPORT_PATTERN = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)["'](@velella\/ebb\/[^"']+)["']/g;
-const BLOCKED_SUBPATHS = [
-  "@velella/ebb/dist/",
-  "@velella/ebb/src/",
-  "@velella/ebb/mcp/",
-  "@velella/ebb/cli/",
-  "@velella/ebb/data-update/",
-];
+// Ebb's official entry points; anything else is internal (Ebb docs/API-STABILITY.md).
+const OFFICIAL_SUBPATHS =
+  /^@velella\/ebb\/(api|browser|compat|create|data|data\/load|data\/ecosystems(\/[a-z0-9-]+)?|diff|domain|edge|errors|forecast|lookup|mcp|package\.json|purl|registry|registry\/[a-z0-9-]+\.json|sbom)$/;
 
 export type FindingKind = "date-table" | "ebb-internal" | "large-data";
 
@@ -73,12 +69,12 @@ function isLargeDataPath(path: string): boolean {
 }
 
 function isBlockedSpecifier(path: string, specifier: string): boolean {
-  if (specifier === "@velella/ebb/pick-version") return true;
-  if (BLOCKED_SUBPATHS.some((prefix) => specifier.startsWith(prefix))) return true;
+  if (!OFFICIAL_SUBPATHS.test(specifier)) return true;
   return path.startsWith("src/") && specifier.startsWith("@velella/ebb/registry/");
 }
 
-function internalImport(path: string, text: string): string | undefined {
+/** The first import in `text` that reaches past Ebb's official entry points. */
+export function internalImport(path: string, text: string): string | undefined {
   if (path.startsWith("src/") && text.includes("node_modules/@velella/ebb")) return "node_modules/@velella/ebb";
   for (const match of text.matchAll(IMPORT_PATTERN)) {
     const specifier = match[1];

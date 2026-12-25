@@ -8,7 +8,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { ruleFinding, sortFindings } from "../../rule-finding.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseBuildProperties } from "./parse-build-properties.js";
 import { parseBuildSbt } from "./parse-build-sbt.js";
 import { parseScalaVersion } from "./parse-scala-version.js";

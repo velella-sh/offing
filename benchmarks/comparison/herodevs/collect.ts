@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 import { normalizePurl, parsePurl } from "@velella/ebb/purl";
 import semver from "semver";
 

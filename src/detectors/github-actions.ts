@@ -10,7 +10,7 @@ import { DETECTOR_API_VERSION } from "../sdk.js";
 import { ruleFinding } from "../rule-finding.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { resolveReference, SHA_PATTERN, VERSION_PATTERN } from "./github-actions-reference.js";
 import type { ResolvedReference } from "./github-actions-reference.js";
 import { classifyDotnetVersion, setupDotnetVersions } from "./github-actions-dotnet.js";

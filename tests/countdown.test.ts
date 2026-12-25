@@ -13,8 +13,8 @@ import {
   renderCountdown,
   renderCountdownJson,
   runCountdown,
-} from "@velella/ebb/countdown";
-import type { CountdownIo, CountdownRow } from "@velella/ebb/countdown";
+} from "@velella/ebb/forecast";
+import type { CountdownIo, CountdownRow } from "@velella/ebb/forecast";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
 import { runCli } from "./cli-runner.js";
 

@@ -3,9 +3,9 @@ import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
-import { DATA_SIGNER, DATA_BUNDLE_SCHEMA_VERSION } from "@velella/ebb/data-bundle";
-import { STALE_AFTER_DAYS } from "@velella/ebb/data-status";
-import { DEFAULT_RELEASES_URL } from "@velella/ebb/data-update";
+import { DATA_SIGNER, DATA_BUNDLE_SCHEMA_VERSION } from "@velella/ebb/data";
+import { STALE_AFTER_DAYS } from "@velella/ebb/data";
+import { DEFAULT_RELEASES_URL } from "@velella/ebb/data";
 
 import { commands } from "../src/commands/index.generated.js";
 import { renderHelp } from "../src/completions.js";

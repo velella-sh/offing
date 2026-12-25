@@ -1,7 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
-import { codename as ebbCodename } from "@velella/ebb/image-variants";
+import { codename as ebbCodename } from "@velella/ebb/compat";
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";

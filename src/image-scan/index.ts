@@ -1,4 +1,4 @@
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { dataInfoFrom } from "@velella/ebb/data";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 
 import { CheckDependencyError, createDependencyChecker, systemToolRules } from "../check-dependency.js";

@@ -15,7 +15,7 @@ import type { PinnedRuntimes } from "./runtime-pin.js";
 
 import { addDays } from "@velella/ebb/forecast";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVers, versionScheme } from "@velella/ebb/vers/index";
+import { parseVers, versionScheme } from "@velella/ebb/purl";
 
 export type { VerificationCommand } from "./domain.js";
 

@@ -13,7 +13,7 @@ import type {
   DetectorInputs,
 } from "../../sdk.js";
 import { analyzeSourceUsage, impactFor } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { discoverPythonWorkspaces, usagesOwnedBy } from "../../workspaces.js";
 
 import { notebookUsages, scanNotebooks, type NotebookScan } from "./notebooks.js";

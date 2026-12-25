@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 import { scanManifestFile } from "../src/cache-paths.js";
 import { estimateTokens, serialized } from "../src/mcp/limit.js";
 import { scanWithBuiltIns } from "../src/scan-builtins.js";

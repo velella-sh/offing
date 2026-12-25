@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: Escáner local de fin de vida y obsolescencia para tu repositorio.
-source_sha256: ddae7298f45abf4faa0173df2ac22bf386dbf0f3dc7a7ad23da08eeb2ed35e44
+source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -83,7 +83,7 @@ Comenta una sola vez en la pull request y actualiza el comentario con cada push.
 
 Node.js y npm, Python, Go, Rust, GitHub Actions y más. Consulta [Ecosistemas](https://velella.sh/offing/ECOSYSTEMS/) para ver cada archivo que lee y lo que informa, y la [matriz de compatibilidad](https://velella.sh/offing/COMPATIBILITY/#ecosystem-coverage) para saber hasta qué profundidad llega cada uno.
 
-Los datos de ciclo de vida proceden de [Ebb](https://github.com/velella-sh/ebb), un conjunto de datos abierto, y están firmados y versionados para que un escaneo sea reproducible. Esta versión incluye la versión de datos de Ebb `0.2.10` ([notas de la versión](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)).
+Los datos de ciclo de vida proceden de [Ebb](https://github.com/velella-sh/ebb), un conjunto de datos abierto, y están firmados y versionados para que un escaneo sea reproducible. Esta versión incluye la versión de datos de Ebb `0.3.1` ([notas de la versión](https://github.com/velella-sh/ebb/releases/tag/v0.3.1)).
 
 ## Demos
 

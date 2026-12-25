@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { isDatedEnd, predictEol, predictions } from "@velella/ebb/predict";
+import { isDatedEnd, predictEol, predictions } from "@velella/ebb/forecast";
 import { validateRegistryV2 } from "@velella/ebb/registry";
-import { rulesFor } from "@velella/ebb/rules-for";
+import { rulesFor } from "@velella/ebb";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
 import { renderForecastIcs } from "../src/forecast-ics.js";

@@ -1,7 +1,7 @@
 import { loadDataFile } from "../../../ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { isScalar } from "yaml";
 import type { Scalar, YAMLSeq } from "yaml";
 

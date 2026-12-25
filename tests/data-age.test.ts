@@ -10,13 +10,15 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 
 import { OffingAgentTools } from "../src/agent-tools.js";
 import { checkDependency } from "../src/check-dependency.js";
-import { VERSION } from "@velella/ebb/version";
-import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
-import { BUNDLE_FILE, cachedBundleDirectory, configureActiveData, SIGNATURE_FILE } from "@velella/ebb/data-source";
+import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
+import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data";
+import { BUNDLE_FILE, cachedBundleDirectory, configureActiveData, SIGNATURE_FILE } from "@velella/ebb/data";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { renderCheckText, renderSarif, renderText } from "../src/reporters.js";
 import { runCli } from "./cli-runner.js";
+
+const VERSION = ebbPackage.version;
 
 const execute = promisify(execFile);
 const roots: string[] = [];

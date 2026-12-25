@@ -32,6 +32,8 @@ async function withSuccessor(): Promise<readonly RegistryV2Rule[]> {
   return (await bundled()).map((rule) => (rule.id === RULE ? { ...rule, replacements: [successor] } : rule));
 }
 
+const withoutSuccessor = async () => (await bundled()).map((rule) => ({ ...rule, replacements: [] }));
+
 async function sample(extra: Record<string, string> = {}) {
   const root = await mkdtemp(join(tmpdir(), "offing-helm-fix-"));
   roots.push(root);
@@ -60,7 +62,7 @@ test("the deprecated dependency moves to the successor chart and version Ebb nam
 
 test("nothing changes without a successor, with a lockfile, or when values configure the old chart", async () => {
   const cases: [Record<string, string>, RegExp, typeof withSuccessor][] = [
-    [{}, /names no successor/, bundled],
+    [{}, /names no successor/, withoutSuccessor],
     [{ "Chart.lock": "dependencies: []\n" }, /Chart\.lock/, withSuccessor],
     [
       { "values.yaml": "argocd-applicationset:\n  replicaCount: 2\n" },

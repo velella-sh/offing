@@ -10,7 +10,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import { ruleFinding } from "../../rule-finding.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { parseGoMod } from "./parse-go-mod.js";
 import { parseGoWork } from "./parse-go-work.js";
 

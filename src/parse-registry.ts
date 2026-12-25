@@ -1,4 +1,4 @@
-import { decodeRegistry } from "@velella/ebb/packed/compact-registry";
+import { decodeRegistry } from "@velella/ebb/registry";
 
 /** Ebb packs npm registries, while editable registries and fixtures use plain JSON. */
 export function parseRegistry(text: string): unknown {

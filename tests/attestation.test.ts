@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
-import { type ActiveData, getActiveData } from "@velella/ebb/data-source";
+import { type ActiveData, getActiveData } from "@velella/ebb/data";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { isIsoDate } from "@velella/ebb/registry";
 

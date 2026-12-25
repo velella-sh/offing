@@ -1,6 +1,6 @@
-import { BUNDLED_ECOSYSTEMS } from "@velella/ebb/data-bundle";
+import { BUNDLED_ECOSYSTEMS } from "@velella/ebb/data";
 import { getActiveData } from "../ebb-data.js";
-import type { ActiveData } from "@velella/ebb/data-source";
+import type { ActiveData } from "@velella/ebb/data";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 

@@ -1,6 +1,6 @@
 import { LineCounter, isMap, isScalar, parseDocument } from "yaml";
 import type { Scalar } from "yaml";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import { setupRuntimeVersions } from "./github-actions-node.js";

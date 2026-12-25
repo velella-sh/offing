@@ -88,6 +88,7 @@ export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   "github-actions-shas.json": ["node-actions"],
   "github-actions.json": ["node-actions"],
   "go.json": ["go"],
+  "haskell.json": [],
   "helm-charts.json": [],
   "infrastructure.json": [],
   "java.json": ["java"],

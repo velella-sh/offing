@@ -18,7 +18,7 @@ import type {
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
 import { analyzeSourceUsage, findPhpDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseComposerJson } from "./parse-composer-json.js";
 import { parseComposerLock } from "./parse-composer-lock.js";
 import { allowedPhpLines } from "./parse-php-constraint.js";

@@ -121,7 +121,7 @@ test("reports a yanked resolved gem from Gemfile.lock", async () => {
 test("reports retired and scheduled Rails lifecycle rules", async () => {
   const cases = [
     ["eol", "ruby.gem.rails-7.2.end-of-life", "high", "2026-08-09"],
-    ["scheduled", "ruby.gem.rails-8.0.scheduled-end-of-life", "high", "2026-11-07"],
+    ["scheduled", "ruby.gem.rails-8.0.scheduled-end-of-life", "low", "2027-01-31"],
     ["supported", "ruby.gem.rails-8.1.scheduled-end-of-life", "low", "2027-10-10"],
   ] as const;
 

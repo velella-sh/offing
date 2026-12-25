@@ -10,7 +10,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage } from "../../source-usage.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { parseGradle } from "../java/parse-gradle.js";
 import { MAXIMUM_INPUT_BYTES } from "./gradle-scan.js";
 import { parseAndroidBuildGradle } from "./parse-build-gradle.js";

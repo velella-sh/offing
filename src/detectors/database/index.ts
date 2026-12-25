@@ -11,7 +11,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { compareByLocation, ruleFinding, sortFindings } from "../../rule-finding.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { parseDatabaseCompose } from "./parse-compose.js";
 import { parseDatabaseTerraform } from "./parse-terraform.js";
 

@@ -47,11 +47,11 @@ const detectorSource = (
 ) => `import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { loadDataFile } from "@velella/ebb/data-source";
+import { loadDataFile } from "@velella/ebb/data";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { defineDetector, DETECTOR_API_VERSION } from "../sdk.js";
 import type { DetectorFinding } from "../sdk.js";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { parse${camel[0]!.toUpperCase()}${camel.slice(1)} } from "./${id}/parse.js";
 
 export const ${camel}Detector = defineDetector({

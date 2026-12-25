@@ -17,7 +17,7 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseManagedKubernetes } from "./kubernetes.js";
 import type { ManagedKubernetesDeclaration, ManagedKubernetesProduct } from "./kubernetes.js";
 import { parseTerraformLock } from "./parse-lock.js";

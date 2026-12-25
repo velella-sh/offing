@@ -3,6 +3,9 @@ import { text } from "node:stream/consumers";
 import { required } from "../../required.js";
 import { blockNetwork } from "./network-guard.js";
 
+// Ebb's only data entry point also loads its updater, which imports the HTTP module. Load it before the guard;
+// planner code still cannot import a network module or call fetch.
+await import("@velella/ebb/data");
 const verifyNetwork = blockNetwork();
 const { builtInDetectors } = await import("../../detectors/index.js");
 const { scanRepository } = await import("../../engine/index.js");

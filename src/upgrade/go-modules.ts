@@ -7,7 +7,7 @@ import { parseGoMod } from "../detectors/go/parse-go-mod.js";
 import { parseGoWork } from "../detectors/go/parse-go-work.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import type { UpgradeAnalyzer, UpgradeIssue, UpgradeTarget } from "./types.js";
 
 /**

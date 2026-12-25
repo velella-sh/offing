@@ -7,7 +7,7 @@ import {
   DEFAULT_COUNTDOWN_LIMIT,
   renderCountdownJson,
   runCountdown,
-} from "@velella/ebb/countdown";
+} from "@velella/ebb/forecast";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanRepository } from "../engine/index.js";
 import { buildForecast } from "@velella/ebb/forecast";

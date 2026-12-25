@@ -2,7 +2,7 @@ import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { isBuiltin } from "node:module";
 import { join } from "node:path";
 
-import { verifyDataBundle } from "@velella/ebb/verify";
+import { verifyDataBundle } from "@velella/ebb/data";
 import { build } from "esbuild";
 
 import { forecastDataRelease, verifyBundle } from "../src/forecast-tool/data.js";

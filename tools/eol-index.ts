@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { dataInfoFrom } from "@velella/ebb/data";
 import { z } from "zod";
 import { PUBLIC_VALIDATION_SCHEMA_VERSION } from "../benchmarks/corpus-result.js";
 import { renderBadgeSvg } from "../src/badge.js";

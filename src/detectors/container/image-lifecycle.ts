@@ -1,8 +1,8 @@
-import { codename } from "@velella/ebb/image-variants";
+import { codename } from "@velella/ebb/compat";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 
 import { required } from "../../required.js";
 import type { ImageReference } from "./parse-image.js";

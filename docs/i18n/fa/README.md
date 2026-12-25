@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: اسکنر محلی‌محور پایان پشتیبانی و منسوخ‌شدن برای مخزن شما.
-source_sha256: ddae7298f45abf4faa0173df2ac22bf386dbf0f3dc7a7ad23da08eeb2ed35e44
+source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -83,7 +83,7 @@ Source: https://www.npmjs.com/package/request
 
 Node.js و npm، Python، Go، Rust، GitHub Actions و موارد دیگر. برای دیدن همهٔ فایل‌هایی که می‌خواند و آنچه گزارش می‌کند [اکوسیستم‌ها](https://velella.sh/offing/ECOSYSTEMS/) را ببینید و برای عمق پوشش هر کدام [ماتریس سازگاری](https://velella.sh/offing/COMPATIBILITY/#ecosystem-coverage) را.
 
-دادهٔ چرخهٔ عمر از [Ebb](https://github.com/velella-sh/ebb)، یک مجموعه‌دادهٔ باز، می‌آید و امضاشده و نسخه‌بندی‌شده است تا اسکن تکرارپذیر باشد. این انتشار نسخهٔ دادهٔ <bdi>`0.2.10`</bdi> از Ebb را همراه دارد ([یادداشت‌های انتشار](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)).
+دادهٔ چرخهٔ عمر از [Ebb](https://github.com/velella-sh/ebb)، یک مجموعه‌دادهٔ باز، می‌آید و امضاشده و نسخه‌بندی‌شده است تا اسکن تکرارپذیر باشد. این انتشار نسخهٔ دادهٔ <bdi>`0.3.1`</bdi> از Ebb را همراه دارد ([یادداشت‌های انتشار](https://github.com/velella-sh/ebb/releases/tag/v0.3.1)).
 
 ## دموها
 

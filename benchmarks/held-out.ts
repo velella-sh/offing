@@ -10,8 +10,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { getActiveData } from "@velella/ebb/data-source";
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { getActiveData } from "@velella/ebb/data";
+import { dataInfoFrom } from "@velella/ebb/data";
 
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";

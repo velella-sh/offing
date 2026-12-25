@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import type { EvidenceSource, Severity } from "./domain.js";
-import { LifecycleDocumentError, readCle } from "@velella/ebb/cle";
-import { readOpenEox } from "@velella/ebb/openeox";
+import { LifecycleDocumentError, readCle } from "@velella/ebb/sbom";
+import { readOpenEox } from "@velella/ebb/sbom";
 import { relativePosix } from "./paths.js";
 import { purlIdentity, PurlError } from "@velella/ebb/purl";
 import { DETECTOR_API_VERSION } from "./sdk.js";

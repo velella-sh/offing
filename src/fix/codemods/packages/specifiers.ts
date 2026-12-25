@@ -1,4 +1,4 @@
-import { parseVers } from "@velella/ebb/vers/index";
+import { parseVers } from "@velella/ebb/purl";
 
 import type { Finding } from "../../../domain.js";
 import { importSpecifiers } from "../../../detectors/npm/specifiers.js";

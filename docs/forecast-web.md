@@ -93,7 +93,7 @@ recorded GitHub error responses. The Lateen page is tracked in
 
 Download the JSON bundle and its `.sigstore.json` attestation from the same
 Ebb data release. Verify them with `verifyDataBundle` from
-`@velella/ebb/verify` before using the signing metadata.
+`@velella/ebb/data` before using the signing metadata.
 
 Use Node's `X509Certificate` on the attestation's base64 DER
 `verificationMaterial.certificate.rawBytes`. Export its P-256 public key

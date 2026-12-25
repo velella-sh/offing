@@ -9,7 +9,7 @@ import { restoreFixtureNames } from "../src/fixture-names.js";
 import { CLE_FILE_NAME, cleDetector, ingestCle } from "../src/cle-ingest.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
-import { CLE_SCHEMA } from "@velella/ebb/export/cle";
+import { CLE_SCHEMA } from "@velella/ebb/sbom";
 import { runCli } from "./cli-runner.js";
 
 const packagesRoot = resolve("tests/fixtures/cle-ingest/packages");

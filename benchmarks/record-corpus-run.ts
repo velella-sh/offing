@@ -12,8 +12,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-import { getActiveData } from "@velella/ebb/data-source";
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { getActiveData } from "@velella/ebb/data";
+import { dataInfoFrom } from "@velella/ebb/data";
 
 import { archiveCorpusRun, writeCorpusArchive } from "./corpus-run-archive.js";
 import type { CorpusReport } from "./corpus-result.js";

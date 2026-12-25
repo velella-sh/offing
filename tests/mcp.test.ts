@@ -275,7 +275,7 @@ test("lifecycle rules are listed and readable as resources without a scan", asyn
       title: string;
       mimeType: string;
     }>;
-    const registryRules = (await import("@velella/ebb/bundled-rules")).bundledRules;
+    const registryRules = (await import("@velella/ebb/registry")).bundledRules;
     const rules = await registryRules();
     const listedRules = listed.filter((resource) => resource.uri.startsWith("offing://rules/"));
     assert.equal(listedRules.length, rules.length);

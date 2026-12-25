@@ -1,4 +1,4 @@
-import { baseImageOf, type BaseImageResult } from "@velella/ebb/image-variants";
+import { baseImageOf, type BaseImageResult } from "@velella/ebb/compat";
 
 import { reportLifecycleEvent, type ReportLifecycleEvent } from "../lifecycle-event.js";
 

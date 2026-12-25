@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { basename, resolve } from "node:path";
 
-import { applyAsOf } from "@velella/ebb/as-of";
+import { applyAsOf } from "@velella/ebb/forecast";
 import { repositoryFromRemote } from "../badge.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanRepository } from "../engine/index.js";

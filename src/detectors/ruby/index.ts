@@ -19,7 +19,7 @@ import type {
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
 import { analyzeSourceUsage, findRubyDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseGemfile } from "./parse-gemfile.js";
 import { parseGemfileLock } from "./parse-gemfile-lock.js";
 import { allowedRubyLines } from "./parse-ruby-requirement.js";

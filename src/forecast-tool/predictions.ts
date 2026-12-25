@@ -1,4 +1,4 @@
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 
 import { parseGoMod } from "../detectors/go/parse-go-mod.js";
 import { parseGoWork } from "../detectors/go/parse-go-work.js";

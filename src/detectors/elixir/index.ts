@@ -15,7 +15,7 @@ import type {
   DetectorFinding,
   DetectorInputs,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import type { ElixirRuntimeDeclaration } from "./parse-elixir-runtime.js";
 import { elixirDeclarations, erlangDeclarations, parseToolVersions } from "./parse-elixir-runtime.js";
 import { parseMixExs } from "./parse-mix-exs.js";

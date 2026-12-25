@@ -11,7 +11,7 @@ import type { ImageReference } from "../detectors/container/parse-image.js";
 import { undatedReason } from "../cooldown.js";
 import type { Finding } from "../domain.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
-import { baseImageOf, codenamesOf, nextCodename } from "@velella/ebb/image-variants";
+import { baseImageOf, codenamesOf, nextCodename } from "@velella/ebb/compat";
 import { required } from "../required.js";
 import type { FilePatch, Refuse } from "./types.js";
 

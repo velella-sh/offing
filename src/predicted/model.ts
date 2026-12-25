@@ -1,5 +1,5 @@
-import type { ActiveData } from "@velella/ebb/data-source";
-import { predictEol } from "@velella/ebb/predict";
+import type { ActiveData } from "@velella/ebb/data";
+import { predictEol } from "@velella/ebb/forecast";
 import { formatPurl, parsePurl } from "@velella/ebb/purl";
 
 import { reportPrediction, type ForecastPrediction } from "./presentation.js";

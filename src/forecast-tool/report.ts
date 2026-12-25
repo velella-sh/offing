@@ -1,7 +1,7 @@
 import { detectorIdentity } from "../runtime-identity.js";
 import type { LifecycleFinding } from "@velella/ebb/domain";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 
 import { installedPythonRule } from "../detectors/github-actions-runtime.js";
 import { matchingRuntimeRules, runtimeRuleContext } from "../detectors/npm/runtime-rules.js";

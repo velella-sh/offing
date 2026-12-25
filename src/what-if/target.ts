@@ -2,7 +2,7 @@ import { lookupProduct } from "../ebb-data.js";
 import { LookupError } from "@velella/ebb/lookup";
 import type { LookupFinding } from "@velella/ebb/lookup";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVersLenient, versContains, versionScheme } from "@velella/ebb/vers";
+import { parseVersLenient, versContains, versionScheme } from "@velella/ebb/purl";
 import { planUpgradePathForRule } from "../migration-packet.js";
 import { OffingError } from "../offing-error.js";
 import { parseUpgradeTarget } from "../upgrade/index.js";

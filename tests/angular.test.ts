@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { after, before, test } from "node:test";
 
 import { NpmDetector } from "../src/detectors/npm/index.js";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { copyFixtureTree } from "./fixture-copies.js";
 
 const ANGULAR_PURL = "pkg:npm/%40angular/core";

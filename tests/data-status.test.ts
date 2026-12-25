@@ -5,9 +5,9 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { dataStatusFrom, STALE_AFTER_DAYS } from "@velella/ebb/data-status";
+import { dataStatusFrom, STALE_AFTER_DAYS } from "@velella/ebb/data";
 import { renderDataStatusText } from "../src/data-text.js";
-import type { ActiveData, DataSourceInfo } from "@velella/ebb/data-source";
+import type { ActiveData, DataSourceInfo } from "@velella/ebb/data";
 import { runCli } from "./cli-runner.js";
 
 const roots: string[] = [];

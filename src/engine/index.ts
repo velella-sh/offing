@@ -4,7 +4,7 @@
 import { join, resolve } from "node:path";
 
 import { getActiveData } from "../ebb-data.js";
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { dataInfoFrom } from "@velella/ebb/data";
 import { staleDataWarning } from "../data-text.js";
 import { applyKubeTarget } from "../kube-target.js";
 import type { DataInfo, Finding, ScanResult, UnclassifiedReference } from "../domain.js";

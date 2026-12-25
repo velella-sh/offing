@@ -14,7 +14,7 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { parseCode } from "./parse-code.js";
 import { parseAppYaml, parseServerlessYml } from "./parse-serverless-yml.js";
 import type { RuntimeDeclaration } from "./parse-serverless-yml.js";

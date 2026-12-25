@@ -16,7 +16,7 @@ import { createMigrationPacket, validateMigrationPacket } from "../src/migration
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import type { DetectorFinding } from "../src/sdk.js";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { copyFixtureTree } from "./fixture-copies.js";
 
 const temporaryRoots: string[] = [];

@@ -1,4 +1,4 @@
-import { versionScheme } from "@velella/ebb/vers/index";
+import { versionScheme } from "@velella/ebb/purl";
 import type { InventoryImporter, InventoryItem } from "./types.js";
 
 /**

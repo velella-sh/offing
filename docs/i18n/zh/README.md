@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: 面向代码仓库的本地优先生命周期终止（EOL）与弃用扫描器。
-source_sha256: ddae7298f45abf4faa0173df2ac22bf386dbf0f3dc7a7ad23da08eeb2ed35e44
+source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -83,7 +83,7 @@ Source: https://www.npmjs.com/package/request
 
 Node.js 和 npm、Python、Go、Rust、GitHub Actions 等等。它读取的每个文件以及报告的内容见[生态系统](https://velella.sh/offing/ECOSYSTEMS/)，每个生态的支持深度见[兼容性矩阵](https://velella.sh/offing/COMPATIBILITY/#ecosystem-coverage)。
 
-生命周期数据来自开放数据集 [Ebb](https://github.com/velella-sh/ebb)，数据经过签名和版本管理，因此扫描结果可复现。本版本内置 Ebb 数据版本 `0.2.10`（[发行说明](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)）。
+生命周期数据来自开放数据集 [Ebb](https://github.com/velella-sh/ebb)，数据经过签名和版本管理，因此扫描结果可复现。本版本内置 Ebb 数据版本 `0.3.1`（[发行说明](https://github.com/velella-sh/ebb/releases/tag/v0.3.1)）。
 
 ## 演示
 

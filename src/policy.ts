@@ -1,5 +1,5 @@
 import { t } from "./i18n.js";
-import { applyMinSupport, parseMinSupportDays } from "@velella/ebb/min-support";
+import { applyMinSupport, parseMinSupportDays } from "@velella/ebb/forecast";
 import { daysBetween } from "./baseline.js";
 import { matchesIgnorePattern } from "./config.js";
 import type {

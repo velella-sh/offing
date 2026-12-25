@@ -3,7 +3,7 @@ import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "@velella/ebb/data";
 import {
   CROSS_FILE_DETECTORS,
   cachedRepositoryFindings,

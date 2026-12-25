@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, test } from "node:test";
 
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "@velella/ebb/data";
 import { listRepositoryFiles } from "../src/engine/discover.js";
 import { buildScanCoverage, findRepositories, scanRepository } from "../src/engine/index.js";
 import { nodeFileSystem } from "../src/node-file-system.js";

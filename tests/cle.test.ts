@@ -5,10 +5,10 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
-import { readCle } from "@velella/ebb/cle";
-import { BUNDLED_ECOSYSTEMS } from "@velella/ebb/data-bundle";
-import type { ActiveData } from "@velella/ebb/data-source";
-import { CLE_SCHEMA, exportActiveCle, exportCle } from "@velella/ebb/export/cle";
+import { readCle } from "@velella/ebb/sbom";
+import { BUNDLED_ECOSYSTEMS } from "@velella/ebb/data";
+import type { ActiveData } from "@velella/ebb/data";
+import { CLE_SCHEMA, exportActiveCle, exportCle } from "@velella/ebb/sbom";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { CLE_FILE_NAME, ingestCle } from "../src/cle-ingest.js";
 import { runCli } from "./cli-runner.js";

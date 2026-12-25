@@ -9,7 +9,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage, findDartDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { allowedDartLines } from "./parse-dart-constraint.js";
 import { parseFvmConfigJson, parseFvmrc } from "./parse-fvm.js";
 import { parsePubspec } from "./parse-pubspec.js";

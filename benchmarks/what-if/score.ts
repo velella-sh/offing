@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveData } from "@velella/ebb/data";
 import { simulateRepository, type TargetSimulation } from "../../src/what-if/index.js";
 import { simulationTargets } from "../../src/what-if/target.js";
 

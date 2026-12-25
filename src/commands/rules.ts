@@ -1,6 +1,6 @@
 import process from "node:process";
 
-import { defaultRuleFiles, lintRuleFiles, renderRuleLintText } from "@velella/ebb/rule-lint";
+import { defaultRuleFiles, lintRuleFiles, renderRuleLintText } from "@velella/ebb/registry";
 import { renderRuleTestText, RuleTestError, testRule } from "../rule-test.js";
 import type { CliCommand } from "./types.js";
 

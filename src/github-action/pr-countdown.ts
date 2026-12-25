@@ -1,4 +1,4 @@
-import { buildCountdownRows } from "@velella/ebb/countdown";
+import { buildCountdownRows } from "@velella/ebb/forecast";
 import { buildForecast } from "@velella/ebb/forecast";
 
 import type { Finding } from "../domain.js";

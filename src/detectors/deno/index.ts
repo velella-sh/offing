@@ -17,7 +17,7 @@ import type {
   DetectorInputs,
 } from "../../sdk.js";
 import { ruleFinding, sortFindings } from "../../rule-finding.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import { exactVersionPin, parseBunVersion, parseBunfig, parseDenoJson } from "./parse.js";
 import type { DenoDeclaration } from "./parse.js";
 import { parseToolVersions } from "./parse-tool-versions.js";

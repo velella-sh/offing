@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test, type TestContext } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { predictEol } from "@velella/ebb/predict";
+import { predictEol } from "@velella/ebb/forecast";
 import { isIsoDate } from "@velella/ebb/registry";
 import { readSbom } from "@velella/ebb/sbom";
 import { componentPredictions, type GatePrediction } from "../src/release-gate/prediction.js";

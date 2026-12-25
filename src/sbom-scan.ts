@@ -3,7 +3,7 @@ import { realpath, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, resolve } from "node:path";
 import { bundledRules } from "./ebb-data.js";
 import { getActiveData } from "./ebb-data.js";
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { dataInfoFrom } from "@velella/ebb/data";
 
 import { createDependencyChecker } from "./check-dependency.js";
 import type { Finding, ScanResult, UnclassifiedReference } from "./domain.js";

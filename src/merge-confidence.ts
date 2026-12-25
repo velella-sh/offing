@@ -8,7 +8,7 @@ import { basename, resolve } from "node:path";
 
 import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
 import { formatPurl } from "@velella/ebb/purl";
-import { releaseMetadata, type ReleaseMetadataResult } from "@velella/ebb/release-metadata";
+import { releaseMetadata, type ReleaseMetadataResult } from "@velella/ebb/compat";
 import semver from "semver";
 
 import { record } from "./agent-drivers/result.js";

@@ -1,4 +1,4 @@
-import { predictEol, predictions } from "@velella/ebb/predict";
+import { predictEol, predictions } from "@velella/ebb/forecast";
 
 import { driftCollectors } from "../drift/index.js";
 import type { DriftCollector, RuntimePin } from "../drift/types.js";

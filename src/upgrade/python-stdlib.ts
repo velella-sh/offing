@@ -3,7 +3,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import { hasSourceFiles } from "../source-files.js";
 import { analyzeSourceUsage } from "../source-usage.js";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import type { UpgradeAnalyzer, UpgradeIssue, UpgradeTarget } from "./types.js";
 
 const ID = "python-stdlib";

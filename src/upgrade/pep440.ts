@@ -1,5 +1,5 @@
-import { VersError } from "@velella/ebb/vers";
-import { pep440Matches } from "@velella/ebb/vers/pep440";
+import { VersError } from "@velella/ebb/purl";
+import { pep440Matches } from "@velella/ebb/purl";
 
 /** A PEP 440 version, reduced to the parts specifier matching needs. */
 export interface ParsedVersion {

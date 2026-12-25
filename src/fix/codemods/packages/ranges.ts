@@ -1,4 +1,4 @@
-import { parseVers, type VersRange } from "@velella/ebb/vers/index";
+import { parseVers, type VersRange } from "@velella/ebb/purl";
 import semver from "semver";
 
 function successorRange(range: VersRange, join: string): string | undefined {

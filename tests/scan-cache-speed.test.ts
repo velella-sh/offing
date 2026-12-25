@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { after, test } from "node:test";
 
-import { configureActiveData } from "@velella/ebb/data-source";
+import { configureActiveData } from "@velella/ebb/data";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 import { nodeFileSystem } from "../src/node-file-system.js";

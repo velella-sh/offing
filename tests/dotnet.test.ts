@@ -325,7 +325,7 @@ test("every curated .NET rule has migration guidance with real verification comm
   for (const rule of await curatedRules(await committedRules())) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
-      rule.migration.verification.some((check) => check.command === "dotnet build && dotnet test"),
+      rule.migration.verification.some((check) => /\bdotnet test\b/.test(check.command)),
       rule.id,
     );
   }

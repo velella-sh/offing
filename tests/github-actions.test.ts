@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 
-import { getActiveDataSync } from "@velella/ebb/data-source";
-import { versContains } from "@velella/ebb/vers/index";
+import { getActiveDataSync } from "@velella/ebb/data";
+import { versContains } from "@velella/ebb/purl";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 

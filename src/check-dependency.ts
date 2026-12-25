@@ -1,7 +1,7 @@
 import { createEbb, type CheckMatch, type EbbInstance } from "@velella/ebb";
 import { severityValues } from "./domain.js";
 import { bundledRules, getActiveData, loadDataFile } from "./ebb-data.js";
-import { dataInfoFrom } from "@velella/ebb/data-status";
+import { dataInfoFrom } from "@velella/ebb/data";
 import { recordCheck } from "./usage-log.js";
 import { CHECK_SCHEMA_VERSION } from "./check-dependency-types.js";
 import type { CheckStatus, DependencyCheck, DependencyFinding } from "./check-dependency-types.js";
@@ -9,7 +9,7 @@ import { parsePurl, PurlError, purlIdentity } from "@velella/ebb/purl";
 import { required } from "./required.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { VersError } from "@velella/ebb/vers";
+import { VersError } from "@velella/ebb/purl";
 import { isSupportPhaseMilestone, reportLifecycleEvent } from "./lifecycle-event.js";
 import { OffingError } from "./offing-error.js";
 

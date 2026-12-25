@@ -13,7 +13,7 @@ import { parseImageReference } from "../detectors/container/parse-image.js";
 import { collectLockData } from "../detectors/npm/lockfiles/index.js";
 import { collectAlignments } from "../drift/command.js";
 import { analyzeDrift, driftCollectors, type DriftCollector } from "../drift/index.js";
-import { releaseMetadata } from "@velella/ebb/release-metadata";
+import { releaseMetadata } from "@velella/ebb/compat";
 import { cooldownDays, cooldownReason, lineReleaseDate } from "../cooldown.js";
 import { keepVariant, published } from "../fix/dockerfile.js";
 import { isUpgradeRuntime, moveRuntimePins } from "../fix/runtime-upgrade.js";

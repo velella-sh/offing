@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { join, sep } from "node:path";
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveData } from "@velella/ebb/data";
 import { z } from "zod";
 import { ebbSnapshot } from "../../src/attestation/statement.js";
 

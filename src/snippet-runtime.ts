@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVers, versContains } from "@velella/ebb/vers/index";
+import { parseVers, versContains } from "@velella/ebb/purl";
 
 import { targetVersion } from "./detectors/dotnet/index.js";
 import { parseMsbuild } from "./detectors/dotnet/parse-msbuild.js";

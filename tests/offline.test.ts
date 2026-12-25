@@ -11,16 +11,16 @@ import { promisify } from "node:util";
 
 import { OffingAgentTools } from "../src/agent-tools.js";
 import { checkDependency } from "../src/check-dependency.js";
-import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
-import { verifyArtifactSignature } from "@velella/ebb/data-signature";
+import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data";
+import { verifyArtifactSignature } from "@velella/ebb/data";
 import {
   ACTIVE_FILE,
   BUNDLE_FILE,
   cachedBundleDirectory,
   configureActiveData,
   SIGNATURE_FILE,
-} from "@velella/ebb/data-source";
-import { getDataStatus } from "@velella/ebb/data-status";
+} from "@velella/ebb/data";
+import { getDataStatus } from "@velella/ebb/data";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
 

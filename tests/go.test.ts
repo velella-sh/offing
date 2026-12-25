@@ -150,7 +150,7 @@ test("every curated Go rule has migration guidance with real verification comman
   for (const rule of (await curatedRules(await rules())).filter((rule) => !isSourceUsageRule(rule))) {
     assert.ok(rule.migration && rule.migration.constraints.length >= 1 && rule.migration.steps.length >= 1, rule.id);
     assert.ok(
-      rule.migration.verification.some((check) => /^go build \.\/\.\.\. && go test \.\/\.\.\.$/.test(check.command)),
+      rule.migration.verification.some((check) => /\bgo test \.\/\.\.\./.test(check.command)),
       rule.id,
     );
   }

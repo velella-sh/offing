@@ -1,6 +1,6 @@
 import { detectorIdentity } from "./runtime-identity.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { parseVersLenient, versionScheme } from "@velella/ebb/vers";
+import { parseVersLenient, versionScheme } from "@velella/ebb/purl";
 
 import { severityValues, type ScanResult, type Severity, type SourceUsageContract } from "./domain.js";
 import type { ForecastPrediction } from "./predicted/model.js";

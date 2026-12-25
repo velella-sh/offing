@@ -6,10 +6,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, afterEach } from "node:test";
 
-import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data-bundle";
-import type { DataBundle } from "@velella/ebb/data-bundle";
-import { configureActiveData } from "@velella/ebb/data-source";
-import { VERSION } from "@velella/ebb/version";
+import { buildDataBundle, serializeDataBundle } from "@velella/ebb/data";
+import type { DataBundle } from "@velella/ebb/data";
+import { configureActiveData } from "@velella/ebb/data";
+import ebbPackage from "@velella/ebb/package.json" with { type: "json" };
+
+const VERSION = ebbPackage.version;
 
 const roots: string[] = [];
 export const servers: http.Server[] = [];

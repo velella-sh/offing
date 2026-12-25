@@ -1,4 +1,4 @@
-import type { EolPrediction } from "@velella/ebb/predict";
+import type { EolPrediction } from "@velella/ebb/forecast";
 import { formatPurl, parsePurl } from "@velella/ebb/purl";
 
 export interface ForecastPrediction {

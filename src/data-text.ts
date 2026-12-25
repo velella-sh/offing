@@ -1,5 +1,5 @@
-import { type DataStatus, STALE_AFTER_DAYS } from "@velella/ebb/data-status";
-import type { DataUpdateResult } from "@velella/ebb/data-update";
+import { type DataStatus, STALE_AFTER_DAYS } from "@velella/ebb/data";
+import type { DataUpdateResult } from "@velella/ebb/data";
 import type { DataInfo } from "@velella/ebb/domain";
 
 /** The text forms of Ebb's data results, worded for this CLI. */

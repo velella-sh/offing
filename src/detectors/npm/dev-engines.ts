@@ -1,6 +1,6 @@
 import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/vers/index";
+import { versContains } from "@velella/ebb/purl";
 import semver from "semver";
 
 import { ruleFinding } from "../../rule-finding.js";

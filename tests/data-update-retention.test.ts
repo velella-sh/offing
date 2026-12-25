@@ -8,8 +8,8 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
-import { resolveActiveData } from "@velella/ebb/data-source";
-import { updateData } from "@velella/ebb/data-update";
+import { resolveActiveData } from "@velella/ebb/data";
+import { updateData } from "@velella/ebb/data";
 import { renderDataUpdateText } from "../src/data-text.js";
 import { servers, accepting, scratch, bundleAt, stamped, fixtureServer } from "./data-update-fixture.js";
 

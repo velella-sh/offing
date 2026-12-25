@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import type { EolPrediction } from "@velella/ebb/predict";
+import type { EolPrediction } from "@velella/ebb/forecast";
 import { parsePurl } from "@velella/ebb/purl";
 import { readSbom, type SbomComponent, type SbomFamily } from "@velella/ebb/sbom";
 import { checkDependency, type CheckDependencyInput, type DependencyCheck } from "../check-dependency.js";

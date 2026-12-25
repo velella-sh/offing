@@ -9,7 +9,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage, findSwiftDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parsePackageResolved } from "./parse-package-resolved.js";
 import { parsePackageSwift } from "./parse-package-swift.js";
 import type { SwiftPackageDependencyDeclaration } from "./parse-package-swift.js";

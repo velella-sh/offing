@@ -15,7 +15,7 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/vers/index";
+import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { ruleVersion } from "./api-version.js";
 import { chartPublishers, chartPurl, chartVersion, repositoryAddress } from "./helm-charts.js";
 import { parseChart, parseTemplate } from "./parse-helm.js";

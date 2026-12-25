@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
-import { predictEol } from "@velella/ebb/predict";
+import { predictEol } from "@velella/ebb/forecast";
 import type { ScanResult } from "../src/domain.js";
 import type { RepositoryForecast } from "../src/forecast.js";
 import { addMonths, buildForecast, renderForecastText } from "@velella/ebb/forecast";

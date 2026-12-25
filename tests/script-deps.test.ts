@@ -136,7 +136,7 @@ test("an npm: import is judged and renamed where it is written", async (context)
   assert.match(JSON.stringify(result.unclassified), /jsr:@std\/assert@1/);
   assert.equal(
     await readFile(join(root, "serve.ts"), "utf8"),
-    script.replace("npm:koa-router@^10.0.0", "npm:@koa/router@^12.0.0"),
+    script.replace("npm:koa-router@^10.0.0", "npm:@koa/router@^15.7.2"),
   );
 });
 

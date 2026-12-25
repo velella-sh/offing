@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
+import { configureActiveData, getActiveData } from "@velella/ebb/data";
 import { scanFleet, type FleetProgress } from "../../src/fleet/index.js";
 import { githubFleetHost } from "../../src/fleet/remote.js";
 import { VERSION } from "../../src/version.js";

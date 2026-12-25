@@ -1,4 +1,4 @@
-import { isMigrationGuidance } from "@velella/ebb/rule-guards";
+import { isMigrationGuidance } from "@velella/ebb/registry";
 import { severityValues } from "./domain.js";
 import type { DeprecationRule, Finding, UnclassifiedReference } from "./domain.js";
 
@@ -7,8 +7,8 @@ export {
   isUsageMatcher,
   RegistryValidationError,
   validateRegistry,
-} from "@velella/ebb/rule-guards";
-export type { Registry, RegistryDefinition } from "@velella/ebb/rule-guards";
+} from "@velella/ebb/registry";
+export type { Registry, RegistryDefinition } from "@velella/ebb/registry";
 
 /** The detector interface version an adapter must declare to run. */
 export const DETECTOR_API_VERSION = "offing.detector.v1" as const;

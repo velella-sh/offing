@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: リポジトリ向けのローカルファーストなサポート終了・非推奨スキャナー。
-source_sha256: ddae7298f45abf4faa0173df2ac22bf386dbf0f3dc7a7ad23da08eeb2ed35e44
+source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -83,7 +83,7 @@ CI に追加するには:
 
 Node.js と npm、Python、Go、Rust、GitHub Actions などに対応しています。読み取るすべてのファイルと報告内容は [Ecosystems](https://velella.sh/offing/ECOSYSTEMS/) を、それぞれの対応の深さは[互換性マトリクス](https://velella.sh/offing/COMPATIBILITY/#ecosystem-coverage)を参照してください。
 
-ライフサイクルデータはオープンなデータセットである [Ebb](https://github.com/velella-sh/ebb) から取得しています。署名とバージョン管理がされているため、スキャンは再現可能です。このリリースには Ebb データのバージョン `0.2.10` が同梱されています（[リリースノート](https://github.com/velella-sh/ebb/releases/tag/v0.2.10)）。
+ライフサイクルデータはオープンなデータセットである [Ebb](https://github.com/velella-sh/ebb) から取得しています。署名とバージョン管理がされているため、スキャンは再現可能です。このリリースには Ebb データのバージョン `0.3.1` が同梱されています（[リリースノート](https://github.com/velella-sh/ebb/releases/tag/v0.3.1)）。
 
 ## デモ
 

@@ -7,7 +7,7 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 import { jdkRuleVersion, parseJdkVersion } from "../java/jdk-version.js";
 import { judgeDockerfilePackages, judgeInstalledPackages, loadDistributionRules } from "./os-packages.js";
 import type { PackageResults } from "./os-packages.js";
