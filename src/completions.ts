@@ -31,10 +31,7 @@ const legacyOrder: readonly { name: string; flags?: readonly string[] }[] = [
   { name: "baseline" },
   { name: "forecast" },
   { name: "forecast", flags: ["--months", "--as-of", "--today", "--timeline", "--json", "--format", "--data-version"] },
-  { name: "countdown" },
   { name: "plan" },
-  { name: "status-card" },
-  { name: "glance" },
   { name: "drift" },
   { name: "upgrade-check" },
   { name: "inventory" },
@@ -221,7 +218,21 @@ const globalUsage = [
 const translateComment = (line: string): string =>
   line.replace(/(\s+# )(.*)$/, (_, mark: string, comment: string) => mark + t(comment));
 
-/** Full `--help` text. Usage lines keep their historical positions; a command without slots is appended. */
+/** `--help` without `--all` or a command: the three jobs a new user starts with. */
+export function renderShortHelp(): string {
+  return `${t("Offing — local-first deprecation intelligence")}
+
+${t("Usage:")}
+  offing scan [path]   # ${t("find what reaches end of life")}
+  offing fix [path] --dry-run   # ${t("preview the fixes")}
+  offing guard npm install <package>   # ${t("stop a deprecated package before it is installed")}
+
+  offing --help --all   # ${t("list every command and flag")}
+  offing --version
+`;
+}
+
+/** Full `--help --all` text. Usage lines keep their historical positions; a command without slots is appended. */
 export function renderHelp(list: readonly CliCommand[] = commands): string {
   const placed: { slot: number; line: string }[] = [];
   let append = 1000;
@@ -236,7 +247,7 @@ export function renderHelp(list: readonly CliCommand[] = commands): string {
 
 ${t("Usage:")}
 ${[...placed.map((entry) => entry.line), ...globalUsage].join("\n").split("\n").map(translateComment).join("\n")}
-  offing --help
+  offing --help --all
   offing --version
 
 ${renderExamples()}`;

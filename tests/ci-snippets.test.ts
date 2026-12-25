@@ -72,7 +72,7 @@ test("every Offing flag the CI templates pass appears in offing --help", async (
   );
   assert.ok(flags.size > 0);
   assert.ok(flags.has("--fail-on"));
-  const help = await runCli(["--help"]);
+  const help = await runCli(["--help", "--all"]);
   assert.equal(help.code, 0, help.stderr);
   for (const flag of flags) assert.ok(help.stdout.includes(flag), `${flag} is missing from --help`);
 });

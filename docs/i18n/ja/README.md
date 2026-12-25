@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: リポジトリ向けのローカルファーストなサポート終了・非推奨スキャナー。
-source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
+source_sha256: 353cb144550cac4db9adbce21757b6b28cbc9857a8ce316d005a803fdec6b016
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -16,6 +16,14 @@ source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/velella-sh/offing"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/offing?label=openssf%20scorecard&labelColor=1F1F28&color=6A5590&style=flat"></a>
   <a href="https://github.com/velella-sh/ebb"><img alt="Ebb による EOL データ" src="https://raw.githubusercontent.com/velella-sh/offing/main/brand/badges/eol-data-by-ebb.svg"></a>
   <!-- <a href="https://skills.sh/velella-sh/offing/offing"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/offing"></a></p> -->
+
+**3 つの仕事:** 終了するものを見つけ、直し、新たな非推奨の混入を防ぎます。
+
+| 仕事 | 実行 |
+| --- | --- |
+| サポート終了を迎えるものを見つける | `npx @velella/offing scan .` |
+| 修正をプレビュー（何も書き込まない） | `npx @velella/offing fix . --dry-run` |
+| 非推奨パッケージをインストール前に止める | `npx @velella/offing guard npm install <package>` |
 
 <p align="center"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/hero.gif" width="900" alt="ターミナルの録画: npx @velella/offing scan . が非推奨の request パッケージとサポート終了した Node.js の範囲を、ファイル・行・代替手段・出典とともに報告し、続いて offing fix . --dry-run がパッチをプレビューする"></p>
 

@@ -5,7 +5,7 @@ _offing() {
   prev="${COMP_WORDS[COMP_CWORD-1]}"
   command="${COMP_WORDS[1]}"
   if [ "$COMP_CWORD" -eq 1 ]; then
-    COMPREPLY=($(compgen -W "scan baseline forecast forecast countdown plan status-card glance drift upgrade-check inventory badge diff drift receipt rollup renovate-preset dependabot-config fix check-snippet guard usage mcp data watch init setup new-detector new-fixtures rules explain context doctor report-issue capabilities completions attest autopilot campaign-board campaign codemod config drivers fleet hook lineage lsp migrate org-dashboard policy prompt proof release-gate rollback-readiness timelapse upgrade verify wrapped --help --version" -- "$cur"))
+    COMPREPLY=($(compgen -W "scan baseline forecast forecast plan drift upgrade-check inventory badge diff drift receipt rollup renovate-preset dependabot-config fix check-snippet guard usage mcp data watch init setup new-detector new-fixtures rules explain context doctor report-issue capabilities completions attest autopilot campaign-board campaign codemod config drivers fleet hook lineage lsp migrate org-dashboard policy prompt proof release-gate rollback-readiness upgrade verify --help --version" -- "$cur"))
     return
   fi
   case "$prev" in
@@ -29,10 +29,7 @@ _offing() {
     baseline) opts="--output --data-version" ;;
     forecast) opts="--months --as-of --today --svg --animate --timeline --json --format --data-version --ics --force --target --effort --no-predicted --min-confidence --fleet --by --card --theme --digest --previous --owners --gitlab --gitlab-url" ;;
     forecast) opts="--months --as-of --today --timeline --json --format --data-version" ;;
-    countdown) opts="--as-of --limit --json --once --no-animation --no-cache --data-version" ;;
     plan) opts="--json --wave --data-version" ;;
-    status-card) opts="--name" ;;
-    glance) opts="--as-of --json" ;;
     drift) opts="--json --check --runtime --align --inventory --redact" ;;
     upgrade-check) opts="--to --json --graph --format --theme" ;;
     inventory) opts="--format --json --fail-on --redact" ;;
@@ -79,10 +76,8 @@ _offing() {
     proof) opts="--repo" ;;
     release-gate) opts="--sbom --attestation --subject --repo --signer-workflow --trusted-root --within-days --support-until --today --no-data --json --format" ;;
     rollback-readiness) opts="--candidate --within-days --support-until --today --no-data --json --format" ;;
-    timelapse) opts="--from --to --svg --json --no-animation" ;;
     upgrade) opts="--dry-run --pr" ;;
     verify) opts="--data-version --repo" ;;
-    wrapped) opts="--year --svg --json --no-animation" ;;
     *) opts="" ;;
   esac
   COMPREPLY=($(compgen -W "$opts" -- "$cur"))

@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: 面向代码仓库的本地优先生命周期终止（EOL）与弃用扫描器。
-source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
+source_sha256: 353cb144550cac4db9adbce21757b6b28cbc9857a8ce316d005a803fdec6b016
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -16,6 +16,14 @@ source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/velella-sh/offing"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/offing?label=openssf%20scorecard&labelColor=1F1F28&color=6A5590&style=flat"></a>
   <a href="https://github.com/velella-sh/ebb"><img alt="EOL 数据由 Ebb 提供" src="https://raw.githubusercontent.com/velella-sh/offing/main/brand/badges/eol-data-by-ebb.svg"></a>
   <!-- <a href="https://skills.sh/velella-sh/offing/offing"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/offing"></a></p> -->
+
+**三件事：**找出即将终止支持的内容、修复它，并阻止新的弃用项进入。
+
+| 任务 | 运行 |
+| --- | --- |
+| 查找即将到达支持终止的内容 | `npx @velella/offing scan .` |
+| 预览修复，不写入任何文件 | `npx @velella/offing fix . --dry-run` |
+| 在安装前拦截已弃用的包 | `npx @velella/offing guard npm install <package>` |
 
 <p align="center"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/docs/assets/demos/hero.gif" width="900" alt="终端录屏：npx @velella/offing scan . 报告已弃用的 request 包和一个已终止支持的 Node.js 版本范围，并给出文件、行号、替代方案和来源，随后 offing fix . --dry-run 预览补丁"></p>
 

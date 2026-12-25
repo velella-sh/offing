@@ -17,10 +17,7 @@ Usage:
   offing scan [path] --no-cache   # bypass the scan cache and re-scan all files fresh
   offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] [--svg [--animate] | --timeline | --json | --format mermaid]   # what reaches end of life next, by horizon
   offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] --ics [file] [--force]   # export the forecast as a calendar
-  offing countdown [path] [--as-of <YYYY-MM-DD>] [--limit <n>] [--json] [--once] [--no-animation]   # live countdown to each dated deadline
   offing plan [path] [--json] [--wave <n>]   # migration waves from a scan; --wave prints one zero-based wave
-  offing status-card [path] [--name <label>]   # print a static SVG summary of findings, next end of life, and data age
-  offing glance [path] [--as-of <YYYY-MM-DD>] [--json]   # one-screen summary: the mark beside ecosystems, findings, deadlines, and data age
   offing inventory <file>... [--format auto|<importer-id>] [--json] [--fail-on <severity|none>] [--redact]   # lifecycle of what a cloud or cluster export names; reads files only
   offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report every runtime version a repository states and whether they agree
   offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report runtime versions that disagree, per runtime; never writes a file
@@ -133,15 +130,13 @@ Usage:
     Repeat --candidate 1 to 3 times. --within-days defaults to 30.
   offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
   offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
-  offing timelapse [path] [--from <YYYY-MM>] [--to <YYYY-MM>] [--svg <file>] [--json]   # month-by-month aging: files turn red as deadlines pass
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
   offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify
   offing watch --board [--json]   # ranked risk board across watched projects, with trend arrows
-  offing wrapped [path] [--year <YYYY>] [--svg <file>] [--json]   # year-in-review cards: fixed, introduced, net, oldest ended, top owners, next deadline
   offing --debug …   # on unexpected failures, print the stack trace
   offing --lang <en|zh|ja|es|pt|fa> …   # language of messages; the default follows LANG
-  offing --help
+  offing --help --all
   offing --version
 
 Examples:
@@ -149,10 +144,7 @@ Examples:
   offing baseline . --output offing-baseline.json
   offing forecast . --months 6
   offing forecast . --months 6
-  offing countdown . --as-of 2026-10-25
   offing plan . --json
-  offing status-card . --name acme/widgets
-  offing glance . --as-of 2026-11-01
   offing drift . --check
   offing upgrade-check --to nodejs@22
   offing inventory lambda.json
@@ -199,7 +191,5 @@ Examples:
   offing proof verify offing-proof.json
   offing release-gate . --within-days 30
   offing rollback-readiness v2.0.0 --candidate v1.9.0
-  offing timelapse . --from 2026-11 --to 2028-10
   offing upgrade nodejs 24 --dry-run
   offing verify
-  offing wrapped . --year 2025

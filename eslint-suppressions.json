@@ -71,11 +71,6 @@
       "count": 1
     }
   },
-  "src/commands/glance.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
   "src/commands/init.ts": {
     "@typescript-eslint/no-unnecessary-type-assertion": {
       "count": 2
@@ -113,11 +108,6 @@
   "src/commands/runtime.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 3
-    }
-  },
-  "src/commands/status-card.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
     }
   },
   "src/config.ts": {
@@ -296,14 +286,6 @@
     },
     "preserve-caught-error": {
       "count": 1
-    }
-  },
-  "src/glance.ts": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 2
     }
   },
   "src/guard.ts": {

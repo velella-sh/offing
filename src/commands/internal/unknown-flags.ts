@@ -10,7 +10,6 @@ const SCAN_PIPELINE = new Set(["scan", "baseline", "explain", "context", "report
 const CHECKED = new Set([
   ...SCAN_PIPELINE,
   "capabilities",
-  "countdown",
   "data",
   "dependabot-config",
   "diff",
@@ -21,14 +20,10 @@ const CHECKED = new Set([
   "rollup",
 ]);
 
-/**
- * Flags the shared gates read for any command, the scan-only ones they refuse with their own message, and the
- * `--today` alias countdown reads beside `--as-of`.
- */
+/** Flags the shared gates read for any command, and the scan-only ones they refuse with their own message. */
 const SHARED = ["--", "--json", "--format", "--data-version", "--kube-version"];
 const REFUSED_LATER = ["--demo", "--lookahead", "--fail-on-eol", "--fail-within", "--write-status", "--no-cache"];
 const REFUSED_SELECTORS = ["--package", "--only", "--exclude"];
-const ALIASES: ReadonlyMap<string, string> = new Map([["countdown", "--today"]]);
 
 /** The command's completion flags and every flag its `--help` lines name. */
 const documentedFlags = (command: CliCommand): string[] => [
@@ -49,7 +44,6 @@ export function unknownFlag(
     ...REFUSED_LATER,
     ...REFUSED_SELECTORS,
     ...commands.filter((command) => sources.includes(command.name)).flatMap(documentedFlags),
-    ALIASES.get(name),
   ]);
   return args.find((argument, index) => {
     if (!argument.startsWith("-") || argument === "-") return false;

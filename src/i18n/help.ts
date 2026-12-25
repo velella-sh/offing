@@ -3,6 +3,34 @@
 import type { Entries } from "./types.js";
 
 export const HELP: Entries = {
+  "find what reaches end of life": [
+    "查找即将到达支持终止的内容",
+    "サポート終了を迎えるものを見つける",
+    "encuentra lo que llega al fin de su vida útil",
+    "encontra o que chega ao fim da vida útil",
+    "آنچه به پایان پشتیبانی می‌رسد را پیدا می‌کند",
+  ],
+  "preview the fixes": [
+    "预览修复",
+    "修正をプレビューする",
+    "previsualiza las correcciones",
+    "pré-visualiza as correções",
+    "پیش‌نمایش اصلاح‌ها",
+  ],
+  "stop a deprecated package before it is installed": [
+    "在安装前拦截已弃用的包",
+    "非推奨パッケージをインストール前に止める",
+    "detiene un paquete obsoleto antes de instalarlo",
+    "bloqueia um pacote descontinuado antes da instalação",
+    "بستهٔ منسوخ را پیش از نصب متوقف می‌کند",
+  ],
+  "list every command and flag": [
+    "列出所有命令和选项",
+    "すべてのコマンドとフラグを一覧表示する",
+    "lista todos los comandos y opciones",
+    "lista todos os comandos e opções",
+    "همهٔ دستورها و گزینه‌ها را فهرست می‌کند",
+  ],
   "check a codemod and its fixtures": [
     "检查一个 codemod 及其测试样例",
     "codemod とそのフィクスチャを検査する",
@@ -93,13 +121,6 @@ export const HELP: Entries = {
     "imprime un script de autocompletado para el shell",
     "imprime um script de autocompletar para o shell",
     "اسکریپت تکمیل خودکار shell را چاپ می‌کند",
-  ],
-  "live countdown to each dated deadline": [
-    "各个带日期的截止期限的实时倒计时",
-    "日付のある各期限へのリアルタイムカウントダウン",
-    "cuenta atrás en vivo hasta cada fecha límite",
-    "contagem regressiva ao vivo para cada prazo com data",
-    "شمارش معکوس زنده تا هر مهلت تاریخ‌دار",
   ],
   "print a dependabot.yml that groups updates for deprecated packages; does not write files": [
     "打印为已弃用软件包分组更新的 dependabot.yml；不写入文件",
@@ -261,13 +282,6 @@ export const HELP: Entries = {
     "exporta la previsión como calendario",
     "exporta a previsão como calendário",
     "پیش‌بینی را به صورت تقویم خروجی می‌گیرد",
-  ],
-  "one-screen summary: the mark beside ecosystems, findings, deadlines, and data age": [
-    "单屏摘要：标志旁显示生态系统、发现项、截止期限和数据时效",
-    "1 画面の要約: マークの横にエコシステム、検出結果、期限、データの経過日数",
-    "resumen de una pantalla: la marca junto a ecosistemas, hallazgos, fechas límite y antigüedad de los datos",
-    "resumo em uma tela: a marca ao lado de ecossistemas, achados, prazos e idade dos dados",
-    "خلاصهٔ یک‌صفحه‌ای: نشان در کنار اکوسیستم‌ها، یافته‌ها، مهلت‌ها و عمر داده",
   ],
   "read one Agent Guard v1 JSON request from stdin": [
     "从标准输入读取一个 Agent Guard v1 JSON 请求",
@@ -528,20 +542,6 @@ export const HELP: Entries = {
     "varre uma imagem de contêiner Linux",
     "یک image کانتینر لینوکس را اسکن می‌کند",
   ],
-  "print a static SVG summary of findings, next end of life, and data age": [
-    "打印静态 SVG 摘要：发现项、下一个生命周期终止和数据时效",
-    "検出結果、次のサポート終了、データの経過日数をまとめた静的 SVG を出力する",
-    "imprime un resumen SVG estático de hallazgos, próximo fin de vida y antigüedad de los datos",
-    "imprime um resumo SVG estático de achados, próximo fim de vida e idade dos dados",
-    "خلاصهٔ SVG ایستا از یافته‌ها، پایان عمر بعدی و عمر داده چاپ می‌کند",
-  ],
-  "month-by-month aging: files turn red as deadlines pass": [
-    "逐月老化视图：截止期限过去时文件变红",
-    "月ごとの経年表示: 期限が過ぎるとファイルが赤くなる",
-    "envejecimiento mes a mes: los archivos se ponen rojos al vencer las fechas",
-    "envelhecimento mês a mês: arquivos ficam vermelhos conforme os prazos passam",
-    "پیر شدن ماه به ماه: با گذشتن مهلت‌ها فایل‌ها سرخ می‌شوند",
-  ],
   "dependencies whose declared support excludes the target runtime": [
     "声明的支持范围不包含目标运行时的依赖项",
     "宣言されたサポート範囲が対象ランタイムを含まない依存関係",
@@ -590,13 +590,6 @@ export const HELP: Entries = {
     "tabla de riesgos ordenada de los proyectos vigilados, con flechas de tendencia",
     "quadro de riscos ordenado dos projetos monitorados, com setas de tendência",
     "جدول رتبه‌بندی ریسک پروژه‌های زیر نظر، با پیکان روند",
-  ],
-  "year-in-review cards: fixed, introduced, net, oldest ended, top owners, next deadline": [
-    "年度回顾卡片：已修复、已引入、净变化、最早到期、主要所有者、下一个截止期限",
-    "年間まとめカード: 解消、追加、差し引き、最も古い終了、主な所有者、次の期限",
-    "tarjetas de resumen anual: corregidos, introducidos, neto, el vencido más antiguo, principales propietarios, próxima fecha límite",
-    "cartões de retrospectiva anual: corrigidos, introduzidos, saldo, vencido mais antigo, principais proprietários, próximo prazo",
-    "کارت‌های مرور سال: رفع‌شده، اضافه‌شده، خالص، قدیمی‌ترین پایان‌یافته، مالکان برتر، مهلت بعدی",
   ],
   "on unexpected failures, print the stack trace": [
     "发生意外故障时打印堆栈跟踪",

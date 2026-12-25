@@ -21,7 +21,11 @@ test("completion scripts match the committed snapshots", async () => {
 });
 
 test("the CLI --help and completion commands match the snapshots", async () => {
-  assert.equal((await runCli(["--help"])).stdout, renderHelp(commands));
+  assert.equal((await runCli(["--help", "--all"])).stdout, renderHelp(commands));
+  const short = (await runCli(["--help"])).stdout;
+  for (const job of ["scan", "fix", "guard"]) assert.match(short, new RegExp(`^  offing ${job} `, "m"));
+  assert.doesNotMatch(short, /offing forecast/);
+  assert.equal((await runCli(["scan", "--help"])).stdout, renderHelp(commands));
   for (const shell of completionShells)
     assert.equal((await runCli(["completions", shell])).stdout, renderCompletions(shell));
 });
