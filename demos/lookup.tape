@@ -27,6 +27,6 @@ Type "offing_demo_repository" Enter
 Type "clear" Enter
 Show
 
-Type "npx @velella/offing lookup node 18" Enter
+Type "npx @velella/ebb check node 18" Enter
 Wait@30s /❯ *$/
 Sleep 4

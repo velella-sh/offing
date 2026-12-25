@@ -1,7 +1,7 @@
 ---
 title: "شروع سریع"
 description: "پنج مرحلهٔ کپی و اجرا، از اولین اسکن تا baseline در CI. به Node.js نسخهٔ ۲۲ یا جدیدتر و یک مخزن برای اسکن نیاز دارید. همهٔ دستورها محلی اجرا می‌شوند و چیزی آپلود نمی‌شود."
-source_sha256: f958794b78a254fc440dd286c237ced0acbfca55d71c4662589904cc6eeee47b
+source_sha256: 545aa7aca71dbe5aebecfbf502ae06272ca1e9a48abcd674ba0eef17fb59a8cc
 ---
 
 # شروع سریع
@@ -71,10 +71,10 @@ Next: offing init --agents (add agent guard instructions)
 ## ۲. بررسی یک وابستگی پیش از افزودن
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
-این دستور مشکل چرخهٔ عمر، جایگزین و شواهد را چاپ می‌کند. وقتی قاعده‌ای در سطح <bdi>`--fail-on`</bdi> (پیش‌فرض <bdi>`high`</bdi>) یا بالاتر اعمال شود با کد <bdi>`1`</bdi> و در غیر این صورت با <bdi>`0`</bdi> خارج می‌شود. <bdi>`no-data`</bdi> یعنی Offing قاعده‌ای برای این بسته ندارد، نه اینکه امن است.
+پاسخ این پرسش را [Ebb](https://velella.sh/ebb/) می‌دهد: این دستور مشکل چرخهٔ عمر، جایگزین و شواهد را چاپ می‌کند. وقتی بسته منسوخ یا بدتر باشد (<bdi>`--fail-on`</bdi>) با کد <bdi>`1`</bdi> و در غیر این صورت با <bdi>`0`</bdi> خارج می‌شود. <bdi>`no-data`</bdi> یعنی Ebb قاعده‌ای برای این بسته ندارد، نه اینکه امن است.
 
 ## ۳. خواندن شواهد یک یافته
 

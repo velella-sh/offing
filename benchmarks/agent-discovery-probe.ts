@@ -96,7 +96,7 @@ export const SUPPORTED_COMMANDS = new Set([
   "guard",
   "data",
   "new-detector",
-  "new-rule",
+  "new-fixtures",
   "rules",
   "init",
   "setup",

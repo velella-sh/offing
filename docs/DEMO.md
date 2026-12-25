@@ -33,7 +33,7 @@ For an agent-driven version of the same flow, start `offing mcp` and use `scan_r
 | Recording | What it shows |
 | --- | --- |
 | [Scan](assets/demos/scan.gif) | Runtime, package and GitHub Action findings with file, line, severity and replacement |
-| [Check](assets/demos/check.gif) | `offing check pkg:npm/request@2.88.2` reports the deprecation and its source |
+| [Check](assets/demos/check.gif) | `npx @velella/ebb check pkg:npm/request@2.88.2` reports the deprecation and its source |
 | [Explain](assets/demos/explain.gif) | Rule evidence, deadline, replacement, and exact location for one finding |
 | [Baseline](assets/demos/baseline.gif) | Record accepted findings and check for new ones |
 | [Fix preview](assets/demos/fix.gif) | `offing fix --dry-run` shows the patch before any edits |
@@ -107,4 +107,4 @@ The test scans every example twice and compares the result to `expected.json` as
 
 The recordings in the README are generated from `demos/*.tape` by the Demos workflow. This one looks up a runtime without scanning anything:
 
-![Terminal recording: offing lookup node 18 reports Node.js 18 as end-of-life with the replacement and source](assets/demos/lookup.gif)
+![Terminal recording: npx @velella/ebb check node 18 reports Node.js 18 as end-of-life with the replacement and source](assets/demos/lookup.gif)

@@ -19,7 +19,7 @@ npx @velella/offing scan
 Look for rule `ci-images.azure-pipelines.macos-14`. For a single Package URL check:
 
 ```bash
-npx @velella/offing check pkg:generic/azure-pipelines/macos-image@14
+npx @velella/ebb check pkg:generic/azure-pipelines/macos-image@14
 ```
 
 ## Migration steps

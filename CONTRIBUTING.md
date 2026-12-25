@@ -123,7 +123,7 @@ This repository adds the part only a scanner can prove: fixtures that show a det
    npm ci
    npm install @velella/ebb@latest
    npm run build
-   node dist/src/cli.js new-rule npm.package.<name>.deprecated
+   node dist/src/cli.js new-fixtures npm.package.<name>.deprecated
    ```
 
    It looks the rule up in the installed `@velella/ebb` and creates both fixtures under `tests/fixtures/<rule-id>/`. The whole path, with one real rule: [From a source to a merged pull request](docs/RULES.md#from-a-source-to-a-merged-pull-request).
@@ -169,7 +169,7 @@ Offing's findings are only as trustworthy as their sources.
 ## Other contributions
 
 - **Bugs:** use the bug report form with a minimal fixture, the command, and the actual and expected output.
-- **Rule requests without code:** use the [lifecycle rule proposal form](https://github.com/velella-sh/offing/issues/new?template=rule-proposal.yml); a product, version range, date, and authoritative source URL are required.
+- **Rule requests without code:** lifecycle rules live in Ebb; [open a request there](https://github.com/velella-sh/ebb/issues/new/choose) with a product, version range, date, and authoritative source URL.
 - **New ecosystems:** use the ecosystem request form, or the detector proposal form if you already know the matching boundaries. New detectors are built as an epic of small tasks, each starting from the generated skeleton (see [Add a new detector](#add-a-new-detector)).
 - **Importer candidates:** to have a package, project, or action checked for deprecations automatically, add its name to the matching candidate list in Ebb (see its [importers guide](https://github.com/velella-sh/ebb/blob/main/docs/IMPORTERS.md)).
 - **Docs and corpus improvements** are welcome without prior discussion.

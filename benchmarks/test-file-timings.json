@@ -295,7 +295,7 @@
     "tests/monorepo-benchmark.test.ts": 752,
     "tests/monthly-report.test.ts": 4280,
     "tests/multi-path.test.ts": 380,
-    "tests/new-rule.test.ts": 707,
+    "tests/new-fixtures.test.ts": 707,
     "tests/nextjs.test.ts": 636,
     "tests/nodejs-symbol-rules.test.ts": 414,
     "tests/npm-detector.test.ts": 385,

@@ -279,20 +279,3 @@ export async function recommendVersion(input: RecommendInput): Promise<Recommend
     message: describe({ status, ...pick }, product.name),
   };
 }
-
-/** Plain text: the answer first, then what to avoid, then the evidence links. */
-export function renderRecommendText(result: RecommendResult): string {
-  const lines = [result.message];
-  if (result.status === "recommended")
-    lines.unshift(
-      `${result.product?.name ?? result.query.name}: ${result.recommended} (supported until ${result.supportedUntil})`,
-    );
-  for (const alternative of result.alternatives)
-    lines.push(`Alternative: ${alternative.line} (until ${alternative.supportedUntil})`);
-  for (const entry of result.avoid)
-    lines.push(`Avoid: ${entry.line} (${entry.reason}${entry.endDate === undefined ? "" : ` ${entry.endDate}`})`);
-  for (const source of result.sources) lines.push(`  ${source.title}: ${source.url}`);
-  if (result.product !== undefined) lines.push(`Product: ${result.product.purl}`);
-  lines.push(`As of ${result.query.asOf}, at least ${result.query.minimumSupportDays} days of support.`);
-  return lines.join("\n");
-}

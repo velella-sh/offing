@@ -255,7 +255,7 @@ test("mermaid is accepted by scan and forecast and refused elsewhere", async () 
     );
     const run = (...args: string[]) => runCli(args);
     assert.match((await run("scan", root, "--format", "mermaid", "--as-of", asOf)).stdout, /^```mermaid\ngantt\n/);
-    const check = await run("check", "pkg:npm/request", "--format", "mermaid");
+    const check = await run("check-snippet", "--path", "Dockerfile", "--format", "mermaid");
     assert.equal(check.code, 2);
     const explain = await run("explain", "x", root, "--format", "mermaid");
     assert.equal(explain.code, 2);

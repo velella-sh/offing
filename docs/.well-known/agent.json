@@ -49,12 +49,6 @@
       "tags": ["migration", "verify", "mcp"]
     },
     {
-      "id": "check_dependency",
-      "name": "Check dependency",
-      "description": "Check one package against Offing's lifecycle rules before adding it. no-data means no rule exists, not that the package is safe.",
-      "tags": ["dependency", "check", "guardrail", "mcp"]
-    },
-    {
       "id": "check_upgrade",
       "name": "Check upgrade",
       "description": "Answer from repository files whether a project can move to a target runtime, with exact evidence. unknown means no evidence, not safety.",
@@ -83,12 +77,6 @@
       "name": "Plan migrations",
       "description": "Return a migration plan with waves of independent tasks a coordinating agent can hand out.",
       "tags": ["plan", "migration", "waves", "mcp"]
-    },
-    {
-      "id": "recommend_version",
-      "name": "Recommend version",
-      "description": "Say which release line of a runtime, image, action, or package to write today, from bundled lifecycle data only.",
-      "tags": ["recommend", "version", "lifecycle", "mcp"]
     },
     {
       "id": "scan_sbom",

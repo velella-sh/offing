@@ -10,7 +10,7 @@ export function renderJson(result: ScanResult): string {
 export const jsonReporter: Reporter = {
   apiVersion: REPORTER_API_VERSION,
   id: "json",
-  commands: ["scan", "check", "check-snippet", "receipt"],
+  commands: ["scan", "check-snippet", "receipt"],
   render: renderJson,
 };
 

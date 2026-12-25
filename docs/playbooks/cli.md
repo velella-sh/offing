@@ -32,21 +32,14 @@ A finding ID has the form `<rule-id>:<path>:<line>`, for example `nodejs.runtime
 
 ### 2. Check a single package
 
-You do not need to scan to ask about one thing. Use a Package URL:
+You do not need to scan to ask about one thing. Ask [Ebb](https://velella.sh/ebb/) with a Package URL and a version:
 
-<!-- testable expect=1 -->
 ```bash
-offing check pkg:npm/request@2.88.2
-offing check pkg:github/actions/setup-node@v3
+npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:github/actions/setup-node@v3
 ```
 
-`check` exits `1` when a rule at or above `--fail-on` (default `high`) applies and `0` otherwise. Three results look alike at a glance and mean different things:
-
-| Status | Meaning | What to do |
-| --- | --- | --- |
-| `affected` | A reviewed rule applies, with a source | Read it; plan a replacement |
-| `version-dependent` | The package has rules for some versions only | Re-run with a version |
-| `no-data` | Offing has no rule for it | Treat as unknown, **not** safe |
+`check` exits `1` when the package is deprecated or worse (`--fail-on` changes the threshold) and `0` otherwise. A `no-data` result means Ebb has no rule for the package: treat it as unknown, **not** safe.
 
 ### 3. Explain
 
@@ -135,7 +128,7 @@ These come from the pinned public corpus in `benchmarks/public-repositories/`, s
 
 **A Node.js range that includes ended releases: `expressjs/express`.** At commit `a419aa7`, `package.json` line 83 declares an `engines.node` range that also allows Node.js 18, 19, and 20, and `.github/workflows/ci.yml` line 49 tests a matrix starting at 18. A scan reports one finding per ended release line at the same declaration (`nodejs.runtime.eol-18`, `-19`, `-20`). Read them as one decision, not three: raising the floor changes which Node.js versions the package supports for its users, so `explain` first, then take it to a maintainer rather than editing the range on your own.
 
-**A package that is only affected sometimes.** `offing check pkg:npm/<name>` without a version can answer `version-dependent`. That is the CLI telling you the answer depends on the version in your lockfile. Read the version from the lockfile, not from `package.json`, and check again with it.
+**A package that is only affected sometimes.** A package can have rules for some versions only, so the answer depends on the version in your lockfile. Read the version from the lockfile, not from `package.json`, and check again with it.
 
 ## Failure modes and what to do
 

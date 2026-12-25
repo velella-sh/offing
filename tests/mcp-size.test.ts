@@ -14,7 +14,6 @@ import { connectMcpClient } from "./mcp-client.js";
 
 const temporaryRoots: string[] = [];
 /** Long enough that an answer which echoes it twice is three times the cap. */
-const LONG_INPUT = "x".repeat(9000);
 
 after(async () => {
   await Promise.all(temporaryRoots.map((root) => rm(root, { recursive: true, force: true })));
@@ -125,7 +124,6 @@ test("every tool keeps its answer under 2,000 tokens on a large input, valid aga
       explain_deprecation: { finding_id: "npm.package.request.deprecated:package.json:5", repository_path: root },
       create_migration_context: { finding_id: "npm.package.request.deprecated:package.json:5", repository_path: root },
       verify_migration: { finding_id: "npm.package.request.deprecated:package.json:5", repository_path: root },
-      check_dependency: { purl: `pkg:npm/${LONG_INPUT}` },
       check_upgrade: { path: root, target: "php@8.4" },
       check_snippet: { path: "src/many.js", content: SNIPPET },
       agent_guard: {
@@ -134,7 +132,6 @@ test("every tool keeps its answer under 2,000 tokens on a large input, valid aga
       },
       forecast_repository: { repository_path: root, months: 24, as_of: "2025-01-01" },
       plan_migrations: { repository_path: root },
-      recommend_version: { product: `no-such-product-${LONG_INPUT}` },
     } satisfies Record<McpToolName, Record<string, unknown>>;
     assert.deepEqual(Object.keys(calls).sort(), [...MCP_TOOL_NAMES].sort(), "every tool is exercised");
 

@@ -51,7 +51,7 @@ const registryWith = (rules: unknown[], ecosystem = "npm") =>
 async function ruleCheckout(
   registries: Record<string, string> = { "registry/npm.json": registryWith([sampleRule()]) },
 ): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), "offing-new-rule-"));
+  const root = await mkdtemp(join(tmpdir(), "offing-new-fixtures-"));
   roots.push(root);
   await writeFile(join(root, "package.json"), JSON.stringify({ name: "@velella/offing", version: "0.0.0" }, null, 2));
   await mkdir(join(root, "tests", "fixtures"), { recursive: true });
@@ -152,16 +152,16 @@ test("a rule Ebb does not define, an existing fixture, or a non-checkout stops t
     /Nothing was written: tests\/fixtures\/npm\.package\.sample\.deprecated\/ already exists/,
   );
 
-  const outside = await mkdtemp(join(tmpdir(), "offing-new-rule-outside-"));
+  const outside = await mkdtemp(join(tmpdir(), "offing-new-fixtures-outside-"));
   roots.push(outside);
   await assert.rejects(scaffoldRule(RULE_ID, { root: outside }), /checkout of the Offing repository/);
 });
 
-test("new-detector points the author at new-rule for the first rule", async () => {
+test("new-detector points the author at new-fixtures for the first rule", async () => {
   const checkout = await scaffoldCheckout(roots);
   const result = await scaffoldDetector("sample-lang", { root: checkout, ecosystem: "sample" });
   const text = renderScaffoldResult(result);
-  assert.match(text, /offing new-rule <sample>\.<component>\.<event>/);
+  assert.match(text, /offing new-fixtures <sample>\.<component>\.<event>/);
 });
 
 test("the command scaffolds the fixtures, then the harness accepts the rule", async () => {
@@ -169,7 +169,7 @@ test("the command scaffolds the fixtures, then the harness accepts the rule", as
   const root = await ruleCheckout();
   const run = (args: string[], cwd = root) => runCli(args, { cwd });
 
-  const created = await run(["new-rule", id]);
+  const created = await run(["new-fixtures", id]);
   assert.equal(created.code, 0, created.stderr);
   assert.match(
     created.stdout,
@@ -177,7 +177,7 @@ test("the command scaffolds the fixtures, then the harness accepts the rule", as
   );
   assert.equal(await exists(join(root, "tests", "fixtures", id, "match", "index.js")), true);
 
-  const again = await run(["new-rule", id]);
+  const again = await run(["new-fixtures", id]);
   assert.equal(again.code, 2);
   assert.match(again.stderr, /already exist/);
 
@@ -186,19 +186,19 @@ test("the command scaffolds the fixtures, then the harness accepts the rule", as
   assert.match(tested.stdout, /^Passed npm\.package\.sample\.deprecated/);
 
   for (const args of [
-    ["new-rule"],
-    ["new-rule", "Bad_Id"],
-    ["new-rule", "npm.package.x", "--ecosystem"],
-    ["new-rule", "npm.package.x", "--json"],
+    ["new-fixtures"],
+    ["new-fixtures", "Bad_Id"],
+    ["new-fixtures", "npm.package.x", "--ecosystem"],
+    ["new-fixtures", "npm.package.x", "--json"],
   ]) {
     const failure = await run(args);
     assert.equal(failure.code, 2, args.join(" "));
   }
-  assert.match((await run(["new-rule"])).stderr, /Usage: offing new-rule <id>/);
+  assert.match((await run(["new-fixtures"])).stderr, /Usage: offing new-fixtures <id>/);
 
-  const outside = await mkdtemp(join(tmpdir(), "offing-new-rule-cli-outside-"));
+  const outside = await mkdtemp(join(tmpdir(), "offing-new-fixtures-cli-outside-"));
   roots.push(outside);
-  const outsideRun = await run(["new-rule", id], outside);
+  const outsideRun = await run(["new-fixtures", id], outside);
   assert.equal(outsideRun.code, 2);
   assert.match(outsideRun.stderr, /checkout of the Offing repository/);
 });

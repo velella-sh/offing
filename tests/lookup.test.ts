@@ -3,7 +3,6 @@ import { test } from "node:test";
 
 import { lookupProduct } from "../src/ebb-data.js";
 import { LookupError, renderLookupText } from "@velella/ebb/lookup";
-import { runCli } from "./cli-runner.js";
 
 test("aliases resolve to the same product and report its end of life", async () => {
   const node = await lookupProduct("node", "18");
@@ -50,22 +49,6 @@ test("rendering is deterministic and lists evidence links", async () => {
   assert.equal(renderLookupText(result), renderLookupText(await lookupProduct("golang", "1.19")));
   assert.deepEqual(result.findings, (await lookupProduct("golang", "1.19")).findings);
   assert.match(renderLookupText(result), /Product: pkg:generic\/golang/);
-});
-
-test("the CLI prints text and JSON and rejects unknown products", async () => {
-  const text = await runCli(["lookup", "node", "18"]);
-  assert.equal(text.code, 0);
-  assert.match(text.stdout, /^nodejs 18 — end-of-life/);
-  assert.match(text.stdout, /Ended: 2025-04-30/);
-  const json = await runCli(["lookup", "node", "18", "--json"]);
-  assert.equal(json.code, 0);
-  const result = JSON.parse(json.stdout) as { schemaVersion: string; status: string; product: { purl: string } };
-  assert.equal(result.schemaVersion, "ebb.lookup.v1");
-  assert.equal(result.status, "end-of-life");
-  assert.equal(result.product.purl, "pkg:generic/nodejs");
-  const unknown = await runCli(["lookup", "nodej"]);
-  assert.equal(unknown.code, 2);
-  assert.match(unknown.stderr, /Did you mean/);
 });
 
 test("an over-long product name is refused without a nearest-name search", async () => {

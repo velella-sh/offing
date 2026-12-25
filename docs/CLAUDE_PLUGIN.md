@@ -74,7 +74,7 @@ Evidence: https://www.npmjs.com/package/request
 Behavior you can rely on:
 
 - It never blocks and never edits files. The warning explains the problem and cites its sources, and you or Claude decide what to do.
-- It checks with `offing check`, which runs locally against the lifecycle rules bundled in the pinned release. No repository content leaves your machine.
+- It checks with `offing guard --protocol`, which runs locally against the lifecycle rules bundled in the pinned release. No repository content leaves your machine.
 - A package with no rule produces no output. That is absence of evidence, not a safety claim.
 - If the check cannot run (for example, offline on the first use), the hook says so instead of staying silent, and the edit is unaffected. An unreadable payload exits quietly.
 

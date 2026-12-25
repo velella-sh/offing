@@ -45,9 +45,9 @@ function errorDocument(outcome: Outcome): {
 }
 
 test("success exits 0 and writes no error document", async () => {
-  const result = await run(["check", "pkg:npm/express", "--json"]);
+  const result = await run(["scan", await emptyRepository(), "--json"]);
   assert.equal(result.code, 0);
-  assert.equal((JSON.parse(result.stdout) as { schemaVersion: string }).schemaVersion, "offing.check.v1");
+  assert.equal((JSON.parse(result.stdout) as { schemaVersion: string }).schemaVersion, "offing.scan.v1");
 });
 
 test("usage failures exit 2 with the code usage", async () => {
@@ -68,11 +68,11 @@ test("usage failures exit 2 with the code usage", async () => {
   assert.equal(format.code, 2);
   assert.equal(format.stdout, "", "text mode writes no JSON on stdout");
 
-  const missingPurl = await run(["check", "--json"]);
+  const missingPurl = await run(["explain", "--json"]);
   assert.equal(missingPurl.code, 2);
   assert.equal(errorDocument(missingPurl).error.code, "usage");
 
-  const malformedPin = await run(["check", "pkg:npm/request", "--data-version", "latest", "--json"]);
+  const malformedPin = await run(["scan", ".", "--data-version", "latest", "--json"]);
   assert.equal(malformedPin.code, 2);
   assert.equal(errorDocument(malformedPin).error.code, "usage");
   assert.equal(errorDocument(malformedPin).error.reason, "invalid-data-version");
@@ -91,17 +91,12 @@ test("data failures exit 3 with the code data", async () => {
   assert.equal(context.code, 3);
   assert.equal(errorDocument(context).error.code, "data");
 
-  const pin = await run(["check", "pkg:npm/request", "--data-version", "2999.01.01", "--json"]);
+  const pin = await run(["scan", root, "--data-version", "2999.01.01", "--json"]);
   assert.equal(pin.code, 3);
   assert.equal(errorDocument(pin).error.code, "data");
 });
 
 test("parse failures exit 4 with the code parse", async () => {
-  const invalid = await run(["check", "request", "--json"]);
-  assert.equal(invalid.code, 4);
-  assert.equal(errorDocument(invalid).error.code, "parse");
-  assert.equal(errorDocument(invalid).error.exitCode, 4);
-
   const root = await emptyRepository();
   const baseline = join(root, "baseline.json");
   await writeFile(baseline, "{ not json");
@@ -117,11 +112,9 @@ test("parse failures exit 4 with the code parse", async () => {
 });
 
 test("policy failures exit 1 and keep stdout a single result document", async () => {
-  const result = await run(["check", "pkg:npm/request@2.88.2", "--json"]);
+  const result = await run(["scan", "--demo", "--fail-on", "high", "--json"]);
   assert.equal(result.code, 1);
-  const document = JSON.parse(result.stdout) as { schemaVersion: string; status: string };
-  assert.equal(document.schemaVersion, "offing.check.v1");
-  assert.equal(document.status, "affected");
+  assert.equal((JSON.parse(result.stdout) as { schemaVersion: string }).schemaVersion, "offing.scan.v1");
 });
 
 test("internal failures exit 5 with the code internal", async () => {

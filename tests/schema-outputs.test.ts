@@ -6,8 +6,6 @@ import { test } from "node:test";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { runCli } from "./cli-runner.js";
-
 const sitePrefix = "https://velella.sh/offing/schemas/";
 const previousPrefix = "https://github.com/velella-sh/offing/schemas/";
 
@@ -59,17 +57,14 @@ test("acc-schemas: public contract IDs and cross-file references resolve, includ
   assert.equal(newLocation(sample), true, JSON.stringify(newLocation.errors));
 });
 
-test("acc-schemas: raw CLI recommendation and snippet reports satisfy their packaged schemas", async () => {
+test("acc-schemas: raw CLI snippet report satisfy their packaged schemas", async () => {
   const { ajv } = await registerSchemas(await publicSchemaFiles());
-  const results = [
-    ["recommend", ["recommend", "node", "--as-of", "2026-01-01", "--json"]],
-    ["check-snippet", ["check-snippet", "--path", "Dockerfile", "--json"]],
-  ] as const;
+  const results = [["check-snippet", ["check-snippet", "--path", "Dockerfile", "--json"]]] as const;
   for (const [name, args] of results) {
-    const output =
-      name === "check-snippet"
-        ? spawnSync(process.execPath, ["dist/src/cli.js", ...args], { input: "FROM node:16\n", encoding: "utf8" })
-        : await runCli(args);
+    const output = spawnSync(process.execPath, ["dist/src/cli.js", ...args], {
+      input: "FROM node:16\n",
+      encoding: "utf8",
+    });
     const schema = ajv.getSchema(sitePrefix + name + ".v1.schema.json");
     assert.ok(schema, name);
     assert.equal(schema(JSON.parse(output.stdout)), true, JSON.stringify(schema.errors));

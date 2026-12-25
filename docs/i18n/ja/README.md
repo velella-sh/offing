@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: リポジトリ向けのローカルファーストなサポート終了・非推奨スキャナー。
-source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
+source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -65,7 +65,7 @@ Source: https://www.npmjs.com/package/request
 | --- | --- |
 | このリポジトリで終了しようとしているものを確認する | `npx @velella/offing scan .` |
 | 今後 12 か月に終了するものを確認する | `npx @velella/offing forecast .` |
-| 依存関係を追加する前に 1 件だけ確認する | `npx @velella/offing check pkg:npm/request@2.88.2` |
+| 依存関係を追加する前に 1 件だけ確認する | `npx @velella/ebb check pkg:npm/request@2.88.2` |
 | 非推奨のコードがプッシュされる前に止める | `npx @velella/offing init --hooks --dry-run` で Git フックをプレビュー |
 | すべてのプルリクエストをゲートする | 下記の [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) |
 | コーディングエージェントに正しい情報を使わせる | `npx skills add velella-sh/offing`（[Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)）または[ローカル MCP サーバー](https://velella.sh/offing/MCP/)（[`llms.txt`](https://velella.sh/offing/llms.txt) もあります） |

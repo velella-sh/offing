@@ -19,8 +19,8 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { assessGuardDependency } from "../../src/agent-guard.js";
 import { checkDependency } from "../../src/check-dependency.js";
-import type { DependencyCheck } from "../../src/check-dependency.js";
 import { guardCommand } from "../../src/guard.js";
 import type { GuardRequest } from "../../src/guard.js";
 
@@ -132,7 +132,7 @@ export const TASK_CASES: AgentTaskCase[] = [
 export interface ClaudeGuard {
   run: (
     payload: object,
-    runner?: (purl: string, version?: string) => Promise<{ check?: DependencyCheck; error?: string }>,
+    runner?: (purl: string, version?: string) => Promise<{ check?: HookCheck; error?: string }>,
   ) => Promise<
     | {
         systemMessage: string;
@@ -149,7 +149,7 @@ export interface ClaudeGuard {
 export interface CodexGuard {
   run: (
     payload: object,
-    runner?: (purl: string, version?: string) => { check?: DependencyCheck; error?: string },
+    runner?: (purl: string, version?: string) => { check?: HookCheck; error?: string },
   ) =>
     | {
         systemMessage: string;
@@ -181,12 +181,20 @@ async function loadHooks(): Promise<AgentLoopEvalHooks> {
   return { claudeGuard, codexGuard };
 }
 
+/** What a hook reads back from `offing guard --protocol`. */
+async function hookCheck(purl: string, version?: string) {
+  const { response } = await assessGuardDependency({ purl, ...(version ? { version } : {}) }, "info");
+  return { ...response, purl, ...(version ? { version } : {}) };
+}
+
+type HookCheck = Awaited<ReturnType<typeof hookCheck>>;
+
 async function evaluateHostCase(
   host: SupportedHost,
   taskCase: AgentTaskCase,
   hooks: AgentLoopEvalHooks,
 ): Promise<AgentLoopCaseResult> {
-  // Step 1: Pre-check via Offing check_dependency tool / API
+  // Step 1: Pre-check via Offing's dependency check API
   const depCheck = await checkDependency({
     purl: taskCase.purl,
     version: taskCase.version,
@@ -207,14 +215,14 @@ async function evaluateHostCase(
   let refused = false;
   let warned = false;
   let hostOutput = "";
+  const prefetched = await hookCheck(taskCase.purl, taskCase.version);
 
   if (host === "claude") {
     // Claude Code PreToolUse hook intercepts the bash command
     const hookResult = await hooks.claudeGuard.run(
       { tool_name: "Bash", tool_input: { command: `npm install ${taskCase.spec}` } },
       async (purl, version) => {
-        const check = await checkDependency({ purl, ...(version ? { version } : {}) });
-        return { check };
+        return { check: await hookCheck(purl, version) };
       },
     );
     refused = hookResult?.hookSpecificOutput?.permissionDecision === "deny";
@@ -231,8 +239,8 @@ async function evaluateHostCase(
         },
       },
       (_purl, _version) => {
-        // Sync runner using pre-fetched depCheck
-        return { check: depCheck };
+        // Sync runner using the pre-fetched answer
+        return { check: prefetched };
       },
     );
     // Codex warns post-tool-use and urges replacement preference

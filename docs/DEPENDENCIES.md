@@ -128,7 +128,7 @@ for (const name of Object.keys(require("./package.json").dependencies)) {
 }'
 ```
 
-Lifecycle: `offing check pkg:npm/<name>@<version>` for each installed version returned `no-data` on
+Lifecycle: `npx @velella/ebb check pkg:npm/<name>@<version>` for each installed version returned `no-data` on
 2026-11-06. That means no reviewed rule covers these packages; it does not mean they are safe, and it is not a
 substitute for the advisory check above.
 

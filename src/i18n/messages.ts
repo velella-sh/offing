@@ -17,13 +17,6 @@ export const MESSAGES: Entries = {
     "Comando desconhecido: {name}",
     "دستور ناشناخته: {name}",
   ],
-  "Missing package URL, for example pkg:npm/request@2.88.2.": [
-    "缺少 package URL，例如 pkg:npm/request@2.88.2。",
-    "package URL がありません。例: pkg:npm/request@2.88.2",
-    "Falta la package URL, por ejemplo pkg:npm/request@2.88.2.",
-    "Falta a package URL, por exemplo pkg:npm/request@2.88.2.",
-    "package URL داده نشده است، برای نمونه pkg:npm/request@2.88.2.",
-  ],
   "Unknown severity for --fail-on: {value} (expected none, {list}).": [
     "--fail-on 的严重级别无法识别：{value}（应为 none、{list}）。",
     "--fail-on の重大度が不明です: {value}（指定できるのは none, {list}）。",
@@ -601,24 +594,6 @@ export const MESSAGES: Entries = {
     "برای مؤلفه‌های دیده‌شدهٔ image یافتهٔ چرخهٔ عمری وجود ندارد.",
   ],
   "Note: {text}": ["注意：{text}", "注: {text}", "Nota: {text}", "Nota: {text}", "توجه: {text}"],
-  "Offing check": ["Offing 检查", "Offing チェック", "Comprobación de Offing", "Verificação do Offing", "بررسی Offing"],
-  "Status: {value}": ["状态：{value}", "状態: {value}", "Estado: {value}", "Situação: {value}", "وضعیت: {value}"],
-  'Warning: The lifecycle data is {days} days old (stale after 30), so this answer may miss recent changes. Run "offing data update".':
-    [
-      '警告：生命周期数据已有 {days} 天（超过 30 天即视为过时），因此该结果可能遗漏近期变化。请运行 "offing data update"。',
-      '警告: ライフサイクルデータは {days} 日前のものです（30 日を超えると古い扱い）。最近の変更が反映されていない可能性があります。"offing data update" を実行してください。',
-      'Advertencia: los datos de ciclo de vida tienen {days} días (desactualizados tras 30), así que esta respuesta puede omitir cambios recientes. Ejecute "offing data update".',
-      'Aviso: os dados de ciclo de vida têm {days} dias (desatualizados após 30), portanto esta resposta pode não incluir mudanças recentes. Execute "offing data update".',
-      'هشدار: دادهٔ چرخهٔ عمر {days} روزه است (پس از 30 روز کهنه محسوب می‌شود)، بنابراین این پاسخ ممکن است تغییرهای اخیر را نداشته باشد. "offing data update" را اجرا کنید.',
-    ],
-  "Event: {value}": ["事件：{value}", "イベント: {value}", "Evento: {value}", "Evento: {value}", "رویداد: {value}"],
-  "Affected versions: {value}": [
-    "受影响版本：{value}",
-    "影響を受けるバージョン: {value}",
-    "Versiones afectadas: {value}",
-    "Versões afetadas: {value}",
-    "نسخه‌های متأثر: {value}",
-  ],
   "ID: {value}": ["ID：{value}", "ID: {value}", "ID: {value}", "ID: {value}", "شناسه: {value}"],
   "Rule: {value}": ["规则：{value}", "ルール: {value}", "Regla: {value}", "Regra: {value}", "قاعده: {value}"],
   "Location: {value}": ["位置：{value}", "場所: {value}", "Ubicación: {value}", "Local: {value}", "مکان: {value}"],

@@ -9,7 +9,6 @@
         "mcp"
       ],
       "tools": [
-        "check_dependency",
         "check_upgrade",
         "check_snippet",
         "agent_guard",
@@ -20,7 +19,6 @@
         "verify_migration",
         "forecast_repository",
         "plan_migrations",
-        "recommend_version",
         "scan_sbom",
         "image_lineage",
         "simulate_upgrade",

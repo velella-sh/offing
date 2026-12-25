@@ -28,8 +28,8 @@ No lifecycle risks found.
 یک بسته یا اکشن را با Package URL بررسی کنید، بدون اسکن مخزن:
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
-npx @velella/offing check pkg:github/actions/checkout@v4
+npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:github/actions/checkout@v4
 ```
 
 پاسخ <bdi><code>no-data</code></bdi> یعنی Offing قاعده‌ای برای این بسته ندارد، نه اینکه سالم است. اگر نسخه را ندهید، <bdi><code>version-dependent</code></bdi> نشان می‌دهد که نتیجه به نسخه بستگی دارد.

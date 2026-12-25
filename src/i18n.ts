@@ -43,7 +43,7 @@ export function takeLanguageFlag(args: readonly string[], limit: number): { args
 }
 
 /** Commands whose human output is translated. Everything else stays English: agents and files read it. */
-const TRANSLATED_COMMANDS = new Set(["scan", "explain", "check"]);
+const TRANSLATED_COMMANDS = new Set(["scan", "explain"]);
 
 /** True when the invocation prints for a person: never for `--json` or another `--format`. */
 export function isTranslatable(args: readonly string[], known: boolean): boolean {

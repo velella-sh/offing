@@ -70,10 +70,10 @@ The weekly benchmark installs an exact published version from npm, so its tarbal
 ## 2. Check one dependency before adding it
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
-The command prints the lifecycle problem, the replacement, and the evidence. It exits `1` when a rule at or above `--fail-on` (default `high`) applies and `0` otherwise. `no-data` means Offing has no rule for the package, not that it is safe.
+[Ebb](https://velella.sh/ebb/) answers this: the command prints the lifecycle problem, the replacement, and the evidence. It exits `1` when the package is deprecated or worse (`--fail-on`) and `0` otherwise. `no-data` means Ebb has no rule for the package, not that it is safe.
 
 ## 3. Read the evidence for one finding
 

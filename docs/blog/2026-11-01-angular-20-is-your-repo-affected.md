@@ -19,7 +19,7 @@ npx @velella/offing scan
 Look for rule `npm.package.angular.core.v20.scheduled-end-of-life`. You can also check the package directly:
 
 ```bash
-npx @velella/offing check pkg:npm/%40angular/core@20
+npx @velella/ebb check pkg:npm/%40angular/core@20
 ```
 
 ## Migration steps

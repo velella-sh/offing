@@ -3,3 +3,6 @@ contact_links:
   - name: Documentation
     url: https://velella.sh/offing/
     about: Read the quickstart, validation results, and integration guides.
+  - name: Lifecycle rule request or correction
+    url: https://github.com/velella-sh/ebb/issues/new/choose
+    about: End-of-life rules and their evidence live in Ebb.

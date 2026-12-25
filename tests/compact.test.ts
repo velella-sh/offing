@@ -117,10 +117,15 @@ test("compact is a scan format: the CLI prints it, and other commands refuse it"
     assert.ok(Buffer.byteLength(stdout) < COMPACT_MAX_BYTES);
 
     for (const [command, message] of [
-      ["check", /check supports/],
+      ["check-snippet", /check-snippet supports/],
       ["explain", /only available for the scan command/],
     ] as const) {
-      const result = await runCli([command, "pkg:npm/request", "--format", "compact"]);
+      const result = await runCli([
+        command,
+        ...(command === "explain" ? ["id"] : ["--path", "Dockerfile"]),
+        "--format",
+        "compact",
+      ]);
       assert.equal(result.code, 2, command);
       assert.match(result.stderr, message);
     }

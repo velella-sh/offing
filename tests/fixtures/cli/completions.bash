@@ -5,7 +5,7 @@ _offing() {
   prev="${COMP_WORDS[COMP_CWORD-1]}"
   command="${COMP_WORDS[1]}"
   if [ "$COMP_CWORD" -eq 1 ]; then
-    COMPREPLY=($(compgen -W "scan baseline forecast forecast countdown plan status-card glance lookup drift upgrade-check inventory badge diff drift receipt rollup renovate-preset dependabot-config fix check check-snippet guard usage mcp data watch init setup new-detector new-rule rules explain context doctor report-issue capabilities completions attest autopilot campaign-board campaign codemod config drivers fleet hook lineage lsp migrate org-dashboard policy prompt proof recommend release-gate rollback-readiness timelapse upgrade verify wrapped --help --version" -- "$cur"))
+    COMPREPLY=($(compgen -W "scan baseline forecast forecast countdown plan status-card glance drift upgrade-check inventory badge diff drift receipt rollup renovate-preset dependabot-config fix check-snippet guard usage mcp data watch init setup new-detector new-fixtures rules explain context doctor report-issue capabilities completions attest autopilot campaign-board campaign codemod config drivers fleet hook lineage lsp migrate org-dashboard policy prompt proof release-gate rollback-readiness timelapse upgrade verify wrapped --help --version" -- "$cur"))
     return
   fi
   case "$prev" in
@@ -33,7 +33,6 @@ _offing() {
     plan) opts="--json --wave --data-version" ;;
     status-card) opts="--name" ;;
     glance) opts="--as-of --json" ;;
-    lookup) opts="--json" ;;
     drift) opts="--json --check --runtime --align --inventory --redact" ;;
     upgrade-check) opts="--to --json --graph --format --theme" ;;
     inventory) opts="--format --json --fail-on --redact" ;;
@@ -45,7 +44,6 @@ _offing() {
     renovate-preset) opts="--data-version" ;;
     dependabot-config) opts="--data-version" ;;
     fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile --runtime --kube-version" ;;
-    check) opts="--fail-on --json --format --data-version" ;;
     check-snippet) opts="--path --project-file --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;
     usage) opts="--file --json" ;;
@@ -55,7 +53,7 @@ _offing() {
     init) opts="--agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run" ;;
     setup) opts="--yes --dry-run" ;;
     new-detector) opts="--ecosystem" ;;
-    new-rule) opts="--ecosystem" ;;
+    new-fixtures) opts="--ecosystem" ;;
     rules) opts="" ;;
     explain) opts="--json --data-version" ;;
     context) opts="--json --data-version" ;;
@@ -79,7 +77,6 @@ _offing() {
     policy) opts="--policy --today" ;;
     prompt) opts="--format --symbol" ;;
     proof) opts="--repo" ;;
-    recommend) opts="--min-days --as-of --json" ;;
     release-gate) opts="--sbom --attestation --subject --repo --signer-workflow --trusted-root --within-days --support-until --today --no-data --json --format" ;;
     rollback-readiness) opts="--candidate --within-days --support-until --today --no-data --json --format" ;;
     timelapse) opts="--from --to --svg --json --no-animation" ;;

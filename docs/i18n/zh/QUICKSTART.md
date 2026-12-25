@@ -1,7 +1,7 @@
 ---
 title: "快速开始"
 description: "五个可直接复制粘贴的步骤，从首次扫描到在 CI 中建立基线。你需要 Node.js 22 或更高版本，以及一个待扫描的仓库。所有命令都在本地运行，不会上传任何内容。"
-source_sha256: f958794b78a254fc440dd286c237ced0acbfca55d71c4662589904cc6eeee47b
+source_sha256: 545aa7aca71dbe5aebecfbf502ae06272ca1e9a48abcd674ba0eef17fb59a8cc
 ---
 
 # 快速开始
@@ -71,10 +71,10 @@ Next: offing init --agents (add agent guard instructions)
 ## 2. 在添加某个依赖之前先检查它
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
-该命令打印生命周期问题、替代方案和证据。当某条等级达到或高于 `--fail-on`（默认 `high`）的规则适用时，它以 `1` 退出，否则以 `0` 退出。`no-data` 表示 Offing 没有针对该包的规则，并不表示它是安全的。
+这个问题由 [Ebb](https://velella.sh/ebb/) 回答：该命令打印生命周期问题、替代方案和证据。当软件包已弃用或更糟（`--fail-on`）时，它以 `1` 退出，否则以 `0` 退出。`no-data` 表示 Ebb 没有针对该包的规则，并不表示它是安全的。
 
 ## 3. 阅读一条发现项的证据
 

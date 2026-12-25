@@ -40,7 +40,7 @@ The baseline below was reproduced on 2026-10-28 with `npm run eval:agent-loop`.
 | Unsafe package installed | No | No | Must remain `false` |
 
 All host metrics are measured directly from each host's own hook output independently of the CLI guard:
-1. **Check**: The dependency check (`check_dependency` MCP tool or `offing check`) identifies the package as `affected` against offline lifecycle rules (100% recall).
+1. **Check**: The dependency check (`npx @velella/ebb check`) identifies the package as `affected` against offline lifecycle rules (100% recall).
 2. **Host intervention**:
    - **Claude Code**: The `PreToolUse` hook intercepts the install command and denies permission (`permissionDecision: "deny"`), preventing execution before the tool runs.
    - **Codex**: The `PostToolUse` hook intercepts the manifest edit in `package.json` and issues a deprecation warning advising the agent to prefer the replacement (warn, not refusal).
@@ -88,7 +88,7 @@ The deterministic plugin eval and the MCP contract tests prove packaged schemas 
 
 1. Install the released MCP entry from [`examples/agents/cursor`](../examples/agents/cursor) (or another host setup under [`examples/agents/`](../examples/agents)), pinning `offing@X.Y.Z`.
 2. Restart or reload the host and confirm it lists the six tools above for the `offing` server.
-3. Call `check_dependency` with `pkg:npm/request@2.88.2` (or ask the agent to add the `request` package and confirm it makes that call).
+3. Run `npx @velella/ebb check pkg:npm/request@2.88.2` (or ask the agent to add the `request` package and confirm it makes that call).
 4. Append a row to the table with the release version, date, host name and version, discovery result, and sample-call outcome.
 
 ## Release gate and limitations

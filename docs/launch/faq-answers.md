@@ -14,7 +14,7 @@ Run the forecast in a local checkout with Node.js 22 or newer. The pinned exampl
 
 ## How does Offing know a version is going out of support?
 
-The forecast matches the version it finds in a repository with reviewed lifecycle rules. A finding identifies the rule, the evidence source, and the affected file and line. If `offing check` reports `no-data`, the loaded dataset has no applicable rule for that version. Check the project's upstream support information for that case.
+The forecast matches the version it finds in a repository with reviewed lifecycle rules. A finding identifies the rule, the evidence source, and the affected file and line. If `ebb check` reports `no-data`, the loaded dataset has no applicable rule for that version. Check the project's upstream support information for that case.
 [Rule evidence](https://velella.sh/offing/RULES/) · [Offing and Ebb](https://velella.sh/offing/launch/offing-and-ebb/) · [Coverage by ecosystem](https://velella.sh/offing/COMPATIBILITY/)
 
 ## What does the 95.6% benchmark measure?

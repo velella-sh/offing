@@ -80,7 +80,7 @@ Point your MCP host at that command. Example config shape:
 }
 ```
 
-**Verify.** The host lists Offing tools including `check_dependency`. Call it for `pkg:npm/request` and confirm it reports the deprecation with a replacement and sources. Details and one-command installs per host: [Local MCP server](MCP.md).
+**Verify.** The host lists Offing tools including `scan_repository`. Call it on a project that depends on `request` and confirm it reports the deprecation with a replacement and sources. Details and one-command installs per host: [Local MCP server](MCP.md).
 
 ## Plugins
 

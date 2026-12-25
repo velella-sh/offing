@@ -1,7 +1,7 @@
 ---
 title: Offing
 description: اسکنر محلی‌محور پایان پشتیبانی و منسوخ‌شدن برای مخزن شما.
-source_sha256: 79e9e083f3615903e46aa2504a391dcac8e34918ace2b24801df09686793e064
+source_sha256: c7966e9fd2982be6cc5ccb85650626aa974b7dc4d106d41195a0d090d0c1884c
 ---
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-night.svg"><img src="https://raw.githubusercontent.com/velella-sh/offing/main/.github/assets/mark-day.svg" width="96" height="96" alt="Offing"></picture></p>
@@ -65,7 +65,7 @@ Source: https://www.npmjs.com/package/request
 | --- | --- |
 | ببینید چه چیزی در این مخزن رو به پایان است | <bdi>`npx @velella/offing scan .`</bdi> |
 | ببینید چه چیزی در دوازده ماه آینده پایان می‌یابد | <bdi>`npx @velella/offing forecast .`</bdi> |
-| یک وابستگی را پیش از افزودن بررسی کنید | <bdi>`npx @velella/offing check pkg:npm/request@2.88.2`</bdi> |
+| یک وابستگی را پیش از افزودن بررسی کنید | <bdi>`npx @velella/ebb check pkg:npm/request@2.88.2`</bdi> |
 | جلوی push شدن کد منسوخ را بگیرید | <bdi>`npx @velella/offing init --hooks --dry-run`</bdi> پیش‌نمایش هوک Git را نشان می‌دهد |
 | هر pull request را کنترل کنید | [GitHub Action](https://velella.sh/offing/GITHUB_ACTION/) در ادامه |
 | ایجنت کدنویس خود را از خطا دور نگه دارید | <bdi>`npx skills add velella-sh/offing`</bdi> ([Agent Skill](https://velella.sh/offing/AGENT_SKILLS/)) یا [سرور MCP محلی](https://velella.sh/offing/MCP/) (همچنین [<bdi>`llms.txt`</bdi>](https://velella.sh/offing/llms.txt)) |

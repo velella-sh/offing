@@ -1,6 +1,6 @@
 # Agent host setups
 
-Copy-paste setups that give a coding agent the Offing dependency guardrail: an MCP server entry for `offing mcp`, which exposes the `check_dependency` tool, and an instruction file that tells the agent to call it before adding a dependency. The instruction text is the same everywhere ([`dependency-check.md`](dependency-check.md)); only the file names and config keys differ per host.
+Copy-paste setups that give a coding agent the Offing dependency guardrail: an MCP server entry for `offing mcp`, which exposes the scan and migration tools, and an instruction file that tells the agent to run `ebb check` before adding a dependency. The instruction text is the same everywhere ([`dependency-check.md`](dependency-check.md)); only the file names and config keys differ per host.
 
 | Host | Directory |
 | --- | --- |

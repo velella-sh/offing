@@ -91,7 +91,7 @@ test("host-specific fields follow each vendor's documented format", async () => 
 
 test("every host's instruction file carries the shared dependency-check text", async () => {
   const shared = (await read("dependency-check.md")).split("\n\n").slice(1).join("\n\n").trim();
-  assert.ok(shared.includes("`check_dependency`"));
+  assert.ok(shared.includes("`check`"));
   for (const path of [
     "cursor/.cursor/rules/offing.mdc",
     "gemini/GEMINI.md",
@@ -118,14 +118,14 @@ test("the Cursor rule ships with the integration and the example, byte for byte 
     integration,
     /^---\ndescription: Check a dependency with Offing before adding it\nalwaysApply: true\n---\n\n/,
   );
-  assert.ok(integration.includes("`check_dependency`") && integration.includes("npx @velella/offing check <purl>"));
+  assert.ok(integration.includes("`check`") && integration.includes("npx @velella/ebb check <purl>"));
 });
 
 test("the Copilot instructions ship with the integration and the example, byte for byte identical", async () => {
   const integration = await readRepo("integrations/copilot/copilot-instructions.md");
   assert.equal(integration, await read("copilot/.github/copilot-instructions.md"));
   assert.ok(integration.startsWith("# Offing dependency check\n"));
-  assert.ok(integration.includes("`check_dependency`") && integration.includes("npx @velella/offing check <purl>"));
+  assert.ok(integration.includes("`check`") && integration.includes("npx @velella/ebb check <purl>"));
   assert.doesNotMatch(
     integration,
     /^---/,
@@ -141,7 +141,7 @@ test("the instruction text names only tools and CLI commands that exist", async 
     .filter((name) => name.includes("_")) ?? []) {
     assert.ok((MCP_TOOL_NAMES as readonly string[]).includes(tool), `${tool} is not an MCP tool`);
   }
-  assert.match(text, /npx @velella\/offing check <purl>/);
+  assert.match(text, /npx @velella\/ebb check <purl>/);
 });
 
 test("each host README links its vendor documentation and is honest about verification", async () => {
@@ -164,6 +164,6 @@ test("each host README links its vendor documentation and is honest about verifi
   assert.match(aiderReadme, /Documentation: .*https:\/\//);
   assert.match(aiderReadme, /has \*\*not\*\* been run inside a live installation of Aider/);
   assert.match(aiderReadme, /\*\*Checked \(2026-10-27[^)]*\):\*\*.*@velella\/offing@0\.1\.0/);
-  assert.match(aiderReadme, /npx @velella\/offing check pkg:npm\/request/);
+  assert.match(aiderReadme, /npx @velella\/ebb check pkg:npm\/request/);
   assert.doesNotMatch(aiderReadme, /needs the `offing` package to be published/);
 });

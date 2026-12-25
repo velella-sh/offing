@@ -10,7 +10,6 @@ const SCAN_PIPELINE = new Set(["scan", "baseline", "explain", "context", "report
 const CHECKED = new Set([
   ...SCAN_PIPELINE,
   "capabilities",
-  "check",
   "countdown",
   "data",
   "dependabot-config",

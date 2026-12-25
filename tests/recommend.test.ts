@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { recommendVersion, renderRecommendText } from "../src/recommend.js";
-import { runCli } from "./cli-runner.js";
+import { recommendVersion } from "../src/recommend.js";
 
 test("Node.js: the newest released line that stays supported long enough is recommended", async () => {
   const result = await recommendVersion({ name: "node", asOf: "2026-01-01" });
@@ -111,30 +110,4 @@ test("invalid dates and minimums are rejected", async () => {
   await assert.rejects(recommendVersion({ name: "node", asOf: "2026-02-30" }), /Invalid asOf date/);
   await assert.rejects(recommendVersion({ name: "node", minimumSupportDays: -1 }), /non-negative integer/);
   await assert.rejects(recommendVersion({ name: "node", minimumSupportDays: 1.5 }), /non-negative integer/);
-});
-
-test("text output leads with the answer and names its evidence", async () => {
-  const text = renderRecommendText(await recommendVersion({ name: "node", asOf: "2026-01-01" }));
-  assert.match(text, /^nodejs: 24 \(supported until 2028-04-30\)/);
-  assert.match(text, /Avoid: 18 \(ended 2025-04-30\)/);
-  assert.match(text, /https:\/\//);
-  assert.match(text, /As of 2026-01-01, at least 180 days of support\./);
-});
-
-test("the CLI prints text and JSON, honours --as-of and --min-days, and rejects bad usage", async () => {
-  const text = await runCli(["recommend", "node", "--as-of", "2026-01-01"]);
-  assert.equal(text.code, 0);
-  assert.match(text.stdout, /^nodejs: 24/);
-  const json = await runCli(["recommend", "node", "--as-of", "2026-11-02", "--min-days", "90", "--json"]);
-  assert.equal(json.code, 0);
-  const parsed = JSON.parse(json.stdout) as {
-    schemaVersion: string;
-    recommended: string;
-  };
-  assert.equal(parsed.schemaVersion, "offing.recommend.v1");
-  assert.equal(parsed.recommended, "26");
-  assert.equal((await runCli(["recommend"])).code, 2);
-  assert.equal((await runCli(["recommend", "node", "--min-days", "soon"])).code, 2);
-  assert.equal((await runCli(["recommend", "node", "--as-of"])).code, 2);
-  assert.equal((await runCli(["recommend", "node", "--as-of", "nope"])).code, 2);
 });

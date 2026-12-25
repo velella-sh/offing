@@ -27,7 +27,7 @@ Type "offing_demo_repository" Enter
 Type "clear" Enter
 Show
 
-Type "npx @velella/offing check pkg:npm/request@2.88.2" Enter
+Type "npx @velella/ebb check pkg:npm/request@2.88.2" Enter
 Wait+Screen@10s /Status: affected/
 Wait@30s /❯ *$/
 Sleep 4

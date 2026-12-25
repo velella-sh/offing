@@ -14,7 +14,7 @@ Teams running an AKS cluster on the 1.34 line. Offing judges what is deployed th
 
 ```bash
 npx @velella/offing inventory aks-clusters.json
-npx @velella/offing check pkg:generic/azure-aks
+npx @velella/ebb check pkg:generic/azure-aks
 ```
 
 Look for rule `kubernetes.azure-aks.1-34`.

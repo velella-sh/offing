@@ -59,11 +59,11 @@ npx @velella/offing scan . --baseline .offing-baseline.json
 Check a single dependency before adding it, without scanning a repository:
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
-npx @velella/offing check pkg:github/actions/checkout@v4 --json
+npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:github/actions/checkout@v4 --json
 ```
 
-The command prints the lifecycle problem, replacement, and evidence, and exits `1` when a rule at or above `--fail-on` (default `high`) applies, `0` otherwise, `2` for a wrong command line, and `4` for a Package URL that cannot be parsed (see [exit codes](CAPABILITIES.md#exit-codes-and-error-codes)). A package Offing has no rule for reports `no-data`, which is not a claim that it is safe. Without a version, a package whose rules only cover some versions reports `version-dependent`; add a version to get a definite answer. Ebb evaluates the package and supplies the deadline for its release line when one is available. Use `offing scan` to find uses of deprecated or removed symbols in source code.
+[Ebb](https://velella.sh/ebb/) answers this: the command prints the lifecycle problem, replacement, and evidence, and exits `1` when the package is deprecated or worse, `0` otherwise, and `2` for a wrong command line. A package Ebb has no rule for reports `no-data`, which is not a claim that it is safe. Use `offing scan` to find uses of deprecated or removed symbols in source code.
 
 Lifecycle rules can be refreshed between releases from signed bundles, and scans stay offline unless you ask:
 
@@ -109,7 +109,7 @@ Connect a coding agent through the local MCP server:
 npx --yes @velella/offing mcp
 ```
 
-The stdio server exposes `scan_repository`, `list_deprecations`, `explain_deprecation`, `create_migration_context`, `verify_migration`, and `check_dependency` (check one package before adding it). See the [local MCP guide](MCP.md) for host configuration, the intended workflow, and privacy guarantees.
+The stdio server exposes `scan_repository`, `list_deprecations`, `explain_deprecation`, `create_migration_context`, `verify_migration`, and more. See the [local MCP guide](MCP.md) for host configuration, the intended workflow, and privacy guarantees.
 
 ## Agent Skill
 

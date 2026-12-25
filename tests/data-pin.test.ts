@@ -263,14 +263,14 @@ test("the CLI takes the pin from --data-version or OFFING_DATA_VERSION, and the 
   assert.equal(status.source, "bundled");
 
   for (const args of [
-    ["check", "pkg:npm/request", "--data-version", "latest"],
+    ["scan", "--demo", "--data-version", "latest"],
     ["scan", project, "--data-version"],
     ["scan", project, "--data-version", "--json"],
   ]) {
     const bad = await cli(args, env);
     assert.equal(bad.code, 2, args.join(" "));
   }
-  assert.match((await cli(["check", "pkg:npm/request", "--data-version", "latest"], env)).stderr, /not a data version/);
+  assert.match((await cli(["scan", "--demo", "--data-version", "latest"], env)).stderr, /not a data version/);
   assert.match((await cli(["scan", project, "--data-version"], env)).stderr, /--data-version needs a version/);
 });
 
@@ -278,11 +278,11 @@ test("a pin applies to checks and explanations too, and an empty variable means 
   const cache = await scratch("cache");
   const env = { OFFING_DATA_DIR: cache, EBB_DATA_DIR: cache };
   assert.equal(
-    (await cli(["check", "pkg:npm/request"], { ...env, OFFING_DATA_VERSION: "" })).code,
+    (await cli(["scan", "--demo", "--fail-on", "high"], { ...env, OFFING_DATA_VERSION: "" })).code,
     1,
     "an empty variable is no pin",
   );
-  const pinned = await cli(["check", "pkg:npm/request", "--data-version", "2999.01.01"], env);
+  const pinned = await cli(["scan", "--demo", "--data-version", "2999.01.01"], env);
   assert.equal(pinned.code, 3);
   assert.match(pinned.stderr, /is pinned but is not in/);
 });

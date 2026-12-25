@@ -2,7 +2,7 @@
 // Offing Claude Code PreToolUse hook for package installs.
 //
 // Reads a Bash tool payload on stdin. When the command is an npm, pnpm, yarn, pip, or uv
-// install that names packages, each one is checked with `offing check` (in parallel).
+// install that names packages, each one is checked with `offing guard --protocol` (in parallel).
 // An affected package is denied with the reason and replacement. Non-install commands,
 // packages with no rule, check failures, and timeouts never block. Set OFFING_SKIP to
 // 1 or true to skip the hook.
@@ -17,19 +17,14 @@ const PACKAGE_SPEC = "@velella/offing@0.1.5";
 /** Per-package check budget. Checks run in parallel so wall time stays under the 60s hook timeout. */
 const CHECK_TIMEOUT_MS = 20_000;
 
+/** An Agent Guard v1 answer, plus the dependency it was asked about. */
 interface Check {
-  status: string;
+  decision: "allow" | "warn" | "block";
+  reason: string;
+  replacement?: string;
+  source?: string;
   purl: string;
   version?: string;
-  findings?: Array<{
-    title: string;
-    severity: string;
-    event: string;
-    summary: string;
-    replacement?: string;
-    deadline?: string;
-    sources: Array<{ url: string }>;
-  }>;
 }
 type CheckResult = { check: Check; error?: never } | { error: string; check?: never };
 
@@ -313,6 +308,14 @@ function parseCheckCommand(value: string): string[] {
   return words;
 }
 
+// With the gate at "info", "block" means exactly "a lifecycle rule affects this version".
+const GATE = "info";
+
+function guardRequest(purl: string, version?: string) {
+  const target = version ? `${purl}@${version}` : purl;
+  return JSON.stringify({ schemaVersion: "offing.agent-guard.request.v1", purl: target, context: { failOn: GATE } });
+}
+
 function checkCommand() {
   const override = process.env.OFFING_CHECK_COMMAND;
   const words = override ? parseCheckCommand(override) : [];
@@ -329,12 +332,11 @@ function shouldSkip() {
   return value === "1" || value === "true";
 }
 
-/** Runs one `offing check`; the CLI accepts a single PURL, so callers run these in parallel. */
+/** Runs one `offing guard --protocol`; a request names a single PURL, so callers run these in parallel. */
 function runCheck(purl: string, version?: string): Promise<CheckResult> {
   return new Promise((resolve) => {
     const [command = "npx", ...args] = checkCommand().map(shellWord);
-    const target = version ? `${purl}@${version}` : purl;
-    const child = spawn(command, [...args, "check", target, "--json", "--fail-on", "none"], {
+    const child = spawn(command, [...args, "guard", "--protocol"], {
       shell: process.platform === "win32",
     });
     let stdout = "";
@@ -348,8 +350,11 @@ function runCheck(purl: string, version?: string): Promise<CheckResult> {
     };
     const timer = setTimeout(() => {
       child.kill("SIGKILL");
-      finish({ error: "offing check timed out" });
+      finish({ error: "offing guard timed out" });
     }, CHECK_TIMEOUT_MS);
+    // A command that exits before reading must not crash the hook; its status is reported below.
+    child.stdin?.on("error", () => {});
+    child.stdin?.end(guardRequest(purl, version));
     child.stdout?.on("data", (chunk) => {
       stdout += chunk;
     });
@@ -361,29 +366,23 @@ function runCheck(purl: string, version?: string): Promise<CheckResult> {
     });
     child.on("close", (status) => {
       if (status !== 0) {
-        finish({ error: (stderr || "offing check failed").trim().split("\n")[0] ?? "offing check failed" });
+        finish({ error: (stderr || "offing guard failed").trim().split("\n")[0] ?? "offing guard failed" });
         return;
       }
       try {
-        finish({ check: JSON.parse(stdout) });
+        finish({ check: { ...JSON.parse(stdout), purl, ...(version ? { version } : {}) } });
       } catch {
-        finish({ error: "offing check returned unreadable output" });
+        finish({ error: "offing guard returned unreadable output" });
       }
     });
   });
 }
 
 export function denialFor(check: Check) {
-  const top = check.findings?.[0];
-  if (!top) throw new Error("Missing finding");
   const subject = check.version ? `${check.purl}@${check.version}` : check.purl;
-  const lines = [
-    `Offing blocked this install: ${subject} — ${top.title} (${top.severity}, ${top.event}).`,
-    top.summary,
-  ];
-  if (top.replacement) lines.push(`Replacement: ${top.replacement}.`);
-  if (top.deadline) lines.push(`Deadline: ${top.deadline}.`);
-  for (const source of top.sources.slice(0, 2)) lines.push(`Evidence: ${source.url}`);
+  const lines = [`Offing blocked this install: ${subject} — ${check.reason.replace(`; blocking threshold: ${GATE}`, "")}`];
+  if (check.replacement) lines.push(`Replacement: ${check.replacement}.`);
+  if (check.source) lines.push(`Evidence: ${check.source}`);
   return lines.join("\n");
 }
 
@@ -401,7 +400,7 @@ export async function run(
   const results = await Promise.all(packages.map(({ purl, version }) => Promise.resolve(runner(purl, version))));
   const blockers = [];
   for (const { check, error } of results) {
-    if (error || check?.status !== "affected" || !check.findings?.[0]) continue;
+    if (error || check?.decision !== "block") continue;
     blockers.push(check);
   }
   if (blockers.length === 0) return undefined;

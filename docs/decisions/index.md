@@ -147,3 +147,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0125](0125-monorepo-packages.md) | Count the packages a finding reaches in a monorepo | Additive `packages` and `affectedPackages` from declared workspace files, and `scan --package`. |
 | [0126](0126-ebb-official-entry-points.md) | Import Ebb only from its official entry points | The detector SDK re-exports the same guards from `@velella/ebb/registry`. |
 | [0127](0127-engines-in-plan.md) | Show the runtime target and upgrade path in `offing plan` | Offing owns both engines; `offing.plan.v1` gains an optional `upgrades` array, built offline. |
+| [0128](0128-remove-ebb-duplicates.md) | Remove the interfaces that repeat Ebb's job | `check`, `lookup`, `recommend`, `rules lint`, `check_dependency`, and `recommend_version` are gone; `new-rule` is `new-fixtures`. |

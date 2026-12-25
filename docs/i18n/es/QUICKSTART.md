@@ -1,7 +1,7 @@
 ---
 title: "Inicio rápido"
 description: "Cinco pasos para copiar y pegar, desde el primer escaneo hasta una línea base en CI. Necesitas Node.js 22 o posterior y un repositorio que escanear. Todos los comandos se ejecutan localmente; no se sube nada."
-source_sha256: f958794b78a254fc440dd286c237ced0acbfca55d71c4662589904cc6eeee47b
+source_sha256: 545aa7aca71dbe5aebecfbf502ae06272ca1e9a48abcd674ba0eef17fb59a8cc
 ---
 
 # Inicio rápido
@@ -71,10 +71,10 @@ El benchmark semanal instala desde npm una versión publicada exacta, por lo que
 ## 2. Comprueba una dependencia antes de añadirla
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
-El comando imprime el problema de ciclo de vida, el reemplazo y las pruebas. Sale con `1` cuando se aplica una regla igual o superior a `--fail-on` (por defecto `high`) y con `0` en caso contrario. `no-data` significa que Offing no tiene ninguna regla para el paquete, no que sea seguro.
+[Ebb](https://velella.sh/ebb/) responde esta pregunta: el comando imprime el problema de ciclo de vida, el reemplazo y las pruebas. Sale con `1` cuando el paquete está obsoleto o peor (`--fail-on`) y con `0` en caso contrario. `no-data` significa que Ebb no tiene ninguna regla para el paquete, no que sea seguro.
 
 ## 3. Lee las pruebas de un hallazgo
 

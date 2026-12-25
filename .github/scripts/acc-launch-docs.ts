@@ -17,6 +17,10 @@ const skip = new Map([
   ["npx skills add velella-sh/offing --yes", "downloads skills and modifies host configuration"],
   ["npx skills add velella-sh/offing --skill offing --yes", "downloads skills and modifies host configuration"],
   ["npx skills list", "reads the user's host configuration"],
+  ["npx @velella/ebb check pkg:npm/request@2.88.2", "runs Ebb's published package, not the installed Offing"],
+  ["npx @velella/ebb check pkg:pypi/nose@1.3.7", "runs Ebb's published package, not the installed Offing"],
+  ["npx @velella/ebb check pkg:github/actions/checkout@v4", "runs Ebb's published package, not the installed Offing"],
+  ["npx @velella/ebb check pkg:npm/@example/offing-no-data@1.0.0", "runs Ebb's published package, not the installed Offing"],
   [
     "offing fleet example-org --json --campaign-input --as-of 2026-11-27 > fleet.json",
     "uses a remote example organization; the recorded Fleet proves the local replay",
@@ -242,14 +246,6 @@ try {
   assert.match(output, /Forecast from 2026-08-01 to 2026-11-01/);
   assert.match(output, /github-actions\.checkout\.node20\)[^\n]*\n\s+\.github\/workflows\/build\.yml:7/);
   assert.match(runGuide(forecast, "npx --yes @velella/offing forecast .").stdout, /Forecast from \d{4}-\d{2}-\d{2}/u);
-  assert.match(
-    runGuide(root, "offing check pkg:npm/@example/offing-no-data@1.0.0 --data-version bundled").stdout,
-    /Status: no-data/u,
-  );
-  assert.match(runGuide(root, "offing check pkg:npm/request@2.88.2 --data-version bundled", 1).stdout, /request is deprecated/u);
-  assert.match(runGuide(root, "npx @velella/offing check pkg:npm/request@2.88.2", 1).stdout, /request is deprecated/u);
-  assert.match(runGuide(root, "npx @velella/offing check pkg:pypi/nose", 1).stdout, /Status: affected/u);
-  assert.match(runGuide(root, "npx @velella/offing check pkg:github/actions/checkout@v4", 1).stdout, /Status: affected/u);
   assert.match(run(root, ["data", "status", "--data-version", "bundled"]).stdout, /Source: bundled/);
   run(root, ["--version"]);
   run(root, ["init", "--hooks", "--list"]);

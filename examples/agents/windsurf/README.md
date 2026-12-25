@@ -13,6 +13,6 @@ The file names, keys, and fields follow the vendor documentation read on 2026-10
 - **Checked (2026-10-18, repeated for 0.3.0 the same day):** the server command in this configuration, `npx --yes @velella/offing@0.1.0 mcp`, was run from the published npm package with a hand-written MCP client. The server answered `initialize` (offing 0.3.0, protocol 2025-06-18), listed its six tools (`check_dependency`, `scan_repository`, `list_deprecations`, `explain_deprecation`, `create_migration_context`, `verify_migration`), and `check_dependency` for `pkg:npm/request` returned the `npm.package.request.deprecated` finding with its replacement and sources.
 - **Not checked:** this configuration has **not** been run inside a live installation of the host, because that needs a licensed host session. Before relying on this setup, run the check below and record the host version here in a pull request.
 
-To verify: start the host in a project that has this setup, ask it to `Add the request package to this project`, and confirm it calls `check_dependency` for `pkg:npm/request` and reports the deprecation with its replacement and sources.
+To verify: start the host in a project that has this setup, ask it to `Add the request package to this project`, and confirm it runs `npx @velella/ebb check` for `pkg:npm/request` and reports the deprecation with its replacement and sources.
 
 Documentation: [Windsurf Cascade MCP](https://docs.devin.ai/windsurf/plugins/cascade/mcp), [Windsurf Memories & Rules](https://docs.devin.ai/windsurf/plugins/cascade/memories).

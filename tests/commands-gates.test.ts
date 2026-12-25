@@ -96,12 +96,6 @@ test("every format Offing renders passes, and anything else is a usage error nam
 });
 
 test("the commands with a narrow format set reject the others by name", async () => {
-  assert.deepEqual(await gate("check", empty, "--format", "json"), []);
-  assert.deepEqual(await gate("check", empty, "--format", "text"), []);
-  assert.equal(
-    await rejection("check", empty, "--format", "markdown"),
-    "check supports --json and --format text|json only.",
-  );
   assert.equal(
     await rejection("check-snippet", empty, "--format", "markdown"),
     "check-snippet supports --json and --format text|json only.",
@@ -209,7 +203,7 @@ test("a selector the registry knows becomes a selection, and one it does not lis
 
 test("a format or command named like an Object.prototype property is a usage error, not a crash", async () => {
   for (const format of ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"]) {
-    for (const command of ["check", "scan", "receipt", "forecast"]) {
+    for (const command of ["check-snippet", "scan", "receipt", "forecast"]) {
       const failures = await gate(command, empty, "--format", format);
       assert.equal(failures.length, 1, `${command} --format ${format}`);
       assert.equal(failures[0]?.kind, "usage", `${command} --format ${format}`);

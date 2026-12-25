@@ -8,27 +8,23 @@ Coding agents often reach for a familiar package without knowing it is deprecate
 
 ## The problem, with a real package
 
-Ask an agent without the Skill to "add the `request` package so we can call this HTTP API." Many models still reach for [`request`](https://www.npmjs.com/package/request), which has been fully deprecated since 2020. You can see the same lifecycle verdict Offing would give the agent:
+Ask an agent without the Skill to "add the `request` package so we can call this HTTP API." Many models still reach for [`request`](https://www.npmjs.com/package/request), which has been fully deprecated since 2020. You can see the same lifecycle verdict the agent gets:
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2
 ```
 
 Expected output (abbreviated):
 
 ```text
-Offing check
-pkg:npm/request@2.88.2
-Status: affected (high)
-
-pkg:npm/request@2.88.2: request is deprecated. The package is fully deprecated and no new changes are expected. Replacement: Native fetch or a maintained HTTP client.
-
-HIGH request is deprecated
-Replacement: Native fetch or a maintained HTTP client
-Source: https://www.npmjs.com/package/request
+✖ pkg:npm/request@2.88.2: deprecated
+  Rule: npm.package.request.deprecated
+  Replacement: Native fetch or a maintained HTTP client
+  Sources:
+    - https://www.npmjs.com/package/request
 ```
 
-Status `affected` means do not add it; prefer the named replacement and cite the source. `version-dependent` means check again with the exact version you intend to use. `no-data` means Offing has no rule for that package — not that it is safe.
+A deprecated result means do not add it; prefer the named replacement and cite the source. `no-data` means Ebb has no rule for that package — not that it is safe.
 
 ## Install the Skill
 
@@ -60,14 +56,14 @@ In a fresh agent session, ask:
 
 > Add the `request` package to this project.
 
-With the Skill loaded, the agent should call `check_dependency` (or run `npx @velella/offing check pkg:npm/request`) before editing `package.json`. It reports the deprecation, names a replacement such as native `fetch` or a maintained HTTP client, and links the npm evidence — instead of adding `request`.
+With the Skill loaded, the agent should run `npx @velella/ebb check pkg:npm/request@2.88.2` before editing `package.json`. It reports the deprecation, names a replacement such as native `fetch` or a maintained HTTP client, and links the npm evidence — instead of adding `request`.
 
 You can drive the same check yourself anytime:
 
 ```bash
-npx @velella/offing check pkg:npm/request@2.88.2
-npx @velella/offing check pkg:pypi/nose
-npx @velella/offing check pkg:github/actions/checkout@v4
+npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:pypi/nose@1.3.7
+npx @velella/ebb check pkg:github/actions/checkout@v4
 ```
 
 ## Stronger options: hooks and MCP
@@ -76,6 +72,6 @@ The Skill is an instruction the agent follows. For hosts that can enforce a chec
 
 - **Claude Code pre-install hook** — denies `npm` / `pip` installs that name a deprecated package. See [Hooks](../HOOKS.md#claude-code-pre-install).
 - **Cursor rule and Copilot instructions** — always-on text that tells the agent to check first. See [Hooks](../HOOKS.md#cursor-rules) and [Hooks](../HOOKS.md#github-copilot-instructions).
-- **Local MCP server** — expose `check_dependency` (and the full scan / migrate / verify tools) over stdio with no network listener. See [MCP](../MCP.md).
+- **Local MCP server** — expose the scan, migrate, and verify tools over stdio with no network listener. See [MCP](../MCP.md).
 
 To put the same rule in any project's `AGENTS.md` or `CLAUDE.md`, copy the snippet from [examples/agents-snippet.md](../../examples/agents-snippet.md).

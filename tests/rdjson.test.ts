@@ -117,7 +117,7 @@ test("scan --format rdjson prints rdjson, and it is refused for other commands",
       unknown.stderr,
       /expected text, json, markdown, junit, sarif, rdjson, codequality, compact, html, slack, teams, webhook, mermaid, or vex/,
     );
-    const check = await runCli(["check", "pkg:npm/request", "--format", "rdjson"]);
+    const check = await runCli(["check-snippet", "--path", "Dockerfile", "--format", "rdjson"]);
     assert.equal(check.code, 2);
     const explain = await runCli(["explain", "x", root, "--format", "rdjson"]);
     assert.equal(explain.code, 2);

@@ -55,7 +55,7 @@ offing explain 'nodejs.runtime.legacy:.github/workflows/release-branch.yml:72' .
 
 The output names the rule, the exact location, and the authoritative source. Open the source yourself. Then read the migration packet with `offing context` and make the change in the workflow, not in the scan.
 
-Actions themselves are judged too. `offing check pkg:github/actions/setup-node@v3` reports that release as high, because it predates the action's Node.js 24 runtime, and names `actions/setup-node@v5` or later as the replacement. Bump the action, re-run the workflow, and confirm the annotation is gone.
+Actions themselves are judged too. `npx @velella/ebb check pkg:github/actions/setup-node@v3` reports that release as high, because it predates the action's Node.js 24 runtime, and names `actions/setup-node@v5` or later as the replacement. Bump the action, re-run the workflow, and confirm the annotation is gone.
 
 ### 3. Fix, then re-run
 

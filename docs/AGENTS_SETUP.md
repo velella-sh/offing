@@ -15,7 +15,7 @@ npx @velella/offing init agent             # write or refresh it
 
 `init agent` detects Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline, and Aider, and updates only the marked Offing section so your own rules stay intact. When nothing is detected, run `npx @velella/offing init --agents` to add the section to `AGENTS.md` or `CLAUDE.md`, or follow a host section below.
 
-Every host shares the same verify prompt: ask the agent to `Add the request package to this project`, and confirm it checks `pkg:npm/request` (via `check_dependency` or `npx @velella/offing check`) and reports the deprecation with a replacement and sources instead of adding the package.
+Every host shares the same verify prompt: ask the agent to `Add the request package to this project`, and confirm it checks `pkg:npm/request` (with `npx @velella/ebb check`) and reports the deprecation with a replacement and sources instead of adding the package.
 
 ## Claude Code
 
@@ -29,7 +29,7 @@ Every host shares the same verify prompt: ask the agent to `Add the request pack
 
 **Setup.** Install the [Codex plugin](CODEX_PLUGIN.md) (`codex plugin add offing@offing-codex`). `init agent` writes the instruction section to `AGENTS.md` when it finds `.codex`. Trust the dependency-guard hook with `/hooks` after install; Codex does not run plugin hooks until you review them.
 
-**Verify.** Restart the Codex session, run `codex plugin list --json`, then use the shared verify prompt. Confirm the agent calls `check_dependency` (or the Skill's CLI fallback) and refuses `request`.
+**Verify.** Restart the Codex session, run `codex plugin list --json`, then use the shared verify prompt. Confirm the agent runs `npx @velella/ebb check` and refuses `request`.
 
 **Opt out.** `codex plugin remove offing@offing-codex` removes the installed plugin cache. Leaving hooks untrusted, or setting `[features] hooks = false`, turns off only the PostToolUse guard while the Skill can still instruct a check. Details: [Codex plugin](CODEX_PLUGIN.md#remove).
 
@@ -85,7 +85,7 @@ Every host shares the same verify prompt: ask the agent to `Add the request pack
 
 **Setup.** Follow [`integrations/aider/`](https://github.com/velella-sh/offing/tree/main/integrations/aider): copy `CONVENTIONS.md` to the project root and load it via `.aider.conf.yml` (`read: CONVENTIONS.md`) or `aider --read CONVENTIONS.md`. Aider has no MCP path; the conventions call the CLI. `init agent` writes `CONVENTIONS.md` when it finds `.aider.conf.yml` or `.aider`. Details: [`integrations/aider/README.md`](https://github.com/velella-sh/offing/blob/main/integrations/aider/README.md).
 
-**Verify.** Start a new aider session with the conventions loaded and use the shared verify prompt. Confirm it runs `npx @velella/offing check pkg:npm/request` and reports the deprecation.
+**Verify.** Start a new aider session with the conventions loaded and use the shared verify prompt. Confirm it runs `npx @velella/ebb check pkg:npm/request` and reports the deprecation.
 
 **Opt out.** Stop loading `CONVENTIONS.md` (remove the `read` entry or delete the file), or remove only the Offing section if the file holds other conventions.
 

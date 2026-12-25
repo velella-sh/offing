@@ -275,7 +275,7 @@ test("scan --format html writes the report, and other commands reject it", async
     assert.ok(html.includes("<h2>Next 12 months</h2>"), "scan --format html carries the forecast section");
     assert.match(html, /<svg [^>]*class="offing-forecast"/);
     assert.ok(!json.includes("Next 12 months"), "the JSON report is unchanged");
-    const check = await runCli(["check", "pkg:npm/request", "--format", "html"]);
+    const check = await runCli(["check-snippet", "--path", "Dockerfile", "--format", "html"]);
     assert.equal(check.code, 2);
     const explain = await runCli(["explain", "x", root, "--format", "html"]);
     assert.equal(explain.code, 2);

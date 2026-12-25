@@ -56,7 +56,7 @@ No account or API key is required.
 
 Each host below gets the Skills with one install command. Claude Code and Codex also receive the local MCP server through the same plugin ([MCP](MCP.md#one-command-install-per-host)). Cursor and VS Code need the MCP server separately. Every command was run in a clean environment on 2026-10-29 (macOS, Node.js 22).
 
-Shared verify prompt after install: ask the agent to `Add the request package to this project`, and confirm it checks `pkg:npm/request` (via `check_dependency` or `npx @velella/offing check`) and reports the deprecation with a replacement and sources instead of adding the package.
+Shared verify prompt after install: ask the agent to `Add the request package to this project`, and confirm it checks `pkg:npm/request` (with `npx @velella/ebb check`) and reports the deprecation with a replacement and sources instead of adding the package.
 
 ### Claude Code
 
@@ -106,7 +106,7 @@ The ecosystem-specific cautions live in the lifecycle Skill's "Ecosystem notes".
 
 ## Use the guardrail in this repository
 
-Agents working on Offing itself follow the same rule the Check before adding workflow teaches: run `offing check <purl>` before adding any dependency, runtime, or Action. Install the Skill as above, or run the check from source, which needs nothing else:
+Agents working on Offing itself follow the same rule the Check before adding workflow teaches: run `npx @velella/ebb check <purl>` before adding any dependency, runtime, or Action. Install the Skill as above, or run the check from source, which needs nothing else:
 
 ```sh
 npm run dev -- check pkg:npm/request@2.88.2

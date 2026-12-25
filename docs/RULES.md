@@ -40,10 +40,10 @@ git switch -c rule/<name>-deprecated
 npm ci
 npm install @velella/ebb@latest
 npm run build
-node dist/src/cli.js new-rule npm.package.<name>.deprecated
+node dist/src/cli.js new-fixtures npm.package.<name>.deprecated
 ```
 
-`new-rule` looks the id up in the installed `@velella/ebb` and refuses one that Ebb does not define or that already has fixtures. Otherwise it creates `tests/fixtures/<rule-id>/match/` and `clean/`, each with a placeholder source file and a README.
+`new-fixtures` looks the id up in the installed `@velella/ebb` and refuses one that Ebb does not define or that already has fixtures. Otherwise it creates `tests/fixtures/<rule-id>/match/` and `clean/`, each with a placeholder source file and a README.
 
 ### 4. Write both fixtures
 
@@ -316,10 +316,9 @@ Both directories are scanned offline as untrusted input, exactly like a reposito
 
 ```bash
 offing rules test <rule-id>          # exits 1 when a fixture fails and prints the expected and actual observations
-offing rules lint [file...]          # checks schema, dates, source URLs, and duplicate ids with a fix hint
 ```
 
-Keep fixtures tiny and give each one only the files its detector reads. The fixtures are also the reviewable evidence that the detector reports the rule where it should. When the detector changes, update them in the same pull request; when an update of `@velella/ebb` changes the rule, update them in the pull request that updates it. `offing rules lint` checks registry files in a checkout of Ebb.
+Keep fixtures tiny and give each one only the files its detector reads. The fixtures are also the reviewable evidence that the detector reports the rule where it should. When the detector changes, update them in the same pull request; when an update of `@velella/ebb` changes the rule, update them in the pull request that updates it. Ebb lints registry files in its own repository.
 
 ### Provenance
 

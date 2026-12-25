@@ -2,13 +2,13 @@ import type { CliCommand } from "./types.js";
 
 /** Creates the match and clean fixtures of a rule that @velella/ebb defines. The generator lives in tools/. */
 export const command: CliCommand = {
-  name: "new-rule",
+  name: "new-fixtures",
   flags: ["--ecosystem"],
-  example: "offing new-rule npm.package.sample.deprecated",
-  usage: ["  offing new-rule <id> [--ecosystem <slug>]   # create match/clean fixtures for a rule Ebb defines"],
+  example: "offing new-fixtures npm.package.sample.deprecated",
+  usage: ["  offing new-fixtures <id> [--ecosystem <slug>]   # create match/clean fixtures for a rule Ebb defines"],
   usageSlots: [56],
   async run(args, ctx) {
-    const usage = "Usage: offing new-rule <id> [--ecosystem <slug>]";
+    const usage = "Usage: offing new-fixtures <id> [--ecosystem <slug>]";
     let id: string | undefined;
     let ecosystem: string | undefined;
     for (let index = 0; index < args.length; index += 1) {
@@ -33,7 +33,7 @@ export const command: CliCommand = {
       if ((error as NodeJS.ErrnoException).code === "ERR_MODULE_NOT_FOUND") {
         return ctx.fail(
           "usage",
-          "new-rule is for contributors: run it from a checkout of the Offing repository after npm run build.",
+          "new-fixtures is for contributors: run it from a checkout of the Offing repository after npm run build.",
           "",
           "scaffold-failed",
         );

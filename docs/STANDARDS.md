@@ -11,7 +11,7 @@ Offing keys every lifecycle rule by [Package URL](https://github.com/package-url
 
 | Standard | Role in Offing | Status | How to use it |
 |---|---|---|---|
-| [PURL](https://github.com/package-url/purl-spec) | Component identity | Supported | Every rule’s `purl` (version-less); `offing check pkg:…`; CLE identifiers; CycloneDX enrichment matching |
+| [PURL](https://github.com/package-url/purl-spec) | Component identity | Supported | Every rule’s `purl` (version-less); `npx @velella/ebb check pkg:…`; CLE identifiers; CycloneDX enrichment matching |
 | [VERS](https://github.com/package-url/purl-spec/blob/master/VERSION-RANGE-SPEC.rst) | Affected version ranges | Supported | Every rule’s `vers`; CLE `versions[].range`; matching in scans, checks, and CycloneDX enrichment |
 | [CLE (ECMA-428)](https://ecma-international.org/publications-and-standards/standards/ecma-428/) | Lifecycle interchange | Supported | Export: `offing export --format cle`. Ingest: maintainer `cle.json` in installed packages during `offing scan` |
 | [CycloneDX](https://cyclonedx.org/) | SBOM enrichment | Supported | `offing sbom enrich <bom.json>` (JSON 1.3–1.7) |
@@ -24,11 +24,11 @@ Offing keys every lifecycle rule by [Package URL](https://github.com/package-url
 
 ## PURL and VERS
 
-Rules in `registry/` use a canonical, **version-less** PURL and a VERS range. Detectors and `offing check` match an observed version against that range. The rule format, evidence policy, and examples are in [Lifecycle rules](RULES.md); the design is [Decision 0004](decisions/0004-registry-v2.md).
+Rules in `registry/` use a canonical, **version-less** PURL and a VERS range. Detectors and dependency checks match an observed version against that range. The rule format, evidence policy, and examples are in [Lifecycle rules](RULES.md); the design is [Decision 0004](decisions/0004-registry-v2.md).
 
 ```bash
-offing check pkg:npm/request@2.88.2
-offing check pkg:generic/nodejs@18.20.0
+npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:generic/nodejs@18.20.0
 ```
 
 ```json

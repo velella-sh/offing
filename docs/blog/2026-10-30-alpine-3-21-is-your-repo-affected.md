@@ -21,7 +21,7 @@ npx @velella/offing scan
 Look for rule `container.alpine.eol-3.21`. You can also check a single Package URL:
 
 ```bash
-npx @velella/offing check pkg:docker/library/alpine@3.21
+npx @velella/ebb check pkg:docker/library/alpine@3.21
 ```
 
 ## Migration steps

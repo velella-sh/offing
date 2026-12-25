@@ -2,7 +2,7 @@
 // The rules themselves live in @velella/ebb: a new rule is added there first.
 //
 //   offing new-detector go-modules [--ecosystem go]
-//   offing new-rule npm.package.sample.deprecated
+//   offing new-fixtures npm.package.sample.deprecated
 //
 // Every file is created only if none of them exists, so a run either writes the whole skeleton or nothing.
 
@@ -101,7 +101,7 @@ export async function scaffoldDetector(id: string, options: ScaffoldOptions = {}
       `Register the detector: in src/detectors/index.ts import { ${names.camel}Detector } from "./${names.id}.js" and add it to builtInDetectors.`,
       `Teach src/detectors/${names.id}/parse.ts to read the declarations and match them in src/detectors/${names.id}.ts.`,
       `Add the rules to registry/${names.id}.json in Ebb (https://github.com/velella-sh/ebb, docs/RULES.md there), then update @velella/ebb here.`,
-      `Add fixtures for each rule with offing new-rule <${names.ecosystem}>.<component>.<event>, then follow its next steps.`,
+      `Add fixtures for each rule with offing new-fixtures <${names.ecosystem}>.<component>.<event>, then follow its next steps.`,
       `Add fixtures and expected findings to tests/${names.id}-detector.test.ts, then run npm run check.`,
     ],
   };
@@ -172,7 +172,7 @@ async function assertRuleCheckout(root: string): Promise<void> {
   const name = manifest === undefined ? undefined : (JSON.parse(manifest) as { name?: string }).name;
   if (name !== "@velella/offing" || !(await exists(join(root, "tests", "fixtures")))) {
     throw new ScaffoldError(
-      "new-rule creates rule fixtures in a checkout of the Offing repository. Run it from the repository root.",
+      "new-fixtures creates rule fixtures in a checkout of the Offing repository. Run it from the repository root.",
     );
   }
 }
