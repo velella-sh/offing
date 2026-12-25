@@ -62,7 +62,7 @@ export async function buildForecastIsland(directory = "docs/forecast"): Promise<
       await unlink(join(directory, asset.name));
     }
   }
-  const { outputFiles } = await build({
+  const { outputFiles, metafile } = await build({
     stdin: { contents: entry, resolveDir: process.cwd(), loader: "ts" },
     outfile: join(directory, "tool.ts"),
     bundle: true,
@@ -74,19 +74,26 @@ export async function buildForecastIsland(directory = "docs/forecast"): Promise<
     minifySyntax: true,
     minifyWhitespace: true,
     mangleProps: /^document$/,
+    metafile: true,
     plugins: [
       {
-        name: "no-node-builtins",
+        name: "browser-only",
         setup(plugin) {
-          plugin.onResolve({ filter: /.*/ }, ({ path }) =>
-            isBuiltin(path) || path.startsWith("node:")
-              ? { errors: [{ text: `Node import in forecast island: ${path}` }] }
-              : undefined,
-          );
+          // Ebb's official entry points are barrels that also reach Node modules. Its modules are declared free of
+          // side effects here so unused ones drop out; anything Node left in the output fails the build below.
+          plugin.onResolve({ filter: /.*/ }, async ({ path, importer, kind, resolveDir, pluginData }) => {
+            if (isBuiltin(path) || path.startsWith("node:")) return { path, external: true, sideEffects: false };
+            const fromEbb = path.startsWith("@velella/ebb") || /@velella[\\/]ebb[\\/]/u.test(importer);
+            if (!fromEbb || pluginData === "resolved") return undefined;
+            const found = await plugin.resolve(path, { importer, kind, resolveDir, pluginData: "resolved" });
+            return { ...found, sideEffects: false };
+          });
         },
       },
     ],
   });
+  const left = Object.values(metafile.outputs).flatMap((output) => output.imports.map(({ path }) => path));
+  if (left.length > 0) throw new Error(`Node import in forecast island: ${left.join(", ")}`);
   const [module] = outputFiles;
   if (!module) throw new Error("esbuild did not emit the forecast tool module.");
   // Mizzen 0.2.9 scans imports with a regexp that can start inside a quoted "import" kind.
