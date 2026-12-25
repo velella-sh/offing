@@ -1,0 +1,9 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "outside.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "outside.labels" . | nindent 2 }}
+  maxUnavailable: 1

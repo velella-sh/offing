@@ -1,0 +1,7 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "flow-expressions.fullname" . }}
+spec:
+  selector: {matchExpressions: [{key: app, operator: Exists}]}
+  maxUnavailable: 1

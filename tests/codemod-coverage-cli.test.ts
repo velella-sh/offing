@@ -191,6 +191,21 @@ test("a baseline directory without the engine, detectors, and fix planner is ref
   assert.match(result.stderr, /The baseline dist directory is missing its engine, detectors, or fix planner\./);
 });
 
+test("a measured build directory without the engine, detectors, and fix planner is refused", async () => {
+  const directory = await cache("measured");
+  const build = join(workspace, "empty-measured");
+  await writeFiles(build, {
+    "src/engine/index.js": "export {};\n",
+    "src/detectors/index.js": "export const builtInDetectors = 'not a list';\n",
+    "src/fix/index.js": "export {};\n",
+  });
+
+  const result = measure(["--cache", directory, "--repo", express.repository, "--build", build]);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /The measured dist directory is missing its engine, detectors, or fix planner\./);
+});
+
 test("invalid arguments stop the run before anything is scanned", () => {
   const empty = join(workspace, "empty-cache");
   const cases: Array<{ args: string[]; message: RegExp }> = [

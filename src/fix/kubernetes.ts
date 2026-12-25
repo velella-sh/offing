@@ -307,9 +307,11 @@ function selectorStep(line: string, trimmed: string, indent: number, field: Sele
   const key = /^(matchLabels|matchExpressions)\s*:\s*(.*)$/.exec(trimmed);
   if (!key) return { kind: "continue" };
   const rest = (key[2] ?? "").replace(/#.*$/, "").trim();
+  const hasEntry =
+    rest === "" ? false : rest.includes("{{") ? templateValueInside(rest, lineIndent) : isNonEmptyYamlEntry(rest);
   return {
     kind: "continue",
-    field: { indent: lineIndent, hasEntry: rest !== "" && isNonEmptyYamlEntry(rest) },
+    field: { indent: lineIndent, hasEntry },
   };
 }
 
@@ -324,9 +326,20 @@ function templateFieldOwner(
   field: SelectorField | undefined,
 ): SelectorField | undefined {
   if (!field || isTemplateDirective(trimmed)) return undefined;
-  if (leadingSpaces(line) > field.indent) return field;
-  const indent = /\b(?:n?indent)\s+(\d+)\b/.exec(trimmed)?.[1];
-  return indent !== undefined && Number(indent) > field.indent ? field : undefined;
+  const explicit = templateIndent(trimmed);
+  if (explicit !== undefined) return explicit > field.indent ? field : undefined;
+  return leadingSpaces(line) > field.indent ? field : undefined;
+}
+
+function templateValueInside(value: string, fieldIndent: number): boolean {
+  if (isTemplateDirective(value)) return false;
+  const indent = templateIndent(value);
+  return indent === undefined || indent > fieldIndent;
+}
+
+function templateIndent(value: string): number | undefined {
+  const match = /\b(?:n?indent)\s+(\d+)\b/.exec(value)?.[1];
+  return match === undefined ? undefined : Number(match);
 }
 
 function isTemplateDirective(trimmed: string): boolean {
