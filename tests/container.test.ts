@@ -147,6 +147,32 @@ test("Ruby 3.3 is reported as scheduled end-of-life while later release lines ar
   assert.deepEqual(analysis.unclassified, []);
 });
 
+test("Elixir, Deno and Bun official images are judged with their runtime rules", async () => {
+  const root = await repository({
+    Dockerfile: [
+      "FROM elixir:1.14.3-alpine",
+      "FROM elixir:1.15.8-otp-26",
+      "FROM denoland/deno:1.46.3",
+      "FROM oven/bun:1.0.36",
+      "FROM elixir:1.16.3-otp-26.2.5-alpine",
+      "FROM denoland/deno:2.0.0",
+      "FROM oven/bun:1.4.5",
+      "",
+    ].join("\n"),
+  });
+  const analysis = await containerDetector.analyze({ root });
+  assert.deepEqual(
+    analysis.findings.map((finding) => [finding.ruleId, finding.location.line]),
+    [
+      ["elixir.runtime.eol-1.14", 1],
+      ["elixir.runtime.eol-1.15", 2],
+      ["deno.runtime.eol-1.x", 3],
+      ["deno.bun.runtime.eol-1.0", 4],
+    ],
+  );
+  assert.deepEqual(analysis.unclassified, []);
+});
+
 test("dynamic, untagged, and floating references are reported as unclassified, never guessed", async () => {
   const analysis = await containerDetector.analyze({ root: resolve(fixtures, "negative") });
   assert.deepEqual(

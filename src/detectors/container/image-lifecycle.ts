@@ -22,6 +22,17 @@ const MICROSOFT_REGISTRY = "mcr.microsoft.com";
 const DOTNET_IMAGES = new Set(
   ["sdk", "aspnet", "runtime", "runtime-deps"].flatMap((name) => [`dotnet/${name}`, `dotnet/core/${name}`]),
 );
+/** Official language images whose tags name a runtime release line, judged with that runtime's rules. */
+const RUNTIME_IMAGES: Readonly<Record<string, { file: string; purl: string; prefix: string; variant?: RegExp }>> = {
+  "library/elixir": {
+    file: "registry/elixir.json",
+    purl: "pkg:generic/elixir",
+    prefix: "elixir.runtime.",
+    variant: /^(?:otp|\d+(?:\.\d+)*)$/,
+  },
+  "denoland/deno": { file: "registry/deno.json", purl: "pkg:generic/deno", prefix: "deno.runtime." },
+  "oven/bun": { file: "registry/deno.json", purl: "pkg:generic/bun", prefix: "deno.bun.runtime." },
+};
 const TAG_VERSION = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-(.+))?$/;
 const UNBOUNDED = 999_999;
 
@@ -68,6 +79,12 @@ function classifyTag(tag: string | undefined, digest: string | undefined, extraV
   return { kind: "versions", lowest, highest, version };
 }
 
+function tagVariant(image: ImageReference): RegExp | undefined {
+  if (image.registry === MICROSOFT_REGISTRY && DOTNET_IMAGES.has(image.repository)) return DOTNET_VARIANT;
+  if (image.registry !== "docker.io") return undefined;
+  return RUNTIME_IMAGES[image.repository]?.variant;
+}
+
 function rulesByRepository(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]> {
   const map = new Map<string, RegistryV2Rule[]>();
   for (const rule of rules) {
@@ -94,12 +111,31 @@ export interface ImageRules {
 }
 
 export async function loadImageRules(): Promise<ImageRules> {
-  const all = validateRegistryV2(await loadDataFile("registry/container.json")).rules.filter(isComponentImpactRule);
-  const dotnet = validateRegistryV2(await loadDataFile("registry/dotnet.json")).rules.filter(isComponentImpactRule);
+  const [container, dotnet] = await Promise.all([
+    loadDataFile("registry/container.json"),
+    loadDataFile("registry/dotnet.json"),
+  ]);
+  const all = validateRegistryV2(container).rules.filter(isComponentImpactRule);
+  const registries = new Map<string, RegistryV2Rule[]>();
+  for (const file of new Set(Object.values(RUNTIME_IMAGES).map(({ file }) => file))) {
+    registries.set(file, validateRegistryV2(await loadDataFile(file)).rules.filter(isComponentImpactRule));
+  }
+  const rules = rulesByRepository(all);
+  const runtimeRules: RegistryV2Rule[] = [];
+  for (const [repository, image] of Object.entries(RUNTIME_IMAGES)) {
+    const matching = (registries.get(image.file) ?? []).filter(
+      (rule) => rule.purl === image.purl && rule.id.startsWith(image.prefix),
+    );
+    if (matching.length === 0) continue;
+    rules.set(repository, matching);
+    runtimeRules.push(...matching);
+  }
   return {
-    all,
-    rules: rulesByRepository(all),
-    dotnetRules: dotnet.filter((rule) => rule.purl === "pkg:generic/dotnet" && rule.id.startsWith("dotnet.runtime.")),
+    all: [...all, ...runtimeRules],
+    rules,
+    dotnetRules: validateRegistryV2(dotnet)
+      .rules.filter(isComponentImpactRule)
+      .filter((rule) => rule.purl === "pkg:generic/dotnet" && rule.id.startsWith("dotnet.runtime.")),
   };
 }
 
@@ -118,7 +154,7 @@ export function imageLifecycle(
       ? resolveCodename(image.repository, image.tag)
       : image.tag,
     image.digest,
-    image.registry === MICROSOFT_REGISTRY ? DOTNET_VARIANT : undefined,
+    tagVariant(image),
   );
   if (tag.kind === "unclassified") return { reason: tag.reason };
   const rule = candidates.find((item) => versContains(item.vers, tag.lowest) && versContains(item.vers, tag.highest));
