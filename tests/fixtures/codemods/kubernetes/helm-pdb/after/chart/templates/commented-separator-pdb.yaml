@@ -1,0 +1,17 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "first.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+      app: first
+--- {{- /* next document */}}
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "second.fullname" . }}
+spec:
+  selector:
+    matchLabels: {}
+  maxUnavailable: 1

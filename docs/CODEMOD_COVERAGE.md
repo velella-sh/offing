@@ -59,7 +59,7 @@ The 26 remaining findings without a patch (13 refused, 13 unfixed):
 | Manifest does not end with a newline | 1 |
 | Ingress replacement needs a spec change | 1 |
 
-The packed CLI check runs the same benchmark against an installed `npm pack` tarball (`--build <installed>/dist`) and reports the same 79/105 proposed patches. The package smoke job also runs `tools/codemod-coverage-smoke.ts` against the installed `offing` binary and includes the notebook and Helm PDB fixtures.
+A local run on 2026-12-25 against an installed `npm pack` tarball (`--build <installed>/dist`) reported the same 79/105 proposed patches; passing `--build "$OFFING_PACKED_DIST"` below reproduces it when that variable points at an installed package's `dist`. The package smoke job runs `tools/codemod-coverage-smoke.ts` against the installed `offing` binary and includes the notebook and Helm PDB fixtures.
 
 Run the report from a built checkout. Set `OFFING_CORPUS_CACHE` to an existing cache populated by [the corpus runner](validation/running-the-corpus.md#warm-ahead-run-offline). Point `OFFING_BASELINE_DIST` at the `dist` directory of a trusted, separately built Offing checkout to compare both planners, and `OFFING_PACKED_DIST` at the `dist` directory of an installed package to measure that build.
 

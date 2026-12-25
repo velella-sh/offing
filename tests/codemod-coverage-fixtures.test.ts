@@ -107,6 +107,26 @@ test("coverage cause table escapes backslashes and pipes", () => {
   );
 });
 
+test("deeply nested flow selector is refused without crashing", async (t) => {
+  t.after(cleanup);
+  const root = await repository({
+    "chart/Chart.yaml": "apiVersion: v2\nname: nested\nversion: 0.1.0\n",
+    "chart/templates/pdb.yaml": [
+      "apiVersion: policy/v1beta1",
+      "kind: PodDisruptionBudget",
+      "metadata:",
+      '  name: {{ include "nested.fullname" . }}',
+      "spec:",
+      `  selector: [${"a: ".repeat(2000)}`,
+      "  maxUnavailable: 1",
+      "",
+    ].join("\n"),
+  });
+  const plan = await planFixReport(await scan(root));
+  assert.equal(plan.patches.length, 0);
+  assert.ok(plan.refusals.some(({ reason }) => /every pod/.test(reason)));
+});
+
 test("coverage groups transitive findings and combines causes across reports", async (t) => {
   t.after(cleanup);
   const root = await repository({

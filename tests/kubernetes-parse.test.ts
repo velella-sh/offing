@@ -45,6 +45,7 @@ test("visible template lines blank Helm comments and define bodies while keeping
   assert.ok(lines);
   assert.deepEqual(lines.slice(1, 6), ["", "", "", "", ""]);
   assert.equal(lines[6], "apiVersion: v1");
+  assert.deepEqual(visibleTemplateLines(["matchLabels: {} {{- /* none */}}", ""].join("\n")), ["matchLabels: {} ", ""]);
 });
 
 test("reads apiVersion and kind from every document of a multi-document file", async () => {

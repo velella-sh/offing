@@ -255,11 +255,19 @@ function findSpec(lines: readonly string[], start: number, end: number): number 
 /** A one-line flow selector is accepted only when its YAML map has a non-empty selector field. */
 function inlineSelectorNonEmpty(rest: string): boolean {
   if (rest.includes("{{")) return false;
-  const document = parseDocument(rest, { merge: false, prettyErrors: false });
-  if (document.errors.length > 0 || !isMap(document.contents)) return false;
+  const document = parseFlowYaml(rest);
+  if (!document || document.errors.length > 0 || !isMap(document.contents)) return false;
   const labels = document.contents.get("matchLabels", true);
   const expressions = document.contents.get("matchExpressions", true);
   return (isMap(labels) && labels.items.length > 0) || (isSeq(expressions) && expressions.items.length > 0);
+}
+
+function parseFlowYaml(value: string): ReturnType<typeof parseDocument> | undefined {
+  try {
+    return parseDocument(value, { merge: false, prettyErrors: false });
+  } catch {
+    return undefined;
+  }
 }
 
 interface SelectorField {
@@ -285,7 +293,8 @@ function selectorHasEntry(lines: readonly string[], selector: number, indent: nu
 
 function selectorStep(line: string, trimmed: string, indent: number, field: SelectorField | undefined): SelectorStep {
   if (trimmed.startsWith("{{")) {
-    if (field && !isTemplateDirective(trimmed)) field.hasEntry = true;
+    const owner = templateFieldOwner(line, trimmed, field);
+    if (owner) owner.hasEntry = true;
     return { kind: "continue", ...(field ? { field } : {}) };
   }
   const lineIndent = leadingSpaces(line);
@@ -309,6 +318,17 @@ function belongsToField(field: SelectorField, lineIndent: number, trimmed: strin
 }
 
 /** Template control or comment actions do not write a selector entry; value actions such as `include` do. */
+function templateFieldOwner(
+  line: string,
+  trimmed: string,
+  field: SelectorField | undefined,
+): SelectorField | undefined {
+  if (!field || isTemplateDirective(trimmed)) return undefined;
+  if (leadingSpaces(line) > field.indent) return field;
+  const indent = /\b(?:n?indent)\s+(\d+)\b/.exec(trimmed)?.[1];
+  return indent !== undefined && Number(indent) > field.indent ? field : undefined;
+}
+
 function isTemplateDirective(trimmed: string): boolean {
   return /^\{\{-?\s*(?:(?:if|else|with|range|end|define|block)\b|\/\*)/.test(trimmed);
 }
@@ -316,8 +336,8 @@ function isTemplateDirective(trimmed: string): boolean {
 /** A YAML value has selector entries unless it is an empty, scalar, or anchored/tagged empty value. */
 function isNonEmptyYamlEntry(value: string): boolean {
   if (value.includes("{{")) return !isTemplateDirective(value);
-  const document = parseDocument(value, { merge: false, prettyErrors: false });
-  if (document.errors.length > 0) return false;
+  const document = parseFlowYaml(value);
+  if (!document || document.errors.length > 0) return false;
   const content: unknown = document.contents;
   if (isMap(content)) return content.items.length > 0;
   if (isSeq(content)) return content.items.some((item) => !isEmptyYamlNode(item));
