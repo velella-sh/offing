@@ -39,7 +39,7 @@ const RUNTIME_IMAGES: Readonly<Record<string, RuntimeImage>> = {
       { purl: "pkg:generic/elixir", prefix: "elixir.runtime." },
       { purl: "pkg:generic/erlang", prefix: "elixir.erlang." },
     ],
-    variant: /^(?:otp|\d+(?:\.\d+)*)$/,
+    variant: /^(?:otp|\d+(?:\.\d+){0,3})$/,
   },
   "denoland/deno": {
     file: "registry/deno.json",
@@ -53,7 +53,7 @@ const RUNTIME_IMAGES: Readonly<Record<string, RuntimeImage>> = {
     variant: /^distroless$/,
   },
 };
-const OTP_SUFFIX = /-otp-(\d+(?:\.\d+){0,2})(?:-|$)/;
+const OTP_SUFFIX = /-otp-(\d+(?:\.\d+){0,3})(?:-|$)/;
 const TAG_VERSION = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-(.+))?$/;
 const UNBOUNDED = 999_999;
 
@@ -115,10 +115,11 @@ function runtimeTag(image: ImageReference, tag: string): string {
 function otpBounds(tag: string): { lowest: string; highest: string; version: string } | undefined {
   const match = OTP_SUFFIX.exec(tag);
   if (!match) return undefined;
-  const version = required(match[1], "OTP version");
-  const [major, minor, patch] = version.split(".");
+  // Ebb rules use three-part semver, so a four-part OTP build is judged by its release line.
+  const parts = required(match[1], "OTP version").split(".").slice(0, 3);
+  const [major, minor, patch] = parts;
   return {
-    version,
+    version: parts.join("."),
     lowest: `${major}.${minor ?? "0"}.${patch ?? "0"}`,
     highest: `${major}.${minor ?? UNBOUNDED}.${patch ?? UNBOUNDED}`,
   };

@@ -162,6 +162,7 @@ test("Elixir, Deno and Bun official images are judged with their runtime rules",
       "FROM denoland/deno:alpine-2.0.0",
       "FROM oven/bun:1.4.5",
       "FROM oven/bun:1.4.5-distroless",
+      "FROM elixir:1.16.3-otp-26.2.5.1-alpine",
       "",
     ].join("\n"),
   });
@@ -177,6 +178,7 @@ test("Elixir, Deno and Bun official images are judged with their runtime rules",
       ["deno.bun.runtime.eol-1.0", 5],
       ["deno.bun.runtime.eol-1.0", 6],
       ["elixir.erlang.eol-26", 7],
+      ["elixir.erlang.eol-26", 13],
     ],
   );
   assert.deepEqual(analysis.unclassified, []);
