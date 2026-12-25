@@ -200,6 +200,24 @@
         "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
         "note": "At 74ec3b91df8156ce5c3497c0c3432c766c6f196a, composer.lock:3994 matches Ebb 0.2.10 rule php.framework.laravel.illuminate.validation.8.support (illuminate/validation 8 upstream security support ended)."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/build-documentation.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/build-documentation.yml:18 at this commit: `php-version: 8.2`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/build.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/build.yml:18 at this commit: `php-version: 7.4`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

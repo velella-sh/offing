@@ -167,6 +167,15 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At c2c43a99f4d50676456c137ff88359579f78bf5c, .nvmrc:1 reads `24.21.0`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "deno.runtime.lts-2-9.scheduled-end-of-support",
+      "path": ".github/workflows/ci.yml",
+      "line": 202,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:202 at this commit: `deno-version: 2.9.5`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

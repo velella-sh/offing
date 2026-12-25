@@ -251,6 +251,24 @@
         "url": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
         "note": "At f053b62fbd3217a2cf35a430b4c35cba96cb86dd, server/go.mod:8 reads \"github.com/charmbracelet/lipgloss v1.0.0\". Ebb 0.2.2: github.com/charmbracelet/lipgloss is deprecated."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/beta-build.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/beta-build.yml:49 at this commit: `go-version: '1.23'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/release.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:39 at this commit: `go-version: '1.23'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

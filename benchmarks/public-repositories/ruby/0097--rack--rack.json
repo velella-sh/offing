@@ -3,5 +3,60 @@
   "commit": "a9833c8f3bd6b6d1e0ab35de00a1f1a16b5095f5",
   "ecosystem": "ruby",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/test.yaml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:16 at this commit: `- '2.7'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/test.yaml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:17 at this commit: `- '2.7.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.0",
+      "path": ".github/workflows/test.yaml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:18 at this commit: `- '3.0'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/test.yaml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:19 at this commit: `- '3.1'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/test.yaml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:20 at this commit: `- '3.2'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/test.yaml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:21 at this commit: `- '3.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    }
+  ]
 }

@@ -21,6 +21,42 @@
         "kind": "maintainer-review",
         "note": "Read .ruby-version:1 at this commit: `3.0.0`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.6",
+      "path": ".github/workflows/multi-ruby-tests.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/multi-ruby-tests.yml:15 at this commit: `ruby: ['2.6.9', '2.7.5', '3.0.3 ', '3.1.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/multi-ruby-tests.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/multi-ruby-tests.yml:15 at this commit: `ruby: ['2.6.9', '2.7.5', '3.0.3 ', '3.1.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.0",
+      "path": ".github/workflows/multi-ruby-tests.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/multi-ruby-tests.yml:15 at this commit: `ruby: ['2.6.9', '2.7.5', '3.0.3 ', '3.1.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/multi-ruby-tests.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/multi-ruby-tests.yml:15 at this commit: `ruby: ['2.6.9', '2.7.5', '3.0.3 ', '3.1.1']`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -104,6 +104,69 @@
         "url": "https://packagist.org/packages/doctrine/common",
         "note": "At 3c4108601b840ed114d6e2c8a8f107a1778b70e5, composer.lock:374 reads \"\\\"version\\\": \\\"3.5.0\\\",\". Ebb 0.2.2: doctrine/common is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/ci.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yaml:14 at this commit: `- '8.2'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/ci.yaml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yaml:15 at this commit: `- '8.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/security.yaml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/security.yaml:17 at this commit: `php-version: '8.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/static-analysis.yaml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-analysis.yaml:19 at this commit: `php-version: '8.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/static-analysis.yaml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-analysis.yaml:37 at this commit: `php-version: '8.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/static-analysis.yaml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-analysis.yaml:55 at this commit: `php-version: '8.3'`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/ci.yaml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yaml:13 at this commit: `- '8.1'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

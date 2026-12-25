@@ -3,5 +3,87 @@
   "commit": "336cff70b60c0b92cb6cfa382c65a6bfaa69d5b9",
   "ecosystem": "php",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.5",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/static-analysis.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-analysis.yml:26 at this commit: `php-version: 7.4`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/static-analysis.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-analysis.yml:49 at this commit: `php-version: 7.4`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/unit-tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/unit-tests.yml:17 at this commit: `php: ['8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    }
+  ]
 }

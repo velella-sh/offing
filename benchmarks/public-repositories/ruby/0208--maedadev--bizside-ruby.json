@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Read bizside_test_app/.ruby-version:1 at this commit: `2.7.8`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/run-test.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-test.yml:13 at this commit: `ruby-version: [2.7]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

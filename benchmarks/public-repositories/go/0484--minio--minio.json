@@ -446,6 +446,105 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 7aac2a2c5b7c882e68c1ce017d8256be2feea27f, .github/workflows/depsreview.yaml:14 reads `uses: actions/dependency-review-action@v4`. Unsupported actions/dependency-review-action runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/go-cross.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/go-cross.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/go-healing.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/go-healing.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/go-lint.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/go-lint.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/go-resiliency.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/go-resiliency.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/go.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/go.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/iam-integrations.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/iam-integrations.yaml:64 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/mint.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/mint.yml:32 at this commit: `go-version: 1.24.x`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/replication.yaml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/replication.yaml:24 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/root-disable.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/root-disable.yml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/upgrade-ci-cd.yaml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/upgrade-ci-cd.yaml:23 at this commit: `go-version: [1.24.x]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/vulncheck.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/vulncheck.yml:24 at this commit: `go-version: 1.24.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

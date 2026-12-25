@@ -21,6 +21,60 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/php.yml:19 at this commit: `- uses: actions/checkout@v4`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/php.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/php.yml:15 at this commit: `php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

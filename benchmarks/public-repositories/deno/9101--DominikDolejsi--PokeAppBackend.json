@@ -23,6 +23,15 @@
         "url": "https://github.com/denoland/deno/releases/tag/v2.0.0",
         "note": "Reviewed at this commit: line 2 of deno.json reads `\"deno\": \"1.46.2\",`. Deno 1.x is end-of-life. Deno 2.0.0 Release (https://github.com/denoland/deno/releases/tag/v2.0.0)."
       }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": ".github/workflows/actions.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/actions.yml:17 at this commit: `deno-version: v1.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -157,6 +157,15 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At ab648d6f0c618c690a7a79948a7ebd686e1cdafc, .github/workflows/release.yml:133 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.20-and-older",
+      "path": ".github/workflows/release.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:18 at this commit: `go-version: 1.15`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -109,6 +109,24 @@
         "url": "https://packagist.org/packages/theseer/fdomdocument",
         "note": "At 916bdb118597f61ce6715fb738ab8f234b89a2cb, dev-tools/composer.lock:3102 reads \"\\\"version\\\": \\\"1.6.7\\\",\". Ebb 0.2.2: theseer/fdomdocument is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/ci.yml",
+      "line": 109,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:109 at this commit: `php-version: 8.4`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/static-code-analysis.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/static-code-analysis.yml:17 at this commit: `php-version: 8.4`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

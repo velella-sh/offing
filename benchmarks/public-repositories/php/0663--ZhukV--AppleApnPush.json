@@ -69,6 +69,78 @@
         "url": "https://packagist.org/packages/web-token/jwt-signature",
         "note": "At 51e0e3e3b9c10511e0f45206c65899a880d69f60, composer.json:24 reads \"\\\"web-token/jwt-signature\\\": \\\"~2.0\\\",\". Ebb 0.2.2: web-token/jwt-signature is abandoned."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.3",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:21 at this commit: `php-version: \"8.4\"`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:49 at this commit: `php-version: \"8.4\"`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/test.yaml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:64 at this commit: `php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -63,6 +63,24 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 42ee284aec92a5129c273482c6b1f6b22422159f, package.json:7 reads \"\\\"eslint\\\": \\\"^8.54.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": ".github/workflows/test-all.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test-all.yaml:14 at this commit: `deno-version: v1.38.x`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": ".github/workflows/test.yaml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test.yaml:14 at this commit: `deno-version: v1.38.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

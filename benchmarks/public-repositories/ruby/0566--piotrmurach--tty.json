@@ -12,6 +12,51 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:47 at this commit: `- uses: actions/checkout@v2`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.3",
+      "path": ".github/workflows/ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:24 at this commit: `- 2.3`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.4",
+      "path": ".github/workflows/ci.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:25 at this commit: `- 2.4`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.5",
+      "path": ".github/workflows/ci.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:26 at this commit: `- 2.5`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.6",
+      "path": ".github/workflows/ci.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:27 at this commit: `- 2.6`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.0",
+      "path": ".github/workflows/ci.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:28 at this commit: `- 3.0`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -12,6 +12,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 4 of benchmarks/local/sinatra/Gemfile reads `ruby \"3.2.0\"`, a Gemfile ruby directive for Ruby 3.2. The Ruby maintenance branches page marks Ruby 3.2 as end of life (security maintenance ended 2026-04-01)."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/tests.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/tests.yml:31 at this commit: `ruby-version: 3.1`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

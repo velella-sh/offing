@@ -123,6 +123,69 @@
         "url": "https://github.com/erlang/otp/security/policy",
         "note": "Reviewed at this commit: line 2 of .tool-versions reads `erlang 25.1.2`. Erlang/OTP 25 is outside the three newest majors in the Erlang/OTP security policy (https://github.com/erlang/otp/security/policy). The bundled rule covers OTP 25."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:21 at this commit: `otp-version: 25`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 55,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:55 at this commit: `otp-version: 25`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:88 at this commit: `otp-version: 25`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/release.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:20 at this commit: `otp-version: 25`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:22 at this commit: `elixir-version: 1.14`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/ci.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:56 at this commit: `elixir-version: 1.14`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/ci.yml",
+      "line": 89,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:89 at this commit: `elixir-version: 1.14`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

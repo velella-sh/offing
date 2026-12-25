@@ -190,7 +190,21 @@ Besides the action reference itself, the GitHub Actions detector reads one runti
 - A literal version names a release line: `6.0.x`, `6.0`, `6.0.100`, and the SDK band `6.0.4xx` are all .NET 6.
 - A multi-line value (`dotnet-version: |`) is judged per entry, and each finding points at that entry's line.
 - An expression such as `${{ matrix.dotnet }}`, a floating major (`6.x`, `6`), a pre-release (`7.0.100-preview.1`), or any other form is unclassified with its file and line, never guessed.
-- The `global-json-file` input, `dotnet-quality`, and the other `setup-*` actions (`setup-node`, `setup-python`, and so on) are not read. Each needs its own mapping to a lifecycle rule set; they are follow-up work, not part of this decision.
+- The `global-json-file` input and `dotnet-quality` are not read.
+
+The detector also reads `node-version` (`actions/setup-node`) and `python-version` (`actions/setup-python`), and these inputs, each judged with the runtime rules of its ecosystem ([#1679](https://github.com/velella-sh/offing/issues/1679)):
+
+| Action | Input |
+|---|---|
+| `actions/setup-go` | `go-version` |
+| `actions/setup-java` | `java-version` (also one version per line) |
+| `ruby/setup-ruby` | `ruby-version` |
+| `shivammathur/setup-php` | `php-version` |
+| `erlef/setup-beam` | `elixir-version`, `otp-version` |
+| `oven-sh/setup-bun` | `bun-version` |
+| `denoland/setup-deno` | `deno-version` |
+
+A literal matrix list is followed. An expression, an alias such as `stable` or `latest`, or a floating line that spans supported and unsupported versions is unclassified. Version-file inputs (`go-version-file` and the like) and `ruby-version: .ruby-version` are not followed; the ecosystem detectors read those files. `offing fix` does not rewrite these inputs.
 
 ### Bun lockfile resolution and diagnostics
 

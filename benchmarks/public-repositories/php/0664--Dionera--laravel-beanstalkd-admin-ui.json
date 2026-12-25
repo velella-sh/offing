@@ -51,6 +51,33 @@
         "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
         "note": "At 664780b99bb69922bb3d55edaf1b6ae2b1e59763, composer.lock:507 matches Ebb 0.2.10 rule php.framework.laravel.laravel.framework.8.support (laravel/framework 8 upstream security support ended)."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [7.4, 8.0, 8.1]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [7.4, 8.0, 8.1]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/run-tests.yml:11 at this commit: `php: [7.4, 8.0, 8.1]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

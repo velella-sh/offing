@@ -26,15 +26,15 @@
       "repositories": 61
     },
     "deno": {
-      "findings": 75,
-      "repositories": 71
+      "findings": 92,
+      "repositories": 72
     },
     "dotnet": {
       "findings": 1134,
       "repositories": 79
     },
     "elixir": {
-      "findings": 90,
+      "findings": 114,
       "repositories": 37
     },
     "github-actions": {
@@ -42,11 +42,11 @@
       "repositories": 651
     },
     "go": {
-      "findings": 195,
+      "findings": 226,
       "repositories": 77
     },
     "java": {
-      "findings": 80,
+      "findings": 87,
       "repositories": 26
     },
     "kubernetes": {
@@ -62,16 +62,16 @@
       "repositories": 187
     },
     "php": {
-      "findings": 238,
-      "repositories": 50
+      "findings": 440,
+      "repositories": 69
     },
     "python": {
       "findings": 1381,
       "repositories": 250
     },
     "ruby": {
-      "findings": 506,
-      "repositories": 81
+      "findings": 543,
+      "repositories": 84
     },
     "rust": {
       "findings": 159,

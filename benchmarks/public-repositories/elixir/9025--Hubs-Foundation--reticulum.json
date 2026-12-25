@@ -123,6 +123,15 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At 10364b17b50a6801ebceaf760188182e753860ec, .github/workflows/lint-and-test.yml:20 reads `image: postgres:10`; this is inside the release line container.postgres.eol-13-and-older covers (deadline 2025-11-13). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/lint-and-test.yml:40 at this commit: `otp-version: '25.3.2.20'`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

@@ -1,0 +1,1 @@
+- Report end-of-life runtimes pinned in `setup-go`, `setup-java`, `setup-ruby`, `setup-php`, `setup-beam`, `setup-bun` and `setup-deno` workflow steps. (#1679)

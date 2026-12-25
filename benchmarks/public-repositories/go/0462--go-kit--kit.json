@@ -50,6 +50,15 @@
         "url": "https://zookeeper.apache.org/news/",
         "note": "At 78fbbceece7bbcf073bee814a7772f4397ea756c, .github/workflows/ci.yml:35 reads `image: zookeeper:3.5`; this is inside the release line container.zookeeper.eol-3.7-and-older covers (deadline 2024-02-02). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.20-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:15 at this commit: `go: [\"1.17\", \"1.18\", \"1.19\"]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

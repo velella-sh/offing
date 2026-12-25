@@ -12,6 +12,33 @@
         "kind": "maintainer-review",
         "note": "Read demo/.ruby-version:1 at this commit: `ruby-3.2.7`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/ruby.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ruby.yml:19 at this commit: `ruby-version: 3.2`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/ruby.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ruby.yml:35 at this commit: `ruby-version: [ '4.0', '3.4', '3.3', '3.2', 'ruby-head' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/ruby.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ruby.yml:35 at this commit: `ruby-version: [ '4.0', '3.4', '3.3', '3.2', 'ruby-head' ]`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }

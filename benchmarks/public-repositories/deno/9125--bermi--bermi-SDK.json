@@ -62,6 +62,15 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.10.0 at .tool-versions line 2."
       }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": ".github/workflows/deno.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/deno.yml:13 at this commit: `deno-version: v1.x`; the setup action installs this version, which is in the rule's affected range."
+      }
     }
   ]
 }
