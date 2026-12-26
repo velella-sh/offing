@@ -91,7 +91,7 @@ Every workflow input is optional. The wrapper preserves the defaults shown below
 | `fail-on-severity` | empty | Starting in 0.1.3, uses the repository's `failOn`, then `none`. Set `high` explicitly to retain the previous default. |
 | `fail-on-eol` | `false` | Fail on known deadlines on or before the current UTC date. |
 | `fail-within` | empty | Fail on known future deadlines within this many whole days (0–3650, inclusive). |
-| `mode` | `scan` | `scan` or `diff` (diff fetches full history for the base and head SHAs). |
+| `mode` | empty | `scan` or `diff`; empty runs `diff` on pull requests and `scan` otherwise (diff mode checks out full history here). |
 | `annotations` | empty | `changed`, `all`, or `none`; empty keeps the Action default. |
 | `report-name` | `offing-report` | Artifact name when `upload-report` is true. |
 | `upload-report` | `true` | Upload the JSON report as an Actions artifact. |
@@ -383,6 +383,14 @@ The marker is a hidden HTML comment, so the issue body stays readable and a re-r
 The Action looks for its issue among the 1,000 most recently updated issues. On a repository with more issue activity than that while the tracking issue is closed, it can fall outside the window and a second issue is created; delete one and the next run updates the other. GitHub caps issue bodies at 65,536 characters, so the findings table is shortened when needed while the hidden snapshot keeps tracking every finding; if even the shortened body would exceed the cap, the Action logs a warning and leaves the issue unchanged.
 
 ## Pull request diff mode
+
+### Default mode
+
+Starting in Offing 0.1.6, leaving `mode` empty runs `diff` on pull request events and `scan` on every other event. Earlier releases default to `scan`. Setting `sbom`, `image`, `paths`, `baseline` or `release-gate-days` keeps `scan`.
+
+To migrate: nothing is needed to get the new behavior. A severity or date gate now judges only what the pull request adds; set `mode: scan` if it must keep failing on findings already in the repository.
+
+A default `actions/checkout` is shallow, so diff mode fetches the base and head commits from `origin` itself. If that fails (for example with `persist-credentials: false` on a private repository), the default mode scans the checkout with a warning, and `mode: diff` fails; `fetch-depth: 0` avoids both.
 
 `finding-count` and the severity gate cover every finding in the checkout. On a busy repository that backlog grows, so reviewers cannot see which findings a pull request actually introduced. `mode: diff` fixes that: the Action scans the pull request base and head refs with the same engine as `offing diff`, and the gate, annotations, badge, comment, and summary count only what the pull request introduced. Findings the pull request fixes are listed in a "Fixed by this pull request" table in the summary and the pull request comment.
 

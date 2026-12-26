@@ -35,7 +35,7 @@ import { actionArtifacts, parseFleetPolicyInput, parseLifecycleGateInputs } from
 import type { ImageInput } from "./image-scan/input.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
-import { preparePullRequestCountdown } from "./github-action/pr-context.js";
+import { preparePullRequestCountdown, resolveDiffMode } from "./github-action/pr-context.js";
 import type { PullRequestCountdown } from "./github-action/pr-countdown.js";
 import { trackingIssueEventAllowed, upsertTrackingIssue } from "./action-tracking-issue.js";
 import { upsertFixSuggestionsReview, upsertPullRequestComment } from "./pr-comment.js";
@@ -140,19 +140,6 @@ interface PullRequestEvent {
 
 async function readEvent(eventPath?: string): Promise<PullRequestEvent> {
   return eventPath ? (JSON.parse(await readFile(eventPath, "utf8")) as PullRequestEvent) : {};
-}
-
-/** Reads the event payload's pull request base and head. Falls back to a scan when they are absent. */
-function resolveDiffMode(event: PullRequestEvent): { mode?: "diff"; diffRange?: string } | undefined {
-  const base = event.pull_request?.base?.sha;
-  const head = event.pull_request?.head?.sha;
-  if (!base || !head) {
-    console.log(
-      "::notice title=Offing diff mode skipped::mode: diff needs a pull_request event with base and head SHAs; scanning the checkout instead.",
-    );
-    return undefined;
-  }
-  return { mode: "diff", diffRange: `${base}..${head}` };
 }
 
 /** A pull request from a fork runs with a read-only token, so no review can be written. */
@@ -456,9 +443,12 @@ function isAnnotationMode(value: string): value is AnnotationMode {
 const plural = (count: number): string => (count === 1 ? "" : "s");
 
 /** A `/offing` comment is answered instead of scanned. True when that was this run. */
-/** The mode and annotation inputs, checked before anything runs. */
+/** Inputs only a scan honors: setting one keeps the default mode on scan. */
+const SCAN_ONLY_INPUTS = ["INPUT_SBOM", "INPUT_IMAGE", "INPUT_PATHS", "INPUT_BASELINE", "INPUT_RELEASE-GATE-DAYS"];
+
+/** The mode and annotation inputs, checked before anything runs. An empty mode means diff where it can apply. */
 function readModeInputs(env: Env): { inputMode: "scan" | "diff"; inputAnnotations: AnnotationMode | undefined } {
-  const inputMode = env.INPUT_MODE || "scan";
+  const inputMode = env.INPUT_MODE || (SCAN_ONLY_INPUTS.some((name) => env[name]?.trim()) ? "scan" : "diff");
   if (inputMode !== "scan" && inputMode !== "diff")
     throw new OffingError("invalid-argument", `Invalid mode: ${inputMode}. Use "scan" or "diff".`);
   const inputAnnotations = env.INPUT_ANNOTATIONS || undefined;
@@ -674,7 +664,8 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   }
   const artifacts = actionArtifacts(env, inputMode, pathPatterns);
   const event = await readEvent(env.GITHUB_EVENT_PATH);
-  const diff = inputMode === "diff" ? resolveDiffMode(event) : undefined;
+  const diff =
+    inputMode === "diff" ? resolveDiffMode(event.pull_request, resolve(workspace, root), !env.INPUT_MODE) : undefined;
   const suggestFixes = env["INPUT_SUGGEST-FIXES"] === "true";
   const fork = isForkPullRequest(event);
   noticeIgnoredInputs({

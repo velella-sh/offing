@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { after, test } from "node:test";
 
 import { parse as parseYaml } from "yaml";
@@ -1660,12 +1661,12 @@ test("an invalid mode fails the run before any scan", async () => {
   assert.match(run.stdout, /Invalid mode: fast/);
 });
 
-test("action.yml declares mode with a scan default and passes it to the scan step", async () => {
+test("action.yml leaves mode empty by default and passes it to the scan step", async () => {
   const action = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
     inputs: Record<string, { default?: string }>;
     runs: { steps: Array<{ env?: Record<string, string> }> };
   };
-  assert.equal(action.inputs.mode?.default, "scan");
+  assert.equal(action.inputs.mode?.default, "");
   assert.equal(action.runs.steps[0]?.env?.INPUT_MODE, "${{ inputs.mode }}");
 });
 
@@ -1688,4 +1689,33 @@ test("acc-sbom-scan: Action sbom input reports component findings and uses its s
   const conflict = await runActionFixture(root, { INPUT_SBOM: "consumer.sbom.json", INPUT_PATHS: "." });
   assert.equal(conflict.code, 2);
   assert.match(conflict.stdout, /cannot be combined with paths/);
+});
+
+test("default mode reports only what a pull request adds on a shallow checkout", async () => {
+  const { root: origin, head: base } = await gitRepositoryWithFinding();
+  await writeFile(join(origin, "notes.md"), "unrelated\n");
+  git(origin, ["add", "."]);
+  git(origin, ["commit", "-q", "-m", "docs"]);
+  const head = git(origin, ["rev-parse", "HEAD"]).trim();
+  git(origin, ["config", "uploadpack.allowAnySHA1InWant", "true"]);
+  const root = await mkdtemp(join(tmpdir(), "offing-shallow-"));
+  git(origin, ["clone", "-q", "--depth=1", pathToFileURL(origin).href, root]);
+  const eventPath = join(root, "event.json");
+  await writeFile(eventPath, JSON.stringify({ pull_request: { base: { sha: base }, head: { sha: head } } }));
+
+  const run = await runActionFixture(root, { GITHUB_EVENT_PATH: eventPath });
+  assert.equal(run.code, 0);
+  assert.match(run.summary, /introduced by this pull request/);
+
+  // A scan-only input keeps the whole-checkout scan, and so does a commit that cannot be fetched.
+  const baseline = await runActionFixture(root, {
+    GITHUB_EVENT_PATH: eventPath,
+    INPUT_BASELINE: "missing-baseline.json",
+  });
+  assert.doesNotMatch(baseline.stdout, /diff mode/);
+  await writeFile(eventPath, JSON.stringify({ pull_request: { base: { sha: "0".repeat(40) }, head: { sha: head } } }));
+  const unfetchable = await runActionFixture(root, { GITHUB_EVENT_PATH: eventPath });
+  assert.equal(unfetchable.code, 0);
+  assert.match(unfetchable.stdout, /::warning title=Offing diff mode skipped::/);
+  await rm(root, { recursive: true, force: true });
 });

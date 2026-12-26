@@ -81,11 +81,12 @@ inputs:
     default: ""
   mode:
     description: >-
-      scan (default) scans the checked-out tree. diff compares the pull request base and head from the
-      event payload, fails only on findings the pull request introduces, and lists the fixed ones in the
-      summary. Outside pull request events, or when the event lacks those SHAs, it falls back to scan.
+      Empty (default) runs diff on pull request events and scan otherwise; setting sbom, image, paths,
+      baseline or release-gate-days keeps scan. diff compares the pull request base and head, reports and
+      judges only the findings the pull request introduces, and lists the fixed ones in the summary.
+      scan scans the whole checked-out tree.
     required: false
-    default: scan
+    default: ""
   annotations:
     description: >-
       Which findings become workflow annotations: changed annotates only findings on lines the pull request

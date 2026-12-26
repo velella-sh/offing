@@ -55,8 +55,9 @@ export async function preparePullRequestCountdown(
   const scanRoot = await realpath(root);
   const repo = git(scanRoot, ["rev-parse", "--show-toplevel"]).toString().trimEnd();
   const { before, after } = checkoutRefs(repo, base, head, outcome.diff !== undefined);
-  const timelineFindings = outcome.diff ? await scanRefWithBuiltIns(repo, after) : findings;
   const prefix = relative(repo, scanRoot).replaceAll("\\", "/");
+  // Scoped to `path` like the diff itself, so finding paths match the changed lines below.
+  const timelineFindings = outcome.diff ? await scanReceiptTree(repo, after, prefix) : findings;
   const changed = changedLines(repo, `${before}..${after}`);
   const scoped = prefix
     ? new Map(
@@ -82,4 +83,55 @@ export async function preparePullRequestCountdown(
     );
     return { countdown };
   }
+}
+
+/** Fetches the commits a shallow checkout lacks from origin. False when one still cannot be read. */
+function fetchMissingCommits(root: string, commits: readonly string[]): boolean {
+  const present = (commit: string) => {
+    try {
+      git(root, ["rev-parse", "--verify", "--quiet", "--end-of-options", `${commit}^{commit}`]);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const missing = commits.filter((commit) => !present(commit));
+  if (missing.length === 0) return true;
+  // Only full object ids reach `git fetch`, so an event payload cannot smuggle in an option or a refspec.
+  if (!missing.every((commit) => /^[0-9a-f]{40,64}$/u.test(commit))) return false;
+  try {
+    const shallow = git(root, ["rev-parse", "--is-shallow-repository"]).toString().trim() === "true";
+    const depth = shallow ? ["--depth=1"] : [];
+    git(root, ["fetch", "--no-tags", "--no-recurse-submodules", ...depth, "origin", ...missing]);
+  } catch {
+    return false;
+  }
+  return missing.every(present);
+}
+
+/**
+ * Reads the event payload's pull request base and head, fetching them into a shallow checkout. Falls back to a
+ * scan when the event has none, or when the default mode cannot get the commits.
+ */
+export function resolveDiffMode(
+  pr: { base?: { sha?: string }; head?: { sha?: string } } | undefined,
+  root: string,
+  byDefault: boolean,
+): { mode: "diff"; diffRange: string } | undefined {
+  const base = pr?.base?.sha;
+  const head = pr?.head?.sha;
+  if (!base || !head) {
+    if (!byDefault)
+      console.log(
+        "::notice title=Offing diff mode skipped::mode: diff needs a pull_request event with base and head SHAs; scanning the checkout instead.",
+      );
+    return undefined;
+  }
+  if (!fetchMissingCommits(root, [base, head]) && byDefault) {
+    console.log(
+      "::warning title=Offing diff mode skipped::The pull request base and head commits could not be fetched, so this run scans the whole checkout. Check out with fetch-depth: 0.",
+    );
+    return undefined;
+  }
+  return { mode: "diff", diffRange: `${base}..${head}` };
 }
