@@ -43,6 +43,16 @@
         "url": "https://alpinelinux.org/releases/",
         "note": "Reviewed at this commit: line 24 of Dockerfile reads `FROM alpine:3.17 AS app`. Alpine Linux image release lines 3.20 and older are end-of-life. Alpine Linux releases (https://alpinelinux.org/releases/)."
       }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": "Dockerfile",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/elixir-lang/elixir/security/policy",
+        "note": "Reviewed at this commit: line 1 of Dockerfile reads `FROM elixir:1.14.3-alpine AS build`. Elixir 1.14 is outside the five most recent supported minor branches in the Elixir security policy (https://github.com/elixir-lang/elixir/security/policy); the container detector judges this official image with the bundled Elixir 1.14 rule."
+      }
     }
   ]
 }

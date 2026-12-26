@@ -32,6 +32,16 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/deno.yml:31 at this commit: `deno-version: v1.29.1`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "deno.runtime.eol-1.x",
+      "path": "server/Dockerfile",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/denoland/deno/releases/tag/v2.0.0",
+        "note": "Reviewed at this commit: line 1 of server/Dockerfile reads `FROM denoland/deno:alpine-1.29.1`. Deno 1.x is outside the supported release lines after the Deno 2.0.0 release (https://github.com/denoland/deno/releases/tag/v2.0.0); the container detector judges this official image with the bundled Deno 1.x rule."
+      }
     }
   ]
 }

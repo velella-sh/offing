@@ -108,6 +108,37 @@ test("a .NET image that is already out of support is refused, because its replac
   assert.deepEqual(refusals, ["The rule's replacement does not name a tag for this image."]);
 });
 
+test("a workflow job image judged by a runtime rule is refused instead of skipped", async () => {
+  const root = await repository({
+    ".github/workflows/ci.yml": [
+      "jobs:",
+      "  elixir:",
+      "    container: elixir:1.14.3-alpine",
+      "    steps:",
+      "      - run: echo ok",
+      "  otp:",
+      "    container: elixir:1.16.3-otp-26.2.5-alpine",
+      "    steps:",
+      "      - run: echo ok",
+      "  dotnet:",
+      "    container: mcr.microsoft.com/dotnet/sdk:8.0",
+      "    steps:",
+      "      - run: echo ok",
+      "",
+    ].join("\n"),
+  });
+  const refusals: string[] = [];
+  const patches = await dockerfileBaseImageFixer.plan(await scanRepository(root, detectors), (_, reason) =>
+    refusals.push(reason),
+  );
+  assert.deepEqual(patches, []);
+  assert.deepEqual(refusals, [
+    "The rule's replacement does not name a tag for this image.",
+    "The rule's replacement does not name a tag for this image.",
+    "The rule's replacement does not name a tag for this image.",
+  ]);
+});
+
 test("a replacement that names more than one tag is refused", async () => {
   const root = await repository({ Dockerfile: "FROM node:20\n" });
   const scan = await scanRepository(root, detectors);

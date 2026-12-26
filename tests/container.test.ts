@@ -147,6 +147,46 @@ test("Ruby 3.3 is reported as scheduled end-of-life while later release lines ar
   assert.deepEqual(analysis.unclassified, []);
 });
 
+test("Elixir, Deno and Bun official images are judged with their runtime rules", async () => {
+  const root = await repository({
+    Dockerfile: [
+      "FROM elixir:1.14.3-alpine",
+      "FROM elixir:1.15.8-otp-26",
+      "FROM denoland/deno:1.46.3",
+      "FROM denoland/deno:alpine-1.46.3",
+      "FROM oven/bun:1.0.36",
+      "FROM oven/bun:1.0.36-distroless",
+      "FROM elixir:1.16.3-otp-26.2.5-alpine",
+      "FROM elixir:1.16.3-otp-27-alpine",
+      "FROM denoland/deno:2.0.0",
+      "FROM denoland/deno:alpine-2.0.0",
+      "FROM oven/bun:1.4.5",
+      "FROM oven/bun:1.4.5-distroless",
+      "FROM elixir:1.16.3-otp-26.2.5.1-alpine",
+      "FROM elixir:otp-26-alpine",
+      "FROM elixir:otp-28",
+      "",
+    ].join("\n"),
+  });
+  const analysis = await containerDetector.analyze({ root });
+  assert.deepEqual(
+    analysis.findings.map((finding) => [finding.ruleId, finding.location.line]),
+    [
+      ["elixir.runtime.eol-1.14", 1],
+      ["elixir.runtime.eol-1.15", 2],
+      ["elixir.erlang.eol-26", 2],
+      ["deno.runtime.eol-1.x", 3],
+      ["deno.runtime.eol-1.x", 4],
+      ["deno.bun.runtime.eol-1.0", 5],
+      ["deno.bun.runtime.eol-1.0", 6],
+      ["elixir.erlang.eol-26", 7],
+      ["elixir.erlang.eol-26", 13],
+      ["elixir.erlang.eol-26", 14],
+    ],
+  );
+  assert.deepEqual(analysis.unclassified, []);
+});
+
 test("dynamic, untagged, and floating references are reported as unclassified, never guessed", async () => {
   const analysis = await containerDetector.analyze({ root: resolve(fixtures, "negative") });
   assert.deepEqual(
@@ -180,6 +220,39 @@ test("a floating tag that spans supported and unsupported versions is unclassifi
       [1, "mysql:8"],
       [4, "python:3"],
       [5, "node:20-custom-build"],
+    ],
+  );
+});
+
+test("floating Elixir and Deno major tags are unclassified, and the written tag is named", async () => {
+  const root = await repository({
+    Dockerfile: [
+      "FROM elixir:1",
+      "FROM elixir:1-alpine",
+      "FROM denoland/deno:2",
+      "FROM denoland/deno:alpine-2",
+      "FROM denoland/deno:alpine-latest",
+      "",
+    ].join("\n"),
+  });
+  const analysis = await containerDetector.analyze({ root });
+  assert.deepEqual(analysis.findings, []);
+  assert.deepEqual(
+    analysis.unclassified?.map(({ location, reference, reason }) => [location.line, reference, reason]),
+    [
+      [1, "elixir:1", 'the tag "1" is a floating release line that spans supported and unsupported versions'],
+      [
+        2,
+        "elixir:1-alpine",
+        'the tag "1-alpine" is a floating release line that spans supported and unsupported versions',
+      ],
+      [3, "denoland/deno:2", 'the tag "2" is a floating release line that spans supported and unsupported versions'],
+      [
+        4,
+        "denoland/deno:alpine-2",
+        'the tag "alpine-2" is a floating release line that spans supported and unsupported versions',
+      ],
+      [5, "denoland/deno:alpine-latest", 'the tag "alpine-latest" does not name a release line'],
     ],
   );
 });

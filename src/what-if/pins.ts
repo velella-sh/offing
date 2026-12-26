@@ -1,5 +1,5 @@
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { imageLifecycle, type ImageRules } from "../detectors/container/image-lifecycle.js";
+import { imageLifecycle, lifecycleMatches, type ImageRules } from "../detectors/container/image-lifecycle.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { Finding } from "../domain.js";
 import type { ImageLineage, LineageLink } from "../lineage/index.js";
@@ -98,5 +98,5 @@ export function replacesFinding(
 
 export function projectedImageRule(pin: ProjectedPin, rules: ImageRules): RegistryV2Rule | undefined {
   const image = pin.field === "FROM" && pin.replacement ? parseImageReference(pin.replacement) : undefined;
-  return image ? imageLifecycle(image, rules).rule : undefined;
+  return image ? lifecycleMatches(imageLifecycle(image, rules))[0]?.rule : undefined;
 }

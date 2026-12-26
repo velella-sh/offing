@@ -27,7 +27,7 @@ Rules in `registry/deno.json` use versioned, authoritative release sources:
 ## Limits
 
 - **Exact pins only**: Version ranges (e.g. `^1.0.0`, `>=1.0.0`), wildcard/floating versions (`1.x`, `1.0.*`), two-component pins (`bun 1.0`), environment variables (`$DENO_VERSION`), `system`, and `latest` produce no finding. A `.tool-versions` line with one unsupported token produces no finding for that line.
-- **Files it does not read**: `.deno-version`, a `package.json` `packageManager` field or `engines` block, `requiredBunVersion` in `bunfig.toml`, a package `"version"` that is not one of the runtime keys above, Docker images (`FROM denoland/deno:…`, `FROM oven/bun:…`), and CI pins (`deno-version:` or `bun-version:` under `denoland/setup-deno` or `oven-sh/setup-bun`). Several corpus repositories contain those lines beside a judged `.tool-versions` pin; the image and workflow lines stay unjudged.
+- **Files it does not read**: `.deno-version`, a `package.json` `packageManager` field or `engines` block, `requiredBunVersion` in `bunfig.toml`, and a package `"version"` that is not one of the runtime keys above. Docker images (`FROM denoland/deno:…`, `FROM oven/bun:…`, including leading variants such as `alpine-1.46.3` and `-distroless` suffixes) are judged by the [`container` detector](container.md#what-it-matches) with these rules, and CI pins (`deno-version:` or `bun-version:` under `denoland/setup-deno` or `oven-sh/setup-bun`) by the GitHub Actions detector. Several corpus repositories contain those lines beside a judged `.tool-versions` pin.
 - **Offline & Pure**: The detector reads repository files and bundled rules only. It never executes repository code, invokes external commands, or accesses the network.
 
 ## Validation

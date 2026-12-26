@@ -39,7 +39,7 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   android: ["android"],
   "ci-images": ["ci-images"],
   cle: [],
-  container: ["container"],
+  container: ["container", "dotnet", "elixir", "deno"],
   cpp: ["cpp"],
   dart: ["dart"],
   database: ["database"],
@@ -48,7 +48,7 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   elixir: ["elixir"],
   "github-actions": ["node-actions"],
   "github-actions-dotnet": ["node-actions", "dotnet"],
-  "github-actions-images": ["node-actions"],
+  "github-actions-images": ["node-actions", "container", "elixir", "deno", "dotnet"],
   "github-actions-node": ["node-actions", "node"],
   "github-actions-reference": ["node-actions"],
   "github-actions-runtime": ["node-actions", "python"],
@@ -82,10 +82,10 @@ export const REGISTRY_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   "cpp.json": ["cpp"],
   "dart.json": ["dart"],
   "database.json": ["database"],
-  "deno.json": ["deno", "node"],
+  "deno.json": ["deno", "node", "node-actions", "container"],
   "distro.json": ["container"],
   "dotnet.json": ["dotnet", "node-actions", "container"],
-  "elixir.json": ["elixir"],
+  "elixir.json": ["elixir", "node-actions", "container"],
   "github-actions-shas.json": ["node-actions"],
   "github-actions.json": ["node-actions"],
   "go.json": ["go"],
@@ -151,12 +151,12 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
   [
     {
       pattern: /^src\/lineage\/(?:index|inputs|render)\.ts$/,
-      ecosystems: ["container"],
+      ecosystems: ["container", "dotnet", "elixir", "deno"],
       reason: "container image lineage",
     },
     {
       pattern: /^src\/forecast-version\.ts$/,
-      ecosystems: ["container", "node-actions", "python"],
+      ecosystems: ["container", "dotnet", "elixir", "deno", "node-actions", "python"],
       reason: "matched release lines for forecast",
     },
     {
@@ -213,7 +213,11 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       ecosystems: ["android", "cpp", "dart", "database", "deno", "java", "shell", "swift", "terraform"],
       reason: "package URLs",
     },
-    { pattern: /^src\/vers\.ts$/, ecosystems: ["container", "kubernetes", "node-actions"], reason: "version ranges" },
+    {
+      pattern: /^src\/vers\.ts$/,
+      ecosystems: ["container", "dotnet", "elixir", "deno", "kubernetes", "node-actions"],
+      reason: "version ranges",
+    },
     {
       pattern: /^src\/vers\//,
       ecosystems: [
@@ -250,6 +254,7 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
         "ci-images",
         "container",
         "cpp",
+        "deno",
         "dotnet",
         "elixir",
         "go",

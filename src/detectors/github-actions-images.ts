@@ -3,7 +3,7 @@ import type { YAMLMap } from "yaml";
 
 import { ruleFinding } from "../rule-finding.js";
 import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
-import { imageLifecycle, rulesFor } from "./container/image-lifecycle.js";
+import { imageLifecycle, lifecycleMatches, rulesFor } from "./container/image-lifecycle.js";
 import type { ImageRules } from "./container/image-lifecycle.js";
 import { parseImageReference } from "./container/parse-image.js";
 
@@ -46,10 +46,17 @@ export function judgeJobImages(
   for (const { value, line } of declaredImages(contents)) {
     const image = parseImageReference(value);
     if (!image) continue;
-    const { rule, reason } = imageLifecycle(image, rules);
-    if (rule) findings.push(ruleFinding(rule, path, line, `${path} uses ${value}. ${rule.summary}`));
-    else if (reason && rulesFor(image, rules)) {
-      unclassified.push({ component: image.repository, reference: value, reason, location: { path, line } });
+    const lifecycle = imageLifecycle(image, rules);
+    for (const { rule } of lifecycleMatches(lifecycle)) {
+      findings.push(ruleFinding(rule, path, line, `${path} uses ${value}. ${rule.summary}`));
+    }
+    if (lifecycle.reason && rulesFor(image, rules)) {
+      unclassified.push({
+        component: image.repository,
+        reference: value,
+        reason: lifecycle.reason,
+        location: { path, line },
+      });
     }
   }
 }

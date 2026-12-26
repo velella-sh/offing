@@ -29,7 +29,7 @@ Each finding carries its rule's source, replacement, migration steps, and verifi
 ## What it intentionally does not judge
 
 - `elixir:` ranges in `mix.exs`, as described above: `~> 1.14` is not a pin. A public code search on 2026-11-07 for `filename:mix.exs "elixir:" "1.14"` and `"1.15"` returned ranges, not exact pins.
-- Docker and CI pins. `FROM elixir:1.14.3-alpine`, `FROM hexpm/elixir:…`, `ARG ELIXIR="1.15.4"`, an `erlef/setup-beam` matrix `elixir:` value, and a `.travis.yml` `elixir:` key are not read. Several corpus repositories contain those lines beside a judged `.tool-versions` pin; the image and workflow lines stay unjudged.
+- Docker and CI pins. `FROM elixir:1.14.3-alpine` is judged by the [`container` detector](container.md#what-it-matches) with these rules, including an `-otp-<version>` tag suffix against the Erlang/OTP rules, and `erlef/setup-beam` inputs by the GitHub Actions detector. `FROM hexpm/elixir:…`, `ARG ELIXIR="1.15.4"`, and a `.travis.yml` `elixir:` key are not read by this detector. Several corpus repositories contain those lines beside a judged `.tool-versions` pin.
 - Erlang/OTP builds with four numeric components (`25.3.2.5`) and Elixir release candidates (`1.17.0-rc.1-otp-27`). The pin must be an exact `major.minor` or `major.minor.patch`, optionally with one `-otp-N` suffix.
 - `system`, `latest`, empty values, and interpolated strings.
 - Git, path, and in_umbrella Mix dependencies.

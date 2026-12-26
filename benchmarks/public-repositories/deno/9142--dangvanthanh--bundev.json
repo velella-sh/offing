@@ -23,6 +23,16 @@
         "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
         "note": "Reviewed at this commit: line 2 of .tool-versions reads `bun 1.0.29`. Bun 1.0.x is outside the supported release lines after the Bun 1.1.0 release (https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0); the bundled rule covers the 1.0.x line."
       }
+    },
+    {
+      "ruleId": "deno.bun.runtime.eol-1.0",
+      "path": "Dockerfile",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
+        "note": "Reviewed at this commit: line 4 of Dockerfile sets `ARG BUN_VERSION=1.0.28` and line 5 reads `FROM oven/bun:${BUN_VERSION} as base`. Bun 1.0.x is outside the supported release lines after the Bun 1.1.0 release (https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0); the container detector judges this official image with the bundled Bun 1.0.x rule."
+      }
     }
   ]
 }

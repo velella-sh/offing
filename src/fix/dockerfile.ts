@@ -31,6 +31,14 @@ const OS_TAG = /^([a-z]+|\d+(?:\.\d+)?)(-slim)?$/;
 const ALPINE = /^alpine(\d+)\.(\d+)$/;
 /** shortcut: how far ahead a pinned Alpine minor is searched; raise it if Ebb lists releases further apart. */
 const ALPINE_LOOKAHEAD = 20;
+const WORKFLOW_IMAGE_RULE_PREFIXES = [
+  "container.",
+  "dotnet.runtime.",
+  "elixir.runtime.",
+  "elixir.erlang.",
+  "deno.runtime.",
+  "deno.bun.runtime.",
+];
 
 interface ImageEdit {
   /** The reference the finding reported, parsed from its summary. */
@@ -260,7 +268,12 @@ function lineRefusal(line: string | undefined, edit: ImageEdit, pattern: RegExp)
  */
 async function scheduledRuleIds(): Promise<Set<string>> {
   const ids = new Set<string>();
-  for (const file of ["registry/container.json", "registry/dotnet.json"]) {
+  for (const file of [
+    "registry/container.json",
+    "registry/dotnet.json",
+    "registry/elixir.json",
+    "registry/deno.json",
+  ]) {
     for (const rule of validateRegistryV2(await loadDataFile(file)).rules) {
       if (rule.event === "scheduled-end-of-life") ids.add(rule.id);
     }
@@ -278,7 +291,7 @@ export const dockerfileBaseImageFixer = defineCodemod({
   id: "dockerfile",
   rules: [
     { id: "*", detector: "container" },
-    { id: "container.*", detector: "github-actions" },
+    ...WORKFLOW_IMAGE_RULE_PREFIXES.map((prefix) => ({ id: `${prefix}*`, detector: "github-actions" })),
   ],
   async plan(result, refuse) {
     const targets = await dockerfileTargets(result.findings, refuse);
@@ -299,7 +312,11 @@ export const dockerfileBaseImageFixer = defineCodemod({
 function carriesImage({ detector, ruleId, location }: Finding): boolean {
   const name = basename(location.path);
   if (detector === "container") return DOCKERFILE.test(name) || COMPOSE.test(name) || YAML.test(name);
-  return detector === "github-actions" && ruleId.startsWith("container.") && WORKFLOW.test(location.path);
+  return (
+    detector === "github-actions" &&
+    WORKFLOW_IMAGE_RULE_PREFIXES.some((prefix) => ruleId.startsWith(prefix)) &&
+    WORKFLOW.test(location.path)
+  );
 }
 
 /** The files that carry a fixable image finding, each with the tag edit per line; unfixable findings are refused. */
