@@ -50,6 +50,8 @@ async function runAction(root: string, inputs: Record<string, string> = {}): Pro
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
       INPUT_ATTRIBUTION: "false",
+      // CI's own pull request event must not choose the default mode of a fixture run.
+      GITHUB_EVENT_PATH: "",
       ...inputs,
     },
     stdio: ["ignore", "pipe", "pipe"],
