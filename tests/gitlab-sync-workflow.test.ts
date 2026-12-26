@@ -51,6 +51,15 @@ test("the wait step's error names how long it waited", () => {
   assert.match(commands, /minutes=\$\(\(POLL_ATTEMPTS \* POLL_INTERVAL_SECONDS \/ 60\)\)/);
 });
 
+test("the release runs the sync after npm publish, not on the tag push", async () => {
+  const release = parse(await readFile(resolve(".github/workflows/release.yml"), "utf8")) as {
+    jobs: Record<string, { needs?: string[]; uses?: string }>;
+  };
+  assert.deepEqual(release.jobs["gitlab-sync"]?.needs, ["publish-npm"]);
+  assert.equal(release.jobs["gitlab-sync"]?.uses, `./${path}`);
+  assert.doesNotMatch(await readFile(resolve(path), "utf8"), /^ {2}push:/m);
+});
+
 test("the release still mirrors main and pushes the tag alone", () => {
   assert.deepEqual(workflow.concurrency, { group: "gitlab-sync", "cancel-in-progress": false });
   assert.match(commands, /git push --force gitlab "\$\{GITHUB_SHA\}:refs\/heads\/main"/);
