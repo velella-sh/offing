@@ -50,6 +50,8 @@ async function runAction(root: string, inputs: Record<string, string> = {}): Pro
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
       INPUT_ATTRIBUTION: "false",
+      // CI's own pull request event must not choose the default mode of a fixture run.
+      GITHUB_EVENT_PATH: "",
       ...inputs,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -666,6 +668,10 @@ test("pr-comment shares its countdown with a fork summary and uploads the before
   await writeFile(eventPath, JSON.stringify(event("base/repo")));
   const sameRepository = await runAction(root, { ...env, "INPUT_GITHUB-TOKEN": "" });
   assert.equal(sameRepository.summary, fork.summary);
+
+  const scanned = await runAction(root, { ...env, INPUT_MODE: "scan", "INPUT_GITHUB-TOKEN": "" });
+  assert.match(scanned.summary, /\[Receipt\].*\[Evidence\]/);
+  assert.match(scanned.summary, /Dockerfile:1/);
 });
 
 test("runGitHubAction scans an SBOM with the usual gate and rejects mixed scan modes", async () => {

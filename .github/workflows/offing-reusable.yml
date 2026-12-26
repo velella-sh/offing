@@ -58,10 +58,10 @@ on:
         type: string
       mode:
         description: >-
-          scan (default) scans the checked-out tree. diff compares the pull request base and head
-          and fails only on findings the pull request introduces.
+          Empty (default) uses the pinned Action release's default. diff compares the pull request
+          base and head and fails only on findings the pull request introduces.
         required: false
-        default: scan
+        default: ""
         type: string
       annotations:
         description: >-
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # Diff mode archives base and head SHAs from git objects, so fetch their history.
-          fetch-depth: ${{ inputs.mode == 'diff' && '0' || '1' }}
+          fetch-depth: ${{ inputs.mode != 'scan' && '0' || '1' }}
           persist-credentials: false
       - id: offing
         uses: velella-sh/offing@af42440ae91a52e3480de4b47b5cd9a6de2f796e # v0.1.1
