@@ -73,8 +73,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
   {
     check: "Contributors",
     floor: 3,
-    reason:
-      `Baseline ${BASELINE_DATE}: contributors from one organization; no repository change raises this (docs/internal/ADOPTION.md).`,
+    reason: `Baseline ${BASELINE_DATE}: contributors from one organization; no repository change raises this (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Dangerous-Workflow",
@@ -99,8 +98,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
   {
     check: "Maintained",
     floor: 0,
-    reason:
-      `Baseline ${BASELINE_DATE}: repository is younger than the 90-day window; the score lifts automatically (docs/internal/ADOPTION.md).`,
+    reason: `Baseline ${BASELINE_DATE}: repository is younger than the 90-day window; the score lifts automatically (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Packaging",
@@ -127,8 +125,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
   {
     check: "Signed-Releases",
     floor: 2,
-    reason:
-      `Baseline ${BASELINE_DATE}: 1 of the last 4 releases has provenance; release.yml signs now, so this floor rises as signed releases age in (docs/internal/ADOPTION.md).`,
+    reason: `Baseline ${BASELINE_DATE}: 1 of the last 4 releases has provenance; release.yml signs now, so this floor rises as signed releases age in (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Token-Permissions",
