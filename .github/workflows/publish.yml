@@ -3,13 +3,13 @@ name: Publish to npm
 # Smoke test, provenance verification, and MCP Registry stages that follow the npm publish.
 # release.yml calls this on a version tag and on a dry-run dispatch, after its own npm-publish job:
 # the publish itself lives in release.yml because OpenSSF Scorecard only recognises a publish step
-# in a workflow file that has runs of its own (see docs/RELEASING.md). A failed later stage in the
+# in a workflow file that has runs of its own (see docs/internal/RELEASING.md). A failed later stage in the
 # same Release run is safe to re-run: successful jobs are not re-executed, so a completed publish is
 # not repeated.
 #
 # One-time setup on npmjs.com (package -> Settings -> Trusted publisher -> GitHub Actions):
 #   organization or user: arminazimi    repository: offing    workflow filename: release.yml
-# See docs/RELEASING.md.
+# See docs/internal/RELEASING.md.
 on:
   workflow_call:
     inputs:
@@ -68,7 +68,7 @@ jobs:
 
   # The release fails if the npm attestation is missing or does not match the published tarball.
   # npm generates it during trusted publishing on a GitHub-hosted runner, so the builder identity
-  # is that runner rather than a SLSA generator job (Build L2; see docs/RELEASING.md).
+  # is that runner rather than a SLSA generator job (Build L2; see docs/internal/RELEASING.md).
   verify-provenance:
     needs: smoke
     if: ${{ !inputs.dry_run }}

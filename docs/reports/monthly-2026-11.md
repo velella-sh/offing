@@ -161,11 +161,11 @@ The change compares the newest snapshot of this month with the newest snapshot o
 
 No Search Console landing pages were entered for 2026-11.
 
-Methodology and sources: [docs/ADOPTION.md](docs/ADOPTION.md)
+Methodology and sources: [docs/internal/ADOPTION.md](docs/internal/ADOPTION.md)
 
 ## Reference quality
 
-Each row is a target from [docs/QUALITY.md](docs/QUALITY.md). The change compares the newest snapshot of this month with the newest snapshot of the previous month; a dash means one side is unavailable, which is never treated as zero. Lower debt and higher coverage or Scorecard are improvements.
+Each row is a target from [docs/internal/QUALITY.md](docs/internal/QUALITY.md). The change compares the newest snapshot of this month with the newest snapshot of the previous month; a dash means one side is unavailable, which is never treated as zero. Lower debt and higher coverage or Scorecard are improvements.
 
 *Snapshot: 2026-11-03*
 
@@ -181,7 +181,7 @@ Each row is a target from [docs/QUALITY.md](docs/QUALITY.md). The change compare
 | Security | no high/critical; Scorecard ≥6 | 5 allowlisted advisories; Scorecard 3.1 | — |
 | Remaining debt | allowlist ceilings equal measured values; expire by 2027-01-26 | 187 over complexity; 573 non-null | — |
 
-Methodology and targets: [docs/QUALITY.md](docs/QUALITY.md) · Snapshot: [`metrics/quality/2026-11-03.json`](metrics/quality/2026-11-03.json)
+Methodology and targets: [docs/internal/QUALITY.md](docs/internal/QUALITY.md) · Snapshot: [`metrics/quality/2026-11-03.json`](metrics/quality/2026-11-03.json)
 
 ## Review responsiveness
 

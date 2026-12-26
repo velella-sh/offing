@@ -74,4 +74,3 @@ Three commands cover most agent use: `npx @velella/ebb check pkg:npm/left-pad@1.
 - [Claude plugin](https://velella.sh/offing/CLAUDE_PLUGIN/): install Offing, its Skill, and the dependency guard in Claude Code.
 - [Codex plugin](https://velella.sh/offing/CODEX_PLUGIN/): install Offing and the dependency guard in Codex.
 - [Changelog](https://velella.sh/offing/CHANGELOG/): every Offing release, with a stable link per version.
-- [Releasing](https://velella.sh/offing/RELEASING/): how maintainers publish packages and signed data.

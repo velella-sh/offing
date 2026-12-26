@@ -13,7 +13,7 @@ an allowlist that is now empty.
 This page describes **this repository**. It says nothing about the quality of repositories Offing scans,
 and it adds no network access to any scan.
 
-The criteria are recorded in [decision 0023](decisions/0023-measurable-quality-criteria.md), which is
+The criteria are recorded in [decision 0023](../decisions/0023-measurable-quality-criteria.md), which is
 **accepted**.
 
 Measurement snapshot: **2026-11-08**, Node.js 22 or newer, TypeScript 5.9. Numbers are a snapshot; the command
@@ -25,13 +25,13 @@ beside each one is what to re-run.
    or in a named CI job that a pull request cannot merge without. "Measured but not enforced" is not allowed.
 2. **Zero new debt.** A change may not add a file, function, or count that is worse than its target. There is
    no soft threshold for new code: it fails.
-3. **There is no debt.** The allowlist, [`benchmarks/quality-allowlist.json`](../benchmarks/quality-allowlist.json),
+3. **There is no debt.** The allowlist, [`benchmarks/quality-allowlist.json`](../../benchmarks/quality-allowlist.json),
    is empty in every section, and `npm run check:quality` fails on any entry. A change that cannot meet a target
    gets fixed code, never an allowlist entry, a higher ceiling, or a later date.
 4. **Each criterion names its check.** Where a rule cannot be checked mechanically, this page says so and it stays
    a review rule.
 
-Agents read this page before changing anything it covers. [AGENTS.md](../AGENTS.md#quality-bar) carries the short
+Agents read this page before changing anything it covers. [AGENTS.md](../../AGENTS.md#quality-bar) carries the short
 version for every change.
 
 ## Targets at a glance
@@ -44,7 +44,7 @@ Before is `origin/main` measured by the same checker; after is this pull request
 | 2 | Function size | No function over 50 lines without an entry | `npm run check:quality` | 35 functions over 50 (all allowlisted); max 122 | 0 over 50; max 50 | Enforced |
 | 3 | Complexity | Cyclomatic complexity ≤15 per function; no function over 15 without an entry | `npm run check:quality` | 0 functions over 15; max 15 | same; no allowlist entries | Enforced |
 | 4 | Type safety | Zero explicit `any` and zero `@ts-ignore` / `@ts-expect-error`; `as unknown as` and non-null assertions may not grow; `noImplicitOverride`, `noUnusedLocals`, `noUnusedParameters` on | `npm run check:quality`, `npm run build` | 0 `any`, 0 `@ts-ignore`, 0 `as unknown as`, 0 non-null | same; three flags on | Enforced |
-| 5 | Boundaries | Import and trust rules in [AGENTS.md](../AGENTS.md#architecture-boundaries) hold; see the list below | `npm run check:quality` | 0 violations | same; no allowlist entries | Partly enforced |
+| 5 | Boundaries | Import and trust rules in [AGENTS.md](../../AGENTS.md#architecture-boundaries) hold; see the list below | `npm run check:quality` | 0 violations | same; no allowlist entries | Partly enforced |
 | 6 | Coverage | Lines ≥93, branches ≥87, functions ≥93; no total falls below main | CI floors on pull requests and pushes; baseline check against main | 94.75 / 87.04 / 94.60 (2026-11-01) | 94.69 / 87.10 / 94.65 (2026-11-02) | Enforced on pull requests |
 | 7 | Mutation score | Each file's score may not fall; overall break at 60, high at 80, on the mutated core | nightly `mutation.yml` report job (not in `npm run check`); `ci.yml` guards the baseline on pull requests | 59.68% overall (2026-11-04, before reporters) | 82.42% overall (2026-11-07); break at 60 | Enforced nightly |
 | 8 | Docs | Generated indexes, pages, LLM index, data API, and site build agree; links and accessibility clean | `npm run check`, the `check:*` steps in `ci.yml` | generated checks pass; site links report-only | generated checks now all gate CI; links report-only | Partly enforced |
@@ -100,7 +100,7 @@ number a reviewer may point to in the follow-up.
 - `as unknown as` is not allowed. No file has one and none may be added.
 - Non-null assertions (`x!`) are not allowed. No file has one and none may be added.
 - `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noUnusedLocals`, and
-  `noUnusedParameters` are on in [tsconfig.json](../tsconfig.json).
+  `noUnusedParameters` are on in [tsconfig.json](../../tsconfig.json).
 
 **Enforced by.** `npm run build` (the compiler, with every flag above) and `npm run check:quality` for the counts.
 
@@ -122,7 +122,7 @@ number a reviewer may point to in the follow-up.
 | Source usage holds no detector rules | `src/source-usage.ts` holds traversal and matching only. | **review** |
 | Scans stay offline | no path reads the network, including through a helper module. | mechanical for direct imports; transitive reach is **review** |
 
-The rules come from [Architecture](ARCHITECTURE.md#trust-boundaries) and [AGENTS.md](../AGENTS.md#architecture-boundaries).
+The rules come from [Architecture](../ARCHITECTURE.md#trust-boundaries) and [AGENTS.md](../../AGENTS.md#architecture-boundaries).
 
 **Current.** No boundary violations. The `boundaries` allowlist section is empty.
 
@@ -162,7 +162,7 @@ change without tests fails the floor.
 **Target.** On the mutated core (`src/engine/`, `src/baseline.ts`, `src/diff.ts`) and the reporters
 (`src/reporters.ts`, `src/reporters/**/*.ts`), each
 file's score may not fall below the value in
-[`benchmarks/mutation-baseline.json`](../benchmarks/mutation-baseline.json), and the overall score stays at **60% or
+[`benchmarks/mutation-baseline.json`](../../benchmarks/mutation-baseline.json), and the overall score stays at **60% or
 more** (`break`), with **80%** the high-water mark. Every reporter file's baseline is at least 80%, and
 `tests/mutation-baseline.test.ts` fails if one is missing or lower.
 
@@ -242,7 +242,7 @@ reference documentation of the external interface.
 - **Runtime dependencies:** zero known advisories (`npm audit --omit=dev`), at any severity.
 - **Whole lockfile:** zero **high or critical** advisories, ever. The `audit` allowlist section is empty.
 - **Scorecard:** overall **6.0 or more** by v0.8.0 and **7.0** by v1.0, with every check at least 5 except the
-  exceptions already explained in [SECURITY.md](../SECURITY.md#openssf-scorecard).
+  exceptions already explained in [SECURITY.md](../../SECURITY.md#openssf-scorecard).
 - **Static analysis:** no open high or critical CodeQL alerts.
 - **Workflows:** third-party actions pinned to a full commit SHA; `actionlint` and `zizmor` pass on workflow changes.
 
@@ -274,7 +274,7 @@ own changes. `workflow-lint.yml` still runs on pushes only.
 
 ## Allowlist
 
-[`benchmarks/quality-allowlist.json`](../benchmarks/quality-allowlist.json) is **empty in every section**
+[`benchmarks/quality-allowlist.json`](../../benchmarks/quality-allowlist.json) is **empty in every section**
 (`fileSize`, `functionLength`, `complexity`, `asUnknownAs`, `nonNull`, `boundaries`, `audit`). `npm run check:quality`
 reports each entry it finds as a failure, so no debt can be added again, and the comparison with the base ref in
 `ci.yml` still rejects a new entry or a raised ceiling. The schema is `offing.quality-allowlist.v2`.
@@ -292,7 +292,7 @@ month. `npm run metrics:quality` writes `metrics/quality/<YYYY-MM-DD>.json` from
 `lcov.info`, `artifacts/mutation-report.json`, and Scorecard row already stored under `metrics/adoption/` — no
 network access. `npm run report:monthly -- --out docs/reports/monthly-YYYY-MM.md` reads the newest snapshot of the
 month and the newest of the previous month, and prints a dash when either side is missing rather than treating a gap
-as zero. Published reports live under [`docs/reports/`](reports/).
+as zero. Published reports live under [`docs/reports/`](../reports/).
 
 ## Follow-up work
 
@@ -325,6 +325,6 @@ Each target is compared with a published practice or tool default. The links are
 
 - A number is a snapshot. Re-run the command to check today.
 - Changing a target is a decision, not a documentation edit: update this page and
-  [decision 0023](decisions/0023-measurable-quality-criteria.md) together.
+  [decision 0023](../decisions/0023-measurable-quality-criteria.md) together.
 - Maintainer acceptance of decision 0023 is pending. Until it is accepted, these targets are a proposal under
   review, not a standard contributors can be held to.

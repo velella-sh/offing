@@ -28,7 +28,7 @@ export interface Listing {
   checkUrl?: string;
 }
 
-/** Catalog mirrored by docs/MCP_LISTINGS.md. */
+/** Catalog mirrored by docs/internal/MCP_LISTINGS.md. */
 export const LISTINGS: readonly Listing[] = [
   {
     id: "official-mcp-registry",
@@ -469,7 +469,7 @@ export function renderStaleIssueBody(report: CheckReport): string {
   }
   lines.push(
     "",
-    "See [MCP directory listings](docs/MCP_LISTINGS.md) and [Releasing](docs/RELEASING.md) for how each directory updates.",
+    "See [MCP directory listings](docs/internal/MCP_LISTINGS.md) and [Releasing](docs/internal/RELEASING.md) for how each directory updates.",
     "",
     "_Opened by `tools/check-mcp-listings.ts`._",
     "",

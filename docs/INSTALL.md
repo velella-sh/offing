@@ -5,7 +5,7 @@ description: One page for every Offing install channel — npm, Action, onboardi
 
 # Install
 
-Pick the channel you already use. Every surface runs the same CLI, so a scan gives the same findings wherever it runs. Channel status and listings are in [Distribution status](DISTRIBUTION.md).
+Pick the channel you already use. Every surface runs the same CLI, so a scan gives the same findings wherever it runs. Channel status and listings are in [Distribution status](internal/DISTRIBUTION.md).
 
 Coding agent? One command installs the Agent Skill, which teaches it to find, explain, and migrate findings. It is listed on [skills.sh](https://skills.sh/velella-sh/offing/offing):
 
@@ -141,6 +141,6 @@ Options: `version` (the Offing version from npm; the default is the feature's ow
 
 ## Standalone binaries
 
-Each GitHub Release attaches binaries that need no Node.js. Download the asset for your OS, make it executable, and run it like the npm CLI. Details: [Releasing — standalone binaries](RELEASING.md#standalone-binaries).
+Each GitHub Release attaches binaries that need no Node.js. Download the asset for your OS, make it executable, and run it like the npm CLI. Details: [Releasing — standalone binaries](internal/RELEASING.md#standalone-binaries).
 
 **Verify.** `./offing --version` matches the release tag you downloaded.

@@ -25,4 +25,4 @@ tool shape.
 
 - `npm run check` runs the rule through the existing lint step.
 - Adding an entry point to `package.json` `exports` extends the check to its symbols without another rule.
-- `docs/CODE_STYLE.md` records the convention and its enforcement.
+- `docs/internal/CODE_STYLE.md` records the convention and its enforcement.

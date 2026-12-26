@@ -1,5 +1,5 @@
 # Runs on the GitLab mirror of this repository, which hosts the CI/CD Catalog resource.
-# See docs/GITLAB_CATALOG.md.
+# See docs/internal/GITLAB_CATALOG.md.
 stages: [test, release]
 
 # Dogfood the component at the commit being tested, against the pass fixture. Tag pipelines run it too, so a

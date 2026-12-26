@@ -246,8 +246,8 @@ test("counts only evidence-backed lineage when the consumer has no direct ended 
   );
 });
 
-const outreach = "docs/launch/state-of-eol-2027";
-const publicOutreach = "https://velella.sh/offing/launch/state-of-eol-2027/";
+const outreach = "docs/internal/launch/state-of-eol-2027";
+const publicOutreach = "https://velella.sh/offing/internal/launch/state-of-eol-2027/";
 const publicReport = "https://velella.sh/offing/reports/state-of-eol-2027/";
 
 function markdownDestinations(text: string): Set<string> {
@@ -257,7 +257,7 @@ function markdownDestinations(text: string): Set<string> {
 test("the State of EOL outreach drafts carry the dated report link and fit the short-post budgets", async () => {
   const outlets = ["show-hn", "reddit-devops", "reddit-node", "dev"];
   const index = markdownDestinations(await readFile(join(outreach, "README.md"), "utf8"));
-  assert.ok(markdownDestinations(await readFile("docs/launch/README.md", "utf8")).has(publicOutreach));
+  assert.ok(markdownDestinations(await readFile("docs/internal/launch/README.md", "utf8")).has(publicOutreach));
   for (const outlet of outlets) {
     const text = await readFile(join(outreach, `${outlet}.md`), "utf8");
     assert.ok(markdownDestinations(text).has(publicReport), `${outlet} should link to the dated study`);

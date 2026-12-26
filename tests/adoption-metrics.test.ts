@@ -553,15 +553,15 @@ test("every committed snapshot is well formed and named after its date", async (
     const snapshot = JSON.parse(await readFile(resolve("metrics/adoption", name), "utf8")) as Snapshot;
     assert.equal(snapshot.schemaVersion, SCHEMA_VERSION);
     assert.equal(`${snapshot.date}.json`, name);
-    const documented = await readFile(resolve("docs/ADOPTION.md"), "utf8");
+    const documented = await readFile(resolve("docs/internal/ADOPTION.md"), "utf8");
     for (const [metric, value] of Object.entries(snapshot.metrics) as Array<[string, Metric]>) {
-      assert.ok(documented.includes(`\`${metric}\``), `${metric} is not documented in docs/ADOPTION.md`);
+      assert.ok(documented.includes(`\`${metric}\``), `${metric} is not documented in docs/internal/ADOPTION.md`);
       assert.ok(value.status === "ok" || value.reason.length > 0, metric);
       assert.match(value.source, /^https:\/\//, metric);
     }
     if (snapshot.serviceReports) {
       for (const [service, url] of Object.entries(snapshot.serviceReports)) {
-        assert.ok(documented.includes(`\`${service}\``), `${service} is not documented in docs/ADOPTION.md`);
+        assert.ok(documented.includes(`\`${service}\``), `${service} is not documented in docs/internal/ADOPTION.md`);
         assert.match(url, /^https:\/\//, service);
       }
     }

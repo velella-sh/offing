@@ -77,8 +77,6 @@ main:
         url: /launch/FAQ/
       - title: "Troubleshoot hooks"
         url: /launch/TROUBLESHOOTING/
-      - title: "Screenshot guide"
-        url: /launch/screenshots/
   - title: Use with agents
     children:
       - title: "Agent Skill"
@@ -145,10 +143,6 @@ main:
     children:
       - title: "Roadmap"
         url: /ROADMAP/
-      - title: "Post-launch notes"
-        url: /NEXT/
-      - title: "Decision records"
-        url: /decisions/
       - title: "Changelog"
         url: /CHANGELOG/
       - title: "Start contributing"

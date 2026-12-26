@@ -650,7 +650,7 @@ test("lowering or deleting an allowlist entry passes the gate comparison", () =>
 test("findings render one per line with a pointer to the rules", () => {
   const text = renderFindings([{ check: "file-size", location: "src/a.ts", message: "too long" }]);
   assert.match(text, /^file-size: src\/a\.ts: too long\n/);
-  assert.match(text, /docs\/QUALITY\.md/);
+  assert.match(text, /docs\/internal\/QUALITY\.md/);
   assert.equal(renderFindings([]), "");
 });
 

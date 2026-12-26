@@ -18,7 +18,7 @@ import { escapeTableCell } from "./markdown.js";
 
 export const SCHEMA_VERSION = "offing.quality-snapshot.v1";
 
-/** Floors and ceilings published in docs/QUALITY.md / tools/check-quality.ts. */
+/** Floors and ceilings published in docs/internal/QUALITY.md / tools/check-quality.ts. */
 export const QUALITY_TARGETS = {
   medianLines: TARGETS.medianLines,
   warnLines: TARGETS.warnLines,
@@ -238,7 +238,7 @@ export async function buildQualitySnapshot(options: {
       coverageFunctions: coverage.functions,
       mutationScore: mutation.score,
       scorecardScore: scorecard.score,
-      // Generated docs checks gate CI; site links and accessibility stay report-only (docs/QUALITY.md).
+      // Generated docs checks gate CI; site links and accessibility stay report-only (docs/internal/QUALITY.md).
       docsStatus: "partial",
     },
     sources: {
@@ -246,7 +246,7 @@ export async function buildQualitySnapshot(options: {
       coverage: coverage.source,
       mutation: mutation.source,
       scorecard: scorecard.source,
-      docs: "docs/QUALITY.md §8",
+      docs: "docs/internal/QUALITY.md §8",
     },
   };
 }
@@ -381,7 +381,7 @@ export function renderQualitySection(metrics: QualityMetrics): string[] {
   lines.push("## Reference quality");
   lines.push("");
   lines.push(
-    "Each row is a target from [docs/QUALITY.md](docs/QUALITY.md). The change compares the newest snapshot of this month with the newest snapshot of the previous month; a dash means one side is unavailable, which is never treated as zero. Lower debt and higher coverage or Scorecard are improvements.",
+    "Each row is a target from [docs/internal/QUALITY.md](docs/internal/QUALITY.md). The change compares the newest snapshot of this month with the newest snapshot of the previous month; a dash means one side is unavailable, which is never treated as zero. Lower debt and higher coverage or Scorecard are improvements.",
   );
   lines.push("");
   if (metrics.snapshotDate) {
@@ -398,10 +398,10 @@ export function renderQualitySection(metrics: QualityMetrics): string[] {
   lines.push("");
   if (metrics.snapshotDate) {
     lines.push(
-      `Methodology and targets: [docs/QUALITY.md](docs/QUALITY.md) · Snapshot: [\`metrics/quality/${metrics.snapshotDate}.json\`](metrics/quality/${metrics.snapshotDate}.json)`,
+      `Methodology and targets: [docs/internal/QUALITY.md](docs/internal/QUALITY.md) · Snapshot: [\`metrics/quality/${metrics.snapshotDate}.json\`](metrics/quality/${metrics.snapshotDate}.json)`,
     );
   } else {
-    lines.push("Methodology and targets: [docs/QUALITY.md](docs/QUALITY.md)");
+    lines.push("Methodology and targets: [docs/internal/QUALITY.md](docs/internal/QUALITY.md)");
   }
   lines.push("");
   return lines;

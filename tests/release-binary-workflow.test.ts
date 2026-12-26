@@ -157,13 +157,13 @@ function expandGlob(pattern: string, files: string[]): string[] {
 }
 
 test("IDENTITY_PATTERN matches the verify-blob regexp documented in RELEASING.md", async () => {
-  const docs = await readFile(resolve("docs/RELEASING.md"), "utf8");
+  const docs = await readFile(resolve("docs/internal/RELEASING.md"), "utf8");
   const match = docs.match(/--certificate-identity-regexp '([^']+)'/);
   assert.ok(match?.[1], "RELEASING.md documents a certificate-identity-regexp");
   assert.equal(
     match[1],
     release.env?.IDENTITY_PATTERN,
-    "docs/RELEASING.md and release-publish-binaries.yml must use the same identity regexp",
+    "docs/internal/RELEASING.md and release-publish-binaries.yml must use the same identity regexp",
   );
 });
 

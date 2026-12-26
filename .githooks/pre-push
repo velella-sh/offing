@@ -33,11 +33,11 @@ done
 
 # Rules: a push that touches sources, tooling, fixtures, or a rule configuration runs the same rule checks
 # as `npm run check`, without the test suite.
-rules_pattern='^((src|tools|tests|benchmarks)/|package\.json$|package-lock\.json$|tsconfig\.json$|biome\.json$|eslint\.config\.js$|eslint-suppressions\.json$|knip\.jsonc$|stryker\.config\.json$|lighthouserc\.json$|docs/QUALITY\.md$)'
+rules_pattern='^((src|tools|tests|benchmarks)/|package\.json$|package-lock\.json$|tsconfig\.json$|biome\.json$|eslint\.config\.js$|eslint-suppressions\.json$|knip\.jsonc$|stryker\.config\.json$|lighthouserc\.json$|docs/internal/QUALITY\.md$)'
 if printf '%s\n' "$changed" | grep -Eq "$rules_pattern"; then
   cd "$root"
   echo "pre-push: checking the rules (formatter, dead code, lint, quality)..." >&2
-  npm run check:rules --silent || { echo "pre-push: check:rules failed. Fix the findings; see docs/QUALITY.md. Bypass with git push --no-verify." >&2; exit 1; }
+  npm run check:rules --silent || { echo "pre-push: check:rules failed. Fix the findings; see docs/internal/QUALITY.md. Bypass with git push --no-verify." >&2; exit 1; }
 fi
 
 if ! printf '%s\n' "$changed" | grep -Eq "$pattern"; then
@@ -57,6 +57,6 @@ output=$(node "${OFFING_CLI:-dist/src/cli.js}" scan . $baseline --json)
 count=$(printf '%s' "$output" | node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync(0, "utf8")).findings.length))')
 if [ "$count" != "0" ]; then
   printf '%s' "$output" | node -e 'for (const f of JSON.parse(require("fs").readFileSync(0, "utf8")).findings) console.error(`  ${f.ruleId} (${f.id})`)'
-  echo "pre-push: $count finding(s) not covered by the baseline. Fix them, accept them (see docs/ADOPTION.md), or push with --no-verify." >&2
+  echo "pre-push: $count finding(s) not covered by the baseline. Fix them, accept them (see docs/internal/ADOPTION.md), or push with --no-verify." >&2
   exit 1
 fi

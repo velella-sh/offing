@@ -17,7 +17,7 @@ The [2026-W44 snapshot](2026-W44.json) uses the [2026-10-28 adoption snapshot](a
 
 ## Outside repositories in CI
 
-`ci-usage/YYYY-MM.json` is the monthly count of outside repositories that run Offing in CI. [Method and limits](../docs/ADOPTION.md#outside-repositories-in-ci).
+`ci-usage/YYYY-MM.json` is the monthly count of outside repositories that run Offing in CI. [Method and limits](../docs/internal/ADOPTION.md#outside-repositories-in-ci).
 
 ## Roadmap baseline
 

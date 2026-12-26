@@ -26,7 +26,7 @@ const pins = {
   "integrations/devcontainer/offing/devcontainer-feature.json": [
     new RegExp(`("(?:version|default)": ")${semver}`, "g"),
   ],
-  "docs/DISTRIBUTION.md": [packagePin],
+  "docs/internal/DISTRIBUTION.md": [packagePin],
   "docs/GITLAB.md": [new RegExp(`(velella-sh/offing/offing@)${semver}`, "g")],
   "docs/STABILITY.md": [action, packagePin],
   "templates/offing.yml": [new RegExp(`(    version:\\n      description:[^\\n]+\\n      default: )${semver}`, "g")],

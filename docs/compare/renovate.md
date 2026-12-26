@@ -29,7 +29,7 @@ running both.
   package ([ARCHITECTURE.md](../ARCHITECTURE.md)).
 - **An update-bot preset.** `offing renovate-preset .` prints `packageRules` for replacements and
   runtime pins found in the repository; it writes no files
-  ([ADOPTION.md](../ADOPTION.md#feeding-renovate)).
+  ([ADOPTION.md](../internal/ADOPTION.md#feeding-renovate)).
 
 ## Measured together
 
@@ -45,4 +45,4 @@ Offing-only rows). Neither result makes the other tool unnecessary.
 2. Run `offing scan .` to see what is ending and where, including APIs a manifest cannot show.
 3. Feed the replacements Offing knows about into Renovate with the printed preset, after
    validating it with `renovate-config-validator` as described in
-   [ADOPTION.md](../ADOPTION.md#feeding-renovate).
+   [ADOPTION.md](../internal/ADOPTION.md#feeding-renovate).

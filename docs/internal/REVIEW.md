@@ -7,7 +7,7 @@ description: What to check beyond CI when reviewing a pull request from a coding
 
 Use this page when reviewing a pull request that a coding agent opened, or when an agent self-checks before it asks for review. CI (`ci-ok`, driven by `npm run check` and the jobs behind it) already enforces build, tests, coverage floors, quality targets, generated-file drift, and the self-scan. This rubric covers what those checks cannot see.
 
-The measurable quality bar is [QUALITY.md](QUALITY.md). Test kinds and anti-patterns are in [TESTING.md](TESTING.md). Contribution timing and the first-review SLA are in [CONTRIBUTING.md](../CONTRIBUTING.md#review-expectations).
+The measurable quality bar is [QUALITY.md](QUALITY.md). Test kinds and anti-patterns are in [TESTING.md](TESTING.md). Contribution timing and the first-review SLA are in [CONTRIBUTING.md](../../CONTRIBUTING.md#review-expectations).
 
 ## How to use
 
@@ -33,7 +33,7 @@ Does the change match the issue, and only the issue?
 
 ### 2. Correct layer
 
-Does each change sit in the layer that owns it? See [AGENTS.md](../AGENTS.md#architecture-boundaries) and [ARCHITECTURE.md](ARCHITECTURE.md).
+Does each change sit in the layer that owns it? See [AGENTS.md](../../AGENTS.md#architecture-boundaries) and [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 | Check | Pass when | Block when |
 | --- | --- | --- |

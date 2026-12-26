@@ -5,7 +5,7 @@ description: "How dependency alerts for this repository are read and handled."
 
 # Security triage
 
-How dependency alerts for this repository are read and handled. The policy for reporting vulnerabilities lives in [`SECURITY.md`](../SECURITY.md). Automated update PRs are configured in [`.github/dependabot.yml`](../.github/dependabot.yml).
+How dependency alerts for this repository are read and handled. The policy for reporting vulnerabilities lives in [`SECURITY.md`](../../SECURITY.md). Automated update PRs are configured in [`.github/dependabot.yml`](../../.github/dependabot.yml).
 
 ## Baseline
 
@@ -52,7 +52,7 @@ If push protection blocks a recording, screenshot, transcript, or fixture:
    ask the maintainer to review the exact detection. Only the maintainer may authorize a bypass, with a
    written reason and a link to the tracking issue. Never use an "I'll fix it later" bypass for a real secret.
 
-Report a credential that already reached GitHub privately through [`SECURITY.md`](../SECURITY.md), and rotate
+Report a credential that already reached GitHub privately through [`SECURITY.md`](../../SECURITY.md), and rotate
 it even if the file or commit has since been removed.
 
 ## Deadlines
@@ -76,7 +76,7 @@ Every alert has a deadline, counted in calendar days from the day it is created.
 
 Dismissing an alert is a decision that has to survive being read a year later. An alert is dismissed only by the named person, only for a stated reason, and only when that reason is written down.
 
-**The named person** is the maintainer, [@arminazimi](https://github.com/arminazimi), who holds the security role in [MAINTAINERS.md](../MAINTAINERS.md) and is the code owner in [`.github/CODEOWNERS`](../.github/CODEOWNERS). A dismissal that does not name a person is not valid, and it is reversed at the next release review.
+**The named person** is the maintainer, [@arminazimi](https://github.com/arminazimi), who holds the security role in [MAINTAINERS.md](../../MAINTAINERS.md) and is the code owner in [`.github/CODEOWNERS`](../../.github/CODEOWNERS). A dismissal that does not name a person is not valid, and it is reversed at the next release review.
 
 A dismissal is allowed for these reasons only:
 
@@ -106,11 +106,11 @@ To dismiss an alert:
 
 ## When the maintainer is away
 
-Offing has a single maintainer, [@arminazimi](https://github.com/arminazimi) ([MAINTAINERS.md](../MAINTAINERS.md)), and this policy does not name a deputy. Responsibility stays with the maintainer when the maintainer is unavailable; it does not pass to a contributor, an agent, or whoever opened the pull request.
+Offing has a single maintainer, [@arminazimi](https://github.com/arminazimi) ([MAINTAINERS.md](../../MAINTAINERS.md)), and this policy does not name a deputy. Responsibility stays with the maintainer when the maintainer is unavailable; it does not pass to a contributor, an agent, or whoever opened the pull request.
 
 While the maintainer is away:
 
-- **Security reports** still go through the private channel in [`SECURITY.md`](../SECURITY.md), which is unchanged. They wait for the maintainer and are not closed in the meantime. The acknowledgement and assessment times in `SECURITY.md` apply once the maintainer is available again.
+- **Security reports** still go through the private channel in [`SECURITY.md`](../../SECURITY.md), which is unchanged. They wait for the maintainer and are not closed in the meantime. The acknowledgement and assessment times in `SECURITY.md` apply once the maintainer is available again.
 - **Overdue alerts stay visible.** The maintainer keeps one pinned issue titled `Security triage queue` listing every open alert with its severity, deadline, and status. It is updated when an alert is triaged and at each release, so an alert past its deadline is visible in the repository, not only in the alerts tab.
 - **No alert is dismissed** during that period, and absence is not a reason to dismiss one.
 - **Dependabot pull requests** keep opening and CI keeps running. A contributor may prepare or review an update pull request, but only the maintainer merges it, because merging a dependency update is what closes an alert.

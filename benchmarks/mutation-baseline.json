@@ -1,6 +1,6 @@
 {
   "schemaVersion": "offing.mutation-baseline.v1",
-  "note": "Per-file mutation scores measured from the nightly mutation workflow on main. A score may rise or a file may be added; a score may never fall and a live file's entry may never be removed. Run the mutation baseline tool with --update after a complete run to record an improvement. See docs/QUALITY.md section 7.",
+  "note": "Per-file mutation scores measured from the nightly mutation workflow on main. A score may rise or a file may be added; a score may never fall and a live file's entry may never be removed. Run the mutation baseline tool with --update after a complete run to record an improvement. See docs/internal/QUALITY.md section 7.",
   "measured": "2026-11-04",
   "overall": 59.68,
   "files": [

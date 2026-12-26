@@ -18,7 +18,7 @@ export const RELEASE_SIGNATURE_PATH = `${RELEASE_MANIFEST_PATH}.sigstore.json`;
 /**
  * Which workflow may sign a release manifest: the release chain on a version tag, either the orchestrator or the
  * npm publish stage that owns the tarball. The identity is the same shape the binaries and lifecycle data use
- * (see `docs/RELEASING.md`).
+ * (see `docs/internal/RELEASING.md`).
  */
 export const RELEASE_SIGNER = {
   issuer: "https://token.actions.githubusercontent.com",

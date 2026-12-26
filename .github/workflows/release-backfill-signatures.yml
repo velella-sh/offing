@@ -7,7 +7,7 @@ name: Release backfill signatures
 #
 # This is not build provenance. A backfilled signature says the release workflow vouched for the
 # published bytes when the repair ran; it does not say the assets were built by that run. Use it only
-# for releases cut before signing landed, and say so in the release notes. docs/RELEASING.md,
+# for releases cut before signing landed, and say so in the release notes. docs/internal/RELEASING.md,
 # "Signing a release that predates the signing stage", has the verification command and the identities.
 
 on:

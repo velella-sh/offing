@@ -1,7 +1,7 @@
 // Markdown rendering for the monthly progress report.
 //
 // Imported by tools/monthly-report.ts. Kept separate so the collector stays under the
-// hand-written file-size ceiling in docs/QUALITY.md.
+// hand-written file-size ceiling in docs/internal/QUALITY.md.
 
 import { renderQualitySection } from "./quality-metrics.js";
 import { escapeTableCell } from "./markdown.js";
@@ -238,10 +238,10 @@ export function generateMonthlyReport(data: MonthlyReportData): string {
   lines.push("");
   if (data.adoption.snapshotDate) {
     lines.push(
-      `Methodology and sources: [docs/ADOPTION.md](docs/ADOPTION.md) · Snapshot: [\`metrics/adoption/${data.adoption.snapshotDate}.json\`](metrics/adoption/${data.adoption.snapshotDate}.json)`,
+      `Methodology and sources: [docs/internal/ADOPTION.md](docs/internal/ADOPTION.md) · Snapshot: [\`metrics/adoption/${data.adoption.snapshotDate}.json\`](metrics/adoption/${data.adoption.snapshotDate}.json)`,
     );
   } else {
-    lines.push("Methodology and sources: [docs/ADOPTION.md](docs/ADOPTION.md)");
+    lines.push("Methodology and sources: [docs/internal/ADOPTION.md](docs/internal/ADOPTION.md)");
   }
   lines.push("");
 

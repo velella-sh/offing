@@ -1,6 +1,6 @@
 # VEX statements
 
-When a dependency advisory does not affect Offing, record why here. Every release turns these files into `vex.cdx.json`, a signed CycloneDX 1.5 VEX file attached next to the SBOM (see [docs/RELEASING.md](../../docs/RELEASING.md)).
+When a dependency advisory does not affect Offing, record why here. Every release turns these files into `vex.cdx.json`, a signed CycloneDX 1.5 VEX file attached next to the SBOM (see [docs/internal/RELEASING.md](../../docs/internal/RELEASING.md)).
 
 One file per advisory and package, named for them, for example `GHSA-xxxx-xxxx-xxxx-minimatch.json`:
 

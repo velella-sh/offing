@@ -2,7 +2,7 @@ name: GitLab sync
 
 # Copies a release to the GitLab project that hosts the CI/CD Catalog resource: the tagged commit becomes
 # main there and the v* tags follow. It runs on release tags only, never on ordinary merges. GitLab's free
-# tier cannot pull-mirror, so this pushes instead. See docs/GITLAB_CATALOG.md.
+# tier cannot pull-mirror, so this pushes instead. See docs/internal/GITLAB_CATALOG.md.
 
 # release.yml calls it once the package is on npm: the npm environment waits for approval, so a tag-push
 # trigger timed out before the version existed.

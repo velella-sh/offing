@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 test("the directory table records status and identifies the published Offing package", async () => {
-  const markdown = await readFile("docs/MCP_LISTINGS.md", "utf8");
+  const markdown = await readFile("docs/internal/MCP_LISTINGS.md", "utf8");
   const lines = markdown.split(/\r?\n/);
   const header = lines.findIndex((line) =>
     line.startsWith("| Directory | Listing URL | Status | Checked (UTC) | npm package |"),

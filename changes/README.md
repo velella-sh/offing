@@ -7,4 +7,4 @@ A pull request that changes user-visible behavior adds one file here instead of 
 - Do not add a fragment for `docs`, `test`, `ci`, `chore`, `build`, `refactor`, or `style` changes.
 - Write any mention such as `@name` or `@org/team` inside backticks; the tool quotes a bare one, so it never notifies anyone on GitHub.
 
-At release, `node dist/tools/changelog.js --write X.Y.Z --date YYYY-MM-DD` puts every fragment into the new version section, in file-name order, and deletes the files. See [docs/RELEASING.md](../docs/RELEASING.md).
+At release, `node dist/tools/changelog.js --write X.Y.Z --date YYYY-MM-DD` puts every fragment into the new version section, in file-name order, and deletes the files. See [docs/internal/RELEASING.md](../docs/internal/RELEASING.md).

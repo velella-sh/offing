@@ -1,4 +1,4 @@
-// Monthly count of outside public repositories that run Offing in CI. Method: docs/ADOPTION.md.
+// Monthly count of outside public repositories that run Offing in CI. Method: docs/internal/ADOPTION.md.
 //
 //   node dist/tools/ci-usage.js [--out file.json] [--date YYYY-MM-DD]
 //

@@ -9,7 +9,7 @@ Closes #
 - Budget effect:
 
 ## Quality bar
-Read [docs/QUALITY.md](../docs/QUALITY.md) before you change code, data, or docs. CI enforces its nine criteria: add no new debt, and allowlist existing debt only with an expiry.
+Read [docs/internal/QUALITY.md](../docs/internal/QUALITY.md) before you change code, data, or docs. CI enforces its nine criteria: add no new debt, and allowlist existing debt only with an expiry.
 
 ## Checks CI cannot make
 - [ ] Tests added or updated for changed behavior

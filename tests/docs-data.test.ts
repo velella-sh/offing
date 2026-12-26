@@ -61,7 +61,7 @@ test("the privacy page explains local scanning, explicit network commands, and t
 });
 
 test("the release checklist and the data page send data releases to Ebb", async () => {
-  const releasing = await read("docs/RELEASING.md");
+  const releasing = await read("docs/internal/RELEASING.md");
   assert.ok(releasing.includes("## Rule data"));
   assert.ok(docs.includes("RELEASING.md#rule-data"));
   for (const text of [releasing, docs]) {

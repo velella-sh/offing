@@ -31,7 +31,7 @@ and uses a new format version.
 A public contract stays available for the published Offing release that first
 announces its deprecation. The immediately following release is
 the earliest point at which the announced removal can take effect, subject to
-the versioning rules in the [release guide](RELEASING.md). For example, if
+the versioning rules in the [release guide](internal/RELEASING.md). For example, if
 release N first deprecates a field, it still emits that field in release N. A
 consumer can use release N to migrate before upgrading to the release that
 removes it.
