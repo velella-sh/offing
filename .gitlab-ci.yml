@@ -29,7 +29,7 @@ release-version:
 
 publish:
   stage: release
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  image: registry.gitlab.com/gitlab-org/cli:latest
   needs: [release-version]
   script: echo "Publishing $VERSION to the CI/CD Catalog"
   release:

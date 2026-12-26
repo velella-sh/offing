@@ -646,7 +646,7 @@ just because a later task will fold it.
 | `open-alerts.yml` | Nightly | Daily schedule; `workflow_dispatch` | Fail on any open code-scanning or Dependabot alert on `main` that `tools/open-alerts-baseline.json` does not accept |
 | `mcp-listings.yml` | Nightly | Weekly schedule; `workflow_dispatch` | Compare tracked MCP directory listings to `server.json` |
 | `publish.yml` | Release | `workflow_call` from `release.yml` | package smoke and MCP Registry (the npm publish itself is in `release.yml`) |
-| `gitlab-sync.yml` | Release | `v*` tags; `workflow_dispatch` | Push the release commit and tags to the GitLab CI/CD Catalog project |
+| `gitlab-sync.yml` | Release | Called by `release.yml` after npm publish; `workflow_dispatch` | Push the release commit and tags to the GitLab CI/CD Catalog project |
 | `offing-reusable.yml` | Product (caller) | `workflow_call` only | Reusable per-repository Offing scan for other repositories to `uses:` |
 | `org-scan.yml` | Product (caller) | `workflow_call`; `workflow_dispatch` | Organization-wide scan, rollup, and optional Slack/Teams digest |
 

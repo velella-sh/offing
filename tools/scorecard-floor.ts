@@ -21,10 +21,12 @@ import { readFileSync } from "node:fs";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
+const BASELINE_DATE = "2026-11-01";
+
 /** Where the recorded numbers come from; re-measure before changing any floor. */
 export const MEASUREMENT =
   "OpenSSF Scorecard run 41357434463 (2026-11-01T22:30:17Z, main at 435a5c15), " +
-  "the 2026-11-01 baseline of docs/internal/ADOPTION.md, re-measured from the published " +
+  `the ${BASELINE_DATE} baseline of docs/internal/ADOPTION.md, re-measured from the published ` +
   "result at api.securityscorecards.dev on 2026-11-04.";
 
 /**
@@ -44,7 +46,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
   {
     check: "Binary-Artifacts",
     floor: 5,
-    reason: "Baseline 2026-11-01: vendored tree-sitter wasm files are an accepted gap (docs/internal/ADOPTION.md).",
+    reason: `Baseline ${BASELINE_DATE}: vendored tree-sitter wasm files are an accepted gap (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Branch-Protection",
@@ -72,7 +74,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
     check: "Contributors",
     floor: 3,
     reason:
-      "Baseline 2026-11-01: contributors from one organization; no repository change raises this (docs/internal/ADOPTION.md).",
+      `Baseline ${BASELINE_DATE}: contributors from one organization; no repository change raises this (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Dangerous-Workflow",
@@ -98,7 +100,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
     check: "Maintained",
     floor: 0,
     reason:
-      "Baseline 2026-11-01: repository is younger than the 90-day window; the score lifts automatically (docs/internal/ADOPTION.md).",
+      `Baseline ${BASELINE_DATE}: repository is younger than the 90-day window; the score lifts automatically (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Packaging",
@@ -126,7 +128,7 @@ export const RECORDED_TARGETS: readonly Target[] = Object.freeze([
     check: "Signed-Releases",
     floor: 2,
     reason:
-      "Baseline 2026-11-01: 1 of the last 4 releases has provenance; release.yml signs now, so this floor rises as signed releases age in (docs/internal/ADOPTION.md).",
+      `Baseline ${BASELINE_DATE}: 1 of the last 4 releases has provenance; release.yml signs now, so this floor rises as signed releases age in (docs/internal/ADOPTION.md).`,
   },
   {
     check: "Token-Permissions",

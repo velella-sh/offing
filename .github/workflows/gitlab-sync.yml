@@ -4,9 +4,13 @@ name: GitLab sync
 # main there and the v* tags follow. It runs on release tags only, never on ordinary merges. GitLab's free
 # tier cannot pull-mirror, so this pushes instead. See docs/internal/GITLAB_CATALOG.md.
 
+# release.yml calls it once the package is on npm: the npm environment waits for approval, so a tag-push
+# trigger timed out before the version existed.
 on:
-  push:
-    tags: ["v*"]
+  workflow_call:
+    secrets:
+      GITLAB_SYNC_TOKEN:
+        required: false
   workflow_dispatch:
 
 permissions:
@@ -47,6 +51,10 @@ jobs:
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_SYNC_TOKEN }}
         run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "GITLAB_SYNC_TOKEN is not set; finish the one-time setup in docs/GITLAB_CATALOG.md." >&2
+            exit 1
+          fi
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/velella-sh/offing.git"
           # GitLab is a mirror and GitHub is the source of truth, so history rewritten here (squash merges) must win.
           git push --force gitlab "${GITHUB_SHA}:refs/heads/main"

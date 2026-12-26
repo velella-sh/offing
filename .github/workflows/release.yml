@@ -103,8 +103,7 @@ jobs:
   build-action:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     uses: ./.github/workflows/release-build-action.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
-    permissions:
-      contents: write
+    permissions: {contents: write}
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
   build-binaries:
@@ -117,6 +116,11 @@ jobs:
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
       release_sha: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.sha || '' }}
+  gitlab-sync: # apart from the other stages, so a GitLab failure blocks nothing else
+    needs: [publish-npm]
+    if: github.event_name == 'push' # a dry-run dispatch must not push to GitLab
+    uses: ./.github/workflows/gitlab-sync.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
+    secrets: {GITLAB_SYNC_TOKEN: "${{ secrets.GITLAB_SYNC_TOKEN }}"}
   publish-tags:
     needs: [publish-npm]
     if: >-
@@ -127,8 +131,7 @@ jobs:
         (github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && needs.publish-npm.result == 'skipped')
       )
     uses: ./.github/workflows/release-publish-tags.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
-    permissions:
-      contents: write
+    permissions: {contents: write}
     secrets:
       action_tag_signing_key: ${{ secrets.ACTION_TAG_SIGNING_KEY }}
     with:
