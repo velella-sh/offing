@@ -45,7 +45,7 @@ test("body includes exact pins, checksum verification, tagged attestation docs a
   assert.match(body, /`npx @velella\/offing@1\.2\.3`/);
   assert.match(body, /`velella-sh\/offing@v1\.2\.3`/);
   assert.match(body, /`sha256sum -c SHA256SUMS`/);
-  assert.ok(body.includes("/blob/v1.2.3/docs/RELEASING.md#standalone-binaries"));
+  assert.ok(body.includes("/blob/v1.2.3/docs/internal/RELEASING.md#standalone-binaries"));
   assert.ok(body.includes("/blob/v1.2.3/CHANGELOG.md#123---2026-11-05"));
   assert.ok(body.includes("### Fixed\n\n- Fix it."));
   assert.doesNotMatch(body, /Older/);

@@ -2,7 +2,7 @@
 //
 //   node tools/check-generated-files.ts [--base <git-ref>]
 //
-// The list of outputs comes from the inventory in docs/generated-files.md: every path that page
+// The list of outputs comes from the inventory in docs/internal/generated-files.md: every path that page
 // marks Build time or Release time must not be added by a pull request. A new file that carries a
 // generated-file marker in its opening lines is refused too, so an output under a new name is
 // caught as well. A pull request must also leave the Release time outputs (CHANGELOG.md, the action
@@ -19,7 +19,7 @@ import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const INVENTORY = "docs/generated-files.md";
+export const INVENTORY = "docs/internal/generated-files.md";
 export const DEFAULT_BASE = "origin/main";
 
 /** How many opening lines of an added file the marker scan reads. */

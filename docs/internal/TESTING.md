@@ -5,7 +5,7 @@ description: "A good test here fails when the behavior it names breaks, passes f
 
 # Testing
 
-A good test here fails when the behavior it names breaks, passes for the reason it claims, and runs the same way on every platform and every machine. This guide names each kind of test in the repository, when to use it, and a real example to copy. The rules that apply to every change are in [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md#quality-standards).
+A good test here fails when the behavior it names breaks, passes for the reason it claims, and runs the same way on every platform and every machine. This guide names each kind of test in the repository, when to use it, and a real example to copy. The rules that apply to every change are in [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md#quality-standards).
 
 ## The gate
 
@@ -142,7 +142,7 @@ test("node-sass-deprecated positive fixture reports the deprecated node-sass pac
 
 The matching negative case is the next test, at `tests/npm.test.ts:157`. The fixture itself is `tests/fixtures/npm/node-sass-deprecated/`, and its README is the table a reviewer reads first. `tests/fixtures/README.md` describes the layout and the open edge-case fixture tasks.
 
-Use a fixture when the boundary should stay visible in review, when the same input is scanned more than once, or when a maintainer triage decision needs to be locked in. Use an inline `mkdtemp` repository when the input exists only for one assertion and would add noise under `tests/fixtures/`. The rule scaffold and `offing rules test <rule-id>` expect the `match`/`clean` pair; see [Lifecycle rules](RULES.md).
+Use a fixture when the boundary should stay visible in review, when the same input is scanned more than once, or when a maintainer triage decision needs to be locked in. Use an inline `mkdtemp` repository when the input exists only for one assertion and would add noise under `tests/fixtures/`. The rule scaffold and `offing rules test <rule-id>` expect the `match`/`clean` pair; see [Lifecycle rules](../RULES.md).
 
 ## CLI end-to-end tests
 
@@ -269,7 +269,7 @@ These tests check Offing's own guardrails and its accuracy evidence, not a user-
 
 - `tests/self-scan.test.ts:31` reads every workflow and `action.yml` and fails on a third-party `uses:` that is not a full SHA with a version comment. `tests/self-scan.test.ts:40` scans this repository with the GitHub Actions detector and requires zero unclassified references. The `self-scan` CI job runs the CLI with `.offing-baseline.json` and fails on a finding the baseline does not cover.
 - `tests/corpus-thresholds.test.ts:14` asserts that `benchmarks/thresholds.json` names every shipped detector, sets at least 0.95 precision for each, and marks which detectors are enforced. `tests/corpus-harness.test.ts:29` tests the concurrency bound and ordering of the harness without fetching anything.
-- The public corpus itself needs the network. It is not part of `npm run check`; run `npm run validate:public-repos` when detector behavior changes, following [AGENTS.md](../AGENTS.md#running-the-corpus-locally) and [Validation](validation/corpus.md).
+- The public corpus itself needs the network. It is not part of `npm run check`; run `npm run validate:public-repos` when detector behavior changes, following [AGENTS.md](../../AGENTS.md#running-the-corpus-locally) and [Validation](../validation/corpus.md).
 
 Use these when you change detector accuracy, a threshold, the corpus harness, or the repository's own workflow pins. Keep the harness tests offline by injecting `checkout` and `scan`, as `tests/corpus-harness.test.ts:43` does.
 
@@ -319,7 +319,7 @@ CI retries a failed test file once. A file that passes on retry is reported as f
 - **Snapshotting nondeterministic output.** A test that asserts on `scannedAt`, an absolute temporary path, elapsed milliseconds, or the order a map happened to return will fail on another machine. Fix the input (`tests/reporters.test.ts:10`), sort it (`tests/engine.test.ts:12`), or assert the fields that carry meaning.
 - **Real sleeps.** A fixed `setTimeout` that waits for the system under test is either flaky or slow, usually both. Wait for the condition with a bounded deadline, as `MessageCollector.waitFor` does at `tests/lsp.test.ts:53`. The short timers in `tests/corpus-harness.test.ts:29` are not waits for the harness; they make injected work finish out of order so the ordering assertion means something.
 - **Shared temp paths.** `/tmp/offing` in two test files is a race, not a shortcut. Use `mkdtemp` per test and clean up in `after`. The runner deliberately raises concurrency; do not lower it to hide a collision.
-- **Weakening a check to land a change.** Do not lower a coverage floor, delete a conformance check, narrow the test glob, add a permanent skip, or loosen a threshold. If a test is genuinely flaky, quarantine it with an issue (`tests/quarantine.json`) and fix it. If a budget is genuinely wrong, raise it in the same commit with the measurement and the reason, and update [Benchmarks](BENCHMARKS.md).
+- **Weakening a check to land a change.** Do not lower a coverage floor, delete a conformance check, narrow the test glob, add a permanent skip, or loosen a threshold. If a test is genuinely flaky, quarantine it with an issue (`tests/quarantine.json`) and fix it. If a budget is genuinely wrong, raise it in the same commit with the measurement and the reason, and update [Benchmarks](../BENCHMARKS.md).
 - **Testing internals instead of the contract.** Assert the finding, exit code, JSON document, or rendered output that a caller sees. A test that reaches into a private helper keeps passing while the product breaks.
 - **Network or execution in the test path.** Do not fetch a registry, call GitHub, or run a fixture's code to make an assertion. Stub the API (`stubGitHub` in `tests/action-fix-pr.test.ts`), use `InMemoryTransport` (`tests/mcp.test.ts:89`), and trap the network (`tests/offline.test.ts:129`).
 - **End-to-end tests for logic.** A CLI spawn per assertion is slow and reports the failure far from its cause. Cover the logic with a unit or detector test and keep one end-to-end journey for the wiring.

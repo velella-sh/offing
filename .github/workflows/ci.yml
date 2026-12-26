@@ -122,7 +122,7 @@ jobs:
             echo "site=$site"
           } >> "$GITHUB_STEP_SUMMARY"
       # Refuses a pull request that commits a build output back into the tree. The list and the marker
-      # convention come from docs/generated-files.md. It runs on documentation-only changes too,
+      # convention come from docs/internal/generated-files.md. It runs on documentation-only changes too,
       # because that is where a stray generated file usually lands.
       - uses: $/.github/actions/setup
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'

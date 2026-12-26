@@ -194,7 +194,7 @@ a green queue. Affected, full, and record corpus runs live in one file (`corpus.
 
 **In scope.**
 
-- Changelog notes and gates in [RELEASING.md](RELEASING.md).
+- Changelog notes and gates in [RELEASING.md](internal/RELEASING.md).
 - npm publish with provenance.
 - Action bundle on `release/<tag>` (not on `main`).
 - Standalone binaries, signatures, attestations.
@@ -308,7 +308,7 @@ test. The weekly `ci-health` run lists what has been flaky this week
 (`node tools/run-tests.ts --list-weekly-flaky`). Only an open issue buys a test a quarantine
 entry in [`tests/quarantine.json`](../tests/quarantine.json); quarantined files are skipped on
 `pull_request`/`merge_group` and still run nightly via `node tools/run-tests.ts --quarantine-only`.
-Details: [TESTING.md — Quarantine and flaky tests](TESTING.md#quarantine-and-flaky-tests).
+Details: [TESTING.md — Quarantine and flaky tests](internal/TESTING.md#quarantine-and-flaky-tests).
 
 ### Red on Windows only (`check (windows-latest, node 24)`)
 
@@ -386,7 +386,7 @@ target. The gate may only tighten.
 
 **Fix.** Restore the committed values and fix the underlying debt. Allowlist changes that loosen
 limits are maintainer decisions and belong in their own change, not bundled into a feature PR. See
-[QUALITY.md](QUALITY.md).
+[QUALITY.md](internal/QUALITY.md).
 
 ### Dependency advisory (`Audit dependencies (runtime, then the full lockfile)`)
 
@@ -573,7 +573,7 @@ The queue's [`ci-ok` check](https://github.com/velella-sh/offing/actions/runs/43
 passed at 19:38:46 UTC on 2026-11-15, 23 seconds before that same SHA landed on `main`.
 
 If the check passed on the exact commit that landed, record the run as evidence for the maintainer
-under the [dismissal policy](SECURITY_TRIAGE.md#dismissal). If the check is missing, failed, or
+under the [dismissal policy](internal/SECURITY_TRIAGE.md#dismissal). If the check is missing, failed, or
 completed after the merge, investigate how the change landed. After the alert closes, run
 `gh workflow run open-alerts.yml --ref main` and confirm the result.
 
@@ -600,14 +600,14 @@ smoke failed. Stages receive the audited `release_sha` (since #2340), so a mid-c
 silently publish a newer commit.
 
 **Fix.** The chain is designed so a failed stage is safe to re-run: `gh run rerun <run-id> --failed`
-resumes from the failed stage. Read [RELEASING.md](RELEASING.md) before retrying anything that
+resumes from the failed stage. Read [RELEASING.md](internal/RELEASING.md) before retrying anything that
 publishes; a manual `dry_run` run exercises every stage and publishes nothing. Whether a specific
 published channel completed is not measurable from the runbook — check the run's stage logs.
 
 ## What this design deliberately leaves out of the merge gate
 
 - Network corpus validation.
-- Mutation score (gated separately per [QUALITY.md](QUALITY.md) once measured).
+- Mutation score (gated separately per [QUALITY.md](internal/QUALITY.md) once measured).
 - OpenSSF Scorecard floor (scheduled alert until the score meets the quality target).
 - Marketplace-only publish steps.
 

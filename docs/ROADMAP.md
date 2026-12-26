@@ -649,4 +649,3 @@ _after v1, unscheduled · 0 tasks · [milestone](https://github.com/velella-sh/o
 ## Earlier roadmaps
 
 - [Three-month launch roadmap (completed)](roadmap-archive/2026-launch.md)
-- [Post-launch notes](NEXT.md)

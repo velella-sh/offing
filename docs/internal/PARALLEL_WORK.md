@@ -5,7 +5,7 @@ description: Twenty real tasks replayed from one base, with exact counts of text
 
 # Parallel work experiment
 
-[AGENTS.md](../AGENTS.md#parallel-task-protocol) says how several agents work on the repository at once: one branch per task from the same base, per-item files, changelog fragments. This page records whether that structure holds up, with exact counts.
+[AGENTS.md](../../AGENTS.md#parallel-task-protocol) says how several agents work on the repository at once: one branch per task from the same base, per-item files, changelog fragments. This page records whether that structure holds up, with exact counts.
 
 ## Method
 
@@ -36,7 +36,7 @@ The target is zero textual conflicts. It is **not met**: 8 of 20 tasks conflict.
 | Agent edit hooks registered by editing shared lists, and sibling hook tests that list every hook | Copilot hook, Cline hook (2; both against the Gemini hook, and Cline also against Copilot) | `src/agent-hooks/index.ts`, `src/commands/init.ts`, `src/init-agents.ts`, `tests/fixtures/cli/help.txt`, `docs/HOOKS.md`, `docs/BENCHMARKS.md`, each sibling `tests/agent-hooks-*.test.ts` |
 | Shared benchmark docs and one shared `biome.json` list | Dependabot comparison, against the Renovate comparison (1) | `benchmarks/comparison/README.md`, `biome.json` |
 
-Three causes, 8 conflicting tasks. `examples/capabilities.json` is an assembled file, so the deno and bun promotion edited a file that [AGENTS.md](../AGENTS.md#shared-paths) says is regenerated, not edited.
+Three causes, 8 conflicting tasks. `examples/capabilities.json` is an assembled file, so the deno and bun promotion edited a file that [AGENTS.md](../../AGENTS.md#shared-paths) says is regenerated, not edited.
 
 ## Semantic conflicts
 
@@ -46,7 +46,7 @@ Three causes, 8 conflicting tasks. `examples/capabilities.json` is an assembled 
 ## What this does not show
 
 - The tasks are replayed from history, not started fresh from one base, so some conflicts are really dependencies (the later task was written on top of the earlier one). The causes above are the shared paths either way.
-- When this experiment ran, the merge queue was not yet on, so the merges were local `git merge` runs, not queue runs. The queue is now the only path to `main` (see [MAINTAINERS.md](../MAINTAINERS.md#branch-protection-and-the-merge-queue)).
+- When this experiment ran, the merge queue was not yet on, so the merges were local `git merge` runs, not queue runs. The queue is now the only path to `main` (see [MAINTAINERS.md](../../MAINTAINERS.md#branch-protection-and-the-merge-queue)).
 - Rerun this experiment after each cause is fixed. The goal stays zero textual conflicts.
 
 ## After the fix for hard-coded counts (#2581)

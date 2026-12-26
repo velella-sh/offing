@@ -1,4 +1,4 @@
-// Enforces the measurable quality bar in docs/QUALITY.md, on every `npm run check`.
+// Enforces the measurable quality bar in docs/internal/QUALITY.md, on every `npm run check`.
 //
 //   node dist/tools/check-quality.js [--today YYYY-MM-DD] [--audit <npm-audit.json>] [--report]
 //   node dist/tools/check-quality.js --against <ref>
@@ -923,7 +923,7 @@ export function parseAudit(report: unknown): AuditAdvisory[] {
 export function renderFindings(findings: readonly Finding[]): string {
   if (findings.length === 0) return "";
   const lines = findings.map((finding) => `${finding.check}: ${finding.location}: ${finding.message}`);
-  return `${lines.join("\n")}\n\n${findings.length} quality finding(s). See docs/QUALITY.md; a failing check blocks the pull request.\n`;
+  return `${lines.join("\n")}\n\n${findings.length} quality finding(s). See docs/internal/QUALITY.md; a failing check blocks the pull request.\n`;
 }
 
 /** A table of `label  value  unit` rows, with the labels and values aligned. Empty input gives no lines. */

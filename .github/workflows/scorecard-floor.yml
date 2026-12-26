@@ -3,7 +3,7 @@ name: Scorecard floor
 # Fails when the published OpenSSF Scorecard score is below the floor. Scorecard is scored outside this
 # repository, so it cannot gate a pull request; this scheduled run is the alert. It reads the public
 # Scorecard API after the weekly Scorecard run has published, and the failed run notifies the
-# repository's watchers. The floor follows docs/QUALITY.md: 6.0 by v0.8.0, 7.0 by v1.0.
+# repository's watchers. The floor follows docs/internal/QUALITY.md: 6.0 by v0.8.0, 7.0 by v1.0.
 
 on:
   schedule:
@@ -34,6 +34,6 @@ jobs:
           score="$(jq -r '.score' scorecard.json)"
           echo "OpenSSF Scorecard: $score (floor $SCORECARD_FLOOR)" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$(awk -v s="$score" -v f="$SCORECARD_FLOOR" 'BEGIN { print (s + 0 < f + 0) ? "below" : "ok" }')" = "below" ]; then
-            echo "::error title=Scorecard below floor::Scorecard $score is below the $SCORECARD_FLOOR floor in docs/QUALITY.md."
+            echo "::error title=Scorecard below floor::Scorecard $score is below the $SCORECARD_FLOOR floor in docs/internal/QUALITY.md."
             exit 1
           fi

@@ -33,7 +33,7 @@ The command regenerates the package and writes `artifacts/offing-codex-plugin-<v
 - Results can include paths and short source excerpts and are returned to the host.
 - Tools are read-only and do not edit files, run suggested commands, request credentials, or listen on a network port.
 - The pinned npm package may be downloaded from the user's configured registry when first launched.
-- See [Privacy](PRIVACY.md), [Support](SUPPORT.md), and [Terms](TERMS.md).
+- See [Privacy](../PRIVACY.md), [Support](../SUPPORT.md), and [Terms](../TERMS.md).
 
 ## Submission status
 

@@ -22,7 +22,7 @@ export function releaseBody(tag: string, changelog: string): string {
   const base = `https://github.com/velella-sh/offing/blob/${tag}`;
   const heading = changelog.split(/\r?\n/).find((line) => line.startsWith(`## ${tag.slice(1)} - `));
   const anchor = heading ? `#${heading.slice(3).replace(/[^\w\s-]/g, "").replace(/ /g, "-").toLowerCase()}` : "";
-  return `Install: \`npx @velella/offing@${tag.slice(1)}\`; Action: \`velella-sh/offing@${tag}\`; verify binaries with \`sha256sum -c SHA256SUMS\` and [build attestations](${base}/docs/RELEASING.md#standalone-binaries).\n\n${section}\n\n[Changelog](${base}/CHANGELOG.md${anchor})\n`;
+  return `Install: \`npx @velella/offing@${tag.slice(1)}\`; Action: \`velella-sh/offing@${tag}\`; verify binaries with \`sha256sum -c SHA256SUMS\` and [build attestations](${base}/docs/internal/RELEASING.md#standalone-binaries).\n\n${section}\n\n[Changelog](${base}/CHANGELOG.md${anchor})\n`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

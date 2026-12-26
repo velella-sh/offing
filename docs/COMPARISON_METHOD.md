@@ -27,7 +27,7 @@ so instead of guessing.
 | The measures, their formulas, and the floors already enforced. | A new threshold invented after a run. |
 | Each tool's best configuration, and what cannot be measured. | A proxy measurement standing in for a tool that cannot run. |
 
-The order is the point. [docs/REVIEW.md](REVIEW.md) blocks a merge on overclaimed proof, so this page
+The order is the point. [docs/internal/REVIEW.md](internal/REVIEW.md) blocks a merge on overclaimed proof, so this page
 describes the machinery that exists and says plainly that it is not stronger or more complete than the
 [differential testing already recorded](validation/differential-testing.md) — it extends the same
 harness to a head-to-head measurement with the fairness rules written down first.
@@ -165,7 +165,7 @@ Declared before the first run, so no run can quietly redefine a limit as a resul
    the headline of the run that produced it. [#2177](https://github.com/velella-sh/offing/issues/2177)
    carries that page.
 5. No result changes a registry rule, a threshold, a floor, or an allowlist entry as part of the run
-   ([docs/QUALITY.md](QUALITY.md): an entry may never be added or raised to make something pass).
+   ([docs/internal/QUALITY.md](internal/QUALITY.md): an entry may never be added or raised to make something pass).
 6. `npm run check` gates every run's pull request, and `npm run validate:public-repos` is not part of it
    — it needs the network, so a run records how it was executed and whether the cache was warm.
 

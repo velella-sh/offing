@@ -1,6 +1,6 @@
 # Self-scan reports
 
-One file per month, `self-scan-YYYY-MM.md`, written by a maintainer. Each report scans this repository with the Offing build on `main` and summarizes the maintainer's other repositories that also run Offing; nothing in it comes from users. How findings are triaged is described in [docs/ADOPTION.md](../docs/ADOPTION.md#triaging-self-scan-findings).
+One file per month, `self-scan-YYYY-MM.md`, written by a maintainer. Each report scans this repository with the Offing build on `main` and summarizes the maintainer's other repositories that also run Offing; nothing in it comes from users. How findings are triaged is described in [docs/internal/ADOPTION.md](../docs/internal/ADOPTION.md#triaging-self-scan-findings).
 
 ## Template
 

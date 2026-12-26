@@ -262,11 +262,11 @@ test("parseArguments and main write a report without touching the network", asyn
   }
 });
 
-test("docs/MCP_LISTINGS.md names every catalog directory", async () => {
-  const doc = await readFile(resolve("docs/MCP_LISTINGS.md"), "utf8");
+test("docs/internal/MCP_LISTINGS.md names every catalog directory", async () => {
+  const doc = await readFile(resolve("docs/internal/MCP_LISTINGS.md"), "utf8");
   for (const entry of LISTINGS) {
-    assert.ok(doc.includes(entry.name), `docs/MCP_LISTINGS.md must name ${entry.name}`);
-    assert.ok(doc.includes(entry.url), `docs/MCP_LISTINGS.md must include ${entry.url}`);
+    assert.ok(doc.includes(entry.name), `docs/internal/MCP_LISTINGS.md must name ${entry.name}`);
+    assert.ok(doc.includes(entry.url), `docs/internal/MCP_LISTINGS.md must include ${entry.url}`);
   }
 });
 

@@ -27,6 +27,6 @@ test("the first monthly progress report is published with every quality target",
     ]) {
       assert.match(text, new RegExp(`\\| ${criterion} \\|`), name);
     }
-    assert.match(text, /docs\/QUALITY\.md/, name);
+    assert.match(text, /docs\/internal\/QUALITY\.md/, name);
   }
 });

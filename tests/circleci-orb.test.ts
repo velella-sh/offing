@@ -85,9 +85,9 @@ test("the scan command writes the report before it applies the gate", async () =
 });
 
 test("the adoption guide shows one CircleCI snippet that runs the published Orb", async () => {
-  const text = await readFile(resolve("docs/ADOPTION.md"), "utf8");
+  const text = await readFile(resolve("docs/internal/ADOPTION.md"), "utf8");
   const heading = text.indexOf("## CircleCI");
-  assert.ok(heading !== -1, "docs/ADOPTION.md has a CircleCI section");
+  assert.ok(heading !== -1, "docs/internal/ADOPTION.md has a CircleCI section");
   const next = text.indexOf("\n## ", heading + 1);
   const section = text.slice(heading, next === -1 ? undefined : next);
   assert.equal([...section.matchAll(/```yaml/g)].length, 1, "the section has exactly one yaml snippet");

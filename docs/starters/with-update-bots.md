@@ -128,7 +128,7 @@ Validate before committing:
 npx --yes --package renovate -- renovate-config-validator renovate.json
 ```
 
-Renovate now retargets `node-sass` updates to `sass` and keeps the `node-version` datasource on 22 or later. It still decides when to open the pull request and how to group it. More detail: [Feeding Renovate](../ADOPTION.md#feeding-renovate).
+Renovate now retargets `node-sass` updates to `sass` and keeps the `node-version` datasource on 22 or later. It still decides when to open the pull request and how to group it. More detail: [Feeding Renovate](../internal/ADOPTION.md#feeding-renovate).
 
 ## Set up Dependabot
 
@@ -149,7 +149,7 @@ updates:
           - "request"
 ```
 
-The grouping is the point: Dependabot already updates those packages, and the group makes the deprecated ones land together so the migration is reviewed as one change. Dependabot does not replace `node-sass` with `sass` and has no runtime pin; those two parts come from Offing's findings and the Renovate fragment. More detail: [Feeding Dependabot](../ADOPTION.md#feeding-dependabot).
+The grouping is the point: Dependabot already updates those packages, and the group makes the deprecated ones land together so the migration is reviewed as one change. Dependabot does not replace `node-sass` with `sass` and has no runtime pin; those two parts come from Offing's findings and the Renovate fragment. More detail: [Feeding Dependabot](../internal/ADOPTION.md#feeding-dependabot).
 
 ## Keep the lifecycle gate in CI
 

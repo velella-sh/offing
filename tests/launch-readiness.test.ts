@@ -181,7 +181,7 @@ test("reports measured zeros, unavailable evidence, and matching Markdown status
   );
   assert.deepEqual(checks.get("Adoption")?.evidence, [
     `https://github.com/velella-sh/offing/blob/${commit}/metrics/2026-W47.json`,
-    `https://github.com/velella-sh/offing/blob/${commit}/docs/ADOPTION.md#outside-repositories-in-ci`,
+    `https://github.com/velella-sh/offing/blob/${commit}/docs/internal/ADOPTION.md#outside-repositories-in-ci`,
   ]);
   assertReadinessParity(renderReadiness(result), JSON.stringify(result));
 });

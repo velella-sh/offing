@@ -8,7 +8,7 @@ CI rejects a pull request that edits a generated or release-time file, so these 
 
 - **Never edit `CHANGELOG.md`.** Add one fragment file under `changes/` instead (see [changes/README.md](changes/README.md)). Only the release pull request, whose title starts with `chore: release`, changes `CHANGELOG.md`.
 - **A change to `README.md` or `docs/QUICKSTART.md` also updates its translations** under `docs/i18n/` (`es`, `fa`, `ja`, `pt`, `zh`) and their `source_sha256`. CI fails while one is stale; `node tools/check-translations.ts` lists them with the new hash.
-- **Never commit a generated file** (`docs/llms-full.txt`, `dist/action/index.js`, `docs/sitemap.xml`, and the rest of the build-time list in [docs/generated-files.md](docs/generated-files.md)). Change the source and regenerate locally.
+- **Never commit a generated file** (`docs/llms-full.txt`, `dist/action/index.js`, `docs/sitemap.xml`, and the rest of the build-time list in [docs/internal/generated-files.md](docs/internal/generated-files.md)). Change the source and regenerate locally.
 - **A pull request that changes `.github/workflows/**` needs a `## Workflow changes` section in its body**, with `- Reason:` and `- Budget effect:` lines (the runner-minute effect on pull-request runs). CI fails without it. Use [.github/pull_request_template.md](.github/pull_request_template.md) even when you create the pull request from the command line (`gh pr create --body-file`, not a bare `--body`).
 - **Run `npm run check` before you open the pull request.** It is the same gate CI runs.
 
@@ -67,7 +67,7 @@ Trust rules that apply to every change:
 | `docs/state-of-eol.md` tables | `node dist/tools/coverage-matrix.js --site` (source: `benchmarks/public-repositories/` and `registry/*.json`; the committed page keeps a placeholder between its markers and the Pages workflow fills the tables; no pull request commits them) |
 | `docs/ROADMAP.md` | `node planning/roadmap/roadmap-md.ts` (source: `planning/roadmap/`) |
 
-CI fails when generated output drifts from its source. Exceptions not committed on `main`: `dist/action/index.js` (each merge rewrote the same minified lines, so parallel pull requests conflicted; release tags still need it — see `docs/RELEASING.md`, step 5); and `docs/llms-full.txt`, `docs/sitemap.xml`, and `docs/dashboard/data.json` (Pages generates them during the site build; `check:llms`, `check:sitemap`, and `check:dashboard` fail when the sources would not produce a well-formed site).
+CI fails when generated output drifts from its source. Exceptions not committed on `main`: `dist/action/index.js` (each merge rewrote the same minified lines, so parallel pull requests conflicted; release tags still need it — see `docs/internal/RELEASING.md`, step 5); and `docs/llms-full.txt`, `docs/sitemap.xml`, and `docs/dashboard/data.json` (Pages generates them during the site build; `check:llms`, `check:sitemap`, and `check:dashboard` fail when the sources would not produce a well-formed site).
 
 ## Working on an issue
 
@@ -76,7 +76,7 @@ CI fails when generated output drifts from its source. Exceptions not committed 
 3. **One issue = one pull request.** If you find more work, open a follow-up issue instead of growing the PR.
 4. Add or update tests for observable behavior. Keep JSON output deterministic and stable across platforms.
 5. Run `npm run check` and make sure it passes.
-6. Self-check the diff against the [review rubric](docs/REVIEW.md) (scope, correct layer, real tests, honest docs) and fix every item that would block a merge.
+6. Self-check the diff against the [review rubric](docs/internal/REVIEW.md) (scope, correct layer, real tests, honest docs) and fix every item that would block a merge.
 7. Open the PR with `Closes #<issue>` and list the commands you ran. For rule changes, link the evidence.
 
 ## Parallel-task protocol
@@ -131,7 +131,7 @@ Prefer adding new per-item files instead of editing assembled or shared registri
 
 ## Quality bar
 
-Reference quality is measured in [docs/QUALITY.md](docs/QUALITY.md) and enforced by `npm run check`, which runs `check:quality`. A failing run blocks the pull request, and no one may merge past it.
+Reference quality is measured in [docs/internal/QUALITY.md](docs/internal/QUALITY.md) and enforced by `npm run check`, which runs `check:quality`. A failing run blocks the pull request, and no one may merge past it.
 
 - **File size:** median 300 lines or fewer. No hand-written `src/` file over 800 lines, and none over 1,000, unless it is in the allowlist.
 - **Complexity:** at most 15 per function. A function over 15 is not allowed unless it is in the allowlist.
@@ -146,7 +146,7 @@ Rules for every change:
 
 - New debt fails. Do not add a file over 800 lines, a function over 15, or any `any`.
 - Existing debt is listed in `benchmarks/quality-allowlist.json` with an owner and an `expires` date. When you fix a debt, remove or tighten its entry. Never edit the allowlist to make a change pass: do not add an entry or raise a ceiling.
-- Before you change anything these criteria cover (`src/`, `tools/`, `tests/`, `benchmarks/`, `tsconfig.json`, `.github/workflows/`), read [docs/QUALITY.md](docs/QUALITY.md).
+- Before you change anything these criteria cover (`src/`, `tools/`, `tests/`, `benchmarks/`, `tsconfig.json`, `.github/workflows/`), read [docs/internal/QUALITY.md](docs/internal/QUALITY.md).
 
 ## Dependencies
 
@@ -161,7 +161,7 @@ Do not add it if the check reports an end-of-life, deprecated, or retired result
 
 ## More
 
-- [docs/REVIEW.md](docs/REVIEW.md) — review rubric for agent pull requests: what to check beyond CI, and what must block a merge
+- [docs/internal/REVIEW.md](docs/internal/REVIEW.md) — review rubric for agent pull requests: what to check beyond CI, and what must block a merge
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution paths and review expectations
 - [docs/ROADMAP.md](docs/ROADMAP.md) — phases and what each one delivers
 - [docs/DETECTORS.md](docs/DETECTORS.md) — detector and registry authoring

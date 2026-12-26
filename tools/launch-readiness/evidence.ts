@@ -173,7 +173,7 @@ export async function readAdoption(directory: string, date: string, commit: stri
       evidence: [
         `${repository}/blob/${commit}/metrics/${name}`,
         ...(usage ? [`${repository}/blob/${commit}/metrics/ci-usage/${usage.name}`] : []),
-        `${repository}/blob/${commit}/docs/ADOPTION.md#outside-repositories-in-ci`,
+        `${repository}/blob/${commit}/docs/internal/ADOPTION.md#outside-repositories-in-ci`,
       ],
     };
   }

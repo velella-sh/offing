@@ -112,7 +112,7 @@ Agents working on Offing itself follow the same rule the Check before adding wor
 npm run dev -- check pkg:npm/request@2.88.2
 ```
 
-The rule is stated for contributors in [AGENTS.md](../AGENTS.md#dependencies), and the `self-scan` CI job backs it up by failing on any finding the baseline does not cover (see [ADOPTION.md](ADOPTION.md#scanning-this-repository)).
+The rule is stated for contributors in [AGENTS.md](../AGENTS.md#dependencies), and the `self-scan` CI job backs it up by failing on any finding the baseline does not cover (see [ADOPTION.md](internal/ADOPTION.md#scanning-this-repository)).
 
 ## Discovery and host compatibility
 

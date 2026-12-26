@@ -113,4 +113,4 @@ Removal deletes the installed plugin cache. It does not modify the repository be
 - Tool results can contain repository paths and short source excerpts and are returned to the Codex host.
 - The host remains responsible for filesystem approvals and any later edits an agent makes.
 
-See [Privacy](PRIVACY.md) for the complete data boundary and [Codex submission](CODEX_SUBMISSION.md) for public-directory review status.
+See [Privacy](PRIVACY.md) for the complete data boundary and [Codex submission](internal/CODEX_SUBMISSION.md) for public-directory review status.

@@ -29,7 +29,7 @@ declaration or usage lives.
   manifest update cannot see ([ARCHITECTURE.md](../ARCHITECTURE.md)).
 - **A grouped update fragment.** `offing dependabot-config .` prints a `dependabot.yml` fragment
   that groups the deprecated packages Offing found; it writes no files
-  ([ADOPTION.md](../ADOPTION.md#feeding-dependabot)).
+  ([ADOPTION.md](../internal/ADOPTION.md#feeding-dependabot)).
 - **Offline runs.** The check uses bundled data and never contacts GitHub
   ([DATA.md](../DATA.md)).
 
@@ -40,4 +40,4 @@ declaration or usage lives.
    version problems.
 3. Merge the printed Dependabot fragment so the deprecated packages Offing found arrive in one
    grouped pull request per directory, after reviewing the YAML as described in
-   [ADOPTION.md](../ADOPTION.md#feeding-dependabot).
+   [ADOPTION.md](../internal/ADOPTION.md#feeding-dependabot).

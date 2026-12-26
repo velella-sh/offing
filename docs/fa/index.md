@@ -64,7 +64,7 @@ steps:
 
 ## مسیرهای بعدی
 
-- [شروع سریع فارسی](QUICKSTART.md)
+- [شروع سریع فارسی](../i18n/fa/QUICKSTART.md)
 - [مرجع CLI](../CLI.md)
 - [راهنمای GitHub Action](../GITHUB_ACTION.md)
 - [ماتریس سازگاری](../COMPATIBILITY.md)

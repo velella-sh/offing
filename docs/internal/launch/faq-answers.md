@@ -1,6 +1,6 @@
 ---
 title: Evidence for launch questions
-permalink: /launch/faq-answers/
+permalink: /internal/launch/faq-answers/
 ---
 
 # Evidence for launch questions

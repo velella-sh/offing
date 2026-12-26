@@ -137,7 +137,6 @@ lines.push(
   "## Earlier roadmaps",
   "",
   "- [Three-month launch roadmap (completed)](roadmap-archive/2026-launch.md)",
-  "- [Post-launch notes](NEXT.md)",
   "",
 );
 

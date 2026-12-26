@@ -28,13 +28,13 @@ import { pathToFileURL } from "node:url";
 export const MUTATION_BASELINE_SCHEMA = "offing.mutation-baseline.v1";
 export const MUTATION_BASELINE_PATH = "benchmarks/mutation-baseline.json";
 export const DEFAULT_MUTATION_REPORT = "artifacts/mutation-report.json";
-/** The mutation target in docs/QUALITY.md. A file without a baseline entry must meet it. */
+/** The mutation target in docs/internal/QUALITY.md. A file without a baseline entry must meet it. */
 export const MUTATION_TARGET = 60;
 /** A score may not fall below its baseline by more than this many points. */
 export const SCORE_TOLERANCE = 0.5;
 /** Written by the tool, so a manual `--update` cannot drop the file's guidance. */
 export const MUTATION_BASELINE_NOTE =
-  "Per-file mutation scores measured from the nightly mutation workflow on main. A score may rise or a file may be added; a score may never fall and a live file's entry may never be removed. Run the mutation baseline tool with --update after a complete run to record an improvement. See docs/QUALITY.md section 7.";
+  "Per-file mutation scores measured from the nightly mutation workflow on main. A score may rise or a file may be added; a score may never fall and a live file's entry may never be removed. Run the mutation baseline tool with --update after a complete run to record an improvement. See docs/internal/QUALITY.md section 7.";
 
 export interface MutantStatus {
   status: string;

@@ -20,7 +20,7 @@ on, at the start of an agent's work, while it works, and in CI. Technical debt s
 end date. The rules below record that.
 
 1. **Nine criteria define reference quality**: file size, function size, complexity, type safety, boundaries,
-   coverage, mutation score, docs, and security. [QUALITY.md](../QUALITY.md) holds each target, the check that enforces
+   coverage, mutation score, docs, and security. [QUALITY.md](../internal/QUALITY.md) holds each target, the check that enforces
    it, the current number, and the check that keeps the allowlist empty.
 2. **Every criterion is enforced by a failing check.** The check runs in `npm run check` (the gate CI runs) or
    in a named CI job that a pull request cannot merge past. "Measured but not enforced" is not allowed. Where a

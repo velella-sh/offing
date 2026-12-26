@@ -5,13 +5,13 @@ description: "Where the Offing MCP server appears in public directories, how eac
 
 # MCP directory listings
 
-Where the Offing MCP server appears in public directories, how each listing stays current, and which account owns it. The weekly workflow [`.github/workflows/mcp-listings.yml`](../.github/workflows/mcp-listings.yml) fetches every checkable listing and compares the shown version to [`server.json`](../server.json). Scans never use these URLs.
+Where the Offing MCP server appears in public directories, how each listing stays current, and which account owns it. The weekly workflow [`.github/workflows/mcp-listings.yml`](../../.github/workflows/mcp-listings.yml) fetches every checkable listing and compares the shown version to [`server.json`](../../server.json). Scans never use these URLs.
 
 The date is the most recent direct check. A dash means the row has no dated verification or no confirmed npm package, as applicable. To browse the repository documentation through a separate MCP service, use [GitMCP for Offing](https://gitmcp.io/velella-sh/offing).
 
 | Directory | Listing URL | Status | Checked (UTC) | npm package | How it updates | Account owner | Check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Official MCP Registry | https://registry.modelcontextprotocol.io/v0/servers?search=offing | Listed | 2026-12-05 | `@velella/offing` | Republished per release by the `registry` job in [`publish.yml`](../.github/workflows/publish.yml) from `server.json` | `arminazimi` GitHub (OIDC / `mcp-publisher`) | Fetches `/v0/servers/io.github.velella-sh%2Foffing/versions/latest` |
+| Official MCP Registry | https://registry.modelcontextprotocol.io/v0/servers?search=offing | Listed | 2026-12-05 | `@velella/offing` | Republished per release by the `registry` job in [`publish.yml`](../../.github/workflows/publish.yml) from `server.json` | `arminazimi` GitHub (OIDC / `mcp-publisher`) | Fetches `/v0/servers/io.github.velella-sh%2Foffing/versions/latest` |
 | GitHub MCP Registry | https://github.com/mcp/velella-sh/offing | Requested, listing URL returns 404 | 2026-12-05 | — | Manual onboarding, then versions sync from the official Registry | GitHub curation; request from `arminazimi` | HTTP status of the listing URL |
 | VS Code / Copilot MCP gallery | https://github.com/mcp/velella-sh/offing | Uses the pending GitHub MCP Registry entry | 2026-12-05 | — | Same GitHub MCP Registry entry; no separate publish step | Same as GitHub MCP Registry | Same check as GitHub MCP Registry |
 | Docker MCP Catalog | https://hub.docker.com/mcp | [Submission closed without merging](https://github.com/docker/mcp-registry/pull/6199); catalog source returns 404 | 2026-12-05 | — | Catalog pins a commit in `servers/offing/server.yaml` | `arminazimi` GitHub (upstream PR author) | Raw `servers/offing/server.yaml` on `main` when present |

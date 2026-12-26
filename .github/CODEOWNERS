@@ -41,7 +41,7 @@
 /benchmarks/quality-allowlist.json   @arminazimi
 /.github/workflows/ci.yml            @arminazimi
 /.githooks/                          @arminazimi
-/docs/QUALITY.md                     @arminazimi
+/docs/internal/QUALITY.md                     @arminazimi
 
 # Shared registry data (not a single ecosystem).
 

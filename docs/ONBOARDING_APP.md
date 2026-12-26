@@ -7,7 +7,7 @@ description: What the Offing onboarding app does before you install it — permi
 
 The Offing GitHub App opens one reviewed pull request per selected repository. That pull request adds a SHA-pinned Offing workflow and config so lifecycle scans run in your own Actions. Read this page before you install: it covers the permissions GitHub will show, what lands in the pull request, how to remove everything, and what the app does with your code.
 
-Install when a public listing is available (see [Distribution status](DISTRIBUTION.md)). Until then, the source and operator notes live under [`integrations/github-app/`](https://github.com/velella-sh/offing/tree/main/integrations/github-app). For a workflow you add by hand, use the [GitHub Action](GITHUB_ACTION.md) instead.
+Install when a public listing is available (see [Distribution status](internal/DISTRIBUTION.md)). Until then, the source and operator notes live under [`integrations/github-app/`](https://github.com/velella-sh/offing/tree/main/integrations/github-app). For a workflow you add by hand, use the [GitHub Action](GITHUB_ACTION.md) instead.
 
 ## What happens on install
 

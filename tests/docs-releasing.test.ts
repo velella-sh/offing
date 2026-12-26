@@ -10,18 +10,18 @@ test("CI documentation and component pins match the release version", () => {
   execFileSync(process.execPath, ["tools/release-pins.ts", "--check"], { stdio: "pipe" });
 });
 
-test("docs/RELEASING.md only names npm scripts that exist", async () => {
-  const text = await read("docs/RELEASING.md");
+test("docs/internal/RELEASING.md only names npm scripts that exist", async () => {
+  const text = await read("docs/internal/RELEASING.md");
   const { scripts } = JSON.parse(await read("package.json")) as { scripts: Record<string, string> };
   const named = new Set([...text.matchAll(/npm run ([a-z][a-z:-]*)/g)].map((match) => match[1]!));
   assert.ok(named.size >= 6);
   for (const script of named) assert.ok(scripts[script], `npm run ${script} does not exist`);
 });
 
-test("docs/RELEASING.md links to files and workflows that exist", async () => {
-  const text = await read("docs/RELEASING.md");
+test("docs/internal/RELEASING.md links to files and workflows that exist", async () => {
+  const text = await read("docs/internal/RELEASING.md");
   for (const link of new Set([...text.matchAll(/\]\(([A-Za-z0-9_./-]+\.md)\)/g)].map((match) => match[1]!))) {
-    await access(resolve("docs", link));
+    await access(resolve("docs/internal", link));
   }
   for (const path of ["CHANGELOG.md", "benchmarks/thresholds.json", ".github/workflows/release.yml"]) {
     assert.ok(text.includes(path), `${path} should be covered`);
@@ -74,7 +74,7 @@ test("the publish workflow uses trusted publishing with least privilege and guar
   assert.match(guard, /GITHUB_REF_NAME/);
   assert.match(guard, /merge-base --is-ancestor/);
   // The docs name the calling workflow npm matches for trusted publishing.
-  const docs = await read("docs/RELEASING.md");
+  const docs = await read("docs/internal/RELEASING.md");
   assert.match(docs, /workflow filename `release\.yml`/);
   await access(resolve(".github/workflows/publish.yml"));
 });
@@ -116,7 +116,7 @@ test("the registry job publishes server.json with a pinned, checksum-verified mc
 });
 
 test("the release steps include publishing to the MCP Registry, after npm", async () => {
-  const docs = await read("docs/RELEASING.md");
+  const docs = await read("docs/internal/RELEASING.md");
   const npmStep = docs.indexOf("**Publish to npm.**");
   const registryStep = docs.indexOf("**Publish to the MCP Registry.**");
   assert.ok(npmStep !== -1 && registryStep > npmStep, "registry step comes after the npm step");

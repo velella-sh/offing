@@ -163,7 +163,7 @@ test("the publish guard accepts only the release branch tip that adds the bundle
 });
 
 test("the docs describe where the bundle lives now", async () => {
-  const releasing = await read("docs/RELEASING.md");
+  const releasing = await read("docs/internal/RELEASING.md");
   assert.match(releasing, /## Action bundles on release tags/);
   assert.match(releasing, /release\/vX\.Y\.Z/);
   assert.match(releasing, /git tag -a vX\.Y\.Z -m "vX\.Y\.Z" FETCH_HEAD/);

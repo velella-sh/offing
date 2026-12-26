@@ -500,14 +500,14 @@ test("generateMonthlyReport creates a complete markdown document with all sectio
   assert.match(report, /\| Landing page \| Clicks \| Impressions \|/);
   assert.match(report, /\| https:\/\/velella\.sh\/offing\/RULES\/ \| 42 \| 530 \|/);
   assert.match(report, /\| https:\/\/velella\.sh\/offing\/eol\/ \| 18 \| 410 \|/);
-  assert.match(report, /\[docs\/ADOPTION\.md\]\(docs\/ADOPTION\.md\)/);
+  assert.match(report, /\[docs\/internal\/ADOPTION\.md\]\(docs\/internal\/ADOPTION\.md\)/);
   assert.match(report, /\[`metrics\/adoption\/2026-10-28\.json`\]\(metrics\/adoption\/2026-10-28\.json\)/);
   assert.match(report, /^## Reference quality$/m);
   assert.match(report, /\| Criterion \| Target \| Current \| Change vs last month \|/);
   assert.match(report, /\| File size \| .* \| 1 file over 800 \| -1 \|/);
   assert.match(report, /\| Complexity \| .* \| 187 functions over 15 \| -4 \|/);
   assert.match(report, /\| Remaining debt \| .* \| 187 over complexity; 573 non-null \| -20 \|/);
-  assert.match(report, /\[docs\/QUALITY\.md\]\(docs\/QUALITY\.md\)/);
+  assert.match(report, /\[docs\/internal\/QUALITY\.md\]\(docs\/internal\/QUALITY\.md\)/);
   assert.match(report, /\[`metrics\/quality\/2026-11-03\.json`\]\(metrics\/quality\/2026-11-03\.json\)/);
   assert.match(report, /^## Review responsiveness$/m);
   assert.match(report, /\*\*2 working days\*\* of a first-time contributor opening a pull request/);
