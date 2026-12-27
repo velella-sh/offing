@@ -15,8 +15,8 @@ authors:
 repository-code: "https://github.com/velella-sh/offing"
 url: "https://velella.sh/offing/"
 license: Apache-2.0
-version: 0.1.5
-date-released: "2026-12-24"
+version: 0.1.6
+date-released: "2026-12-28"
 keywords:
   - end-of-life
   - deprecation

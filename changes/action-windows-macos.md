@@ -1,1 +1,0 @@
-- Support the GitHub Action on Windows and macOS runners; CI runs its conformance check on both. (#1691)

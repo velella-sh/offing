@@ -1,1 +1,0 @@
-- Remove the `countdown`, `glance`, `status-card`, `wrapped` and `timelapse` commands; use `forecast` and `scan`.

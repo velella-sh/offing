@@ -1,1 +1,0 @@
-- Link each forecast `No data` entry to Ebb's new-product form, prefilled with the component and PURL. (#1706)

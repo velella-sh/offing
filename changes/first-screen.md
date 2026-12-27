@@ -1,1 +1,0 @@
-- Show only `scan`, `fix` and `guard` in `offing --help`; `offing --help --all` prints every command.

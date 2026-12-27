@@ -6,7 +6,7 @@
       "tool": {
         "driver": {
           "name": "Offing",
-          "version": "0.1.5",
+          "version": "0.1.6",
           "informationUri": "https://github.com/velella-sh/offing",
           "rules": [
             {
