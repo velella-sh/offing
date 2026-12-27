@@ -88,11 +88,11 @@ test("check-snippet emits code, replacement, and evidence in JSON", () => {
     findings.map(({ code, replacement }: { code: string; replacement: string | null }) => [code, replacement]),
     [
       ["value = datetime.utcnow()", "datetime.now(datetime.UTC)"],
-      // Ebb lists the deprecation and the removal as separate rules.
-      ["platform.java_ver()", null],
       ["platform.java_ver()", null],
     ],
   );
+  // Ebb has a deprecation and a removal rule for java_ver; only the removal is reported.
+  assert.equal(findings[1].ruleId, "python.symbol.platform.java-ver.removed");
   assert.match(findings[0].source.url, /^https:\/\/docs\.python\.org\//);
 });
 
