@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 534 of Themoji.xcodeproj/project.pbxproj reads `\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 9.1;`, an iOS deployment target below 13. Apple's App Store upcoming requirements require iOS and iPadOS apps uploaded to App Store Connect to target iOS 13 or later starting September 9, 2026 (https://developer.apple.com/news/upcoming-requirements/?id=0992026a)."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 249,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 249 of Gemfile.lock is `xcpretty-travis-formatter (1.0.0)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

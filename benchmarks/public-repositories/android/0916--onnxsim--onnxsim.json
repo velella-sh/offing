@@ -956,6 +956,15 @@
         "url": "https://ubuntu.com/about/release-cycle",
         "note": "At 29ca92fe4817df61c381e09636151a4f545071b1, .github/workflows/renesas-integration.yml:157 reads `container: ubuntu:22.04`; this is inside the release line container.ubuntu.eol-22.04 covers (deadline 2027-06-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/ruby-cumo-integration.yml",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 61 of .github/workflows/ruby-cumo-integration.yml is `ruby-version: \"3.3\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

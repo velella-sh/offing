@@ -3,5 +3,15 @@
   "commit": "c410830654fa0e275aef687254e7c1a3d9377ec6",
   "ecosystem": "swift",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 260,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 260 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
+    }
+  ]
 }

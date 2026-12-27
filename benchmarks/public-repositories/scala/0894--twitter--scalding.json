@@ -48,6 +48,24 @@
         "note": "Reviewed at this commit: read line 60 of build.sbt, which holds `scalaVersion := \"2.11.12\",`; it matches the declared range of registry rule scala.runtime.eol-2.11, whose sources record a Scala 2.11 release the Scala development guarantees page lists as end-of-life since 2016. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 60
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.4",
+      "path": ".github/workflows/CI.yml",
+      "line": 124,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 124 of .github/workflows/CI.yml is `ruby-version: 2.4`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.4",
+      "path": ".github/workflows/publish.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 28 of .github/workflows/publish.yml is `ruby-version: 2.4`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

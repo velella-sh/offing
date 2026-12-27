@@ -13,6 +13,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At ceb007633eab1b33e092243b332247e72489d375, scripts/changelog.py:4 reads `# requires-python = \">=3.10\"`; this is inside the release line python.runtime.eol-3.10-and-older covers (deadline 2026-10-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 224,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 224 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }
