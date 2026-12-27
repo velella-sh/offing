@@ -1,1 +1,0 @@
-- The GitLab mirror of a release is now pushed after the package is on npm, so the CI/CD Catalog release no longer times out, and the docs no longer say the component is already listed. (#1696)

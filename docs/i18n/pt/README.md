@@ -82,7 +82,7 @@ Adicione ao CI:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.5
+- uses: velella-sh/offing@v0.1.6
 ```
 
 Ele comenta no pull request uma única vez e atualiza o comentário a cada push.

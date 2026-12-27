@@ -1,1 +1,0 @@
-- Move a Dockerfile, Compose or job image past a release line with an announced end of life, so `offing fix` writes `node:24` instead of `node:22` and the fix can earn a `passed` verdict. (#1507)

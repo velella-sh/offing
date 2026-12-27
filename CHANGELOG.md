@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+## 0.1.6 - 2026-12-28
+
+- Support the GitHub Action on Windows and macOS runners; CI runs its conformance check on both. (#1691)
+- Report end-of-life Bun versions pinned in the top-level `packageManager` field of `package.json`.
+- **Changed default:** with `mode` unset, the GitHub Action now reports only the findings a pull request adds (`diff`) instead of the whole checkout, and fetches the base and head commits itself on a shallow checkout. Set `mode: scan` for the old behavior; `sbom`, `image`, `paths`, `baseline` and `release-gate-days` keep `scan` on their own. (#1684)
+- Report end-of-life runtimes pinned in `setup-go`, `setup-java`, `setup-ruby`, `setup-php`, `setup-beam`, `setup-bun` and `setup-deno` workflow steps. (#1679)
+- Translate the six `offing --help` comments that stayed English in every language (`codemod test`, `init --hooks-for`, `--list` and `--remove`, `proof verify`).
+- Upgrade to Ebb 0.3.1 and import only its official entry points; bundled lifecycle data and successor targets change with it. (#1651)
+- Show only `scan`, `fix` and `guard` in `offing --help`; `offing --help --all` prints every command.
+- Raise Python notebook kernel metadata and Helm `PodDisruptionBudget` API versions in `offing fix`, and group uncovered findings by cause in the codemod coverage report.
+- Move a Dockerfile, Compose or job image past a release line with an announced end of life, so `offing fix` writes `node:24` instead of `node:22` and the fix can earn a `passed` verdict. (#1507)
+- The GitLab mirror of a release is now pushed after the package is on npm, so the CI/CD Catalog release no longer times out, and the docs no longer say the component is already listed. (#1696)
+- Report end-of-life Elixir, Deno and Bun base images, including Elixir OTP and Deno/Bun image variants.
+- Link each npm download count on a fix pull request to the measured period, not to the moving "last-week" address, so the number can be reproduced.
+- Link each forecast `No data` entry to Ebb's new-product form, prefilled with the component and PURL. (#1706)
+- **Breaking:** `offing check`, `offing lookup`, `offing recommend`, `offing rules lint`, and the `check_dependency` and `recommend_version` MCP tools are removed: end-of-life answers come from [Ebb](https://velella.sh/ebb/) (`npx @velella/ebb check`, `npx @velella/ebb versions`). `offing new-rule` is renamed to `offing new-fixtures`, the dependency hooks now ask `offing guard --protocol`, and rule requests go to Ebb (#1661, #1662, #1663, #1664, #1665).
+- Name each forecast window of the organization dashboard chart by both ends (`3 to 6 months`): the windows do not overlap, so `Within 12 months` showed only months 6 to 12.
+- Show the deadline, target version and upgrade path of an ending Node.js or Python line in `offing plan`, with their sources. (#1658)
+- Remove the `countdown`, `glance`, `status-card`, `wrapped` and `timelapse` commands; use `forecast` and `scan`.
+- Refuse a mistyped or unknown option with a usage error (exit 2) in `scan`, `baseline`, `explain`, `context`, `report-issue`, `forecast`, `receipt`, `rollup`, `diff`, `doctor`, `data`, `capabilities`, `renovate-preset` and `dependabot-config`, instead of ignoring it and reporting different results than you asked for.
+- Grant `issues: write` in the `offing-upgrade.yml` workflow template, so a `/offing upgrade` comment on an issue gets its reply instead of a 403 warning. (#1463)
+
 ## 0.1.5 - 2026-12-24
 
 - The Action can turn on GitHub auto-merge for a verified fix pull request: list the allowed fixers in the `auto-merge` input or `autoMerge` in `.offing.json`. It is off by default and is turned on only inside `pullRequests.window`. A fix or upgrade update now turns off auto-merge that was already on before pushing new content.

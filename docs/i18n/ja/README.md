@@ -82,7 +82,7 @@ CI に追加するには:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.5
+- uses: velella-sh/offing@v0.1.6
 ```
 
 プルリクエストにコメントを 1 件投稿し、プッシュのたびにそのコメントを更新します。
