@@ -58,6 +58,8 @@ const removeIn313 = [
   "xdrlib",
   "lib2to3",
 ];
+// Removals outside PEP 594 and 3.12; only their presence is checked here.
+const otherRemovals = ["binhex", "tkinter.tix", "typing.io-re", "sre"];
 
 test("a module import removed by the target is a blocker at its exact location", async () => {
   const result = await report("3.13");
@@ -121,7 +123,8 @@ test("every removed standard-library module has a sourced removal rule and a mod
   const rules = new Map(
     registry.rules.filter((rule) => rule.id.startsWith("python.module.")).map((rule) => [rule.id, rule]),
   );
-  assert.equal(rules.size, removeIn312.length + removeIn313.length);
+  assert.equal(rules.size, removeIn312.length + removeIn313.length + otherRemovals.length);
+  for (const module of otherRemovals) assert.ok(rules.has(`python.module.${module}.removed`), module);
   for (const module of [...removeIn312, ...removeIn313]) {
     const rule = rules.get(`python.module.${module}.removed`);
     assert.ok(rule, `${module} has a removal rule`);

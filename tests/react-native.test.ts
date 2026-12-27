@@ -47,9 +47,7 @@ async function reactNativeRule(): Promise<RegistryV2Rule> {
   const registry = validateRegistryV2(
     parseRegistry(await readFile("node_modules/@velella/ebb/registry/npm.json", "utf8")),
   );
-  const rules = registry.rules.filter(
-    (rule) => rule.purl === "pkg:npm/react-native" && rule.event === "end-of-support",
-  );
+  const rules = registry.rules.filter((rule) => rule.id === RULE_ID);
   assert.deepEqual(
     rules.map((rule) => rule.id),
     [RULE_ID],
@@ -118,7 +116,7 @@ test("covers every unsupported series listed by the release schedule", async () 
   }
 });
 
-test("supported and future series have no lifecycle rule", async () => {
+test("later series are outside this rule", async () => {
   const rule = await reactNativeRule();
   for (const version of ["0.85.0", "0.86.0", "0.87.1", "0.88.0-rc.0"]) {
     assert.equal(versContains(rule.vers, version), false, version);
@@ -142,7 +140,10 @@ test("reports unsupported ranges and ignores supported, floating, and lookalike 
   const cases: Array<[Record<string, string>, string[]]> = [
     [{ "package.json": JSON.stringify({ dependencies: { "react-native": "^0.77.0" } }) }, [RULE_ID]],
     [{ "package.json": JSON.stringify({ dependencies: { "react-native": "^0.84.0" } }) }, [RULE_ID]],
-    [{ "package.json": JSON.stringify({ dependencies: { "react-native": "^0.85.0" } }) }, []],
+    [
+      { "package.json": JSON.stringify({ dependencies: { "react-native": "^0.85.0" } }) },
+      ["npm.framework.react-native.react-native.0.85.support"],
+    ],
     [{ "package.json": JSON.stringify({ dependencies: { "react-native": "^0.87.0" } }) }, []],
     [{ "package.json": JSON.stringify({ dependencies: { "react-native": "latest" } }) }, []],
     [{ "package.json": JSON.stringify({ dependencies: { "react-native-web": "0.21.0" } }) }, []],

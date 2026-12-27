@@ -10,8 +10,8 @@
   "pin": {
     "asOf": "2026-11-28",
     "offingCommit": "d5e7dc194a59da49e20aee76fb03ea1fe0d123b2",
-    "ebbVersion": "0.3.1",
-    "ebbDigest": "sha256:bd08aafd1dd9daf37560139c36d8e89e1397e6e4084b0fdfaab1e4fc8ad7c0a8"
+    "ebbVersion": "0.3.2",
+    "ebbDigest": "sha256:e9055ffd810fd78425ad33adae64893465a67da225962bb57089ccf766e9fa26"
   },
   "arm": "plain",
   "taskId": "node-dates-format",

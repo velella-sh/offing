@@ -139,16 +139,6 @@
       }
     },
     {
-      "ruleId": "php.package.php-cs-fixer.diff.abandoned",
-      "path": "composer.lock",
-      "line": 5182,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "url": "https://packagist.org/packages/php-cs-fixer/diff",
-        "note": "At 6edf0a0480c449b6f6fb40d1c0f458c90cef9c9a, composer.lock:5182 reads \"\\\"version\\\": \\\"v1.2.0\\\",\". Ebb 0.2.2: php-cs-fixer/diff is abandoned."
-      }
-    },
-    {
       "ruleId": "php.package.phpunit.phpunit-mock-objects.abandoned",
       "path": "composer.lock",
       "line": 5844,

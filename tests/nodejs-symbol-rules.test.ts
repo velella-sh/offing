@@ -10,6 +10,7 @@ import { registryV2Issues, type RegistryV2Rule } from "@velella/ebb/registry";
 
 const root = join(import.meta.dirname, "..", "..");
 const prefix = "nodejs.symbol.";
+const OFFICIAL = /^https:\/\/(nodejs\.org|raw\.githubusercontent\.com\/nodejs\/node)\//;
 
 async function symbolRules(): Promise<(RegistryV2Rule & { usage: SymbolUsageMatcher[] })[]> {
   const registry = parseRegistry(
@@ -23,13 +24,13 @@ async function symbolRules(): Promise<(RegistryV2Rule & { usage: SymbolUsageMatc
   })[];
 }
 
-test("the Node.js registry carries 72 symbol-level rules with official evidence", async () => {
+test("the Node.js registry carries 78 symbol-level rules with official evidence", async () => {
   const rules = await symbolRules();
-  assert.equal(rules.length, 72);
+  assert.equal(rules.length, 78);
   for (const rule of rules) {
     assert.ok(
-      rule.sources.some((source) => source.url.startsWith("https://nodejs.org/")),
-      `${rule.id} cites nodejs.org`,
+      rule.sources.some((source) => OFFICIAL.test(source.url)),
+      `${rule.id} cites the Node.js project`,
     );
     assert.ok(
       rule.usage.length > 0 && rule.usage.every((matcher) => matcher.kind === "symbol"),

@@ -88,6 +88,8 @@ test("check-snippet emits code, replacement, and evidence in JSON", () => {
     findings.map(({ code, replacement }: { code: string; replacement: string | null }) => [code, replacement]),
     [
       ["value = datetime.utcnow()", "datetime.now(datetime.UTC)"],
+      // Ebb lists the deprecation and the removal as separate rules.
+      ["platform.java_ver()", null],
       ["platform.java_ver()", null],
     ],
   );
