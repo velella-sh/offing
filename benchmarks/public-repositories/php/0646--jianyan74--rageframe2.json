@@ -111,6 +111,15 @@
         "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
         "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:8519 reads \"\\\"version\\\": \\\"2.1.2\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
       }
+    },
+    {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.6.support",
+      "path": "composer.lock",
+      "line": 9877,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:9877 at this commit: `\"version\": \"6.5.14\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

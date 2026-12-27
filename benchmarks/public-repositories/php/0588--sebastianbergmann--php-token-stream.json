@@ -94,6 +94,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:75 at this commit: `- \"8.0\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-php.node12",
+      "path": ".github/workflows/ci.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/ci.yml:86 at this commit: `uses: \"shivammathur/setup-php@v1\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

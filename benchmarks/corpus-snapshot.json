@@ -38,7 +38,7 @@
       "repositories": 37
     },
     "github-actions": {
-      "findings": 4894,
+      "findings": 4895,
       "repositories": 651
     },
     "go": {
@@ -62,7 +62,7 @@
       "repositories": 187
     },
     "php": {
-      "findings": 438,
+      "findings": 452,
       "repositories": 69
     },
     "python": {
