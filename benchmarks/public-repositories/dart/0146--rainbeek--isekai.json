@@ -150,6 +150,24 @@
         "url": "https://github.com/tibdex/github-app-token",
         "note": "At 840bfbef8efac0b49dba839dc80a3369caa02a3f, .github/workflows/ci_dependabot.yml:24 reads \"uses: tibdex/github-app-token@3beb63f4bd073e61482598c45c71c1019b59b73a # v2\". Ebb 0.2.2: tibdex/github-app-token is archived."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "android/Gemfile.lock",
+      "line": 226,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 226 of android/Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "ios/Gemfile.lock",
+      "line": 303,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 303 of ios/Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

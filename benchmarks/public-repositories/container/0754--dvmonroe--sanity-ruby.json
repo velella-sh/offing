@@ -165,6 +165,51 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile-3.3:1 at this commit: `FROM ruby:3.3-alpine as base`: the image tag is at or below the bound of rule container.ruby.eol-3.3-and-older."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.6",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/ci.yml is `ruby: [2.6]`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.6",
+      "path": ".github/workflows/ci.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 9 of .github/workflows/ci.yml is `ruby: [2.6, 2.7, \"3.0\", \"3.3\"]`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/ci.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 9 of .github/workflows/ci.yml is `ruby: [2.6, 2.7, \"3.0\", \"3.3\"]`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.0",
+      "path": ".github/workflows/ci.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 9 of .github/workflows/ci.yml is `ruby: [2.6, 2.7, \"3.0\", \"3.3\"]`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/ci.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 9 of .github/workflows/ci.yml is `ruby: [2.6, 2.7, \"3.0\", \"3.3\"]`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

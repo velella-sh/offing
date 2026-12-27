@@ -50,6 +50,15 @@
         "url": "https://github.com/contributor-assistant/github-action",
         "note": "At 0ea8218450de1000e75bf12e21dccbfbbbdb4913, .github/workflows/cla.yml:24 reads \"uses: contributor-assistant/github-action@v2.3.0\". Ebb 0.2.2: contributor-assistant/github-action is archived."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 215,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 215 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

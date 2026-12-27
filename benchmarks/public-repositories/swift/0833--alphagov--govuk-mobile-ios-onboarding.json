@@ -22,6 +22,15 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "At 01dc0dc26e970be0d4efd6f3126bc8b0e53ca6fd, .ruby-version:1 reads `3.3.5`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 275,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 275 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

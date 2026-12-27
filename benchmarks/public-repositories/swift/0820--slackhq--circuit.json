@@ -52,6 +52,69 @@
         "url": "https://adoptium.net/support/",
         "note": "At a374f2b6f807bb483fd4e0a4d5e57e8543b747fe, samples/tutorial/build.gradle.kts:21 reads `jvmToolchain(libs.versions.jdk.get().toInt())`. Eclipse Temurin / OpenJDK 27 reaches end of availability in March 2027 (deadline 2027-03-31)."
       }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/benchmark.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 38 of .github/workflows/benchmark.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/ci.yml",
+      "line": 161,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 161 of .github/workflows/ci.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/ci.yml",
+      "line": 223,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 223 of .github/workflows/ci.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/ci.yml",
+      "line": 291,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 291 of .github/workflows/ci.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/ci.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 32 of .github/workflows/ci.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/ci.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 56 of .github/workflows/ci.yml is `java-version: '27'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 249,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 249 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

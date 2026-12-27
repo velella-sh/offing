@@ -503,6 +503,42 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 0939eb4f04d391cd78a9e472788bdf876a15b802, .github/workflows/ci.yml:254 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 232,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 232 of .github/workflows/ci.yml is `ruby-version: '3.2.6'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/ci.yml",
+      "line": 329,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 329 of .github/workflows/ci.yml is `ruby-version: '3.2'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/publish-release-resume.yml",
+      "line": 234,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 234 of .github/workflows/publish-release-resume.yml is `ruby-version: '3.2'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/publish-release.yml",
+      "line": 347,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 347 of .github/workflows/publish-release.yml is `ruby-version: '3.2'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

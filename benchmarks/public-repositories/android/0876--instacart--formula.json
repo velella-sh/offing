@@ -114,6 +114,24 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "At 423fe9bdbe70221f02ddac14adf3129818a6206f, Gemfile.lock:125 reads `ruby 3.3.12p206`. Ruby 3.3 reaches end-of-life on 2027-03-31 (deadline 2027-03-31)."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/build-workflow.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 25 of .github/workflows/build-workflow.yml is `ruby-version: '3.3.12'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/build-workflow.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 81 of .github/workflows/build-workflow.yml is `ruby-version: '3.3.12'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

@@ -430,6 +430,24 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 7265274fac136a0cfe6ee32ea37f32f06ea57672, .github/workflows/release.yaml:481 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-18-20",
+      "path": ".github/workflows/pr.yaml",
+      "line": 180,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 180 of .github/workflows/pr.yaml is `java-version: '18'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-18-20",
+      "path": ".github/workflows/release.yaml",
+      "line": 143,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 143 of .github/workflows/release.yaml is `java-version: '18'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }
