@@ -17,7 +17,7 @@ Where Offing is published, and where it is not. Install steps for working channe
 | Claude | Available from the repository marketplace | [Claude plugin](../CLAUDE_PLUGIN.md) · `claude plugin install offing --marketplace velella-sh/offing` |
 | Codex | Available from the repository marketplace; not in OpenAI's public plugin directory yet | [Codex plugin](../CODEX_PLUGIN.md) · [Submission](CODEX_SUBMISSION.md) |
 | GitHub | Published (Action and Marketplace) | [`velella-sh/offing`](https://github.com/velella-sh/offing) · [Marketplace](https://github.com/marketplace/actions/offing-lifecycle-intelligence) · [Action guide](../GITHUB_ACTION.md) |
-| GitLab | Component shipped; not listed in the CI/CD Catalog yet | [`templates/offing.yml`](https://github.com/velella-sh/offing/blob/main/templates/offing.yml) · [GitLab](../GITLAB.md) |
+| GitLab | Published (CI/CD Catalog component) | [Catalog](https://gitlab.com/explore/catalog/velella-sh/offing) · [GitLab](../GITLAB.md) |
 | VS Code | Source shipped; not on the Visual Studio Marketplace or Open VSX | [`extensions/vscode`](https://github.com/velella-sh/offing/tree/main/extensions/vscode) |
 
 Keeping a channel current after a release is part of [Releasing](RELEASING.md). Adoption counts for the public ones are measured only from public sources; see [Measuring adoption](ADOPTION.md).
