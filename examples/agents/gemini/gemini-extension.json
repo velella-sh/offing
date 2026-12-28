@@ -1,13 +1,13 @@
 {
   "name": "offing",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Check dependencies against evidence-backed lifecycle data before adding them, and find, explain, migrate, and verify deprecations.",
   "mcpServers": {
     "offing": {
       "command": "npx",
       "args": [
         "--yes",
-        "@velella/offing@0.1.6",
+        "@velella/offing@0.1.7",
         "mcp"
       ]
     }

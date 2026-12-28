@@ -1,1 +1,0 @@
-- `offing scan owner/repo` scans a public GitHub repository without an install step or a token; it needs `git`, fetches only the files the detectors read, and leaves nothing behind ([decision 0131](docs/decisions/0131-scan-remote-repository.md)).

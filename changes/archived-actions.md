@@ -1,1 +1,0 @@
-- Archived actions are reported with the successor Ebb names, on any ref including branches. `offing fix --check-inputs` and the fix pull request replace one with that successor when every input and output the step uses exists in it, and otherwise say why not. A replacement is never merged automatically.

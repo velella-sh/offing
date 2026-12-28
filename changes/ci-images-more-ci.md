@@ -1,1 +1,0 @@
-- `offing scan` now judges images in Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions ([#1834](https://github.com/velella-sh/offing/issues/1834)).

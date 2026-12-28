@@ -1,1 +1,0 @@
-- `offing scan` lists every GitHub Actions job as broken, dated, or undated with its earliest cause and source, and draws them on a timeline in text and HTML output; JSON gains an optional `jobs` array ([decision 0130](docs/decisions/0130-scan-ci-jobs.md)).
