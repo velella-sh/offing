@@ -12,6 +12,15 @@
         "kind": "maintainer-review",
         "note": "Read composer.json:20 at this commit: `\"php\" : \"~7.2\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:1 at this commit: `dist: trusty`; Travis CI runs on the version the rule names."
+      }
     }
   ]
 }

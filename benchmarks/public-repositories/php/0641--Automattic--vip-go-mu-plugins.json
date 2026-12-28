@@ -68,6 +68,42 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/core-tests.yml:118 at this commit: `php-version: 8.0`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "search/es-wp-query/.travis.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read search/es-wp-query/.travis.yml:28 at this commit: `dist: trusty`; Travis CI runs on the version the rule names."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "search/es-wp-query/.travis.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read search/es-wp-query/.travis.yml:31 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "search/es-wp-query/.travis.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read search/es-wp-query/.travis.yml:34 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "search/es-wp-query/.travis.yml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read search/es-wp-query/.travis.yml:37 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
+      }
     }
   ]
 }

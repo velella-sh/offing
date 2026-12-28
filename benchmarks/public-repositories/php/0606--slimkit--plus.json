@@ -61,6 +61,33 @@
         "url": "https://nodejs.org/en/about/eol",
         "note": "Reviewed at this commit: line 6 of .circleci/config.yml declares `image: circleci/node:10`, a release the reviewed rule container.node.eol-21-and-older covers (https://nodejs.org/en/about/eol). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:40 at this commit: `node_js: 10`; Travis CI runs on the version the rule names."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "resources/spa/.travis.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read resources/spa/.travis.yml:6 at this commit: `- \"8\"`; Travis CI runs on the version the rule names."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "resources/spa/.travis.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read resources/spa/.travis.yml:7 at this commit: `- \"10\"`; Travis CI runs on the version the rule names."
+      }
     }
   ]
 }
