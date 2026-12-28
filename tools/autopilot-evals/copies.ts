@@ -40,7 +40,7 @@ async function exists(exec: Exec, target: string): Promise<boolean> {
   );
 }
 
-async function pushPinnedCommit(exec: Exec, plan: CopyPlan, workflow: string): Promise<void> {
+async function pushPinnedCommit(exec: Exec, plan: CopyPlan, workflow: string, config: string): Promise<void> {
   const work = await mkdtemp(join(tmpdir(), "offing-autopilot-copy-"));
   try {
     await exec("git", ["init", "--quiet"], { cwd: work });
@@ -50,7 +50,9 @@ async function pushPinnedCommit(exec: Exec, plan: CopyPlan, workflow: string): P
     await exec("git", ["checkout", "--quiet", "--detach", plan.commit], { cwd: work });
     await mkdir(join(work, ".github/workflows"), { recursive: true });
     await writeFile(join(work, plan.workflow), workflow, { flag: "wx" });
-    await exec("git", ["add", "--", plan.workflow], { cwd: work });
+    // `wx` keeps a repository's own settings from being overwritten silently.
+    await writeFile(join(work, ".offing.json"), config, { flag: "wx" });
+    await exec("git", ["add", "--force", "--", plan.workflow, ".offing.json"], { cwd: work });
     await exec("git", [...identity, "commit", "--quiet", "-m", "ci: add the Offing Autopilot evaluation workflow"], {
       cwd: work,
     });
@@ -90,7 +92,12 @@ async function restrictActions(exec: Exec, plan: CopyPlan): Promise<void> {
 }
 
 /** Create one evaluation copy with Actions off until every upstream workflow is disabled. */
-export async function createCopy(exec: Exec, plan: CopyPlan, workflow: string): Promise<"created" | "exists"> {
+export async function createCopy(
+  exec: Exec,
+  plan: CopyPlan,
+  workflow: string,
+  config: string,
+): Promise<"created" | "exists"> {
   if (await exists(exec, plan.target)) return "exists";
   const description = `Offing Autopilot evaluation copy of ${plan.upstream} at ${plan.commit}`;
   await exec("gh", [
@@ -104,9 +111,16 @@ export async function createCopy(exec: Exec, plan: CopyPlan, workflow: string): 
     description,
   ]);
   await exec("gh", ["api", "-X", "PUT", `repos/${plan.target}/actions/permissions`, "-F", "enabled=false"]);
-  await pushPinnedCommit(exec, plan, workflow);
+  await pushPinnedCommit(exec, plan, workflow, config);
   await restrictActions(exec, plan);
   return "created";
+}
+
+/** The copy's settings: the owner-approved run caps and a draft pull request for an unverified wave. */
+export function copyConfig(evaluation: Evaluation): string {
+  if (!evaluation.budget) throw new Error("Set budget in benchmarks/autopilot-evals/evaluation.json first.");
+  const config = { autopilot: { budget: { run: evaluation.budget.run } }, action: { "autopilot-open-red": true } };
+  return `${JSON.stringify(config, null, 2)}\n`;
 }
 
 export async function copyWorkflow(root: string, evaluation: Evaluation): Promise<string> {
@@ -124,9 +138,10 @@ export async function runCopies(root: string, options: { apply: boolean; repo?: 
   const plans = planCopies(evaluation, selected);
   if (!options.apply) return plans.map((plan) => ({ ...plan, status: "planned" as const }));
   const workflow = await copyWorkflow(root, evaluation);
+  const config = copyConfig(evaluation);
   const run = guarded(exec, allowedTargets(rows));
   const results = [];
-  for (const plan of plans) results.push({ ...plan, status: await createCopy(run, plan, workflow) });
+  for (const plan of plans) results.push({ ...plan, status: await createCopy(run, plan, workflow, config) });
   return results;
 }
 

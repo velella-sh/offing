@@ -32,25 +32,6 @@ on:
         required: false
         default: ""
         type: string
-      baseline-warn-days:
-        description: Warn when a baseline suppression expires within this many days (0 to 365).
-        required: false
-        default: "14"
-        type: string
-      on-expired:
-        description: >-
-          What a baseline suppression does after its expires date: resurface (its finding is
-          reported again) or fail (also fail the job).
-        required: false
-        default: resurface
-        type: string
-      min-support-days:
-        description: >-
-          Warn (medium severity) on lines whose support ends within this many days. Leave empty
-          to report only what the data already marks.
-        required: false
-        default: ""
-        type: string
       fail-on-severity:
         description: Lowest severity that fails the job (none, info, low, medium, high, or critical).
         required: false
@@ -63,28 +44,6 @@ on:
         required: false
         default: ""
         type: string
-      annotations:
-        description: >-
-          Which findings become workflow annotations: changed, all, or none. Leave empty for the
-          Action default (all in scan mode, changed in diff mode).
-        required: false
-        default: ""
-        type: string
-      report-name:
-        description: Artifact name for the JSON report when upload-report is true.
-        required: false
-        default: offing-report
-        type: string
-      upload-report:
-        description: Upload the JSON report to GitHub Actions artifacts.
-        required: false
-        default: true
-        type: boolean
-      attribution:
-        description: Add one line to the job summary that credits Offing.
-        required: false
-        default: true
-        type: boolean
     outputs:
       report-path:
         description: Absolute runner path to the generated JSON report.
@@ -134,12 +93,11 @@ jobs:
           path: ${{ inputs.path }}
           paths: ${{ inputs.paths }}
           baseline: ${{ inputs.baseline }}
-          baseline-warn-days: ${{ inputs.baseline-warn-days }}
-          on-expired: ${{ inputs.on-expired }}
-          min-support-days: ${{ inputs.min-support-days }}
           fail-on-severity: ${{ inputs.fail-on-severity }}
           mode: ${{ inputs.mode }}
-          annotations: ${{ inputs.annotations }}
-          report-name: ${{ inputs.report-name }}
-          upload-report: ${{ inputs.upload-report }}
-          attribution: ${{ inputs.attribution }}
+      - if: always() && steps.offing.outputs.report-path != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: offing-report
+          path: ${{ steps.offing.outputs.report-path }}
+          retention-days: 14

@@ -222,15 +222,7 @@ test("the Autopilot template, composite inputs, and v1 contract agree", async ()
   const spec = await readFile("docs/spec/action/v1.md", "utf8");
   const inputs = {
     autopilot: "false",
-    agent: "claude",
-    "agent-key-secret": "",
     "autopilot-wave": "0",
-    "autopilot-recording": "",
-    "autopilot-wall-time-ms": "",
-    "autopilot-turns": "",
-    "autopilot-tokens": "",
-    "autopilot-cost-cents": "",
-    "autopilot-open-red": "false",
   };
   const scan = metadata.runs.steps.find(({ id }: { id?: string }) => id === "scan");
   for (const [name, fallback] of Object.entries(inputs)) {
@@ -249,5 +241,8 @@ test("the Autopilot template, composite inputs, and v1 contract agree", async ()
   );
   const consumer = template.jobs.migrate.steps.at(-1);
   assert.equal(consumer.with.autopilot, "true");
-  assert.equal(consumer.env.OFFING_ACTION_AUTOPILOT_KEY, "${{ secrets." + consumer.with["agent-key-secret"] + " }}");
+  assert.equal(
+    consumer.env.OFFING_ACTION_AUTOPILOT_KEY,
+    "${{ secrets." + consumer.env.OFFING_ACTION_AUTOPILOT_SECRET_NAME + " }}",
+  );
 });

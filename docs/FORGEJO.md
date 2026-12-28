@@ -44,9 +44,7 @@ jobs:
         with:
           fail-on-severity: high
           fail-on-eol: "true"
-          fail-within: "30"
           pr-comment: "true"
-          upload-report: "false"
 ```
 
 The comment and status need an Offing release after 0.1.4; pin that release when it is published.

@@ -257,7 +257,6 @@ async function runAction(root: string, inputs: Record<string, string>, status = 
       RUNNER_TEMP: runner,
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
-      INPUT_ATTRIBUTION: "false",
       ...inputs,
     },
     stdio: ["ignore", "pipe", "pipe"],

@@ -44,7 +44,7 @@ test("the GitHub template pins the Action and includes lifecycle and image gates
   const step = workflow.jobs.lifecycle.steps.find((entry) => entry.uses?.startsWith("velella-sh/offing@"));
   assert.ok(step, "the workflow uses the pinned Offing Action");
   assert.equal(step!.uses, `velella-sh/offing@v${VERSION}`);
-  for (const name of ["fail-on-severity", "fail-on-eol", "fail-within", "image"]) {
+  for (const name of ["fail-on-severity", "fail-on-eol", "image"]) {
     assert.ok(name in action.inputs, `action.yml documents ${name}`);
     assert.ok(name in step!.with!, `the template sets ${name}`);
   }

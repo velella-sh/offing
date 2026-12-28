@@ -9,10 +9,13 @@ Enable the forecast to see dated lifecycle events in the Actions Job Summary, an
 and a downloadable calendar. The [example workflow](https://github.com/velella-sh/offing/blob/main/examples/workflows/forecast.yml)
 uses Offing v0.2.0 once that release is published.
 
-| Input | Default | Effect |
-| --- | --- | --- |
-| `forecast` | `false` | Set to `"true"` to publish the forecast. |
-| `forecast-months` | `6` | Forecast window in months from the current UTC date. Accepts whole numbers from 1 to 36 when the forecast is enabled. |
+Turn it on in `.offing.json`:
+
+```json
+{ "action": { "forecast": true, "forecast-months": 6 } }
+```
+
+`forecast-months` is the window in months from the current UTC date, a whole number from 1 to 36 (default 6).
 
 On a `pull_request` run, Offing scans the exact base and head commits. The forecast shows only deadlines that start
 affecting the repository or move earlier in the selected window. Use `fetch-depth: 0` to make both commits available;

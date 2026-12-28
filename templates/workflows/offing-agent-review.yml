@@ -23,9 +23,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # Use the full commit SHA of a published Offing Action that supports agent-review.
+      # Needs {"action": {"agent-review": true}} in .offing.json.
       - uses: velella-sh/offing@REPLACE_WITH_OFFING_RELEASE_SHA
         with:
           mode: diff
-          agent-review: 'true'
-          review-event: comment
           fail-on-severity: none

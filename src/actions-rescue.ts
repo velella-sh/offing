@@ -34,7 +34,6 @@ export interface RescueAccess {
   apiUrl?: string;
   /** Git server origin, for example https://github.com. */
   origin?: string;
-  attribution?: boolean;
 }
 
 export interface RescueOutcome extends FixPullRequestOutcome {
@@ -114,7 +113,6 @@ export async function rescueCheckout(
       title,
       ...(detectors ? { detectors } : {}),
       plan,
-      attribution: access.attribution ?? true,
     });
     return { ...outcome, repository, refusals: plan.refusals };
   } finally {

@@ -27,10 +27,6 @@ export function parsePathsInput(value: string): string[] {
     .filter((line) => line.length > 0);
 }
 
-export function parseFleetPolicyInput(value: string | undefined): string | undefined {
-  return value?.trim() || undefined;
-}
-
 export function parseLifecycleGateInputs(endedInput?: string, daysInput?: string) {
   const ended = endedInput?.trim() || "false";
   if (ended !== "true" && ended !== "false")
@@ -56,14 +52,8 @@ export function parseSbomInput(
   return path;
 }
 
-export function parseImageInput(value: string | undefined, pull: string | undefined): ImageInput | undefined {
+export function parseImageInput(value: string | undefined): ImageInput | undefined {
   const target = value?.trim();
-  if (pull === "true") {
-    if (!target?.startsWith("image:"))
-      throw new OffingError("invalid-argument", "image-pull requires an image:<ref> target.");
-    return { target, pull: true };
-  }
-  if (pull && pull !== "false") throw new OffingError("invalid-argument", "image-pull must be true or false.");
   return target ? { target } : undefined;
 }
 
@@ -83,7 +73,7 @@ export function validateImageScanMode(
 
 export function actionArtifacts(env: Record<string, string | undefined>, mode: "scan" | "diff", paths: string[]) {
   const sbom = parseSbomInput(env.INPUT_SBOM, mode, paths);
-  const image = parseImageInput(env.INPUT_IMAGE, env["INPUT_IMAGE-PULL"]);
+  const image = parseImageInput(env.INPUT_IMAGE);
   const releaseGateDays = env["INPUT_RELEASE-GATE-DAYS"]?.trim();
   validateImageScanMode({
     paths,

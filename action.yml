@@ -26,51 +26,15 @@ inputs:
     description: A docker save archive under path, or image:<ref> from the runner's Docker store. Requires scan mode.
     required: false
     default: ""
-  image-pull:
-    description: Explicitly pull image:<ref> from its registry before scanning. Requires registry access on the runner.
+  release-gate-days:
+    description: Block release when a supported component reaches its lifecycle deadline by this many days from today in UTC.
     required: false
-    default: "false"
+    default: ""
   baseline:
     description: >-
       Optional baseline path relative to path. Leave empty to report every finding. On the first run of an
       offing/onboarding pull request a missing baseline does not fail the job: Offing records today's
       findings as a suggested file in the pull request comment instead.
-    required: false
-    default: ""
-  baseline-warn-days:
-    description: Warn when a suppression in the baseline expires within this many days (0 to 365).
-    required: false
-    default: "14"
-  on-expired:
-    description: >-
-      What a baseline suppression does after its expires date: resurface (its finding is reported again) or
-      fail (also fail the job).
-    required: false
-    default: resurface
-  min-support-days:
-    description: >-
-      Warn (medium severity) on lines whose support ends within this many days. Leave empty to report only
-      what the data already marks.
-    required: false
-    default: ""
-  kube-version:
-    description: >-
-      Kubernetes version of the target cluster, such as 1.29. Only the APIs removed by it are reported and fixed.
-      Empty uses kubeVersion in .offing.json, then each chart's kubeVersion.
-    required: false
-    default: ""
-  release-gate-days:
-    description: Block release when a supported component reaches its lifecycle deadline by this many days from today in UTC.
-    required: false
-    default: ""
-  why-red-log:
-    description: >-
-      Log or check-run annotation files of a failed run, one path per line, relative to path. The job summary says
-      whether they show that something reached its end, or "unknown". Keeps mode scan.
-    required: false
-    default: ""
-  policy:
-    description: "Optional local fleet policy under path, or previously pinned GitHub/GitLab policy reference."
     required: false
     default: ""
   fail-on-severity:
@@ -81,10 +45,6 @@ inputs:
     description: Fail on findings with a known deadline on or before today (true or false).
     required: false
     default: "false"
-  fail-within:
-    description: Fail on findings with a known future deadline within this many whole days (0 through 3650).
-    required: false
-    default: ""
   mode:
     description: >-
       Empty (default) runs diff on pull request events and scan otherwise; setting sbom, image, paths,
@@ -93,69 +53,17 @@ inputs:
       scan scans the whole checked-out tree.
     required: false
     default: ""
-  annotations:
-    description: >-
-      Which findings become workflow annotations: changed annotates only findings on lines the pull request
-      added or changed (the default in diff mode), all annotates every finding (the default in scan mode), and
-      none emits no annotations. Findings left out stay counted in the summary and the JSON report.
-    required: false
-    default: ""
-  show-all:
-    description: >-
-      Also list and annotate findings with no source usage. By default the job summary, pull request comment and
-      annotations leave them out and say how many; gates, outputs and reports always cover every finding.
-    required: false
-    default: "false"
-  report-name:
-    deprecationMessage: Use the default offing-report artifact name or upload report-path in a separate step.
-    description: Artifact name for the JSON report when upload-report is true.
-    required: false
-    default: offing-report
-  upload-report:
-    description: Upload the JSON report to GitHub Actions artifacts. The local report is always generated.
-    required: false
-    default: "false"
-  sarif:
-    description: Generate a local SARIF report without uploading it to GitHub code scanning.
-    required: false
-    default: "false"
   upload-sarif:
     description: >-
       Upload the findings to GitHub code scanning as SARIF. Needs the security-events: write permission
       on the job; leave it off for pull requests from forks, whose token is read-only.
     required: false
     default: "false"
-  upload-badge:
-    description: Generate and upload aggregate lifecycle counts as a Shields.io endpoint JSON and a branded SVG badge artifact.
-    required: false
-    default: "false"
-  forecast:
-    description: Add a lifecycle forecast to the job summary and pull request comment, and upload a calendar artifact.
-    required: false
-    default: "false"
-  forecast-months:
-    description: Forecast horizon in months, from 1 to 36. Used only when forecast is true.
-    required: false
-    default: "6"
   pr-comment:
     description: >-
       Post one summary comment on pull requests and update it on every re-run. Needs the
       pull-requests: write permission on the job. Fork pull requests get the same report in the job summary.
       The baseline proposal on an offing/onboarding pull request is posted even when this is false.
-    required: false
-    default: "false"
-  commands:
-    description: >-
-      Answer /offing explain and /offing ignore commands in pull request comments when the workflow
-      runs on issue_comment. Replies only to OWNER, MEMBER, and COLLABORATOR comments, and never pushes.
-      Needs the pull-requests: write permission on the job.
-    required: false
-    default: "false"
-  upgrade-command:
-    description: >-
-      Run /offing upgrade <name> <version> comments on issues and pull requests, for commenters with write access:
-      change the pins and open a pull request against the default branch, which the workflow must check out. Needs
-      the contents: write and pull-requests: write permissions on the job, and issues: write to reply on an issue.
     required: false
     default: "false"
   fix-pr:
@@ -165,25 +73,6 @@ inputs:
       contents: write and pull-requests: write permissions on the job.
     required: false
     default: "false"
-  fix-pr-labels:
-    description: Comma-separated existing repository labels to add when creating or updating the fix pull request.
-    required: false
-    default: ""
-  auto-merge:
-    description: >-
-      Comma-separated fixer ids, such as runtime-pins,runtime-upgrade, whose fix pull request may auto-merge.
-      Empty leaves it to autoMerge in .offing.json; off when both are empty. GitHub auto-merge is turned on only
-      when the re-scan verdict is passed and the default branch requires a status check.
-    required: false
-    default: ""
-  fix-runtime:
-    description: >-
-      node, python or go. Open or update one pull request on the offing/runtime-<name> branch that moves every
-      version pin of that runtime to one LTS line, or the next supported line when the runtime has no LTS. It
-      replaces the fix-pr pull request and runs under the same conditions. Changing workflow files needs a
-      github-token that can write workflows.
-    required: false
-    default: ""
   actions-rescue:
     description: >-
       Instead of scanning, open or update one pull request that fixes the workflows broken by the Node 20 removal:
@@ -199,68 +88,10 @@ inputs:
     description: Run a guarded migration on the default branch of a non-fork repository. Accepts schedule and workflow_dispatch.
     required: false
     default: "false"
-  agent:
-    description: Autopilot driver. Use an installed pinned claude CLI or a committed local replay recording.
-    required: false
-    default: claude
-  agent-key-secret:
-    description: Name of the selected workflow secret for Claude. Pass its value in OFFING_ACTION_AUTOPILOT_KEY.
-    required: false
-    default: ""
   autopilot-wave:
     description: Zero-based migration wave to select. The resulting pull request uses offing/autopilot/<wave>.
     required: false
     default: "0"
-  autopilot-recording:
-    description: Repository-relative committed JSON file for the replay driver.
-    required: false
-    default: ""
-  autopilot-wall-time-ms:
-    description: Optional Autopilot run wall-time cap in milliseconds. Can only lower the approved repository run limit.
-    required: false
-    default: ""
-  autopilot-turns:
-    description: Optional Autopilot run turn cap. Can only lower the approved repository run limit.
-    required: false
-    default: ""
-  autopilot-tokens:
-    description: Optional Autopilot run token cap. Can only lower the approved repository run limit.
-    required: false
-    default: ""
-  autopilot-cost-cents:
-    description: Optional Autopilot run cost cap in US cents. Can only lower the approved repository run limit.
-    required: false
-    default: ""
-  autopilot-open-red:
-    description: Publish an unverified wave with edits and recorded evidence as a draft pull request.
-    required: false
-    default: "false"
-  suggest-fixes:
-    description: >-
-      Post one pull request review whose suggestion blocks apply the deterministic fixes for findings on
-      lines the pull request added or changed. Needs mode: diff and the pull-requests: write permission;
-      pull requests from forks are skipped because their token is read-only.
-    required: false
-    default: "false"
-  agent-authors:
-    description: >-
-      Comma-separated agent logins used for attribution in diff-mode summaries and pull request comments.
-      The agent section lists the matched signal, replacement and evidence. Set to none to turn it off.
-      The default covers the Copilot coding agent, Jules, Devin, OpenAI Codex cloud, and Claude.
-    required: false
-    default: "Copilot, google-labs-jules[bot], devin-ai-integration[bot], chatgpt-codex-connector[bot], claude[bot]"
-  verify-agent-committers:
-    description: Read GitHub signature and bot identity metadata to attribute diff-mode pull request findings. Requires pull-requests read permission.
-    required: false
-    default: "false"
-  agent-review:
-    description: Post one inline lifecycle review on agent-authored pull requests from the same repository in diff mode. Requires pull-requests write permission.
-    required: false
-    default: "false"
-  review-event:
-    description: Submit the agent review as comment or request-changes.
-    required: false
-    default: "comment"
   fork-review-mode:
     description: Use prepare or publish in the trusted workflow_run fork review template.
     required: false
@@ -273,27 +104,13 @@ inputs:
     description: Token used for agent commit verification, agent reviews, pull request comments, command replies, fix suggestions, fix pull requests, and tracking issues.
     required: false
     default: ${{ github.token }}
-  tracking-issue:
-    description: >-
-      Keep one issue up to date on schedule and workflow_dispatch runs. It lists findings by
-      end-of-life date, says what changed since the last run, and closes when nothing is left.
-      Needs the issues: write permission on the job.
-    required: false
-    default: "false"
-  attribution:
-    deprecationMessage: Omit attribution to use the default job summary.
-    description: >-
-      Add one line to the job summary that says the scan was done by Offing and links to it.
-      Set to "false" to leave it out.
-    required: false
-    default: "true"
 
 outputs:
   fork-review-plan:
     description: Bounded base64 plan emitted by the trusted fork review prepare job.
     value: ${{ steps.scan.outputs.fork-review-plan }}
   report-path:
-    description: Absolute runner path to the generated JSON report, whether or not it is uploaded.
+    description: Absolute runner path to the generated JSON report, for a step that uploads it.
     value: ${{ steps.scan.outputs.report-path }}
   finding-count:
     description: Number of findings remaining after baseline comparison, as a decimal string.
@@ -322,13 +139,13 @@ outputs:
       and line and deadline when known.
     value: ${{ steps.scan.outputs.findings-json }}
   badge-path:
-    description: Absolute runner path to the Shields.io endpoint JSON, or empty when upload-badge is false.
+    description: Absolute runner path to the Shields.io endpoint JSON, or empty when upload-badge is off.
     value: ${{ steps.scan.outputs.badge-path }}
   badge-svg-path:
-    description: Absolute runner path to the SVG badge, or empty when upload-badge is false.
+    description: Absolute runner path to the SVG badge, or empty when upload-badge is off.
     value: ${{ steps.scan.outputs.badge-svg-path }}
   sarif-path:
-    description: Absolute runner path to the generated SARIF file, or empty unless sarif or upload-sarif is true.
+    description: Absolute runner path to the generated SARIF file, or empty unless upload-sarif is true.
     value: ${{ steps.scan.outputs.sarif-path }}
   fix-pr-url:
     description: URL of the fix pull request opened, updated, or closed by this run, or empty if none was changed.
@@ -353,68 +170,25 @@ runs:
       env:
         INPUT_PATH: ${{ inputs.path }}
         INPUT_PATHS: ${{ inputs.paths }}
-        INPUT_POLICY: ${{ inputs.policy }}
         INPUT_SBOM: ${{ inputs.sbom }}
         INPUT_IMAGE: ${{ inputs.image }}
-        INPUT_IMAGE-PULL: ${{ inputs.image-pull }}
         INPUT_RELEASE-GATE-DAYS: ${{ inputs.release-gate-days }}
         INPUT_BASELINE: ${{ inputs.baseline }}
-        INPUT_WHY-RED-LOG: ${{ inputs.why-red-log }}
-        INPUT_BASELINE-WARN-DAYS: ${{ inputs.baseline-warn-days }}
-        INPUT_ON-EXPIRED: ${{ inputs.on-expired }}
-        INPUT_MIN-SUPPORT-DAYS: ${{ inputs.min-support-days }}
-        OFFING_KUBE_VERSION: ${{ inputs.kube-version }}
         INPUT_FAIL-ON-SEVERITY: ${{ inputs.fail-on-severity }}
         INPUT_FAIL-ON-EOL: ${{ inputs.fail-on-eol }}
-        INPUT_FAIL-WITHIN: ${{ inputs.fail-within }}
         INPUT_MODE: ${{ inputs.mode }}
-        INPUT_ANNOTATIONS: ${{ inputs.annotations }}
-        INPUT_SHOW-ALL: ${{ inputs.show-all }}
-        INPUT_UPLOAD-REPORT: ${{ inputs.upload-report }}
-        INPUT_SARIF: ${{ inputs.sarif }}
         INPUT_UPLOAD-SARIF: ${{ inputs.upload-sarif }}
-        INPUT_UPLOAD-BADGE: ${{ inputs.upload-badge }}
-        INPUT_FORECAST: ${{ inputs.forecast }}
-        INPUT_FORECAST-MONTHS: ${{ inputs.forecast-months }}
         INPUT_PR-COMMENT: ${{ inputs.pr-comment }}
-        INPUT_SUGGEST-FIXES: ${{ inputs.suggest-fixes }}
-        INPUT_AGENT-AUTHORS: ${{ inputs.agent-authors }}
-        INPUT_VERIFY-AGENT-COMMITTERS: ${{ inputs.verify-agent-committers }}
-        INPUT_AGENT-REVIEW: ${{ inputs.agent-review }}
-        INPUT_REVIEW-EVENT: ${{ inputs.review-event }}
         INPUT_FORK-REVIEW-MODE: ${{ inputs.fork-review-mode }}
         INPUT_FORK-REVIEW-PLAN: ${{ inputs.fork-review-plan }}
-        INPUT_COMMANDS: ${{ inputs.commands }}
-        INPUT_UPGRADE-COMMAND: ${{ inputs.upgrade-command }}
         INPUT_FIX-PR: ${{ inputs.fix-pr }}
-        INPUT_AUTO-MERGE: ${{ inputs.auto-merge }}
-        INPUT_FIX-RUNTIME: ${{ inputs.fix-runtime }}
-        INPUT_FIX-PR-LABELS: ${{ inputs.fix-pr-labels }}
         INPUT_ACTIONS-RESCUE: ${{ inputs.actions-rescue }}
         INPUT_ACTIONS-RESCUE-ORGANIZATION: ${{ inputs.actions-rescue-organization }}
         INPUT_AUTOPILOT: ${{ inputs.autopilot }}
-        INPUT_AGENT: ${{ inputs.agent }}
-        INPUT_AGENT-KEY-SECRET: ${{ inputs.agent-key-secret }}
         INPUT_AUTOPILOT-WAVE: ${{ inputs.autopilot-wave }}
-        INPUT_AUTOPILOT-RECORDING: ${{ inputs.autopilot-recording }}
-        INPUT_AUTOPILOT-WALL-TIME-MS: ${{ inputs.autopilot-wall-time-ms }}
-        INPUT_AUTOPILOT-TURNS: ${{ inputs.autopilot-turns }}
-        INPUT_AUTOPILOT-TOKENS: ${{ inputs.autopilot-tokens }}
-        INPUT_AUTOPILOT-COST-CENTS: ${{ inputs.autopilot-cost-cents }}
-        INPUT_AUTOPILOT-OPEN-RED: ${{ inputs.autopilot-open-red }}
-        INPUT_TRACKING-ISSUE: ${{ inputs.tracking-issue }}
         INPUT_GITHUB-TOKEN: ${{ inputs.github-token }}
-        INPUT_ATTRIBUTION: ${{ inputs.attribution }}
-    - name: Upload machine-readable report
-      if: always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-report == 'true' && steps.scan.outputs.report-path != ''
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-      with:
-        name: ${{ inputs.report-name }}
-        path: ${{ steps.scan.outputs.report-path }}
-        if-no-files-found: error
-        retention-days: 14
     - name: Upload README badge endpoint
-      if: always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-badge == 'true' && steps.scan.outputs.badge-path != ''
+      if: always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.badge-path != ''
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: offing-badge

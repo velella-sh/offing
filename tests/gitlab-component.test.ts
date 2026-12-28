@@ -25,6 +25,14 @@ async function load() {
   };
 }
 
+// Settings of .offing.json rather than Action inputs.
+const SETTING_DEFAULTS: Record<string, string> = {
+  "baseline-warn-days": "14",
+  "on-expired": "resurface",
+  "min-support-days": "",
+  "fail-within": "",
+};
+
 test("the GitLab component mirrors the baseline inputs and explicitly gates at high", async () => {
   const { inputs, action } = await load();
   for (const name of [
@@ -39,7 +47,7 @@ test("the GitLab component mirrors the baseline inputs and explicitly gates at h
   ]) {
     assert.equal(
       String(inputs[name.replaceAll("-", "_")]?.default),
-      name === "fail-on-severity" ? "high" : String(action.inputs[name]!.default),
+      name === "fail-on-severity" ? "high" : String(action.inputs[name]?.default ?? SETTING_DEFAULTS[name]),
       `unexpected default for "${name}"`,
     );
   }

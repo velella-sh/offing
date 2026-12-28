@@ -8,6 +8,7 @@ import { predictionConfidenceValues, severityValues } from "./domain.js";
 import { OffingError } from "./offing-error.js";
 import { parseKubeVersion } from "./kube-release.js";
 import { parsePullRequestLimits, type PullRequestLimits } from "./pull-request-limits.js";
+import { parseActionKey } from "./config-action.js";
 
 export const CONFIG_FILE_NAME = ".offing.json";
 
@@ -38,6 +39,8 @@ export interface OffingConfig {
   kubeVersion?: string;
   /** Runner labels of the repository's own machines; no GitHub runner finding is reported for them. */
   selfHostedLabels?: string[];
+  /** GitHub Action settings, keyed by name, as the strings the Action reads. */
+  action?: Record<string, string>;
   configPath?: string;
 }
 
@@ -65,6 +68,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "pullRequests",
   "kubeVersion",
   "selfHostedLabels",
+  "action",
 ]);
 
 /**
@@ -79,7 +83,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, action).`,
     );
   }
 
@@ -116,7 +120,14 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
     ...parsePullRequests(record.pullRequests, filePath),
     ...parseKubeSetting(record.kubeVersion, filePath),
     ...parseSelfHostedLabels(record.selfHostedLabels, filePath),
+    ...parseAction(record.action, filePath),
   };
+}
+
+function parseAction(value: unknown, filePath: string): Pick<OffingConfig, "action"> {
+  return parseActionKey(value, (message) => {
+    throw new ConfigError(`Invalid action in ${filePath}: ${message}`);
+  });
 }
 
 function parseCooldown(value: unknown, filePath: string): Pick<OffingConfig, "cooldown"> {

@@ -13,7 +13,7 @@ import { createPathScope } from "./limits/scope.js";
 import { loadConfig } from "../config.js";
 import { buildFindingPacket } from "../migrate/prompt.js";
 import { createBudget, type BudgetUsage } from "./limits/budget.js";
-import { capAutopilotBudget, parseAutopilotConfig, type AutopilotConfig, type Limits } from "./limits/config.js";
+import { parseAutopilotConfig, type AutopilotConfig } from "./limits/config.js";
 import { childEnvironments } from "./limits/secrets.js";
 import {
   acceptsBaseline,
@@ -73,7 +73,6 @@ interface LoopOptions {
   createReplay?: typeof createContainerReplayDriver;
   report?: (run: AutopilotRun) => void;
   claude?: { key: string; path: string | undefined };
-  runBudget?: Partial<Limits>;
   capture?: Parameters<typeof prepareContainerTestRun>[1];
   configure?: (config: AutopilotConfig) => void;
   secretEnv?: readonly string[];
@@ -93,7 +92,6 @@ async function baselinePlan(tree: string, run: AutopilotRun, options: LoopOption
   try {
     const { prepareContainerTestRun } = await import("../test-runners/consumer.js");
     const test = await prepareContainerTestRun(tree, options.capture);
-    if (options.runBudget) test.config.budget = capAutopilotBudget(test.config.budget, options.runBudget);
     if (options.secretEnv) test.config.secretEnv = [...new Set([...test.config.secretEnv, ...options.secretEnv])];
     options.configure?.(test.config);
     return test;

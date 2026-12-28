@@ -17,7 +17,6 @@ async function rescueRun(env: NodeJS.ProcessEnv): Promise<OrganizationRescue> {
     token,
     apiUrl: env.GITHUB_API_URL ?? "https://api.github.com",
     origin: env.GITHUB_SERVER_URL ?? "https://github.com",
-    attribution: env.INPUT_ATTRIBUTION !== "false",
   };
   const organization = env["INPUT_ACTIONS-RESCUE-ORGANIZATION"];
   if (organization) return rescueOrganization(organization, access);

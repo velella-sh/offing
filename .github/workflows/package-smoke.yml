@@ -963,13 +963,15 @@ jobs:
           test "$OUTCOME" = failure
           node -e 'const report = JSON.parse(require("node:fs").readFileSync(process.env.REPORT, "utf8")); if (!report.policy?.violations.some(({ rule }) => rule === "--fail-on-eol")) process.exit(1);'
 
+      - name: Add the upcoming-only window to the fixture settings
+        run: printf '%s\n' '{"action":{"fail-within":30}}' > "$RUNNER_TEMP/offing-lifecycle-gates/.offing.json"
+
       - name: Lifecycle Action allows the ended SBOM component under the upcoming-only gate # zizmor: ignore[self-repository] -- exercises the candidate Action
         uses: ./
         with:
           path: ${{ runner.temp }}/offing-lifecycle-gates
           sbom: inventory.cdx.json
           fail-on-severity: none
-          fail-within: "30"
 
       - name: acc-fix-pr
         env:
@@ -993,9 +995,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/offing-smoke
           fail-on-severity: none
-          upload-report: "false"
           upload-sarif: "false"
-          upload-badge: "false"
 
       - name: Assert Action outputs and compare all three scans
         env:

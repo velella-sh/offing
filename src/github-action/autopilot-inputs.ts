@@ -2,7 +2,6 @@ import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { readJsonFile, record, validPaths } from "../agent-drivers/result.js";
-import { parseAutopilotConfig, type Limits } from "../autopilot/limits/config.js";
 
 export async function autopilotWorkspace(env: NodeJS.ProcessEnv) {
   if (env.GITHUB_EVENT_NAME !== "workflow_dispatch" && env.GITHUB_EVENT_NAME !== "schedule")
@@ -24,17 +23,6 @@ function integer(name: string, value: string | undefined): number | undefined {
   const parsed = Number(value);
   if (!/^\d+$/u.test(value) || !Number.isSafeInteger(parsed)) throw new Error(`Set ${name} to a whole number.`);
   return parsed;
-}
-
-export function workflowBudget(env: NodeJS.ProcessEnv): Partial<Limits> {
-  const run = {
-    wallTimeMs: integer("autopilot-wall-time-ms", env["INPUT_AUTOPILOT-WALL-TIME-MS"]),
-    turns: integer("autopilot-turns", env["INPUT_AUTOPILOT-TURNS"]),
-    tokens: integer("autopilot-tokens", env["INPUT_AUTOPILOT-TOKENS"]),
-    costCents: integer("autopilot-cost-cents", env["INPUT_AUTOPILOT-COST-CENTS"]),
-  };
-  parseAutopilotConfig({ budget: { run } });
-  return Object.fromEntries(Object.entries(run).filter(([, value]) => value !== undefined));
 }
 
 export function workflowWave(env: NodeJS.ProcessEnv): number {

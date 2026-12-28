@@ -14,6 +14,14 @@ interface Step {
   store_artifacts?: { path: string };
 }
 
+// Settings of .offing.json rather than Action inputs.
+const SETTING_DEFAULTS: Record<string, string> = {
+  "baseline-warn-days": "14",
+  "on-expired": "resurface",
+  "min-support-days": "",
+  "fail-within": "",
+};
+
 type Orb = {
   version: unknown;
   commands: Record<string, { parameters?: Record<string, Parameter>; steps?: Step[] }>;
@@ -40,7 +48,7 @@ test("the CircleCI Orb mirrors the baseline inputs and explicitly gates at high"
     const job = orb.jobs.scan!.parameters![name]!;
     assert.equal(
       String(job.default),
-      name === "fail-on-severity" ? "high" : String(action.inputs[name]!.default),
+      name === "fail-on-severity" ? "high" : String(action.inputs[name]?.default ?? SETTING_DEFAULTS[name]),
       `unexpected default for "${name}"`,
     );
     assert.equal(

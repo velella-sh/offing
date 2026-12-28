@@ -47,7 +47,7 @@ Each finding carries its rule's sources, the replacement, migration steps, and s
 
 Every removed-API finding states the release that stopped serving the API. With a target version, `offing scan` and `offing fix` report and fix only the APIs removed in that release or an earlier one. The first of these that is set wins:
 
-1. `--kube-version 1.29` on `offing scan` and `offing fix`, the Action's `kube-version` input, or the `OFFING_KUBE_VERSION` environment variable;
+1. `--kube-version 1.29` on `offing scan` and `offing fix`, or the `OFFING_KUBE_VERSION` environment variable;
 2. `"kubeVersion": "1.29"` in `.offing.json`;
 3. the `kubeVersion` of the nearest `Chart.yaml` above the file, read as the newest release the constraint allows (`>=1.19.0-0 <1.22.0-0` means 1.21).
 
