@@ -75,6 +75,15 @@
         "kind": "maintainer-review",
         "note": "Read azure-pipelines.yml:62 at this commit: `pool: {vmImage: 'Ubuntu-20.04'}` selects the 04 hosted image."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build-and-test.yaml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/build-and-test.yaml:33 at this commit: `runs-on: ubuntu-20.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-20-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

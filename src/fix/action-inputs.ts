@@ -5,6 +5,8 @@ import { isScalar, LineCounter, parse, parseDocument, visit } from "yaml";
 
 import { record } from "../agent-drivers/result.js";
 import { undatedReason } from "../cooldown.js";
+import { loadShaRegistry } from "../detectors/github-actions.js";
+import { SHA_PATTERN } from "../detectors/github-actions-reference.js";
 import type { Finding, ScanResult } from "../domain.js";
 import { actionBump } from "./github-actions.js";
 import { planFixReport } from "./index.js";
@@ -107,10 +109,14 @@ function compare(used: readonly string[], before: ActionMetadata, after: ActionM
   return { removed, changed };
 }
 
+/** A commit SHA as people quote it; a tag as it is written. */
+const shown = (ref: string): string => (SHA_PATTERN.test(ref) ? ref.slice(0, 7) : ref);
+
 /** The major version bumps the fixer would make, one per line, with the inputs that line's step passes. */
 async function plannedBumps(result: ScanResult) {
   const files = new Map<string, { lines: string[]; used: Map<number, string[]> } | undefined>();
   const bumps = new Map<string, Bump & { used: string[]; findings: Finding[] }>();
+  const shas = await loadShaRegistry();
   for (const finding of result.findings) {
     const { path, line } = finding.location;
     if (line === undefined || !path.startsWith(".github/workflows/")) continue;
@@ -119,7 +125,7 @@ async function plannedBumps(result: ScanResult) {
       files.set(path, contents === undefined ? undefined : { lines: contents.split("\n"), used: usedInputs(contents) });
     }
     const file = files.get(path);
-    const bump = file && actionBump(finding, file.lines[line - 1] ?? "");
+    const bump = file && actionBump(finding, file.lines[line - 1] ?? "", shas);
     const used = file?.used.get(line);
     if (!bump || !used?.length) continue;
     const key = `${path}:${line}`;
@@ -152,14 +158,17 @@ async function compareBumps(result: ScanResult, source: ActionSource): Promise<C
       const { removed, changed } = compare(used, before, after);
       const compared = `compared action.yml at ${before.sha.slice(0, 7)} and ${after.sha.slice(0, 7)}`;
       if (removed.length) {
-        const reason = `${action}@${to} removes input ${removed.join(", ")} that this step uses (${compared}), so it stays on ${from}.`;
+        const reason = `${action}@${shown(to)} removes input ${removed.join(", ")} that this step uses (${compared}), so it stays on ${shown(from)}.`;
         for (const finding of findings) comparison.held.set(finding, reason);
         say(reason);
       }
-      if (changed.length) say(`${action}@${to} changes input ${changed.join(", ")} that this step uses (${compared}).`);
+      if (changed.length)
+        say(`${action}@${shown(to)} changes input ${changed.join(", ")} that this step uses (${compared}).`);
     } catch (error) {
       const cause = error instanceof Error ? error.message : String(error);
-      say(`the inputs of ${action}@${from} and @${to} were not compared (${cause}). Check them before merging.`);
+      say(
+        `the inputs of ${action}@${shown(from)} and @${shown(to)} were not compared (${cause}). Check them before merging.`,
+      );
     }
   }
   return comparison;

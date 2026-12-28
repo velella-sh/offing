@@ -233,6 +233,51 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At ae74004b82a41e800c6bc0b6ed05d48da9b8fc6f, .github/workflows/app-release.yml:30 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/app-release.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/app-release.yml:10 at this commit: `runs-on: ubuntu-22.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/appimage.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/appimage.yml:7 at this commit: `runs-on: ubuntu-22.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/dockertests.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/dockertests.yml:7 at this commit: `runs-on: ubuntu-22.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/pythonapp.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/pythonapp.yml:7 at this commit: `runs-on: ubuntu-22.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/shiftleft-analysis.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/shiftleft-analysis.yml:12 at this commit: `runs-on: ubuntu-22.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

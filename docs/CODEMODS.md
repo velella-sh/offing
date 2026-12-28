@@ -353,6 +353,10 @@ Refusals explain unsafe values or syntax: `%0A`, `%0D`, `%25` (case-insensitive)
 
 See the [before and after example](../examples/codemods/workflow-commands/). The rules cite GitHub's [set-output/save-state deprecation](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/) and [set-env/add-path removal](https://github.blog/changelog/2020-11-09-github-actions-removing-set-env-and-add-path-commands-on-november-16/).
 
+## GitHub Actions SHA pins
+
+The `github-actions-uses` fixer upgrades a SHA-pinned reference to the newest release of the major the rule names, taken from the bundled SHA map, and rewrites the version comment on the same line (adding one if it is missing). The patch warning links the release tag for review. It refuses when the map records no SHA for the current pin or for that major, or when the comment disagrees with the map. See [SHA-pinned actions](GITHUB_ACTION.md#sha-pinned-actions).
+
 ## GitHub Actions runner labels
 
 The `github-actions-uses` fixer also rewrites a `runs-on` label to the label its `github-actions.runner.*` rule names, in string, list and group form. When `runs-on` is `${{ matrix.KEY }}`, it rewrites that key's values together with `include` and `exclude`, and drops a value the list already holds. Quotes, comments and layout are kept.

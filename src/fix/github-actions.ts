@@ -7,6 +7,8 @@ import type { Edit } from "./codemods/shared/edits.js";
 import { planRunnerLabels } from "./codemods/shared/runner-labels.js";
 import { isSetupRuntimeFinding, setupRuntimePlanner } from "./codemods/shared/setup-runtime.js";
 import { undatedReason } from "../cooldown.js";
+import { loadShaRegistry } from "../detectors/github-actions.js";
+import { resolveReference, SHA_PATTERN, withCommentVersion } from "../detectors/github-actions-reference.js";
 import type { Finding, ScanResult } from "../domain.js";
 import type { FilePatch, Refuse } from "./types.js";
 
@@ -14,7 +16,20 @@ import type { FilePatch, Refuse } from "./types.js";
 const ACTION_REPLACEMENT = /^([a-z0-9._-]+\/[a-z0-9._/-]+)@v(\d+) or later$/i;
 const USES_LINE = /^(\s*(?:-\s*)?uses\s*:\s*["']?)([^\s#"']+)(.*)$/;
 const TAG_REF = /^v?(\d+)(?:\.\d+){0,2}$/;
-const COMMIT_SHA = /^[0-9a-f]{40}$/i;
+const EXACT_TAG = /^v?(\d+)\.\d+\.\d+$/;
+/** What may follow a pinned reference: a closing quote and a comment. */
+const PIN_SUFFIX = /^(["']?)(?:(\s+)(#.*?))?(\s*)$/;
+
+const UNRECORDED_PIN = "The pinned SHA is not a recorded release, so its version cannot be checked.";
+
+/** The commit SHAs of one action, each with the release tag it was recorded for. */
+type Pins = ReadonlyMap<string, string> | undefined;
+
+interface Rewrite {
+  line: string;
+  /** Where a reviewer can check a new SHA. */
+  source?: string;
+}
 
 interface ActionEdit {
   action: string;
@@ -77,7 +92,8 @@ function collectTargets(
 
 /**
  * Rewrites `uses: owner/action@vN` to the major version the rule names, and runner labels to the label the rule names.
- * SHA-pinned and floating references are left alone.
+ * A SHA pin moves to the newest release of that major in the bundled SHA map, together with its version comment.
+ * Floating references are left alone.
  */
 export const githubActionsUsesFixer = defineCodemod({
   id: "github-actions-uses",
@@ -90,6 +106,7 @@ export const githubActionsUsesFixer = defineCodemod({
       await undatedReason(result.root, "A newer runner image"),
     );
     const planRuntime = setupRuntimePlanner(result);
+    const shas = await loadShaRegistry();
 
     const patches: FilePatch[] = [];
     for (const [path, { lines, findings, runtimes, runners }] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
@@ -114,16 +131,20 @@ export const githubActionsUsesFixer = defineCodemod({
       const runtimeEdits = await planRuntime(before, runtimes, refuse);
       const runnerEdits = await planRunnerLabels(before, runners, refuse);
       const original = before.split("\n");
-      const updated = original.map((line, index) => {
-        const edit = lines.get(index + 1);
-        return edit ? bumpAction(line, edit.action, edit.major) : line;
-      });
-      const patch = patchFor(path, before, [...runtimeEdits, ...runnerEdits, ...actionEdits(original, updated)], true);
-      if (patch) patches.push(patch);
+      const updated = [...original];
+      const sources = new Set<string>();
       for (const finding of findings) {
-        const reason = refusalFor(finding, original, updated, lines);
-        if (reason !== undefined) refuse?.(finding, reason);
+        const index = (finding.location.line ?? 0) - 1;
+        const edit = lines.get(index + 1);
+        if (!edit) continue;
+        const rewrite = rewriteLine(original[index], edit, shas.get(edit.action));
+        if (typeof rewrite === "string") refuse?.(finding, rewrite);
+        if (typeof rewrite !== "object") continue;
+        updated[index] = rewrite.line;
+        if (rewrite.source) sources.add(rewrite.source);
       }
+      const patch = patchFor(path, before, [...runtimeEdits, ...runnerEdits, ...actionEdits(original, updated)], true);
+      if (patch) patches.push(sources.size > 0 ? Object.assign(patch, { warnings: [...sources] }) : patch);
     }
     return patches;
   },
@@ -149,56 +170,76 @@ function actionEdit(finding: Finding): ActionEdit | undefined {
     : { action: action.toLowerCase(), major: Number(major) };
 }
 
-function bumpAction(line: string, action: string, major: number): string {
-  const match = USES_LINE.exec(line);
-  const target = match?.[2];
-  if (!match || target === undefined) return line;
-  const separator = target.lastIndexOf("@");
-  if (separator <= 0 || target.slice(0, separator).toLowerCase() !== action) return line;
-  const current = TAG_REF.exec(target.slice(separator + 1));
-  if (!current || Number(current[1]) >= major) return line;
-  return `${match[1]}${target.slice(0, separator)}@v${major}${match[3]}`;
-}
-
-/** The action and both versions a finding's edit would move `line` between, or undefined when it leaves the line. */
-export function actionBump(finding: Finding, line: string): { action: string; from: string; to: string } | undefined {
-  const edit = isSetupRuntimeFinding(finding) || !isActionRule(finding.ruleId) ? undefined : actionEdit(finding);
-  if (!edit || bumpAction(line, edit.action, edit.major) === line) return undefined;
-  const target = USES_LINE.exec(line)?.[2] ?? "";
-  const separator = target.lastIndexOf("@");
-  return { action: target.slice(0, separator), from: target.slice(separator + 1), to: `v${edit.major}` };
-}
-
-/** The refusal for a finding whose line the edit left unchanged, or undefined when there is nothing to report. */
-function refusalFor(
+/** The action and both refs a finding's edit would move `line` between, or undefined when it leaves the line. */
+export function actionBump(
   finding: Finding,
-  original: readonly string[],
-  updated: readonly string[],
-  lines: ReadonlyMap<number, ActionEdit>,
-): string | undefined {
-  const line = finding.location.line;
-  if (line === undefined) return undefined;
-  const edit = lines.get(line);
-  if (edit === undefined) return undefined;
-  const index = line - 1;
-  return updated[index] === original[index] ? refusalReason(original[index], edit) : undefined;
+  line: string,
+  shas: ReadonlyMap<string, Pins>,
+): { action: string; from: string; to: string } | undefined {
+  const edit = isSetupRuntimeFinding(finding) || !isActionRule(finding.ruleId) ? undefined : actionEdit(finding);
+  const rewrite = edit && rewriteLine(line, edit, shas.get(edit.action));
+  if (typeof rewrite !== "object") return undefined;
+  const before = USES_LINE.exec(line)?.[2] ?? "";
+  const after = USES_LINE.exec(rewrite.line)?.[2] ?? "";
+  const separator = before.lastIndexOf("@");
+  return { action: before.slice(0, separator), from: before.slice(separator + 1), to: after.slice(separator + 1) };
 }
 
-/** Why the line still holds the reference the finding named, or undefined when there was nothing left to raise. */
-function refusalReason(line: string | undefined, edit: ActionEdit): string | undefined {
+/** The rewritten line, the reason it stays unchanged, or undefined when there is nothing left to raise. */
+function rewriteLine(line: string | undefined, edit: ActionEdit, pins: Pins): Rewrite | string | undefined {
   if (line === undefined) return "The finding names no line to rewrite.";
   const match = USES_LINE.exec(line);
-  const target = match?.[2];
-  if (!match || target === undefined) return "The line is not a `uses:` reference.";
+  const [, prefix = "", target, suffix = ""] = match ?? [];
+  if (target === undefined) return "The line is not a `uses:` reference.";
   const separator = target.lastIndexOf("@");
   if (separator <= 0 || target.slice(0, separator).toLowerCase() !== edit.action)
     return "The line names a different action than the rule.";
+  const name = target.slice(0, separator);
   const reference = target.slice(separator + 1);
-  if (COMMIT_SHA.test(reference)) return "The reference is pinned to a commit SHA, not a major-version tag.";
+  if (SHA_PATTERN.test(reference)) return rewritePin({ prefix: `${prefix}${name}@`, reference, suffix }, edit, pins);
   const current = TAG_REF.exec(reference);
   if (!current) return "The reference is not a version tag; a branch or floating reference is left alone.";
   if (Number(current[1]) >= edit.major) return undefined;
-  return "The reference did not match the action on its line.";
+  return { line: `${prefix}${name}@v${edit.major}${suffix}` };
+}
+
+/** Moves a SHA pin and its version comment to the target release; refuses rather than guess a SHA. */
+function rewritePin(
+  { prefix, reference, suffix }: { prefix: string; reference: string; suffix: string },
+  edit: ActionEdit,
+  pins: Pins,
+): Rewrite | string | undefined {
+  const match = PIN_SUFFIX.exec(suffix);
+  if (!match) return "The text after the pinned SHA is not a version comment.";
+  const [, quote = "", gap = " ", comment, end = ""] = match;
+  const recorded = pins?.get(reference.toLowerCase());
+  if (recorded === undefined) return UNRECORDED_PIN;
+  const current = resolveReference(reference, comment, pins);
+  if (!current) return "The version comment of the pinned SHA cannot be read.";
+  const major = majorOf(recorded);
+  if (majorOf(current.version) !== major)
+    return `The version comment says ${current.version}, but the pinned SHA is recorded as ${recorded}.`;
+  if (major >= edit.major) return undefined;
+  const newest = newestPin(pins, edit.major);
+  if (!newest) return `No commit SHA is recorded for ${edit.action}@v${edit.major}.`;
+  const [sha, tag] = newest;
+  const updated = comment ? withCommentVersion(comment, tag) : `# ${tag}`;
+  const repository = edit.action.split("/", 2).join("/");
+  return {
+    line: `${prefix}${sha}${quote}${gap}${updated}${end}`,
+    source: `${edit.action} is pinned to ${sha} (${tag}). Check the SHA at https://github.com/${repository}/releases/tag/${tag}`,
+  };
+}
+
+function majorOf(version: string): number {
+  return Number(version.replace(/^v/, "").split(".")[0]);
+}
+
+/** The highest exact release of one major that has a recorded SHA. */
+function newestPin(pins: Pins, major: number): [string, string] | undefined {
+  return [...(pins ?? [])]
+    .filter(([, tag]) => EXACT_TAG.test(tag) && majorOf(tag) === major)
+    .sort(([, a], [, b]) => b.localeCompare(a, "en", { numeric: true }))[0];
 }
 
 function isActionRule(id: string): boolean {

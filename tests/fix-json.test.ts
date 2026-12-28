@@ -83,7 +83,7 @@ test("fix --dry-run --json reports patches and refusals that match fix.v1.schema
         "github-actions-uses",
         ".github/workflows/ci.yml",
         6,
-        "The reference is pinned to a commit SHA, not a major-version tag.",
+        "The pinned SHA is not a recorded release, so its version cannot be checked.",
       ],
       ["runtime-pins", "package.json", 4, "The pin is a range, not an exact version."],
       ["runtime-pins", "package.json", 4, "The pin is a range, not an exact version."],
