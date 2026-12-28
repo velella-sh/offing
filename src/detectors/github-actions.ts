@@ -16,6 +16,7 @@ import type { ResolvedReference } from "./github-actions-reference.js";
 import { classifyDotnetVersion, setupDotnetVersions } from "./github-actions-dotnet.js";
 import { loadImageRules } from "./container/image-lifecycle.js";
 import { judgeJobImages } from "./github-actions-images.js";
+import { judgeRunners, runnerRuleIndex } from "./github-actions-runners.js";
 import { judgeSetupPython } from "./github-actions-runtime.js";
 import { judgeSetupActions } from "./github-actions-setup.js";
 import { classifyNodeVersion, setupNodeVersions } from "./github-actions-node.js";
@@ -58,8 +59,9 @@ export function actionRuleIndex(rules: readonly RegistryV2Rule[]): Map<string, R
   return actions;
 }
 
-async function loadRegistry(): Promise<Map<string, RegistryV2Rule[]>> {
-  return actionRuleIndex(validateRegistryV2(await loadDataFile("registry/github-actions.json")).rules);
+async function loadRegistry() {
+  const { rules } = validateRegistryV2(await loadDataFile("registry/github-actions.json"));
+  return { rulesByAction: actionRuleIndex(rules), runnerRules: runnerRuleIndex(rules) };
 }
 
 export async function loadShaRegistry(
@@ -300,15 +302,38 @@ export function outdatedActionFinding(
   };
 }
 
+/** Judges every `uses:` reference of one workflow with the action rules. */
+function judgeActionReferences(
+  contents: string,
+  path: string,
+  rulesByAction: ReadonlyMap<string, RegistryV2Rule[]>,
+  shaRegistry: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  findings: DetectorFinding[],
+  unclassified: DetectorUnclassifiedReference[],
+): void {
+  for (const reference of parseActionReferences(contents)) {
+    const rules = rulesByAction.get(reference.action);
+    if (!rules) continue;
+    const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
+    if (!resolved) {
+      const skipped = unresolvedShaReference(reference, path);
+      if (skipped) unclassified.push(skipped);
+      continue;
+    }
+    const rule = matchingActionRule(rules, resolved.version);
+    if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
+  }
+}
+
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "5";
+  readonly version = "6";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = { directories: [".github/workflows"], fileNames: ["action.yml", "action.yaml"] };
 
   async analyze(context: DetectorContext): Promise<DetectorAnalysis> {
-    const [rulesByAction, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
+    const [{ rulesByAction, runnerRules }, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
       loadRegistry(),
       loadShaRegistry(),
       findWorkflowFiles(context.root),
@@ -338,21 +363,11 @@ export class GitHubActionsDetector implements Detector {
       }
 
       await judgeSetupActions(contents, path, findings, unclassified);
+      judgeRunners(contents, path, runnerRules, findings, unclassified);
 
       if (imageRules) judgeJobImages(contents, path, imageRules, findings, unclassified);
 
-      for (const reference of parseActionReferences(contents)) {
-        const rules = rulesByAction.get(reference.action);
-        if (!rules) continue;
-        const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
-        if (!resolved) {
-          const skipped = unresolvedShaReference(reference, path);
-          if (skipped) unclassified.push(skipped);
-          continue;
-        }
-        const rule = matchingActionRule(rules, resolved.version);
-        if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
-      }
+      judgeActionReferences(contents, path, rulesByAction, shaRegistry, findings, unclassified);
     }
 
     return { findings, unclassified };
