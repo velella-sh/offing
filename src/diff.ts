@@ -52,6 +52,7 @@ export function git(root: string, args: string[], input?: Buffer, maxBuffer = MA
   try {
     return execFileSync("git", args, {
       cwd: root,
+      env: { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_NO_REPLACE_OBJECTS: "1" },
       input,
       maxBuffer,
       stdio: ["pipe", "pipe", "pipe"],

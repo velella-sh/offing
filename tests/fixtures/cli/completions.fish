@@ -150,6 +150,16 @@ complete -c offing -n '__fish_seen_subcommand_from badge' -l branch
 complete -c offing -n '__fish_seen_subcommand_from badge' -l shields
 complete -c offing -n '__fish_seen_subcommand_from diff' -l json
 complete -c offing -n '__fish_seen_subcommand_from diff' -l data-version
+complete -c offing -n '__fish_seen_subcommand_from diff' -l replay
+complete -c offing -n '__fish_seen_subcommand_from diff' -l last
+complete -c offing -n '__fish_seen_subcommand_from diff' -l budget-ms
+complete -c offing -n '__fish_seen_subcommand_from diff' -l concurrency
+complete -c offing -n '__fish_seen_subcommand_from diff' -l protect
+complete -c offing -n '__fish_seen_subcommand_from diff' -l remote
+complete -c offing -n '__fish_seen_subcommand_from diff' -l compare
+complete -c offing -n '__fish_seen_subcommand_from diff' -l patch
+complete -c offing -n '__fish_seen_subcommand_from diff' -l stdin
+complete -c offing -n '__fish_seen_subcommand_from diff' -l base
 complete -c offing -n '__fish_seen_subcommand_from drift' -l json
 complete -c offing -n '__fish_seen_subcommand_from drift' -l check
 complete -c offing -n '__fish_seen_subcommand_from drift' -l runtime
