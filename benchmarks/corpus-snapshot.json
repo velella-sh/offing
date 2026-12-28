@@ -30,7 +30,7 @@
       "repositories": 72
     },
     "dotnet": {
-      "findings": 1134,
+      "findings": 1136,
       "repositories": 79
     },
     "elixir": {
@@ -38,7 +38,7 @@
       "repositories": 37
     },
     "github-actions": {
-      "findings": 4894,
+      "findings": 4906,
       "repositories": 651
     },
     "go": {
@@ -66,7 +66,7 @@
       "repositories": 69
     },
     "python": {
-      "findings": 1559,
+      "findings": 1563,
       "repositories": 251
     },
     "ruby": {
