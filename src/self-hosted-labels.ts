@@ -15,11 +15,15 @@ const isRunner = ({ ruleId }: Finding): boolean => ruleId.startsWith("github-act
  * Drops the runner findings for the declared labels. It runs after detection, so a configuration change never meets
  * a cached result.
  */
-export async function applySelfHostedLabels(root: string, findings: readonly Finding[]): Promise<Finding[]> {
+export async function applySelfHostedLabels(
+  root: string,
+  findings: readonly Finding[],
+  settings?: { readonly selfHostedLabels?: readonly string[] | undefined },
+): Promise<Finding[]> {
   const runners = findings.filter(isRunner);
   if (runners.length === 0) return [...findings];
   // An invalid configuration file is reported by the command that loads it; here it just declares nothing.
-  const config = await loadConfig(root).catch(() => undefined);
+  const config = settings ?? (await loadConfig(root).catch(() => undefined));
   const declared = new Set(config?.selfHostedLabels?.map((label) => label.toLowerCase()));
   if (declared.size === 0) return [...findings];
 

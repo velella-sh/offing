@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/ci-decision.v1.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "policy",
+    "status",
+    "exitCode",
+    "reason",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.ci-decision.v1"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "report-only",
+        "policy-fail",
+        "inconclusive",
+        "error"
+      ]
+    },
+    "exitCode": {
+      "enum": [
+        0,
+        1,
+        3,
+        5
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "object",
+      "required": [
+        "introduced",
+        "existing",
+        "resolved"
+      ],
+      "properties": {
+        "introduced": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "existing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "scope",
+        "provenance"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "required": [
+            "base",
+            "head"
+          ],
+          "properties": {
+            "base": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "evaluatedAt",
+            "engineVersion",
+            "ebbDataVersion"
+          ],
+          "properties": {
+            "evaluatedAt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "engineVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ebbDataVersion": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "pass"
+        },
+        "exitCode": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "report-only"
+        },
+        "exitCode": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "policy-fail"
+        },
+        "exitCode": {
+          "const": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "inconclusive"
+        },
+        "exitCode": {
+          "const": 3
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "exitCode": {
+          "const": 5
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "mode"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "enum": [
+                "observe",
+                "enforce"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "mode",
+            "threshold"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "const": "protect"
+            },
+            "threshold": {
+              "enum": [
+                "info",
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

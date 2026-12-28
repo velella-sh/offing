@@ -231,9 +231,13 @@ Prints the README markup for the badge a repository publishes from its badge bra
 
 ```bash
 offing diff <base>..<head> [path] [--json]
+offing diff --replay --last 100 --json
+offing diff (--patch <file> | --stdin) --base <commit> [path] [--json]
 ```
 
-Scans both refs and reports the findings the change introduced and the ones it fixed. Exits `1` only when the change introduced findings.
+Ref comparisons scan both refs and report introduced and fixed findings. They exit `1` when the change introduced findings.
+
+[CI policy replay](CI_POLICY_REPLAY.md) compares Observe, Protect and Enforce on historical changes. Patch review applies a bounded unified diff to an isolated copy of the selected base. Use `git diff | offing diff --stdin --base HEAD` when there are no staged changes. If comparing staged changes, use `git diff --cached` with their actual base. Match the base to the diff whenever the index and working tree differ.
 
 | Flag | What it does |
 | --- | --- |

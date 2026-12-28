@@ -42,6 +42,10 @@ export interface ScanOptions {
   readonly scannedAt?: string;
   /** Data version override (useful for testing cache invalidation on data update). */
   readonly dataVersion?: string;
+  readonly repositorySettings?: {
+    readonly kubeVersion?: string | undefined;
+    readonly selfHostedLabels?: readonly string[] | undefined;
+  };
 }
 
 /** The file system and cache a scan uses: the ones in `options`, or the real file system and its default cache. */
@@ -182,8 +186,12 @@ async function analyzeRepository(
 }
 
 /** Drops the findings `.offing.json` settings rule out. */
-async function applyRepositorySettings(root: string, findings: readonly Finding[]): Promise<Finding[]> {
-  return applySelfHostedLabels(root, await applyKubeTarget(root, findings));
+async function applyRepositorySettings(
+  root: string,
+  findings: readonly Finding[],
+  settings?: ScanOptions["repositorySettings"],
+): Promise<Finding[]> {
+  return applySelfHostedLabels(root, await applyKubeTarget(root, findings, settings), settings);
 }
 
 /** Runs the same detectors and cache as a full scan for consumers that only need lifecycle findings. */
@@ -235,7 +243,7 @@ export async function scanRepository(
     root: workspace.context.root,
     scannedAt: workspace.context.scannedAt,
     detectors,
-    findings: await applyRepositorySettings(workspace.context.root, findings),
+    findings: await applyRepositorySettings(workspace.context.root, findings, options.repositorySettings),
     references,
     repoFiles,
     fileSystem: workspace.fileSystem,

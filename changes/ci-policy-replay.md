@@ -1,0 +1,1 @@
+- Add `offing diff --replay --last 100` to measure historical CI policy impact, and let `offing diff` review a patch from a file or stdin against a Git commit.

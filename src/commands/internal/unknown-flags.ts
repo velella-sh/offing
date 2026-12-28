@@ -1,7 +1,7 @@
 // Commands that look their flags up by name never see a mistyped one, so it changed the result without a word.
 // The commands not listed here parse their own arguments and already refuse an unknown option.
 
-import { valueOptions } from "../runtime.js";
+import { valueOptions } from "./value-options.js";
 import type { CliCommand } from "../types.js";
 
 /** scan, baseline, explain, context, and report-issue run one scan, so each takes every `scan` flag. */
