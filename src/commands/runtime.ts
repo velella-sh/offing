@@ -2,6 +2,7 @@ import { t } from "../i18n.js";
 import { useKubeVersionFlag } from "../kube-target.js";
 import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
+import { withJobDeadlines } from "../job-deadlines.js";
 import { stat, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { resolve } from "node:path";
@@ -636,7 +637,9 @@ async function printFindings(
     return undefined;
   }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
-  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue, sarifSuppressions);
+  const identified = await identifyJsonScan(state, result);
+  const report = state.command === "scan" && !artifactFlag(state) ? await withJobDeadlines(identified) : identified;
+  const output = await renderScanReport(state, report, asOfValue, sarifSuppressions);
   process.stdout.write(`${output}\n`);
   if (!args.includes("--write-status")) return undefined;
   const statusRoot = resolve(state.pathArgument);

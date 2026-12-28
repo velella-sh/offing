@@ -1,5 +1,6 @@
 import type { Finding, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
+import { ciMapHtml, CI_MAP_STYLE } from "../ci-map.js";
 import type { Forecast } from "@velella/ebb/forecast";
 import { renderForecastSvg } from "../forecast-svg.js";
 import { renderTreemapSvg, treemapFileId } from "../treemap.js";
@@ -207,7 +208,7 @@ export function renderHtml(result: ScanResult, options: HtmlOptions = {}): strin
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">`,
     "<title>Offing report</title>",
-    `<style>${HTML_STYLE}${HTML_TREEMAP_STYLE}${options.forecast ? HTML_FORECAST_STYLE : ""}</style>`,
+    `<style>${HTML_STYLE}${HTML_TREEMAP_STYLE}${options.forecast ? HTML_FORECAST_STYLE : ""}${result.jobs ? CI_MAP_STYLE : ""}</style>`,
     "</head>",
     "<body>",
     "<h1>Offing report</h1>",
@@ -216,6 +217,7 @@ export function renderHtml(result: ScanResult, options: HtmlOptions = {}): strin
     htmlSummary(result.findings),
     ...(count === 0 ? [] : [htmlTreemap(result.findings)]),
     ...(options.forecast ? [htmlForecast(options.forecast)] : []),
+    ...(result.jobs ? [ciMapHtml(result.jobs, result.asOf ?? result.scannedAt.slice(0, 10), escapeHtml)] : []),
     ...(count === 0 ? ['<p class="meta">No lifecycle risks found.</p>'] : [htmlGroups(result.findings)]),
     ...notes,
     `<script type="application/json" id="offing-report">${data}</script>`,

@@ -98,7 +98,8 @@ export async function loadShaRegistry(
   return actions;
 }
 
-async function findWorkflowFiles(root: string): Promise<string[]> {
+/** The workflow files of one repository, sorted. */
+export async function findWorkflowFiles(root: string): Promise<string[]> {
   const workflowDirectory = resolve(root, ".github", "workflows");
 
   try {

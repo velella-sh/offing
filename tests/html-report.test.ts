@@ -7,6 +7,7 @@ import { test } from "node:test";
 import type { Finding, ScanResult, Severity } from "../src/domain.js";
 import type { Forecast, ForecastEvent } from "@velella/ebb/forecast";
 import { renderHtml, renderJson } from "../src/reporters.js";
+import { renderText } from "../src/reporters/text.js";
 import { runCli } from "./cli-runner.js";
 
 const hostile = `<script>alert("x")</script> & 'q' </script>`;
@@ -283,4 +284,22 @@ test("scan --format html writes the report, and other commands reject it", async
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test("HTML and text draw the CI job map from the scan day, or the --as-of day", () => {
+  const scanned: ScanResult = {
+    schemaVersion: "offing.scan.v1",
+    root: "/repo",
+    scannedAt: "2026-12-28T09:00:00.000Z",
+    findings: [],
+    diagnostics: [],
+  };
+  assert.doesNotMatch(renderText(scanned), /CI job map/);
+  assert.doesNotMatch(renderHtml(scanned), /ci-map/);
+
+  const jobs = [{ path: "ci.yml", job: "build", line: 2, state: "undated" as const, reason: "No end date." }];
+  assert.match(renderText({ ...scanned, jobs }), /\n\nCI job map \(today 2026-12-28\)\n/);
+  assert.match(renderHtml({ ...scanned, jobs }), /from today \(2026-12-28\) to/);
+  assert.match(renderText({ ...scanned, jobs, asOf: "2027-03-01" }), /CI job map \(today 2027-03-01\)/);
+  assert.match(renderHtml({ ...scanned, jobs, asOf: "2027-03-01" }), /from today \(2027-03-01\) to/);
 });

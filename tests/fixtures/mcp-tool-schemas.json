@@ -252,6 +252,74 @@
             }
           }
         },
+        "jobs": {
+          "type": "array",
+          "description": "GitHub Actions jobs, broken then dated then undated.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "job",
+              "line",
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "job": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "state": {
+                "enum": [
+                  "broken",
+                  "dated",
+                  "undated"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "object",
+                "required": [
+                  "findingId",
+                  "ruleId",
+                  "line"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "findingId": {
+                    "type": "string"
+                  },
+                  "ruleId": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "matrix": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
         "findings": {
           "type": "array",
           "items": {
@@ -5582,6 +5650,74 @@
                         "pattern": "^/"
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "jobs": {
+          "type": "array",
+          "description": "GitHub Actions jobs, broken then dated then undated.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "job",
+              "line",
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "job": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "state": {
+                "enum": [
+                  "broken",
+                  "dated",
+                  "undated"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "object",
+                "required": [
+                  "findingId",
+                  "ruleId",
+                  "line"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "findingId": {
+                    "type": "string"
+                  },
+                  "ruleId": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "matrix": {
+                    "type": "string"
                   }
                 }
               }
