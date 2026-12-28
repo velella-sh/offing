@@ -252,6 +252,48 @@ const CASES: readonly RoundTripCase[] = [
     markers: ({ name, version }) => [`${name}:${version}`],
   },
   {
+    name: "parseJenkinsfile",
+    file: ({ name, version }) => `agent { docker { image "${name}:${version}" } }\n`,
+    names: IMAGE_NAMES,
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name}:${version}`],
+  },
+  {
+    name: "parseBitbucketPipelines",
+    file: ({ name, version }) => `image: ${name}:${version}\n`,
+    names: IMAGE_NAMES,
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name}:${version}`],
+  },
+  {
+    name: "parseBuildkite",
+    file: ({ name, version }) => `steps:\n  - plugins:\n      - docker#v5:\n          image: ${name}:${version}\n`,
+    names: IMAGE_NAMES,
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name}:${version}`],
+  },
+  {
+    name: "parseCloudBuild",
+    file: ({ name, version }) => `steps:\n  - name: ${name}:${version}\n`,
+    names: IMAGE_NAMES,
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name}:${version}`],
+  },
+  {
+    name: "parseContainerSteps",
+    file: ({ name, version }) => `steps:\n  - image: ${name}:${version}\n`,
+    names: IMAGE_NAMES,
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name}:${version}`],
+  },
+  {
+    name: "parseTravis",
+    file: ({ name, version }) => `${name}: ${version}\n`,
+    names: "python|php",
+    versions: "9.8.7",
+    markers: ({ name, version }) => [`${name} ${version}`],
+  },
+  {
     name: "parseCircleci",
     file: ({ name, version }) =>
       `version: 2.1\njobs:\n  build:\n    docker:\n      - image: ${name}:${version}\n    steps:\n      - checkout\n`,

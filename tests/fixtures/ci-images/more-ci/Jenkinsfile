@@ -1,0 +1,19 @@
+// docker { image 'node:14' }
+pipeline {
+  agent { docker { image 'node:14' } }
+  stages {
+    stage('a') {
+      agent { docker 'python:3.8' }
+      steps { sh 'docker run node:12 true' }
+    }
+    stage('b') {
+      steps {
+        script {
+          docker.image('postgres:12').inside { sh 'true' }
+          docker.image("node:${NODE}").pull()
+          docker.image('node:' + version).pull()
+        }
+      }
+    }
+  }
+}

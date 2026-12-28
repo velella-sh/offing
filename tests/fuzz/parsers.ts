@@ -37,6 +37,14 @@ import { setupNodeVersions } from "../../src/detectors/github-actions-node.js";
 import { parseAzurePipelines } from "../../src/detectors/ci-images/parse-azure-pipelines.js";
 import { parseCircleci } from "../../src/detectors/ci-images/parse-circleci.js";
 import { parseGitlabCi } from "../../src/detectors/ci-images/parse-gitlab-ci.js";
+import { parseJenkinsfile } from "../../src/detectors/ci-images/parse-jenkinsfile.js";
+import {
+  parseBitbucketPipelines,
+  parseBuildkite,
+  parseCloudBuild,
+  parseContainerSteps,
+  parseTravis,
+} from "../../src/detectors/ci-images/parse-yaml-ci.js";
 import { parseAndroidBuildGradle } from "../../src/detectors/android/parse-build-gradle.js";
 import { parseAndroidLibsVersionsToml } from "../../src/detectors/android/parse-libs-versions-toml.js";
 import { parseAndroidSettingsGradle } from "../../src/detectors/android/parse-settings-gradle.js";
@@ -180,6 +188,12 @@ export const parsers: readonly ParserEntry[] = [
   { name: "parseAzurePipelines", parse: parseAzurePipelines },
   { name: "parseCircleci", parse: parseCircleci },
   { name: "parseGitlabCi", parse: parseGitlabCi },
+  { name: "parseJenkinsfile", parse: parseJenkinsfile },
+  { name: "parseBitbucketPipelines", parse: parseBitbucketPipelines },
+  { name: "parseBuildkite", parse: parseBuildkite },
+  { name: "parseCloudBuild", parse: parseCloudBuild },
+  { name: "parseContainerSteps", parse: parseContainerSteps },
+  { name: "parseTravis", parse: parseTravis },
   { name: "parseAndroidBuildGradle", parse: parseAndroidBuildGradle },
   { name: "parseAndroidLibsVersionsToml", parse: parseAndroidLibsVersionsToml },
   { name: "parseAndroidSettingsGradle", parse: parseAndroidSettingsGradle },

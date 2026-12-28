@@ -4,7 +4,7 @@
     {
       "ecosystems": ["ci-images"],
       "name": "CI runner images",
-      "coverage": "`pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. Literal GitLab CI and CircleCI images are judged by the software inside them. CircleCI orbs, dynamic values, floating aliases, and images no rule covers are unclassified. See [CI runner images](#ci-runner-images-detector)."
+      "coverage": "`pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. Literal images in GitLab CI, CircleCI, Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions, are judged by the software they name. CircleCI orbs, dynamic values, floating aliases, and images no rule covers are unclassified. See [CI runner images](#ci-runner-images-detector)."
     },
     {
       "ecosystems": ["container"],

@@ -31,6 +31,33 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 7d8e7cadd07636cafb7a87d6bcdcc4dd4fcca9b3, .github/workflows/doc.yml:14 reads `python-version: \"3.11\"`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:26 at this commit: `dist: xenial` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:40 at this commit: `dist: bionic` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:42 at this commit: `dist: focal` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

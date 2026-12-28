@@ -1,0 +1,16 @@
+image: node:14
+definitions:
+  services:
+    db:
+      image: postgres:12
+pipelines:
+  default:
+    - parallel:
+        - step:
+            image:
+              name: python:3.8
+            script:
+              - echo image
+    - step:
+        image: $IMAGE
+        script: [true]

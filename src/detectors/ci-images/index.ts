@@ -17,12 +17,21 @@ import { versContains } from "@velella/ebb/purl";
 import { parseAzurePipelines } from "./parse-azure-pipelines.js";
 import { parseCircleci } from "./parse-circleci.js";
 import { parseGitlabCi } from "./parse-gitlab-ci.js";
+import { parseJenkinsfile } from "./parse-jenkinsfile.js";
+import {
+  parseBitbucketPipelines,
+  parseBuildkite,
+  parseCloudBuild,
+  parseContainerSteps,
+  parseTravis,
+} from "./parse-yaml-ci.js";
 import { required } from "../../required.js";
 
 /**
  * CI runner image lifecycle detector (decision 0014).
  *
- * Literal GitLab and CircleCI images are judged with the container detector's image rules: the finding is about the
+ * Literal images in GitLab CI, CircleCI, Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and
+ * Cloud Build, and Travis CI runtime versions, are judged with the container detector's image rules: the finding is about the
  * software inside the image, not about the CI service retiring it.
  * Azure `pool.vmImage` labels are normalized to `pkg:generic/azure-pipelines/<family>-image` + an intdot version
  * and matched against the registry. Nothing is fetched and no CI tool is run.
@@ -46,7 +55,45 @@ const SKIPPED_DIRECTORIES = new Set([
   "testdata",
 ]);
 
-type CiImageFileKind = "gitlab" | "circleci" | "azure";
+/** The systems whose files state images: how each is named in a finding and read. */
+const IMAGE_SYSTEMS = {
+  gitlab: { service: "GitLab CI", component: "gitlab-ci-image", parse: parseGitlabCi },
+  circleci: { service: "CircleCI", component: "circleci-image", parse: parseCircleci },
+  jenkins: { service: "Jenkins", component: "jenkins-image", parse: parseJenkinsfile },
+  bitbucket: { service: "Bitbucket Pipelines", component: "bitbucket-pipelines-image", parse: parseBitbucketPipelines },
+  travis: { service: "Travis CI", component: "travis-ci-version", parse: parseTravis },
+  buildkite: { service: "Buildkite", component: "buildkite-image", parse: parseBuildkite },
+  woodpecker: { service: "Woodpecker", component: "woodpecker-image", parse: parseContainerSteps },
+  drone: { service: "Drone", component: "drone-image", parse: parseContainerSteps },
+  cloudbuild: { service: "Cloud Build", component: "cloud-build-image", parse: parseCloudBuild },
+};
+
+type CiImageFileKind = keyof typeof IMAGE_SYSTEMS | "azure";
+
+/** Files read by name, wherever they sit. */
+const FILE_NAMES: Readonly<Record<string, CiImageFileKind>> = {
+  ".gitlab-ci.yml": "gitlab",
+  "azure-pipelines.yml": "azure",
+  Jenkinsfile: "jenkins",
+  "bitbucket-pipelines.yml": "bitbucket",
+  ".travis.yml": "travis",
+  ".woodpecker.yml": "woodpecker",
+  ".woodpecker.yaml": "woodpecker",
+  ".drone.yml": "drone",
+  "cloudbuild.yaml": "cloudbuild",
+  "cloudbuild.yml": "cloudbuild",
+  "cloudbuild.json": "cloudbuild",
+};
+
+function fileKind(name: string, directory: string): CiImageFileKind | undefined {
+  if (Object.hasOwn(FILE_NAMES, name)) return FILE_NAMES[name];
+  const parent = basename(directory);
+  if (parent === ".circleci") return name === "config.yml" ? "circleci" : undefined;
+  if (!/\.ya?ml$/.test(name)) return undefined;
+  if (parent === ".buildkite") return "buildkite";
+  return parent === ".woodpecker" ? "woodpecker" : undefined;
+}
+
 interface CiImageFile {
   path: string;
   name: CiImageFileKind;
@@ -67,11 +114,8 @@ async function ciImageFiles(root: string): Promise<CiImageFile[]> {
       if (entry.isDirectory()) {
         if (!SKIPPED_DIRECTORIES.has(entry.name)) await walk(join(directory, entry.name), depth + 1);
       } else if (entry.isFile()) {
-        const name = entry.name;
-        if (name === ".gitlab-ci.yml") files.push({ path: join(directory, name), name: "gitlab" });
-        else if (name === "azure-pipelines.yml") files.push({ path: join(directory, name), name: "azure" });
-        else if (name === "config.yml" && basename(directory) === ".circleci")
-          files.push({ path: join(directory, name), name: "circleci" });
+        const name = fileKind(entry.name, directory);
+        if (name) files.push({ path: join(directory, entry.name), name });
       }
     }
   }
@@ -140,19 +184,19 @@ function runtimeImage(value: string): ImageReference | undefined {
  * `machine.image` labels name no Docker Hub repository, so they end up unclassified too.
  */
 function judgeImages(
-  service: "GitLab CI" | "CircleCI",
+  service: string,
   component: string,
   path: string,
   parsed: {
-    declarations: readonly { value: string; line: number }[];
+    declarations: readonly { value: string; line: number; image?: string }[];
     unclassified: readonly { value: string; reason: string; line: number }[];
   },
   imageRules: ImageRules,
 ): DetectorAnalysis {
   const findings = new Map<string, DetectorFinding>();
   const unclassified = [...parsed.unclassified];
-  for (const { value, line } of parsed.declarations) {
-    const image = runtimeImage(value);
+  for (const { value, line, image: stated } of parsed.declarations) {
+    const image = runtimeImage(stated ?? value);
     if (!image || !rulesFor(image, imageRules)) {
       unclassified.push({
         value,
@@ -164,7 +208,8 @@ function judgeImages(
     const lifecycle = imageLifecycle(image, imageRules);
     if (lifecycle.reason) unclassified.push({ value, line, reason: lifecycle.reason });
     for (const { rule, version } of lifecycleMatches(lifecycle)) {
-      const summary = `${path} uses ${value}. This is about the software inside the image, not a ${service} retirement. ${rule.summary}`;
+      const subject = stated ? "the runtime version" : "the software inside the image";
+      const summary = `${path} uses ${value}. This is about ${subject}, not a ${service} retirement. ${rule.summary}`;
       const finding = withForecastVersion(ciFinding(rule, path, line, summary), version);
       findings.set(finding.id, finding);
     }
@@ -183,11 +228,9 @@ async function analyzeCiFile(
   rulesByPurl: ReadonlyMap<string, RegistryV2Rule[]>,
   imageRules: () => Promise<ImageRules>,
 ): Promise<DetectorAnalysis> {
-  if (name === "gitlab") {
-    return judgeImages("GitLab CI", "gitlab-ci-image", path, parseGitlabCi(contents), await imageRules());
-  }
-  if (name === "circleci") {
-    return judgeImages("CircleCI", "circleci-image", path, parseCircleci(contents), await imageRules());
+  if (name !== "azure") {
+    const { service, component, parse } = IMAGE_SYSTEMS[name];
+    return judgeImages(service, component, path, parse(contents), await imageRules());
   }
   const azure = parseAzurePipelines(contents);
   const findings: DetectorFinding[] = [];
@@ -211,11 +254,11 @@ async function analyzeCiFile(
 export class CiImagesDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
   readonly id = "ci-images";
-  readonly version = "2";
+  readonly version = "3";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
-    fileNames: [".gitlab-ci.yml", "azure-pipelines.yml"],
-    directories: [".circleci"],
+    fileNames: Object.keys(FILE_NAMES),
+    directories: [".circleci", ".buildkite", ".woodpecker"],
   };
 
   constructor(
