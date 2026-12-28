@@ -72,6 +72,42 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 5a49f2b391ae8ee1d3c0dd87f8b33c1d49a4deb7, .github/workflows/upload-release-artifacts.yml:25 reads `py: [3.14]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-install-qt.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test-install-qt.yml:23 at this commit: `py: \"3.14\"` declares a runtime or runner label the reviewed rule python.runtime.eol-3.14 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-install-qt.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test-install-qt.yml:27 at this commit: `py: \"3.14\"` declares a runtime or runner label the reviewed rule python.runtime.eol-3.14 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-install-qt.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test-install-qt.yml:31 at this commit: `py: \"3.14\"` declares a runtime or runner label the reviewed rule python.runtime.eol-3.14 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test-install-qt.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/test-install-qt.yml:35 at this commit: `py: \"3.14\"` declares a runtime or runner label the reviewed rule python.runtime.eol-3.14 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }
