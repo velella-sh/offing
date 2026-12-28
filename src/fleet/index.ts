@@ -32,7 +32,7 @@ import type { FleetPin } from "./pins.js";
 import { validCommit } from "./remote.js";
 
 const inputs = builtInDetectors.flatMap((detector) => (detector.inputs ? [detector.inputs] : []));
-const selection: FleetSelection = {
+export const selection: FleetSelection = {
   patterns: detectorSparsePatterns(inputs),
   includes: (path) => inputs.some((input) => declaresInput(input, path)),
 };

@@ -479,6 +479,13 @@ export const HELP: Entries = {
     "descarta os achados correspondentes; repetível",
     "یافته‌های منطبق را کنار می‌گذارد؛ تکرارپذیر",
   ],
+  "scan a public GitHub repository without a token": [
+    "无需令牌即可扫描公开的 GitHub 仓库",
+    "トークンなしで公開 GitHub リポジトリをスキャンする",
+    "escanea un repositorio público de GitHub sin token",
+    "varre um repositório público do GitHub sem token",
+    "یک مخزن عمومی GitHub را بدون توکن اسکن می‌کند",
+  ],
   "bypass the scan cache and re-scan all files fresh": [
     "绕过扫描缓存，重新扫描所有文件",
     "スキャンキャッシュを使わず全ファイルを再スキャンする",

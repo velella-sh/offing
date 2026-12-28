@@ -2,10 +2,10 @@ Offing — inteligencia de obsolescencia que prioriza lo local
 
 Uso:
   offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan <owner>/<repo>   # escanea un repositorio público de GitHub sin token
   offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # escanea un proyecto de demostración en memoria que siempre tiene hallazgos
   offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
   offing scan [path] --as-of <YYYY-MM-DD> [--json]   # escanea como se verá el mundo en una fecha; --today es un alias
-  offing scan [path] --min-support-days <n>   # avisa de las líneas cuyo soporte termina en n días
 ---
 Se encontró 1 riesgo de ciclo de vida. El más urgente:
   HIGH request is deprecated (package.json:4)
