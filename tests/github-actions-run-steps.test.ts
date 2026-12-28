@@ -97,3 +97,12 @@ test("commands are split without expanding anything", () => {
     [["env", "x y", "z", "a b"], ["ls"]],
   );
 });
+
+test("a floating image tag that spans supported and unsupported versions is unclassified", async () => {
+  const { findings, unclassified } = await analyze(run("docker run python:3"));
+  assert.deepEqual(findings, []);
+  assert.deepEqual(
+    unclassified?.map((entry) => entry.reference),
+    ["python:3"],
+  );
+});
