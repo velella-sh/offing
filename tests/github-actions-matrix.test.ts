@@ -123,3 +123,31 @@ test("job containers follow the matrix, and an unresolved image is unclassified"
   assert.deepEqual(result.findings, [[5, "node=16"]]);
   assert.deepEqual(result.unclassified, [[9, "${{ vars.IMAGE }}"]]);
 });
+
+test("a folded dotnet-version is one unclassified value, and exclude matches part of an object", async (t) => {
+  const workflow = `jobs:
+  test:
+    strategy:
+      matrix:
+        cfg: [{ sdk: 6, lts: true }, { sdk: 7, lts: false }]
+        exclude:
+          - cfg: { lts: false }
+    steps:
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: >
+            \${{ matrix.cfg.sdk }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: \${{ matrix.cfg.sdk }}.0.x
+      - uses: actions/setup-node@v6
+        with:
+          node-version: \${{ matrix.cfg.lts }}
+`;
+  const result = await analyze(t, workflow);
+  assert.deepEqual(result.findings, [[5, 'cfg={"sdk":6,"lts":true}']]);
+  assert.deepEqual(result.unclassified, [
+    [11, "dotnet-version: ${{ matrix.cfg.sdk }}"],
+    [5, "node-version: true"],
+  ]);
+});
