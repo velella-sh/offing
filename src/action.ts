@@ -46,54 +46,7 @@ import { configureActiveData } from "./ebb-data.js";
 import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
 import { detectForge, keepTokenOnForge, postForgeStatus } from "./forge.js";
 import { publishWhyRed } from "./why-red.js";
-
-/** The branch the onboarding app opens its pull request from. */
-const ONBOARDING_BRANCH = "offing/onboarding";
-
-function onOnboardingBranch(env: Record<string, string | undefined>): boolean {
-  return (
-    env.GITHUB_HEAD_REF === ONBOARDING_BRANCH ||
-    env.GITHUB_REF_NAME === ONBOARDING_BRANCH ||
-    env.GITHUB_REF === `refs/heads/${ONBOARDING_BRANCH}`
-  );
-}
-
-interface OnboardingEvent {
-  pull_request?: { head?: { repo?: { full_name?: string } } };
-}
-
-/**
- * True for the onboarding pull request this repository opens itself. A fork that names its branch
- * `offing/onboarding` is an ordinary pull request and must still meet the severity gate.
- */
-async function isOnboardingRun(env: Record<string, string | undefined>): Promise<boolean> {
-  if (!onOnboardingBranch(env)) return false;
-  const eventPath = env.GITHUB_EVENT_PATH;
-  if (!eventPath) return true;
-  let event: OnboardingEvent;
-  try {
-    event = JSON.parse(await readFile(eventPath, "utf8")) as OnboardingEvent;
-  } catch {
-    return false;
-  }
-  const headRepository = event.pull_request?.head?.repo?.full_name;
-  return headRepository === undefined || headRepository === env.GITHUB_REPOSITORY;
-}
-
-/** The generated baseline as a suggested file the onboarding pull request can add. */
-function renderBaselineProposal(path: string, baseline: Baseline): string {
-  const count = baseline.findings.length;
-  return [
-    `### Suggested file: \`${path}\``,
-    "",
-    `\`${path}\` does not exist yet, so this first run on \`${ONBOARDING_BRANCH}\` recorded today's ${count} finding${count === 1 ? "" : "s"} in this baseline. Add the file to this branch; later runs suppress these findings and report only new ones. Offing never writes to your repository.`,
-    "",
-    "```json",
-    JSON.stringify(baseline, null, 2),
-    "```",
-    "",
-  ].join("\n");
-}
+import { isOnboardingRun, ONBOARDING_BRANCH, renderBaselineProposal } from "./github-action/onboarding.js";
 
 function commandValue(value: string): string {
   return value.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
@@ -240,19 +193,19 @@ function stepSummaryBody(
   );
   const count = proposal?.baseline.findings.length ?? 0;
   const proposalNote = proposal
-    ? `\n> **Suggested baseline:** \`${proposal.path}\` does not exist yet, so this first run recorded its ${count} finding${plural(count)} in a baseline proposal on the pull request comment.\n`
+    ? `\n> **Suggested baseline:** \`${proposal.path}\` does not exist yet, so this first run proposes a baseline of ${count} finding${plural(count)} in the pull request comment, or below when the comment cannot be posted.\n`
     : "";
   return `${summary}${policyFailureNote(outcome)}${releaseGateSummary(outcome.releaseGate)}${proposalNote}${forecast ? `\n${forecast}` : ""}`;
 }
 
-/** Posts or updates the one summary comment. A comment that cannot be posted warns without failing the scan. */
-async function postComment(body: string, ctx: RunContext, forecastOnly = false): Promise<void> {
+/** Posts or updates the one summary comment. False, with a notice or warning, when it could not be posted. */
+async function postComment(body: string, ctx: RunContext, forecastOnly = false): Promise<boolean> {
   if (ctx.fork) {
     const title = forecastOnly ? "forecast comment" : "pull request comment";
     console.log(
       `::notice title=Offing ${title} skipped::This fork pull request uses a read-only token. See the job summary.`,
     );
-    return;
+    return false;
   }
   try {
     const pullRequest = ctx.event.pull_request?.number;
@@ -262,16 +215,18 @@ async function postComment(body: string, ctx: RunContext, forecastOnly = false):
       console.log(
         "::notice title=Offing pull request comment skipped::pr-comment needs a pull_request event, a token, and GITHUB_REPOSITORY.",
       );
-      return;
+      return false;
     }
     const done = await upsertPullRequestComment(
       { apiUrl: ctx.env.GITHUB_API_URL ?? "https://api.github.com", repository, pullRequest, token },
       body,
     );
     console.log(`Offing ${done} its pull request comment.`);
+    return true;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.log(`::warning title=Offing could not post the pull request comment::${commandValue(message)}`);
+    return false;
   }
 }
 
@@ -318,8 +273,11 @@ async function publishScanSummaries(
     return;
   }
   await writeSummary(stepSummaryBody(outcome, unannotated, proposal, forecast));
-  if (proposal) await postComment(scanCommentBody(outcome, unannotated, proposal, forecast, undefined), ctx);
-  else if (pr && forecast) await postComment(`${PR_COMMENT_MARKER}\n\n${forecast}`, ctx, true);
+  if (proposal) {
+    const sent = await postComment(scanCommentBody(outcome, unannotated, proposal, forecast, undefined), ctx);
+    // A read-only token or a blocked network must not lose the suggested file.
+    if (!sent) await writeSummary(`\n${renderBaselineProposal(proposal.path, proposal.baseline)}`);
+  } else if (pr && forecast) await postComment(`${PR_COMMENT_MARKER}\n\n${forecast}`, ctx, true);
 }
 
 /**
@@ -624,7 +582,7 @@ function runSummary(
   const count = outcome.result.findings.length;
   if (proposal) {
     const proposed = proposal.baseline.findings.length;
-    return `Offing proposed a baseline of ${proposed} finding${plural(proposed)} for ${proposal.path} in the pull request comment.`;
+    return `Offing proposed a baseline of ${proposed} finding${plural(proposed)} for ${proposal.path}.`;
   }
   if (diff) {
     const fixed = outcome.diff?.fixed.length ?? 0;
@@ -693,7 +651,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   const proposeBaselinePath = await baselineProposalPath(env, workspace, root, diff);
   if (proposeBaselinePath !== undefined) {
     console.log(
-      `::notice title=Offing proposed a baseline::${proposeBaselinePath} does not exist yet, so this first run on ${ONBOARDING_BRANCH} proposes it in the pull request comment and does not enforce the severity gate.`,
+      `::notice title=Offing proposed a baseline::${proposeBaselinePath} does not exist yet, so this first run on ${ONBOARDING_BRANCH} proposes it and does not enforce the severity gate.`,
     );
   }
   const ctx: RunContext = {
@@ -736,7 +694,7 @@ async function reportOutcome(
     commandValue,
   });
   const head = ctx.event.pull_request?.head?.sha;
-  if (!ctx.fork) await postForgeStatus(ctx.env, head, outcome.result.findings.length, !!renderFailure(outcome));
+  await postForgeStatus(ctx.env, head, outcome.result.findings.length, !!renderFailure(outcome), ctx.fork);
   await updateTrackingIssue(outcome);
   warnAboutStaleData(outcome);
   console.log(runSummary(outcome, ctx.diff, ctx.scanPaths?.length, proposal));
