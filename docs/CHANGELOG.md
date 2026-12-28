@@ -14,6 +14,7 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 ## 0.1.7 - 2026-12-28 {#v0.1.7}
 
 - **Breaking:** The Action has 19 inputs instead of 55. Settings moved to the `action` key of `.offing.json`; `kube-version`, `auto-merge` and `policy` use the existing `kubeVersion`, `autoMerge` and `policy`/`extends` keys; `image-pull`, `sarif`, `upload-report`, `report-name`, `why-red-log`, `attribution` and the four `autopilot-*` caps are removed. (#1873)
+- Let a workflow run the Action more than once with `upload-badge` on: the later badge replaces the earlier artifact instead of failing the step.
 - Shrink the archive a `uses: velella-sh/offing` step downloads by leaving out benchmarks, docs, tests and validation data.
 - Warn about removed or changed action inputs: `offing fix --check-inputs`, `fix --pr` and `fix-pr` compare `action.yml` of both versions and keep a step on its version when an input it uses is gone. (#1867)
 - Add `offing scan --action-tree`: judge the actions that actions use, and their Node.js runtimes, and show which workflow action brings each one in; it reads `action.yml` from the GitHub API, so it is off by default. (#1904)
