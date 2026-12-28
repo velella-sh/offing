@@ -4,7 +4,7 @@
       "ruleId": "github-actions.checkout.node20",
       "path": ".github/workflows/ci.yml",
       "line": 9,
-      "reason": "The reference is pinned to a commit SHA, not a major-version tag."
+      "reason": "The pinned SHA is not a recorded release, so its version cannot be checked."
     }
   ],
   "patchSha256": "c3b24c3f2c236cea61de933a5518fb9ecefe12ad2be735ca866e7f39fe1e1c4a"
