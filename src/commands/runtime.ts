@@ -28,7 +28,7 @@ import { DataPinError } from "@velella/ebb/data";
 import { scanDemo } from "../demo.js";
 import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
-import { scanWithBuiltIns } from "../scan-builtins.js";
+import { actionTreeRejection, scanCheckout } from "./internal/action-tree.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
@@ -351,6 +351,7 @@ const USAGE_GATES: readonly ((state: Prepared) => string | undefined)[] = [
     const rule = state.format === undefined ? undefined : FORMAT_COMMANDS.get(state.format);
     return rule && !rule.commands.includes(state.command) ? rule.rejection : undefined;
   },
+  actionTreeRejection,
   (state) => {
     if (!state.args.includes("--why-red")) return undefined;
     const files = state.optionValues("--why-red");
@@ -590,7 +591,7 @@ async function scanInput(state: Gated): Promise<ScanResult> {
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
-  return scanWithBuiltIns(state.pathArgument, { noCache: state.noCache });
+  return scanCheckout(state);
 }
 
 /** `baseline`: writes the current findings as suppressions, carrying the history of the file it replaces. */

@@ -444,6 +444,13 @@ export const HELP: Entries = {
     "relata apenas as APIs do Kubernetes removidas nessa versão do cluster",
     "فقط APIهای Kubernetes حذف‌شده در آن نسخهٔ خوشه را گزارش می‌کند",
   ],
+  "also judge the actions that actions use; reads action.yml from GitHub": [
+    "同时评判 action 内部使用的 action；从 GitHub 读取 action.yml",
+    "アクションが内部で使うアクションも判定する。GitHub から action.yml を読み込む",
+    "evalúa también las acciones que usan las acciones; lee action.yml desde GitHub",
+    "avalia também as actions usadas por actions; lê action.yml do GitHub",
+    "اکشن‌هایی را که اکشن‌ها استفاده می‌کنند هم می‌سنجد؛ action.yml را از GitHub می‌خواند",
+  ],
   "also list findings with no source usage": [
     "同时列出没有源码使用的发现项",
     "ソースで使用されていない検出結果も一覧に含める",
