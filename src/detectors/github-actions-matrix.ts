@@ -117,6 +117,14 @@ function applyInclude(
   }
 }
 
+/** The jobs of a workflow, or the `runs` of a composite action, which holds `steps` as a job does. */
+export function jobEntries(root: YAMLMap): readonly { key: unknown; value: unknown }[] {
+  const jobs = root.get("jobs", true);
+  if (isMap(jobs)) return jobs.items;
+  const runs = root.get("runs", true);
+  return isMap(runs) && runs.get("using") === "composite" ? [{ key: undefined, value: runs }] : [];
+}
+
 /** The job's matrix as the combinations GitHub would run, or undefined when the job has none. */
 export function expandMatrix(document: Document, job: YAMLMap): Matrix | undefined {
   const matrix = child(document, child(document, job, "strategy"), "matrix");
@@ -223,7 +231,10 @@ function resolveOne(
 export function resolveInput(scope: InputScope, node: Scalar): ResolvedInput[] {
   const raw = runtimeInputText(node);
   if (!raw) return [];
-  const unresolved = { value: raw, line: scope.lines.linePos(node.range?.[0] ?? 0).line };
+  const unresolved = {
+    value: raw,
+    line: scope.lines.linePos(node.range?.[0] ?? 0).line,
+  };
   if (!raw.includes("${{")) return [{ ...unresolved, expression: false }];
   const matrix = usesMatrix(scope, raw) ? scope.matrix : undefined;
   const results = new Map<string, ResolvedInput>();

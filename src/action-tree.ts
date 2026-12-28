@@ -16,11 +16,11 @@ import {
   parseActionReferences,
   type ActionReference,
 } from "./detectors/github-actions.js";
+import { followLocalReferences } from "./detectors/github-actions-local.js";
 import { resolveReference, SHA_PATTERN } from "./detectors/github-actions-reference.js";
 import { actionRuntimeFinding } from "./detectors/github-actions-runtime.js";
 import { loadDataFile } from "./ebb-data.js";
 import { apiGet, type ActionSource } from "./fix/action-inputs.js";
-import { relativePosix } from "./paths.js";
 import { defaultScanCacheDirectory } from "./scan-cache.js";
 import type { Detector, DetectorContext, DetectorFinding, DetectorUnclassifiedReference } from "./sdk.js";
 
@@ -96,7 +96,10 @@ function metadataReader(source: ActionTreeSource): Reader {
     const key = [repository, ...folder, sha].join("/");
     if (!files.has(key) && files.size >= MAX_ACTIONS)
       throw new NotFollowed(`the limit of ${MAX_ACTIONS} actions was reached`);
-    return { key, text: await once(files, key, () => download(source, repository, folder, sha)) };
+    return {
+      key,
+      text: await once(files, key, () => download(source, repository, folder, sha)),
+    };
   };
 }
 
@@ -119,23 +122,29 @@ interface Rules {
 interface Step {
   reference: ActionReference;
   chain: string[];
+  /** The local references that lead to the file the chain starts in. */
+  prefix: string[];
   path: string;
   line: number;
 }
 
 /** A nested reference judged by the action rules; a direct one is the base detector's. */
-function outdatedNested({ reference, chain, path, line }: Step, rules: Rules): DetectorFinding | undefined {
+function outdatedNested({ reference, chain, prefix, path, line }: Step, rules: Rules): DetectorFinding | undefined {
   const own = chain.length > 1 ? rules.actions.get(reference.action) : undefined;
   if (!own) return undefined;
   const resolved = resolveReference(reference.ref, reference.comment, rules.shas.get(reference.action));
   const matched = resolved && matchingActionRule(own, resolved.version);
   if (!resolved || !matched) return undefined;
   const finding = outdatedActionFinding({ ...reference, line }, matched, resolved, path);
-  return { ...finding, id: `${finding.id}:${chain.join(" > ")}`, dependencyPath: chain };
+  return {
+    ...finding,
+    id: `${finding.id}:${chain.join(" > ")}`,
+    dependencyPath: [...prefix, ...chain],
+  };
 }
 
 function retiredRuntime(
-  { reference, chain, path, line }: Step,
+  { reference, chain, prefix, path, line }: Step,
   text: string,
   rules: Rules,
 ): DetectorFinding | undefined {
@@ -146,7 +155,7 @@ function retiredRuntime(
     id: `${runtime.ruleId}:${path}:${line}:${chain.join(" > ")}`,
     summary: `${reference.action}@${reference.ref} runs on the retired GitHub Actions JavaScript runtime ${String(runsUsing(text))}.`,
     location: { path, line },
-    dependencyPath: chain,
+    dependencyPath: [...prefix, ...chain],
   };
 }
 
@@ -216,18 +225,25 @@ async function loadRules(): Promise<Rules> {
 }
 
 /**
- * Follows every action a workflow uses into the actions it uses, and judges them with the same action and
- * runtime rules. A finding sits on the workflow line that brings the action in; `dependencyPath` is the chain.
+ * Follows every action a workflow or local action uses into the actions it uses, and judges them with the same
+ * action and runtime rules. A finding sits on the line that brings the action in; `dependencyPath` is the chain.
  */
 async function actionTree(context: DetectorContext, source: ActionTreeSource, direct: readonly DetectorFinding[]) {
   const [rules, workflows] = await Promise.all([loadRules(), findWorkflowFiles(context.root)]);
   const read = metadataReader(source);
   const judged = new Set(direct.map(({ location }) => `${location.path}:${location.line}`));
   const tree: Tree = { findings: [], unclassified: [] };
-  for (const workflow of workflows) {
-    const path = relativePosix(context.root, workflow);
-    for (const reference of parseActionReferences(await readFile(workflow, "utf8"))) {
-      const step = { reference, chain: [`${reference.action}@${reference.ref}`], path, line: reference.line };
+  const local = await followLocalReferences(context.root, workflows);
+  for (const { path, contents } of local.files) {
+    const prefix = local.chains.get(path) ?? [];
+    for (const reference of parseActionReferences(contents)) {
+      const step = {
+        reference,
+        chain: [`${reference.action}@${reference.ref}`],
+        prefix,
+        path,
+        line: reference.line,
+      };
       await walk(step, judged.has(`${path}:${reference.line}`), read, rules, tree);
     }
   }
@@ -241,7 +257,10 @@ export function actionTreeDetector(base: Detector, source: ActionTreeSource): De
     id: base.id,
     scan: async (context) => base.scan(context),
     async analyze(context) {
-      const own = (await base.analyze?.(context)) ?? { findings: await base.scan(context), unclassified: [] };
+      const own = (await base.analyze?.(context)) ?? {
+        findings: await base.scan(context),
+        unclassified: [],
+      };
       const tree = await actionTree(context, source, own.findings);
       return {
         findings: [...own.findings, ...tree.findings],

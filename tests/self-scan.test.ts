@@ -39,9 +39,15 @@ test("this repository's workflows and Action pin every third-party action to a f
 });
 
 test("the self-scan reports no unclassified action reference", async () => {
-  const analysis = await new GitHubActionsDetector().analyze({ root: resolve(".") });
+  const analysis = await new GitHubActionsDetector().analyze({
+    root: resolve("."),
+  });
   // The repository's matrix jobs write `runs-on` as an expression, which is unclassified by design.
-  assert.deepEqual(analysis.unclassified?.filter(({ component }) => component !== "runs-on") ?? [], []);
+  // So are the setup action's `node-version` input, and the action `action-conformance` checks out into a subfolder.
+  assert.deepEqual(
+    analysis.unclassified?.filter(({ component }) => component !== "runs-on").map(({ component }) => component),
+    ["actions/setup-node", "./.offing-contract/.github/actions/action-conformance"],
+  );
   assert.deepEqual(
     analysis.findings.filter(({ ruleId }) => ruleId.startsWith("github-actions.runner.")),
     [],
