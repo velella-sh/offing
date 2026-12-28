@@ -83,8 +83,8 @@ const WORKFLOW = `jobs:
 
 test("setupNodeVersions follows a matrix reference to its list and flags other expressions", () => {
   assert.deepEqual(setupNodeVersions(WORKFLOW), [
-    { value: "16", line: 5, expression: false },
-    { value: "18.x", line: 5, expression: false },
+    { value: "16", line: 5, expression: false, combinations: ["node=16"] },
+    { value: "18.x", line: 5, expression: false, combinations: ["node=18.x"] },
     { value: "20", line: 14, expression: false },
     { value: "${{ inputs.v }}", line: 20, expression: true },
   ]);

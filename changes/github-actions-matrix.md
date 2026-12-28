@@ -1,0 +1,1 @@
+- Expand `strategy.matrix` (`include`, `exclude`) and constant `env` variables in GitHub Actions workflows, name the matrix combination in each finding, and report what cannot be resolved as unclassified. (#1824, #1825)

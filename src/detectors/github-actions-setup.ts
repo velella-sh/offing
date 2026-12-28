@@ -5,6 +5,7 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { loadDataFile } from "../ebb-data.js";
 import { ruleFinding } from "../rule-finding.js";
 import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
+import { matrixNote } from "./github-actions-matrix.js";
 import { classifyNodeVersion, setupRuntimeVersions } from "./github-actions-node.js";
 import type { SetupInput, SetupNodeVersion } from "./github-actions-node.js";
 import { jdkRuleVersion, parseJdkVersion } from "./java/jdk-version.js";
@@ -85,7 +86,16 @@ function versions(contents: string, setup: SetupAction): SetupNodeVersion[] {
       ? entry.value.split("\n").flatMap((value, index) => {
           const text = value.trim();
           const line = entry.line + index + 1;
-          return text ? [{ value: text, line, expression: text.includes("${{") }] : [];
+          return text
+            ? [
+                {
+                  ...entry,
+                  value: text,
+                  line,
+                  expression: text.includes("${{"),
+                },
+              ]
+            : [];
         })
       : [entry],
   );
@@ -97,18 +107,25 @@ function judge(
   path: string,
   rules: readonly RegistryV2Rule[],
 ): { finding?: DetectorFinding; reason?: string } {
-  if (entry.expression) return { reason: "the version is an expression, which Offing does not evaluate" };
+  if (entry.expression)
+    return {
+      reason: "the version is an expression, which Offing does not evaluate",
+    };
   const version = classifyNodeVersion(setup.plain ? setup.plain(entry.value) : entry.value);
   if (version.kind === "unclassified")
-    return { reason: `"${entry.value}" is not a plain version, so Offing does not read it` };
+    return {
+      reason: `"${entry.value}" is not a plain version, so Offing does not read it`,
+    };
   const covers = (rule: RegistryV2Rule, value: string) => versContains(rule.vers, value);
   const rule = rules.find((item) => covers(item, version.lowest) && covers(item, version.highest));
   if (rule) {
-    const summary = `${path} installs ${setup.runtime} ${entry.value} with ${setup.component}. ${rule.summary}`;
+    const summary = `${path} installs ${setup.runtime} ${entry.value} with ${setup.component}${matrixNote(entry.combinations)}. ${rule.summary}`;
     return { finding: ruleFinding(rule, path, entry.line, summary) };
   }
   return rules.some((item) => covers(item, version.lowest) || covers(item, version.highest))
-    ? { reason: `"${entry.value}" is a floating release line that spans supported and unsupported versions` }
+    ? {
+        reason: `"${entry.value}" is a floating release line that spans supported and unsupported versions`,
+      }
     : {};
 }
 
@@ -137,7 +154,7 @@ export async function judgeSetupActions(
         unclassified.push({
           component: setup.component,
           reference: `${setup.key}: ${entry.value}`,
-          reason,
+          reason: `${reason}${matrixNote(entry.combinations)}`,
           location: { path, line: entry.line },
         });
     }

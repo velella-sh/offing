@@ -1,5 +1,5 @@
 import { LineCounter, isMap, isScalar, isSeq, parseDocument, visit } from "yaml";
-import type { Node, Scalar, YAMLMap, YAMLSeq } from "yaml";
+import type { Document, Scalar, YAMLMap, YAMLSeq } from "yaml";
 
 /**
  * Reads the `node-version` input of `actions/setup-node` steps from one workflow file. The workflow is parsed, never
@@ -8,11 +8,16 @@ import type { Node, Scalar, YAMLMap, YAMLSeq } from "yaml";
  * line of the version itself, so a list points at the row that holds the version.
  */
 
+import { expandMatrix, resolveInput, runtimeInputText } from "./github-actions-matrix.js";
+import type { InputScope } from "./github-actions-matrix.js";
+
 export interface SetupNodeVersion {
   /** One version as written (`16`, `20.x`, `18.17.0`), or an expression. */
   value: string;
   line: number;
   expression: boolean;
+  /** The matrix combinations that give this version. */
+  combinations?: string[];
 }
 
 export type SetupRuntime = "node" | "python";
@@ -27,15 +32,13 @@ const SETUP_INPUT: Record<SetupRuntime, SetupInput> = {
 };
 const MATRIX_REFERENCE = /^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$/;
 
-/** The text a scalar was written as: YAML reads `16.10` as the number 16.1, so numbers use their source. */
-export function runtimeInputText(node: Node): string | undefined {
-  if (!isScalar(node)) return undefined;
-  if (typeof node.value === "string") return node.value.trim();
-  if (typeof node.value === "number") return (node.source ?? String(node.value)).trim();
-  return undefined;
-}
+export { runtimeInputText };
 
 /** The version node of a matching setup step, or undefined for any other step. */
+function child(node: unknown, key: string): unknown {
+  return isMap(node) ? node.get(key, true) : undefined;
+}
+
 function setupRuntimeInput(step: unknown, input: SetupInput): Scalar | undefined {
   if (!isMap(step)) return undefined;
   const uses = step.get("uses");
@@ -65,32 +68,10 @@ interface WorkflowInput {
   version: Scalar;
   list?: YAMLSeq;
   restrictions: boolean;
+  scope: InputScope;
 }
 
-export function setupRuntimeInputs(
-  contents: string,
-  runtime: SetupRuntime | SetupInput,
-): { lines: LineCounter; inputs: WorkflowInput[]; anchored: boolean } {
-  const input = typeof runtime === "string" ? SETUP_INPUT[runtime] : runtime;
-  const lines = new LineCounter();
-  const document = parseDocument(contents, { lineCounter: lines, prettyErrors: false, keepSourceTokens: true });
-  const inputs: WorkflowInput[] = [];
-  if (document.errors.length > 0 || !isMap(document.contents)) return { lines, inputs, anchored: false };
-  const jobs = document.contents.get("jobs", true);
-  if (!isMap(jobs)) return { lines, inputs, anchored: false };
-  for (const job of jobs.items) {
-    if (!isMap(job.value)) continue;
-    const steps = job.value.get("steps", true);
-    if (!isSeq(steps)) continue;
-    const matrix = jobMatrix(job.value);
-    for (const step of steps.items) {
-      const version = setupRuntimeInput(step, input);
-      if (!version) continue;
-      const list = matrixList(job.value, version);
-      const restrictions = matrix?.has("include") === true || matrix?.has("exclude") === true;
-      inputs.push({ version, ...(list ? { list } : {}), restrictions });
-    }
-  }
+function hasAnchors(document: Document): boolean {
   let anchored = false;
   visit(document, {
     Alias() {
@@ -104,21 +85,50 @@ export function setupRuntimeInputs(
       }
     },
   });
-  return { lines, inputs, anchored };
+  return anchored;
+}
+
+export function setupRuntimeInputs(
+  contents: string,
+  runtime: SetupRuntime | SetupInput,
+): { lines: LineCounter; inputs: WorkflowInput[]; anchored: boolean } {
+  const input = typeof runtime === "string" ? SETUP_INPUT[runtime] : runtime;
+  const lines = new LineCounter();
+  const document = parseDocument(contents, {
+    lineCounter: lines,
+    prettyErrors: false,
+    keepSourceTokens: true,
+  });
+  const inputs: WorkflowInput[] = [];
+  if (document.errors.length > 0 || !isMap(document.contents)) return { lines, inputs, anchored: false };
+  const jobs = document.contents.get("jobs", true);
+  if (!isMap(jobs)) return { lines, inputs, anchored: false };
+  for (const job of jobs.items) {
+    if (!isMap(job.value)) continue;
+    const steps = job.value.get("steps", true);
+    if (!isSeq(steps)) continue;
+    const matrix = jobMatrix(job.value);
+    const expanded = expandMatrix(document, job.value);
+    const env = [job.value.get("env", true), child(document.contents, "env")];
+    for (const step of steps.items) {
+      const version = setupRuntimeInput(step, input);
+      if (!version) continue;
+      const list = matrixList(job.value, version);
+      const restrictions = matrix?.has("include") === true || matrix?.has("exclude") === true;
+      const scope = {
+        document,
+        lines,
+        matrix: expanded,
+        env: [child(step, "env"), ...env],
+      };
+      inputs.push({ version, ...(list ? { list } : {}), restrictions, scope });
+    }
+  }
+  return { lines, inputs, anchored: hasAnchors(document) };
 }
 
 export function setupRuntimeVersions(contents: string, runtime: SetupRuntime | SetupInput): SetupNodeVersion[] {
-  const { lines, inputs } = setupRuntimeInputs(contents, runtime);
-  const versions: SetupNodeVersion[] = [];
-  for (const { version, list } of inputs) {
-    for (const node of list ? list.items : [version]) {
-      if (!isScalar(node)) continue;
-      const value = runtimeInputText(node);
-      if (!value) continue;
-      versions.push({ value, line: lines.linePos(node.range?.[0] ?? 0).line, expression: value.includes("${{") });
-    }
-  }
-  return versions;
+  return setupRuntimeInputs(contents, runtime).inputs.flatMap(({ version, scope }) => resolveInput(scope, version));
 }
 
 export function setupNodeVersions(contents: string): SetupNodeVersion[] {
@@ -134,11 +144,28 @@ const LITERAL = /^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?$/i;
 
 export function classifyNodeVersion(value: string): NodeVersionClass {
   const match = LITERAL.exec(value);
-  if (!match) return { kind: "unclassified", reason: `"${value}" is not a plain version, so Offing does not read it` };
+  if (!match)
+    return {
+      kind: "unclassified",
+      reason: `"${value}" is not a plain version, so Offing does not read it`,
+    };
   const [, major, minor, patch] = match;
   const open = (part: string | undefined): boolean => part === undefined || /^[x*]$/i.test(part);
-  if (open(minor)) return { kind: "versions", lowest: `${major}.0.0`, highest: `${major}.${UNBOUNDED}.${UNBOUNDED}` };
+  if (open(minor))
+    return {
+      kind: "versions",
+      lowest: `${major}.0.0`,
+      highest: `${major}.${UNBOUNDED}.${UNBOUNDED}`,
+    };
   if (open(patch))
-    return { kind: "versions", lowest: `${major}.${minor}.0`, highest: `${major}.${minor}.${UNBOUNDED}` };
-  return { kind: "versions", lowest: `${major}.${minor}.${patch}`, highest: `${major}.${minor}.${patch}` };
+    return {
+      kind: "versions",
+      lowest: `${major}.${minor}.0`,
+      highest: `${major}.${minor}.${UNBOUNDED}`,
+    };
+  return {
+    kind: "versions",
+    lowest: `${major}.${minor}.${patch}`,
+    highest: `${major}.${minor}.${patch}`,
+  };
 }

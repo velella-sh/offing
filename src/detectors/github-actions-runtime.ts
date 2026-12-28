@@ -3,6 +3,7 @@ import type { Scalar } from "yaml";
 import { versContains } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
+import { matrixNote } from "./github-actions-matrix.js";
 import { setupRuntimeVersions } from "./github-actions-node.js";
 import { withForecastVersion } from "../forecast-version.js";
 import { ruleFinding } from "../rule-finding.js";
@@ -16,7 +17,10 @@ function noticeSource(rule: RegistryV2Rule | undefined) {
 
 export function actionRuntime(contents: string): { node: Scalar<string>; line: number } | undefined {
   const lines = new LineCounter();
-  const document = parseDocument(contents, { lineCounter: lines, prettyErrors: false });
+  const document = parseDocument(contents, {
+    lineCounter: lines,
+    prettyErrors: false,
+  });
   if (document.errors.length > 0 || !isMap(document.contents)) return undefined;
   const runs = document.contents.get("runs", true);
   if (!isMap(runs) || typeof runs.get("main") !== "string") return undefined;
@@ -89,7 +93,7 @@ export function judgeSetupPython(
         unclassified.push({
           component: "actions/setup-python",
           reference: `python-version: ${entry.value}`,
-          reason: "the version is an expression, which Offing does not evaluate",
+          reason: `the version is an expression, which Offing does not evaluate${matrixNote(entry.combinations)}`,
           location: { path, line: entry.line },
         });
       continue;
@@ -100,7 +104,7 @@ export function judgeSetupPython(
       rule,
       path,
       entry.line,
-      `${path} installs Python ${entry.value} with actions/setup-python. ${rule.summary}`,
+      `${path} installs Python ${entry.value} with actions/setup-python${matrixNote(entry.combinations)}. ${rule.summary}`,
     );
     if (!seen.has(finding.id)) findings.push(withForecastVersion(finding, entry.value));
     seen.add(finding.id);
