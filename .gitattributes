@@ -17,3 +17,10 @@ tests/fixtures/sigstore/* -text
 *.sh linguist-detectable=false
 *.css linguist-detectable=false
 Dockerfile* linguist-detectable=false
+# The GitHub Actions runner downloads this repository as an archive before every `uses:` step, so
+# leave out what the Action never reads. A workflow that needs these paths from `git archive` must
+# first turn this off: echo '* -export-ignore' > .git/info/attributes
+/benchmarks export-ignore
+/docs export-ignore
+/tests export-ignore
+/validation export-ignore

@@ -1,18 +1,27 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { pathToFileURL } from "node:url";
 
 import { restoreFixtureNames } from "../src/fixture-names.js";
 
 /**
- * Cold-start budget for the GitHub Action, enforced by the `check` job on ubuntu-latest:
- * fifteen seconds from step start to a written report. Documented in docs/BENCHMARKS.md.
+ * Time budgets for the GitHub Action, one per phase from install to result, enforced by the `check`
+ * job on ubuntu-latest. Documented in docs/PERFORMANCE.md.
  */
-export const ACTION_COLD_START_BUDGET_MS = 15_000;
+export const ACTION_COLD_START_BUDGET_MS = 5_000;
+
+/** Unpacking the downloaded archives. Download time depends on the network, so bytes are gated instead. */
+export const ACTION_INSTALL_BUDGET_MS = 5_000;
+
+/** What the runner downloads before the step starts: the source archive plus the bundle, gzipped. */
+export const ACTION_ARCHIVE_BUDGET_BYTES = 10_000_000;
+
+/** Reading and validating every bundled data file; one scan loads only the files it needs. */
+export const ACTION_DATA_LOAD_BUDGET_MS = 3_000;
 
 /**
  * The gate tolerates 20% over the budget so ordinary runner noise never fails a build by itself.
@@ -47,8 +56,14 @@ export interface ActionColdStartMeasurements {
   readonly stderrTail: string | null;
 }
 
-export interface ActionColdStartResult extends ActionColdStartMeasurements {
-  readonly schemaVersion: "offing.action-cold-start.v1";
+export interface ActionInstallMeasurements {
+  readonly archiveBytes: number;
+  readonly installMs: number;
+  readonly dataLoadMs: number;
+}
+
+export interface ActionColdStartResult extends ActionColdStartMeasurements, ActionInstallMeasurements {
+  readonly schemaVersion: "offing.action-cold-start.v2";
   readonly timestamp: string;
   readonly platform: NodeJS.Platform;
   readonly arch: string;
@@ -86,6 +101,66 @@ export function evaluateActionColdStart(
     violations.push("the fixture produced no findings, so the measurement does not cover a real report");
   }
   return violations;
+}
+
+/** The gate for the two phases before the scan: install and data load. */
+export function evaluateActionInstall(measurements: ActionInstallMeasurements, tolerance = ACTION_COLD_START_TOLERANCE) {
+  const violations: string[] = [];
+  // Bytes have no runner noise, so they get no tolerance.
+  if (measurements.archiveBytes > ACTION_ARCHIVE_BUDGET_BYTES) {
+    violations.push(
+      `the Action archive is ${measurements.archiveBytes} bytes, over the ${ACTION_ARCHIVE_BUDGET_BYTES} byte budget`,
+    );
+  }
+  for (const [phase, actual, budget] of [
+    ["install", measurements.installMs, ACTION_INSTALL_BUDGET_MS],
+    ["data load", measurements.dataLoadMs, ACTION_DATA_LOAD_BUDGET_MS],
+  ] as const) {
+    if (actual > budget * (1 + tolerance)) {
+      violations.push(`${phase} took ${actual.toFixed(0)} ms, over the ${budget} ms budget`);
+    }
+  }
+  return violations;
+}
+
+function succeed(command: string, args: readonly string[]): string {
+  const run = spawnSync(command, args, { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+  if (run.status !== 0) throw new Error(`${command} ${args[0]} failed: ${run.error?.message ?? run.stderr}`);
+  return run.stdout;
+}
+
+/**
+ * Builds what GitHub serves for this commit (`git archive` honors `export-ignore`) plus the bundle a
+ * release tag adds, then times unpacking both, and times loading the data in a fresh process.
+ */
+export async function measureActionInstall(entry = DEFAULT_ACTION_ENTRY): Promise<ActionInstallMeasurements> {
+  const bundle = dirname(resolve(entry));
+  const directory = await mkdtemp(join(tmpdir(), "offing-action-install-"));
+  try {
+    const archives = [join(directory, "source.tar.gz"), join(directory, "bundle.tar.gz")] as const;
+    succeed("git", ["archive", "--format=tar.gz", "-o", archives[0], "HEAD"]);
+    succeed("tar", ["-czf", archives[1], "-C", dirname(bundle), basename(bundle)]);
+    let archiveBytes = 0;
+    for (const archive of archives) archiveBytes += (await stat(archive)).size;
+    const startedAt = performance.now();
+    for (const archive of archives) succeed("tar", ["-xzf", archive, "-C", directory]);
+    const installMs = performance.now() - startedAt;
+
+    const probe = `
+      const { readdirSync } = await import("node:fs");
+      const { loadDataFile } = await import(process.argv[1]);
+      const startedAt = performance.now();
+      for (const name of readdirSync(process.argv[2]))
+        if (name.endsWith(".json")) await loadDataFile("registry/" + name);
+      console.log(performance.now() - startedAt);`;
+    const dataModule = new URL("../src/ebb-data.js", import.meta.url).href;
+    const dataLoadMs = Number(
+      succeed(process.execPath, ["--input-type=module", "-e", probe, dataModule, join(bundle, "registry")]),
+    );
+    return { archiveBytes, installMs, dataLoadMs };
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 }
 
 /** Copies the fixture into a clean temporary workspace so the measurement never sees a warm checkout. */
@@ -182,9 +257,13 @@ export async function runActionColdStartBenchmark(
   const tolerance = options.tolerance ?? ACTION_COLD_START_TOLERANCE;
   const entry = resolve(options.entry ?? DEFAULT_ACTION_ENTRY);
   const measurements = await measureActionColdStart(options);
-  const violations = evaluateActionColdStart(measurements, budgetMs, tolerance);
+  const install = await measureActionInstall(entry);
+  const violations = [
+    ...evaluateActionColdStart(measurements, budgetMs, tolerance),
+    ...evaluateActionInstall(install, tolerance),
+  ];
   return {
-    schemaVersion: "offing.action-cold-start.v1",
+    schemaVersion: "offing.action-cold-start.v2",
     timestamp: new Date().toISOString(),
     platform: process.platform,
     arch: process.arch,
@@ -196,6 +275,7 @@ export async function runActionColdStartBenchmark(
     thresholdMs: budgetMs * (1 + tolerance),
     simulatedSlowdownMs: options.simulatedSlowdownMs ?? 0,
     ...measurements,
+    ...install,
     violations,
     withinBudget: violations.length === 0,
   };
@@ -206,7 +286,9 @@ export function formatActionColdStartSummary(result: ActionColdStartResult): str
   const findings = `${result.findingsCount} finding${result.findingsCount === 1 ? "" : "s"}`;
   return [
     `Action cold start: ${result.durationMs.toFixed(0)} ms from step start to report on ${result.platform}`,
-    `(${findings}; budget: ${result.budgetMs} ms +${(result.tolerance * 100).toFixed(0)}% - ${status})`,
+    `(${findings}; budget: ${result.budgetMs} ms +${(result.tolerance * 100).toFixed(0)}% - ${status});`,
+    `archive ${result.archiveBytes} bytes, unpacked in ${result.installMs.toFixed(0)} ms;`,
+    `all data loaded in ${result.dataLoadMs.toFixed(0)} ms`,
   ].join(" ");
 }
 
@@ -246,9 +328,25 @@ function parseArgv(argv: readonly string[]): CliOptions {
   return draft;
 }
 
+/** On a runner, also time the real download of this commit's archive. Reported only: the network is not gated. */
+async function reportDownload(): Promise<void> {
+  const { GITHUB_REPOSITORY: repository, GITHUB_SHA: sha } = process.env;
+  if (!repository || !sha) return;
+  const startedAt = performance.now();
+  try {
+    const response = await fetch(`https://codeload.github.com/${repository}/tar.gz/${sha}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const bytes = (await response.arrayBuffer()).byteLength;
+    console.error(`Action source archive: ${bytes} bytes downloaded in ${(performance.now() - startedAt).toFixed(0)} ms`);
+  } catch (error) {
+    console.error(`Action source archive: download not measured (${String(error)})`);
+  }
+}
+
 export async function runCli(argv = process.argv.slice(2)): Promise<void> {
   const options = parseArgv(argv);
   const result = await runActionColdStartBenchmark(options);
+  await reportDownload();
   if (options.json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
