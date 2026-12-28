@@ -132,6 +132,78 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/lint-and-test.yml:40 at this commit: `otp-version: '25.3.2.20'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 144,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 144 of .github/workflows/lint-and-test.yml is `otp: '25.3.2.20'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 66 of .github/workflows/lint-and-test.yml is `otp: '25.3.2.20'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 71,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 71 of .github/workflows/lint-and-test.yml is `otp: '25.3.2.20'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 78,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 78 of .github/workflows/lint-and-test.yml is `otp: '25.3.2.20'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 147,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 147 of .github/workflows/lint-and-test.yml is `otp: '26.2.5.16'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 68 of .github/workflows/lint-and-test.yml is `otp: '26.2.5.16'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 73 of .github/workflows/lint-and-test.yml is `otp: '26.2.5.16'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 80 of .github/workflows/lint-and-test.yml is `otp: '26.2.5.16'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

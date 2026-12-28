@@ -40,6 +40,15 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At d51052e31cec01474c8b18fe7af14ba28a078de1, .github/workflows/pullRequest.yml:35 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 210,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 210 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

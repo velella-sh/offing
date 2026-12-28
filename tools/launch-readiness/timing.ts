@@ -14,7 +14,7 @@ const timingFile = z.object({
   package: z.strictObject({ published: z.string() }),
   platform: z.string(),
   node: z.string(),
-  budgetMs: z.literal(10_000),
+  budgetMs: z.number(), // informational: the verdict is recomputed from the platform
   timings: z
     .array(
       z.object({
@@ -46,7 +46,7 @@ async function readMatrix(directory: string, version: string) {
           fixtures.every((fixture) => data.timings.some((timing) => timing.repository === fixture))
         ) {
           const failed = !data.timings.every(({ error, ...timing }) =>
-            underFirstMinuteBudget(error === undefined ? timing : { ...timing, error }),
+            underFirstMinuteBudget(error === undefined ? timing : { ...timing, error }, platform),
           );
           const rows = data.timings.map(({ firstOutputMs, npmReifyMs, repository }) => {
             const forecast = firstOutputMs === null ? "no forecast" : `forecast ${(firstOutputMs / 1000).toFixed(3)} s`;

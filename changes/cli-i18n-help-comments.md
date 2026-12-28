@@ -1,1 +1,0 @@
-- Translate the six `offing --help` comments that stayed English in every language (`codemod test`, `init --hooks-for`, `--list` and `--remove`, `proof verify`, `recommend`).

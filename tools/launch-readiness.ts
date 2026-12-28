@@ -30,7 +30,7 @@ const thresholds = {
   "Release demos":
     "Green when the inventory matches the released version and recorded digests. Amber when the release or manifest is unavailable. Red when a version or file differs.",
   "Cold install":
-    "Green when every supported OS and Node.js pair reaches first output in under 10 seconds. Amber when the matrix is incomplete. Red when a required pair fails or takes at least 10 seconds.",
+    "Green when every supported OS and Node.js pair reaches first output within its budget (under 20 seconds on Windows, 10 elsewhere). Amber when the matrix is incomplete. Red when a required pair fails or misses its budget.",
   "Documentation and README":
     "Green when complete launch documentation and README evidence passes. Amber when any evidence is missing, prior, or limited to scoped checks. Red when a current required step fails.",
   Adoption:

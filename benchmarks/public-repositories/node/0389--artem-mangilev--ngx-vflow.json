@@ -122,6 +122,33 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 323e8ef437e405c5d0bd342c7fb84b4af46b4911, package.json:66 reads \"\\\"eslint\\\": \\\"8.57.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 7 of .github/workflows/deploy-docs.yml is `NODE_VERSION: '20.9.0' # Node.js version`, an env value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".github/workflows/release.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 7 of .github/workflows/release.yml is `NODE_VERSION: '20.9.0' # Node.js version`, an env value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".github/workflows/unit.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 10 of .github/workflows/unit.yml is `NODE_VERSION: '20.9.0'`, an env value a setup step or job image reads."
+      }
     }
   ]
 }

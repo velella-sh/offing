@@ -51,6 +51,60 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 4dda4625bdc19ce5ae946c152298f70d4d4fc5ed, .github/workflows/test.yml:55 reads `python-version: [ \"3.14\", \"3.14t\" ]`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": ".github/workflows/test.yml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 64 of .github/workflows/test.yml is `python-version: \"3.10\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/test.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 69 of .github/workflows/test.yml is `python-version: \"3.12\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 74 of .github/workflows/test.yml is `python-version: \"3.13\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 79 of .github/workflows/test.yml is `python-version: \"3.13\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/test.yml",
+      "line": 84,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 84 of .github/workflows/test.yml is `python-version: \"3.13\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/test.yml",
+      "line": 89,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 89 of .github/workflows/test.yml is `python-version: \"3.14\"`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

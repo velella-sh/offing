@@ -1,11 +1,11 @@
 ---
 title: "GitLab"
-description: "Run Offing in GitLab pipelines with the Offing CI/CD component."
+description: "Run Offing in GitLab pipelines with the CI/CD component published in the CI/CD Catalog."
 ---
 
 # GitLab
 
-Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/offing.yml). It is not listed in the CI/CD Catalog yet, so the `velella-sh/offing` include below does not resolve until it is; until then, host a copy of the component in your own project and replace the project path, as for a self-managed instance. It adds one job that scans the checked-out repository, keeps the JSON report as a job artifact, and fails the pipeline at a severity gate. The component explicitly defaults `fail_on_severity` to `high`; set it to `none` for report-only scans. It also accepts the lifecycle gates `fail_on_eol` and `fail_within`, and `scan_image` for an image archive. Its other scan inputs mirror the [GitHub Action](GITHUB_ACTION.md).
+Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/offing.yml). It is published in the [CI/CD Catalog](https://gitlab.com/explore/catalog/velella-sh/offing). It adds one job that scans the checked-out repository, keeps the JSON report as a job artifact, and fails the pipeline at a severity gate. The component explicitly defaults `fail_on_severity` to `high`; set it to `none` for report-only scans. It also accepts the lifecycle gates `fail_on_eol` and `fail_within`, and `scan_image` for an image archive. Its other scan inputs mirror the [GitHub Action](GITHUB_ACTION.md).
 
 ## Add the job
 
@@ -13,12 +13,12 @@ On GitLab.com, include the Catalog release. Pin the component to a plain semver 
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.5
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.6
     inputs:
       fail_on_severity: high
 ```
 
-Set `baseline` only when you already have a baseline file committed (path relative to `path`).
+The 0.1.5 component was verified from a separate public project: its [pipeline](https://gitlab.com/velella-sh/offing-smoke/-/pipelines/3252004271) passed at the `high` gate. Set `baseline` only when you already have a baseline file committed (path relative to `path`).
 
 On a self-managed instance, host a copy of the component and replace the project path:
 
@@ -37,7 +37,7 @@ in the merge request while keeping the report:
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.5
+  - component: $CI_SERVER_FQDN/velella-sh/offing/offing@0.1.6
     inputs:
       fail_on_severity: high
       fail_on_eol: "true"

@@ -1,1 +1,0 @@
-- **Changed default:** with `mode` unset, the GitHub Action now reports only the findings a pull request adds (`diff`) instead of the whole checkout, and fetches the base and head commits itself on a shallow checkout. Set `mode: scan` for the old behavior; `sbom`, `image`, `paths`, `baseline` and `release-gate-days` keep `scan` on their own. (#1684)

@@ -111,6 +111,15 @@
         "note": "Reviewed at this commit: read line 11 of .github/workflows/release.yml, which holds `- uses: actions/setup-java@v4`; it matches the declared range of registry rule github-actions.setup-java.node20, whose sources record a GitHub Actions ref the actions lifecycle rules mark as using a retired Node runtime or retired action major. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 11
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.6",
+      "path": ".github/workflows/ci.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 74 of .github/workflows/ci.yml is `ruby-version: 2.6`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

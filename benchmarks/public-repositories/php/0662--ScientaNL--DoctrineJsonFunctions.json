@@ -272,6 +272,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:14 at this commit: `- \"8.1\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 23 of .github/workflows/ci.yml is `php-version: \"8.1\"`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

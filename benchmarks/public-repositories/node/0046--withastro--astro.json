@@ -176,6 +176,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:202 at this commit: `deno-version: 2.9.5`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-22",
+      "path": ".github/workflows/ci.yml",
+      "line": 241,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 241 of .github/workflows/ci.yml is `node_version: 22.22.2`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-22",
+      "path": ".github/workflows/ci.yml",
+      "line": 243,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 243 of .github/workflows/ci.yml is `node_version: 22.22.2`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

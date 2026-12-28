@@ -374,6 +374,33 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 815f55b1c56b1bca47baf795972d92ff5c7b760d, examples/examples-varspec.ipynb:182 reads `\"version\": \"3.8.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.10-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 32 of .github/workflows/ci.yml is `python-version: \"3.10\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 25 of .github/workflows/ci.yml is `python-version: 3.8`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.9-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 29 of .github/workflows/ci.yml is `python-version: 3.8`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

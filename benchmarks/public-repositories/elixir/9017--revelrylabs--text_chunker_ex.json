@@ -123,6 +123,24 @@
         "url": "https://github.com/erlang/otp/security/policy",
         "note": "Reviewed at this commit: line 2 of .tool-versions reads `erlang 25.2`. Erlang/OTP 25 is outside the three newest majors in the Erlang/OTP security policy (https://github.com/erlang/otp/security/policy). The bundled rule covers OTP 25."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/test.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/test.yml is `- otp: \"25.2\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.15",
+      "path": ".github/workflows/test.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 23 of .github/workflows/test.yml is `elixir: \"1.15.6\"`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

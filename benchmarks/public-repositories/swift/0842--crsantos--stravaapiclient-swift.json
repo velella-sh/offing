@@ -48,6 +48,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 263 of Gemfile.lock reads `   ruby 2.5.1p57`. The Ruby maintenance branches page marks this release line as end of life (https://www.ruby-lang.org/en/downloads/branches/)."
       }
+    },
+    {
+      "ruleId": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "path": "Gemfile.lock",
+      "line": 250,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 250 of Gemfile.lock is `xcpretty-travis-formatter (1.0.0)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
+      }
     }
   ]
 }

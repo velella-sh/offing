@@ -53,6 +53,42 @@
         "url": "https://github.com/elixir-lang/elixir/security/policy",
         "note": "Reviewed at this commit: line 2 of .tool-versions reads `elixir 1.15.6-otp-26`. Elixir 1.15 is outside the five most recent supported minor branches in the Elixir security policy (https://github.com/elixir-lang/elixir/security/policy). The bundled rule covers the 1.15 line."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 23 of .github/workflows/ci.yml is `otp: '25.3'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/ci.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 25 of .github/workflows/ci.yml is `otp: '26.2'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-26",
+      "path": ".github/workflows/ci.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 27 of .github/workflows/ci.yml is `otp: '26.2'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.15",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/ci.yml is `- elixir: '1.15.7'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

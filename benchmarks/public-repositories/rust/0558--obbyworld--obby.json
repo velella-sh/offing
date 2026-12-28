@@ -67,6 +67,24 @@
         "url": "https://registry.npmjs.org/@types%2Fdompurify/3.2.0",
         "note": "At 67a31887dd2fb93414461577cacc1e17b6af1453, package.json:102 reads `\"@types/dompurify\": \"^3.2.0\",`. @types/dompurify 3.2.0 is a deprecated stub."
       }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-22-24",
+      "path": ".github/workflows/publish.yaml",
+      "line": 313,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 313 of .github/workflows/publish.yaml is `java-version: \"22\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
+    },
+    {
+      "ruleId": "java.jdk.end-of-support-22-24",
+      "path": ".github/workflows/publish.yaml",
+      "line": 429,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 429 of .github/workflows/publish.yaml is `java-version: \"22\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
+      }
     }
   ]
 }

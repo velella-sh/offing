@@ -15,10 +15,14 @@ import { resolveReference, SHA_PATTERN, VERSION_PATTERN } from "./github-actions
 import type { ResolvedReference } from "./github-actions-reference.js";
 import { classifyDotnetVersion, setupDotnetVersions } from "./github-actions-dotnet.js";
 import { loadImageRules } from "./container/image-lifecycle.js";
+import { matrixNote } from "./github-actions-matrix.js";
 import { judgeJobImages } from "./github-actions-images.js";
+import { judgeRunners, runnerRuleIndex } from "./github-actions-runners.js";
 import { judgeSetupPython } from "./github-actions-runtime.js";
 import { judgeSetupActions } from "./github-actions-setup.js";
 import { classifyNodeVersion, setupNodeVersions } from "./github-actions-node.js";
+import type { NodeVersionClass, SetupNodeVersion } from "./github-actions-node.js";
+import type { DotnetVersionClass } from "./github-actions-dotnet.js";
 import type {
   Detector,
   DetectorAnalysis,
@@ -58,8 +62,9 @@ export function actionRuleIndex(rules: readonly RegistryV2Rule[]): Map<string, R
   return actions;
 }
 
-async function loadRegistry(): Promise<Map<string, RegistryV2Rule[]>> {
-  return actionRuleIndex(validateRegistryV2(await loadDataFile("registry/github-actions.json")).rules);
+async function loadRegistry() {
+  const { rules } = validateRegistryV2(await loadDataFile("registry/github-actions.json"));
+  return { rulesByAction: actionRuleIndex(rules), runnerRules: runnerRuleIndex(rules) };
 }
 
 export async function loadShaRegistry(
@@ -147,108 +152,68 @@ export function matchingActionRule(rules: readonly RegistryV2Rule[], version: st
   return rules.find((rule) => versContains(rule.vers, lowest) && versContains(rule.vers, highest));
 }
 
-/**
- * Judges the `dotnet-version` input of `actions/setup-dotnet` with the `dotnet` runtime rules (the same reuse the
- * `container` detector makes for Microsoft base images). A floating or non-literal entry is unclassified, never guessed.
- */
-function judgeSetupDotnet(
-  contents: string,
-  path: string,
-  rules: readonly RegistryV2Rule[],
-  findings: DetectorFinding[],
-  unclassified: DetectorUnclassifiedReference[],
-): void {
-  for (const entry of setupDotnetVersions(contents)) {
-    const location = { path, line: entry.line };
-    const reference = `dotnet-version: ${entry.value}`;
-    if (entry.expression) {
-      unclassified.push({
-        component: "actions/setup-dotnet",
-        reference,
-        reason: "the version is an expression, which Offing does not evaluate",
-        location,
-      });
-      continue;
-    }
-    const version = classifyDotnetVersion(entry.value);
-    if (version.kind === "unclassified") {
-      unclassified.push({ component: "actions/setup-dotnet", reference, reason: version.reason, location });
-      continue;
-    }
-    const rule = rules.find(
-      (item) => versContains(item.vers, version.lowest) && versContains(item.vers, version.highest),
-    );
-    if (rule) {
-      findings.push(
-        ruleFinding(
-          rule,
-          path,
-          entry.line,
-          `${path} installs .NET ${entry.value} with actions/setup-dotnet. ${rule.summary}`,
-        ),
-      );
-    } else if (
-      rules.some((item) => versContains(item.vers, version.lowest) || versContains(item.vers, version.highest))
-    ) {
-      unclassified.push({
-        component: "actions/setup-dotnet",
-        reference,
-        reason: `"${entry.value}" is a floating release line that spans supported and unsupported versions`,
-        location,
-      });
-    }
-  }
+/** A setup step whose version input is judged by one runtime's rules. */
+interface SetupRuntimeInput {
+  component: string;
+  input: string;
+  runtime: string;
+  classify: (value: string) => NodeVersionClass | DotnetVersionClass;
+  versions: (contents: string) => SetupNodeVersion[];
 }
 
+const SETUP_DOTNET: SetupRuntimeInput = {
+  component: "actions/setup-dotnet",
+  input: "dotnet-version",
+  runtime: ".NET",
+  classify: classifyDotnetVersion,
+  versions: setupDotnetVersions,
+};
+
+const SETUP_NODE: SetupRuntimeInput = {
+  component: "actions/setup-node",
+  input: "node-version",
+  runtime: "Node.js",
+  classify: classifyNodeVersion,
+  versions: setupNodeVersions,
+};
+
 /**
- * Judges the `node-version` input of `actions/setup-node` with the `nodejs` runtime rules, the same reuse as
- * `judgeSetupDotnet`. A floating, range, or non-literal entry is unclassified, never guessed.
+ * Judges the `dotnet-version` and `node-version` inputs with the runtime rules (the same reuse the `container`
+ * detector makes for base images). A floating, range, or non-literal entry is unclassified, never guessed.
  */
-function judgeSetupNode(
+function judgeSetupRuntime(
+  { component, input, runtime, classify, versions }: SetupRuntimeInput,
   contents: string,
   path: string,
   rules: readonly RegistryV2Rule[],
   findings: DetectorFinding[],
   unclassified: DetectorUnclassifiedReference[],
 ): void {
-  for (const entry of setupNodeVersions(contents)) {
-    const location = { path, line: entry.line };
-    const reference = `node-version: ${entry.value}`;
+  for (const entry of versions(contents)) {
+    const note = matrixNote(entry.combinations);
+    const skip = (reason: string) =>
+      unclassified.push({
+        component,
+        reference: `${input}: ${entry.value}`,
+        reason: `${reason}${note}`,
+        location: { path, line: entry.line },
+      });
     if (entry.expression) {
-      unclassified.push({
-        component: "actions/setup-node",
-        reference,
-        reason: "the version is an expression, which Offing does not evaluate",
-        location,
-      });
+      skip("the version is an expression, which Offing does not evaluate");
       continue;
     }
-    const version = classifyNodeVersion(entry.value);
+    const version = classify(entry.value);
     if (version.kind === "unclassified") {
-      unclassified.push({ component: "actions/setup-node", reference, reason: version.reason, location });
+      skip(version.reason);
       continue;
     }
-    const rule = rules.find(
-      (item) => versContains(item.vers, version.lowest) && versContains(item.vers, version.highest),
-    );
+    const covers = (rule: RegistryV2Rule, value: string) => versContains(rule.vers, value);
+    const rule = rules.find((item) => covers(item, version.lowest) && covers(item, version.highest));
     if (rule) {
-      findings.push(
-        ruleFinding(
-          rule,
-          path,
-          entry.line,
-          `${path} installs Node.js ${entry.value} with actions/setup-node. ${rule.summary}`,
-        ),
-      );
-    } else if (
-      rules.some((item) => versContains(item.vers, version.lowest) || versContains(item.vers, version.highest))
-    ) {
-      unclassified.push({
-        component: "actions/setup-node",
-        reference,
-        reason: `"${entry.value}" is a floating release line that spans supported and unsupported versions`,
-        location,
-      });
+      const summary = `${path} installs ${runtime} ${entry.value} with ${component}${note}. ${rule.summary}`;
+      findings.push(ruleFinding(rule, path, entry.line, summary));
+    } else if (rules.some((item) => covers(item, version.lowest) || covers(item, version.highest))) {
+      skip(`"${entry.value}" is a floating release line that spans supported and unsupported versions`);
     }
   }
 }
@@ -300,15 +265,41 @@ export function outdatedActionFinding(
   };
 }
 
+/** Judges every `uses:` reference of one workflow with the action rules. */
+function judgeActionReferences(
+  contents: string,
+  path: string,
+  rulesByAction: ReadonlyMap<string, RegistryV2Rule[]>,
+  shaRegistry: ReadonlyMap<string, ReadonlyMap<string, string>>,
+  findings: DetectorFinding[],
+  unclassified: DetectorUnclassifiedReference[],
+): void {
+  for (const reference of parseActionReferences(contents)) {
+    const rules = rulesByAction.get(reference.action);
+    if (!rules) continue;
+    const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
+    if (!resolved) {
+      const skipped = unresolvedShaReference(reference, path);
+      if (skipped) unclassified.push(skipped);
+      continue;
+    }
+    const rule = matchingActionRule(rules, resolved.version);
+    if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
+  }
+}
+
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "5";
+  readonly version = "6";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
-  readonly inputs: DetectorInputs = { directories: [".github/workflows"], fileNames: ["action.yml", "action.yaml"] };
+  readonly inputs: DetectorInputs = {
+    directories: [".github/workflows"],
+    fileNames: ["action.yml", "action.yaml"],
+  };
 
   async analyze(context: DetectorContext): Promise<DetectorAnalysis> {
-    const [rulesByAction, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
+    const [{ rulesByAction, runnerRules }, shaRegistry, workflowFiles, nodeRules] = await Promise.all([
       loadRegistry(),
       loadShaRegistry(),
       findWorkflowFiles(context.root),
@@ -321,7 +312,6 @@ export class GitHubActionsDetector implements Detector {
       nodeRules.find(({ id }) => id === "nodejs.runtime.legacy"),
     );
     const unclassified: DetectorUnclassifiedReference[] = [];
-
     const imageRules = workflowFiles.length > 0 ? await loadImageRules() : undefined;
 
     for (const workflowFile of workflowFiles) {
@@ -329,30 +319,21 @@ export class GitHubActionsDetector implements Detector {
       const path = relativePosix(context.root, workflowFile);
       if (/setup-dotnet/i.test(contents)) {
         dotnetRules ??= await loadRuntimeRules("registry/dotnet.json", "pkg:generic/dotnet", "dotnet.runtime.");
-        judgeSetupDotnet(contents, path, dotnetRules, findings, unclassified);
+        judgeSetupRuntime(SETUP_DOTNET, contents, path, dotnetRules, findings, unclassified);
       }
-      if (/setup-node/i.test(contents)) judgeSetupNode(contents, path, nodeRules, findings, unclassified);
+      if (/setup-node/i.test(contents))
+        judgeSetupRuntime(SETUP_NODE, contents, path, nodeRules, findings, unclassified);
       if (/setup-python/i.test(contents)) {
         pythonRules ??= await loadRuntimeRules("registry/python.json", "pkg:generic/python", "python.runtime.");
         judgeSetupPython(contents, path, pythonRules, findings, unclassified);
       }
 
       await judgeSetupActions(contents, path, findings, unclassified);
+      judgeRunners(contents, path, runnerRules, findings, unclassified);
 
       if (imageRules) judgeJobImages(contents, path, imageRules, findings, unclassified);
 
-      for (const reference of parseActionReferences(contents)) {
-        const rules = rulesByAction.get(reference.action);
-        if (!rules) continue;
-        const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
-        if (!resolved) {
-          const skipped = unresolvedShaReference(reference, path);
-          if (skipped) unclassified.push(skipped);
-          continue;
-        }
-        const rule = matchingActionRule(rules, resolved.version);
-        if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
-      }
+      judgeActionReferences(contents, path, rulesByAction, shaRegistry, findings, unclassified);
     }
 
     return { findings, unclassified };

@@ -40,6 +40,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 9b9f63390c08a2d1110956d50476331cdadd27e2, examples/notebook/my_notebook.ipynb:31 carries metadata.language_info.version `3.9.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.13",
+      "path": ".github/workflows/ci.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/ci.yaml is `PYTHON_VERSION: \"3.13\"`, an env value a setup step or job image reads."
+      }
     }
   ]
 }

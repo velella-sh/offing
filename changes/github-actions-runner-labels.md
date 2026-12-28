@@ -1,0 +1,1 @@
+- Report GitHub-hosted runner labels in `runs-on` that GitHub has removed or will remove, in string, list, and group form. (#1820)

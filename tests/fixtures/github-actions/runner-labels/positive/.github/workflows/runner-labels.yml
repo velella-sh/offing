@@ -1,0 +1,26 @@
+name: runner-labels
+on: push
+jobs:
+  string:
+    runs-on: ubuntu-20.04
+    steps:
+      - run: make
+  flow-list:
+    runs-on: [macos-12]
+    steps:
+      - run: make
+  block-list:
+    runs-on:
+      - Windows-2019
+    steps:
+      - run: make
+  group-string:
+    runs-on:
+      group: large
+      labels: ubuntu-22.04
+    steps:
+      - run: make
+  group-list:
+    runs-on: { group: large, labels: [macos-13] }
+    steps:
+      - run: make

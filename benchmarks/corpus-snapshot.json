@@ -10,8 +10,8 @@
       "repositories": 30
     },
     "container": {
-      "findings": 1615,
-      "repositories": 264
+      "findings": 1623,
+      "repositories": 265
     },
     "cpp": {
       "findings": 276,
@@ -34,7 +34,7 @@
       "repositories": 79
     },
     "elixir": {
-      "findings": 115,
+      "findings": 136,
       "repositories": 37
     },
     "github-actions": {
@@ -42,36 +42,36 @@
       "repositories": 651
     },
     "go": {
-      "findings": 229,
+      "findings": 230,
       "repositories": 77
     },
     "java": {
-      "findings": 87,
-      "repositories": 26
+      "findings": 99,
+      "repositories": 29
     },
     "kubernetes": {
       "findings": 186,
       "repositories": 33
     },
     "nodejs": {
-      "findings": 1132,
-      "repositories": 283
+      "findings": 1149,
+      "repositories": 285
     },
     "npm": {
       "findings": 560,
       "repositories": 187
     },
     "php": {
-      "findings": 452,
+      "findings": 481,
       "repositories": 69
     },
     "python": {
-      "findings": 1381,
-      "repositories": 250
+      "findings": 1559,
+      "repositories": 251
     },
     "ruby": {
-      "findings": 543,
-      "repositories": 84
+      "findings": 617,
+      "repositories": 105
     },
     "rust": {
       "findings": 159,

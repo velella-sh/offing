@@ -273,6 +273,15 @@
         "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
         "note": "At 44d5e1e8fc8198ecd0083a00a05e099aba0423ab, .github/workflows/third-party.yml:327 reads `image: redis:7.4-alpine`; this is inside the release line container.redis.eol-7.4 covers (deadline 2029-12-01). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.14",
+      "path": ".github/workflows/codspeed.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 14 of .github/workflows/codspeed.yml is `UV_PYTHON: 3.14`, an env value a setup step or job image reads."
+      }
     }
   ]
 }

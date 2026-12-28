@@ -334,6 +334,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/tests.yaml:79 at this commit: `- '8.5'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.2",
+      "path": ".github/workflows/e2e-tests.yaml",
+      "line": 109,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 109 of .github/workflows/e2e-tests.yaml is `php: '8.2'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

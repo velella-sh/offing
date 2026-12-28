@@ -195,6 +195,42 @@
         "url": "https://www.npmjs.com/package/tar",
         "note": "At 43499eb4fd0b1d617f6f052174f1da6f21653892, package.json:145 reads \"\\\"tar\\\": \\\"^6.1.2\\\",\". Ebb 0.2.2: tar majors 0–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/ci.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 19 of .github/workflows/ci.yml is `- node-version: 14.x`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/ci.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 21 of .github/workflows/ci.yml is `- node-version: 14.x`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 23 of .github/workflows/ci.yml is `- node-version: 16.x`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/ci.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 25 of .github/workflows/ci.yml is `- node-version: 16.x`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }
