@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:28 at this commit: `- 3.0`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-2.7",
+      "path": ".github/workflows/ci.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 38 of .github/workflows/ci.yml is `- ruby: 2.7`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

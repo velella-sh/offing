@@ -48,6 +48,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/main.yml:20 at this commit: `- 2.7`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.0",
+      "path": ".github/workflows/main.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 29 of .github/workflows/main.yml is `- ruby: \"3.0\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/main.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 33 of .github/workflows/main.yml is `- ruby: 3.1`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

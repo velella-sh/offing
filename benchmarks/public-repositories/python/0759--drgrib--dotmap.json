@@ -12,6 +12,60 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: read setup.cfg:23, which holds `python_requires = >= 3.6`; it matches the declared range of registry rule python.runtime.eol-3.9-and-older, whose sources are cited in the registry. Checked by AI agent (Claude Code) under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 12 of .github/workflows/tests.yml is `- python:3.6`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 13 of .github/workflows/tests.yml is `- python:3.7`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 14 of .github/workflows/tests.yml is `- python:3.8`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 15 of .github/workflows/tests.yml is `- python:3.9`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 16 of .github/workflows/tests.yml is `- python:3.10`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.11-and-older",
+      "path": ".github/workflows/tests.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 17 of .github/workflows/tests.yml is `- python:3.11`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

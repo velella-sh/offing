@@ -49,6 +49,33 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/test.yaml:11 at this commit: `php-version: ['7.4','8.0','8.1']`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/test.yaml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 15 of .github/workflows/test.yaml is `- php-version: '7.4'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/test.yaml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 19 of .github/workflows/test.yaml is `php-version: \"8.0\"`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.1",
+      "path": ".github/workflows/test.yaml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/test.yaml is `php-version: \"8.1\"`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

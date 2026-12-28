@@ -76,6 +76,51 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 4cec5bff2686e014191c2281867d8c291cd8e7ca, .github/workflows/tests.yml:51 reads `node: [18, 20, 22, 24]`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tests.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 56 of .github/workflows/tests.yml is `node: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tests.yml",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 61 of .github/workflows/tests.yml is `node: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tests.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 66 of .github/workflows/tests.yml is `node: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/tests.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 77 of .github/workflows/tests.yml is `node: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/tests.yml",
+      "line": 72,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 72 of .github/workflows/tests.yml is `node: 16`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

@@ -95,6 +95,33 @@
         "url": "https://www.npmjs.com/package/sinon",
         "note": "At 24ce0fc20d736bdd370c8e6b4f1c824338ec7a24, package.json:52 reads \"\\\"sinon\\\": \\\"^14.0.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
       }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.1",
+      "path": ".github/workflows/tests.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 11 of .github/workflows/tests.yaml is `- { name: \"3.1\", ruby: \"3.1\", os: ubuntu-latest }`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.2",
+      "path": ".github/workflows/tests.yaml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 12 of .github/workflows/tests.yaml is `- { name: \"3.2\", ruby: \"3.2\", os: ubuntu-latest }`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": ".github/workflows/tests.yaml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 13 of .github/workflows/tests.yaml is `- { name: \"3.3\", ruby: \"3.3\", os: ubuntu-latest }`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

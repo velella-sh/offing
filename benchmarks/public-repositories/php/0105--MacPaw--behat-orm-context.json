@@ -167,6 +167,60 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yaml:13 at this commit: `- '8.1'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/ci.yaml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 46 of .github/workflows/ci.yaml is `- php: '8.4'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/ci.yaml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 50 of .github/workflows/ci.yaml is `- php: '8.4'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/ci.yaml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 34 of .github/workflows/ci.yaml is `- php: '7.4'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/ci.yaml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 37 of .github/workflows/ci.yaml is `- php: '7.4'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/ci.yaml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 40 of .github/workflows/ci.yaml is `- php: '8.0'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/ci.yaml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 43 of .github/workflows/ci.yaml is `- php: '8.0'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

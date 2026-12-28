@@ -186,6 +186,51 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:89 at this commit: `elixir-version: 1.14`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-23",
+      "path": ".github/workflows/ci.yml",
+      "line": 118,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 118 of .github/workflows/ci.yml is `otp: 23`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 120,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 120 of .github/workflows/ci.yml is `otp: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 122,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 122 of .github/workflows/ci.yml is `otp: 25`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.erlang.eol-25",
+      "path": ".github/workflows/ci.yml",
+      "line": 124,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 124 of .github/workflows/ci.yml is `otp: 25`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "elixir.runtime.eol-1.14",
+      "path": ".github/workflows/ci.yml",
+      "line": 123,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 123 of .github/workflows/ci.yml is `- elixir: 1.14`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

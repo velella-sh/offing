@@ -206,7 +206,13 @@ The detector also reads `node-version` (`actions/setup-node`) and `python-versio
 | `oven-sh/setup-bun` | `bun-version` |
 | `denoland/setup-deno` | `deno-version` |
 
-A literal matrix list is followed. An expression, an alias such as `stable` or `latest`, or a floating line that spans supported and unsupported versions is unclassified. Version-file inputs (`go-version-file` and the like) and `ruby-version: .ruby-version` are not followed; the ecosystem detectors read those files. `offing fix` does not rewrite these inputs.
+A matrix value is followed (see below). An unresolved expression, an alias such as `stable` or `latest`, or a floating line that spans supported and unsupported versions is unclassified. Version-file inputs (`go-version-file` and the like) and `ruby-version: .ruby-version` are not followed; the ecosystem detectors read those files. `offing fix` does not rewrite these inputs.
+
+### Matrix and constant variables
+
+`matrix.*` and constant `env.*` expressions in the version inputs above and in `container` and `services` images are resolved without running anything. The matrix is expanded by GitHub's rules (`include`, `exclude`, at most 256 combinations), each finding points at the line the value is written on, and its summary names the combinations that give it: `(matrix: node=16, os=ubuntu-latest)`. `env` is read from the step, job, and workflow blocks; GitHub does not offer it to `container` or `services`.
+
+Anything else is `unclassified`, never treated as supported: a matrix or list built at run time (`${{ fromJSON(needs.setup.outputs.matrix) }}`), a matrix over the limit, a key no combination has, and other contexts such as `inputs` or `vars`. `runs-on` is not judged.
 
 ### Bun lockfile resolution and diagnostics
 

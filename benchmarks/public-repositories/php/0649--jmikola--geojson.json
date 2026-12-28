@@ -76,6 +76,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/tests.yml:17 at this commit: `- \"8.1\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": ".github/workflows/tests.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 22 of .github/workflows/tests.yml is `- php: \"7.4\"`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

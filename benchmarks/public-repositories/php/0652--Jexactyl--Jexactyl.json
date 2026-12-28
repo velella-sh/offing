@@ -354,6 +354,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yaml:20 at this commit: `php: [8.4, 8.5]`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.mariadb.eol-10.10-and-older",
+      "path": ".github/workflows/ci.yaml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 21 of .github/workflows/ci.yaml is `database: [\"mariadb:10.2\", \"mysql:8\"]`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

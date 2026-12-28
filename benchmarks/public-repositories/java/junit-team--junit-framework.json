@@ -3,5 +3,24 @@
   "commit": "54a20758c8c247e52e9bd86ce9fc0d72325ac4e8",
   "ecosystem": "java",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "java.jdk.end-of-support-26",
+      "path": ".github/workflows/_cross-version.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 17 of .github/workflows/_cross-version.yml is `- version: 26`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "java.jdk.scheduled-end-of-support-27",
+      "path": ".github/workflows/_cross-version.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 19 of .github/workflows/_cross-version.yml is `- version: 27`, a matrix value a setup step or job image reads."
+      }
+    }
+  ]
 }
