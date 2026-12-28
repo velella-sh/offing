@@ -36,7 +36,7 @@ interface Bump {
 const COMPARED_FIELDS = ["default", "required", "deprecationMessage"] as const;
 const FIXER = "github-actions-uses";
 
-async function apiGet(source: ActionSource, path: string): Promise<Record<string, unknown> | undefined> {
+export async function apiGet(source: ActionSource, path: string): Promise<Record<string, unknown> | undefined> {
   const response = await fetch(`${source.apiUrl ?? "https://api.github.com"}${path}`, {
     headers: {
       accept: "application/vnd.github+json",

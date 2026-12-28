@@ -50,6 +50,7 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--sbom <file\|->` | Read a local CycloneDX, SPDX or Syft JSON SBOM from a file or stdin. See [Scan an SBOM](SBOM_SCAN.md). |
 | `--image <image:ref\|archive.tar>` | Scan a Linux image already present in Docker, or a `docker image save` archive. You can also use `offing scan image:<ref>`. See [Scan a container image](IMAGE_SCAN.md). |
 | `--image-pull` | Explicitly pull the `image:<ref>` target before scanning. |
+| `--action-tree` | Also judge the actions that actions use, and their Node.js runtimes; `Path` shows which workflow action brings each one in. **This reads `action.yml` from the GitHub API** (`GITHUB_TOKEN`, `GH_TOKEN` or `gh auth login`; public actions also work without one, at a low rate limit). See [decision 0133](decisions/0133-action-tree.md). |
 | `--fail-on <severity\|none>` | Exit `1` when at least one finding is at or above this severity. Severities, lowest to highest: `info`, `low`, `medium`, `high`, `critical`. Default: the config's `failOn`, else `none`. |
 | `--fail-on-eol` | Exit `1` on a known deadline on or before the scan's reference date. |
 | `--fail-within <days>` | Exit `1` on a known future deadline within this many whole days (0–3650, inclusive). Can be combined with `--fail-on-eol`. |

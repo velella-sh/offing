@@ -28,7 +28,8 @@ import { DataPinError } from "@velella/ebb/data";
 import { scanDemo } from "../demo.js";
 import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
-import { scanWithBuiltIns } from "../scan-builtins.js";
+import { scanWithActionTree, scanWithBuiltIns } from "../scan-builtins.js";
+import { githubFleetToken } from "../fleet/remote.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
@@ -307,6 +308,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--no-cache is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--action-tree"),
+    rejection: "--action-tree is only available for the scan command.",
+  },
+  {
     taken: (state) => state.args.includes("--package"),
     rejection: "--package is only available for the scan command.",
   },
@@ -345,6 +350,13 @@ const USAGE_GATES: readonly ((state: Prepared) => string | undefined)[] = [
     const rule = state.format === undefined ? undefined : FORMAT_COMMANDS.get(state.format);
     return rule && !rule.commands.includes(state.command) ? rule.rejection : undefined;
   },
+  (state) =>
+    state.args.includes("--action-tree") &&
+    (state.demo ||
+      ["--image", "--sbom", "--all"].some((flag) => state.args.includes(flag)) ||
+      state.positional.length > 1)
+      ? "--action-tree scans one repository."
+      : undefined,
   (state) => SCAN_ONLY_FLAGS.find((flag) => flag.taken(state) && state.command !== "scan")?.rejection,
 ];
 
@@ -576,6 +588,10 @@ async function scanInput(state: Gated): Promise<ScanResult> {
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
+  if (state.args.includes("--action-tree")) {
+    const token = await githubFleetToken();
+    return scanWithActionTree(state.pathArgument, { token, noCache: state.noCache });
+  }
   return scanWithBuiltIns(state.pathArgument, { noCache: state.noCache });
 }
 

@@ -38,7 +38,7 @@ interface GitHubActionsShaRegistry {
   actions: Record<string, Record<string, string>>;
 }
 
-interface ActionReference {
+export interface ActionReference {
   action: string;
   ref: string;
   /** The trailing comment (including `#`), when present. */
@@ -116,7 +116,7 @@ export async function findWorkflowFiles(root: string): Promise<string[]> {
   }
 }
 
-function parseActionReferences(contents: string): ActionReference[] {
+export function parseActionReferences(contents: string): ActionReference[] {
   const references: ActionReference[] = [];
 
   for (const [index, line] of contents.split(/\r?\n/).entries()) {
