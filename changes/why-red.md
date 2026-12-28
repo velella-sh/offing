@@ -1,0 +1,1 @@
+- Say whether a failed CI run shows an end of life with `offing scan --why-red <log>` and the Action input `why-red-log`; anything without a removal message is "unknown". (#1858)

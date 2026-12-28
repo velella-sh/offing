@@ -21,6 +21,7 @@ export function artifactScanProblem(state: Gated, flag: ArtifactFlag): string | 
     "--package",
     "--write-status",
     "--interactive",
+    "--why-red",
     ...(flag === "--image" ? ["--sbom"] : []),
   ];
   if (state.positional.length > 0 || unsupported.some((option) => state.args.includes(option))) {
