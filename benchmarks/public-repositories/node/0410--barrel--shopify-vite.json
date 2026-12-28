@@ -105,6 +105,24 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 4ca6a12b862965858198a8bfc4bd835bafe446e3, .github/workflows/release.yml:27 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 46 of .github/workflows/ci.yml is `node_version: 24`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/ci.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 48 of .github/workflows/ci.yml is `node_version: 24`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

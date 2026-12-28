@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:16 at this commit: `php-versions: ['7.4', '8.1', '8.5']`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "path": ".github/workflows/ci.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 39 of .github/workflows/ci.yml is `- php-versions: '8.4'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }

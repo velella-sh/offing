@@ -66,6 +66,33 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/test.yaml:16 at this commit: `- '8.1'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.5",
+      "path": ".github/workflows/test.yaml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 30 of .github/workflows/test.yaml is `- php-versions: '8.5'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.5",
+      "path": ".github/workflows/test.yaml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 33 of .github/workflows/test.yaml is `- php-versions: '8.5'`, a matrix value a setup step or job image reads."
+      }
+    },
+    {
+      "ruleId": "php.runtime.eol-8.0",
+      "path": ".github/workflows/test.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Reviewed at this commit: line 27 of .github/workflows/test.yaml is `- php-versions: '8.0'`, a matrix value a setup step or job image reads."
+      }
     }
   ]
 }
