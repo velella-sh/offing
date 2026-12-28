@@ -249,6 +249,22 @@ export interface ImageComponent {
   status: "affected" | "not-affected" | "no-data";
 }
 
+/** When one CI job breaks: the earliest dated finding in it, or why there is no date. */
+export interface JobDeadline {
+  /** The workflow file, repository-relative. */
+  path: string;
+  /** The job's id under `jobs`. */
+  job: string;
+  line: number;
+  /** `broken` once the date has arrived, `dated` before it, `undated` when no finding carries a date. */
+  state: "broken" | "dated" | "undated";
+  date?: string;
+  reason: string;
+  /** The evidence URL of the cause. */
+  source?: string;
+  cause?: { findingId: string; ruleId: string; line: number; matrix?: string };
+}
+
 /** The complete result of a scan. */
 export interface ScanResult {
   schemaVersion: "offing.scan.v1";
@@ -258,6 +274,8 @@ export interface ScanResult {
   image?: { target: string; components: ImageComponent[] };
   policy?: { violations: PolicyViolation[] };
   findings: Finding[];
+  /** GitHub Actions jobs, broken then dated then undated. Present when a scan read workflows with jobs. */
+  jobs?: JobDeadline[];
   unclassified?: UnclassifiedSummary;
   diagnostics: string[];
   /** The `--only`/`--exclude` selectors applied. Present only when one was given. */
