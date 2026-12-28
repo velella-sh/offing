@@ -54,7 +54,7 @@ test("the generated workflow pins the action at the released version and carries
   assert.ok(text.includes("baseline: .offing-baseline.json"));
   assert.ok(text.includes("fail-on-severity: medium"));
   assert.ok(text.includes('fail-on-eol: "true"'));
-  assert.ok(text.includes('fail-within: "30"'));
+  assert.ok(text.includes('{"action": {"fail-within": 30}}'));
   assert.ok(text.includes("image: ${{ github.event.inputs.image }}"));
   assert.ok(text.includes("pull_request:"));
   assert.ok(text.includes("permissions:\n  contents: read"));

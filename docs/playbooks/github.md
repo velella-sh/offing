@@ -77,7 +77,7 @@ Commit the file so the acceptance is reviewable. Each entry can carry an `owner`
 offing scan . --baseline .offing-baseline.json --on-expired fail
 ```
 
-With `on-expired: fail`, the job fails once a suppression's `expires` day has passed, so acceptance cannot quietly become permanent. `baseline-warn-days` (default 14) puts the upcoming expiries in the job's diagnostics before that happens. Do not add a finding to the baseline that you have not read.
+With `{"action": {"on-expired": "fail"}}` in `.offing.json`, the job fails once a suppression's `expires` day has passed, so acceptance cannot quietly become permanent. `baseline-warn-days` (default 14) puts the upcoming expiries in the job's diagnostics before that happens. Do not add a finding to the baseline that you have not read.
 
 ## Scheduled reminders
 
@@ -97,7 +97,7 @@ A pull-request check only reports what a change touches. A runtime that ends nex
 ## Privacy and permissions
 
 - Only `contents: read` is required. Add `pull-requests: write` only for `pr-comment: true`, and `security-events: write` only for `upload-sarif: true`.
-- The JSON report is uploaded as an Actions artifact for 14 days when `upload-report` is `true`. It can contain repository paths, matched source excerpts, dependency versions, and lifecycle evidence. Anyone with access to the repository's Actions artifacts can read it, so turn off `upload-report` for sensitive repositories, or restrict who can read artifacts.
+- The JSON report stays on the runner unless a step uploads it. It can contain repository paths, matched source excerpts, dependency versions, and lifecycle evidence. Anyone with access to the repository's Actions artifacts can read it, so skip that step for sensitive repositories, or restrict who can read artifacts.
 - Scan output also appears in job summaries and PR comments. Read it before enabling `pr-comment` on a public repository.
 - The scan runs on the code in the pull request. Offing parses repository files and never executes them, but the workflow itself runs whatever the pull request changes, so keep `pull_request_target` out of workflows that check out untrusted code.
 
@@ -106,6 +106,6 @@ A pull-request check only reports what a change touches. A runtime that ends nex
 1. The workflow sets `permissions:` explicitly, with `contents: read` as the base.
 2. The first run is on a pull request, and every annotation has been opened or explained.
 3. Existing findings are in a committed baseline, each with an `owner`, a `reason`, and an `expires` date.
-4. `on-expired: fail` is set, so an expired acceptance fails the job.
+4. The `on-expired` setting is `fail`, so an expired acceptance fails the job.
 5. The scheduled reminder workflow is running, if the repository ships on a long cycle.
 6. A pull request that fixes a finding shows the annotation gone, and the project's own tests pass.

@@ -170,9 +170,7 @@ test("rejects incompatible CLI and Action scan options", async () => {
     const result = await runCli(["scan", ...args]);
     assert.equal(result.code, 2, result.stderr);
   }
-  assert.deepEqual(parseImageInput(" image:node:18 ", "true"), { target: "image:node:18", pull: true });
-  assert.throws(() => parseImageInput("fixture.tar", "true"), /requires an image/);
-  assert.throws(() => parseImageInput("fixture.tar", "maybe"), /true or false/);
+  assert.deepEqual(parseImageInput(" image:node:18 "), { target: "image:node:18" });
   await assert.rejects(
     runGitHubAction({ root: ".", reportPath: "unused", image: { target: "fixture.tar" }, mode: "diff" }),
     /image requires scan mode/,

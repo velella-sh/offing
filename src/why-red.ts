@@ -1,5 +1,4 @@
 import { readFile, stat } from "node:fs/promises";
-import { resolve } from "node:path";
 
 import type { Finding } from "./domain.js";
 import { OffingError } from "./offing-error.js";
@@ -148,19 +147,4 @@ export function whyRedText(causes: readonly RedCause[]): string {
       ].join("\n"),
     )
     .join("\n");
-}
-
-/** Answers the Action's `why-red-log` in the run log and the job summary. The files are the workflow's own. */
-export async function publishWhyRed(
-  input: string | undefined,
-  root: string,
-  result: { findings: readonly Finding[] },
-  writeSummary: (body: string) => Promise<void>,
-): Promise<void> {
-  const paths = (input ?? "").split(/\r?\n/).flatMap((line) => line.trim() || []);
-  if (paths.length === 0) return;
-  const files = await readRunEvidence(paths.map((path) => resolve(root, path)));
-  const answer = whyRedText(redCauses(files, result.findings));
-  console.log(answer);
-  await writeSummary(`\n### Why is CI red?\n\n\`\`\`text\n${answer}\n\`\`\`\n`);
 }

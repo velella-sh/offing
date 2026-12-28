@@ -9,7 +9,7 @@ Set `pr-comment: "true"` in the [Offing GitHub Action](GITHUB_ACTION.md) on a `p
 
 The countdown shows dated findings on added or edited lines. It gives the number due in the next 90 days, groups entries by UTC deadline, and shows days left or days since the deadline passed. Expand **Repository timeline** for the broader twelve-month view. The severity counts, findings, and gate status follow the countdown.
 
-**Evidence** opens the source for the deadline. **Receipt** opens the run's artifacts, where `offing-pr-receipt` contains the JSON [verification receipt](RECEIPTS.md) comparing the Git trees before and after the change. Use the file and line to find the corresponding finding. Large comments cap displayed rows and report how many were omitted. Set `upload-report: "true"` to keep the full scan report with the run.
+**Evidence** opens the source for the deadline. **Receipt** opens the run's artifacts, where `offing-pr-receipt` contains the JSON [verification receipt](RECEIPTS.md) comparing the Git trees before and after the change. Use the file and line to find the corresponding finding. Large comments cap displayed rows and report how many were omitted. Upload the `report-path` output with `actions/upload-artifact` to keep the full scan report with the run.
 
 ## Example from GitHub
 

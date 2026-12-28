@@ -35,9 +35,6 @@ jobs:
       - uses: velella-sh/offing@v0 # zizmor: ignore[unpinned-uses] -- the template follows the published Action major version.
         env:
           OFFING_ACTION_AUTOPILOT_KEY: ${{ secrets.OFFING_AUTOPILOT_CLAUDE_KEY }}
+          OFFING_ACTION_AUTOPILOT_SECRET_NAME: OFFING_AUTOPILOT_CLAUDE_KEY
         with:
           autopilot: "true"
-          agent: claude
-          agent-key-secret: OFFING_AUTOPILOT_CLAUDE_KEY
-          autopilot-wall-time-ms: "300000"
-          autopilot-cost-cents: "100"

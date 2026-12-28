@@ -34,7 +34,6 @@ identify Offing in each platform's configuration.
   with:
     fail-on-severity: high
     fail-on-eol: "true"
-    fail-within: "30"
 ```
 
 See the [GitHub Action guide](GITHUB_ACTION.md) and

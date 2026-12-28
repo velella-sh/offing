@@ -70,7 +70,6 @@ export interface FixPullRequestTarget {
   /** The detectors that produced the result, so the verification rescans the same way. */
   detectors?: readonly Detector[];
   /** Add the "Scanned by Offing" line to the pull request body (default true). */
-  attribution?: boolean;
   labels?: readonly string[];
   artifactRoot?: string;
   artifactUrl?: string;
@@ -501,7 +500,6 @@ async function commitAndVerify(result: ScanResult, target: FixPullRequestTarget,
     receipt,
     verification,
     confidence,
-    attribution: target.attribution ?? true,
     ...(target.artifactUrl ? { artifactUrl: target.artifactUrl } : {}),
   });
   return { verification, confidence, body, fixes: resolved.size, head: after.identity?.commit ?? "" };
@@ -705,7 +703,6 @@ function fixPublicationTarget(env: Environment, root: string, baseBranch: string
     token,
     apiUrl: env.GITHUB_API_URL ?? "https://api.github.com",
     baseBranch,
-    attribution: env.INPUT_ATTRIBUTION !== "false",
     labels: [
       ...new Set(
         (env["INPUT_FIX-PR-LABELS"] ?? "")
@@ -739,7 +736,7 @@ async function reportFixPublication(done: FixPullRequestOutcome, reporting: Acti
 async function withAutoMerge(target: FixPullRequestTarget, env: Environment): Promise<FixPullRequestTarget> {
   return {
     ...target,
-    autoMerge: await autoMergeAllowList(env["INPUT_AUTO-MERGE"], target.root ?? "."),
+    autoMerge: await autoMergeAllowList(undefined, target.root ?? "."),
     ...(env.GITHUB_GRAPHQL_URL ? { graphqlUrl: env.GITHUB_GRAPHQL_URL } : {}),
   };
 }
@@ -777,7 +774,7 @@ export async function publishActionFixes(
   reporting: ActionReporting,
 ): Promise<void> {
   const runtime = env["INPUT_FIX-RUNTIME"] ?? "";
-  if (env["INPUT_FIX-PR"] !== "true" && runtime === "") return;
+  if (env["INPUT_FIX-PR"] !== "true") return;
   const baseBranch = repository?.default_branch || env.GITHUB_REF_NAME || "main";
   const skipped = fixPublicationSkip(env, baseBranch, fork || repository?.fork === true);
   const target = fixPublicationTarget(env, result.root, baseBranch);

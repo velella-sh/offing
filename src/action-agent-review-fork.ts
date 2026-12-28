@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
-import { findCommitter, prepareAgentReview, readAgentReviewEvent } from "./action-agent-review.js";
+import { findCommitter, prepareAgentReview } from "./action-agent-review.js";
 import { reviewPrivateText } from "./action-agent-review-details.js";
 import {
   authorizeForkRun,
@@ -208,8 +208,9 @@ async function publishForkReview(plan: ForkReviewPlan, env: ForkReviewEnv): Prom
 /** Called only by the explicitly enabled two-workflow fork template. The writer never opens a Git repository. */
 export async function runForkReview(mode: string, env: ForkReviewEnv): Promise<string | undefined> {
   if (mode !== "prepare" && mode !== "publish") throw new Error("fork-review-mode must be off, prepare, or publish.");
-  if (readAgentReviewEvent(env) !== "COMMENT")
-    throw new Error("Fork review requires agent-review and review-event: comment.");
+  // The fork jobs check nothing out, so no .offing.json applies: fork-review-mode is the opt-in itself.
+  if ((env["INPUT_REVIEW-EVENT"] || "comment") !== "comment")
+    throw new Error("Fork review requires review-event: comment.");
   if (mode === "publish") {
     const plan = decodePlan(env["INPUT_FORK-REVIEW-PLAN"]);
     if (plan) await publishForkReview(plan, env);

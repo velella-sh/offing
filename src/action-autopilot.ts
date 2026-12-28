@@ -13,13 +13,7 @@ import { loadConfig } from "./config.js";
 import { git } from "./fix/git.js";
 import { autopilotEvidence, writeAutopilotArtifact } from "./github-action/autopilot-evidence.js";
 import { recordAutopilotOutcome } from "./github-action/autopilot-tracking.js";
-import {
-  autopilotWorkspace,
-  recordingFile,
-  workflowBudget,
-  workflowDriver,
-  workflowWave,
-} from "./github-action/autopilot-inputs.js";
+import { autopilotWorkspace, recordingFile, workflowDriver, workflowWave } from "./github-action/autopilot-inputs.js";
 import { openOffingBranches, windowRefusal } from "./pull-request-limits.js";
 
 const actionSecrets = ["OFFING_ACTION_AUTOPILOT_KEY", "INPUT_GITHUB-TOKEN", "GITHUB_TOKEN", "GH_TOKEN"];
@@ -223,8 +217,7 @@ export async function runActionAutopilot(
   const driver = workflowDriver(env, key);
   const wave = workflowWave(env);
   const target = publicationTarget(env, workspace, wave);
-  const runBudget = workflowBudget(env);
-  const context = { env, key, root: workspace.root, driver, wave, runBudget, runTests, createReplay };
+  const context = { env, key, root: workspace.root, driver, wave, runTests, createReplay };
   const runs: Awaited<ReturnType<typeof runWave>>[] = [];
   for (const ecosystem of await waveSplit(env, target, workspace.root, wave))
     runs.push(await runWave(context, target && ecosystem !== undefined ? { ...target, ecosystem } : target, ecosystem));
@@ -238,14 +231,13 @@ interface WaveContext {
   root: string;
   driver: ReturnType<typeof workflowDriver>;
   wave: number;
-  runBudget: ReturnType<typeof workflowBudget>;
   runTests: Parameters<typeof runReplayLoop>[4];
   createReplay: Parameters<typeof runReplayLoop>[3]["createReplay"];
 }
 
 /** One isolated run of the wave, or of its share for one ecosystem, and its publication. */
 async function runWave(context: WaveContext, share: Omit<PublicationTarget, "base"> | undefined, ecosystem?: string) {
-  const { env, key, root, driver, wave, runBudget, runTests, createReplay } = context;
+  const { env, key, root, driver, wave, runTests, createReplay } = context;
   const evidence = autopilotEvidence({ ...env, OFFING_ACTION_AUTOPILOT_KEY: key }, actionSecrets);
   const run = startRun("prepare");
   const start = performance.now();
@@ -264,7 +256,6 @@ async function runWave(context: WaveContext, share: Omit<PublicationTarget, "bas
         started: start,
         ...(driver.claude ? { claude: driver.claude } : {}),
         ...(createReplay ? { createReplay } : {}),
-        runBudget,
         ...(share ? { capture: evidence.capture, secretEnv: actionSecrets } : {}),
         configure(config) {
           evidence.configure(config.secretEnv);

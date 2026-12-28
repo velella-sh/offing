@@ -368,11 +368,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: velella-sh/offing@v0.1.2
-        with:
-          upload-report: "false"
 ```
 
-GitHub substitutes `$default-branch` when someone creates the workflow from the gallery. To accept existing findings, set `baseline: .offing-baseline.json` under the Action step's `with` block. See [step 3](#3-accept-existing-findings-with-a-baseline).
+GitHub substitutes `$default-branch` when someone creates the workflow from the gallery. To accept existing findings, set `baseline: .offing-baseline.json` under a `with` block on the Action step. See [step 3](#3-accept-existing-findings-with-a-baseline).
 
 ## 7. Open adoption pull requests at scale
 

@@ -37,22 +37,6 @@ async function checkGate(outputs) {
   assert.equal(outputs["next-eol-date"], deadline);
   const scanDay = report.scannedAt.slice(0, 10);
   assert.equal(outputs["next-eol-days"], String((Date.parse(deadline) - Date.parse(scanDay)) / DAY_MS));
-
-  const sarif = await readJson(outputs["sarif-path"]);
-  assert.equal(sarif.version, "2.1.0");
-  assert.equal(sarif.runs.length, 1);
-  const [{ tool, results }] = sarif.runs;
-  assert.equal(tool.driver.name, "Offing");
-  assert.deepEqual(
-    results.map((result) => result.partialFingerprints["offingFindingId/v1"]).sort(),
-    findings.map(({ id }) => id).sort(),
-  );
-  for (const result of results) {
-    assert.equal(tool.driver.rules[result.ruleIndex].id, result.ruleId);
-    assert.match(result.level, /^(error|warning|note)$/);
-    assert.ok(result.message.text);
-    assert.ok(result.locations[0].physicalLocation.artifactLocation.uri);
-  }
 }
 
 const [scenario, outcome] = process.argv.slice(2);

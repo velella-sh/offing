@@ -76,13 +76,6 @@ function limits(value: unknown, defaults: Limits, location: string): Limits {
   };
 }
 
-/** Workflow inputs can reduce committed limits for one run. */
-export function capAutopilotBudget(budget: Budget, requested: Partial<Limits>): Budget {
-  const run = { ...budget.run };
-  for (const key of limitKeys) run[key] = Math.min(run[key], requested[key] ?? run[key]);
-  return { run, turn: budget.turn };
-}
-
 function list(value: unknown, valid: (entry: string) => boolean, location: string): string[] {
   if (!Array.isArray(value)) invalid(location);
   return value.map((entry: unknown) => {

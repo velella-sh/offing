@@ -4,9 +4,9 @@ title: Inline lifecycle reviews for coding agents
 
 # Inline lifecycle reviews for coding agents
 
-Copy the [same-repository review workflow](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-agent-review.yml) into `.github/workflows/` and pin a released Offing Action commit that supports `agent-review`. The workflow runs in diff mode and grants `contents: read` and `pull-requests: write` for non-draft pull requests from the same repository. Offing checks the PR's agent provenance before posting on added or changed lines. [Action inputs and permissions](spec/action/v1.md)
+Copy the [same-repository review workflow](https://github.com/velella-sh/offing/blob/main/templates/workflows/offing-agent-review.yml) into `.github/workflows/` and pin a released Offing Action commit that supports `agent-review`, and add `{"action": {"agent-review": true}}` to `.offing.json`. The workflow runs in diff mode and grants `contents: read` and `pull-requests: write` for non-draft pull requests from the same repository. Offing checks the PR's agent provenance before posting on added or changed lines. [Action inputs and permissions](spec/action/v1.md)
 
-The template uses `review-event: comment` for an informational GitHub review. Set `pr-comment: true` to also post a separate summary. The summary counts the findings and points to any inline entries without repeating their details. With `review-event: request-changes`, the review can request changes. [Fork review setup](GITHUB_ACTION.md#reviews-for-fork-pull-requests)
+The default `review-event` setting, `comment`, gives an informational GitHub review. Set `pr-comment: true` to also post a separate summary. The summary counts the findings and points to any inline entries without repeating their details. With `review-event: request-changes`, the review can request changes. [Fork review setup](GITHUB_ACTION.md#reviews-for-fork-pull-requests)
 
 ## Hosted example
 

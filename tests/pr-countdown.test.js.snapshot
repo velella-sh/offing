@@ -8,6 +8,8 @@ exports[`snapshots the comment with no findings, outside the diff, and on change
   "### PR countdown",
   "",
   "No dated findings on lines this pull request changed.",
+  "",
+  "<sub>Scanned by [Offing](https://github.com/velella-sh/offing)</sub>",
   ""
 ]
 `;
@@ -43,6 +45,8 @@ exports[`snapshots the comment with no findings, outside the diff, and on change
   "| Severity | Finding | Location | Evidence |",
   "|---|---|---|---|",
   "| low | Runtime support | \`old.env:1\` | [Lifecycle policy](https://example.com/lifecycle) |",
+  "",
+  "<sub>Scanned by [Offing](https://github.com/velella-sh/offing)</sub>",
   ""
 ]
 `;
@@ -92,6 +96,8 @@ exports[`snapshots the comment with no findings, outside the diff, and on change
   "| low | Runtime support | \`Dockerfile:3\` | [Lifecycle policy](https://example.com/lifecycle) |",
   "| low | Runtime support | \`old.env:1\` | [Lifecycle policy](https://example.com/lifecycle) |",
   "| low | Runtime support | \`Dockerfile:4\` | [Lifecycle policy](https://example.com/lifecycle) |",
+  "",
+  "<sub>Scanned by [Offing](https://github.com/velella-sh/offing)</sub>",
   ""
 ]
 `;

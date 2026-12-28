@@ -318,6 +318,36 @@
         }
       }
     },
+    "action": {
+      "type": "object",
+      "description": "Settings of the Offing GitHub Action.",
+      "additionalProperties": false,
+      "properties": {
+        "fail-within": {"type": "integer", "minimum": 0},
+        "min-support-days": {"type": "integer", "minimum": 0},
+        "baseline-warn-days": {"type": "integer", "minimum": 0},
+        "on-expired": {"enum": ["resurface", "fail"]},
+        "annotations": {"enum": ["changed", "all", "none"]},
+        "show-all": {"type": "boolean"},
+        "forecast": {"type": "boolean"},
+        "forecast-months": {"type": "integer", "minimum": 0},
+        "upload-badge": {"type": "boolean"},
+        "tracking-issue": {"type": "boolean"},
+        "commands": {"type": "boolean"},
+        "upgrade-command": {"type": "boolean"},
+        "fix-pr-labels": {"oneOf": [{"type": "string", "pattern": "\\S"}, {"type": "array", "items": {"type": "string", "pattern": "\\S"}}]},
+        "fix-runtime": {"enum": ["node", "python", "go"]},
+        "suggest-fixes": {"type": "boolean"},
+        "agent-authors": {"oneOf": [{"type": "string", "pattern": "\\S"}, {"type": "array", "items": {"type": "string", "pattern": "\\S"}}]},
+        "verify-agent-committers": {"type": "boolean"},
+        "agent-review": {"type": "boolean"},
+        "review-event": {"enum": ["comment", "request-changes"]},
+        "agent": {"enum": ["claude", "replay"]},
+        "agent-key-secret": {"type": "string", "pattern": "\\S"},
+        "autopilot-recording": {"type": "string", "pattern": "\\S"},
+        "autopilot-open-red": {"type": "boolean"}
+      }
+    },
     "autopilot": {
       "type": "object",
       "description": "Limits for an explicitly requested Autopilot run. Reading config alone starts no processes.",

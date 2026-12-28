@@ -1,3 +1,4 @@
+import { validateConfig } from "../src/config.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -217,14 +218,6 @@ test("acc-autopilot-evals runs single rows in evaluation copies and stores repor
     "main",
     "-f",
     "wave=0",
-    "-f",
-    "wall-time-ms=900000",
-    "-f",
-    "turns=8",
-    "-f",
-    "tokens=400000",
-    "-f",
-    "cost-cents=200",
   ]);
   const results = join(root, "benchmarks/autopilot-evals/results/results.json");
   const stored = JSON.parse(await readFile(results, "utf8")) as { source: string; rows: Array<{ id: string }> };
@@ -277,7 +270,8 @@ test("acc-autopilot-evals stores preflight exclusions and refuses copies that mo
 });
 
 test("acc-autopilot-evals creates copies with Actions off except the evaluation workflow", async (t) => {
-  const root = await workspace(t, { account: "evals", actionRef });
+  const run = { wallTimeMs: 900000, turns: 8, tokens: 400000, costCents: 200 };
+  const root = await workspace(t, { account: "evals", actionRef, budget: { run, monthlyCostCents: 10000 } });
   const planned = await runCopies(root, { apply: false, repo: ["cli--cli"] });
   assert.deepEqual(
     planned.map(({ target, status }) => [target, status]),
@@ -305,13 +299,16 @@ test("acc-autopilot-evals creates copies with Actions off except the evaluation 
 
   const calls: string[][] = [];
   let pushedWorkflow = "";
+  let pushedConfig = "";
   const exec: Exec = async (file, args, options) => {
     calls.push([file, ...args]);
     if (args[0] === "repo" && args[1] === "view") throw new Error("not found");
     if (args.includes("--paginate"))
       return "11\t.github/workflows/ci.yml\n12\t.github/workflows/offing-autopilot-evals.yml\n";
-    if (file === "git" && args[0] === "add" && options?.cwd)
-      pushedWorkflow = await readFile(join(options.cwd, args[2] ?? ""), "utf8");
+    if (file === "git" && args[0] === "add" && options?.cwd) {
+      pushedWorkflow = await readFile(join(options.cwd, args[3] ?? ""), "utf8");
+      pushedConfig = await readFile(join(options.cwd, ".offing.json"), "utf8");
+    }
     return "";
   };
   const created = await runCopies(root, { apply: true, repo: ["cli--cli"] }, exec);
@@ -320,6 +317,7 @@ test("acc-autopilot-evals creates copies with Actions off except the evaluation 
     ["created"],
   );
   assert.match(pushedWorkflow, /velella-sh\/offing@c{40}/);
+  assert.deepEqual(validateConfig(JSON.parse(pushedConfig)).autopilot?.budget.run, run);
   const commands = calls.map((call) => call.join(" "));
   const order = [
     "gh repo create evals/cli--cli",
@@ -340,13 +338,18 @@ test("acc-autopilot-evals creates copies with Actions off except the evaluation 
 
   const existing: Exec = async () => "{}";
   const plan = planCopies((await loadEvaluation(root)).evaluation, (await loadEvaluation(root)).rows.slice(0, 1));
-  assert.equal(await createCopy(existing, plan[0] ?? assert.fail(), workflow), "exists");
+  assert.equal(await createCopy(existing, plan[0] ?? assert.fail(), workflow, "{}"), "exists");
   const bad: Exec = async (_file, args) => {
     if (args[0] === "repo" && args[1] === "view") throw new Error("not found");
     return args.includes("--paginate") ? "x\ty\n" : "";
   };
   await assert.rejects(
-    createCopy(guarded(bad, allowedTargets((await loadEvaluation(root)).rows)), plan[0] ?? assert.fail(), workflow),
+    createCopy(
+      guarded(bad, allowedTargets((await loadEvaluation(root)).rows)),
+      plan[0] ?? assert.fail(),
+      workflow,
+      "{}",
+    ),
     /Unexpected workflow listing/,
   );
 });

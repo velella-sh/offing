@@ -97,14 +97,10 @@ test("the table reader reports a missing table and keeps escaped pipes inside a 
   ]);
 });
 
-test("the Action has the approved branding and retains deprecated inputs with a warning", async () => {
-  const { action, docs } = await load();
+test("the Action has the approved branding and keeps no deprecated input", async () => {
+  const { action } = await load();
   assert.equal(action.name, "Offing");
   assert.equal(action.description, "Local-first end-of-life and deprecation scanner for your repository.");
   assert.deepEqual(action.branding, { icon: "activity", color: "gray-dark" });
-  for (const [name, input] of Object.entries(action.inputs)) {
-    const row = tableRows(docs, "Input").find(([key]) => key === `\`${name}\``);
-    assert.equal(Boolean(input.deprecationMessage), row?.[2]?.startsWith("Deprecated."));
-  }
-  assert.equal(action.inputs["upload-report"]?.default, "false");
+  for (const input of Object.values(action.inputs)) assert.equal(input.deprecationMessage, undefined);
 });

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Finding } from "../src/domain.js";
-import { PR_COMMENT_MARKER, renderComment } from "../src/github-action.js";
+import { ATTRIBUTION_LINE, PR_COMMENT_MARKER, renderComment } from "../src/github-action.js";
 
 const finding = (index: number, severity: Finding["severity"] = "low"): Finding => ({
   id: `rule${index}.pkg:package.json:${index + 1}`,
@@ -19,7 +19,7 @@ const finding = (index: number, severity: Finding["severity"] = "low"): Finding 
 const diff = (fixed: Finding[], unchanged: number) => ({ base: "base123", head: "head456", fixed, unchanged });
 
 test("the pull request comment lists the findings this pull request resolved", () => {
-  const body = renderComment([], false, "high", undefined, false, undefined, diff([finding(0, "high"), finding(1)], 3));
+  const body = renderComment([], false, "high", undefined, undefined, diff([finding(0, "high"), finding(1)], 3));
   assert.equal(
     body,
     [
@@ -34,12 +34,14 @@ test("the pull request comment lists the findings this pull request resolved", (
       "| high | Finding 1 | `package.json:1` |",
       "| low | Finding 2 | `package.json:2` |",
       "",
+      ATTRIBUTION_LINE,
+      "",
     ].join("\n"),
   );
 });
 
 test("the comment is unchanged when the pull request resolved nothing", () => {
-  const body = renderComment([], false, "high", undefined, false, undefined, diff([], 4));
+  const body = renderComment([], false, "high", undefined, undefined, diff([], 4));
   assert.equal(
     body,
     [
@@ -49,11 +51,13 @@ test("the comment is unchanged when the pull request resolved nothing", () => {
       "",
       "Fixed by this pull request: **0** findings (4 unchanged).",
       "",
+      ATTRIBUTION_LINE,
+      "",
     ].join("\n"),
   );
   assert.equal(body.includes("| Severity | Fixed finding | Location |"), false, "no table when nothing was resolved");
   assert.equal(
-    renderComment([], false, "high", undefined, false).includes("Fixed by this pull request"),
+    renderComment([], false, "high", undefined).includes("Fixed by this pull request"),
     false,
     "a scan-mode comment has no resolved section",
   );
@@ -61,7 +65,7 @@ test("the comment is unchanged when the pull request resolved nothing", () => {
 
 test("more than ten resolved findings are capped with a count of the rest", () => {
   const fixed = Array.from({ length: 13 }, (_, index) => finding(index));
-  const body = renderComment([], false, "high", undefined, false, undefined, diff(fixed, 0));
+  const body = renderComment([], false, "high", undefined, undefined, diff(fixed, 0));
   assert.match(body, /Fixed by this pull request: \*\*13\*\* findings \(0 unchanged\)\./);
   assert.equal(body.split("\n").filter((line) => /^\| low \| Finding \d+ \|/.test(line)).length, 10);
   assert.match(body, /…and 3 more\./);

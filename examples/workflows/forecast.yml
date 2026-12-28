@@ -20,9 +20,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # Needs {"action": {"forecast": true, "forecast-months": 6}} in .offing.json.
       - uses: velella-sh/offing@v0.2.0
         with:
-          forecast: "true"
-          forecast-months: "6"
           fail-on-severity: none
-          upload-report: "false"

@@ -18,17 +18,16 @@ repository or a JSON SBOM in the checkout:
     sbom: image.cdx.json
     fail-on-severity: none
     fail-on-eol: true
-    fail-within: 30
 ```
 
-Remove `sbom` to scan the checkout. Remove `fail-within` to block only findings
+Remove `sbom` to scan the checkout. Leave out `fail-within` to block only findings
 with deadlines on or before today. The Action's independent severity gate is
 `high` by default; `none` isolates the date-based gates in this example.
 
 | Ebb Action | Offing Action |
 | --- | --- |
 | `fail-on: end-of-life` | `fail-on-eol: true` gates known deadlines on or before today. This is a date gate, so it does not promise identical coverage of Ebb statuses without dates. |
-| `fail-on: scheduled` | `fail-within: <days>` gates future deadlines in an explicit window. Add `fail-on-eol: true` to include ended deadlines. |
+| `fail-on: scheduled` | The `fail-within` setting in `.offing.json` gates future deadlines in an explicit window. Add `fail-on-eol: true` to include ended deadlines. |
 | Default `deprecated`, or another status threshold | No direct status-threshold mapping. Use `fail-on-severity` or a [lifecycle policy](https://velella.sh/offing/POLICY/) if it matches the intended enforcement. |
 | `purls` or `file` with a PURL list | No direct Action input; supply a JSON SBOM with PURLs, or keep Ebb for PURL queries. |
 | `sbom-output`, `as-of`, or `report` output | No direct mapping. Offing scans the SBOM and writes its own report (`report-path`); use CLI `--as-of` for a dated replay. |

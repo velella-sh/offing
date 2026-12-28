@@ -214,9 +214,8 @@ function appendDiffSection(lines: string[], diff: DiffSummary | undefined): void
 
 function appendUnannotatedSection(lines: string[], unannotated: UnannotatedFindings | undefined): void {
   if (!unannotated || unannotated.count === 0) return;
-  const report = unannotated.reportUrl ? `[JSON report](${unannotated.reportUrl})` : "JSON report";
   lines.push(
-    `Not annotated: **${unannotated.count}** finding${unannotated.count === 1 ? "" : "s"} not on lines this pull request changed; the ${report} lists every finding.`,
+    `Not annotated: **${unannotated.count}** finding${unannotated.count === 1 ? "" : "s"} not on lines this pull request changed; the JSON report lists every finding.`,
     "",
   );
 }
@@ -265,10 +264,10 @@ function appendDataSection(lines: string[], data: DataInfo | undefined): void {
 
 /**
  * The job summary the Action writes: a count per severity, the most severe findings with a link to their
- * evidence, the age of the lifecycle data, and (when `attribution` is on) one small line linking to Offing.
+ * evidence, the age of the lifecycle data, and one small line linking to Offing.
  * When `diff` is set the scan covered a pull request range: the header and a fixed-findings table say so.
  * When `packages` is set, one section is written per package after the overview.
- * `unannotated` counts the findings that are not on a line the pull request changed, with a link to the full report.
+ * `unannotated` counts the findings that are not on a line the pull request changed, and points at the full report.
  * `agent` adds the stale choices an agent-authored pull request introduced, with the replacements.
  */
 function appendTimeline(
@@ -291,7 +290,6 @@ export function renderSummary(
   failed: boolean,
   gate: SeverityGate,
   data: DataInfo | undefined,
-  attribution: boolean,
   suppressions?: SuppressionState,
   diff?: DiffSummary,
   packages?: readonly PackageScanSummary[],
@@ -313,7 +311,7 @@ export function renderSummary(
   appendUnannotatedSection(lines, unannotated);
   appendSuppressionSection(lines, suppressions);
   appendDataSection(lines, data);
-  if (attribution) lines.push(ATTRIBUTION_LINE, "");
+  lines.push(ATTRIBUTION_LINE, "");
   return lines.join("\n");
 }
 
@@ -337,7 +335,6 @@ export function compactPullRequestComment(
   findings: readonly Finding[],
   failed: boolean,
   gate: SeverityGate,
-  attribution: boolean,
   countdown?: PullRequestCountdown,
   reviewed = 0,
 ): string {
@@ -350,7 +347,7 @@ export function compactPullRequestComment(
   ];
   appendReviewedNotice(lines, reviewed);
   if (countdown) lines.push(...renderPrCountdown(countdown));
-  if (attribution) lines.push(ATTRIBUTION_LINE, "");
+  lines.push(ATTRIBUTION_LINE, "");
   return lines.join("\n");
 }
 
@@ -360,7 +357,6 @@ export function renderComment(
   failed: boolean,
   gate: SeverityGate,
   data: DataInfo | undefined,
-  attribution: boolean,
   suppressions?: SuppressionState,
   diff?: DiffSummary,
   packages?: readonly PackageScanSummary[],
@@ -370,8 +366,6 @@ export function renderComment(
   reviewed = 0,
   showAll = false,
 ): string {
-  const body = `${PR_COMMENT_MARKER}\n${renderSummary(findings, failed, gate, data, attribution, suppressions, diff, packages, unannotated, agent, countdown, reviewed, showAll)}`;
-  return limitPullRequestComment(body, () =>
-    compactPullRequestComment(findings, failed, gate, attribution, countdown, reviewed),
-  );
+  const body = `${PR_COMMENT_MARKER}\n${renderSummary(findings, failed, gate, data, suppressions, diff, packages, unannotated, agent, countdown, reviewed, showAll)}`;
+  return limitPullRequestComment(body, () => compactPullRequestComment(findings, failed, gate, countdown, reviewed));
 }

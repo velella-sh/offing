@@ -91,7 +91,7 @@ offing scan . --why-red failed.log --why-red annotations.json
 
 The answer comes before the report. It says `end of life` only when an error line or a failure annotation carries a message GitHub prints for a removal: a retired `actions/upload-artifact`, `actions/download-artifact` or `actions/cache` version, the disabled `set-env` or `add-path` command, a runner brownout, or an unsupported macOS configuration. It names the evidence line and the matching findings. Anything else is `unknown`, which does not mean the run is healthy.
 
-In the Action, pass the same files as `why-red-log` and the answer goes to the job summary. Fetching them needs `actions: read` and `checks: read`, which the workflow grants explicitly.
+In a workflow, run this command in a step after the failure. Fetching the files needs `actions: read` and `checks: read`, which the workflow grants explicitly.
 
 ### Scan a public repository
 

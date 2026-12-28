@@ -31,7 +31,7 @@ import {
   suggestionComment,
 } from "./github-action.js";
 import { readReleaseGateDays, releaseGateSummary } from "./github-action/release-gate.js";
-import { actionArtifacts, parseFleetPolicyInput, parseLifecycleGateInputs } from "./github-action/inputs.js";
+import { actionArtifacts, parseLifecycleGateInputs } from "./github-action/inputs.js";
 import type { ImageInput } from "./image-scan/input.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
@@ -43,9 +43,9 @@ import type { GitHubActionOutcome, GitHubAnnotation, SeverityGate, UnannotatedFi
 import { createBaseline, daysBetween } from "./baseline.js";
 import type { Baseline, ExpiredPolicy } from "./baseline.js";
 import { configureActiveData } from "./ebb-data.js";
+import { loadConfig } from "./config.js";
 import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
 import { detectForge, keepTokenOnForge, postForgeStatus } from "./forge.js";
-import { publishWhyRed } from "./why-red.js";
 import { isOnboardingRun, ONBOARDING_BRANCH, renderBaselineProposal } from "./github-action/onboarding.js";
 
 function commandValue(value: string): string {
@@ -64,17 +64,6 @@ function annotationCommand(annotation: GitHubAnnotation): string {
     `title=${commandProperty(annotation.title)}`,
   ].filter((value): value is string => value !== undefined);
   return `::${annotation.level} ${properties.join(",")}::${commandValue(annotation.message)}`;
-}
-
-/** The run page lists the uploaded report artifact, so it is the link the summary uses for the full report. */
-function reportUrl(): string | undefined {
-  const server = process.env.GITHUB_SERVER_URL;
-  const repository = process.env.GITHUB_REPOSITORY;
-  const runId = process.env.GITHUB_RUN_ID;
-  // Forgejo and Gitea get no report artifact, so there is nothing to link.
-  return !detectForge(process.env) && process.env["INPUT_UPLOAD-REPORT"] === "true" && server && repository && runId
-    ? `${server}/${repository}/actions/runs/${runId}`
-    : undefined;
 }
 
 interface RepositoryRef {
@@ -125,7 +114,6 @@ function scanCommentBody(
   posted?: PostedReviewFindings,
 ): string {
   const { result, gateFailed, gate, diff, packages, agent } = outcome;
-  const attribution = process.env.INPUT_ATTRIBUTION !== "false";
   const findings = posted
     ? result.findings.filter((finding) => !posted.local.has(reviewFindingKey(finding)))
     : result.findings;
@@ -140,7 +128,6 @@ function scanCommentBody(
     gateFailed,
     gate,
     result.data,
-    attribution,
     result.suppressions,
     diff,
     packages,
@@ -154,7 +141,7 @@ function scanCommentBody(
   const forecastNote = forecast ? `\n${forecast}` : "";
   const full = `${body}${policyFailureNote(outcome)}${proposalNote}${forecastNote}`;
   return limitPullRequestComment(full, () =>
-    compactPullRequestComment(findings, gateFailed, gate, attribution, commentCountdown, reviewed),
+    compactPullRequestComment(findings, gateFailed, gate, commentCountdown, reviewed),
   );
 }
 
@@ -175,13 +162,11 @@ function stepSummaryBody(
   forecast: string | undefined,
 ): string {
   const { result, gateFailed, gate, diff, packages, agent } = outcome;
-  const attribution = process.env.INPUT_ATTRIBUTION !== "false";
   const summary = renderSummary(
     result.findings,
     gateFailed,
     gate,
     result.data,
-    attribution,
     result.suppressions,
     diff,
     packages,
@@ -403,14 +388,7 @@ const plural = (count: number): string => (count === 1 ? "" : "s");
 
 /** A `/offing` comment is answered instead of scanned. True when that was this run. */
 /** Inputs only a scan honors: setting one keeps the default mode on scan. */
-const SCAN_ONLY_INPUTS = [
-  "INPUT_SBOM",
-  "INPUT_IMAGE",
-  "INPUT_PATHS",
-  "INPUT_BASELINE",
-  "INPUT_RELEASE-GATE-DAYS",
-  "INPUT_WHY-RED-LOG",
-];
+const SCAN_ONLY_INPUTS = ["INPUT_SBOM", "INPUT_IMAGE", "INPUT_PATHS", "INPUT_BASELINE", "INPUT_RELEASE-GATE-DAYS"];
 
 /** The mode and annotation inputs, checked before anything runs. An empty mode means diff where it can apply. */
 function readModeInputs(env: Env): { inputMode: "scan" | "diff"; inputAnnotations: AnnotationMode | undefined } {
@@ -432,10 +410,7 @@ function resolveReportPaths(env: Env, workspace: string): ReportPaths {
   const runnerTemp = env.RUNNER_TEMP ?? workspace;
   return {
     reportPath: resolve(runnerTemp, "offing-report.json"),
-    sarifPath:
-      env.INPUT_SARIF === "true" || env["INPUT_UPLOAD-SARIF"] === "true"
-        ? resolve(runnerTemp, "offing-results.sarif")
-        : undefined,
+    sarifPath: env["INPUT_UPLOAD-SARIF"] === "true" ? resolve(runnerTemp, "offing-results.sarif") : undefined,
     badgePath: env["INPUT_UPLOAD-BADGE"] === "true" ? resolve(runnerTemp, "offing-badge.json") : undefined,
   };
 }
@@ -519,11 +494,9 @@ function sameRepositoryPullRequestBranch(event: PullRequestEvent): string | unde
 
 function policyOptionsFor(ctx: RunContext): Partial<RunOptions> {
   const { env } = ctx;
-  const policy = parseFleetPolicyInput(env.INPUT_POLICY);
   const releaseGateDays = readReleaseGateDays(env["INPUT_RELEASE-GATE-DAYS"]);
   const severity = ctx.proposeBaseline ? "none" : env["INPUT_FAIL-ON-SEVERITY"];
   return {
-    ...(policy ? { policy } : {}),
     ...(ctx.proposeBaseline ? {} : parseLifecycleGateInputs(env["INPUT_FAIL-ON-EOL"], env["INPUT_FAIL-WITHIN"])),
     ...(releaseGateDays === undefined ? {} : { releaseGateDays }),
     ...(env["INPUT_BASELINE-WARN-DAYS"] ? { baselineWarnDays: Number(env["INPUT_BASELINE-WARN-DAYS"]) } : {}),
@@ -565,11 +538,9 @@ async function publishOutputs(outcome: RunOutcome): Promise<void> {
   await setOutput("findings-json", renderFindingsJson(findings));
 }
 
-/** The count of findings no annotation could point at, with a link to the full report when there is one. */
-function unannotatedNote(outcome: RunOutcome): { count: number; reportUrl?: string } | undefined {
-  if (outcome.unannotated === 0) return undefined;
-  const link = reportUrl();
-  return { count: outcome.unannotated, ...(link ? { reportUrl: link } : {}) };
+/** The count of findings no annotation could point at. */
+function unannotatedNote(outcome: RunOutcome): { count: number } | undefined {
+  return outcome.unannotated === 0 ? undefined : { count: outcome.unannotated };
 }
 
 /** The one line the run log ends with: what this run found, in the mode it ran in. */
@@ -619,6 +590,13 @@ function reportGateFailure(outcome: RunOutcome): void {
 interface PreparedRun {
   ctx: RunContext;
   proposeBaselinePath: string | undefined;
+}
+
+/** The `action` settings of .offing.json reach the rest of the run the way inputs do. */
+async function applyActionSettings(env: Env): Promise<void> {
+  const workspace = env.GITHUB_WORKSPACE ?? process.cwd();
+  const config = await loadConfig(resolve(workspace, env.INPUT_PATH || workspace));
+  for (const [name, value] of Object.entries(config?.action ?? {})) env[`INPUT_${name.toUpperCase()}`] = value;
 }
 
 /** Reads the workflow inputs and event into the context one run works from. */
@@ -686,7 +664,6 @@ async function reportOutcome(
   if (packetDirectory) await setOutput("agent-packet-path", packetDirectory);
   const forecast = await publishForecast(outcome, ctx, forecastMonths);
   await publishScanSummaries(outcome, ctx, proposal, forecast, posted);
-  await publishWhyRed(ctx.env["INPUT_WHY-RED-LOG"], resolve(ctx.workspace, ctx.root), outcome.result, writeSummary);
   if (!posted) await postFixSuggestions(outcome, ctx.event);
   await publishActionFixes(outcome.result, ctx.env, ctx.event.repository, ctx.fork, {
     setOutput,
@@ -719,6 +696,7 @@ async function main(): Promise<void> {
   try {
     const env: Env = process.env;
     keepTokenOnForge(env);
+    await applyActionSettings(env);
     if ((env.INPUT_AUTOPILOT ?? env.OFFING_ACTION_AUTOPILOT) === "true") {
       const { runActionAutopilot } = await import("./action-autopilot.js");
       await runActionAutopilot(env);

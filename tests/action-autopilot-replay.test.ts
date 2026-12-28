@@ -284,15 +284,7 @@ async function fixture(t: TestContext, expected = branch) {
     const summary = join(folder, `summary-${sequence}`);
     const inputs = consumer({
       ...templateInputs,
-      agent: "replay",
-      "agent-key-secret": "",
-      "autopilot-recording": `replays/${variant}.json`,
       "github-token": apiToken,
-      ...Object.fromEntries(
-        Object.entries(extras)
-          .filter(([name, value]) => name.startsWith("INPUT_") && value !== undefined)
-          .map(([name, value]) => [name.slice("INPUT_".length).toLowerCase(), value]),
-      ),
     });
     const env = {
       PATH: process.env.PATH,
@@ -301,6 +293,8 @@ async function fixture(t: TestContext, expected = branch) {
       TMPDIR: process.env.TMPDIR,
       OFFING_DATA_VERSION: "bundled",
       ...inputs,
+      INPUT_AGENT: "replay",
+      "INPUT_AUTOPILOT-RECORDING": `replays/${variant}.json`,
       FIXTURE_SECRET: secret,
       RUNNER_TEMP: folder,
       GITHUB_WORKSPACE: root,
@@ -315,7 +309,7 @@ async function fixture(t: TestContext, expected = branch) {
       GITHUB_RUN_ID: "123",
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
-      ...Object.fromEntries(Object.entries(extras).filter(([name]) => !name.startsWith("INPUT_"))),
+      ...extras,
     };
     const operation = bundle
       ? exec(process.execPath, [bundle], { cwd: root, env, timeout: 120_000 }).catch((error: unknown) => {
@@ -410,7 +404,11 @@ test("acc-autopilot-action skips red by default, publishes a draft on opt-in and
 
 test("acc-autopilot-action reports the applied turn cap and keeps a later human commit", async (t) => {
   const project = await fixture(t);
-  const capped = await project.run("budget", { "INPUT_AUTOPILOT-TURNS": "1" }, /run.turns/u);
+  const limited = { tests: [command], secretEnv: ["FIXTURE_SECRET"], budget: { run: { turns: 1 } } };
+  await writeFile(join(project.root, ".offing.json"), JSON.stringify({ autopilot: limited }));
+  await commit(project.root, "Fixture", "Cap the run at one turn");
+  await git(project.root, "push", "-q", "origin", "main");
+  const capped = await project.run("budget", {}, /run.turns/u);
   assert.match(capped.summary, /Budget used — \d+ ms, 1 turns, 0 tokens, 0 cost cents/u);
   assert.match(capped.summary, /Run limit — 300000 ms, 1 turns/u);
   await project.run();

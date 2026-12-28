@@ -61,13 +61,12 @@ test("the implementation meets the exposure v1 state and order vectors", () => {
 
 test("the job summary leaves unused findings out unless show-all or diff mode asks for them", () => {
   const findings = [finding({ id: "used", usages: 1 }), finding({ id: "unused", usages: 0 })];
-  const summary = (showAll: boolean, diff?: Parameters<typeof renderSummary>[6]) =>
+  const summary = (showAll: boolean, diff?: Parameters<typeof renderSummary>[5]) =>
     renderSummary(
       findings,
       false,
       "high",
       undefined,
-      false,
       undefined,
       diff,
       undefined,

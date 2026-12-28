@@ -57,9 +57,8 @@ jobs:
         with:
           fail-on-severity: {{GATE}}
           fail-on-eol: "true"
-          fail-within: "30"
+          # To also fail on deadlines within 30 days, add {"action": {"fail-within": 30}} to .offing.json.
           image: \${{ github.event.inputs.image }}
-          upload-report: "false"
 `,
   gitlab: `include:
   - component: $CI_SERVER_FQDN/<group>/<project>/offing@{{VERSION}}

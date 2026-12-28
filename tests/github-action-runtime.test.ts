@@ -61,7 +61,6 @@ async function runActionFixture(
       RUNNER_TEMP: runner,
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
-      INPUT_ATTRIBUTION: "false",
       ...inputs,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -246,7 +245,7 @@ test("the GitHub Action rejects an invalid severity gate", async () => {
   );
 });
 
-test("action metadata packages the scan and report upload as a reusable action", async () => {
+test("action metadata packages the scan and badge upload as a reusable action", async () => {
   const metadata = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
     runs?: { using?: string; steps?: Array<{ run?: string; uses?: string; if?: string }> };
   };
@@ -257,7 +256,7 @@ test("action metadata packages the scan and report upload as a reusable action",
       (step) =>
         step.uses === UPLOAD_ARTIFACT &&
         step.if ===
-          "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-report == 'true' && steps.scan.outputs.report-path != ''",
+          "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.badge-path != ''",
     ),
   );
 });
@@ -336,7 +335,7 @@ test("the job summary snapshot: severity counts, top findings with evidence, dat
     finding("d.critical:p:4", "critical", "Critical one", "Dockerfile", 2),
   ];
   assert.equal(
-    renderSummary(findings, true, "high", data, true),
+    renderSummary(findings, true, "high", data),
     [
       "## Offing",
       "",
@@ -368,36 +367,20 @@ test("the summary lists at most ten findings, says how many more there are, and 
   const many = Array.from({ length: 13 }, (_, index) =>
     finding(`r${String(index).padStart(2, "0")}:p:1`, "medium", `Finding ${index}`, "package.json", index + 1),
   );
-  const text = renderSummary(many, false, "high", { ...data, stale: true, ageDays: 40 }, false);
+  const text = renderSummary(many, false, "high", { ...data, stale: true, ageDays: 40 });
   assert.equal(text.split("\n").filter((line) => line.startsWith("| medium | Finding")).length, 10);
   assert.match(text, /…and 3 more; the JSON report lists every finding\./);
   assert.match(text, /\| medium \| 13 \|/);
   assert.match(text, /> \*\*Warning:\*\* the lifecycle data is stale/);
-  assert.equal(text.includes("Scanned by"), false, "attribution off");
 });
 
-test("with no findings the summary has no tables, and the attribution line can be switched off", async () => {
+test("with no findings the summary has no tables", async () => {
   const { ATTRIBUTION_LINE, renderSummary } = await import("../src/github-action.js");
   assert.equal(
-    renderSummary([], false, "high", undefined, true),
+    renderSummary([], false, "high", undefined),
     `## Offing\n\nFound **0** new lifecycle findings; passed the severity gate.\n\n${ATTRIBUTION_LINE}\n`,
   );
-  assert.equal(
-    renderSummary([], false, "high", undefined, false),
-    "## Offing\n\nFound **0** new lifecycle findings; passed the severity gate.\n",
-  );
   assert.match(ATTRIBUTION_LINE, /\[Offing\]\(https:\/\/github\.com\/velella-sh\/offing\)/);
-});
-
-test("action.yml declares the attribution input, on by default, and passes it to the scan step", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const { parse } = await import("yaml");
-  const action = parse(await readFile("action.yml", "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs.attribution?.default, "true");
-  assert.equal(action.runs.steps[0]?.env?.INPUT_ATTRIBUTION, "${{ inputs.attribution }}");
 });
 
 test("the Action runner warns about suppressions that expire soon, for the day it is given", async () => {
@@ -418,15 +401,6 @@ test("the Action runner warns about suppressions that expire soon, for the day i
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
-});
-
-test("action.yml declares baseline-warn-days with a 14-day default and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile("action.yml", "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs["baseline-warn-days"]?.default, "14");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_BASELINE-WARN-DAYS"], "${{ inputs.baseline-warn-days }}");
 });
 
 test("the Action runner brings back an expired suppression and fails the job only under the fail policy", async () => {
@@ -462,18 +436,9 @@ test("the Action runner brings back an expired suppression and fails the job onl
   }
 });
 
-test("action.yml declares on-expired, defaulting to resurface, and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile("action.yml", "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs["on-expired"]?.default, "resurface");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_ON-EXPIRED"], "${{ inputs.on-expired }}");
-});
-
 test("the job summary shows the baseline counts and the suppressions that are expiring or expired", async () => {
   const { renderSummary } = await import("../src/github-action.js");
-  const text = renderSummary([], false, "high", undefined, false, {
+  const text = renderSummary([], false, "high", undefined, {
     suppressed: 5,
     today: "2026-10-17",
     warnWithinDays: 14,
@@ -491,7 +456,7 @@ test("the job summary shows the baseline counts and the suppressions that are ex
     text,
     /\| nodejs\.runtime\.eol-18 \| `package\.json` \| expires in 3 days \(2026-10-20\) \| platform \|/,
   );
-  assert.equal(renderSummary([], false, "high", undefined, false).includes("Baseline:"), false, "no baseline, no line");
+  assert.equal(renderSummary([], false, "high", undefined).includes("Baseline:"), false, "no baseline, no line");
 });
 
 test("badge endpoints count remaining findings, warn about stale data, and honor expiry failures", () => {
@@ -578,7 +543,7 @@ test("the badge is opt-in and is generated after baseline comparison even when t
   assert.match(JSON.parse(await readFile(badgePath, "utf8")).message, /^clean$/);
 });
 
-test("badge upload is opt-in and skips scans that produced no endpoint", async () => {
+test("badge upload skips scans that produced no endpoint", async () => {
   const action = parseYaml(await readFile("action.yml", "utf8")) as {
     inputs: Record<string, { default?: string }>;
     outputs: Record<string, { value: string }>;
@@ -592,13 +557,11 @@ test("badge upload is opt-in and skips scans that produced no endpoint", async (
       }>;
     };
   };
-  assert.equal(action.inputs["upload-badge"]?.default, "false");
   assert.equal(action.outputs["badge-path"]?.value, "${{ steps.scan.outputs.badge-path }}");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_UPLOAD-BADGE"], "${{ inputs.upload-badge }}");
   const upload = action.runs.steps.find((step) => step.name === "Upload README badge endpoint");
   assert.equal(
     upload?.if,
-    "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && inputs.upload-badge == 'true' && steps.scan.outputs.badge-path != ''",
+    "always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.badge-path != ''",
   );
   assert.equal(upload?.uses, UPLOAD_ARTIFACT);
   assert.equal(upload?.with?.path, "${{ steps.scan.outputs.badge-path }}\n${{ steps.scan.outputs.badge-svg-path }}\n");
@@ -608,7 +571,7 @@ test("badge upload is opt-in and skips scans that produced no endpoint", async (
 test("the pull request comment starts with the marker and re-runs update that comment instead of adding another", async () => {
   const { PR_COMMENT_MARKER, renderComment } = await import("../src/github-action.js");
   const { upsertPullRequestComment } = await import("../src/pr-comment.js");
-  const body = renderComment([finding("a.high:p:1", "high", "High one", "package.json", 1)], true, "high", data, false);
+  const body = renderComment([finding("a.high:p:1", "high", "High one", "package.json", 1)], true, "high", data);
   assert.ok(body.startsWith(`${PR_COMMENT_MARKER}\n## Offing`));
 
   const calls: Array<{ method: string; url: string; auth: string | null }> = [];
@@ -715,7 +678,7 @@ test("diff mode needs the pull request refs and refuses every other mode value",
 
 test("the job summary in diff mode lists the findings the pull request fixed", async () => {
   const { renderSummary } = await import("../src/github-action.js");
-  const text = renderSummary([], false, "high", undefined, false, undefined, {
+  const text = renderSummary([], false, "high", undefined, undefined, {
     base: "abc",
     head: "def",
     fixed: [
@@ -732,7 +695,7 @@ test("the job summary in diff mode lists the findings the pull request fixed", a
   assert.match(text, /\| high \| High one \| `package\.json:2` \|/);
   assert.match(text, /\| low \| Low one \| `package\.json:4` \|/);
   assert.equal(text.includes("Baseline:"), false, "diff mode has no baseline line");
-  const scan = renderSummary([], false, "high", undefined, false);
+  const scan = renderSummary([], false, "high", undefined);
   assert.equal(scan.includes("introduced by this pull request"), false, "the plain scan summary is unchanged");
 });
 
@@ -907,25 +870,10 @@ async function readAgentReviewTemplate(): Promise<Record<string, string>> {
   assert.ok(inputs);
   assert.deepEqual(inputs, {
     mode: "diff",
-    "agent-review": "true",
-    "review-event": "comment",
     "fail-on-severity": "none",
   });
   return inputs;
 }
-
-test("acc-ai-pr-review binds the bundled Action's review inputs to the documented defaults", async () => {
-  const path = process.env.OFFING_ACTION_METADATA_FOR_REVIEW_TEST ?? resolve("action.yml");
-  const metadata = parseYaml(await readFile(path, "utf8")) as {
-    inputs: Record<string, { default: string }>;
-    runs: { steps: Array<{ id?: string; env?: Record<string, string> }> };
-  };
-  const scan = metadata.runs.steps.find((step) => step.id === "scan");
-  assert.equal(metadata.inputs["agent-review"]?.default, "false");
-  assert.equal(metadata.inputs["review-event"]?.default, "comment");
-  assert.equal(scan?.env?.["INPUT_AGENT-REVIEW"], "${{ inputs.agent-review }}");
-  assert.equal(scan?.env?.["INPUT_REVIEW-EVENT"], "${{ inputs.review-event }}");
-});
 
 test("acc-ai-pr-review verifies bot committers and posts opt-in head-pinned reviews on changed lines", async (t) => {
   const consumer = await readAgentReviewTemplate();
@@ -1033,8 +981,8 @@ test("acc-ai-pr-review verifies bot committers and posts opt-in head-pinned revi
   verified = true;
   const review = await execute({
     INPUT_MODE: consumer.mode ?? "",
-    "INPUT_AGENT-REVIEW": consumer["agent-review"] ?? "",
-    "INPUT_REVIEW-EVENT": consumer["review-event"] ?? "",
+    "INPUT_AGENT-REVIEW": "true",
+    "INPUT_REVIEW-EVENT": "comment",
     "INPUT_FAIL-ON-SEVERITY": consumer["fail-on-severity"] ?? "",
   });
   assert.equal(review.code, 0);
@@ -1585,7 +1533,7 @@ test("acc-ai-pr-review replays the fork signal and separate read/write jobs with
         GITHUB_REPOSITORY_ID: String(repository.id),
         GITHUB_API_URL: origin,
         GITHUB_SERVER_URL: origin,
-        "INPUT_AGENT-REVIEW": config["agent-review"] ?? "",
+        "INPUT_AGENT-REVIEW": "true",
         "INPUT_FORK-REVIEW-MODE": config["fork-review-mode"] ?? "",
         "INPUT_GITHUB-TOKEN": stage === "prepare" ? "fork-read-token" : "fork-write-token",
         ...(plan ? { "INPUT_FORK-REVIEW-PLAN": plan } : {}),
@@ -1675,7 +1623,7 @@ test("acc-sbom-scan: Action sbom input reports component findings and uses its s
   await writeFile(join(root, "consumer.sbom.json"), await readFile("examples/sbom/image.cdx.json"));
   const outcome = await runActionFixture(root, {
     INPUT_SBOM: "consumer.sbom.json",
-    INPUT_SARIF: "true",
+    "INPUT_UPLOAD-SARIF": "true",
     "INPUT_FAIL-ON-SEVERITY": "info",
   });
   assert.equal(outcome.code, 1);

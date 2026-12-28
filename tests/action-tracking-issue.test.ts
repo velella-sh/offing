@@ -1,13 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
-
-import { parse as parseYaml } from "yaml";
 
 import {
   readTrackingSnapshot,
@@ -261,7 +259,6 @@ async function runAction(root: string, env: Record<string, string>): Promise<{ c
       RUNNER_TEMP: runner,
       GITHUB_OUTPUT: join(runner, "outputs.txt"),
       GITHUB_STEP_SUMMARY: join(runner, "summary.md"),
-      INPUT_ATTRIBUTION: "false",
       ...env,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -405,14 +402,4 @@ test("the Action skips the tracking issue on pull request runs", async () => {
   });
   assert.equal(run.code, 0);
   assert.match(run.stdout, /tracking issue skipped/);
-});
-
-test("action.yml declares tracking-issue off by default and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs["tracking-issue"]?.default, "false");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_TRACKING-ISSUE"], "${{ inputs.tracking-issue }}");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_GITHUB-TOKEN"], "${{ inputs.github-token }}");
 });
