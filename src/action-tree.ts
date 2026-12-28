@@ -11,13 +11,13 @@ import {
   actionRuleIndex,
   findWorkflowFiles,
   loadShaRegistry,
-  matchingActionRule,
+  judgeReference,
   outdatedActionFinding,
   parseActionReferences,
   type ActionReference,
 } from "./detectors/github-actions.js";
 import { followLocalReferences } from "./detectors/github-actions-local.js";
-import { resolveReference, SHA_PATTERN } from "./detectors/github-actions-reference.js";
+import { SHA_PATTERN } from "./detectors/github-actions-reference.js";
 import { actionRuntimeFinding } from "./detectors/github-actions-runtime.js";
 import { loadDataFile } from "./ebb-data.js";
 import { apiGet, type ActionSource } from "./fix/action-inputs.js";
@@ -132,10 +132,9 @@ interface Step {
 function outdatedNested({ reference, chain, prefix, path, line }: Step, rules: Rules): DetectorFinding | undefined {
   const own = chain.length > 1 ? rules.actions.get(reference.action) : undefined;
   if (!own) return undefined;
-  const resolved = resolveReference(reference.ref, reference.comment, rules.shas.get(reference.action));
-  const matched = resolved && matchingActionRule(own, resolved.version);
-  if (!resolved || !matched) return undefined;
-  const finding = outdatedActionFinding({ ...reference, line }, matched, resolved, path);
+  const judged = judgeReference(own, reference, rules.shas.get(reference.action));
+  if (!judged) return undefined;
+  const finding = outdatedActionFinding({ ...reference, line }, judged.rule, judged.resolved, path);
   return {
     ...finding,
     id: `${finding.id}:${chain.join(" > ")}`,

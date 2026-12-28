@@ -7,6 +7,7 @@ import { record } from "./agent-drivers/result.js";
 import { loadConfig } from "./config.js";
 import type { ScanResult } from "./domain.js";
 import { fixers, planFixReport, type FixPlan } from "./fix/index.js";
+import { ACTION_SWAP } from "./fix/github-actions.js";
 import { windowRefusal, type PullRequestWindow } from "./pull-request-limits.js";
 import { isGitCommit, type VerifyResult } from "./verify-result.js";
 
@@ -87,7 +88,14 @@ export function plannedFixers(
       result,
       fixers.filter(({ id }) => ids.includes(id)),
     );
-  return allowed.length ? contributingFixers(plan, allowed, custom ? undefined : replan) : Promise.resolve([]);
+  if (!allowed.length) return Promise.resolve([]);
+  // A successor is another publisher's code with the same secrets, so a person reviews it.
+  const swapped = result.findings.some(
+    ({ id, replacement }) => ACTION_SWAP.test(replacement ?? "") && !plan.refusals.some((r) => r.findingId === id),
+  );
+  return contributingFixers(plan, allowed, custom ? undefined : replan).then((ids) =>
+    swapped ? [...ids, "an action replacement"] : ids,
+  );
 }
 
 /** A branch without a required status check would let auto-merge ignore red tests. */
@@ -127,12 +135,18 @@ export async function disableAutoMerge(
 ): Promise<void> {
   if (pull?.state !== "open" || !pull.auto_merge) return;
   if (ownedOnly && pull.auto_merge.enabled_by?.login !== ownedOnly.bot) return;
-  await mutate(github, "disablePullRequestAutoMerge", { pullRequestId: pull.node_id });
+  await mutate(github, "disablePullRequestAutoMerge", {
+    pullRequestId: pull.node_id,
+  });
 }
 
 export async function enableAutoMerge(
   github: AutoMergeGitHub,
-  pull: { nodeId: string | undefined; baseBranch: string; window: PullRequestWindow | undefined },
+  pull: {
+    nodeId: string | undefined;
+    baseBranch: string;
+    window: PullRequestWindow | undefined;
+  },
   allowed: readonly string[],
   evidence: AutoMergeEvidence,
 ): Promise<AutoMergeOutcome | undefined> {
@@ -142,7 +156,10 @@ export async function enableAutoMerge(
   if (refusal) return { enabled: false, reason: refusal };
   try {
     if (!(await requiresChecks(github, pull.baseBranch))) {
-      return { enabled: false, reason: `${pull.baseBranch} has no required status check.` };
+      return {
+        enabled: false,
+        reason: `${pull.baseBranch} has no required status check.`,
+      };
     }
     const settings = record(await github.rest(`/repos/${github.repository}`));
     let mergeMethod = "SQUASH";
@@ -154,8 +171,14 @@ export async function enableAutoMerge(
       expectedHeadOid: evidence.head,
       mergeMethod,
     });
-    return { enabled: true, reason: "GitHub merges it when the required checks and reviews pass." };
+    return {
+      enabled: true,
+      reason: "GitHub merges it when the required checks and reviews pass.",
+    };
   } catch (error) {
-    return { enabled: false, reason: error instanceof Error ? error.message : String(error) };
+    return {
+      enabled: false,
+      reason: error instanceof Error ? error.message : String(error),
+    };
   }
 }

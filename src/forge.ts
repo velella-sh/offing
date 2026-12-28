@@ -51,11 +51,16 @@ export async function postForgeStatus(
   headSha: string | undefined,
   findings: number,
   failed: boolean,
+  fork = false,
 ): Promise<void> {
   const { GITHUB_API_URL: apiUrl, GITHUB_REPOSITORY: repository, GITHUB_SERVER_URL: server } = env;
   const token = env["INPUT_GITHUB-TOKEN"];
   const sha = headSha ?? env.GITHUB_SHA;
   if (!detectForge(env) || !apiUrl || !repository || !token || !sha) return;
+  if (fork) {
+    console.log("::notice title=Offing commit status skipped::This fork pull request uses a read-only token.");
+    return;
+  }
   const run = env.GITHUB_RUN_NUMBER;
   try {
     await postCommitStatus({ apiUrl, repository, token }, sha, {

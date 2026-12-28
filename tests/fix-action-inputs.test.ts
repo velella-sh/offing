@@ -8,7 +8,9 @@ import test from "node:test";
 
 import { githubActionsDetector, loadShaRegistry } from "../src/detectors/github-actions.js";
 import { scanRepository } from "../src/engine/index.js";
+import { plannedFixers } from "../src/action-auto-merge.js";
 import { planCheckedFixes } from "../src/fix/action-inputs.js";
+import { planFixReport } from "../src/fix/index.js";
 
 const WORKFLOW = `name: ci
 on: push
@@ -54,7 +56,13 @@ async function compare(next: string | undefined, workflow = WORKFLOW, oldRef = "
     await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
     const apiUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
     const result = await scanRepository(root, [githubActionsDetector]);
-    return { ...(await planCheckedFixes(result, { apiUrl })), result, requests };
+    const offline = await planFixReport(result);
+    return {
+      ...(await planCheckedFixes(result, { apiUrl })),
+      offline,
+      result,
+      requests,
+    };
   } finally {
     server.close();
     await rm(root, { recursive: true, force: true });
@@ -93,4 +101,65 @@ test("a SHA pin keeps its commit when the newer pin drops a used input", async (
   const { plan } = await compare("inputs: {}\n", WORKFLOW.replace("@v4", `@${sha}`), sha);
   assert.deepEqual(plan.patches, []);
   assert.match(plan.refusals[0]?.reason ?? "", new RegExp(`so it stays on ${sha.slice(0, 7)}\\.$`));
+});
+
+const ARCHIVED = WORKFLOW.replace(
+  /- uses: actions\/checkout@v4[\s\S]*$/,
+  `- uses: tibdex/github-app-token@v2
+        id: app
+        with:
+          app_id: 1
+          private_key: x
+      - run: echo \${{ steps.app.outputs.token }}
+`,
+);
+
+const SUCCESSOR = `inputs:
+  app_id:
+    required: true
+  private_key: {}
+outputs:
+  token: {}
+`;
+
+test("an archived action is replaced by Ebb's successor when every input and output carries over", async () => {
+  const { plan, plannedFrom, result } = await compare(SUCCESSOR, ARCHIVED);
+  assert.equal(result.findings[0]?.replacement, "actions/create-github-app-token");
+  assert.ok(result.findings[0]?.sources.some(({ title }) => /successor/.test(title)));
+  assert.match(plan.patches[0]?.diff ?? "", /\+ {6}- uses: actions\/create-github-app-token@v\d+\n/);
+  assert.match(plan.patches[0]?.warnings?.join("\n") ?? "", /tibdex\/github-app-token is replaced with/);
+  const allowed = ["github-actions-uses"];
+  assert.deepEqual(await plannedFixers(plannedFrom, plan, allowed, true), [...allowed, "an action replacement"]);
+});
+
+test("a pinned archived action is replaced by a pin of the successor", async () => {
+  const pinned = ARCHIVED.replace("@v2", `@${"4".repeat(40)} # v2.1.0`);
+  const { plan } = await compare(SUCCESSOR, pinned);
+  assert.match(plan.patches[0]?.diff ?? "", /\+ .*create-github-app-token@[0-9a-f]{40} # v\d+\.\d+\.\d+\n/);
+});
+
+for (const [name, next, workflow, reason] of [
+  ["an input the successor lacks", "inputs:\n  app-id: {}\n", ARCHIVED, /it has no input "app_id", "private_key"/],
+  [
+    "an input the successor requires",
+    SUCCESSOR.replace("private_key: {}", "private_key: {}\n  owner:\n    required: true"),
+    ARCHIVED,
+    /requires input "owner"/,
+  ],
+  ["an output the successor lacks", SUCCESSOR.replace("token: {}", "other: {}"), ARCHIVED, /reads an output/],
+  ["no inputs at all", SUCCESSOR, ARCHIVED.replace(/ {8}with:\n.*\n.*\n/, ""), /passes no inputs/],
+  ["an unreadable successor", undefined, ARCHIVED, /were not compared/],
+] as const) {
+  test(`an archived action stays for ${name}`, async () => {
+    const { plan } = await compare(next, workflow);
+    assert.deepEqual(plan.patches, []);
+    assert.match(plan.refusals.map((refusal) => refusal.reason).join("\n"), reason);
+  });
+}
+
+test("an archived action is reported on a branch and not rewritten without the input check", async () => {
+  const { result, offline } = await compare(SUCCESSOR, ARCHIVED.replace("@v2", "@main"));
+  assert.equal(result.findings[0]?.ruleId, "github-actions.archived.tibdex.github-app-token");
+  assert.deepEqual(offline.patches, []);
+  assert.match(offline.refusals[0]?.reason ?? "", /offing fix --check-inputs|A newer action release/);
 });
