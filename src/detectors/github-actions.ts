@@ -1,8 +1,8 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { workflowCommandFindings, workflowCommandPrefix } from "./github-actions-workflow-commands.js";
-import { relativePosix } from "../paths.js";
+import { followLocalReferences, withLocalPaths } from "./github-actions-local.js";
 import type { DeprecationRule } from "../domain.js";
 import { loadDataFile } from "../ebb-data.js";
 import { parsePurl } from "@velella/ebb/purl";
@@ -341,9 +341,9 @@ export class GitHubActionsDetector implements Detector {
     const unclassified: DetectorUnclassifiedReference[] = [];
     const imageRules = workflowFiles.length > 0 ? await loadImageRules() : undefined;
 
-    for (const workflowFile of workflowFiles) {
-      const contents = await readFile(workflowFile, "utf8");
-      const path = relativePosix(context.root, workflowFile);
+    const local = await followLocalReferences(context.root, workflowFiles);
+
+    for (const { path, contents } of local.files) {
       if (/setup-dotnet/i.test(contents)) {
         dotnetRules ??= await loadRuntimeRules("registry/dotnet.json", "pkg:generic/dotnet", "dotnet.runtime.");
         judgeSetupRuntime(SETUP_DOTNET, contents, path, dotnetRules, findings, unclassified);
@@ -366,7 +366,10 @@ export class GitHubActionsDetector implements Detector {
       judgeActionReferences(contents, path, rulesByAction, shaRegistry, findings, unclassified);
     }
 
-    return { findings, unclassified };
+    return {
+      findings: withLocalPaths(findings, local.chains),
+      unclassified: [...unclassified, ...local.unclassified],
+    };
   }
 
   async scan(context: DetectorContext): Promise<readonly DetectorFinding[]> {

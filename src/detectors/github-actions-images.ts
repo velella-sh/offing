@@ -6,7 +6,7 @@ import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
 import { imageLifecycle, lifecycleMatches, rulesFor } from "./container/image-lifecycle.js";
 import type { ImageRules } from "./container/image-lifecycle.js";
 import { parseImageReference } from "./container/parse-image.js";
-import { expandMatrix, matrixNote, resolveInput } from "./github-actions-matrix.js";
+import { expandMatrix, jobEntries, matrixNote, resolveInput } from "./github-actions-matrix.js";
 import type { ResolvedInput } from "./github-actions-matrix.js";
 
 const DOCKER_USES = "docker://";
@@ -44,9 +44,7 @@ function declaredImages(contents: string): ResolvedInput[] {
     prettyErrors: false,
   });
   if (document.errors.length > 0 || !isMap(document.contents)) return [];
-  const jobs = document.contents.get("jobs", true);
-  if (!isMap(jobs)) return [];
-  return jobs.items.flatMap(({ value: job }) => {
+  return jobEntries(document.contents).flatMap(({ value: job }) => {
     if (!isMap(job)) return [];
     // GitHub does not offer the `env` context to `container` or `services`.
     const scope = {

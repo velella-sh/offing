@@ -1,0 +1,1 @@
+- Follow local reusable workflows and local composite actions (`./` and `$/`) in scans, judge the steps inside them, and show the chain from the calling workflow to each finding. (#1839, #1840)

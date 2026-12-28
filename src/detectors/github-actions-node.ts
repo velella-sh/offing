@@ -8,7 +8,7 @@ import type { Document, Scalar, YAMLMap, YAMLSeq } from "yaml";
  * line of the version itself, so a list points at the row that holds the version.
  */
 
-import { expandMatrix, resolveInput, runtimeInputText } from "./github-actions-matrix.js";
+import { expandMatrix, jobEntries, resolveInput, runtimeInputText } from "./github-actions-matrix.js";
 import type { InputScope } from "./github-actions-matrix.js";
 
 export interface SetupNodeVersion {
@@ -101,9 +101,7 @@ export function setupRuntimeInputs(
   });
   const inputs: WorkflowInput[] = [];
   if (document.errors.length > 0 || !isMap(document.contents)) return { lines, inputs, anchored: false };
-  const jobs = document.contents.get("jobs", true);
-  if (!isMap(jobs)) return { lines, inputs, anchored: false };
-  for (const job of jobs.items) {
+  for (const job of jobEntries(document.contents)) {
     if (!isMap(job.value)) continue;
     const steps = job.value.get("steps", true);
     if (!isSeq(steps)) continue;

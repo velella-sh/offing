@@ -1,7 +1,7 @@
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 import type { Scalar, YAMLMap } from "yaml";
 
-import { expandMatrix, resolveInput } from "./github-actions-matrix.js";
+import { expandMatrix, jobEntries, resolveInput } from "./github-actions-matrix.js";
 import type { InputScope } from "./github-actions-matrix.js";
 
 /**
@@ -80,10 +80,8 @@ export function setupDotnetVersions(contents: string): SetupDotnetVersion[] {
     prettyErrors: false,
   });
   if (document.errors.length > 0 || !isMap(document.contents)) return [];
-  const jobs = document.contents.get("jobs", true);
-  if (!isMap(jobs)) return [];
   const scope = { document, lines, env: [document.contents.get("env", true)] };
-  return jobs.items.flatMap(({ key, value }) => {
+  return jobEntries(document.contents).flatMap(({ key, value }) => {
     if (!isMap(value)) return [];
     const job = isScalar(key) ? String(key.value) : undefined;
     return jobVersions(value, scope).map((entry) => (job === undefined ? entry : { ...entry, job }));
