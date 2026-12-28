@@ -1,0 +1,1 @@
+- Judge literal GitLab CI and CircleCI `docker.image` images, including `cimg` Node.js, Python, Ruby, and PHP images, by the lifecycle of the software inside them.

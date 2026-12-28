@@ -31,6 +31,16 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 18b34df89768d6ee3705c50c1bbf7e548798300a, .github/workflows/hbase.yaml:40 reads `- uses: actions/cache@v1`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "Reviewed at this commit: line 24 of .gitlab-ci.yml sets the global image to ubuntu:18.04, a release the reviewed rule container.ubuntu.eol-20.04-and-older covers (https://ubuntu.com/about/release-cycle). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

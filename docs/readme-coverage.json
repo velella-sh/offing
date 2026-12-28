@@ -47,7 +47,7 @@
       ],
       "name": "CI runner images",
       "reads": "`.gitlab-ci.yml` `image` and `services`, `.circleci/config.yml` `docker.image`, `machine.image`, and orbs, and `azure-pipelines.yml` `pool.vmImage`",
-      "reports": "Azure hosted-image labels a reviewed rule covers, at the exact line. GitLab images and CircleCI orbs, variables, and floating aliases are unclassified. A literal CircleCI image is not judged. See [CI runner images](COMPATIBILITY.md#ci-runner-images-detector)"
+      "reports": "Azure hosted-image labels a reviewed rule covers, and end-of-life software inside GitLab CI and CircleCI images, at the exact line. CircleCI orbs, variables, floating aliases, and images no rule covers are unclassified. See [CI runner images](COMPATIBILITY.md#ci-runner-images-detector)"
     },
     {
       "ecosystems": [

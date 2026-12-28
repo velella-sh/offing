@@ -7,19 +7,26 @@ import { MAXIMUM_INPUT_BYTES, parseGitlabCi } from "../src/detectors/ci-images/p
 
 type Expected = ReturnType<typeof parseGitlabCi>;
 const read = (path: string): string => readFileSync(join("tests", "fixtures", "ci-images", path), "utf8");
-const unclassified = (entries: Array<[string, number, "dynamic" | "floating" | "gitlab-not-judged"]>): Expected => ({
-  declarations: [],
-  unclassified: entries.map(([value, line, reason]) => ({ value, line, reason })),
+const result = (
+  declarations: Array<[string, number]>,
+  unclassified: Array<[string, number, "dynamic" | "floating"]> = [],
+): Expected => ({
+  declarations: declarations.map(([value, line]) => ({ value, line })),
+  unclassified: unclassified.map(([value, line, reason]) => ({
+    value,
+    line,
+    reason,
+  })),
 });
 
-test("positive GitLab declarations are literal but unclassified", () => {
+test("positive GitLab literal images are declarations", () => {
   assert.deepEqual(
     parseGitlabCi(read("positive/.gitlab-ci.yml")),
-    unclassified([
-      ["node:16.20.2", 1, "gitlab-not-judged"],
-      ["postgres:12.17", 4, "gitlab-not-judged"],
-      ["redis:6.2.14", 5, "gitlab-not-judged"],
-      ["python:3.9.18", 8, "gitlab-not-judged"],
+    result([
+      ["node:16.20.2", 1],
+      ["postgres:12.17", 4],
+      ["redis:6.2.14", 5],
+      ["python:3.9.18", 8],
     ]),
   );
 });
@@ -27,27 +34,36 @@ test("positive GitLab declarations are literal but unclassified", () => {
 test("negative GitLab values classify dynamic and floating forms, ignoring lookalikes", () => {
   assert.deepEqual(
     parseGitlabCi(read("negative/.gitlab-ci.yml")),
-    unclassified([
-      ["$IMAGE", 2, "dynamic"],
-      ["${IMAGE}", 4, "dynamic"],
-      ["latest", 5, "floating"],
-    ]),
+    result(
+      [],
+      [
+        ["$IMAGE", 2, "dynamic"],
+        ["${IMAGE}", 4, "dynamic"],
+        ["latest", 5, "floating"],
+      ],
+    ),
   );
 });
 
 test("zero GitLab values are floating and unclassified", () => {
   assert.deepEqual(
     parseGitlabCi(read("zero/.gitlab-ci.yml")),
-    unclassified([
-      ["node:latest", 1, "floating"],
-      ["postgres:latest", 3, "floating"],
-      ["alpine:latest", 5, "floating"],
-    ]),
+    result(
+      [],
+      [
+        ["node:latest", 1, "floating"],
+        ["postgres:latest", 3, "floating"],
+        ["alpine:latest", 5, "floating"],
+      ],
+    ),
   );
 });
 
 test("malformed GitLab YAML returns no result", () => {
-  assert.deepEqual(parseGitlabCi(read("malformed/.gitlab-ci.yml")), { declarations: [], unclassified: [] });
+  assert.deepEqual(parseGitlabCi(read("malformed/.gitlab-ci.yml")), {
+    declarations: [],
+    unclassified: [],
+  });
 });
 
 test("inline default, object image, hidden job, and local aliases", () => {
@@ -62,10 +78,10 @@ test("inline default, object image, hidden job, and local aliases", () => {
 job:
   image: *shared
 shared: &shared redis:6`),
-    unclassified([
-      ["node:16", 3, "gitlab-not-judged"],
-      ["postgres:12", 5, "gitlab-not-judged"],
-      ["alpine:3.18", 7, "gitlab-not-judged"],
+    result([
+      ["node:16", 3],
+      ["postgres:12", 5],
+      ["alpine:3.18", 7],
     ]),
   );
 });
@@ -76,20 +92,23 @@ test("junk, empty input, and aliased values never throw", () => {
   }
   assert.deepEqual(
     parseGitlabCi("image: node:16\nshared: &shared redis:6\njob:\n  image: *shared\n"),
-    unclassified([["node:16", 1, "gitlab-not-judged"]]),
+    result([["node:16", 1]]),
   );
 });
 
 test("the result is deterministic and uses 1-based value lines", () => {
   const input = "image: node:16\nservices:\n  - redis:6\n";
-  const result = parseGitlabCi(input);
-  assert.deepEqual(parseGitlabCi(input), result);
+  const parsed = parseGitlabCi(input);
+  assert.deepEqual(parseGitlabCi(input), parsed);
   assert.deepEqual(
-    result.unclassified.map(({ line }) => line),
+    parsed.declarations.map(({ line }) => line),
     [1, 3],
   );
 });
 
 test("input over 1 MiB returns an empty result", () => {
-  assert.deepEqual(parseGitlabCi("x".repeat(MAXIMUM_INPUT_BYTES + 1)), { declarations: [], unclassified: [] });
+  assert.deepEqual(parseGitlabCi("x".repeat(MAXIMUM_INPUT_BYTES + 1)), {
+    declarations: [],
+    unclassified: [],
+  });
 });

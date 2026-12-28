@@ -2,6 +2,11 @@ import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 import { loadDataFile } from "../../ebb-data.js";
+import { withForecastVersion } from "../../forecast-version.js";
+import { imageLifecycle, lifecycleMatches, loadImageRules, rulesFor } from "../container/image-lifecycle.js";
+import type { ImageRules } from "../container/image-lifecycle.js";
+import { parseImageReference } from "../container/parse-image.js";
+import type { ImageReference } from "../container/parse-image.js";
 import type { UnclassifiedReference } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
@@ -17,8 +22,8 @@ import { required } from "../../required.js";
 /**
  * CI runner image lifecycle detector (decision 0014).
  *
- * GitLab image and service references are always unclassified; CircleCI local images are parsed but not matched
- * yet because decision 0014 defines no CircleCI PURL/version mapping and the registry has no CircleCI rules.
+ * Literal GitLab and CircleCI images are judged with the container detector's image rules: the finding is about the
+ * software inside the image, not about the CI service retiring it.
  * Azure `pool.vmImage` labels are normalized to `pkg:generic/azure-pipelines/<family>-image` + an intdot version
  * and matched against the registry. Nothing is fetched and no CI tool is run.
  */
@@ -115,23 +120,74 @@ function ciFinding(rule: RegistryV2Rule, path: string, line: number, summary: st
   };
 }
 
-function analyzeCiFile(
-  name: string,
+/** CircleCI convenience images tag the runtime release they hold, so each is judged as its Docker Hub image. */
+const CONVENIENCE_IMAGE = /^(?:cimg|circleci)\/(node|python|php|ruby)$/;
+
+function runtimeImage(value: string): ImageReference | undefined {
+  const image = parseImageReference(value);
+  const runtime = image?.registry === "docker.io" ? CONVENIENCE_IMAGE.exec(image.repository)?.[1] : undefined;
+  if (!image || !runtime) return image;
+  const tag = image.tag?.replace(/(?:-(?:node|browsers))+$/, "");
+  return {
+    ...image,
+    repository: `library/${runtime}`,
+    ...(tag === undefined ? {} : { tag }),
+  };
+}
+
+/**
+ * Judge literal images with the container image rules. An image no rule covers stays unclassified, never healthy.
+ * `machine.image` labels name no Docker Hub repository, so they end up unclassified too.
+ */
+function judgeImages(
+  service: "GitLab CI" | "CircleCI",
+  component: string,
+  path: string,
+  parsed: {
+    declarations: readonly { value: string; line: number }[];
+    unclassified: readonly { value: string; reason: string; line: number }[];
+  },
+  imageRules: ImageRules,
+): DetectorAnalysis {
+  const findings = new Map<string, DetectorFinding>();
+  const unclassified = [...parsed.unclassified];
+  for (const { value, line } of parsed.declarations) {
+    const image = runtimeImage(value);
+    if (!image || !rulesFor(image, imageRules)) {
+      unclassified.push({
+        value,
+        line,
+        reason: "no lifecycle rule covers this image",
+      });
+      continue;
+    }
+    const lifecycle = imageLifecycle(image, imageRules);
+    if (lifecycle.reason) unclassified.push({ value, line, reason: lifecycle.reason });
+    for (const { rule, version } of lifecycleMatches(lifecycle)) {
+      const summary = `${path} uses ${value}. This is about the software inside the image, not a ${service} retirement. ${rule.summary}`;
+      const finding = withForecastVersion(ciFinding(rule, path, line, summary), version);
+      findings.set(finding.id, finding);
+    }
+  }
+  unclassified.sort((left, right) => left.line - right.line);
+  return {
+    findings: [...findings.values()],
+    unclassified: unclassifiedFrom(component, path, unclassified),
+  };
+}
+
+async function analyzeCiFile(
+  name: CiImageFileKind,
   path: string,
   contents: string,
   rulesByPurl: ReadonlyMap<string, RegistryV2Rule[]>,
-): DetectorAnalysis {
+  imageRules: () => Promise<ImageRules>,
+): Promise<DetectorAnalysis> {
   if (name === "gitlab") {
-    return {
-      findings: [],
-      unclassified: unclassifiedFrom("gitlab-ci-image", path, parseGitlabCi(contents).unclassified),
-    };
+    return judgeImages("GitLab CI", "gitlab-ci-image", path, parseGitlabCi(contents), await imageRules());
   }
   if (name === "circleci") {
-    return {
-      findings: [],
-      unclassified: unclassifiedFrom("circleci-image", path, parseCircleci(contents).unclassified),
-    };
+    return judgeImages("CircleCI", "circleci-image", path, parseCircleci(contents), await imageRules());
   }
   const azure = parseAzurePipelines(contents);
   const findings: DetectorFinding[] = [];
@@ -146,12 +202,16 @@ function analyzeCiFile(
       }
     }
   }
-  return { findings, unclassified: unclassifiedFrom("azure-pipelines-image", path, azure.unclassified) };
+  return {
+    findings,
+    unclassified: unclassifiedFrom("azure-pipelines-image", path, azure.unclassified),
+  };
 }
 
 export class CiImagesDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
   readonly id = "ci-images";
+  readonly version = "2";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
     fileNames: [".gitlab-ci.yml", "azure-pipelines.yml"],
@@ -179,6 +239,8 @@ export class CiImagesDetector implements Detector {
       else rulesByPurl.set(rule.purl, [rule]);
     }
 
+    let loaded: Promise<ImageRules> | undefined;
+    const imageRules = (): Promise<ImageRules> => (loaded ??= loadImageRules());
     const findings: DetectorFinding[] = [];
     const unclassified: Omit<UnclassifiedReference, "detector">[] = [];
     for (const file of files) {
@@ -188,7 +250,8 @@ export class CiImagesDetector implements Detector {
       } catch {
         continue;
       }
-      const result = analyzeCiFile(file.name, relativePosix(context.root, file.path), contents, rulesByPurl);
+      const path = relativePosix(context.root, file.path);
+      const result = await analyzeCiFile(file.name, path, contents, rulesByPurl, imageRules);
       findings.push(...result.findings);
       unclassified.push(...result.unclassified);
     }

@@ -5,7 +5,7 @@ import { LineCounter, isMap, isNode, isScalar, isSeq, parseDocument } from "yaml
 import type { YAMLMap } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { parseCargoToml } from "../detectors/rust/parse-cargo-toml.js";
@@ -377,7 +377,7 @@ const PINS_BY_KIND: Record<RepositoryFileKind, KindReader> = {
   "tool-versions": toolVersionsPins,
   dockerfile: dockerfilePins,
   workflow: workflowPins,
-  gitlab: (path, contents) => imagePins(path, "GitLab CI image", parseGitlabCi(contents).unclassified),
+  gitlab: (path, contents) => imagePins(path, "GitLab CI image", gitlabReferences(contents)),
   circleci: circleciPins,
   azure: (path, contents) => imagePins(path, "Azure Pipelines container", azureContainerImages(contents)),
 };
