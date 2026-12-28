@@ -261,7 +261,10 @@ export async function readStudy(path = rawFile): Promise<Study> {
 
 function isStudy(value: unknown): value is Study {
   return (
-    typeof value === "object" && value !== null && "schemaVersion" in value && value.schemaVersion === "offing.ci-study.v1"
+    typeof value === "object" &&
+    value !== null &&
+    "schemaVersion" in value &&
+    value.schemaVersion === "offing.ci-study.v1"
   );
 }
 
