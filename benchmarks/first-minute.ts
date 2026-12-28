@@ -7,7 +7,10 @@ import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { npmCli } from "../tools/npm-cli.js";
 
-const BUDGET_MS = 10_000;
+// Windows runners vary about 4x in install speed: the same tarball took 3.6 s to 15.4 s cold in release runs.
+export function firstMinuteBudgetMs(platform: string): number {
+  return platform === "win32" ? 20_000 : 10_000;
+}
 const FORECAST = /^Weather: [^\r\n]+\r?\nForecast: \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}(?:\r?\n|$)/;
 const FETCH = /^npm http fetch GET 200 \S+\.tgz (\d+)ms \(cache miss\)/;
 const REIFY = /^npm timing reify Completed in (\d+)ms/;
@@ -32,14 +35,14 @@ export function observeNpmTiming(line: string, arrivedAt: number): { download?: 
   return reify ? { reifyMs: Number(reify[1]) } : {};
 }
 
-export function underFirstMinuteBudget(timing: ColdTiming): boolean {
+export function underFirstMinuteBudget(timing: ColdTiming, platform: string = process.platform): boolean {
   return (
     timing.exitCode === 0 &&
     timing.error === undefined &&
     timing.npmReifyMs !== null &&
     timing.downloadSpanMs !== null &&
     timing.firstOutputMs !== null &&
-    timing.firstOutputMs < BUDGET_MS
+    timing.firstOutputMs < firstMinuteBudgetMs(platform)
   );
 }
 
@@ -127,7 +130,7 @@ function summary(rows: ColdTiming[], spec: string): string {
     "",
     `Package: \`${spec}\``,
     "",
-    "| Repository | Tarball download span (s) | npm reify incl. downloads (s) | After reify (s) | First forecast (s) | Below 10 s |",
+    "| Repository | Tarball download span (s) | npm reify incl. downloads (s) | After reify (s) | First forecast (s) | Below ${firstMinuteBudgetMs(process.platform) / 1000} s |",
     "|---|---:|---:|---:|---:|---|",
     ...rows.map(
       (row) =>
@@ -165,7 +168,7 @@ async function main(): Promise<void> {
         platform: process.platform,
         arch: process.arch,
         node: process.version,
-        budgetMs: BUDGET_MS,
+        budgetMs: firstMinuteBudgetMs(process.platform),
         timings: rows,
       },
       null,
@@ -174,7 +177,7 @@ async function main(): Promise<void> {
   );
   console.log(markdown);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);
-  if (!rows.every(underFirstMinuteBudget)) process.exitCode = 1;
+  if (!rows.every((row) => underFirstMinuteBudget(row))) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
