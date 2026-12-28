@@ -292,7 +292,7 @@ function judgeActionReferences(
 
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "6";
+  readonly version = "7";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

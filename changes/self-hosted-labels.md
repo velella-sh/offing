@@ -1,0 +1,1 @@
+- Add the `selfHostedLabels` key to `.offing.json`: a `runs-on` job that asks for one of these labels, or for `self-hosted`, gets no GitHub runner finding and no unclassified entry. (#1845)
