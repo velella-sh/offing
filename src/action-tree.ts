@@ -11,12 +11,12 @@ import {
   actionRuleIndex,
   findWorkflowFiles,
   loadShaRegistry,
-  matchingActionRule,
+  judgeReference,
   outdatedActionFinding,
   parseActionReferences,
   type ActionReference,
 } from "./detectors/github-actions.js";
-import { resolveReference, SHA_PATTERN } from "./detectors/github-actions-reference.js";
+import { SHA_PATTERN } from "./detectors/github-actions-reference.js";
 import { actionRuntimeFinding } from "./detectors/github-actions-runtime.js";
 import { loadDataFile } from "./ebb-data.js";
 import { apiGet, type ActionSource } from "./fix/action-inputs.js";
@@ -96,7 +96,10 @@ function metadataReader(source: ActionTreeSource): Reader {
     const key = [repository, ...folder, sha].join("/");
     if (!files.has(key) && files.size >= MAX_ACTIONS)
       throw new NotFollowed(`the limit of ${MAX_ACTIONS} actions was reached`);
-    return { key, text: await once(files, key, () => download(source, repository, folder, sha)) };
+    return {
+      key,
+      text: await once(files, key, () => download(source, repository, folder, sha)),
+    };
   };
 }
 
@@ -127,11 +130,14 @@ interface Step {
 function outdatedNested({ reference, chain, path, line }: Step, rules: Rules): DetectorFinding | undefined {
   const own = chain.length > 1 ? rules.actions.get(reference.action) : undefined;
   if (!own) return undefined;
-  const resolved = resolveReference(reference.ref, reference.comment, rules.shas.get(reference.action));
-  const matched = resolved && matchingActionRule(own, resolved.version);
-  if (!resolved || !matched) return undefined;
-  const finding = outdatedActionFinding({ ...reference, line }, matched, resolved, path);
-  return { ...finding, id: `${finding.id}:${chain.join(" > ")}`, dependencyPath: chain };
+  const judged = judgeReference(own, reference, rules.shas.get(reference.action));
+  if (!judged) return undefined;
+  const finding = outdatedActionFinding({ ...reference, line }, judged.rule, judged.resolved, path);
+  return {
+    ...finding,
+    id: `${finding.id}:${chain.join(" > ")}`,
+    dependencyPath: chain,
+  };
 }
 
 function retiredRuntime(
@@ -227,7 +233,12 @@ async function actionTree(context: DetectorContext, source: ActionTreeSource, di
   for (const workflow of workflows) {
     const path = relativePosix(context.root, workflow);
     for (const reference of parseActionReferences(await readFile(workflow, "utf8"))) {
-      const step = { reference, chain: [`${reference.action}@${reference.ref}`], path, line: reference.line };
+      const step = {
+        reference,
+        chain: [`${reference.action}@${reference.ref}`],
+        path,
+        line: reference.line,
+      };
       await walk(step, judged.has(`${path}:${reference.line}`), read, rules, tree);
     }
   }
@@ -241,7 +252,10 @@ export function actionTreeDetector(base: Detector, source: ActionTreeSource): De
     id: base.id,
     scan: async (context) => base.scan(context),
     async analyze(context) {
-      const own = (await base.analyze?.(context)) ?? { findings: await base.scan(context), unclassified: [] };
+      const own = (await base.analyze?.(context)) ?? {
+        findings: await base.scan(context),
+        unclassified: [],
+      };
       const tree = await actionTree(context, source, own.findings);
       return {
         findings: [...own.findings, ...tree.findings],
