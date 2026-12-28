@@ -170,6 +170,21 @@ function actionEdit(finding: Finding): ActionEdit | undefined {
     : { action: action.toLowerCase(), major: Number(major) };
 }
 
+/** The action and both refs a finding's edit would move `line` between, or undefined when it leaves the line. */
+export function actionBump(
+  finding: Finding,
+  line: string,
+  shas: ReadonlyMap<string, Pins>,
+): { action: string; from: string; to: string } | undefined {
+  const edit = isSetupRuntimeFinding(finding) || !isActionRule(finding.ruleId) ? undefined : actionEdit(finding);
+  const rewrite = edit && rewriteLine(line, edit, shas.get(edit.action));
+  if (typeof rewrite !== "object") return undefined;
+  const before = USES_LINE.exec(line)?.[2] ?? "";
+  const after = USES_LINE.exec(rewrite.line)?.[2] ?? "";
+  const separator = before.lastIndexOf("@");
+  return { action: before.slice(0, separator), from: before.slice(separator + 1), to: after.slice(separator + 1) };
+}
+
 /** The rewritten line, the reason it stays unchanged, or undefined when there is nothing left to raise. */
 function rewriteLine(line: string | undefined, edit: ActionEdit, pins: Pins): Rewrite | string | undefined {
   if (line === undefined) return "The finding names no line to rewrite.";

@@ -42,6 +42,7 @@ Usage:
   offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
   offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
   offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
+  offing fix [path] --check-inputs         # compare action.yml of both action versions; holds a bump that drops a used input; uses the network
   offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version
   offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request

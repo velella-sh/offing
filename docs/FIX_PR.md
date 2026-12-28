@@ -9,6 +9,7 @@ Copy [the workflow template](https://github.com/velella-sh/offing/blob/main/temp
 The job needs `contents: write` for the fix branch and `pull-requests: write` for its pull request. The repository must allow GitHub Actions to create pull requests. The template checks out full history so Offing can inspect every branch-only commit. With a shallow checkout, Offing fetches the missing history before inspecting an existing fix branch.
 
 - `fix-pr: "true"` opens or refreshes one pull request from `offing/fixes`. A run without applicable patches closes the bot's open PR.
+- Before raising an action's major version, the run compares `action.yml` of both versions. A step that passes an input the new version removed keeps its version and is listed under refusals; a changed input is listed under warnings.
 - `fix-pr-labels` accepts a comma-separated list of existing labels. Successful creation and update add them alongside existing labels.
 - `fix-pr-url` and `fix-pr-number` identify the pull request opened, refreshed or closed by the current run.
 
