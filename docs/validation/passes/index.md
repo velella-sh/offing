@@ -13,3 +13,4 @@ One page per pass that grew a corpus bucket: how its repositories were chosen, h
 - [Ebb 0.2.2 corpus review](ebb-0.2.2-corpus.md)
 - [Ebb 0.2.10 corpus review](ebb-0.2.10-corpus.md)
 - [Exposure ranking candidate pass](exposure-candidate.md)
+- [Versions and images in run scripts](run-steps.md)

@@ -177,14 +177,6 @@ async function attempt(
     "main",
     "-f",
     `wave=${row.wave}`,
-    "-f",
-    `wall-time-ms=${caps.wallTimeMs}`,
-    "-f",
-    `turns=${caps.turns}`,
-    "-f",
-    `tokens=${caps.tokens}`,
-    "-f",
-    `cost-cents=${caps.costCents}`,
   ]);
   const id = await findRun(exec, row, evaluation.workflow, since, runtime);
   await exec("gh", ["run", "watch", id, "--repo", row.target, "--exit-status"]).catch(() => "");

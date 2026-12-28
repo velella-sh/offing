@@ -45,7 +45,6 @@ const input = {
   ],
   receipt,
   verification,
-  attribution: true,
   artifactUrl: "https://github.com/o/r/actions/runs/123#artifacts",
 };
 
@@ -80,10 +79,8 @@ test("long refusal lists collapse and large UTF-8 receipts link the canonical ar
   assert.match(collapsed, /Showing 40 of 50/);
   const large = renderFixPullRequestBody({
     ...input,
-    attribution: false,
     fixed: [{ ...finding, title: "🧪".repeat(20_000) }],
   });
   assert.ok(Buffer.byteLength(large, "utf8") < 64_000);
   assert.match(large, new RegExp(`Artifact: \`${VERIFY_RESULT_ARTIFACT}\``));
-  assert.doesNotMatch(large, /Scanned by/);
 });

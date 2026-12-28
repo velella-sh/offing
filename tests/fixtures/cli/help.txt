@@ -2,6 +2,7 @@ Offing — local-first deprecation intelligence
 
 Usage:
   offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan <owner>/<repo>   # scan a public GitHub repository without a token
   offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # scan an in-memory demo project that always has findings
   offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
   offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias
@@ -30,6 +31,7 @@ Usage:
   offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]   # what a change resolved, left, or introduced; never runs a command
   offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts
   offing scan [path] --package <name>   # monorepo: report one workspace package
+  offing scan [path] --action-tree   # also judge the actions that actions use; reads action.yml from GitHub
   offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned
   offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM
   offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead
@@ -41,6 +43,7 @@ Usage:
   offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
   offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
   offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
+  offing fix [path] --check-inputs         # compare action.yml of both action versions; holds a bump that drops a used input; uses the network
   offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version
   offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request
@@ -130,6 +133,7 @@ Usage:
     Repeat --candidate 1 to 3 times. --within-days defaults to 30.
   offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
   offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
+  offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
   offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify

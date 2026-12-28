@@ -21,6 +21,15 @@
         "kind": "maintainer-review",
         "note": "Read src/IfSharpNetCore/IfSharpNetCore.fsproj:5 at this commit: `<TargetFramework>netcoreapp3.1</TargetFramework>` targets .NET 3.1, which Microsoft no longer supports."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:7 at this commit: `dist: xenial` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

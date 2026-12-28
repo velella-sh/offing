@@ -9,6 +9,30 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+<a id="v0.1.7"></a>
+
+## 0.1.7 - 2026-12-28 {#v0.1.7}
+
+- **Breaking:** The Action has 19 inputs instead of 55. Settings moved to the `action` key of `.offing.json`; `kube-version`, `auto-merge` and `policy` use the existing `kubeVersion`, `autoMerge` and `policy`/`extends` keys; `image-pull`, `sarif`, `upload-report`, `report-name`, `why-red-log`, `attribution` and the four `autopilot-*` caps are removed. (#1873)
+- Let a workflow run the Action more than once with `upload-badge` on: the later badge replaces the earlier artifact instead of failing the step.
+- Shrink the archive a `uses: velella-sh/offing` step downloads by leaving out benchmarks, docs, tests and validation data.
+- Warn about removed or changed action inputs: `offing fix --check-inputs`, `fix --pr` and `fix-pr` compare `action.yml` of both versions and keep a step on its version when an input it uses is gone. (#1867)
+- Add `offing scan --action-tree`: judge the actions that actions use, and their Node.js runtimes, and show which workflow action brings each one in; it reads `action.yml` from the GitHub API, so it is off by default. (#1904)
+- Archived actions are reported with the successor Ebb names, on any ref including branches. `offing fix --check-inputs` and the fix pull request replace one with that successor when every input and output the step uses exists in it, and otherwise say why not. A replacement is never merged automatically.
+- Judge literal GitLab CI and CircleCI `docker.image` images, including `cimg` Node.js, Python, Ruby, and PHP images, by the lifecycle of the software inside them.
+- `offing scan` now judges images in Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions ([#1834](https://github.com/velella-sh/offing/issues/1834)).
+- `offing scan` lists every GitHub Actions job as broken, dated, or undated with its earliest cause and source, and draws them on a timeline in text and HTML output; JSON gains an optional `jobs` array ([decision 0130](decisions/0130-scan-ci-jobs.md)).
+- Follow local reusable workflows and local composite actions (`./` and `$/`) in scans, judge the steps inside them, and show the chain from the calling workflow to each finding. (#1839, #1840)
+- Expand `strategy.matrix` (`include`, `exclude`) and constant `env` variables in GitHub Actions workflows, name the matrix combination in each finding, and report what cannot be resolved as unclassified. (#1824, #1825)
+- Report end-of-life versions that workflow `run` scripts install or run (`nvm`, `fnm`, `volta`, `pyenv`, `rbenv`, `rvm`, NodeSource, `docker run`) and `uses: docker://` images. (#1826)
+- Let `offing fix --actions` rewrite `runs-on` labels, including matrix, `include` and `exclude` values, when the Ebb runner rule names a replacement, and judge runner labels that come from a matrix. (#1861)
+- Report GitHub-hosted runner labels in `runs-on` that GitHub has removed or will remove, in string, list, and group form. (#1820)
+- Let `offing fix --actions` upgrade SHA-pinned actions: the SHA and its version comment change together, using a recorded release SHA with a link to check it. (#1865, #1866)
+- `offing scan owner/repo` scans a public GitHub repository without an install step or a token; it needs `git`, fetches only the files the detectors read, and leaves nothing behind ([decision 0131](decisions/0131-scan-remote-repository.md)).
+- Add the `selfHostedLabels` key to `.offing.json`: a `runs-on` job that asks for one of these labels, or for `self-hosted`, gets no GitHub runner finding and no unclassified entry. (#1845)
+- Say whether a failed CI run shows an end of life with `offing scan --why-red <log>`; anything without a removal message is "unknown". (#1858)
+- The Action keeps the suggested baseline in the job summary when a read-only token or a blocked network stops the pull request comment, says when it skips the commit status of a fork, and CI now runs it with a read-only token and no outbound network. (#1877, #1878)
+
 <a id="v0.1.6"></a>
 
 ## 0.1.6 - 2026-12-28 {#v0.1.6}

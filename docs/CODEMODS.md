@@ -353,6 +353,16 @@ Refusals explain unsafe values or syntax: `%0A`, `%0D`, `%25` (case-insensitive)
 
 See the [before and after example](../examples/codemods/workflow-commands/). The rules cite GitHub's [set-output/save-state deprecation](https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/) and [set-env/add-path removal](https://github.blog/changelog/2020-11-09-github-actions-removing-set-env-and-add-path-commands-on-november-16/).
 
+## GitHub Actions SHA pins
+
+The `github-actions-uses` fixer upgrades a SHA-pinned reference to the newest release of the major the rule names, taken from the bundled SHA map, and rewrites the version comment on the same line (adding one if it is missing). The patch warning links the release tag for review. It refuses when the map records no SHA for the current pin or for that major, or when the comment disagrees with the map. See [SHA-pinned actions](GITHUB_ACTION.md#sha-pinned-actions).
+
+## GitHub Actions runner labels
+
+The `github-actions-uses` fixer also rewrites a `runs-on` label to the label its `github-actions.runner.*` rule names, in string, list and group form. When `runs-on` is `${{ matrix.KEY }}`, it rewrites that key's values together with `include` and `exclude`, and drops a value the list already holds. Quotes, comments and layout are kept.
+
+A rule that names no replacement label changes nothing and is reported as a refusal. Offing also refuses YAML aliases, a rewrite that would repeat a matrix combination, a job that names the old label elsewhere (such as in an `if:`), and a label built from part of an expression.
+
 ## javax-jakarta
 
 Spring Boot 3 is built on Jakarta EE 9 and later, which [renamed `javax` packages to `jakarta`](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee). The `javax-jakarta` fixer runs only when the repository's `pom.xml` or Gradle scripts declare Spring Boot 3 or later and none declares Spring Boot 2, where the same edit would break the build. Raise the Spring Boot version first, then run `offing fix`. The package list follows [OpenRewrite's recipe](https://docs.openrewrite.org/recipes/java/migrate/jakarta/javaxmigrationtojakarta).

@@ -23,31 +23,30 @@ Use a project whose approved tests can run in the pinned offline Docker environm
 The template gives only the migration job `contents: write`, `issues: write` and `pull-requests: write`. The repository must also
 allow GitHub Actions to open pull requests. Use the job's GitHub Actions token so future runs can recognize its
 pull requests. Install the pinned Claude CLI shown in the template. Set the GitHub
-secret named in `agent-key-secret` and map that one secret into the Action step as
+secret named in the `agent-key-secret` setting (or the `OFFING_ACTION_AUTOPILOT_SECRET_NAME` environment variable, as the template does) and map that one secret into the Action step as
 `OFFING_ACTION_AUTOPILOT_KEY`. Dispatch the workflow on the default branch. Enable the commented weekly schedule
 after the repository owner approves it and the provider spend limit.
 
-To exercise the path with zero provider cost, use `agent: replay` and point `autopilot-recording` at a committed
+To exercise the path with zero provider cost, set the `agent` setting to `replay` and point `autopilot-recording` at a committed
 `offing.agent-replay.v1` JSON recording. Replay uses the pinned container and requires no provider key.
 Both drivers use the same [Autopilot guardrails](AUTOPILOT_SAFETY.md).
 
 ## Bound a run
 
 Set the run and turn limits in `autopilot.budget.run` and `autopilot.budget.turn` in the committed
-`.offing.json`. Both accept `wallTimeMs`, `turns`, `tokens`, and `costCents`. The template sets
-`autopilot-wall-time-ms` to 300,000 milliseconds and `autopilot-cost-cents` to 100 US cents.
-The workflow inputs can lower the whole-run limits. The Job Summary lists the effective limits
+`.offing.json`. Both accept `wallTimeMs`, `turns`, `tokens`, and `costCents`. A run defaults to
+300,000 milliseconds and 100 US cents. The Job Summary lists the effective limits
 and recorded usage. Approve a provider-side spending limit before a real Claude run.
 
 Before enabling a schedule, manually dispatch on the default branch and review the Job Summary,
-the verification verdict and the proof artifact. Leave `autopilot-open-red` at its default
+the verification verdict and the proof artifact. Leave the `autopilot-open-red` setting at its default
 `false` so stopped migrations stay out of pull requests. The run can still provide reviewable
 proof and logs for a stopped wave with edits.
 
 ## When a wave does not turn green
 
 A run that ends without green tests, for example because a budget limit was reached, opens no pull request unless
-`autopilot-open-red` is `true`. It records the stop reason, test status, budget used and run limit in one issue per
+the `autopilot-open-red` setting is `true`. It records the stop reason, test status, budget used and run limit in one issue per
 wave, titled `Offing Autopilot: wave <wave> did not turn green`. Later stopped runs update that issue, and a green run
 closes it. Without `issues: write` the run logs a warning instead.
 

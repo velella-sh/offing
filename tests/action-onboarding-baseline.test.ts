@@ -94,7 +94,6 @@ async function runAction(
       RUNNER_TEMP: runner,
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
-      INPUT_ATTRIBUTION: "false",
       ...inputs,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -266,4 +265,22 @@ test("a push to the onboarding branch is recognized without a comment target", a
   } finally {
     await api.close();
   }
+});
+
+test("a read-only token or blocked network puts the proposed baseline in the job summary", async () => {
+  const root = await fixtureRepository();
+  const run = await runAction(root, {
+    GITHUB_HEAD_REF: "offing/onboarding",
+    GITHUB_REPOSITORY: "acme/app",
+    GITHUB_EVENT_PATH: await pullRequestEvent(root),
+    // Nothing listens on port 1, as with outbound network blocked.
+    GITHUB_API_URL: "http://127.0.0.1:1",
+    INPUT_BASELINE: ".offing-baseline.json",
+    "INPUT_GITHUB-TOKEN": "test-token",
+  });
+
+  assert.equal(run.code, 0);
+  assert.match(run.stdout, /could not post the pull request comment/);
+  assert.match(run.summary, /### Suggested file: `\.offing-baseline\.json`/);
+  assert.equal((JSON.parse(fencedJson(run.summary)!) as { findings: unknown[] }).findings.length, 1);
 });

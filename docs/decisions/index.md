@@ -149,3 +149,8 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0127](0127-engines-in-plan.md) | Show the runtime target and upgrade path in `offing plan` | Offing owns both engines; `offing.plan.v1` gains an optional `upgrades` array, built offline. |
 | [0128](0128-remove-ebb-duplicates.md) | Remove the interfaces that repeat Ebb's job | `check`, `lookup`, `recommend`, `rules lint`, `check_dependency`, and `recommend_version` are gone; `new-rule` is `new-fixtures`. |
 | [0129](0129-first-screen.md) | Put `scan`, `fix` and `guard` on the first screen | Short `--help`; `--help --all` lists everything; `countdown`, `glance`, `status-card`, `timelapse` and `wrapped` are removed. |
+| [0130](0130-scan-ci-jobs.md) | Scan output lists CI jobs with their break date | Optional `jobs` array in the scan report; text and HTML draw it as a timeline. |
+| [0131](0131-scan-remote-repository.md) | `scan owner/repo` fetches a public repository | The one scan form that uses the network: no token, no repository code, nothing left behind. |
+| [0133](0133-self-hosted-labels.md) | Declare self-hosted runner labels | `selfHostedLabels` in `.offing.json`; declared and `self-hosted` jobs get no runner finding. |
+| [0134](0134-action-tree.md) | Follow the actions that actions use, on request | `scan --action-tree` reads `action.yml` by commit SHA; scans stay offline without it. |
+| [0135](0135-action-settings.md) | Move most Action inputs to `.offing.json` | 19 inputs stay; other settings are keys of the `action` object, and ten inputs are removed. |

@@ -1,6 +1,6 @@
 {
   "name": "@velella/offing",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Find end-of-life and deprecated runtimes, packages, and GitHub Actions at exact file locations, with sources and migration context. CLI, MCP server, GitHub Action, Agent Skill.",
   "keywords": [
     "deprecation",
@@ -192,7 +192,8 @@
     "check:llms": "npm run build --silent && node dist/tools/build-llms-full.js --check",
     "accuracy": "npm run build:dashboard",
     "build:dashboard": "npm run build --silent && node dist/tools/build-dashboard-data.js --today run-date",
-    "check:dashboard": "npm run build --silent && node dist/tools/build-dashboard-data.js --today run-date --check"
+    "check:dashboard": "npm run build --silent && node dist/tools/build-dashboard-data.js --today run-date --check",
+    "ci-study": "npm run build --silent && node dist/tools/ci-study/study.js"
   },
   "engines": {
     "node": ">=22"
@@ -230,7 +231,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
-    "@velella/ebb": "^0.3.2",
+    "@velella/ebb": "^0.3.3",
     "ajv": "^8.20.0",
     "cross-spawn": "7.1.2",
     "jsonc-parser": "^3.3.1",

@@ -36,7 +36,6 @@ export interface LineRange {
 /** The count of findings left out of the annotations, and a link to the report that lists them all. */
 export interface UnannotatedFindings {
   count: number;
-  reportUrl?: string;
 }
 
 /** One applyable suggestion: the head-file lines it replaces and the lines that replace them. */

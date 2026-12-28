@@ -44,6 +44,13 @@ Matrix version: **2026-12-25 / v1**
 | GitHub Actions | macOS runner | Supported | CI runs the Action conformance check on `macos-latest` in the merge queue and on `main`. Autopilot and test-gated fixes need Docker, which hosted macOS runners do not provide. |
 | GitHub Actions | Windows runner | Supported | CI runs the Action conformance check on `windows-latest` on every pull request, using the runner's Git Bash. `image:`, Autopilot and test-gated fixes need Linux containers: use an Ubuntu runner for them. |
 | GitLab CI | Linux runner using the CLI | Experimental | Doctor detects `GITLAB_CI` and `CI_PROJECT_DIR`; a Catalog component is not published yet. |
+| Jenkins files | `Jenkinsfile` read by `ci-images` | Experimental | Literal Docker agent images and `docker.image('…')`. Groovy is never run; variables, shared libraries, Kubernetes pod templates, `tools` names and shell steps are not read. |
+| Bitbucket Pipelines files | `bitbucket-pipelines.yml` read by `ci-images` | Experimental | Literal `image` values anywhere under `definitions` and `pipelines`. Pipes and YAML aliases are not followed. |
+| Travis CI files | `.travis.yml` read by `ci-images` | Experimental | `node_js`, `python`, `rvm`, `php`, `go`, `jdk` and `dist` at the top and in `jobs.include` / `matrix.include`. `jdk` names no judged image, so it is unclassified; `env`, `services` and shell steps are not read. |
+| Buildkite files | `.buildkite/*.yml`, `*.yaml` read by `ci-images` | Experimental | Step `image` and the `image` of the Docker plugin, including group steps. Other plugins, Compose files and pipelines generated at run time are not read. |
+| Woodpecker files | `.woodpecker.yml`, `.woodpecker/*.yml`, `*.yaml` read by `ci-images` | Experimental | `image` of steps, services and clone steps. Variables are unclassified. |
+| Drone files | `.drone.yml` read by `ci-images` | Experimental | `image` of steps and services in every document. Starlark and Jsonnet configurations are not read. |
+| Cloud Build files | `cloudbuild.yaml`, `.yml`, `.json` read by `ci-images` | Experimental | Step `name` images. Substitutions are unclassified; other file names are not read. |
 | MCP | Local stdio host | Supported | No HTTP listener, account, credential, or hosted Offing service. |
 | Agent Skill | skills.sh / skills CLI monorepo discovery | Supported | `velella-sh/offing` discovers and installs `offing`. |
 | Agent Skill | Codex, Claude Code, Cursor, GitHub Copilot, or Gemini CLI | Supported | Project installation validated through the skills CLI on 2026-10-15. |
@@ -169,13 +176,13 @@ A security vulnerability, data corruption, or a contract that would make a lifec
 <!-- coverage-matrix:start -->
 | Detector ecosystem | Status | Coverage |
 | --- | --- | --- |
-| CI runner images | Supported | `pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. GitLab `image` and `services` values are unclassified. CircleCI orbs, dynamic values, and floating aliases are unclassified; other CircleCI images are not judged. See [CI runner images](#ci-runner-images-detector). |
+| CI runner images | Supported | `pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. Literal images in GitLab CI, CircleCI, Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions, are judged by the software they name. CircleCI orbs, dynamic values, floating aliases, and images no rule covers are unclassified. See [CI runner images](#ci-runner-images-detector). |
 | Container base images | Supported | `FROM` lines in Dockerfiles and Containerfiles and `services.*.image` in Compose files, for Docker Hub images with a vendor lifecycle, including the official Elixir, Deno and Bun images judged with their runtime rules. See [Container base images](detectors/container.md). |
 | .NET | Supported | `global.json`, project files, `Directory.Build.props`, `Directory.Packages.props`, and `packages.lock.json`, for .NET release lines past end of support and deprecated NuGet packages. See [.NET](detectors/dotnet.md). |
 | Go | Supported | `go` and `toolchain` directives in `go.mod` and `go.work`, and direct `require` entries, for Go release lines past end of support. See [Go](detectors/go.md). |
 | Java and Kotlin (JVM) | Supported | JDK declarations in `pom.xml`, Gradle build scripts, `.java-version`, `.sdkmanrc`, and `.tool-versions`, and direct Maven dependencies, for non-LTS JDK releases past end of support and moved artifacts. See [Java and Kotlin](detectors/java.md). |
 | Kubernetes APIs | Supported | The literal `apiVersion` and `kind` in YAML manifests, Helm chart templates, and kustomization patches, for API versions the Kubernetes project says are no longer served, and `Chart.yaml` dependencies that still point at the retired Helm stable or incubator repositories. See [Kubernetes APIs](detectors/kubernetes.md). |
-| GitHub Actions | Supported | Selected first-party Action lifecycle rules, removed and ending hosted runner labels in `runs-on`, and exact workflow locations. |
+| GitHub Actions | Supported | Selected first-party Action lifecycle rules, removed and ending hosted runner labels in `runs-on`, `docker://` and `docker run` images, literal version-manager commands in `run` scripts, and exact workflow locations. |
 | Node.js and npm | Supported | Runtime declarations, direct dependencies, lockfiles, and supported source usages. |
 | PHP | Supported | Pinned runtime declarations in `.php-version`, `.tool-versions`, `composer.json`, and `composer.lock`, for PHP release lines past end of support and abandoned Composer packages. See [PHP](#php-detector). |
 | Python | Supported | Runtime declarations, direct dependencies, common lockfiles, and supported source usages. |

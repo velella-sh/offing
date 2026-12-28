@@ -31,7 +31,7 @@ import {
   suggestionComment,
 } from "./github-action.js";
 import { readReleaseGateDays, releaseGateSummary } from "./github-action/release-gate.js";
-import { actionArtifacts, parseFleetPolicyInput, parseLifecycleGateInputs } from "./github-action/inputs.js";
+import { actionArtifacts, parseLifecycleGateInputs } from "./github-action/inputs.js";
 import type { ImageInput } from "./image-scan/input.js";
 import { prepareForecast, readForecastMonths } from "./github-action/forecast.js";
 import { compactPullRequestComment, limitPullRequestComment } from "./github-action/render.js";
@@ -43,56 +43,10 @@ import type { GitHubActionOutcome, GitHubAnnotation, SeverityGate, UnannotatedFi
 import { createBaseline, daysBetween } from "./baseline.js";
 import type { Baseline, ExpiredPolicy } from "./baseline.js";
 import { configureActiveData } from "./ebb-data.js";
+import { loadConfig } from "./config.js";
 import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
 import { detectForge, keepTokenOnForge, postForgeStatus } from "./forge.js";
-
-/** The branch the onboarding app opens its pull request from. */
-const ONBOARDING_BRANCH = "offing/onboarding";
-
-function onOnboardingBranch(env: Record<string, string | undefined>): boolean {
-  return (
-    env.GITHUB_HEAD_REF === ONBOARDING_BRANCH ||
-    env.GITHUB_REF_NAME === ONBOARDING_BRANCH ||
-    env.GITHUB_REF === `refs/heads/${ONBOARDING_BRANCH}`
-  );
-}
-
-interface OnboardingEvent {
-  pull_request?: { head?: { repo?: { full_name?: string } } };
-}
-
-/**
- * True for the onboarding pull request this repository opens itself. A fork that names its branch
- * `offing/onboarding` is an ordinary pull request and must still meet the severity gate.
- */
-async function isOnboardingRun(env: Record<string, string | undefined>): Promise<boolean> {
-  if (!onOnboardingBranch(env)) return false;
-  const eventPath = env.GITHUB_EVENT_PATH;
-  if (!eventPath) return true;
-  let event: OnboardingEvent;
-  try {
-    event = JSON.parse(await readFile(eventPath, "utf8")) as OnboardingEvent;
-  } catch {
-    return false;
-  }
-  const headRepository = event.pull_request?.head?.repo?.full_name;
-  return headRepository === undefined || headRepository === env.GITHUB_REPOSITORY;
-}
-
-/** The generated baseline as a suggested file the onboarding pull request can add. */
-function renderBaselineProposal(path: string, baseline: Baseline): string {
-  const count = baseline.findings.length;
-  return [
-    `### Suggested file: \`${path}\``,
-    "",
-    `\`${path}\` does not exist yet, so this first run on \`${ONBOARDING_BRANCH}\` recorded today's ${count} finding${count === 1 ? "" : "s"} in this baseline. Add the file to this branch; later runs suppress these findings and report only new ones. Offing never writes to your repository.`,
-    "",
-    "```json",
-    JSON.stringify(baseline, null, 2),
-    "```",
-    "",
-  ].join("\n");
-}
+import { isOnboardingRun, ONBOARDING_BRANCH, renderBaselineProposal } from "./github-action/onboarding.js";
 
 function commandValue(value: string): string {
   return value.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
@@ -110,17 +64,6 @@ function annotationCommand(annotation: GitHubAnnotation): string {
     `title=${commandProperty(annotation.title)}`,
   ].filter((value): value is string => value !== undefined);
   return `::${annotation.level} ${properties.join(",")}::${commandValue(annotation.message)}`;
-}
-
-/** The run page lists the uploaded report artifact, so it is the link the summary uses for the full report. */
-function reportUrl(): string | undefined {
-  const server = process.env.GITHUB_SERVER_URL;
-  const repository = process.env.GITHUB_REPOSITORY;
-  const runId = process.env.GITHUB_RUN_ID;
-  // Forgejo and Gitea get no report artifact, so there is nothing to link.
-  return !detectForge(process.env) && process.env["INPUT_UPLOAD-REPORT"] === "true" && server && repository && runId
-    ? `${server}/${repository}/actions/runs/${runId}`
-    : undefined;
 }
 
 interface RepositoryRef {
@@ -171,7 +114,6 @@ function scanCommentBody(
   posted?: PostedReviewFindings,
 ): string {
   const { result, gateFailed, gate, diff, packages, agent } = outcome;
-  const attribution = process.env.INPUT_ATTRIBUTION !== "false";
   const findings = posted
     ? result.findings.filter((finding) => !posted.local.has(reviewFindingKey(finding)))
     : result.findings;
@@ -186,7 +128,6 @@ function scanCommentBody(
     gateFailed,
     gate,
     result.data,
-    attribution,
     result.suppressions,
     diff,
     packages,
@@ -200,7 +141,7 @@ function scanCommentBody(
   const forecastNote = forecast ? `\n${forecast}` : "";
   const full = `${body}${policyFailureNote(outcome)}${proposalNote}${forecastNote}`;
   return limitPullRequestComment(full, () =>
-    compactPullRequestComment(findings, gateFailed, gate, attribution, commentCountdown, reviewed),
+    compactPullRequestComment(findings, gateFailed, gate, commentCountdown, reviewed),
   );
 }
 
@@ -221,13 +162,11 @@ function stepSummaryBody(
   forecast: string | undefined,
 ): string {
   const { result, gateFailed, gate, diff, packages, agent } = outcome;
-  const attribution = process.env.INPUT_ATTRIBUTION !== "false";
   const summary = renderSummary(
     result.findings,
     gateFailed,
     gate,
     result.data,
-    attribution,
     result.suppressions,
     diff,
     packages,
@@ -239,19 +178,19 @@ function stepSummaryBody(
   );
   const count = proposal?.baseline.findings.length ?? 0;
   const proposalNote = proposal
-    ? `\n> **Suggested baseline:** \`${proposal.path}\` does not exist yet, so this first run recorded its ${count} finding${plural(count)} in a baseline proposal on the pull request comment.\n`
+    ? `\n> **Suggested baseline:** \`${proposal.path}\` does not exist yet, so this first run proposes a baseline of ${count} finding${plural(count)} in the pull request comment, or below when the comment cannot be posted.\n`
     : "";
   return `${summary}${policyFailureNote(outcome)}${releaseGateSummary(outcome.releaseGate)}${proposalNote}${forecast ? `\n${forecast}` : ""}`;
 }
 
-/** Posts or updates the one summary comment. A comment that cannot be posted warns without failing the scan. */
-async function postComment(body: string, ctx: RunContext, forecastOnly = false): Promise<void> {
+/** Posts or updates the one summary comment. False, with a notice or warning, when it could not be posted. */
+async function postComment(body: string, ctx: RunContext, forecastOnly = false): Promise<boolean> {
   if (ctx.fork) {
     const title = forecastOnly ? "forecast comment" : "pull request comment";
     console.log(
       `::notice title=Offing ${title} skipped::This fork pull request uses a read-only token. See the job summary.`,
     );
-    return;
+    return false;
   }
   try {
     const pullRequest = ctx.event.pull_request?.number;
@@ -261,16 +200,18 @@ async function postComment(body: string, ctx: RunContext, forecastOnly = false):
       console.log(
         "::notice title=Offing pull request comment skipped::pr-comment needs a pull_request event, a token, and GITHUB_REPOSITORY.",
       );
-      return;
+      return false;
     }
     const done = await upsertPullRequestComment(
       { apiUrl: ctx.env.GITHUB_API_URL ?? "https://api.github.com", repository, pullRequest, token },
       body,
     );
     console.log(`Offing ${done} its pull request comment.`);
+    return true;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.log(`::warning title=Offing could not post the pull request comment::${commandValue(message)}`);
+    return false;
   }
 }
 
@@ -317,8 +258,11 @@ async function publishScanSummaries(
     return;
   }
   await writeSummary(stepSummaryBody(outcome, unannotated, proposal, forecast));
-  if (proposal) await postComment(scanCommentBody(outcome, unannotated, proposal, forecast, undefined), ctx);
-  else if (pr && forecast) await postComment(`${PR_COMMENT_MARKER}\n\n${forecast}`, ctx, true);
+  if (proposal) {
+    const sent = await postComment(scanCommentBody(outcome, unannotated, proposal, forecast, undefined), ctx);
+    // A read-only token or a blocked network must not lose the suggested file.
+    if (!sent) await writeSummary(`\n${renderBaselineProposal(proposal.path, proposal.baseline)}`);
+  } else if (pr && forecast) await postComment(`${PR_COMMENT_MARKER}\n\n${forecast}`, ctx, true);
 }
 
 /**
@@ -466,10 +410,7 @@ function resolveReportPaths(env: Env, workspace: string): ReportPaths {
   const runnerTemp = env.RUNNER_TEMP ?? workspace;
   return {
     reportPath: resolve(runnerTemp, "offing-report.json"),
-    sarifPath:
-      env.INPUT_SARIF === "true" || env["INPUT_UPLOAD-SARIF"] === "true"
-        ? resolve(runnerTemp, "offing-results.sarif")
-        : undefined,
+    sarifPath: env["INPUT_UPLOAD-SARIF"] === "true" ? resolve(runnerTemp, "offing-results.sarif") : undefined,
     badgePath: env["INPUT_UPLOAD-BADGE"] === "true" ? resolve(runnerTemp, "offing-badge.json") : undefined,
   };
 }
@@ -553,11 +494,9 @@ function sameRepositoryPullRequestBranch(event: PullRequestEvent): string | unde
 
 function policyOptionsFor(ctx: RunContext): Partial<RunOptions> {
   const { env } = ctx;
-  const policy = parseFleetPolicyInput(env.INPUT_POLICY);
   const releaseGateDays = readReleaseGateDays(env["INPUT_RELEASE-GATE-DAYS"]);
   const severity = ctx.proposeBaseline ? "none" : env["INPUT_FAIL-ON-SEVERITY"];
   return {
-    ...(policy ? { policy } : {}),
     ...(ctx.proposeBaseline ? {} : parseLifecycleGateInputs(env["INPUT_FAIL-ON-EOL"], env["INPUT_FAIL-WITHIN"])),
     ...(releaseGateDays === undefined ? {} : { releaseGateDays }),
     ...(env["INPUT_BASELINE-WARN-DAYS"] ? { baselineWarnDays: Number(env["INPUT_BASELINE-WARN-DAYS"]) } : {}),
@@ -599,11 +538,9 @@ async function publishOutputs(outcome: RunOutcome): Promise<void> {
   await setOutput("findings-json", renderFindingsJson(findings));
 }
 
-/** The count of findings no annotation could point at, with a link to the full report when there is one. */
-function unannotatedNote(outcome: RunOutcome): { count: number; reportUrl?: string } | undefined {
-  if (outcome.unannotated === 0) return undefined;
-  const link = reportUrl();
-  return { count: outcome.unannotated, ...(link ? { reportUrl: link } : {}) };
+/** The count of findings no annotation could point at. */
+function unannotatedNote(outcome: RunOutcome): { count: number } | undefined {
+  return outcome.unannotated === 0 ? undefined : { count: outcome.unannotated };
 }
 
 /** The one line the run log ends with: what this run found, in the mode it ran in. */
@@ -616,7 +553,7 @@ function runSummary(
   const count = outcome.result.findings.length;
   if (proposal) {
     const proposed = proposal.baseline.findings.length;
-    return `Offing proposed a baseline of ${proposed} finding${plural(proposed)} for ${proposal.path} in the pull request comment.`;
+    return `Offing proposed a baseline of ${proposed} finding${plural(proposed)} for ${proposal.path}.`;
   }
   if (diff) {
     const fixed = outcome.diff?.fixed.length ?? 0;
@@ -655,6 +592,13 @@ interface PreparedRun {
   proposeBaselinePath: string | undefined;
 }
 
+/** The `action` settings of .offing.json reach the rest of the run the way inputs do. */
+async function applyActionSettings(env: Env): Promise<void> {
+  const workspace = env.GITHUB_WORKSPACE ?? process.cwd();
+  const config = await loadConfig(resolve(workspace, env.INPUT_PATH || workspace));
+  for (const [name, value] of Object.entries(config?.action ?? {})) env[`INPUT_${name.toUpperCase()}`] = value;
+}
+
 /** Reads the workflow inputs and event into the context one run works from. */
 async function prepareRun(env: Env, root: string, workspace: string): Promise<PreparedRun> {
   const { inputMode, inputAnnotations } = readModeInputs(env);
@@ -685,7 +629,7 @@ async function prepareRun(env: Env, root: string, workspace: string): Promise<Pr
   const proposeBaselinePath = await baselineProposalPath(env, workspace, root, diff);
   if (proposeBaselinePath !== undefined) {
     console.log(
-      `::notice title=Offing proposed a baseline::${proposeBaselinePath} does not exist yet, so this first run on ${ONBOARDING_BRANCH} proposes it in the pull request comment and does not enforce the severity gate.`,
+      `::notice title=Offing proposed a baseline::${proposeBaselinePath} does not exist yet, so this first run on ${ONBOARDING_BRANCH} proposes it and does not enforce the severity gate.`,
     );
   }
   const ctx: RunContext = {
@@ -727,7 +671,7 @@ async function reportOutcome(
     commandValue,
   });
   const head = ctx.event.pull_request?.head?.sha;
-  if (!ctx.fork) await postForgeStatus(ctx.env, head, outcome.result.findings.length, !!renderFailure(outcome));
+  await postForgeStatus(ctx.env, head, outcome.result.findings.length, !!renderFailure(outcome), ctx.fork);
   await updateTrackingIssue(outcome);
   warnAboutStaleData(outcome);
   console.log(runSummary(outcome, ctx.diff, ctx.scanPaths?.length, proposal));
@@ -752,6 +696,7 @@ async function main(): Promise<void> {
   try {
     const env: Env = process.env;
     keepTokenOnForge(env);
+    await applyActionSettings(env);
     if ((env.INPUT_AUTOPILOT ?? env.OFFING_ACTION_AUTOPILOT) === "true") {
       const { runActionAutopilot } = await import("./action-autopilot.js");
       await runActionAutopilot(env);

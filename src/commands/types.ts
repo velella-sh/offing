@@ -14,6 +14,8 @@ export interface Prepared {
   readonly findingId: string | undefined;
   readonly pathArgument: string;
   readonly demo: boolean;
+  /** Shown as the report's root when `pathArgument` is a temporary copy of a remote repository. */
+  readonly rootLabel?: string;
   readonly config: OffingConfig | undefined;
   readonly dataVersionFlag: string | undefined;
   readonly dataVersionIndex: number;

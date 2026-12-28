@@ -304,9 +304,7 @@ jobs:
         with:
           baseline: .offing-baseline.json
           fail-on-severity: high
-          upload-report: true
           upload-sarif: ${{ github.event_name == 'push' }}
-          upload-badge: ${{ github.event_name == 'push' }}
       - name: Record the packed tarball hash
         # ci-ok compares this record with the one check-cross-os uploads from Windows and macOS: two
         # builds on one machine share any host-dependent step, so only another runner can prove it gone.

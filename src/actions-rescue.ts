@@ -18,7 +18,7 @@ import type { Detector } from "./sdk.js";
 import { scanRepository } from "./engine/index.js";
 import { matches } from "./fleet/index.js";
 import { githubFleetHost } from "./fleet/remote.js";
-import { planFixReport } from "./fix/index.js";
+import { planCheckedFixes, type ActionSource } from "./fix/action-inputs.js";
 import type { FixPlan, FixRefusal } from "./fix/index.js";
 import { OffingError } from "./offing-error.js";
 
@@ -34,7 +34,6 @@ export interface RescueAccess {
   apiUrl?: string;
   /** Git server origin, for example https://github.com. */
   origin?: string;
-  attribution?: boolean;
 }
 
 export interface RescueOutcome extends FixPullRequestOutcome {
@@ -78,14 +77,14 @@ export interface CheckoutPublication {
   branch: string;
   title: string;
   detectors?: readonly Detector[];
-  plan: (result: ScanResult) => Promise<FixPlan & { note?: string }>;
+  plan: (result: ScanResult, source: ActionSource) => Promise<FixPlan & { note?: string }>;
 }
 
 const RESCUE: CheckoutPublication = {
   branch: RESCUE_BRANCH,
   title: RESCUE_TITLE,
   detectors: RESCUE_DETECTORS,
-  plan: (result) => planFixReport(result),
+  plan: async (result, source) => (await planCheckedFixes(result, source)).plan,
 };
 
 /** Opens or updates one pull request of a checked out repository, then restores the checkout. */
@@ -104,7 +103,7 @@ export async function rescueCheckout(
   const head = await git(root, "rev-parse", "--abbrev-ref", "HEAD");
   const original = head === "HEAD" ? await git(root, "rev-parse", "HEAD") : head;
   const result = await scanRepository(root, detectors ? [...detectors] : builtInDetectors, { noCache: true });
-  const plan = await publication.plan(result);
+  const plan = await publication.plan(result, target);
   try {
     const outcome = await publishFixPullRequest(result, {
       ...target,
@@ -114,7 +113,6 @@ export async function rescueCheckout(
       title,
       ...(detectors ? { detectors } : {}),
       plan,
-      attribution: access.attribution ?? true,
     });
     return { ...outcome, repository, refusals: plan.refusals };
   } finally {

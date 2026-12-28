@@ -4,7 +4,7 @@ import { basename, dirname, join } from "node:path";
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { parseGoMod } from "../detectors/go/parse-go-mod.js";
@@ -394,7 +394,7 @@ const PINS_BY_KIND: Record<RepositoryFileKind, KindReader> = {
   "tool-versions": (path, contents) => toolVersionsPins(path, contents),
   dockerfile: (path, contents, absolute) => dockerfilePins(path, contents, absolute),
   workflow: (path, contents) => workflowPins(path, contents),
-  gitlab: (path, contents) => imagePins(path, "GitLab CI image", parseGitlabCi(contents).unclassified),
+  gitlab: (path, contents) => imagePins(path, "GitLab CI image", gitlabReferences(contents)),
   circleci: (path, contents) => {
     const parsed = parseCircleci(contents);
     return imagePins(path, "CircleCI image", [...parsed.declarations, ...parsed.unclassified]);

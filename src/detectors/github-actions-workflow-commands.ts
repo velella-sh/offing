@@ -98,7 +98,17 @@ function runLines(run: Scalar<string>, shell: string, contents: string, counter:
   const raw = contents.slice(start, end);
   const safe = !/\\\r?\n|<<|\$\{\{/.test(run.value) && run.value.split(/\r?\n/).every(balancedQuotes);
   if (!block && !raw.includes("\n")) {
-    return [{ line: firstLine, script: run.value, shell, start, end, inline: true, editable: safe }];
+    return [
+      {
+        line: firstLine,
+        script: run.value,
+        shell,
+        start,
+        end,
+        inline: true,
+        editable: safe,
+      },
+    ];
   }
   let offset = start;
   return raw.split("\n").flatMap((text, index) => {
@@ -138,9 +148,43 @@ function balancedQuotes(line: string): boolean {
 
 export function workflowRunLines(contents: string, composite: boolean): WorkflowRunLine[] {
   const lineCounter = new LineCounter();
-  const document = parseDocument(contents, { lineCounter, prettyErrors: false, keepSourceTokens: true });
+  const document = parseDocument(contents, {
+    lineCounter,
+    prettyErrors: false,
+    keepSourceTokens: true,
+  });
   if (document.errors.length > 0 || !isMap(document.contents)) return [];
   return runsIn(document.contents, composite).flatMap(({ run, shell }) => runLines(run, shell, contents, lineCounter));
+}
+
+export interface WorkflowRunScript {
+  script: string;
+  shell: string;
+  /** The line the `run` value starts on; a block's script starts on the next one. */
+  line: number;
+  literal: boolean;
+}
+
+/** Every `run` script of a workflow or composite action, whole, as YAML reads it. */
+export function workflowRunScripts(contents: string): WorkflowRunScript[] {
+  const lineCounter = new LineCounter();
+  const document = parseDocument(contents, {
+    lineCounter,
+    prettyErrors: false,
+  });
+  if (document.errors.length > 0 || !isMap(document.contents)) return [];
+  return runsIn(document.contents, !document.contents.has("jobs")).flatMap(({ run, shell }) =>
+    run.range
+      ? [
+          {
+            script: run.value,
+            shell,
+            line: lineCounter.linePos(run.range[0]).line,
+            literal: run.type === "BLOCK_LITERAL",
+          },
+        ]
+      : [],
+  );
 }
 
 export function isWorkflowCommandPath(path: string): boolean {
@@ -151,7 +195,9 @@ const NON_ACTION_DIRECTORIES = new Set(["fixtures", "__fixtures__", "testdata", 
 
 export async function workflowCommandFindings(root: string, nodeLegacy?: RegistryV2Rule): Promise<DetectorFinding[]> {
   const rules = validateRegistryV2(await loadDataFile("registry/github-actions.json")).rules;
-  const files = await sourceFiles(root, { include: (language) => language === "yaml" });
+  const files = await sourceFiles(root, {
+    include: (language) => language === "yaml",
+  });
   const findings: DetectorFinding[] = [];
   for (const file of files
     .filter((file) => isWorkflowCommandPath(file.path))

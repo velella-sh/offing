@@ -41,6 +41,33 @@
         "url": "https://www.npmjs.com/package/sinon",
         "note": "At d35e820a2d09995c69bbb452d4edc42b09a13946, package.json:82 reads \"\\\"sinon\\\": \\\"^7.3.2\\\",\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:4 at this commit: `- \"8\"`; the declaration matches the rule."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:5 at this commit: `- \"10\"`; the declaration matches the rule."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:6 at this commit: `- \"12\"`; the declaration matches the rule."
+      }
     }
   ]
 }

@@ -206,6 +206,13 @@ export const HELP: Entries = {
     "também substitui pacotes npm transitivos sem suporte; executa npm, pnpm ou yarn e usa a rede",
     "بسته‌های npm غیرمستقیمِ پایان‌عمررسیده را هم جایگزین می‌کند؛ npm، pnpm یا yarn را اجرا می‌کند و از شبکه استفاده می‌کند",
   ],
+  "compare action.yml of both action versions; holds a bump that drops a used input; uses the network": [
+    "比较 action 两个版本的 action.yml；若升级会去掉正在使用的输入则暂缓；会使用网络",
+    "action の両バージョンの action.yml を比較し、使用中の入力がなくなる更新は保留する。ネットワークを使う",
+    "compara action.yml de ambas versiones de la action; retiene la subida que elimina una entrada usada; usa la red",
+    "compara o action.yml das duas versões da action; retém a atualização que remove uma entrada usada; usa a rede",
+    "action.yml هر دو نسخهٔ action را مقایسه می‌کند؛ ارتقایی را که ورودیِ استفاده‌شده را حذف می‌کند نگه می‌دارد؛ از شبکه استفاده می‌کند",
+  ],
   "fix only the Kubernetes APIs removed by that cluster version": [
     "仅修复在该集群版本中移除的 Kubernetes API",
     "そのクラスタバージョンで削除される Kubernetes API のみを修正する",
@@ -437,6 +444,13 @@ export const HELP: Entries = {
     "relata apenas as APIs do Kubernetes removidas nessa versão do cluster",
     "فقط APIهای Kubernetes حذف‌شده در آن نسخهٔ خوشه را گزارش می‌کند",
   ],
+  "also judge the actions that actions use; reads action.yml from GitHub": [
+    "同时评判 action 内部使用的 action；从 GitHub 读取 action.yml",
+    "アクションが内部で使うアクションも判定する。GitHub から action.yml を読み込む",
+    "evalúa también las acciones que usan las acciones; lee action.yml desde GitHub",
+    "avalia também as actions usadas por actions; lê action.yml do GitHub",
+    "اکشن‌هایی را که اکشن‌ها استفاده می‌کنند هم می‌سنجد؛ action.yml را از GitHub می‌خواند",
+  ],
   "also list findings with no source usage": [
     "同时列出没有源码使用的发现项",
     "ソースで使用されていない検出結果も一覧に含める",
@@ -478,6 +492,13 @@ export const HELP: Entries = {
     "descarta los hallazgos coincidentes; repetible",
     "descarta os achados correspondentes; repetível",
     "یافته‌های منطبق را کنار می‌گذارد؛ تکرارپذیر",
+  ],
+  "scan a public GitHub repository without a token": [
+    "无需令牌即可扫描公开的 GitHub 仓库",
+    "トークンなしで公開 GitHub リポジトリをスキャンする",
+    "escanea un repositorio público de GitHub sin token",
+    "varre um repositório público do GitHub sem token",
+    "یک مخزن عمومی GitHub را بدون توکن اسکن می‌کند",
   ],
   "bypass the scan cache and re-scan all files fresh": [
     "绕过扫描缓存，重新扫描所有文件",
@@ -534,6 +555,13 @@ export const HELP: Entries = {
     "aplica una política de flota heredada",
     "aplica uma política de frota herdada",
     "یک سیاست ناوگان به‌ارث‌رسیده را اعمال می‌کند",
+  ],
+  "say whether a failed run's log or annotations show an end of life; repeatable": [
+    "判断失败运行的日志或注解是否表明有内容终止支持；可重复使用",
+    "失敗した実行のログや注釈がサポート終了を示すかを判定する。繰り返し指定可",
+    "indica si el registro o las anotaciones de una ejecución fallida muestran un fin de vida; repetible",
+    "diz se o log ou as anotações de uma execução com falha mostram um fim de vida; pode ser repetida",
+    "می‌گوید گزارش یا annotation اجرای ناموفق پایان پشتیبانی را نشان می‌دهد یا نه؛ تکرارپذیر",
   ],
   "scan a Linux container image": [
     "扫描 Linux 容器镜像",

@@ -1,0 +1,59 @@
+name: Zero permission
+
+# The Action must give a full result with a read-only token and no outbound network after install.
+# `pull_request` also runs for forks, whose token is read-only whatever a workflow asks for.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zero-permission-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Read-only token, no network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - run: npm run build && npm run build:action
+      # A `node` that runs in an empty network namespace, so `uses: ./` runs the real action.yml offline.
+      - name: Block outbound network for later node processes
+        run: |
+          mkdir -p "$RUNNER_TEMP/offline" fixture
+          cat > "$RUNNER_TEMP/offline/node" <<EOF
+          #!/bin/sh
+          exec sudo -E unshare --net -- setpriv --reuid=$(id -u) --regid=$(id -g) --init-groups env PATH="\$PATH" $(command -v node) "\$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/offline/node"
+          echo "$RUNNER_TEMP/offline" >> "$GITHUB_PATH"
+          echo '{"engines":{"node":"16"}}' > fixture/package.json
+      - name: Verify the network is blocked
+        run: node -e 'fetch("https://api.github.com").then(() => process.exit(1), () => console.log("network blocked"))'
+      - name: Run the Action with its default inputs
+        id: default
+        uses: ./
+      - name: Run a full scan
+        id: scan
+        uses: ./
+        with:
+          path: fixture
+          mode: scan
+      - name: Verify both results
+        env:
+          DEFAULT_REPORT: ${{ steps.default.outputs.report-path }}
+          DEFAULT_COUNT: ${{ steps.default.outputs.finding-count }}
+          SCAN_COUNT: ${{ steps.scan.outputs.finding-count }}
+        run: |
+          test -s "$DEFAULT_REPORT"
+          test -n "$DEFAULT_COUNT"
+          test "$SCAN_COUNT" -ge 1

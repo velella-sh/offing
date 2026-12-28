@@ -9,18 +9,6 @@ on:
       wave:
         description: Wave recorded for this row in the cohort
         required: true
-      wall-time-ms:
-        description: Approved run wall-time cap
-        required: true
-      turns:
-        description: Approved run turn cap
-        required: true
-      tokens:
-        description: Approved run token cap
-        required: true
-      cost-cents:
-        description: Approved run cost cap in US cents
-        required: true
 
 permissions:
   contents: read
@@ -50,17 +38,11 @@ jobs:
       - uses: velella-sh/offing@OFFING_ACTION_REF
         env:
           OFFING_ACTION_AUTOPILOT_KEY: ${{ secrets.OFFING_AUTOPILOT_CLAUDE_KEY }}
+          OFFING_ACTION_AUTOPILOT_SECRET_NAME: OFFING_AUTOPILOT_CLAUDE_KEY
           TMPDIR: ${{ runner.temp }}
         with:
           autopilot: "true"
-          agent: claude
-          agent-key-secret: OFFING_AUTOPILOT_CLAUDE_KEY
           autopilot-wave: ${{ inputs.wave }}
-          autopilot-wall-time-ms: ${{ inputs.wall-time-ms }}
-          autopilot-turns: ${{ inputs.turns }}
-          autopilot-tokens: ${{ inputs.tokens }}
-          autopilot-cost-cents: ${{ inputs.cost-cents }}
-          autopilot-open-red: "true"
       - name: Keep the Autopilot run record
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

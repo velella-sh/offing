@@ -30,10 +30,13 @@ export const command: CliCommand = {
     "--exclude",
     "--kube-version",
     "--package",
+    "--action-tree",
+    "--why-red",
   ],
   example: "offing scan . --fail-on high",
   usage: [
     "  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]",
+    "  offing scan <owner>/<repo>   # scan a public GitHub repository without a token",
     "  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # scan an in-memory demo project that always has findings",
     "  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]",
     "  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias",
@@ -49,14 +52,16 @@ export const command: CliCommand = {
     "  offing scan [path] --no-cache   # bypass the scan cache and re-scan all files fresh",
     "  offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts",
     "  offing scan [path] --package <name>   # monorepo: report one workspace package",
+    "  offing scan [path] --action-tree   # also judge the actions that actions use; reads action.yml from GitHub",
     "  offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned",
     "  offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM",
     "  offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead",
     "  offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines",
     "  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy",
     "  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image",
+    "  offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable",
   ],
-  usageSlots: [0, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4],
+  usageSlots: [0, 0.5, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4, 30.5],
   run(args, ctx) {
     const target = args[0];
     if (target?.startsWith("image:")) return runScanPipeline("scan", ["--image", target, ...args.slice(1)], ctx);

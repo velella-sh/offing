@@ -189,6 +189,16 @@ async function fetchPinned(
   return fetchArchiveTree(await transport.archiveRequest(destination), directory, selection);
 }
 
+/** The default branch of a public GitHub repository, fetched without credentials or an API call. */
+export function fetchPublicTree(
+  name: string,
+  directory: string,
+  selection: FleetSelection,
+  origin = GITHUB_ORIGIN,
+): Promise<number> {
+  return fetchSparseTree(new URL(`${name}.git`, origin), "HEAD", directory, selection);
+}
+
 function remoteFleetHost(
   api: URL,
   base: URL,

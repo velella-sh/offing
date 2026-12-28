@@ -5,7 +5,7 @@ import { LineCounter, isMap, isNode, isScalar, isSeq, parseDocument } from "yaml
 import type { YAMLMap } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import { parseTerraformFile } from "../detectors/terraform/parse-terraform.js";
@@ -561,7 +561,7 @@ const PINS_BY_KIND: Record<RepositoryFileKind, KindReader> = {
   tf: tfPins,
   dockerfile: (path, _scope, contents, absolute) => dockerfilePins(path, contents, absolute),
   workflow: (path, _scope, contents) => workflowPins(path, contents),
-  gitlab: (path, _scope, contents) => imagePins(path, "GitLab CI image", parseGitlabCi(contents).unclassified),
+  gitlab: (path, _scope, contents) => imagePins(path, "GitLab CI image", gitlabReferences(contents)),
   circleci: (path, _scope, contents) => circleciPins(path, contents),
   azure: (path, _scope, contents) => imagePins(path, "Azure Pipelines container", azureContainerImages(contents)),
 };

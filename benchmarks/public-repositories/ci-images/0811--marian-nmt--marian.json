@@ -197,6 +197,51 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At 65bf82ffce52f4854295d8b98482534f176d494e, .github/workflows/release.yml:220 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/macos.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/macos.yml:12 at this commit: `runs-on: macos-12` declares a runtime or runner label the reviewed rule github-actions.runner.macos-12 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/release.yml",
+      "line": 229,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:229 at this commit: `runs-on: ubuntu-18.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-18-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/release.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:52 at this commit: `runs-on: ubuntu-18.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-18-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/release.yml",
+      "line": 140,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/release.yml:140 at this commit: `runs-on: windows-2019` declares a runtime or runner label the reviewed rule github-actions.runner.windows-2019 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/windows.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/windows.yml:28 at this commit: `runs-on: windows-2019` declares a runtime or runner label the reviewed rule github-actions.runner.windows-2019 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

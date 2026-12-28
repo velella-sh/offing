@@ -12,6 +12,9 @@ import { malformedInputCheck } from "../src/conformance/checks/malformed.js";
 import { zeroFindingsCheck } from "../src/conformance/checks/zero.js";
 import { runDetectorConformance } from "../src/conformance/index.js";
 import { CiImagesDetector } from "../src/detectors/ci-images/index.js";
+import { containerDetector } from "../src/detectors/container/index.js";
+import { loadImageRules } from "../src/detectors/container/image-lifecycle.js";
+import { withForecastVersion } from "../src/forecast-version.js";
 import { scanRepository } from "../src/engine/index.js";
 import { createMigrationPacket, validateMigrationPacket } from "../src/migration-packet.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
@@ -51,6 +54,29 @@ function expected(rule: RegistryV2Rule, path: string, line: number, summary: str
   };
 }
 
+async function imageFinding(id: string, path: string, line: number, value: string, service: string, version: string) {
+  const rule = (await loadImageRules()).all.find((item) => item.id === id)!;
+  const summary = `${path} uses ${value}. This is about the software inside the image, not a ${service} retirement. ${rule.summary}`;
+  return withForecastVersion(expected(rule, path, line, summary), version);
+}
+
+const positiveImageFindings = async () =>
+  Promise.all([
+    imageFinding("container.node.eol-21-and-older", ".circleci/config.yml", 7, "cimg/node:14.21", "CircleCI", "14.21"),
+    imageFinding(
+      "container.python.eol-3.10-and-older",
+      ".circleci/config.yml",
+      18,
+      "cimg/python:3.8",
+      "CircleCI",
+      "3.8",
+    ),
+    imageFinding("container.node.eol-21-and-older", ".gitlab-ci.yml", 1, "node:16.20.2", "GitLab CI", "16.20.2"),
+    imageFinding("container.postgres.eol-13-and-older", ".gitlab-ci.yml", 4, "postgres:12.17", "GitLab CI", "12.17"),
+    imageFinding("container.redis.eol-6.2-and-older", ".gitlab-ci.yml", 5, "redis:6.2.14", "GitLab CI", "6.2.14"),
+    imageFinding("container.python.eol-3.10-and-older", ".gitlab-ci.yml", 8, "python:3.9.18", "GitLab CI", "3.9.18"),
+  ]);
+
 test("ci-images passes detector conformance on every fixture", async () => {
   const rules = validateRegistryV2(
     parseRegistry(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
@@ -64,6 +90,7 @@ test("ci-images passes detector conformance on every fixture", async () => {
         name: "ci-images positive",
         root: resolve(fixtures, "positive"),
         expectedFindings: [
+          ...(await positiveImageFindings()),
           expected(
             ubuntu2004,
             "azure-pipelines.yml",
@@ -84,14 +111,28 @@ test("ci-images passes detector conformance on every fixture", async () => {
   await runDetectorConformance({
     detector,
     fixtures: [
-      { name: "ci-images negative", root: resolve(fixtures, "negative"), expectedFindings: [] },
-      { name: "ci-images zero", root: resolve(fixtures, "zero"), expectedFindings: [] },
+      {
+        name: "ci-images negative",
+        root: resolve(fixtures, "negative"),
+        expectedFindings: [],
+      },
+      {
+        name: "ci-images zero",
+        root: resolve(fixtures, "zero"),
+        expectedFindings: [],
+      },
     ],
     checks: [determinismCheck, evidenceCheck, boundsCheck, zeroFindingsCheck],
   });
   await runDetectorConformance({
     detector,
-    fixtures: [{ name: "ci-images malformed", root: resolve(fixtures, "malformed"), expectedFindings: [] }],
+    fixtures: [
+      {
+        name: "ci-images malformed",
+        root: resolve(fixtures, "malformed"),
+        expectedFindings: [],
+      },
+    ],
     checks: [malformedInputCheck],
   });
 });
@@ -112,7 +153,12 @@ const ubuntuRule: RegistryV2Rule = {
       url: "https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule",
     },
   ],
-  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
+  provenance: {
+    observedAt: "2026-10-18",
+    reviewedAt: "2026-10-18",
+    reviewer: "test",
+    method: "manual",
+  },
 };
 
 const rule = (id: string, family: string, version: string): RegistryV2Rule => ({
@@ -131,13 +177,22 @@ const rule = (id: string, family: string, version: string): RegistryV2Rule => ({
       url: "https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule",
     },
   ],
-  provenance: { observedAt: "2026-10-18", reviewedAt: "2026-10-18", reviewer: "test", method: "manual" },
+  provenance: {
+    observedAt: "2026-10-18",
+    reviewedAt: "2026-10-18",
+    reviewer: "test",
+    method: "manual",
+  },
 });
 
 test("an Azure vmImage matches a rule for its image family and version", async () => {
-  const findings = await new CiImagesDetector(async () => [ubuntuRule]).scan({ root: resolve(fixtures, "positive") });
+  const findings = await new CiImagesDetector(async () => [ubuntuRule]).scan({
+    root: resolve(fixtures, "positive"),
+  });
   assert.deepEqual(
-    findings.map((finding) => [finding.ruleId, finding.location.path, finding.location.line]),
+    findings
+      .filter((finding) => finding.location.path === "azure-pipelines.yml")
+      .map((finding) => [finding.ruleId, finding.location.path, finding.location.line]),
     [["ci-images.azure-pipelines.ubuntu-20.04", "azure-pipelines.yml", 2]],
   );
 });
@@ -159,26 +214,43 @@ test("Azure vmImage matching is case-insensitive and rejects suffixes", async ()
   );
 });
 
-test("GitLab and CircleCI references stay unclassified while retired Azure labels are findings", async () => {
-  const rules = validateRegistryV2(
-    parseRegistry(await readFile("node_modules/@velella/ebb/registry/ci-images.json", "utf8")),
-  ).rules;
-  const ubuntu2004 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.ubuntu-20.04")!;
-  const windows2019 = rules.find((rule) => rule.id === "ci-images.azure-pipelines.windows-2019")!;
-  const analysis = await detector.analyze({ root: resolve(fixtures, "positive") });
+test("GitLab and CircleCI images are judged by the software inside them, once each", async () => {
+  const analysis = await detector.analyze({
+    root: resolve(fixtures, "positive"),
+  });
   assert.deepEqual(
-    analysis.findings.map((finding) => finding.ruleId),
-    [ubuntu2004.id, windows2019.id],
+    analysis.findings.map((finding) => finding.id),
+    [
+      ...(await positiveImageFindings()).map((finding) => finding.id),
+      "ci-images.azure-pipelines.ubuntu-20.04:azure-pipelines.yml:2",
+      "ci-images.azure-pipelines.windows-2019:azure-pipelines.yml:7",
+    ],
   );
   assert.deepEqual(
-    analysis.unclassified.map((item) => [item.location.path, item.location.line, item.reason]),
+    analysis.unclassified.map((item) => [item.location.line, item.reason]),
     [
-      [".circleci/config.yml", 3, "orb-not-resolved"],
-      [".gitlab-ci.yml", 1, "gitlab-not-judged"],
-      [".gitlab-ci.yml", 4, "gitlab-not-judged"],
-      [".gitlab-ci.yml", 5, "gitlab-not-judged"],
-      [".gitlab-ci.yml", 8, "gitlab-not-judged"],
+      [3, "orb-not-resolved"],
+      [12, "no lifecycle rule covers this image"],
+      [21, "no lifecycle rule covers this image"],
     ],
+  );
+  const both = await scanRepository(resolve(fixtures, "positive"), [detector, containerDetector]);
+  assert.equal(both.findings.length, analysis.findings.length);
+});
+
+test("floating, untracked and supported CircleCI and GitLab images are never findings", async () => {
+  const root = await repository({
+    ".gitlab-ci.yml": "image: node:lts\nservices:\n  - acme/tool:1\n  - node:24\n",
+    ".circleci/config.yml": "jobs:\n  a:\n    docker:\n      - image: cimg/node:14.21-browsers\n",
+  });
+  const analysis = await detector.analyze({ root });
+  assert.deepEqual(
+    analysis.findings.map((finding) => finding.id),
+    ["container.node.eol-21-and-older:.circleci/config.yml:4"],
+  );
+  assert.deepEqual(
+    analysis.unclassified.map((item) => item.reference),
+    ["node:lts", "acme/tool:1"],
   );
 });
 
@@ -207,4 +279,35 @@ test("a migration packet for an Azure hosted-image finding names the file, steps
   assert.ok(packet.steps.some((step) => step.id === "retarget-vm-image"));
   assert.ok(packet.steps.some((step) => step.id === "align-vm-image-surfaces"));
   assert.ok(packet.verification.some((check) => check.command === "gitlab-ci-lint || circleci config validate"));
+});
+
+test("Jenkins, Bitbucket, Travis, Buildkite, Woodpecker, Drone and Cloud Build are read", async () => {
+  const analysis = await detector.analyze({ root: resolve(fixtures, "more-ci") });
+  const found: Record<string, number[]> = {};
+  for (const { location } of analysis.findings) (found[location.path] ??= []).push(location.line ?? 0);
+  assert.deepEqual(found, {
+    ".buildkite/pipeline.yml": [5, 11],
+    ".drone.yml": [4, 9],
+    ".travis.yml": [1, 4, 8, 9],
+    ".woodpecker/build.yaml": [3, 6],
+    "bitbucket-pipelines.yml": [1, 5, 11],
+    "cloudbuild.yaml": [2],
+    Jenkinsfile: [3, 6, 12],
+  });
+  assert.deepEqual(
+    analysis.unclassified.map((item) => [item.location.path, item.location.line, item.reference]),
+    [
+      [".travis.yml", 5, "node lts/*"],
+      ["bitbucket-pipelines.yml", 15, "$IMAGE"],
+      ["cloudbuild.yaml", 4, "gcr.io/cloud-builders/docker"],
+      ["cloudbuild.yaml", 5, "$_BUILDER"],
+      ["Jenkinsfile", 13, "node:${NODE}"],
+      ["Jenkinsfile", 14, "node:$"],
+    ],
+  );
+  assert.match(
+    analysis.findings.find((finding) => finding.location.path === ".travis.yml" && finding.location.line === 4)
+      ?.summary ?? "",
+    /uses node 14\. This is about the runtime version, not a Travis CI retirement\./,
+  );
 });

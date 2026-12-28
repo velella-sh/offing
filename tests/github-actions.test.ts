@@ -84,7 +84,7 @@ test("ignores supported, local, Docker, dynamic, and unknown SHA-pinned actions"
       - uses: actions/checkout
       - uses: actions/checkout@
       - uses: ./local-action
-      - uses: docker://alpine:3.20
+      - uses: docker://ghcr.io/owner/tool:1
       - uses: owner/action@\${{ inputs.ref }}
       - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 `);
@@ -619,15 +619,12 @@ test("runner labels are judged in string, list, and group form with the rule's s
   assert.ok(findings.every((finding) => finding.sources.length > 0));
 });
 
-test("self-hosted and dynamic runner labels are unclassified and produce no runner finding", async () => {
+test("self-hosted jobs are not judged and dynamic runner labels are unclassified", async () => {
   const analysis = await new GitHubActionsDetector().analyze({ root: resolve(runnerFixtures, "negative") });
   assert.deepEqual(analysis.findings, []);
   assert.deepEqual(
     analysis.unclassified.map(({ reference, location }) => [reference, location.line]),
-    [
-      ["ubuntu-20.04", 10],
-      ["${{ matrix.os }}", 14],
-    ],
+    [["${{ matrix.os }}", 14]],
   );
 });
 

@@ -1,13 +1,13 @@
 ---
 title: "CLI reference"
-description: "Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan uses the network."
+description: "Every command runs locally. Scans read repository files and bundled lifecycle data; only scan owner/repo fetches the repository first."
 ---
 
 # CLI reference
 
 `offing --help` prints the three main jobs, `scan`, `fix` and `guard`; `offing --help --all` prints every command with an example. This page is the readable version of the same reference: what each command does, which flags it takes, and the exit codes a script or agent can rely on. Passing `--help` after a command name prints the full list too.
 
-Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan uses the network. Only `data update` and the Skill install in `setup --yes` download anything; see [Privacy](PRIVACY.md).
+Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan of a local path uses the network. Only `scan <owner>/<repo>`, `data update` and the Skill install in `setup --yes` download anything; see [Privacy](PRIVACY.md).
 
 See [Offing configuration](CONFIG.md) for `offing config validate [path] [--json]` and editor completion.
 
@@ -42,6 +42,7 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 
 | Flag | What it does |
 | --- | --- |
+| `<owner>/<repo>` | Scan a public GitHub repository by name. See [Scan a public repository](#scan-a-public-repository). |
 | `[path...]` | Directory to scan, default `.`. Several paths scan several projects and report per-project and combined counts. With several paths only `--json` and `--format text\|json` are accepted, and `--baseline` and `--write-status` are rejected. |
 | `--format <format>` | Output format; see the table below. |
 | `--json` | Same as `--format json`. |
@@ -49,6 +50,7 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--sbom <file\|->` | Read a local CycloneDX, SPDX or Syft JSON SBOM from a file or stdin. See [Scan an SBOM](SBOM_SCAN.md). |
 | `--image <image:ref\|archive.tar>` | Scan a Linux image already present in Docker, or a `docker image save` archive. You can also use `offing scan image:<ref>`. See [Scan a container image](IMAGE_SCAN.md). |
 | `--image-pull` | Explicitly pull the `image:<ref>` target before scanning. |
+| `--action-tree` | Also judge the actions that actions use, and their Node.js runtimes; `Path` shows which workflow action brings each one in. **This reads `action.yml` from the GitHub API** (`GITHUB_TOKEN`, `GH_TOKEN` or `gh auth login`; public actions also work without one, at a low rate limit). See [decision 0134](decisions/0134-action-tree.md). |
 | `--fail-on <severity\|none>` | Exit `1` when at least one finding is at or above this severity. Severities, lowest to highest: `info`, `low`, `medium`, `high`, `critical`. Default: the config's `failOn`, else `none`. |
 | `--fail-on-eol` | Exit `1` on a known deadline on or before the scan's reference date. |
 | `--fail-within <days>` | Exit `1` on a known future deadline within this many whole days (0–3650, inclusive). Can be combined with `--fail-on-eol`. |
@@ -66,9 +68,40 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--interactive` | Browse findings and open one in `$EDITOR`; falls back to plain text when stdout is not a terminal. |
 | `--by-owner` | Group findings by `CODEOWNERS` owner; files with no owner are listed as unowned. Supports `text` and `json` only. |
 | `--package <name>` | Monorepo: report one workspace package, by name or directory. See [Monorepos](#monorepos). |
+| `--why-red <file>` | Say whether a failed run's log or annotations show an end of life. Repeatable; text output only. See [Why is CI red?](#why-is-ci-red). |
 | `--no-cache` | Re-scan every file instead of using the cache. |
 
 The baseline, date, and ignore options also apply to `explain`, `context`, and `report-issue`, which scan the repository before they look up a finding.
+
+### Why is CI red?
+
+Download the evidence yourself, then give it to Offing. Offing reads only these files and calls no GitHub API.
+
+```bash
+gh run view <run-id> --log-failed > failed.log
+```
+
+```bash
+gh api repos/<owner>/<repo>/check-runs/<job-id>/annotations > annotations.json
+```
+
+```bash
+offing scan . --why-red failed.log --why-red annotations.json
+```
+
+The answer comes before the report. It says `end of life` only when an error line or a failure annotation carries a message GitHub prints for a removal: a retired `actions/upload-artifact`, `actions/download-artifact` or `actions/cache` version, the disabled `set-env` or `add-path` command, a runner brownout, or an unsupported macOS configuration. It names the evidence line and the matching findings. Anything else is `unknown`, which does not mean the run is healthy.
+
+In a workflow, run this command in a step after the failure. Fetching the files needs `actions: read` and `checks: read`, which the workflow grants explicitly.
+
+### Scan a public repository
+
+```bash
+npx @velella/offing scan expressjs/express
+```
+
+One `owner/repo` argument with nothing at that local path is read from github.com. A local path with the same name wins, so `./owner/repo` is always local. This is the only form of `scan` that uses the network. It needs `git` and no token, and sends no credentials.
+
+Offing fetches the default branch at depth 1 and checks out only the files its detectors read, plus `CODEOWNERS`, into a temporary directory. It runs no hooks and no repository code, ignores the repository's Offing configuration, writes no scan cache, and deletes the directory when the scan ends. `--write-status` is rejected. `--baseline` files are read from your current directory.
 
 ### Monorepos
 
@@ -240,7 +273,7 @@ Prints a `dependabot.yml` that groups updates for deprecated packages. It writes
 ### `fix`
 
 ```bash
-offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]
+offing fix [path] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs]
 offing fix [path] --runtime <node|python|go> [--dry-run | --branch | --pr] [--json]
 ```
 
@@ -254,6 +287,7 @@ Prints patches for deterministic fixes; nothing is written by default. Apply the
 | `--show` | Play the fix as a before-and-after view: each patch's removed lines in red, then its added lines in green, then the findings left unchanged in dim text with their reasons, ending on `12 → 3 findings`. Without `--branch` nothing is written to the repository; the "after" count comes from scanning a temporary copy with the patches applied. With `--branch` it shows what was committed. Cannot be combined with `--json`. |
 | `--no-animation` | With `--show`, print the static view instead of typing it out. Off a terminal the static view is always used. |
 | `--lockfile` | Also override transitive end-of-life npm packages and refresh the lockfile. **This runs npm, pnpm or Yarn Classic and uses the network** ([decision 0115](decisions/0115-fix-lockfile-runs-package-manager.md)). Lifecycle scripts are off and the work happens in a temporary copy of `package.json` and the lockfile. An override is added only when a newer release outside the lifecycle rule fits every parent range; otherwise the blocking parents and the dependency path are reported. Root `package.json` only, no workspaces. |
+| `--check-inputs` | Before raising an action's major version, compare `action.yml` of both versions. **This uses the GitHub API** (`GITHUB_TOKEN`, `GH_TOKEN` or `gh auth login`; public actions also work without one). A step that passes a removed input keeps its version; a changed input is a warning ([decision 0132](decisions/0132-compare-action-inputs.md)). An archived action is replaced by the successor Ebb names only when every input and output the step uses exists in it; otherwise the reason is printed. `--pr` always compares. |
 | `--runtime <name>` | Move every version pin of `node`, `python` or `go` to one release line, instead of running the fixers. See below. |
 | `--pr` | With `--runtime` (or `--actions`), push the change and open or update one pull request. |
 

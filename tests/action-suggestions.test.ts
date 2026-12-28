@@ -2,12 +2,10 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
-
-import { parse as parseYaml } from "yaml";
 
 import { builtInDetectors } from "../src/detectors/index.js";
 import { scanRepository } from "../src/engine/index.js";
@@ -334,15 +332,6 @@ test("a re-run rewrites changed suggestions, deletes stale ones, and posts new l
   }
 });
 
-test("action.yml declares suggest-fixes off by default and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs["suggest-fixes"]?.default, "false");
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_SUGGEST-FIXES"], "${{ inputs.suggest-fixes }}");
-});
-
 async function runAction(
   root: string,
   event: unknown,
@@ -366,7 +355,6 @@ async function runAction(
       INPUT_MODE: "diff",
       "INPUT_SUGGEST-FIXES": "true",
       "INPUT_FAIL-ON-SEVERITY": "none",
-      INPUT_ATTRIBUTION: "false",
       ...extra,
     },
     stdio: ["ignore", "pipe", "pipe"],

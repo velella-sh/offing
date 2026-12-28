@@ -9,7 +9,8 @@ Copy [the workflow template](https://github.com/velella-sh/offing/blob/main/temp
 The job needs `contents: write` for the fix branch and `pull-requests: write` for its pull request. The repository must allow GitHub Actions to create pull requests. The template checks out full history so Offing can inspect every branch-only commit. With a shallow checkout, Offing fetches the missing history before inspecting an existing fix branch.
 
 - `fix-pr: "true"` opens or refreshes one pull request from `offing/fixes`. A run without applicable patches closes the bot's open PR.
-- `fix-pr-labels` accepts a comma-separated list of existing labels. Successful creation and update add them alongside existing labels.
+- Before raising an action's major version, the run compares `action.yml` of both versions. A step that passes an input the new version removed keeps its version and is listed under refusals; a changed input is listed under warnings.
+- The `fix-pr-labels` setting in `.offing.json` accepts a list of existing labels. Successful creation and update add them alongside existing labels.
 - `fix-pr-url` and `fix-pr-number` identify the pull request opened, refreshed or closed by the current run.
 
 The pull request begins with its evidence table, then lists patches by fixer, refusals with context commands, and the receipt and `offing.verify-result.v1` document. The workflow run links the full verify JSON, patch and fix plan with refusals as one artifact. GitHub retains it for 14 days.
@@ -22,12 +23,11 @@ A later run updates the bot branch only when all its extra commits match the bot
 
 ## Auto-merge a verified fix
 
-Off by default. List the fixers you trust, as named in the pull request under each patch, in the workflow or in `.offing.json`. The input wins when both are set.
+Off by default. List the fixers you trust, as named in the pull request under each patch, in `.offing.json`.
 
 ```yaml
 with:
   fix-pr: "true"
-  auto-merge: runtime-pins,runtime-upgrade
   github-token: ${{ secrets.OFFING_FIX_TOKEN }}
 ```
 
@@ -84,7 +84,7 @@ After switching `groupBy` back to `all`, close the per-ecosystem pull requests y
 offing fix --runtime node --pr
 ```
 
-In the Action, set `fix-runtime: node` (or `python`, `go`). It opens or updates one pull request on `offing/runtime-<name>` under the same conditions as `fix-pr`, and replaces the fixes pull request for that run. `setup-*` inputs and CI matrices live in workflow files, which the job's own `GITHUB_TOKEN` cannot change, so pass a `github-token` with **Workflows** write access. See [the command reference](CLI.md#fix) for what is rewritten.
+In the Action, keep `fix-pr: "true"` and set `{"action": {"fix-runtime": "node"}}` (or `python`, `go`) in `.offing.json`. It opens or updates one pull request on `offing/runtime-<name>` under the same conditions as `fix-pr`, and replaces the fixes pull request for that run. `setup-*` inputs and CI matrices live in workflow files, which the job's own `GITHUB_TOKEN` cannot change, so pass a `github-token` with **Workflows** write access. See [the command reference](CLI.md#fix) for what is rewritten.
 
 ## Rescue workflows broken by the Node 20 removal
 

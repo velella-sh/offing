@@ -57,6 +57,7 @@ Three commands cover most agent use: `npx @velella/ebb check pkg:npm/left-pad@1.
 - [Migrate from xeol](https://velella.sh/offing/guides/from-xeol/): translate SBOM inputs, output and lifecycle gates.
 - [Migrate the Ebb Action gate](https://velella.sh/offing/guides/from-ebb-action/): configure date-based blocking in GitHub Actions and pre-commit.
 - [State of EOL benchmark corpus](https://velella.sh/offing/reports/state-of-eol-corpus/): corpus findings aggregated by product and release line.
+- [CI of 1,000 public repositories](https://velella.sh/offing/reports/ci-study/): how many have GitHub Actions jobs that are broken or about to break, with method, limits and raw results.
 - [Privacy](https://velella.sh/offing/PRIVACY/): what stays on your machine and the one command that uses the network.
 - [Threat model](https://velella.sh/offing/THREAT_MODEL/): trust boundaries, STRIDE threats, mitigations, and residual risks for untrusted repositories, data bundles, the MCP server, and hooks.
 - [Runtime dependencies](https://velella.sh/offing/DEPENDENCIES.html): the eight packages Offing installs, the reason each one stays, and the checks a new runtime dependency must pass.

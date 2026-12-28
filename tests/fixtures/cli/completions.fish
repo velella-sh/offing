@@ -92,6 +92,8 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l only
 complete -c offing -n '__fish_seen_subcommand_from scan' -l exclude
 complete -c offing -n '__fish_seen_subcommand_from scan' -l kube-version
 complete -c offing -n '__fish_seen_subcommand_from scan' -l package
+complete -c offing -n '__fish_seen_subcommand_from scan' -l action-tree
+complete -c offing -n '__fish_seen_subcommand_from scan' -l why-red
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l output
 complete -c offing -n '__fish_seen_subcommand_from baseline' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l months
@@ -173,6 +175,7 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
 complete -c offing -n '__fish_seen_subcommand_from fix' -l lockfile
 complete -c offing -n '__fish_seen_subcommand_from fix' -l runtime
 complete -c offing -n '__fish_seen_subcommand_from fix' -l kube-version
+complete -c offing -n '__fish_seen_subcommand_from fix' -l check-inputs
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l path
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l project-file
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l json

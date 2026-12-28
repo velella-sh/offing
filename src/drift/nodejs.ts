@@ -5,7 +5,7 @@ import { codename as ebbCodename } from "@velella/ebb/compat";
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDevcontainer } from "../detectors/container/parse-devcontainer.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
@@ -562,7 +562,7 @@ export const nodejsDriftCollector: DriftCollector = {
       else if (file.kind === "dockerfile") collectDockerfile(contents, path, pins);
       else if (file.kind === "devcontainer") collectDevcontainer(contents, path, pins);
       else if (file.kind === "workflow") collectWorkflow(contents, path, pins);
-      else if (file.kind === "gitlab") imagePins(parseGitlabCi(contents).unclassified, SOURCE_GITLAB, path, pins);
+      else if (file.kind === "gitlab") imagePins(gitlabReferences(contents), SOURCE_GITLAB, path, pins);
       else if (file.kind === "circleci") {
         const parsed = parseCircleci(contents);
         imagePins([...parsed.declarations, ...parsed.unclassified], SOURCE_CIRCLECI, path, pins);

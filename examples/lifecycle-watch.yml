@@ -29,9 +29,7 @@ jobs:
       - uses: velella-sh/offing@v0.1.0
         id: scan
         with:
-          min-support-days: ${{ env.WINDOW_DAYS }}
           fail-on-severity: none # the issue is the signal; do not fail the schedule
-          upload-report: "false"
       - name: Open, update, or close the reminder issue
         env:
           GH_TOKEN: ${{ github.token }}

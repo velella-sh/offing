@@ -68,6 +68,16 @@
         "url": "https://www.npmjs.com/package/html-webpack-plugin",
         "note": "At f6c8c20f213a6f3e210ee935427e010d9d642cad, package.json:26 reads \"\\\"html-webpack-plugin\\\": \\\"2.24.0\\\",\". Ebb 0.2.2: html-webpack-plugin majors 0–3 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".circleci/config.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.ruby-lang.org/en/downloads/branches/",
+        "note": "Reviewed at this commit: line 9 of .circleci/config.yml declares `image: cimg/ruby:3.2.4-node`, a release the reviewed rule container.ruby.eol-3.2-and-older covers (https://www.ruby-lang.org/en/downloads/branches/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

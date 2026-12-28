@@ -27,7 +27,6 @@ jobs:
       - uses: velella-sh/offing@REPLACE_WITH_OFFING_RELEASE_SHA
         id: offing
         with:
-          agent-review: 'true'
           fork-review-mode: prepare
 
   publish:
@@ -41,6 +40,5 @@ jobs:
     steps:
       - uses: velella-sh/offing@REPLACE_WITH_OFFING_RELEASE_SHA
         with:
-          agent-review: 'true'
           fork-review-mode: publish
           fork-review-plan: ${{ needs.prepare.outputs.plan }}

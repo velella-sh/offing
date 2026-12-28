@@ -84,6 +84,24 @@
         "kind": "maintainer-review",
         "note": "Read docker/seahorn-builder.Dockerfile:42 at this commit: `ENV PATH \"/seahorn/build/run/bin:$PATH\"` uses the legacy space-separated ENV form."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:2 at this commit: `dist: trusty` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/check-formatting.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/check-formatting.yml:9 at this commit: `runs-on: \"ubuntu-22.04\"` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-22-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

@@ -27,6 +27,14 @@ function commentVersion(comment: string | undefined): string | undefined {
   return CONFLICTING_VERSION.test(rest) ? undefined : version;
 }
 
+/** The same trailing comment with its declared version replaced; only for a comment that declares one. */
+export function withCommentVersion(comment: string, version: string): string {
+  const match = COMMENT_VERSION.exec(comment);
+  const old = match?.[1] ?? match?.[2];
+  if (!match || !old) return comment;
+  return `${comment.slice(0, match[0].length - old.length)}${version}${comment.slice(match[0].length)}`;
+}
+
 export interface ResolvedReference {
   version: string;
   source: "tag" | "comment" | "map";

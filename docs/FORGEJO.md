@@ -40,13 +40,11 @@ jobs:
       - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: https://github.com/velella-sh/offing@v0.1.6
+      - uses: https://github.com/velella-sh/offing@v0.1.7
         with:
           fail-on-severity: high
           fail-on-eol: "true"
-          fail-within: "30"
           pr-comment: "true"
-          upload-report: "false"
 ```
 
 The comment and status need an Offing release after 0.1.4; pin that release when it is published.

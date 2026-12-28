@@ -2,6 +2,7 @@ import { t } from "../i18n.js";
 import { useKubeVersionFlag } from "../kube-target.js";
 import type { ReporterOptions } from "../reporters/shared.js";
 import { identifyScan } from "../verify-result.js";
+import { withJobDeadlines } from "../job-deadlines.js";
 import { stat, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { resolve } from "node:path";
@@ -27,7 +28,7 @@ import { DataPinError } from "@velella/ebb/data";
 import { scanDemo } from "../demo.js";
 import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
-import { scanWithBuiltIns } from "../scan-builtins.js";
+import { actionTreeRejection, scanCheckout } from "./internal/action-tree.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
@@ -57,6 +58,8 @@ import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
 import { artifactFlag, artifactScanProblem } from "../cli-artifact-scan.js";
+import { FleetHostError } from "../fleet/host.js";
+import { isRemoteRepository, withRemoteRepository } from "./internal/remote-scan.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import {
   checkLookahead,
@@ -71,6 +74,7 @@ import {
   scopeToPackages,
   printByOwner,
 } from "./internal/scan-policy.js";
+import { readRunEvidence, redCauses, whyRedText } from "../why-red.js";
 
 export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
@@ -105,6 +109,7 @@ export const valueOptions: ReadonlySet<string> = new Set([
   "--runtime",
   "--kube-version",
   "--package",
+  "--why-red",
 ]);
 
 /** Optional file operands end at the next flag. A lone dash represents stdout. */
@@ -308,6 +313,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--package is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--why-red"),
+    rejection: "--why-red is only available for the scan command.",
+  },
+  {
     taken: (state) => hasSelectors(state),
     rejection: "--only and --exclude are only available for the scan command.",
   },
@@ -341,6 +350,15 @@ const USAGE_GATES: readonly ((state: Prepared) => string | undefined)[] = [
   (state) => {
     const rule = state.format === undefined ? undefined : FORMAT_COMMANDS.get(state.format);
     return rule && !rule.commands.includes(state.command) ? rule.rejection : undefined;
+  },
+  actionTreeRejection,
+  (state) => {
+    if (!state.args.includes("--why-red")) return undefined;
+    const files = state.optionValues("--why-red");
+    if (files.length === 0 || files.some((file) => file.startsWith("-")))
+      return "--why-red needs a run log or annotation file.";
+    const other = state.args.includes("--json") || (state.format !== undefined && state.format !== "text");
+    return other || state.args.includes("--by-owner") ? "--why-red supports text output only." : undefined;
   },
   (state) => SCAN_ONLY_FLAGS.find((flag) => flag.taken(state) && state.command !== "scan")?.rejection,
 ];
@@ -404,6 +422,7 @@ export async function repositoryPhase(state: Gated, ctx: CommandContext): Promis
   if (state.command === "scan" && (state.positional.length > 1 || all.directory !== undefined)) {
     return preScanPhase(state, ctx) ?? multiScanPhase(state, all.directory, ctx);
   }
+  if (await isRemoteScan(state)) return preScanPhase(state, ctx) ?? runRemoteScan(state, ctx);
   if (!state.demo) {
     const rootProblem = await repositoryRootProblem(state.pathArgument);
     if (rootProblem) return ctx.failActionable("usage", rootProblem);
@@ -473,6 +492,26 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   const pre = preScanPhase(gated, ctx);
   if (pre !== undefined) return pre;
   return runScanFamily(gated, ctx);
+}
+
+async function isRemoteScan(state: Gated): Promise<boolean> {
+  if (state.command !== "scan" || state.demo || state.args.includes("--all")) return false;
+  return state.positional.length === 1 && isRemoteRepository(state.pathArgument);
+}
+
+/** `scan owner/repo`: the only form of `scan` that uses the network. */
+async function runRemoteScan(state: Gated, ctx: CommandContext): Promise<number> {
+  if (state.args.includes("--write-status")) return ctx.fail("usage", "--write-status needs a local path.");
+  const name = state.pathArgument;
+  try {
+    return await withRemoteRepository(name, (directory) =>
+      // The cache is off so that nothing about the temporary copy stays on disk.
+      runScanFamily({ ...state, pathArgument: directory, rootLabel: name, noCache: true }, ctx),
+    );
+  } catch (error) {
+    if (error instanceof FleetHostError) return ctx.fail("data", error.message);
+    throw error;
+  }
 }
 
 function runArtifactScan(state: Gated, artifact: ReturnType<typeof artifactFlag>, ctx: CommandContext) {
@@ -552,7 +591,7 @@ async function scanInput(state: Gated): Promise<ScanResult> {
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
-  return scanWithBuiltIns(state.pathArgument, { noCache: state.noCache });
+  return scanCheckout(state);
 }
 
 /** `baseline`: writes the current findings as suppressions, carrying the history of the file it replaces. */
@@ -635,8 +674,14 @@ async function printFindings(
     await browseFindings(result, { input: process.stdin, output: process.stdout });
     return undefined;
   }
+  if (args.includes("--why-red")) {
+    const files = await readRunEvidence(state.optionValues("--why-red"));
+    process.stdout.write(`${whyRedText(redCauses(files, result.findings))}\n\n`);
+  }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
-  const output = await renderScanReport(state, await identifyJsonScan(state, result), asOfValue, sarifSuppressions);
+  const identified = await identifyJsonScan(state, result);
+  const report = state.command === "scan" && !artifactFlag(state) ? await withJobDeadlines(identified) : identified;
+  const output = await renderScanReport(state, report, asOfValue, sarifSuppressions);
   process.stdout.write(`${output}\n`);
   if (!args.includes("--write-status")) return undefined;
   const statusRoot = resolve(state.pathArgument);
@@ -712,29 +757,30 @@ async function renderScanReport(
   const artifact = artifactFlag(state);
   const showAll = state.args.includes("--show-all");
   const firstRun = command === "scan" && !artifact && !(await hasPersonalConfig());
+  const shown = state.rootLabel === undefined ? result : { ...result, root: state.rootLabel };
   if (format !== undefined) {
     const reporter = getScanReporter(format);
     if (reporter) {
       if (format === "html") {
-        return reporter.render(result, {
+        return reporter.render(shown, {
           // Only the shareable HTML report carries a forecast; building it would otherwise slow every other format down.
           forecast: command === "scan" ? buildForecast(result, await bundledRules(), asOf) : undefined,
         });
       }
       if (format === "sarif") {
         const sarifCategory = artifact ? `offing-${artifact.slice(2)}` : state.demo ? "offing-demo" : undefined;
-        return reporter.render(result, {
+        return reporter.render(shown, {
           sarifCategory,
           sarifSuppressions,
           predictions: sarifCategory === undefined ? await repositoryPredictions(result.root, asOf) : undefined,
         });
       }
-      if (format === "mermaid") return reporter.render(result, { asOf });
-      return reporter.render(result, { firstRun, showAll });
+      if (format === "mermaid") return reporter.render(shown, { asOf });
+      return reporter.render(shown, { firstRun, showAll });
     }
   }
-  if (json) return renderJson(result);
-  return renderText(result, { firstRun, showAll });
+  if (json) return renderJson(shown);
+  return renderText(shown, { firstRun, showAll });
 }
 
 /** Context always has a finding id by the time runScanFamily runs; this keeps TypeScript aligned. */

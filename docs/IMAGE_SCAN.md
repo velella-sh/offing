@@ -38,17 +38,16 @@ docker run --rm --network none --read-only \
 
 ## GitHub Action
 
-Pass the archive path relative to the Action's `path`, or an `image:<ref>` available in Docker on the runner. For registry acquisition, set `image-pull: "true"` explicitly and authenticate to private registries before running Offing.
+Pass the archive path relative to the Action's `path`, or an `image:<ref>` available in Docker on the runner. For an image in a registry, authenticate and `docker pull` it in an earlier step.
 
 ```yaml
 - uses: velella-sh/offing@v0.1.3
   with:
     image: image.tar
     fail-on-severity: high
-    sarif: "true"
 ```
 
-The `image` input uses scan mode and is incompatible with `sbom`, `paths`, and `release-gate-days`. Image findings appear in the report and SARIF with image-relative evidence locations; they do not create annotations against checked-out repository files.
+The `image` input uses scan mode and is incompatible with `sbom`, `paths`, and `release-gate-days`. Image findings appear in the report and, with `upload-sarif`, in SARIF with image-relative evidence locations; they do not create annotations against checked-out repository files.
 
 ## Coverage and evidence
 

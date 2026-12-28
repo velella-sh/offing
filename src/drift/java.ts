@@ -5,7 +5,7 @@ import { LineCounter, isMap, isNode, isScalar, isSeq, parseDocument } from "yaml
 import type { YAMLMap } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import type { DockerfileRuntimeDeclaration } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
@@ -446,7 +446,7 @@ const PINS_BY_KIND: Record<CandidateFileKind, CandidateKindReader> = {
   sdkmanrc: (path, _name, contents) => declaredPins(path, ".sdkmanrc java", parseSdkmanrc(contents)),
   "tool-versions": (path, _name, contents) => declaredPins(path, ".tool-versions java", parseToolVersions(contents)),
   dockerfile: dockerfilePins,
-  gitlab: (path, _name, contents) => imagePins(path, parseGitlabCi(contents).unclassified),
+  gitlab: (path, _name, contents) => imagePins(path, gitlabReferences(contents)),
   circleci: (path, _name, contents) => {
     const parsed = parseCircleci(contents);
     return imagePins(path, [...parsed.declarations, ...parsed.unclassified]);

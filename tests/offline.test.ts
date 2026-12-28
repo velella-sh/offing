@@ -64,6 +64,7 @@ test("only the update command, the CLI entry point, and the Action's GitHub API 
     "src/action-fix-pr.ts",
     "src/action-tracking-issue.ts",
     "src/commands/data.ts",
+    "src/fix/action-inputs.ts",
     "src/pr-comment.ts",
   ]);
   // The data command only imports `http` to configure proxy support inside `data update`.

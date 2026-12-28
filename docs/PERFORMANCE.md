@@ -135,6 +135,22 @@ npm run validate:public-repos -- --offline
 - Methodology and ceilings: [Benchmarks](BENCHMARKS.md)
 - Accuracy record: [Validation](VALIDATION.md), [Validation corpus](validation/corpus.md)
 
+## GitHub Action, from install to result
+
+Measured on a GitHub-hosted `ubuntu-latest` runner on 2026-12-28, Node.js 24, one un-warmed run on the smoke fixture ([run 52306685564](https://github.com/velella-sh/offing/actions/runs/52306685564)). The `check` job in [CI](../.github/workflows/ci.yml) fails when a budget is passed.
+
+| Phase | Measured | Budget |
+| --- | ---: | ---: |
+| Download of the source archive (network, not gated) | 534 ms for 3.8 MB | none |
+| Archive with the bundle, gzipped | 6,794,723 bytes | 10,000,000 bytes |
+| Unpack both archives | 133 ms | 5,000 ms |
+| Load every bundled data file | 585 ms | 3,000 ms |
+| Scan, from Node.js start to the written report | 528 ms | 5,000 ms |
+
+The time budgets carry a 20% tolerance; the byte budget has none. A scan loads only the data files it needs, so the data figure is an upper bound that overlaps the scan figure.
+
+The slowest step was the download: the source archive was 36.3 MB before `.gitattributes` left out `benchmarks/`, `docs/` (except `docs/spec/`), `tests/` and `validation/`. Reproduce with `npm run build && npm run build:action && node dist/benchmarks/action-cold-start.js --check`.
+
 ## Release cold-start matrix
 
 [Release performance](https://github.com/velella-sh/offing/actions/workflows/release-performance.yml) compares the candidate ref's `npm pack` tarball, standalone binary and container with a pinned public version. The workflow reports the candidate commit and artifact identities, the resolved npm Ebb version, and three raw samples plus medians per platform and artifact. The [0.1.3 acceptance issue](https://github.com/velella-sh/offing/issues/1381) and [release tracker](https://github.com/velella-sh/offing/issues/1382) record the release-specific runs. The workflow's public baseline defaults to 0.1.3. No 0.1.2 image was published, so enable `public_image` only for 0.1.3 or later.

@@ -34,24 +34,12 @@ const changed = new Map([["Dockerfile", [{ start: 2, end: 4 }]]]);
 
 function render(findings: Finding[], packages?: { path: string; findings: Finding[] }[]): string {
   const selected = selectChangedAnnotations(findings, changed).annotated;
-  return renderComment(
-    findings,
-    false,
-    "none",
-    undefined,
-    false,
-    undefined,
-    undefined,
-    packages,
-    undefined,
-    undefined,
-    {
-      today,
-      findings: selected,
-      timelineFindings: findings,
-      receiptUrl: receipt,
-    },
-  );
+  return renderComment(findings, false, "none", undefined, undefined, undefined, packages, undefined, undefined, {
+    today,
+    findings: selected,
+    timelineFindings: findings,
+    receiptUrl: receipt,
+  });
 }
 
 test("snapshots the comment with no findings, outside the diff, and on changed lines", (t) => {

@@ -3,7 +3,7 @@ import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 export const MAXIMUM_INPUT_BYTES = 1024 * 1024;
 export const MAXIMUM_LINE_LENGTH = 4096;
 
-export type GitlabUnclassifiedReason = "dynamic" | "floating" | "gitlab-not-judged";
+export type GitlabUnclassifiedReason = "dynamic" | "floating";
 
 export interface GitlabImageReference {
   value: string;
@@ -22,9 +22,9 @@ export interface GitlabCiParseResult {
 /**
  * Pure, bounded parser for GitLab CI image and service references.
  *
- * GitLab values are always unclassified because decision 0014 approves no GitLab lifecycle source. Dynamic
- * values are classified first, then floating aliases, then literal GitLab references. Unresolved YAML aliases,
- * merge keys, malformed YAML, unrelated keys, and non-string values are ignored rather than evaluated.
+ * Dynamic values are classified first, then floating aliases; literal references are declarations, which the
+ * detector judges with the container image rules (decision 0014). Unresolved YAML aliases, merge keys,
+ * malformed YAML, unrelated keys, and non-string values are ignored rather than evaluated.
  */
 export function parseGitlabCi(contents: string): GitlabCiParseResult {
   const empty: GitlabCiParseResult = { declarations: [], unclassified: [] };
@@ -51,11 +51,25 @@ export function parseGitlabCi(contents: string): GitlabCiParseResult {
       collectServices(item.value.get("services", true), lineCounter, references);
     }
 
-    const unclassified = references.map((reference) => ({ ...reference, reason: classify(reference.value) }));
-    return { declarations: [], unclassified };
+    const declarations: GitlabImageReference[] = [];
+    const unclassified: GitlabUnclassifiedReference[] = [];
+    for (const reference of references) {
+      const reason = classify(reference.value);
+      if (reason) unclassified.push({ ...reference, reason });
+      else declarations.push(reference);
+    }
+    return { declarations, unclassified };
   } catch {
     return empty;
   }
+}
+
+/** Every located reference, judged or not. Drift compares pins, so it reads floating and dynamic ones too. */
+export function gitlabReferences(
+  contents: string,
+): Array<GitlabImageReference & { reason?: GitlabUnclassifiedReason }> {
+  const { declarations, unclassified } = parseGitlabCi(contents);
+  return [...declarations, ...unclassified].sort((left, right) => left.line - right.line);
 }
 
 function collectImage(node: unknown, lineCounter: LineCounter, references: GitlabImageReference[]): void {
@@ -100,8 +114,8 @@ function addReference(
   if (value.length <= MAXIMUM_LINE_LENGTH) references.push({ value, line });
 }
 
-function classify(value: string): GitlabUnclassifiedReason {
+function classify(value: string): GitlabUnclassifiedReason | undefined {
   if (value.includes("$") || value.includes("<<")) return "dynamic";
   if (value === "latest" || value.endsWith("-latest") || value.endsWith(":latest")) return "floating";
-  return "gitlab-not-judged";
+  return undefined;
 }

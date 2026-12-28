@@ -28,7 +28,6 @@ interface FixPullRequestBody {
   receipt: Receipt;
   verification: VerifyResult;
   confidence?: MergeConfidence;
-  attribution: boolean;
   artifactUrl?: string;
   /** Why the change set was chosen, such as the line a runtime upgrade moves to. */
   note?: string;
@@ -117,7 +116,6 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
   const artifact = artifactLine(input);
   const confidence = input.confidence ? renderMergeConfidence(input.confidence) : "";
   const warnings = input.patches.flatMap((patch) => patch.warnings ?? []).map((warning) => `- ${cell(warning)}`);
-  const attribution = input.attribution ? ATTRIBUTION_LINE : "";
   const receipt = renderReceiptMarkdown(input.receipt).trimEnd();
   const verification = renderVerifyResultBlock(input.verification).trimEnd();
   const body = [
@@ -134,7 +132,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
     receipt,
     verification,
     artifact,
-    attribution,
+    ATTRIBUTION_LINE,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -151,7 +149,7 @@ export function renderFixPullRequestBody(input: FixPullRequestBody): string {
       `The workflow artifact includes the patch. The plan lists all ${refusals.length} refusal(s).`,
       renderVerifyResultArtifactBlock().trimEnd(),
       artifact,
-      attribution,
+      ATTRIBUTION_LINE,
     ]
       .filter(Boolean)
       .join("\n\n") + "\n"

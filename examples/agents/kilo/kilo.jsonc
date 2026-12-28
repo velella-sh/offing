@@ -5,7 +5,7 @@
       "command": [
         "npx",
         "--yes",
-        "@velella/offing@0.1.6",
+        "@velella/offing@0.1.7",
         "mcp"
       ],
       "enabled": true

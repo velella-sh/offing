@@ -7,8 +7,8 @@ import { after, test } from "node:test";
 
 import { parse as parseYaml } from "yaml";
 
-import { DEFAULT_AGENT_AUTHORS } from "../src/agent-pr.js";
 import {
+  ATTRIBUTION_LINE,
   parseChangedLines,
   PR_COMMENT_MARKER,
   renderComment,
@@ -49,7 +49,6 @@ async function runAction(root: string, inputs: Record<string, string> = {}): Pro
       RUNNER_TEMP: runner,
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
-      INPUT_ATTRIBUTION: "false",
       // CI's own pull request event must not choose the default mode of a fixture run.
       GITHUB_EVENT_PATH: "",
       ...inputs,
@@ -83,7 +82,7 @@ async function runAction(root: string, inputs: Record<string, string> = {}): Pro
 // The bundled lifecycle data's version, review date, and age all change over time, so the whole data
 // line is normalized before snapshotting.
 function normalizeDataLine(summary: string): string {
-  return summary.replace(/^Data: .+$/m, "Data: <data>");
+  return summary.replace(/^Data: .+$/m, "Data: <data>").replace(`\n${ATTRIBUTION_LINE}\n`, "");
 }
 
 async function repositoryWithoutFindings(): Promise<string> {
@@ -390,7 +389,6 @@ test("diff mode flags the stale choices an agent-authored pull request introduce
     agent.gateFailed,
     agent.gate,
     agent.result.data,
-    false,
     agent.result.suppressions,
     agent.diff,
     agent.packages,
@@ -426,7 +424,7 @@ test("diff mode flags the stale choices an agent-authored pull request introduce
 
 test("an agent comment re-run updates the same comment instead of posting another", async () => {
   const introduced = [datedFinding("a.high:package.json:3", "high", "High one", "package.json", undefined, 3)];
-  const body = renderComment(introduced, false, "high", undefined, false, undefined, undefined, undefined, undefined, {
+  const body = renderComment(introduced, false, "high", undefined, undefined, undefined, undefined, undefined, {
     author: "Copilot",
     findings: introduced,
   });
@@ -451,16 +449,7 @@ test("an agent comment re-run updates the same comment instead of posting anothe
   assert.deepEqual(calls, ["GET", "POST", "GET", "PATCH"]);
 });
 
-test("action.yml declares agent-authors with the known agents and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs["agent-authors"]?.default, DEFAULT_AGENT_AUTHORS.join(", "));
-  assert.equal(action.runs.steps[0]?.env?.["INPUT_AGENT-AUTHORS"], "${{ inputs.agent-authors }}");
-});
-
-test("the diff summary counts the findings left out of the annotations and links the report", async () => {
+test("the diff summary counts the findings left out of the annotations and names the report", async () => {
   const { root, base, head } = await repositoryWithUnchangedFindingLine();
   await writeFile(
     join(root, "event.json"),
@@ -480,7 +469,7 @@ test("the diff summary counts the findings left out of the annotations and links
   assert.doesNotMatch(run.stdout, /^::(?:error|warning|notice) file=/m);
   assert.match(
     run.summary,
-    /Not annotated: \*\*1\*\* finding not on lines this pull request changed; the \[JSON report\]\(https:\/\/github\.com\/o\/r\/actions\/runs\/7\) lists every finding\./,
+    /Not annotated: \*\*1\*\* finding not on lines this pull request changed; the JSON report lists every finding\./,
   );
 });
 
@@ -557,7 +546,6 @@ test("the job summary opens with a twelve-month timeline and days left for each 
     false,
     "high",
     undefined,
-    false,
   );
 
   assert.match(
@@ -581,7 +569,6 @@ test("table cells escape a backslash before the pipe it precedes", () => {
     false,
     "high",
     undefined,
-    false,
   );
 
   assert.ok(text.includes("Back\\\\slash \\| pipe"), text);
@@ -591,7 +578,7 @@ test("the timeline keeps ten dated events and points at the report for the rest"
   const many = Array.from({ length: 13 }, (_, index) =>
     datedFinding(`r${index + 1}:p:1`, "low", `Event ${index + 1}`, "package.json", inDays(index + 1)),
   );
-  const text = renderSummary(many, false, "high", undefined, false);
+  const text = renderSummary(many, false, "high", undefined);
 
   assert.equal(text.split("\n").filter((line) => /^\| \d{4}-\d{2}-\d{2} \|/.test(line)).length, 10);
   assert.match(text, /…and 3 more dated events; the JSON report lists every deadline\./);
@@ -614,15 +601,6 @@ test("a scan with a dated finding writes the timeline with days left into the jo
     ),
     run.summary,
   );
-});
-
-test("action.yml declares annotations with an empty default and passes it to the scan step", async () => {
-  const action = parseYaml(await readFile(resolve("action.yml"), "utf8")) as {
-    inputs: Record<string, { default?: string }>;
-    runs: { steps: Array<{ env?: Record<string, string> }> };
-  };
-  assert.equal(action.inputs.annotations?.default, "");
-  assert.equal(action.runs.steps[0]?.env?.INPUT_ANNOTATIONS, "${{ inputs.annotations }}");
 });
 
 test("pr-comment shares its countdown with a fork summary and uploads the before/after receipt", async () => {
@@ -686,4 +664,18 @@ test("runGitHubAction scans an SBOM with the usual gate and rejects mixed scan m
   assert.deepEqual(action.result.findings[0]?.location, { path: sbom, jsonPointer: "/components/0" });
   await assert.rejects(runGitHubAction({ ...options, mode: "diff" }), /sbom requires scan mode/);
   await assert.rejects(runGitHubAction({ ...options, paths: [root] }), /sbom requires scan mode/);
+});
+
+test("the Action applies the action settings of the scanned repository's .offing.json", async () => {
+  const root = await repositoryWithFailingFinding();
+  const settings = async (action: object) => writeFile(join(root, ".offing.json"), JSON.stringify({ action }));
+  await settings({ annotations: "none", "upload-badge": true });
+  const run = await runAction(root, { "INPUT_FAIL-ON-SEVERITY": "none" });
+  assert.deepEqual(run.annotations, []);
+  assert.match(run.outputs, /^badge-path=.+offing-badge\.json$/m);
+
+  await settings({ "fix-pr": true });
+  const refused = await runAction(root, {});
+  assert.equal(refused.code, 2);
+  assert.match(refused.stdout, /unknown setting "fix-pr"/);
 });

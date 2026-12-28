@@ -1,3 +1,5 @@
+import { actionTreeDetector } from "./action-tree.js";
+import type { ActionTreeSource } from "./action-tree.js";
 import { builtInDetectors } from "./detectors/index.js";
 import { diffRefs, scanRef } from "./diff.js";
 import type { DiffResult } from "./diff.js";
@@ -9,6 +11,14 @@ import type { ScanCache } from "./scan-cache.js";
 /** Scans with the built-in detectors so adapters never import the detectors package. */
 export function scanWithBuiltIns(root: string, options?: ScanOptions): Promise<ScanResult> {
   return scanRepository(root, builtInDetectors, options);
+}
+
+/** `--action-tree`: the built-in scan, plus the actions that actions use. It uses the network and no scan cache. */
+export function scanWithActionTree(root: string, source: ActionTreeSource): Promise<ScanResult> {
+  const detectors = builtInDetectors.map((detector) =>
+    detector.id === "github-actions" ? actionTreeDetector(detector, source) : detector,
+  );
+  return scanRepository(root, detectors, { noCache: true });
 }
 
 /** Diffs two refs with the built-in detectors so adapters never import the detectors package. */
