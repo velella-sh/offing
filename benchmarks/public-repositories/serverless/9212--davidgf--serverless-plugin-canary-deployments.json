@@ -48,6 +48,16 @@
         "kind": "maintainer-review",
         "note": "Read example/serverless.yml:5 at this commit: `runtime: nodejs14.x`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".circleci/config.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://nodejs.org/en/about/eol",
+        "note": "Reviewed at this commit: line 17 of .circleci/config.yml declares `image: circleci/node:12`, a release the reviewed rule container.node.eol-21-and-older covers (https://nodejs.org/en/about/eol). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

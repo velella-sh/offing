@@ -5,7 +5,7 @@ import { LineCounter, isMap, isNode, isScalar, isSeq, parseDocument } from "yaml
 import type { YAMLMap } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
@@ -460,7 +460,7 @@ export const phpDriftCollector: DriftCollector = {
       else if (file.kind === "composer-lock") collectComposerLock(contents, path, pins);
       else if (file.kind === "dockerfile") collectDockerfile(contents, path, pins);
       else if (file.kind === "workflow") collectWorkflow(contents, path, pins);
-      else if (file.kind === "gitlab") imagePins(parseGitlabCi(contents).unclassified, SOURCE_GITLAB, path, pins);
+      else if (file.kind === "gitlab") imagePins(gitlabReferences(contents), SOURCE_GITLAB, path, pins);
       else imagePins(parseCircleci(contents).declarations, SOURCE_CIRCLECI, path, pins);
     }
     return pins;

@@ -4648,6 +4648,16 @@
         "url": "https://www.debian.org/releases/bookworm/",
         "note": "At b38ac95de8be22e481385ae220ea2949fe24ba51, devops-python-tools-debian/Dockerfile:15 reads `FROM debian:12`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "Reviewed at this commit: line 24 of .gitlab-ci.yml sets the global image to ubuntu:18.04, a release the reviewed rule container.ubuntu.eol-20.04-and-older covers (https://ubuntu.com/about/release-cycle). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

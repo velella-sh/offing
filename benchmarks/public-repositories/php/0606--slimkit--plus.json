@@ -51,6 +51,16 @@
         "url": "https://packagist.org/packages/fruitcake/laravel-cors",
         "note": "At 01c87057426d5656e4c667ea228f758dc89e7793, composer.json:101 reads \"\\\"fruitcake/laravel-cors\\\": \\\"^2.0\\\",\". Ebb 0.2.2: fruitcake/laravel-cors is abandoned."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".circleci/config.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://nodejs.org/en/about/eol",
+        "note": "Reviewed at this commit: line 6 of .circleci/config.yml declares `image: circleci/node:10`, a release the reviewed rule container.node.eol-21-and-older covers (https://nodejs.org/en/about/eol). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

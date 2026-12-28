@@ -3,5 +3,16 @@
   "commit": "780154f5a9acb5a23fbfa9db44c0db5c51353abd",
   "ecosystem": "ci-images",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://ubuntu.com/about/release-cycle",
+        "note": "Reviewed at this commit: line 24 of .gitlab-ci.yml sets the global image to ubuntu:18.04, a release the reviewed rule container.ubuntu.eol-20.04-and-older covers (https://ubuntu.com/about/release-cycle). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    }
+  ]
 }

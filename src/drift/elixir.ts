@@ -5,7 +5,7 @@ import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 import type { Node, YAMLMap } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
@@ -452,7 +452,7 @@ async function collectAll(root: string): Promise<ElixirPins> {
     else if (file.kind === "mix") collectMixExs(contents, path, pins);
     else if (file.kind === "dockerfile") collectDockerfile(contents, path, pins);
     else if (file.kind === "workflow") collectWorkflow(contents, path, pins);
-    else if (file.kind === "gitlab") imagePinsAll(parseGitlabCi(contents).unclassified, SOURCE_GITLAB, path, pins);
+    else if (file.kind === "gitlab") imagePinsAll(gitlabReferences(contents), SOURCE_GITLAB, path, pins);
     else imagePinsAll(parseCircleci(contents).declarations, SOURCE_CIRCLECI, path, pins);
   }
   return pins;

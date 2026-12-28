@@ -156,6 +156,16 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 4 of docker-compose.yml reads `image: mongo:4.2.8`, which pins MongoDB Server 4.2. The rule data (Ebb 0.1.1) lists MongoDB Server 4.2 as retired: it reached end of life on 2023-04-30 (https://www.mongodb.com/legal/support-policy). Reviewed by AI agent (Claude Code) under maintainer direction on 2026-11-12 against the file at this commit and the rule's recorded source; the source page itself was not re-fetched. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".circleci/config.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 6 of .circleci/config.yml declares `image: cimg/python:3.10`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

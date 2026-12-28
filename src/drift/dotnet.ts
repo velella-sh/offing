@@ -4,7 +4,7 @@ import { basename, dirname, join } from "node:path";
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from "yaml";
 
 import { parseCircleci } from "../detectors/ci-images/parse-circleci.js";
-import { parseGitlabCi } from "../detectors/ci-images/parse-gitlab-ci.js";
+import { gitlabReferences } from "../detectors/ci-images/parse-gitlab-ci.js";
 import { parseDockerfile } from "../detectors/container/parse-dockerfile.js";
 import { parseImageReference } from "../detectors/container/parse-image.js";
 import type { ImageReference } from "../detectors/container/parse-image.js";
@@ -276,7 +276,7 @@ function collectWorkflow(pins: RuntimePin[], path: string, contents: string): vo
 }
 
 function collectGitlab(pins: RuntimePin[], path: string, contents: string): void {
-  for (const reference of parseGitlabCi(contents).unclassified) {
+  for (const reference of gitlabReferences(contents)) {
     if (reference.reason === "dynamic") {
       if (namesDotnetImage(reference.value))
         addPin(pins, path, reference.line, "GitLab CI image", reference.value, {
