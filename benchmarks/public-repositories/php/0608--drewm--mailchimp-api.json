@@ -3,5 +3,15 @@
   "commit": "62da03fa38a0d3d855486f059c1f917976d02372",
   "ecosystem": "php",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:3 at this commit: `dist: trusty # Required for PHP 5.4/5.5 support`; Travis CI runs on the version the rule names."
+      }
+    }
+  ]
 }

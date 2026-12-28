@@ -10,6 +10,9 @@ import { registryV2Issues, type RegistryV2Rule } from "@velella/ebb/registry";
 
 const root = join(import.meta.dirname, "..", "..");
 const prefix = "python.symbol.";
+// The rules also cover Django and pandas, cited from their own release notes.
+const OFFICIAL =
+  /^https:\/\/(docs\.python\.org|raw\.githubusercontent\.com\/(python\/cpython|django\/django|pandas-dev\/pandas))\//;
 
 async function symbolRules(): Promise<(RegistryV2Rule & { usage: SymbolUsageMatcher[] })[]> {
   const registry = parseRegistry(
@@ -23,13 +26,13 @@ async function symbolRules(): Promise<(RegistryV2Rule & { usage: SymbolUsageMatc
   })[];
 }
 
-test("the Python registry carries 43 symbol-level rules with official evidence", async () => {
+test("the Python registry carries 79 symbol-level rules with official evidence", async () => {
   const rules = await symbolRules();
-  assert.equal(rules.length, 43);
+  assert.equal(rules.length, 79);
   for (const rule of rules) {
     assert.ok(
-      rule.sources.some((source) => source.url.startsWith("https://docs.python.org/")),
-      `${rule.id} cites docs.python.org`,
+      rule.sources.some((source) => OFFICIAL.test(source.url)),
+      `${rule.id} cites its upstream project`,
     );
     assert.ok(
       rule.usage.length > 0 && rule.usage.every((matcher) => matcher.kind === "symbol"),
