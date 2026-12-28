@@ -1,1 +1,0 @@
-- Report end-of-life versions that workflow `run` scripts install or run (`nvm`, `fnm`, `volta`, `pyenv`, `rbenv`, `rvm`, NodeSource, `docker run`) and `uses: docker://` images. (#1826)

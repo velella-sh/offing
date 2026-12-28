@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.6
+      - uses: velella-sh/offing@v0.1.7
 ```
 
 Version tags provide stable release references. Pin a full commit SHA when your threat model requires immutable third-party action references. A release tag points at a commit that carries the compiled Action bundle, which the release chain builds onto a `release/<tag>` branch and never rebuilds, so the Action runs without installing anything and a tag you pinned keeps doing what it did. [Releasing](internal/RELEASING.md#action-bundles-on-release-tags) explains why the bundle is not on `main`.
@@ -96,11 +96,11 @@ To offer a starter workflow in the Actions "New workflow" gallery, copy [`templa
 
 ### SHA-pinned actions
 
-Use `velella-sh/offing@v0.1.6` for a fixed release, or resolve that tag to its
+Use `velella-sh/offing@v0.1.7` for a fixed release, or resolve that tag to its
 full release commit SHA and record the version in a comment:
 
 ```yaml
-- uses: velella-sh/offing@<release-commit-sha> # v0.1.6
+- uses: velella-sh/offing@<release-commit-sha> # v0.1.7
 ```
 
 In `git ls-remote --tags` output, use the peeled `^{}` line for an annotated
@@ -223,7 +223,7 @@ The outputs describe the findings that remain after baseline comparison, so a la
 The scan step must pass for the steps after it to run, so this example sets `fail-on-severity: none` and leaves the decision to the later steps:
 
 ```yaml
-- uses: velella-sh/offing@v0.1.6
+- uses: velella-sh/offing@v0.1.7
   id: offing
   with:
     fail-on-severity: none
@@ -247,7 +247,7 @@ Monorepos should not need one job per package. Set `paths` to a multi-line list 
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.6
+- uses: velella-sh/offing@v0.1.7
   with:
     paths: |
       packages/*
@@ -271,7 +271,7 @@ steps:
   - uses: actions/checkout@v6
     with:
       fetch-depth: 0
-  - uses: velella-sh/offing@v0.1.6
+  - uses: velella-sh/offing@v0.1.7
     with:
       pr-comment: "true"
 ```
@@ -327,7 +327,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ github.event.issue.number }}/head
-      - uses: velella-sh/offing@v0.1.6
+      - uses: velella-sh/offing@v0.1.7
 ```
 
 `/offing explain <finding-id>` replies with the finding, its location, replacement and deadline, the affected usages, and a link to every source. Take the id from an annotation's `Finding:` line, or from `offing scan . --json`.
@@ -375,7 +375,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.6
+      - uses: velella-sh/offing@v0.1.7
         with:
           fail-on-severity: none # the issue is the signal; do not fail the schedule
 ```
@@ -401,7 +401,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects, so fetch their history
-  - uses: velella-sh/offing@v0.1.6
+  - uses: velella-sh/offing@v0.1.7
     with:
       mode: diff
 ```
@@ -422,7 +422,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0   # diff mode archives the base and head SHAs from git objects
-  - uses: velella-sh/offing@v0.1.6
+  - uses: velella-sh/offing@v0.1.7
     with:
       mode: diff
 ```
@@ -495,7 +495,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: velella-sh/offing@v0.1.6
+      - uses: velella-sh/offing@v0.1.7
         id: scan
       - name: Publish aggregate badge data
         if: always() && steps.scan.outputs.badge-path != ''
@@ -553,7 +553,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: velella-sh/offing@v0.1.6
+  - uses: velella-sh/offing@v0.1.7
     with:
       upload-sarif: true
 ```

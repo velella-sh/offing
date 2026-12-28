@@ -1,1 +1,0 @@
-- Shrink the archive a `uses: velella-sh/offing` step downloads by leaving out benchmarks, docs, tests and validation data.

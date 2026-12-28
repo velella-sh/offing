@@ -1,1 +1,0 @@
-- The Action has 19 inputs instead of 55. Settings moved to the `action` key of `.offing.json`; `kube-version`, `auto-merge` and `policy` use the existing `kubeVersion`, `autoMerge` and `policy`/`extends` keys; `image-pull`, `sarif`, `upload-report`, `report-name`, `why-red-log`, `attribution` and the four `autopilot-*` caps are removed. (#1873)

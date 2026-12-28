@@ -1,1 +1,0 @@
-- Let `offing fix --actions` rewrite `runs-on` labels, including matrix, `include` and `exclude` values, when the Ebb runner rule names a replacement, and judge runner labels that come from a matrix. (#1861)
