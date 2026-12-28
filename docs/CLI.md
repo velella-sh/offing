@@ -68,9 +68,30 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--interactive` | Browse findings and open one in `$EDITOR`; falls back to plain text when stdout is not a terminal. |
 | `--by-owner` | Group findings by `CODEOWNERS` owner; files with no owner are listed as unowned. Supports `text` and `json` only. |
 | `--package <name>` | Monorepo: report one workspace package, by name or directory. See [Monorepos](#monorepos). |
+| `--why-red <file>` | Say whether a failed run's log or annotations show an end of life. Repeatable; text output only. See [Why is CI red?](#why-is-ci-red). |
 | `--no-cache` | Re-scan every file instead of using the cache. |
 
 The baseline, date, and ignore options also apply to `explain`, `context`, and `report-issue`, which scan the repository before they look up a finding.
+
+### Why is CI red?
+
+Download the evidence yourself, then give it to Offing. Offing reads only these files and calls no GitHub API.
+
+```bash
+gh run view <run-id> --log-failed > failed.log
+```
+
+```bash
+gh api repos/<owner>/<repo>/check-runs/<job-id>/annotations > annotations.json
+```
+
+```bash
+offing scan . --why-red failed.log --why-red annotations.json
+```
+
+The answer comes before the report. It says `end of life` only when an error line or a failure annotation carries a message GitHub prints for a removal: a retired `actions/upload-artifact`, `actions/download-artifact` or `actions/cache` version, the disabled `set-env` or `add-path` command, a runner brownout, or an unsupported macOS configuration. It names the evidence line and the matching findings. Anything else is `unknown`, which does not mean the run is healthy.
+
+In the Action, pass the same files as `why-red-log` and the answer goes to the job summary. Fetching them needs `actions: read` and `checks: read`, which the workflow grants explicitly.
 
 ### Scan a public repository
 

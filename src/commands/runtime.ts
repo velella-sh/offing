@@ -28,8 +28,7 @@ import { DataPinError } from "@velella/ebb/data";
 import { scanDemo } from "../demo.js";
 import { withEffort } from "../effort.js";
 import { builtInDetectors } from "../detectors/index.js";
-import { scanWithActionTree, scanWithBuiltIns } from "../scan-builtins.js";
-import { githubFleetToken } from "../fleet/remote.js";
+import { actionTreeRejection, scanCheckout } from "./internal/action-tree.js";
 import type { Finding, ScanSelection, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { applyScanSelection } from "../engine/index.js";
@@ -75,6 +74,7 @@ import {
   scopeToPackages,
   printByOwner,
 } from "./internal/scan-policy.js";
+import { readRunEvidence, redCauses, whyRedText } from "../why-red.js";
 
 export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
@@ -109,6 +109,7 @@ export const valueOptions: ReadonlySet<string> = new Set([
   "--runtime",
   "--kube-version",
   "--package",
+  "--why-red",
 ]);
 
 /** Optional file operands end at the next flag. A lone dash represents stdout. */
@@ -308,12 +309,12 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--no-cache is only available for the scan command.",
   },
   {
-    taken: (state) => state.args.includes("--action-tree"),
-    rejection: "--action-tree is only available for the scan command.",
-  },
-  {
     taken: (state) => state.args.includes("--package"),
     rejection: "--package is only available for the scan command.",
+  },
+  {
+    taken: (state) => state.args.includes("--why-red"),
+    rejection: "--why-red is only available for the scan command.",
   },
   {
     taken: (state) => hasSelectors(state),
@@ -350,13 +351,15 @@ const USAGE_GATES: readonly ((state: Prepared) => string | undefined)[] = [
     const rule = state.format === undefined ? undefined : FORMAT_COMMANDS.get(state.format);
     return rule && !rule.commands.includes(state.command) ? rule.rejection : undefined;
   },
-  (state) =>
-    state.args.includes("--action-tree") &&
-    (state.demo ||
-      ["--image", "--sbom", "--all"].some((flag) => state.args.includes(flag)) ||
-      state.positional.length > 1)
-      ? "--action-tree scans one repository."
-      : undefined,
+  actionTreeRejection,
+  (state) => {
+    if (!state.args.includes("--why-red")) return undefined;
+    const files = state.optionValues("--why-red");
+    if (files.length === 0 || files.some((file) => file.startsWith("-")))
+      return "--why-red needs a run log or annotation file.";
+    const other = state.args.includes("--json") || (state.format !== undefined && state.format !== "text");
+    return other || state.args.includes("--by-owner") ? "--why-red supports text output only." : undefined;
+  },
   (state) => SCAN_ONLY_FLAGS.find((flag) => flag.taken(state) && state.command !== "scan")?.rejection,
 ];
 
@@ -588,11 +591,7 @@ async function scanInput(state: Gated): Promise<ScanResult> {
   const sbom = state.optionValue("--sbom");
   if (sbom !== undefined) return scanSbomFile(sbom);
   if (state.demo) return scanDemo(builtInDetectors);
-  if (state.args.includes("--action-tree")) {
-    const token = await githubFleetToken();
-    return scanWithActionTree(state.pathArgument, { token, noCache: state.noCache });
-  }
-  return scanWithBuiltIns(state.pathArgument, { noCache: state.noCache });
+  return scanCheckout(state);
 }
 
 /** `baseline`: writes the current findings as suppressions, carrying the history of the file it replaces. */
@@ -674,6 +673,10 @@ async function printFindings(
   if (args.includes("--interactive") && !json && format === "text" && canBrowse(process.stdin, process.stdout)) {
     await browseFindings(result, { input: process.stdin, output: process.stdout });
     return undefined;
+  }
+  if (args.includes("--why-red")) {
+    const files = await readRunEvidence(state.optionValues("--why-red"));
+    process.stdout.write(`${whyRedText(redCauses(files, result.findings))}\n\n`);
   }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
   const identified = await identifyJsonScan(state, result);

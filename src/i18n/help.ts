@@ -556,6 +556,13 @@ export const HELP: Entries = {
     "aplica uma política de frota herdada",
     "یک سیاست ناوگان به‌ارث‌رسیده را اعمال می‌کند",
   ],
+  "say whether a failed run's log or annotations show an end of life; repeatable": [
+    "判断失败运行的日志或注解是否表明有内容终止支持；可重复使用",
+    "失敗した実行のログや注釈がサポート終了を示すかを判定する。繰り返し指定可",
+    "indica si el registro o las anotaciones de una ejecución fallida muestran un fin de vida; repetible",
+    "diz se o log ou as anotações de uma execução com falha mostram um fim de vida; pode ser repetida",
+    "می‌گوید گزارش یا annotation اجرای ناموفق پایان پشتیبانی را نشان می‌دهد یا نه؛ تکرارپذیر",
+  ],
   "scan a Linux container image": [
     "扫描 Linux 容器镜像",
     "Linux コンテナイメージをスキャンする",
