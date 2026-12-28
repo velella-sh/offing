@@ -448,7 +448,7 @@ The bundled scan is local and deterministic. When `upload-report` is `true`, the
 
 Forked pull requests receive the same read-only scan behavior; no repository secrets are required.
 
-With default inputs the Action gives a full result with a read-only token and no outbound network after install: the findings, annotations, outputs, local report and job summary are written on the runner. Check out with `fetch-depth: 0` so diff mode does not need to fetch the pull request commits; without it and without network, the run warns and scans the whole checkout. A comment or commit status that cannot be posted is a notice or warning, never a failed scan.
+With default inputs the Action gives a full result with a read-only token and no outbound network after install: the findings, annotations, outputs, local report and job summary are written on the runner. Check out with `fetch-depth: 0` so diff mode does not need to fetch the pull request commits; without it and without network, the run warns and scans the whole checkout. A comment or commit status that cannot be posted is a notice or warning, never a failed scan. The `Zero permission` workflow of this repository checks this on every pull request.
 
 ## README badge
 
