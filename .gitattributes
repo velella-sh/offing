@@ -21,6 +21,8 @@ Dockerfile* linguist-detectable=false
 # leave out what the Action never reads. A workflow that needs these paths from `git archive` must
 # first turn this off: echo '* -export-ignore' > .git/info/attributes
 /benchmarks export-ignore
-/docs export-ignore
+# docs/spec stays: CI's `$/` conformance action runs its checker from the downloaded archive.
+/docs/* export-ignore
+/docs/spec -export-ignore
 /tests export-ignore
 /validation export-ignore
