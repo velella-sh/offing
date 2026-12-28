@@ -143,6 +143,33 @@ export function workflowRunLines(contents: string, composite: boolean): Workflow
   return runsIn(document.contents, composite).flatMap(({ run, shell }) => runLines(run, shell, contents, lineCounter));
 }
 
+export interface WorkflowRunScript {
+  script: string;
+  shell: string;
+  /** The line the `run` value starts on; a block's script starts on the next one. */
+  line: number;
+  literal: boolean;
+}
+
+/** Every `run` script of a workflow, whole, as YAML reads it. */
+export function workflowRunScripts(contents: string): WorkflowRunScript[] {
+  const lineCounter = new LineCounter();
+  const document = parseDocument(contents, { lineCounter, prettyErrors: false });
+  if (document.errors.length > 0 || !isMap(document.contents)) return [];
+  return runsIn(document.contents, false).flatMap(({ run, shell }) =>
+    run.range
+      ? [
+          {
+            script: run.value,
+            shell,
+            line: lineCounter.linePos(run.range[0]).line,
+            literal: run.type === "BLOCK_LITERAL",
+          },
+        ]
+      : [],
+  );
+}
+
 export function isWorkflowCommandPath(path: string): boolean {
   return /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(path) || /(?:^|\/)action\.ya?ml$/i.test(path);
 }

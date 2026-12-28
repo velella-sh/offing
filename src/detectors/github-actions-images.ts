@@ -1,4 +1,4 @@
-import { isMap, isScalar, LineCounter, parseDocument } from "yaml";
+import { isMap, isScalar, isSeq, LineCounter, parseDocument } from "yaml";
 import type { YAMLMap } from "yaml";
 
 import { ruleFinding } from "../rule-finding.js";
@@ -8,6 +8,21 @@ import type { ImageRules } from "./container/image-lifecycle.js";
 import { parseImageReference } from "./container/parse-image.js";
 import { expandMatrix, matrixNote, resolveInput } from "./github-actions-matrix.js";
 import type { ResolvedInput } from "./github-actions-matrix.js";
+
+const DOCKER_USES = "docker://";
+
+/** The `uses: docker://image` of each step of a job. A `uses` value takes no expression. */
+function stepImages(job: YAMLMap, lines: LineCounter): ResolvedInput[] {
+  const steps = job.get("steps", true);
+  if (!isSeq(steps)) return [];
+  return steps.items.flatMap((step) => {
+    const node = isMap(step) ? step.get("uses", true) : undefined;
+    if (!isScalar(node) || typeof node.value !== "string" || !node.value.startsWith(DOCKER_USES) || !node.range)
+      return [];
+    const value = node.value.slice(DOCKER_USES.length);
+    return [{ value, line: lines.linePos(node.range[0]).line, expression: false }];
+  });
+}
 
 /** The `image` of a service or of a job container, which may also be written as a bare string. */
 function imageNode(value: unknown): unknown {
@@ -40,13 +55,42 @@ function declaredImages(contents: string): ResolvedInput[] {
       matrix: expandMatrix(document, job),
       env: [],
     };
-    return jobImageNodes(job).flatMap((node) =>
-      isScalar(node) && typeof node.value === "string" ? resolveInput(scope, node) : [],
-    );
+    return [
+      ...jobImageNodes(job).flatMap((node) =>
+        isScalar(node) && typeof node.value === "string" ? resolveInput(scope, node) : [],
+      ),
+      ...stepImages(job, lines),
+    ];
   });
 }
 
-/** Judges the `container:` and `services:` images of a workflow's jobs with the container image rules. */
+/** Judges one literal image with the container image rules. A dynamic or invalid value is skipped. */
+export function judgeImage(
+  value: string,
+  line: number,
+  path: string,
+  rules: ImageRules,
+  findings: DetectorFinding[],
+  unclassified: DetectorUnclassifiedReference[],
+  note = "",
+): void {
+  const image = parseImageReference(value);
+  if (!image) return;
+  const lifecycle = imageLifecycle(image, rules);
+  for (const { rule } of lifecycleMatches(lifecycle)) {
+    findings.push(ruleFinding(rule, path, line, `${path} uses ${value}${note}. ${rule.summary}`));
+  }
+  if (lifecycle.reason && rulesFor(image, rules)) {
+    unclassified.push({
+      component: image.repository,
+      reference: value,
+      reason: `${lifecycle.reason}${note}`,
+      location: { path, line },
+    });
+  }
+}
+
+/** Judges the `container:`, `services:` and `uses: docker://` images of a workflow's jobs. */
 export function judgeJobImages(
   contents: string,
   path: string,
@@ -64,19 +108,6 @@ export function judgeJobImages(
       });
       continue;
     }
-    const image = parseImageReference(value);
-    if (!image) continue;
-    const lifecycle = imageLifecycle(image, rules);
-    for (const { rule } of lifecycleMatches(lifecycle)) {
-      findings.push(ruleFinding(rule, path, line, `${path} uses ${value}${matrixNote(combinations)}. ${rule.summary}`));
-    }
-    if (lifecycle.reason && rulesFor(image, rules)) {
-      unclassified.push({
-        component: image.repository,
-        reference: value,
-        reason: `${lifecycle.reason}${matrixNote(combinations)}`,
-        location: { path, line },
-      });
-    }
+    judgeImage(value, line, path, rules, findings, unclassified, matrixNote(combinations));
   }
 }

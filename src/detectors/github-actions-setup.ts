@@ -10,7 +10,8 @@ import { classifyNodeVersion, setupRuntimeVersions } from "./github-actions-node
 import type { SetupInput, SetupNodeVersion } from "./github-actions-node.js";
 import { jdkRuleVersion, parseJdkVersion } from "./java/jdk-version.js";
 
-interface SetupAction extends SetupInput {
+/** What installs a runtime, and the rules that judge the version it installs. */
+export interface RuntimeSource {
   component: string;
   runtime: string;
   registry: string;
@@ -18,6 +19,8 @@ interface SetupAction extends SetupInput {
   /** Rewrites the written version into the plain form `classifyNodeVersion` reads. */
   plain?: (value: string) => string;
 }
+
+type SetupAction = SetupInput & RuntimeSource;
 
 function setupAction(component: string, key: string, rest: Omit<SetupAction, "action" | "component" | "key">) {
   return { component, key, action: new RegExp(`^${component}@`, "i"), ...rest };
@@ -101,8 +104,8 @@ function versions(contents: string, setup: SetupAction): SetupNodeVersion[] {
   );
 }
 
-function judge(
-  setup: SetupAction,
+export function judgeRuntimeVersion(
+  setup: RuntimeSource,
   entry: SetupNodeVersion,
   path: string,
   rules: readonly RegistryV2Rule[],
@@ -145,7 +148,7 @@ export async function judgeSetupActions(
       (rule) => rule.purl === setup.purl && !rule.usage,
     );
     for (const entry of entries) {
-      const { finding, reason } = judge(setup, entry, path, rules);
+      const { finding, reason } = judgeRuntimeVersion(setup, entry, path, rules);
       if (finding && !seen.has(finding.id)) {
         seen.add(finding.id);
         findings.push(finding);
