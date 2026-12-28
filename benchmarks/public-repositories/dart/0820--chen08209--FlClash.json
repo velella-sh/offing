@@ -195,6 +195,24 @@
         "url": "https://www.rust-lang.org/policies/security",
         "note": "At be84736605527034689c95bf27828ff27d912c5e, plugins/rust_api/rust/rust-toolchain.toml:3 reads `channel = \"1.99.0\"`. Rust 1.99 is no longer supported (deadline 2026-11-12)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/build.yaml",
+      "line": 343,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 343 of .github/workflows/build.yaml reads os: macos-15-intel."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build.yaml",
+      "line": 340,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 340 of .github/workflows/build.yaml reads os: ubuntu-22.04."
+      }
     }
   ]
 }

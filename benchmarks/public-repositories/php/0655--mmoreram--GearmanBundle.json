@@ -76,6 +76,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 22 of .github/workflows/test.yaml is `php-version: \"8.1\"`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/test.yaml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/workflows/test.yaml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

@@ -77,6 +77,24 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At eac7dcfd929aa9fe86ac3b6c11f56d5ddb68d1e8, .github/workflows/build.yml:20 reads `python-version: ['3.8', '3.9', '3.10', '3.11']`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .travis.yml reads - '3.7'."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .travis.yml reads dist: bionic."
+      }
     }
   ]
 }

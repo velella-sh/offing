@@ -282,6 +282,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 14 of .github/workflows/codspeed.yml is `UV_PYTHON: 3.14`, an env value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/ci.yml",
+      "line": 785,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 785 of .github/workflows/ci.yml reads - os: macos-15-intel."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/ci.yml",
+      "line": 787,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 787 of .github/workflows/ci.yml reads - os: macos-15-intel."
+      }
     }
   ]
 }

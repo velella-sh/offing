@@ -139,6 +139,69 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At c6d66085de13fca5bdd024908e2cc0e463debcd0, .github/workflows/release.yml:21 reads \"uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 25 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 36 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 51,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 51 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 64,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 64 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 75,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 75 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/release.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

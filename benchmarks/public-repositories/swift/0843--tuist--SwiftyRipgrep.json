@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .xcode-version reads `13.4.1`, an Xcode release older than 15. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 15 starting April 29, 2024 (https://developer.apple.com/news/upcoming-requirements/?id=04292024a)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/SwiftyRipgrep.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/SwiftyRipgrep.yml reads runs-on: macOS-12."
+      }
     }
   ]
 }

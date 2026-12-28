@@ -85,6 +85,42 @@
         "url": "https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
         "note": "At 58b7a54674ee3bf0c2351f21101181ca203a3d06, .github/workflows/build-and-test.yml:52 reads `uses: actions/upload-artifact@v2`. Removed actions/upload-artifact v1 and v2 (deadline 2024-06-30)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads dist: trusty."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .github/workflows/build-and-test.yml reads runs-on: ubuntu-18.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/workflows/build-and-test.yml reads runs-on: ubuntu-18.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 40 of .github/workflows/build-and-test.yml reads runs-on: ubuntu-18.04."
+      }
     }
   ]
 }

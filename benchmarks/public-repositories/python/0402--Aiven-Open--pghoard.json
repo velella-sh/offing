@@ -170,6 +170,24 @@
         "url": "https://pypi.org/project/rsa/",
         "note": "At 93d9010580bed65a27e2204e15a2102d2564e19a, pyproject.toml:128 reads \"\\\"rsa==4.9\\\",\". Ebb 0.2.2: rsa is archived on PyPI."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 17 of .github/workflows/build.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build.yml",
+      "line": 57,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 57 of .github/workflows/build.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

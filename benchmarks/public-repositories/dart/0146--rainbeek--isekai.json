@@ -168,6 +168,78 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 303 of ios/Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-cocoapods/action.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .github/actions/setup-cocoapods/action.yml reads uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-flutter/action.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/actions/setup-flutter/action.yml reads uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-flutter/action.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of .github/actions/setup-flutter/action.yml reads uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-gradle/action.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .github/actions/setup-gradle/action.yml reads uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-spm/action.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/actions/setup-spm/action.yml reads uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/cd_dev.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/cd_dev.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci_code.yml",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 105 of .github/workflows/ci_code.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-java.node20",
+      "path": ".github/actions/setup-flutter/action.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .github/actions/setup-flutter/action.yml reads - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4."
+      }
     }
   ]
 }

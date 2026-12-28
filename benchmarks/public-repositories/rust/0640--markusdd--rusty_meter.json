@@ -138,6 +138,51 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 6bd6b78b5fa063759bcc941ad528fd3c66371bd8, .github/workflows/rust.yml:65 reads \"- uses: actions-rs/toolchain@v1\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.create-release",
+      "path": ".github/workflows/release.yml",
+      "line": 270,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 270 of .github/workflows/release.yml reads uses: actions/create-release@latest."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 278,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 278 of .github/workflows/release.yml reads - uses: actions/upload-release-asset@latest."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 286,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 286 of .github/workflows/release.yml reads - uses: actions/upload-release-asset@latest."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 294,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 294 of .github/workflows/release.yml reads - uses: actions/upload-release-asset@latest."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions.upload-release-asset",
+      "path": ".github/workflows/release.yml",
+      "line": 302,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 302 of .github/workflows/release.yml reads - uses: actions/upload-release-asset@latest."
+      }
     }
   ]
 }

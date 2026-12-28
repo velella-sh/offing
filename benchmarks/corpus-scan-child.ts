@@ -3,6 +3,7 @@
 // Using a process rather than a worker thread keeps that true where a V8 abort is fatal to the
 // process (Windows). The parent is benchmarks/corpus-scan.ts.
 
+import { isPulledIn } from "../src/domain.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { configureActiveData } from "../src/ebb-data.js";
 import { scanRepository } from "../src/engine/index.js";
@@ -21,7 +22,7 @@ try {
   // Transitive findings (those with a dependency path) have no reviewed ground truth, so the corpus
   // scores only declared dependencies. Send the two fields the harness uses, not the whole finding.
   const findings: CorpusScannedFinding[] = scan.findings
-    .filter((finding) => finding.dependencyPath === undefined)
+    .filter((finding) => !isPulledIn(finding))
     .map((finding) => ({
       ruleId: finding.ruleId,
       ...(scannedAt === undefined ? {} : { severity: finding.severity }),

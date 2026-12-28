@@ -520,6 +520,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 3462ea73b1d13be62ea0ab49c2cccea4e603f176, .github/workflows/microk8s-ci.yaml:91 reads `python-version: \"3.13\"`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yaml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .github/workflows/release.yaml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

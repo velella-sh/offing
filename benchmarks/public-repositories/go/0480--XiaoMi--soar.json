@@ -12,6 +12,33 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.15`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.15 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads - \"1.12.x\"."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads - \"1.13.x\"."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .travis.yml reads dist: xenial."
+      }
     }
   ]
 }

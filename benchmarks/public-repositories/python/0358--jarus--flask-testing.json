@@ -3,5 +3,69 @@
   "commit": "5107691011fa891835c01547e73e991c484fa07f",
   "ecosystem": "python",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .travis.yml reads - \"3.8\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .travis.yml reads - \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of .travis.yml reads - \"3.5\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .travis.yml reads - \"3.6\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .travis.yml reads - \"3.7\"."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - bionic."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads - xenial."
+      }
+    }
+  ]
 }

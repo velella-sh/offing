@@ -51,6 +51,15 @@
         "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
         "note": "At 4b4ace2efce0b67763c853c33cb9691d8600b65b, sapio/Cargo.toml:19 declares `paste = \"1.0\"` under `[dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/rust.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/workflows/rust.yml reads os: [ubuntu-24.04, macos-15]."
+      }
     }
   ]
 }

@@ -39,6 +39,159 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 31 of .github/workflows/rack_conform.yml is `- { os: ubuntu-22.04 , ruby: '3.3' }`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/tests.yml",
+      "line": 169,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 169 of .github/workflows/tests.yml reads - { os: macos-14     , ruby: jruby }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/tests.yml",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 54 of .github/workflows/tests.yml reads macos-14, macos-15, macos-15-intel, macos-26,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/tests.yml",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 54 of .github/workflows/tests.yml reads macos-14, macos-15, macos-15-intel, macos-26,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/tests.yml",
+      "line": 171,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 171 of .github/workflows/tests.yml reads - { os: macos-15     , ruby: truffleruby }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/tests.yml",
+      "line": 54,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 54 of .github/workflows/tests.yml reads macos-14, macos-15, macos-15-intel, macos-26,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/rack_conform.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 30 of .github/workflows/rack_conform.yml reads - { os: ubuntu-22.04 , ruby: '3.2' }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/rack_conform.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/workflows/rack_conform.yml reads - { os: ubuntu-22.04 , ruby: '3.3' }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/rack_conform.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 32 of .github/workflows/rack_conform.yml reads - { os: ubuntu-22.04 , ruby: '3.4' }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ragel.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of .github/workflows/ragel.yml reads - { os: ubuntu-22.04 , ruby: head }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 162,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 162 of .github/workflows/tests.yml reads - { os: ubuntu-22.04 , ruby: jruby }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 163,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 163 of .github/workflows/tests.yml reads - { os: ubuntu-22.04 , ruby: jruby, no-ssl: ' no SSL' }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 165,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 165 of .github/workflows/tests.yml reads - { os: ubuntu-22.04 , ruby: truffleruby }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 166,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 166 of .github/workflows/tests.yml reads - { os: ubuntu-22.04 , ruby: truffleruby-head }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 53 of .github/workflows/tests.yml reads os: [ ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 68 of .github/workflows/tests.yml reads - { os: ubuntu-22.04    , ruby:  head , yjit: ' yjit'     }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 69 of .github/workflows/tests.yml reads - { os: ubuntu-22.04    , ruby:  3.2  , no-ssl: ' no SSL' }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 70 of .github/workflows/tests.yml reads - { os: ubuntu-22.04    , ruby: '3.0' , rack-v: ' rack2'  }."
+      }
     }
   ]
 }

@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Read Cargo.toml:34 at this commit: `failure = \"0.1.8\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads dist: trusty."
+      }
     }
   ]
 }

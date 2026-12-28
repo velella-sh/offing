@@ -111,6 +111,24 @@
         "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
         "note": "At 0486026f49b46cd4871a91d80831b84ed0de98bc, composer.lock:8519 reads \"\\\"version\\\": \\\"2.1.2\\\",\". Ebb 0.2.2: yiisoft/yii2-swiftmailer is abandoned."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "common/widgets/adminlet/resources/bower_components/Flot/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of common/widgets/adminlet/resources/bower_components/Flot/.travis.yml reads - 0.8."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "common/widgets/adminlet/resources/bower_components/morris.js/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of common/widgets/adminlet/resources/bower_components/morris.js/.travis.yml reads - 0.10."
+      }
     }
   ]
 }

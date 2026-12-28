@@ -319,6 +319,15 @@
         "url": "https://www.npmjs.com/package/tar",
         "note": "At 5a07ac2ae44ec2fcf892ba96e18f638402c7f8fb, package.json:28 reads \"\\\"tar\\\": \\\"^6.1.11\\\"\". Ebb 0.2.2: tar majors 0–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.alpine.eol-3.20-and-older",
+      "path": ".github/workflows/ci.yml",
+      "line": 100,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 100 of .github/workflows/ci.yml reads docker run --rm -v \"$PWD/install.sh:/install.sh:ro\" alpine:3.20 sh -c '."
+      }
     }
   ]
 }

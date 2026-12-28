@@ -13,7 +13,7 @@ import { FETCH_MARKER, isCheckoutUsable } from "../benchmarks/corpus-fetch.js";
 import { inBatches, resolveCorpusConcurrency } from "../benchmarks/corpus-harness.js";
 import { loadPublicCorpus } from "../benchmarks/public-corpus.js";
 import { builtInDetectors } from "../src/detectors/index.js";
-import type { Finding, ScanResult } from "../src/domain.js";
+import { type Finding, isPulledIn, type ScanResult } from "../src/domain.js";
 import { scanRepository } from "../src/engine/index.js";
 import { planFixReport } from "../src/fix/index.js";
 import type { FixerPatch } from "../src/fix/index.js";
@@ -67,7 +67,7 @@ export async function classifyCoverage(scan: ScanResult, plan: Plan = planFixRep
 }
 
 function tallyCause(causes: Causes, finding: Finding, reason: string): void {
-  const cause = finding.dependencyPath?.length ? "transitive dependency (declared only in a lockfile)" : reason;
+  const cause = isPulledIn(finding) ? "transitive dependency (declared only in a lockfile)" : reason;
   const row = causes.get(cause) ?? { findings: 0, rules: new Set<string>() };
   row.findings++;
   row.rules.add(finding.ruleId);

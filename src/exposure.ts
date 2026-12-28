@@ -2,7 +2,7 @@ import { t } from "./i18n.js";
 import { execFileSync } from "node:child_process";
 
 import type { Finding, SourceLocation } from "./domain.js";
-import { severityValues } from "./domain.js";
+import { isPulledIn, severityValues } from "./domain.js";
 
 const DAY_MS = 86_400_000;
 
@@ -91,7 +91,7 @@ export function exposureFromUsage(
     };
   }
   // The code that uses a pulled-in package sits inside another dependency, which usage analysis never reads.
-  if (finding.dependencyPath !== undefined) {
+  if (isPulledIn(finding)) {
     return {
       state: "in_triage",
       locations,

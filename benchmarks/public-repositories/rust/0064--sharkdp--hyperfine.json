@@ -66,6 +66,114 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 328 of .github/workflows/CICD.yml reads `uses: softprops/action-gh-release@v1`, which github-actions.action-gh-release.node20 reports."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/CICD.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 79 of .github/workflows/CICD.yml reads - { target: x86_64-apple-darwin         , os: macos-12                      }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/CICD.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 49,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 49 of .github/workflows/CICD.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 73,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 73 of .github/workflows/CICD.yml reads - { target: aarch64-unknown-linux-gnu   , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 74 of .github/workflows/CICD.yml reads - { target: arm-unknown-linux-gnueabihf , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 75,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 75 of .github/workflows/CICD.yml reads - { target: arm-unknown-linux-musleabihf, os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 77 of .github/workflows/CICD.yml reads - { target: i686-unknown-linux-gnu      , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 78,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 78 of .github/workflows/CICD.yml reads - { target: i686-unknown-linux-musl     , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 82 of .github/workflows/CICD.yml reads - { target: x86_64-unknown-linux-gnu    , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/CICD.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 83 of .github/workflows/CICD.yml reads - { target: x86_64-unknown-linux-musl   , os: ubuntu-20.04, use-cross: true }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/CICD.yml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 76 of .github/workflows/CICD.yml reads - { target: i686-pc-windows-msvc        , os: windows-2019                  }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/CICD.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 81 of .github/workflows/CICD.yml reads - { target: x86_64-pc-windows-msvc      , os: windows-2019                  }."
+      }
     }
   ]
 }

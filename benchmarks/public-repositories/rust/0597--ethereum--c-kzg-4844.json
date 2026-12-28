@@ -90,6 +90,33 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At a751e2d92abcd63b01d1400789789f5ea289a8b0, .github/workflows/nodejs-tests.yml:23 reads `- 26`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/rust-tests.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of .github/workflows/rust-tests.yml reads - host: macos-14."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/csharp-tests.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 25 of .github/workflows/csharp-tests.yml reads host: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/csharp-tests.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 30 of .github/workflows/csharp-tests.yml reads host: ubuntu-22.04."
+      }
     }
   ]
 }

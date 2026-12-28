@@ -59,6 +59,24 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At afd4fa478d8a214a17152caa6209b49a08066ea3, .github/workflows/pulls.yml:45 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-11",
+      "path": ".github/workflows/pulls.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 17 of .github/workflows/pulls.yml reads runs-on: macos-11."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-11",
+      "path": ".github/workflows/pulls.yml",
+      "line": 38,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 38 of .github/workflows/pulls.yml reads runs-on: macos-11."
+      }
     }
   ]
 }

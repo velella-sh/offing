@@ -467,6 +467,78 @@
         "url": "https://developer.android.com/google/play/requirements/target-sdk",
         "note": "At 8ef3b63e8d93f34e9f6c161823ff2bdfe50f1f0b, ui/flutter_old/android/app/build.gradle:50 reads \"targetSdk 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/build.yml",
+      "line": 212,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 212 of .github/workflows/build.yml reads runs-on: macos-15-intel."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+      "path": ".github/workflows/build.yml",
+      "line": 329,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 329 of .github/workflows/build.yml reads os: [ubuntu-22.04, ubuntu-22.04-arm]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+      "path": ".github/workflows/test.yml",
+      "line": 215,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 215 of .github/workflows/test.yml reads - os: ubuntu-22.04-arm."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build.yml",
+      "line": 329,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 329 of .github/workflows/build.yml reads os: [ubuntu-22.04, ubuntu-22.04-arm]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/test.yml",
+      "line": 214,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 214 of .github/workflows/test.yml reads - os: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/build.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/build.yml reads GO_VERSION: \"1.25.4\"."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/release.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/workflows/release.yml reads GO_VERSION: \"1.25.4\"."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.25",
+      "path": ".github/workflows/test.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/workflows/test.yml reads GO_VERSION: \"1.25.4\"."
+      }
     }
   ]
 }

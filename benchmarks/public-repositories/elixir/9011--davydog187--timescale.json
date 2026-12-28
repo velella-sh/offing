@@ -231,6 +231,42 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 123 of .github/workflows/ci.yml is `- elixir: 1.14`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/ci.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 45 of .github/workflows/ci.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 79 of .github/workflows/ci.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 99,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 99 of .github/workflows/ci.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

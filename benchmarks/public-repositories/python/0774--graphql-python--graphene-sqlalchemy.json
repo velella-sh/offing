@@ -181,6 +181,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 4ea6ee819600d65ad784c783a68321105a643d76, tox.ini:2 reads `envlist = pre-commit,py{39,310,311,312,313}-sql{12,13,14,20}`. Python 3.13 reaches end-of-life in October 2029 (deadline 2029-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/docs.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .github/workflows/docs.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

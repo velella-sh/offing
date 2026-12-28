@@ -2,6 +2,7 @@
 // The scan reads local checkouts only: this module has no network access and never executes repository
 // code. Its output is a starting point for review, never precision evidence.
 
+import { isPulledIn } from "../../src/domain.js";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -88,7 +89,7 @@ function compareFindings(left: UnreviewedFinding, right: UnreviewedFinding): num
 export function expectedFromFindings(findings: readonly ScannableFinding[]): UnreviewedFinding[] {
   const unique = new Map<string, UnreviewedFinding>();
   for (const finding of findings) {
-    if (finding.dependencyPath !== undefined) continue;
+    if (isPulledIn(finding)) continue;
     const expected: UnreviewedFinding = {
       ruleId: finding.ruleId,
       path: finding.location.path,

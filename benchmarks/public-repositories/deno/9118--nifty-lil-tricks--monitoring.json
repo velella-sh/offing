@@ -191,6 +191,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:82 at this commit: `deno-version: v1.x`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/version_bump.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/workflows/version_bump.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

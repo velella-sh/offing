@@ -448,6 +448,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 143 of .github/workflows/release.yaml is `java-version: '18'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/flutter-arm64-setup/action.yml",
+      "line": 87,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 87 of .github/actions/flutter-arm64-setup/action.yml reads uses: actions/cache@v4."
+      }
     }
   ]
 }

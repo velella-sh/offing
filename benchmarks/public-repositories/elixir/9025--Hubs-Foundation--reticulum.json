@@ -204,6 +204,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 80 of .github/workflows/lint-and-test.yml is `otp: '26.2.5.16'`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .github/workflows/lint-and-test.yml reads - 'ubuntu-22.04'."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/lint-and-test.yml",
+      "line": 87,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 87 of .github/workflows/lint-and-test.yml reads - 'ubuntu-22.04'."
+      }
     }
   ]
 }

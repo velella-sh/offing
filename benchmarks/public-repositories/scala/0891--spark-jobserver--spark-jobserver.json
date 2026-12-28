@@ -30,6 +30,24 @@
         "note": "Reviewed at this commit: read line 26 of docker-setups/hdfs_with_zookeeper/docker-compose.yml, which holds `image: zookeeper:3.5.6`; it matches the declared range of registry rule container.zookeeper.eol-3.7-and-older, whose sources record a container base image or Dockerfile form the container lifecycle rules mark as end-of-life or retired. Checked by AI agent under maintainer direction on 2026-11-07 by reading the cited line in the pinned checkout. Outcome: confirmed."
       },
       "line": 26
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .travis.yml reads - 1.7."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads dist: bionic."
+      }
     }
   ]
 }

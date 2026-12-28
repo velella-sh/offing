@@ -156,6 +156,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60, tox.ini:2 reads `envlist = py{310,311,312,313,314}-{default, use_chardet_on_py3}`. Python 3.14 reaches end-of-life in October 2030 (deadline 2030-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/run-tests.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/run-tests.yml reads os: [ubuntu-22.04, macOS-latest, windows-latest]."
+      }
     }
   ]
 }

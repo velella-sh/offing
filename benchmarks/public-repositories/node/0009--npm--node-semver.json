@@ -327,6 +327,33 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 6e05b7637396ac66522cff8731f07cfe0ef49a29, .github/workflows/release.yml:123 reads `node-version: 26.x`. Node.js 26 reaches end-of-life on 2029-04-30 (deadline 2029-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.github-script.node20",
+      "path": ".github/actions/create-check/action.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/actions/create-check/action.yml reads uses: actions/github-script@v7."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/ci-release.yml",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 88 of .github/workflows/ci-release.yml reads os: macos-15-intel."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/ci.yml",
+      "line": 65,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 65 of .github/workflows/ci.yml reads os: macos-15-intel."
+      }
     }
   ]
 }

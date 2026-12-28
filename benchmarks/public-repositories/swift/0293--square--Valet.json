@@ -3,5 +3,51 @@
   "commit": "43f517941ced37752c0cd5e2b53a3c9d021c848b",
   "ecosystem": "swift",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/workflows/ci.yml reads runs-on: macOS-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 63 of .github/workflows/ci.yml reads runs-on: macOS-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci.yml",
+      "line": 78,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 78 of .github/workflows/ci.yml reads runs-on: macOS-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 95 of .github/workflows/ci.yml reads runs-on: macOS-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/codeql.yml",
+      "line": 25,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 25 of .github/workflows/codeql.yml reads runs-on: macOS-15."
+      }
+    }
+  ]
 }

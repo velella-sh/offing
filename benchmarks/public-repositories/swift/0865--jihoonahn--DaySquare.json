@@ -39,6 +39,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 25 of .github/workflows/release.yml is `ruby-version: \"3.2.3\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/release.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/release.yml reads runs-on: macos-15."
+      }
     }
   ]
 }

@@ -33,6 +33,24 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 622bffadc074a1fa5cc4e0faa48deac94a8573c2, .github/workflows/npm-publish.yml:127 reads `node-version: '24'`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/npm-publish.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 48 of .github/workflows/npm-publish.yml reads runner: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/npm-publish.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 52 of .github/workflows/npm-publish.yml reads runner: macos-15."
+      }
     }
   ]
 }

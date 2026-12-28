@@ -21,6 +21,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 47 of build.gradle.kts reads `targetSdk= 31`. Google Play requires targetSdk 35+ for existing phone and tablet apps (https://developer.android.com/google/play/requirements/target-sdk)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/build.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

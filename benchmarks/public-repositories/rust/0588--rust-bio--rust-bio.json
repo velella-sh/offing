@@ -138,6 +138,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/rust.yml:92 at the pinned commit: `uses: actions/checkout@v2`. This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners (https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/workflows/rust-clippy.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 32 of .github/workflows/rust-clippy.yml reads uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af #@v1."
+      }
     }
   ]
 }

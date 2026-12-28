@@ -48,6 +48,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 7 of logs/Cargo.toml at this commit: `ansi_term = \"0.9\"`. The RustSec advisory database lists ansi-term as unmaintained (https://rustsec.org/advisories/RUSTSEC-2021-0139.html)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads dist: trusty."
+      }
     }
   ]
 }

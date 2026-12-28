@@ -165,6 +165,24 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 901ff18693da724af7f9e71ddde216ff2ddbe29e, docs/source/tutorials/EasyCV自监督训练-moco.ipynb:394 reads `\"version\": \"3.6.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/lint.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/lint.yaml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/publish.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/publish.yaml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

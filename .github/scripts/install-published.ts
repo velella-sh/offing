@@ -23,12 +23,14 @@ export function verifyRelease(packages: Record<string, LockedPackage>, version: 
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [version, directory] = process.argv.slice(2);
+  const [version, directory, ebbVersion] = process.argv.slice(2);
   if (!version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(version) || !directory) {
     throw new Error("Expected an exact Offing version and a temporary installation directory");
   }
   mkdirSync(directory, { recursive: true });
-  const manifest = { private: true, dependencies: { "@velella/offing": version } };
+  // A newer Ebb can appear mid-release; a comparison with the CI build must use the data that build used.
+  const overrides = ebbVersion ? { overrides: { "@velella/ebb": ebbVersion } } : {};
+  const manifest = { private: true, dependencies: { "@velella/offing": version }, ...overrides };
   writeFileSync(join(directory, "package.json"), JSON.stringify(manifest), { flag: "wx" });
   const npm = (...args: string[]) =>
     execFileSync("npm", [...args, "--registry=https://registry.npmjs.org", "--ignore-scripts", "--no-audit", "--no-fund"], {

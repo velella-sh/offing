@@ -12,6 +12,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/static-analysis.yml:29 at this commit: `php-version: \"8.2\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/static-analysis.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/workflows/static-analysis.yml reads runs-on: \"ubuntu-22.04\"."
+      }
     }
   ]
 }

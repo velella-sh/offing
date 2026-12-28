@@ -151,6 +151,33 @@
         "url": "https://pypi.org/pypi/mkdocs-material/json",
         "note": "At dd90eb67422b4c2d91a4dd79ec3e970d6f051b2a, pyproject.toml:118 reads \"mkdocs-material     = \\\"^9.7.3\\\"\". Ebb 0.2.2: mkdocs-material is deprecated on PyPI."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/dep-setup/action.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/actions/dep-setup/action.yml reads uses: actions/cache@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/dep-setup/action.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 52 of .github/actions/dep-setup/action.yml reads uses: actions/cache@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-python.node20",
+      "path": ".github/actions/dep-setup/action.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .github/actions/dep-setup/action.yml reads uses: actions/setup-python@v4. The action itself declares node16, not node20."
+      }
     }
   ]
 }

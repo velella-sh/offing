@@ -21,6 +21,33 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 1 of .xcode-version reads `14.1.0`, an Xcode release older than 15. Apple's App Store upcoming requirements require apps uploaded to App Store Connect to be built with Xcode 15 starting April 29, 2024 (https://developer.apple.com/news/upcoming-requirements/?id=04292024a)."
       }
+    },
+    {
+      "ruleId": "github-actions.action-gh-release.node20",
+      "path": ".github/actions/release/action.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 82 of .github/actions/release/action.yml reads uses: softprops/action-gh-release@v1. The action itself declares node16, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/tagpr.yaml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/workflows/tagpr.yaml reads runs-on: macos-12."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/update_formula.yaml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .github/workflows/update_formula.yaml reads runs-on: macos-12."
+      }
     }
   ]
 }
