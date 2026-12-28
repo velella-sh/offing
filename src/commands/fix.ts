@@ -6,6 +6,7 @@ import { githubActionsDetector } from "../detectors/github-actions.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanRepository } from "../engine/index.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
+import { planCheckedFixes } from "../fix/action-inputs.js";
 import { applyOnBranch } from "../fix/git.js";
 import { planFixReport, renderPatches } from "../fix/index.js";
 import { isUpgradeRuntime, planRuntimeUpgrade, UPGRADE_RUNTIMES } from "../fix/runtime-upgrade.js";
@@ -34,6 +35,7 @@ const FIX_FLAGS = new Set([
   "--lockfile",
   "--runtime",
   "--kube-version",
+  "--check-inputs",
 ]);
 
 /** False for an unknown flag, a second path, or a flag combination `fix` does not define. */
@@ -51,7 +53,7 @@ function conflictingFlags(has: (flag: string) => boolean): boolean {
     (has("--dry-run") && has("--branch")) ||
     (has("--json") && has("--show")) ||
     (has("--pr") && (printed || !(has("--actions") || has("--runtime")))) ||
-    (has("--runtime") && ["--actions", "--lockfile", "--show"].some(has)) ||
+    (has("--runtime") && ["--actions", "--check-inputs", "--lockfile", "--show"].some(has)) ||
     (has("--no-animation") && !has("--show")) ||
     (has("--lockfile") && has("--actions"))
   );
@@ -92,13 +94,18 @@ function usageProblem(
   runtime: UpgradeRuntime | undefined,
 ): string | undefined {
   if (!validFixArguments(args, positional))
-    return "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile]";
+    return "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs]";
   if (args.includes("--runtime") && !runtime) return `--runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`;
   return undefined;
 }
 
 /** The fixers' plan, or the runtime upgrade that replaces it, whose choice of line is said out loud. */
-async function planFor(scanned: ScanResult, runtime: UpgradeRuntime | undefined): Promise<FixPlan> {
+async function planFor(
+  scanned: ScanResult,
+  runtime: UpgradeRuntime | undefined,
+  checkInputs: boolean,
+): Promise<FixPlan> {
+  if (checkInputs) return (await planCheckedFixes(scanned, { token: await githubFleetToken() })).plan;
   if (!runtime) return planFixReport(scanned);
   const upgrade = await planRuntimeUpgrade(scanned.root, runtime, scanned.asOf ?? scanned.scannedAt.slice(0, 10));
   process.stderr.write(`${upgrade.note}\n`);
@@ -107,7 +114,7 @@ async function planFor(scanned: ScanResult, runtime: UpgradeRuntime | undefined)
 
 /** Actions with no automatic upgrade are reported with the reason, never dropped silently. */
 function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]): void {
-  if (!["--actions", "--lockfile", "--runtime"].some((flag) => args.includes(flag))) return;
+  if (!["--actions", "--check-inputs", "--lockfile", "--runtime"].some((flag) => args.includes(flag))) return;
   for (const { path, line, reason } of refusals)
     process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
 }
@@ -183,6 +190,7 @@ export const command: CliCommand = {
     "--lockfile",
     "--runtime",
     "--kube-version",
+    "--check-inputs",
   ],
   example: "offing fix . --dry-run",
   usage: [
@@ -190,12 +198,13 @@ export const command: CliCommand = {
     "  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes",
     "  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch",
     "  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network",
+    "  offing fix [path] --check-inputs         # compare action.yml of both action versions; holds a bump that drops a used input; uses the network",
     "  offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version",
     "  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images",
     "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
     "  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line",
   ],
-  usageSlots: [34, 35, 35.5, 35.55, 35.6, 35.7, 35.8],
+  usageSlots: [34, 35, 35.5, 35.55, 35.58, 35.6, 35.7, 35.8],
   run(args, ctx) {
     return afterGates("fix", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
@@ -211,7 +220,7 @@ export const command: CliCommand = {
       const json = state.args.includes("--json");
       const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
       const scanned = branch && json ? await identifyScan(scan) : scan;
-      const plan = await planFor(scanned, upgrade);
+      const plan = await planFor(scanned, upgrade, state.args.includes("--check-inputs"));
       if (state.args.includes("--lockfile")) await addTransitiveOverrides(scanned, plan);
       if (json && !branch) {
         process.stdout.write(`${JSON.stringify({ schemaVersion: "offing.fix.v1", ...plan }, null, 2)}\n`);

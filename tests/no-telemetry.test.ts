@@ -16,6 +16,8 @@ const approved = new Map([
   ["commands/data.ts", ["@velella/ebb/data", "node:http"]],
   // Loads Ebb's data module before the planner's network guard; it downloads nothing.
   ["fix/kit/worker.ts", ["@velella/ebb/data"]],
+  // Reads public `action.yml` files only for fix --check-inputs and the fix pull request paths (decision 0132).
+  ["fix/action-inputs.ts", ["fetch"]],
   ["fleet/http.ts", ["fetch"]],
   // Anonymous registry lookup occurs only through offing lineage --resolve-digests.
   ["lineage/registry.ts", ["fetch"]],

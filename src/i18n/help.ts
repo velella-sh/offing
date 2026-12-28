@@ -206,6 +206,13 @@ export const HELP: Entries = {
     "também substitui pacotes npm transitivos sem suporte; executa npm, pnpm ou yarn e usa a rede",
     "بسته‌های npm غیرمستقیمِ پایان‌عمررسیده را هم جایگزین می‌کند؛ npm، pnpm یا yarn را اجرا می‌کند و از شبکه استفاده می‌کند",
   ],
+  "compare action.yml of both action versions; holds a bump that drops a used input; uses the network": [
+    "比较 action 两个版本的 action.yml；若升级会去掉正在使用的输入则暂缓；会使用网络",
+    "action の両バージョンの action.yml を比較し、使用中の入力がなくなる更新は保留する。ネットワークを使う",
+    "compara action.yml de ambas versiones de la action; retiene la subida que elimina una entrada usada; usa la red",
+    "compara o action.yml das duas versões da action; retém a atualização que remove uma entrada usada; usa a rede",
+    "action.yml هر دو نسخهٔ action را مقایسه می‌کند؛ ارتقایی را که ورودیِ استفاده‌شده را حذف می‌کند نگه می‌دارد؛ از شبکه استفاده می‌کند",
+  ],
   "fix only the Kubernetes APIs removed by that cluster version": [
     "仅修复在该集群版本中移除的 Kubernetes API",
     "そのクラスタバージョンで削除される Kubernetes API のみを修正する",

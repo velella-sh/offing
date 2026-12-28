@@ -25,7 +25,8 @@ import { builtInDetectors } from "./detectors/index.js";
 import type { ScanResult } from "./domain.js";
 import type { Detector } from "./sdk.js";
 import { scanRepository } from "./engine/index.js";
-import { planFixReport, renderPatches } from "./fix/index.js";
+import { planCheckedFixes, type ActionSource } from "./fix/action-inputs.js";
+import { renderPatches } from "./fix/index.js";
 import type { FilePatch } from "./fix/index.js";
 import { FIX_COMMIT_MESSAGE } from "./fix/git.js";
 import { FIX_PR_PATCH, FIX_PR_PLAN, renderFixPullRequestBody } from "./fix-pr-body.js";
@@ -524,6 +525,16 @@ async function publicationStop(
   return reason ? { status: "deferred", fixes: 0, reason } : undefined;
 }
 
+async function pullRequestPlan(result: ScanResult, target: FixPullRequestTarget) {
+  if (target.plan) {
+    const custom = target.plannedFrom === undefined;
+    return { plan: target.plan, plannedFrom: target.plannedFrom ?? result, custom };
+  }
+  const { plan, plannedFrom, held } = await planCheckedFixes(result, target);
+  for (const line of held) console.log(line);
+  return { plan, plannedFrom, custom: false };
+}
+
 export async function publishFixPullRequest(
   result: ScanResult,
   target: FixPullRequestTarget,
@@ -535,7 +546,7 @@ export async function publishFixPullRequest(
     repository: target.repository,
     token: target.token,
   };
-  const plan = target.plan ?? (await planFixReport(result));
+  const { plan, plannedFrom, custom } = await pullRequestPlan(result, target);
   if (plan.patches.length === 0) return closeStaleFixPullRequest(github, root, branch);
 
   const remote = await inspectRemoteBranch(root, branch);
@@ -544,8 +555,7 @@ export async function publishFixPullRequest(
   const allowed = target.autoMerge ?? [];
   const stopped = await publicationStop(github, root, remote, existing, merging, allowed);
   if (stopped) return stopped;
-  const custom = target.plan !== undefined && target.plannedFrom === undefined;
-  const contributed = await plannedFixers(target.plannedFrom ?? result, plan, allowed, custom);
+  const contributed = await plannedFixers(plannedFrom, plan, allowed, custom);
   const { verification, confidence, body, fixes, head } = await commitAndVerify(result, target, branch, plan);
   const artifactPath = target.artifactRoot
     ? await writeArtifacts(target.artifactRoot, verification, confidence, plan)
@@ -579,7 +589,7 @@ export async function publishGroupedFixes(
   const limits = (await loadConfig(root))?.pullRequests;
   // A runtime upgrade is one ecosystem already.
   if (target.plan || limits?.groupBy !== "ecosystem") return [await publishFixPullRequest(result, target)];
-  const groups = await ecosystemPlans(result);
+  const groups = await ecosystemPlans(result, target);
   const artifactRoot =
     target.artifactRoot && groups.length
       ? await mkdtemp(join(target.artifactRoot, "offing-fix-prs-"))
@@ -603,11 +613,12 @@ export async function publishGroupedFixes(
   return outcomes.length ? outcomes : [{ status: "nothing", fixes: 0 }];
 }
 
-async function ecosystemPlans(result: ScanResult) {
+async function ecosystemPlans(result: ScanResult, source: ActionSource) {
   const groups = [];
   for (const ecosystem of [...new Set(result.findings.map(({ detector }) => detector))].sort()) {
-    const plannedFrom = { ...result, findings: result.findings.filter(({ detector }) => detector === ecosystem) };
-    const plan = await planFixReport(plannedFrom);
+    const share = { ...result, findings: result.findings.filter(({ detector }) => detector === ecosystem) };
+    const { plan, plannedFrom, held } = await planCheckedFixes(share, source);
+    for (const line of held) console.log(line);
     if (plan.patches.length) groups.push({ ecosystem, branch: `${FIX_PR_BRANCH}-${ecosystem}`, plannedFrom, plan });
   }
   return groups;

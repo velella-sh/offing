@@ -160,6 +160,15 @@ function bumpAction(line: string, action: string, major: number): string {
   return `${match[1]}${target.slice(0, separator)}@v${major}${match[3]}`;
 }
 
+/** The action and both versions a finding's edit would move `line` between, or undefined when it leaves the line. */
+export function actionBump(finding: Finding, line: string): { action: string; from: string; to: string } | undefined {
+  const edit = isSetupRuntimeFinding(finding) || !isActionRule(finding.ruleId) ? undefined : actionEdit(finding);
+  if (!edit || bumpAction(line, edit.action, edit.major) === line) return undefined;
+  const target = USES_LINE.exec(line)?.[2] ?? "";
+  const separator = target.lastIndexOf("@");
+  return { action: target.slice(0, separator), from: target.slice(separator + 1), to: `v${edit.major}` };
+}
+
 /** The refusal for a finding whose line the edit left unchanged, or undefined when there is nothing to report. */
 function refusalFor(
   finding: Finding,

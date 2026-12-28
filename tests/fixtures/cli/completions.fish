@@ -173,6 +173,7 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l pr
 complete -c offing -n '__fish_seen_subcommand_from fix' -l lockfile
 complete -c offing -n '__fish_seen_subcommand_from fix' -l runtime
 complete -c offing -n '__fish_seen_subcommand_from fix' -l kube-version
+complete -c offing -n '__fish_seen_subcommand_from fix' -l check-inputs
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l path
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l project-file
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l json

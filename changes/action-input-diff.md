@@ -1,0 +1,1 @@
+- Warn about removed or changed action inputs: `offing fix --check-inputs`, `fix --pr` and `fix-pr` compare `action.yml` of both versions and keep a step on its version when an input it uses is gone. (#1867)
