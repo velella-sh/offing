@@ -18,6 +18,7 @@ import { loadImageRules } from "./container/image-lifecycle.js";
 import { matrixNote } from "./github-actions-matrix.js";
 import { judgeJobImages } from "./github-actions-images.js";
 import { judgeRunners, runnerRuleIndex } from "./github-actions-runners.js";
+import { judgeRunSteps } from "./github-actions-run-steps.js";
 import { judgeSetupPython } from "./github-actions-runtime.js";
 import { judgeSetupActions } from "./github-actions-setup.js";
 import { classifyNodeVersion, setupNodeVersions } from "./github-actions-node.js";
@@ -331,7 +332,10 @@ export class GitHubActionsDetector implements Detector {
       await judgeSetupActions(contents, path, findings, unclassified);
       judgeRunners(contents, path, runnerRules, findings, unclassified);
 
-      if (imageRules) judgeJobImages(contents, path, imageRules, findings, unclassified);
+      if (imageRules) {
+        judgeJobImages(contents, path, imageRules, findings, unclassified);
+        await judgeRunSteps(contents, path, imageRules, findings, unclassified);
+      }
 
       judgeActionReferences(contents, path, rulesByAction, shaRegistry, findings, unclassified);
     }

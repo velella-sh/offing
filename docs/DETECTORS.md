@@ -189,6 +189,23 @@ Besides the action reference itself, the GitHub Actions detector reads one runti
 
 It also judges every job's `runs-on` label (a string, a list, or the `labels` of a `group`) with the `github-actions.runner.*` rules. A label written as an expression, and a rule's label beside `self-hosted`, are unclassified.
 
+### Versions and images in `run` scripts
+
+The `container:`, `services:` and `uses: docker://` images of a job are judged with the container image rules. In `run` scripts, the detector reads only these literal commands:
+
+| Command | Judged as |
+|---|---|
+| `nvm install N`, `nvm use N`, `fnm install N`, `fnm use N`, `volta install node@N` | Node.js |
+| `curl` or `wget` of `deb.nodesource.com/setup_N.x` or `rpm.nodesource.com/setup_N.x` | Node.js |
+| `pyenv install N` | Python |
+| `rbenv install N`, `rvm install N`, `rvm use N` | Ruby |
+| `docker run IMAGE`, `docker container run IMAGE` | Container image |
+
+- The script is split into commands, never executed or expanded. Comments, heredoc bodies and quoted text (`echo "nvm install 14"`) are not commands. Steps whose `shell` is `python`, `node`, `perl` or `ruby` are skipped.
+- A version that is a variable, an expression or an alias (`$NODE_VERSION`, `lts/*`) is unclassified. An image with a variable is skipped, as a job image is.
+- A `docker run` with an option Offing does not know is skipped, because that option may take the next word as its value.
+- Not read: composite actions, commands inside a quoted string (`bash -c "..."`), `docker pull` and `docker build`, and other installers (`asdf`, `sdk`, `n`).
+
 - A literal version names a release line: `6.0.x`, `6.0`, `6.0.100`, and the SDK band `6.0.4xx` are all .NET 6.
 - A multi-line value (`dotnet-version: |`) is judged per entry, and each finding points at that entry's line.
 - An expression such as `${{ matrix.dotnet }}`, a floating major (`6.x`, `6`), a pre-release (`7.0.100-preview.1`), or any other form is unclassified with its file and line, never guessed.

@@ -84,7 +84,7 @@ test("ignores supported, local, Docker, dynamic, and unknown SHA-pinned actions"
       - uses: actions/checkout
       - uses: actions/checkout@
       - uses: ./local-action
-      - uses: docker://alpine:3.20
+      - uses: docker://ghcr.io/owner/tool:1
       - uses: owner/action@\${{ inputs.ref }}
       - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 `);
