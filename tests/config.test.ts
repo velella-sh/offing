@@ -334,3 +334,10 @@ test("validateConfig reads the first set spelling of a key and words each path-l
   );
   assert.throws(() => validateConfig({ baseline: "" }), /Invalid baseline path in .*cannot be empty/);
 });
+
+test("validateConfig: selfHostedLabels takes non-empty strings only", () => {
+  assert.deepEqual(validateConfig({ selfHostedLabels: [" gpu-box "] }).selfHostedLabels, ["gpu-box"]);
+  for (const selfHostedLabels of ["gpu-box", [""], [1]]) {
+    assert.throws(() => validateConfig({ selfHostedLabels }), ConfigError);
+  }
+});

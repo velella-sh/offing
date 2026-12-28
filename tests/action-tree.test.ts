@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { scanWithActionTree, scanWithBuiltIns } from "../src/scan-builtins.js";
+import { runCli } from "./cli-runner.js";
 
 /** A GitHub API that serves `action.yml` by `owner/repo`; every ref resolves to one commit. */
 function fakeGitHub(actions: Record<string, string>) {
@@ -104,6 +105,22 @@ test("fails the scan when GitHub refuses a request, so a partial tree is never r
     await assert.rejects(scanWithActionTree(root, { cacheDirectory: join(root, "cache") }), /failed with 403/);
   } finally {
     globalThis.fetch = real;
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("the CLI takes --action-tree only for a scan of one repository", async () => {
+  // A local action only, so the scan reads nothing from GitHub.
+  const root = await repository("./local");
+  try {
+    const env = { GITHUB_TOKEN: "unused" };
+    const scan = await runCli(["scan", root, "--action-tree", "--json"], { env });
+    assert.equal(scan.code, 0, scan.stderr);
+    const demo = await runCli(["scan", "--demo", "--action-tree"], { env });
+    assert.match(demo.stderr, /--action-tree scans one repository/);
+    const baseline = await runCli(["baseline", root, "--action-tree"], { env });
+    assert.match(baseline.stderr, /only available for the scan command/);
+  } finally {
     await rm(root, { recursive: true, force: true });
   }
 });

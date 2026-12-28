@@ -116,3 +116,29 @@ test("a rule without a replacement label is refused and produces no patch", asyn
   assert.deepEqual(await githubActionsUsesFixer.plan(result, (_, reason) => reasons.push(reason)), []);
   assert.deepEqual(reasons, ["The rule names no replacement runner label."]);
 });
+
+test("declared self-hosted labels get no runner finding, also with a warm cache", async () => {
+  const workflow = [
+    "jobs:",
+    "  own:",
+    "    runs-on: [GPU-box, ubuntu-20.04]",
+    "  reused:",
+    "    runs-on: ubuntu-18.04",
+    "  mixed:",
+    "    runs-on: ${{ matrix.os }}",
+    "    strategy:",
+    "      matrix:",
+    "        os: [self-hosted, ubuntu-18.04, ubuntu-20.04]",
+    "",
+  ].join("\n");
+  const root = await repository(workflow);
+  const lines = async () =>
+    (await scanRepository(root, detectors)).findings.map(({ location }) => location.line ?? 0).sort((x, y) => x - y);
+  assert.deepEqual(await lines(), [3, 5, 10, 10]);
+  await writeFile(join(root, ".offing.json"), JSON.stringify({ selfHostedLabels: ["gpu-box", "ubuntu-18.04"] }));
+  const result = await scanRepository(root, detectors);
+  assert.deepEqual(
+    result.findings.map(({ ruleId, location }) => [ruleId, location.line]),
+    [["github-actions.runner.ubuntu-20-04", 10]],
+  );
+});
