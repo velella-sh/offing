@@ -75,6 +75,76 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 16.5.0 at .tool-versions line 4."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 15 of .gitlab-ci.yml declares `image: python:2.7-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 18 of .gitlab-ci.yml declares `image: python:3.3-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 21 of .gitlab-ci.yml declares `image: python:3.4-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 24 of .gitlab-ci.yml declares `image: python:3.5-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 27 of .gitlab-ci.yml declares `image: python:3.6-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 30 of .gitlab-ci.yml declares `image: python:3.7-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 33 of .gitlab-ci.yml declares `image: python:3.8-alpine`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

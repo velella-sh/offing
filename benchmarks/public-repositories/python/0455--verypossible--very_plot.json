@@ -31,6 +31,26 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 7fafb3bd5d26a2ec7dea98b6edfb392658e589ea, examples/blog_examples.ipynb:200 reads `\"version\": \"3.8.0\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".circleci/config.yml",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 60 of .circleci/config.yml declares `image: circleci/python:3.8.0`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".circleci/config.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 9 of .circleci/config.yml declares `image: circleci/python:3.8.0`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

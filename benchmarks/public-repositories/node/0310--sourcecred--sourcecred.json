@@ -143,6 +143,16 @@
         "url": "https://www.npmjs.com/package/rimraf",
         "note": "At 3da222ebe44c110f265063cfa99316ed5c1fa0b3, packages/sourcecred/package.json:68 reads \"\\\"rimraf\\\": \\\"^3.0.2\\\",\". Ebb 0.2.2: rimraf majors 1–3 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".circleci/config.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://nodejs.org/en/about/eol",
+        "note": "Reviewed at this commit: line 11 of .circleci/config.yml declares `image: circleci/node:12`, a release the reviewed rule container.node.eol-21-and-older covers (https://nodejs.org/en/about/eol). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

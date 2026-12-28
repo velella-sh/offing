@@ -98,6 +98,16 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At f9c0dd4550db13a17ad8ac9394666ef137c3353a, notebooks/Plot_locations_and_create_strip_log.ipynb:452 reads `\"version\": \"3.9.13\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://devguide.python.org/versions/",
+        "note": "Reviewed at this commit: line 24 of .gitlab-ci.yml declares `image: python:3.8-buster`, a release the reviewed rule container.python.eol-3.10-and-older covers (https://devguide.python.org/versions/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }

@@ -57,6 +57,26 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 42 of multiarch.Dockerfile reads `FROM debian:buster-slim`. These Debian releases no longer receive LTS security updates from the vendor. (Debian LTS, https://wiki.debian.org/LTS)."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "Reviewed at this commit: line 40 of .gitlab-ci.yml declares `name: postgres:12-alpine`, a release the reviewed rule container.postgres.eol-13-and-older covers (https://www.postgresql.org/support/versioning/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
+    },
+    {
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": ".gitlab-ci.yml",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "url": "https://www.postgresql.org/support/versioning/",
+        "note": "Reviewed at this commit: line 61 of .gitlab-ci.yml declares `name: postgres:12-alpine`, a release the reviewed rule container.postgres.eol-13-and-older covers (https://www.postgresql.org/support/versioning/). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }
