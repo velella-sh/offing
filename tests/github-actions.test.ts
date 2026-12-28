@@ -1,6 +1,6 @@
 import { parseRegistry } from "../src/parse-registry.js";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
@@ -11,6 +11,8 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import { actionRuleIndex, GitHubActionsDetector, matchingActionRule } from "../src/detectors/github-actions.js";
+import { runnerRuleIndex } from "../src/detectors/github-actions-runners.js";
+import { loadDataFile } from "../src/ebb-data.js";
 
 const temporaryRoots: string[] = [];
 
@@ -598,4 +600,46 @@ test("a floating Node.js release line is unclassified when it straddles an Ebb r
       location: { path: ".github/workflows/ci.yml", line: 10 },
     },
   ]);
+});
+
+const runnerFixtures = resolve("tests/fixtures/github-actions/runner-labels");
+
+test("runner labels are judged in string, list, and group form with the rule's severity, date, and source", async () => {
+  const { findings } = await new GitHubActionsDetector().analyze({ root: resolve(runnerFixtures, "positive") });
+  assert.deepEqual(
+    findings.map((finding) => [finding.ruleId, finding.location.line, finding.severity, finding.deadline]),
+    [
+      ["github-actions.runner.ubuntu-20-04", 5, "high", "2025-04-15"],
+      ["github-actions.runner.macos-12", 9, "high", "2024-12-03"],
+      ["github-actions.runner.windows-2019", 14, "high", "2025-06-30"],
+      ["github-actions.runner.ubuntu-22-04", 20, "low", "2027-04-17"],
+      ["github-actions.runner.macos-13", 24, "high", "2025-12-08"],
+    ],
+  );
+  assert.ok(findings.every((finding) => finding.sources.length > 0));
+});
+
+test("self-hosted and dynamic runner labels are unclassified and produce no runner finding", async () => {
+  const analysis = await new GitHubActionsDetector().analyze({ root: resolve(runnerFixtures, "negative") });
+  assert.deepEqual(analysis.findings, []);
+  assert.deepEqual(
+    analysis.unclassified.map(({ reference, location }) => [reference, location.line]),
+    [
+      ["ubuntu-20.04", 10],
+      ["${{ matrix.os }}", 14],
+    ],
+  );
+});
+
+test("every label with an Ebb runner rule is recognized", async () => {
+  const registry = JSON.parse(
+    await readFile(resolve("node_modules/@velella/ebb/registry/github-actions.json"), "utf8"),
+  ) as { rules: Array<{ id: string }> };
+  const count = registry.rules.filter(({ id }) => id.startsWith("github-actions.runner.")).length;
+  const rules = runnerRuleIndex(validateRegistryV2(await loadDataFile("registry/github-actions.json")).rules);
+  assert.equal(rules.size, count);
+  const jobs = [...rules.keys()].map((label, index) => `  job${index}:\n    runs-on: ${label}\n`).join("");
+  const root = await repositoryWithWorkflow(`jobs:\n${jobs}`);
+  const findings = await new GitHubActionsDetector().scan({ root });
+  assert.equal(findings.length, count);
 });

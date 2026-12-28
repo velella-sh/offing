@@ -40,7 +40,12 @@ test("this repository's workflows and Action pin every third-party action to a f
 
 test("the self-scan reports no unclassified action reference", async () => {
   const analysis = await new GitHubActionsDetector().analyze({ root: resolve(".") });
-  assert.deepEqual(analysis.unclassified ?? [], []);
+  // The repository's matrix jobs write `runs-on` as an expression, which is unclassified by design.
+  assert.deepEqual(analysis.unclassified?.filter(({ component }) => component !== "runs-on") ?? [], []);
+  assert.deepEqual(
+    analysis.findings.filter(({ ruleId }) => ruleId.startsWith("github-actions.runner.")),
+    [],
+  );
 });
 
 test("a floating reference is caught, and a pinned or local one is not", () => {

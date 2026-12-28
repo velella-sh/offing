@@ -34,7 +34,7 @@
     {
       "ecosystems": ["github-actions"],
       "name": "GitHub Actions",
-      "coverage": "Selected first-party Action lifecycle rules and exact workflow locations."
+      "coverage": "Selected first-party Action lifecycle rules, removed and ending hosted runner labels in `runs-on`, and exact workflow locations."
     },
     {
       "ecosystems": ["nodejs", "npm"],
