@@ -4,6 +4,8 @@ Status: accepted
 
 Amended for 0.1.7 ([#1830](https://github.com/velella-sh/offing/issues/1830)): GitLab CI and CircleCI images are judged by the software inside them. The first version left them unjudged because no GitLab source retires an image. That is still true, but an image tagged `node:14` runs an ended runtime whoever pulls it, so the finding is about the runtime or base image and never says that GitLab or CircleCI removed anything.
 
+Amended for 0.1.7 ([#1834](https://github.com/velella-sh/offing/issues/1834)): the detector also reads literal images in Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions, and judges them the same way. A `Jenkinsfile` is read as text and Groovy is never evaluated. The files and their limits are listed on [the compatibility page](../compatibility/ci-runner-images.md).
+
 Offing will add a `ci-images` detector for CI configuration in GitLab CI, CircleCI, and Azure Pipelines. It reports image lifecycle risks at the file and line of the declaration and provides migration context from reviewed registry rules: retirements of the platform's own images that its authoritative documentation states, and the end of life of the software inside a container image. It follows the existing [detector SDK](../DETECTORS.md) and [v2 registry](0004-registry-v2.md); it adds no engine behavior or scan-time network access.
 
 ## What the platforms say about image lifecycle

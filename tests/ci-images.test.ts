@@ -280,3 +280,34 @@ test("a migration packet for an Azure hosted-image finding names the file, steps
   assert.ok(packet.steps.some((step) => step.id === "align-vm-image-surfaces"));
   assert.ok(packet.verification.some((check) => check.command === "gitlab-ci-lint || circleci config validate"));
 });
+
+test("Jenkins, Bitbucket, Travis, Buildkite, Woodpecker, Drone and Cloud Build are read", async () => {
+  const analysis = await detector.analyze({ root: resolve(fixtures, "more-ci") });
+  const found: Record<string, number[]> = {};
+  for (const { location } of analysis.findings) (found[location.path] ??= []).push(location.line ?? 0);
+  assert.deepEqual(found, {
+    ".buildkite/pipeline.yml": [5, 11],
+    ".drone.yml": [4, 9],
+    ".travis.yml": [1, 4, 8, 9],
+    ".woodpecker/build.yaml": [3, 6],
+    "bitbucket-pipelines.yml": [1, 5, 11],
+    "cloudbuild.yaml": [2],
+    Jenkinsfile: [3, 6, 12],
+  });
+  assert.deepEqual(
+    analysis.unclassified.map((item) => [item.location.path, item.location.line, item.reference]),
+    [
+      [".travis.yml", 5, "node lts/*"],
+      ["bitbucket-pipelines.yml", 15, "$IMAGE"],
+      ["cloudbuild.yaml", 4, "gcr.io/cloud-builders/docker"],
+      ["cloudbuild.yaml", 5, "$_BUILDER"],
+      ["Jenkinsfile", 13, "node:${NODE}"],
+      ["Jenkinsfile", 14, "node:$"],
+    ],
+  );
+  assert.match(
+    analysis.findings.find((finding) => finding.location.path === ".travis.yml" && finding.location.line === 4)
+      ?.summary ?? "",
+    /uses node 14\. This is about the runtime version, not a Travis CI retirement\./,
+  );
+});

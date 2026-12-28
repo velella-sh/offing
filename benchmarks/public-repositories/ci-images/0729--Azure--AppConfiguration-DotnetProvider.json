@@ -150,6 +150,15 @@
         "url": "https://www.nuget.org/packages/xunit",
         "note": "At 1fd01ba6fbc23e833cf117e1396e6aa701cd64b3, tests/Tests.AzureAppConfiguration/Tests.AzureAppConfiguration.csproj:24 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.7.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:2 at this commit: `dist: trusty` names a version in the reviewed rule container.ubuntu.eol-20.04-and-older's affected range. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
+      }
     }
   ]
 }
