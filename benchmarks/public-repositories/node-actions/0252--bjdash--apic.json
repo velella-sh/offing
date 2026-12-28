@@ -39,6 +39,24 @@
         "kind": "maintainer-review",
         "note": "Read package.json:80 at this commit: `\"tslint\": \"^6.1.3\",`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:3 at this commit: `dist: trusty`; the declaration matches the rule."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .travis.yml:10 at this commit: `- 17`; the declaration matches the rule."
+      }
     }
   ]
 }

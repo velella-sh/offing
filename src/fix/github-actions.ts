@@ -4,6 +4,7 @@ import { isAbsolute, relative, resolve } from "node:path";
 
 import { patchFor } from "./codemods/shared/edits.js";
 import type { Edit } from "./codemods/shared/edits.js";
+import { planRunnerLabels } from "./codemods/shared/runner-labels.js";
 import { isSetupRuntimeFinding, setupRuntimePlanner } from "./codemods/shared/setup-runtime.js";
 import { undatedReason } from "../cooldown.js";
 import type { Finding, ScanResult } from "../domain.js";
@@ -24,16 +25,31 @@ interface Targets {
   lines: Map<number, ActionEdit>;
   findings: Finding[];
   runtimes: Finding[];
+  runners: Finding[];
 }
 
-function collectTargets(result: ScanResult, refuse: Refuse | undefined, held?: string): Map<string, Targets> {
+function collectTargets(
+  result: ScanResult,
+  refuse: Refuse | undefined,
+  held: string | undefined,
+  runnersHeld: string | undefined,
+): Map<string, Targets> {
   const targets = new Map<string, Targets>();
   for (const finding of result.findings) {
     const path = finding.location.path;
     if (!path.startsWith(".github/workflows/")) continue;
-    const entry: Targets = targets.get(path) ?? { lines: new Map(), findings: [], runtimes: [] };
+    const entry: Targets = targets.get(path) ?? { lines: new Map(), findings: [], runtimes: [], runners: [] };
     if (isSetupRuntimeFinding(finding)) {
       entry.runtimes.push(finding);
+      targets.set(path, entry);
+      continue;
+    }
+    if (finding.ruleId.startsWith("github-actions.runner.")) {
+      if (runnersHeld !== undefined) {
+        refuse?.(finding, runnersHeld);
+        continue;
+      }
+      entry.runners.push(finding);
       targets.set(path, entry);
       continue;
     }
@@ -59,18 +75,26 @@ function collectTargets(result: ScanResult, refuse: Refuse | undefined, held?: s
   return targets;
 }
 
-/** Rewrites `uses: owner/action@vN` to the major version the rule names. SHA-pinned and floating references are left alone. */
+/**
+ * Rewrites `uses: owner/action@vN` to the major version the rule names, and runner labels to the label the rule names.
+ * SHA-pinned and floating references are left alone.
+ */
 export const githubActionsUsesFixer = defineCodemod({
   id: "github-actions-uses",
   rules: ["github-actions.*", "nodejs.runtime.*", "python.runtime.*"],
   async plan(result, refuse) {
-    const targets = collectTargets(result, refuse, await undatedReason(result.root, "A newer action release"));
+    const targets = collectTargets(
+      result,
+      refuse,
+      await undatedReason(result.root, "A newer action release"),
+      await undatedReason(result.root, "A newer runner image"),
+    );
     const planRuntime = setupRuntimePlanner(result);
 
     const patches: FilePatch[] = [];
-    for (const [path, { lines, findings, runtimes }] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
+    for (const [path, { lines, findings, runtimes, runners }] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
       const decline = (reason: string) => {
-        for (const finding of [...findings, ...runtimes]) refuse?.(finding, reason);
+        for (const finding of [...findings, ...runtimes, ...runners]) refuse?.(finding, reason);
       };
       const absolute = resolve(result.root, path);
       const inside = relative(resolve(result.root), absolute);
@@ -88,12 +112,13 @@ export const githubActionsUsesFixer = defineCodemod({
         continue;
       }
       const runtimeEdits = await planRuntime(before, runtimes, refuse);
+      const runnerEdits = await planRunnerLabels(before, runners, refuse);
       const original = before.split("\n");
       const updated = original.map((line, index) => {
         const edit = lines.get(index + 1);
         return edit ? bumpAction(line, edit.action, edit.major) : line;
       });
-      const patch = patchFor(path, before, [...runtimeEdits, ...actionEdits(original, updated)], true);
+      const patch = patchFor(path, before, [...runtimeEdits, ...runnerEdits, ...actionEdits(original, updated)], true);
       if (patch) patches.push(patch);
       for (const finding of findings) {
         const reason = refusalFor(finding, original, updated, lines);
