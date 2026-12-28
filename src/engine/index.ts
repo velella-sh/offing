@@ -7,6 +7,7 @@ import { getActiveData } from "../ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data";
 import { staleDataWarning } from "../data-text.js";
 import { applyKubeTarget } from "../kube-target.js";
+import { applySelfHostedLabels } from "../self-hosted-labels.js";
 import type { DataInfo, Finding, ScanResult, UnclassifiedReference } from "../domain.js";
 import type { ScanFileSystem } from "../file-system.js";
 import { nodeFileSystem } from "../node-file-system.js";
@@ -180,6 +181,11 @@ async function analyzeRepository(
   return { analyses, repoFiles };
 }
 
+/** Drops the findings `.offing.json` settings rule out. */
+async function applyRepositorySettings(root: string, findings: readonly Finding[]): Promise<Finding[]> {
+  return applySelfHostedLabels(root, await applyKubeTarget(root, findings));
+}
+
 /** Runs the same detectors and cache as a full scan for consumers that only need lifecycle findings. */
 export async function scanRepositoryFindings(
   root: string,
@@ -190,7 +196,7 @@ export async function scanRepositoryFindings(
   await active.read("registry/nodejs.json");
   const { analyses } = await analyzeRepository(scanWorkspace(root, {}), detectors, active.info.version);
   const findings = sortFindings(analyses.flatMap((analysis) => analysis.findings));
-  return { findings: await applyKubeTarget(resolve(root), findings) };
+  return { findings: await applyRepositorySettings(resolve(root), findings) };
 }
 
 export async function cachedRepositoryFindings(
@@ -210,7 +216,7 @@ export async function cachedRepositoryFindings(
     noCache: false,
     getFileHash: fileHashReader(root, nodeFileSystem),
   });
-  return analyses && applyKubeTarget(resolve(root), sortFindings(analyses.flatMap(({ findings }) => findings)));
+  return analyses && applyRepositorySettings(resolve(root), sortFindings(analyses.flatMap(({ findings }) => findings)));
 }
 
 /** Runs the detectors over a repository and returns the sorted, deduplicated findings. */
@@ -229,7 +235,7 @@ export async function scanRepository(
     root: workspace.context.root,
     scannedAt: workspace.context.scannedAt,
     detectors,
-    findings: await applyKubeTarget(workspace.context.root, findings),
+    findings: await applyRepositorySettings(workspace.context.root, findings),
     references,
     repoFiles,
     fileSystem: workspace.fileSystem,
