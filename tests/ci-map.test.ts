@@ -93,7 +93,7 @@ test("text and HTML say the state in words, and HTML escapes job ids", async () 
   const html = renderHtml(result);
   assert.match(html, /<td>X Broken<\/td><td>2024-04-30<\/td>/);
   assert.match(html, /&lt;script&gt;/);
-  assert.doesNotMatch(html.split('<script type="application/json"')[0] ?? "", /<script>/);
+  assert.doesNotMatch(html.split('<script type="application/json"')[0] ?? "", /<script>/i);
 });
 
 test("a large map keeps one aligned row per job", async () => {
