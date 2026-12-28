@@ -1,0 +1,1 @@
+- The Action keeps the suggested baseline in the job summary when a read-only token or a blocked network stops the pull request comment, says when it skips the commit status of a fork, and CI now runs it with a read-only token and no outbound network. (#1877, #1878)

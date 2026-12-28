@@ -44,3 +44,11 @@ test("the commit status is posted to the server's statuses endpoint", async (con
     description: "1 lifecycle finding, gate failed",
   });
 });
+
+test("a fork pull request gets a notice instead of a commit status", async (context) => {
+  const fetched = context.mock.method(globalThis, "fetch", async () => new Response("{}", { status: 201 }));
+  const logged = context.mock.method(console, "log", () => {});
+  await postForgeStatus({ ...forgejo, GITHUB_REPOSITORY: "owner/repo" }, "abc123", 1, false, true);
+  assert.equal(fetched.mock.callCount(), 0);
+  assert.match(String(logged.mock.calls[0]?.arguments[0]), /commit status skipped/);
+});
