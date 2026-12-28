@@ -38,8 +38,11 @@ async function compare(next: string | undefined) {
   const server = createServer((request, response) => {
     const url = request.url ?? "";
     requests.push(url);
-    const commit = /\/commits\/v(\d+)$/.exec(url)?.[1];
-    if (commit) return response.end(JSON.stringify({ sha: commit.repeat(40).slice(0, 40) }));
+    // The answer never repeats the request: only which of two fixed commits it names.
+    if (url.includes("/commits/")) {
+      const sha = (url.endsWith("/v4") ? "4" : "5").repeat(40);
+      return response.end(JSON.stringify({ sha }));
+    }
     const metadata = url.includes("ref=4444") ? OLD : next;
     if (metadata === undefined) return response.writeHead(500).end("{}");
     response.end(JSON.stringify({ content: Buffer.from(metadata).toString("base64") }));
