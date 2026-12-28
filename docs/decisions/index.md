@@ -150,3 +150,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0128](0128-remove-ebb-duplicates.md) | Remove the interfaces that repeat Ebb's job | `check`, `lookup`, `recommend`, `rules lint`, `check_dependency`, and `recommend_version` are gone; `new-rule` is `new-fixtures`. |
 | [0129](0129-first-screen.md) | Put `scan`, `fix` and `guard` on the first screen | Short `--help`; `--help --all` lists everything; `countdown`, `glance`, `status-card`, `timelapse` and `wrapped` are removed. |
 | [0130](0130-scan-ci-jobs.md) | Scan output lists CI jobs with their break date | Optional `jobs` array in the scan report; text and HTML draw it as a timeline. |
+| [0131](0131-scan-remote-repository.md) | `scan owner/repo` fetches a public repository | The one scan form that uses the network: no token, no repository code, nothing left behind. |

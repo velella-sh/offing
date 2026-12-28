@@ -1,13 +1,13 @@
 ---
 title: "CLI reference"
-description: "Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan uses the network."
+description: "Every command runs locally. Scans read repository files and bundled lifecycle data; only scan owner/repo fetches the repository first."
 ---
 
 # CLI reference
 
 `offing --help` prints the three main jobs, `scan`, `fix` and `guard`; `offing --help --all` prints every command with an example. This page is the readable version of the same reference: what each command does, which flags it takes, and the exit codes a script or agent can rely on. Passing `--help` after a command name prints the full list too.
 
-Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan uses the network. Only `data update` and the Skill install in `setup --yes` download anything; see [Privacy](PRIVACY.md).
+Every command runs locally. Scans read repository files and bundled lifecycle data, and no scan of a local path uses the network. Only `scan <owner>/<repo>`, `data update` and the Skill install in `setup --yes` download anything; see [Privacy](PRIVACY.md).
 
 See [Offing configuration](CONFIG.md) for `offing config validate [path] [--json]` and editor completion.
 
@@ -42,6 +42,7 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 
 | Flag | What it does |
 | --- | --- |
+| `<owner>/<repo>` | Scan a public GitHub repository by name. See [Scan a public repository](#scan-a-public-repository). |
 | `[path...]` | Directory to scan, default `.`. Several paths scan several projects and report per-project and combined counts. With several paths only `--json` and `--format text\|json` are accepted, and `--baseline` and `--write-status` are rejected. |
 | `--format <format>` | Output format; see the table below. |
 | `--json` | Same as `--format json`. |
@@ -69,6 +70,16 @@ Finds lifecycle risks in a repository and prints each one with its severity, exa
 | `--no-cache` | Re-scan every file instead of using the cache. |
 
 The baseline, date, and ignore options also apply to `explain`, `context`, and `report-issue`, which scan the repository before they look up a finding.
+
+### Scan a public repository
+
+```bash
+npx @velella/offing scan expressjs/express
+```
+
+One `owner/repo` argument with nothing at that local path is read from github.com. A local path with the same name wins, so `./owner/repo` is always local. This is the only form of `scan` that uses the network. It needs `git` and no token, and sends no credentials.
+
+Offing fetches the default branch at depth 1 and checks out only the files its detectors read, plus `CODEOWNERS`, into a temporary directory. It runs no hooks and no repository code, ignores the repository's Offing configuration, writes no scan cache, and deletes the directory when the scan ends. `--write-status` is rejected. `--baseline` files are read from your current directory.
 
 ### Monorepos
 

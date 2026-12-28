@@ -58,6 +58,8 @@ import { scanSbomFile } from "../sbom-scan.js";
 import { selectorValuesSummary, unknownSelectors } from "../scan-selectors.js";
 import { EXIT_CODES, type CommandContext, type FailureClass, type Gated, type Prepared } from "./types.js";
 import { artifactFlag, artifactScanProblem } from "../cli-artifact-scan.js";
+import { FleetHostError } from "../fleet/host.js";
+import { isRemoteRepository, withRemoteRepository } from "./internal/remote-scan.js";
 import { repositoryPredictions } from "../predicted/forecast.js";
 import {
   checkLookahead,
@@ -405,6 +407,7 @@ export async function repositoryPhase(state: Gated, ctx: CommandContext): Promis
   if (state.command === "scan" && (state.positional.length > 1 || all.directory !== undefined)) {
     return preScanPhase(state, ctx) ?? multiScanPhase(state, all.directory, ctx);
   }
+  if (await isRemoteScan(state)) return preScanPhase(state, ctx) ?? runRemoteScan(state, ctx);
   if (!state.demo) {
     const rootProblem = await repositoryRootProblem(state.pathArgument);
     if (rootProblem) return ctx.failActionable("usage", rootProblem);
@@ -474,6 +477,26 @@ export async function runScanPipeline(command: string, args: readonly string[], 
   const pre = preScanPhase(gated, ctx);
   if (pre !== undefined) return pre;
   return runScanFamily(gated, ctx);
+}
+
+async function isRemoteScan(state: Gated): Promise<boolean> {
+  if (state.command !== "scan" || state.demo || state.args.includes("--all")) return false;
+  return state.positional.length === 1 && isRemoteRepository(state.pathArgument);
+}
+
+/** `scan owner/repo`: the only form of `scan` that uses the network. */
+async function runRemoteScan(state: Gated, ctx: CommandContext): Promise<number> {
+  if (state.args.includes("--write-status")) return ctx.fail("usage", "--write-status needs a local path.");
+  const name = state.pathArgument;
+  try {
+    return await withRemoteRepository(name, (directory) =>
+      // The cache is off so that nothing about the temporary copy stays on disk.
+      runScanFamily({ ...state, pathArgument: directory, rootLabel: name, noCache: true }, ctx),
+    );
+  } catch (error) {
+    if (error instanceof FleetHostError) return ctx.fail("data", error.message);
+    throw error;
+  }
 }
 
 function runArtifactScan(state: Gated, artifact: ReturnType<typeof artifactFlag>, ctx: CommandContext) {
@@ -715,29 +738,30 @@ async function renderScanReport(
   const artifact = artifactFlag(state);
   const showAll = state.args.includes("--show-all");
   const firstRun = command === "scan" && !artifact && !(await hasPersonalConfig());
+  const shown = state.rootLabel === undefined ? result : { ...result, root: state.rootLabel };
   if (format !== undefined) {
     const reporter = getScanReporter(format);
     if (reporter) {
       if (format === "html") {
-        return reporter.render(result, {
+        return reporter.render(shown, {
           // Only the shareable HTML report carries a forecast; building it would otherwise slow every other format down.
           forecast: command === "scan" ? buildForecast(result, await bundledRules(), asOf) : undefined,
         });
       }
       if (format === "sarif") {
         const sarifCategory = artifact ? `offing-${artifact.slice(2)}` : state.demo ? "offing-demo" : undefined;
-        return reporter.render(result, {
+        return reporter.render(shown, {
           sarifCategory,
           sarifSuppressions,
           predictions: sarifCategory === undefined ? await repositoryPredictions(result.root, asOf) : undefined,
         });
       }
-      if (format === "mermaid") return reporter.render(result, { asOf });
-      return reporter.render(result, { firstRun, showAll });
+      if (format === "mermaid") return reporter.render(shown, { asOf });
+      return reporter.render(shown, { firstRun, showAll });
     }
   }
-  if (json) return renderJson(result);
-  return renderText(result, { firstRun, showAll });
+  if (json) return renderJson(shown);
+  return renderText(shown, { firstRun, showAll });
 }
 
 /** Context always has a finding id by the time runScanFamily runs; this keeps TypeScript aligned. */
