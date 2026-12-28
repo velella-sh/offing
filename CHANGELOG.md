@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- Add `offing scan --action-tree`: judge the actions that actions use, and their Node.js runtimes, and show which workflow action brings each one in. It reads `action.yml` from the GitHub API, so it is off by default. (#1842, #1843)
-
 ## 0.1.6 - 2026-12-28
 
 - Support the GitHub Action on Windows and macOS runners; CI runs its conformance check on both. (#1691)
