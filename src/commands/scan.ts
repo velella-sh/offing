@@ -30,6 +30,7 @@ export const command: CliCommand = {
     "--exclude",
     "--kube-version",
     "--package",
+    "--why-red",
   ],
   example: "offing scan . --fail-on high",
   usage: [
@@ -56,8 +57,9 @@ export const command: CliCommand = {
     "  offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines",
     "  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy",
     "  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image",
+    "  offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable",
   ],
-  usageSlots: [0, 0.5, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4],
+  usageSlots: [0, 0.5, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4, 30.5],
   run(args, ctx) {
     const target = args[0];
     if (target?.startsWith("image:")) return runScanPipeline("scan", ["--image", target, ...args.slice(1)], ctx);

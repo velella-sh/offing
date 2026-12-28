@@ -74,6 +74,7 @@ import {
   scopeToPackages,
   printByOwner,
 } from "./internal/scan-policy.js";
+import { readRunEvidence, redCauses, whyRedText } from "../why-red.js";
 
 export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
@@ -108,6 +109,7 @@ export const valueOptions: ReadonlySet<string> = new Set([
   "--runtime",
   "--kube-version",
   "--package",
+  "--why-red",
 ]);
 
 /** Optional file operands end at the next flag. A lone dash represents stdout. */
@@ -311,6 +313,10 @@ const SCAN_ONLY_FLAGS: readonly { readonly taken: (state: Prepared) => boolean; 
     rejection: "--package is only available for the scan command.",
   },
   {
+    taken: (state) => state.args.includes("--why-red"),
+    rejection: "--why-red is only available for the scan command.",
+  },
+  {
     taken: (state) => hasSelectors(state),
     rejection: "--only and --exclude are only available for the scan command.",
   },
@@ -344,6 +350,14 @@ const USAGE_GATES: readonly ((state: Prepared) => string | undefined)[] = [
   (state) => {
     const rule = state.format === undefined ? undefined : FORMAT_COMMANDS.get(state.format);
     return rule && !rule.commands.includes(state.command) ? rule.rejection : undefined;
+  },
+  (state) => {
+    if (!state.args.includes("--why-red")) return undefined;
+    const files = state.optionValues("--why-red");
+    if (files.length === 0 || files.some((file) => file.startsWith("-")))
+      return "--why-red needs a run log or annotation file.";
+    const other = state.args.includes("--json") || (state.format !== undefined && state.format !== "text");
+    return other || state.args.includes("--by-owner") ? "--why-red supports text output only." : undefined;
   },
   (state) => SCAN_ONLY_FLAGS.find((flag) => flag.taken(state) && state.command !== "scan")?.rejection,
 ];
@@ -658,6 +672,10 @@ async function printFindings(
   if (args.includes("--interactive") && !json && format === "text" && canBrowse(process.stdin, process.stdout)) {
     await browseFindings(result, { input: process.stdin, output: process.stdout });
     return undefined;
+  }
+  if (args.includes("--why-red")) {
+    const files = await readRunEvidence(state.optionValues("--why-red"));
+    process.stdout.write(`${whyRedText(redCauses(files, result.findings))}\n\n`);
   }
   if (state.command === "scan" && args.includes("--by-owner")) return printByOwner(state, result, ctx);
   const identified = await identifyJsonScan(state, result);

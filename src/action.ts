@@ -45,6 +45,7 @@ import type { Baseline, ExpiredPolicy } from "./baseline.js";
 import { configureActiveData } from "./ebb-data.js";
 import { classifyError, EXIT_CODES, OffingError } from "./offing-error.js";
 import { detectForge, keepTokenOnForge, postForgeStatus } from "./forge.js";
+import { publishWhyRed } from "./why-red.js";
 
 /** The branch the onboarding app opens its pull request from. */
 const ONBOARDING_BRANCH = "offing/onboarding";
@@ -444,7 +445,14 @@ const plural = (count: number): string => (count === 1 ? "" : "s");
 
 /** A `/offing` comment is answered instead of scanned. True when that was this run. */
 /** Inputs only a scan honors: setting one keeps the default mode on scan. */
-const SCAN_ONLY_INPUTS = ["INPUT_SBOM", "INPUT_IMAGE", "INPUT_PATHS", "INPUT_BASELINE", "INPUT_RELEASE-GATE-DAYS"];
+const SCAN_ONLY_INPUTS = [
+  "INPUT_SBOM",
+  "INPUT_IMAGE",
+  "INPUT_PATHS",
+  "INPUT_BASELINE",
+  "INPUT_RELEASE-GATE-DAYS",
+  "INPUT_WHY-RED-LOG",
+];
 
 /** The mode and annotation inputs, checked before anything runs. An empty mode means diff where it can apply. */
 function readModeInputs(env: Env): { inputMode: "scan" | "diff"; inputAnnotations: AnnotationMode | undefined } {
@@ -720,6 +728,7 @@ async function reportOutcome(
   if (packetDirectory) await setOutput("agent-packet-path", packetDirectory);
   const forecast = await publishForecast(outcome, ctx, forecastMonths);
   await publishScanSummaries(outcome, ctx, proposal, forecast, posted);
+  await publishWhyRed(ctx.env["INPUT_WHY-RED-LOG"], resolve(ctx.workspace, ctx.root), outcome.result, writeSummary);
   if (!posted) await postFixSuggestions(outcome, ctx.event);
   await publishActionFixes(outcome.result, ctx.env, ctx.event.repository, ctx.fork, {
     setOutput,
