@@ -65,7 +65,10 @@ export function actionRuleIndex(rules: readonly RegistryV2Rule[]): Map<string, R
 
 async function loadRegistry() {
   const { rules } = validateRegistryV2(await loadDataFile("registry/github-actions.json"));
-  return { rulesByAction: actionRuleIndex(rules), runnerRules: runnerRuleIndex(rules) };
+  return {
+    rulesByAction: actionRuleIndex(rules),
+    runnerRules: runnerRuleIndex(rules),
+  };
 }
 
 export async function loadShaRegistry(
@@ -246,13 +249,36 @@ const VERSION_SOURCE_NOTE: Record<ResolvedReference["source"], string> = {
   tag: "",
 };
 
+/**
+ * The rule one reference falls under. A rule for every version, such as an archived action, also covers a branch or an
+ * unrecorded SHA, whose version cannot be read.
+ */
+export function judgeReference(
+  rules: readonly RegistryV2Rule[],
+  reference: ActionReference,
+  shas: ReadonlyMap<string, string> | undefined,
+): { rule: RegistryV2Rule; resolved: ResolvedReference } | undefined {
+  const resolved = resolveReference(reference.ref, reference.comment, shas);
+  const rule = resolved
+    ? matchingActionRule(rules, resolved.version)
+    : rules.find(({ vers }) => vers === "vers:semver/*");
+  return rule ? { rule, resolved: resolved ?? { version: reference.ref, source: "tag" } } : undefined;
+}
+
+/** The rule's own wording, else the successors Ebb names. */
+function replacementOf(rule: DeprecationRule & Pick<RegistryV2Rule, "replacements">): string | undefined {
+  const successors = rule.replacements?.filter(({ kind }) => kind === "successor").map(({ name }) => name);
+  return rule.replacement ?? (successors?.join(", ") || undefined);
+}
+
 export function outdatedActionFinding(
   reference: ActionReference,
-  rule: DeprecationRule,
+  rule: DeprecationRule & Pick<RegistryV2Rule, "replacements">,
   resolved: ResolvedReference,
   path: string,
 ): DetectorFinding {
   const note = VERSION_SOURCE_NOTE[resolved.source].replace("VERSION", resolved.version);
+  const replacement = replacementOf(rule);
   return {
     id: `${rule.id}:${path}:${reference.line}`,
     ruleId: rule.id,
@@ -260,7 +286,7 @@ export function outdatedActionFinding(
     summary: `${reference.action}@${reference.ref}${note}: ${rule.summary}`,
     severity: rule.severity,
     location: { path, line: reference.line },
-    ...(rule.replacement ? { replacement: rule.replacement } : {}),
+    ...(replacement ? { replacement } : {}),
     ...(rule.deadline ? { deadline: rule.deadline } : {}),
     ...(rule.migration ? { migration: rule.migration } : {}),
     sources: rule.sources,
@@ -279,20 +305,19 @@ function judgeActionReferences(
   for (const reference of parseActionReferences(contents)) {
     const rules = rulesByAction.get(reference.action);
     if (!rules) continue;
-    const resolved = resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action));
-    if (!resolved) {
+    const judged = judgeReference(rules, reference, shaRegistry.get(reference.action));
+    if (judged) {
+      findings.push(outdatedActionFinding(reference, judged.rule, judged.resolved, path));
+    } else if (!resolveReference(reference.ref, reference.comment, shaRegistry.get(reference.action))) {
       const skipped = unresolvedShaReference(reference, path);
       if (skipped) unclassified.push(skipped);
-      continue;
     }
-    const rule = matchingActionRule(rules, resolved.version);
-    if (rule) findings.push(outdatedActionFinding(reference, rule, resolved, path));
   }
 }
 
 export class GitHubActionsDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "7";
+  readonly version = "8";
   readonly id = "github-actions";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {

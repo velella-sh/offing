@@ -14,6 +14,8 @@ import type { FilePatch, Refuse } from "./types.js";
 
 /** `actions/checkout@v5 or later`: the only replacement wording that names an exact action and major version. */
 const ACTION_REPLACEMENT = /^([a-z0-9._-]+\/[a-z0-9._/-]+)@v(\d+) or later$/i;
+/** `owner/new@v3` or `owner/new@<sha> # v3.1.1`: a successor whose inputs `fix --check-inputs` has compared. */
+export const ACTION_SWAP = /^([a-z0-9._-]+\/[a-z0-9._-]+)@(v\d+|[0-9a-f]{40} # v\d+\.\d+\.\d+)$/i;
 const USES_LINE = /^(\s*(?:-\s*)?uses\s*:\s*["']?)([^\s#"']+)(.*)$/;
 const TAG_REF = /^v?(\d+)(?:\.\d+){0,2}$/;
 const EXACT_TAG = /^v?(\d+)\.\d+\.\d+$/;
@@ -38,9 +40,34 @@ interface ActionEdit {
 
 interface Targets {
   lines: Map<number, ActionEdit>;
+  /** The successor reference to write, by line. */
+  swaps: Map<number, string>;
   findings: Finding[];
   runtimes: Finding[];
   runners: Finding[];
+}
+
+/** Records the rewrite one action finding asks for, or refuses it. */
+function addActionTarget(
+  entry: Targets,
+  finding: Finding,
+  refuse: Refuse | undefined,
+  held: string | undefined,
+): boolean {
+  const { line } = finding.location;
+  if (line === undefined || held !== undefined) {
+    refuse?.(finding, line === undefined ? "The finding names no line to rewrite." : (held ?? ""));
+    return false;
+  }
+  const edit = actionEdit(finding);
+  if (ACTION_SWAP.test(finding.replacement ?? "")) entry.swaps.set(line, finding.replacement ?? "");
+  else if (edit) entry.lines.set(line, edit);
+  else {
+    refuse?.(finding, unwritable(finding));
+    return false;
+  }
+  entry.findings.push(finding);
+  return true;
 }
 
 function collectTargets(
@@ -53,7 +80,13 @@ function collectTargets(
   for (const finding of result.findings) {
     const path = finding.location.path;
     if (!path.startsWith(".github/workflows/")) continue;
-    const entry: Targets = targets.get(path) ?? { lines: new Map(), findings: [], runtimes: [], runners: [] };
+    const entry: Targets = targets.get(path) ?? {
+      lines: new Map(),
+      swaps: new Map(),
+      findings: [],
+      runtimes: [],
+      runners: [],
+    };
     if (isSetupRuntimeFinding(finding)) {
       entry.runtimes.push(finding);
       targets.set(path, entry);
@@ -69,25 +102,55 @@ function collectTargets(
       continue;
     }
     if (!isActionRule(finding.ruleId)) continue;
-    if (finding.location.line === undefined) {
-      refuse?.(finding, "The finding names no line to rewrite.");
-      continue;
-    }
-    if (held !== undefined) {
-      refuse?.(finding, held);
-      continue;
-    }
-    const edit = actionEdit(finding);
-    if (!edit) {
-      const suggestion = finding.replacement ? ` Suggested replacement: ${finding.replacement}.` : "";
-      refuse?.(finding, `The rule's replacement does not name an action and a major version.${suggestion}`);
-      continue;
-    }
-    entry.lines.set(finding.location.line, edit);
-    entry.findings.push(finding);
-    targets.set(path, entry);
+    if (addActionTarget(entry, finding, refuse, held)) targets.set(path, entry);
   }
   return targets;
+}
+
+function unwritable({ ruleId, replacement }: Finding): string {
+  if (ruleId.startsWith("github-actions.archived.") && replacement)
+    return `Ebb names ${replacement} as the successor. Run \`offing fix --check-inputs\` to replace it when the inputs are equivalent.`;
+  const suggestion = replacement ? ` Suggested replacement: ${replacement}.` : "";
+  return `The rule's replacement does not name an action and a major version.${suggestion}`;
+}
+
+/** Writes the successor over the action, its ref and, for a pin, the old version comment. */
+function swapLine(line: string, swap: string): Rewrite | string {
+  const [, prefix = "", target, suffix = ""] = USES_LINE.exec(line) ?? [];
+  if (target === undefined) return "The line is not a `uses:` reference.";
+  const [reference = "", tag] = swap.split(" # ");
+  if (!tag) return { line: `${prefix}${reference}${suffix}` };
+  const match = PIN_SUFFIX.exec(suffix);
+  if (!match) return "The text after the reference is not a comment.";
+  const [, quote = "", gap = " ", , end = ""] = match;
+  const repository = reference.slice(0, reference.indexOf("@"));
+  return {
+    line: `${prefix}${reference}${quote}${gap}# ${tag}${end}`,
+    source: `Check the SHA of ${reference} at https://github.com/${repository}/releases/tag/${tag}`,
+  };
+}
+
+function rewriteActions(
+  original: string[],
+  { lines, swaps, findings }: Pick<Targets, "lines" | "swaps" | "findings">,
+  shas: ReadonlyMap<string, Pins>,
+  refuse: Refuse | undefined,
+): { updated: string[]; sources: Set<string> } {
+  const updated = [...original];
+  const sources = new Set<string>();
+  for (const finding of findings) {
+    const index = (finding.location.line ?? 0) - 1;
+    const edit = lines.get(index + 1);
+    const swap = swaps.get(index + 1);
+    const rewrite = swap
+      ? swapLine(original[index] ?? "", swap)
+      : edit && rewriteLine(original[index], edit, shas.get(edit.action));
+    if (typeof rewrite === "string") refuse?.(finding, rewrite);
+    if (typeof rewrite !== "object") continue;
+    updated[index] = rewrite.line;
+    if (rewrite.source) sources.add(rewrite.source);
+  }
+  return { updated, sources };
 }
 
 /**
@@ -109,7 +172,9 @@ export const githubActionsUsesFixer = defineCodemod({
     const shas = await loadShaRegistry();
 
     const patches: FilePatch[] = [];
-    for (const [path, { lines, findings, runtimes, runners }] of [...targets].sort(([a], [b]) => a.localeCompare(b))) {
+    for (const [path, { lines, swaps, findings, runtimes, runners }] of [...targets].sort(([a], [b]) =>
+      a.localeCompare(b),
+    )) {
       const decline = (reason: string) => {
         for (const finding of [...findings, ...runtimes, ...runners]) refuse?.(finding, reason);
       };
@@ -131,18 +196,7 @@ export const githubActionsUsesFixer = defineCodemod({
       const runtimeEdits = await planRuntime(before, runtimes, refuse);
       const runnerEdits = await planRunnerLabels(before, runners, refuse);
       const original = before.split("\n");
-      const updated = [...original];
-      const sources = new Set<string>();
-      for (const finding of findings) {
-        const index = (finding.location.line ?? 0) - 1;
-        const edit = lines.get(index + 1);
-        if (!edit) continue;
-        const rewrite = rewriteLine(original[index], edit, shas.get(edit.action));
-        if (typeof rewrite === "string") refuse?.(finding, rewrite);
-        if (typeof rewrite !== "object") continue;
-        updated[index] = rewrite.line;
-        if (rewrite.source) sources.add(rewrite.source);
-      }
+      const { updated, sources } = rewriteActions(original, { lines, swaps, findings }, shas, refuse);
       const patch = patchFor(path, before, [...runtimeEdits, ...runnerEdits, ...actionEdits(original, updated)], true);
       if (patch) patches.push(sources.size > 0 ? Object.assign(patch, { warnings: [...sources] }) : patch);
     }
@@ -182,7 +236,11 @@ export function actionBump(
   const before = USES_LINE.exec(line)?.[2] ?? "";
   const after = USES_LINE.exec(rewrite.line)?.[2] ?? "";
   const separator = before.lastIndexOf("@");
-  return { action: before.slice(0, separator), from: before.slice(separator + 1), to: after.slice(separator + 1) };
+  return {
+    action: before.slice(0, separator),
+    from: before.slice(separator + 1),
+    to: after.slice(separator + 1),
+  };
 }
 
 /** The rewritten line, the reason it stays unchanged, or undefined when there is nothing left to raise. */
@@ -236,9 +294,9 @@ function majorOf(version: string): number {
 }
 
 /** The highest exact release of one major that has a recorded SHA. */
-function newestPin(pins: Pins, major: number): [string, string] | undefined {
+export function newestPin(pins: Pins, major?: number): [string, string] | undefined {
   return [...(pins ?? [])]
-    .filter(([, tag]) => EXACT_TAG.test(tag) && majorOf(tag) === major)
+    .filter(([, tag]) => EXACT_TAG.test(tag) && (major === undefined || majorOf(tag) === major))
     .sort(([, a], [, b]) => b.localeCompare(a, "en", { numeric: true }))[0];
 }
 
