@@ -38,6 +38,8 @@ jobs:
           checkout="$RUNNER_TEMP/offing-dogfood"
           mkdir "$checkout"
           # These directories intentionally contain old versions and APIs for fixtures.
+          # export-ignore keeps tests and benchmarks out of the Action download; this copy needs them.
+          echo '* -export-ignore' > .git/info/attributes
           git archive HEAD | tar --extract --directory "$checkout" \
             --exclude='examples' --exclude='tests/fixtures' --exclude='benchmarks/agent-staleness/outputs'
           node dist/src/cli.js fix "$checkout" --dry-run --json > "$RUNNER_TEMP/offing-dogfood-plan.json"
