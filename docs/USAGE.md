@@ -147,7 +147,7 @@ The initial detector reports unsupported major versions of five first-party acti
 - `actions/upload-artifact`
 - `actions/download-artifact`
 
-Pinned commit SHAs and dynamic expressions are intentionally left unclassified until Offing can resolve them without guessing.
+A pinned commit SHA is classified from its version comment or the bundled release map, and [`offing fix --actions` upgrades it](GITHUB_ACTION.md#sha-pinned-actions). Unknown SHAs and dynamic expressions are left unclassified.
 
 The npm detector also reads `package.json`, npm/pnpm/Yarn lockfiles, Node.js runtime declarations, and a small evidence-backed registry of deprecated direct dependencies. Use `offing explain <finding-id>` to inspect a finding and its sources. If a finding is wrong, `offing report-issue <finding-id>` prints a Markdown report with the rule, its evidence, and a few redacted lines of the declaring file, and never opens an issue or uses the network.
 

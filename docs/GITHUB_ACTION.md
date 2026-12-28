@@ -119,6 +119,8 @@ For the first-party actions covered by Offing, a full 40-character commit pin is
 1. A trailing release comment, such as `# v4`, `# v4.1.1`, `# tag=v4.1.1`, or `# version: v4.1.1`.
 2. Offing's bundled map of exact release-tag SHAs, when the pin has no trailing comment.
 
+`offing fix --actions` moves a pin to the newest release of the required major recorded in that map, and rewrites the version comment on the same line. The patch warning links the release tag so you can check the SHA. A pin is left alone when its current SHA or the target SHA is not recorded, or when its comment disagrees with the map.
+
 ```yaml
 - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 ```

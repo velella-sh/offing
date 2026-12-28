@@ -1,0 +1,1 @@
+- Let `offing fix --actions` upgrade SHA-pinned actions: the SHA and its version comment change together, using a recorded release SHA with a link to check it. (#1865, #1866)
