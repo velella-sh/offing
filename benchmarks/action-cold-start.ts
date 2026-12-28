@@ -104,7 +104,10 @@ export function evaluateActionColdStart(
 }
 
 /** The gate for the two phases before the scan: install and data load. */
-export function evaluateActionInstall(measurements: ActionInstallMeasurements, tolerance = ACTION_COLD_START_TOLERANCE) {
+export function evaluateActionInstall(
+  measurements: ActionInstallMeasurements,
+  tolerance = ACTION_COLD_START_TOLERANCE,
+) {
   const violations: string[] = [];
   // Bytes have no runner noise, so they get no tolerance.
   if (measurements.archiveBytes > ACTION_ARCHIVE_BUDGET_BYTES) {
@@ -337,7 +340,9 @@ async function reportDownload(): Promise<void> {
     const response = await fetch(`https://codeload.github.com/${repository}/tar.gz/${sha}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const bytes = (await response.arrayBuffer()).byteLength;
-    console.error(`Action source archive: ${bytes} bytes downloaded in ${(performance.now() - startedAt).toFixed(0)} ms`);
+    console.error(
+      `Action source archive: ${bytes} bytes downloaded in ${(performance.now() - startedAt).toFixed(0)} ms`,
+    );
   } catch (error) {
     console.error(`Action source archive: download not measured (${String(error)})`);
   }
