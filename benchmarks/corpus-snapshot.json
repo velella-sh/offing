@@ -38,8 +38,8 @@
       "repositories": 37
     },
     "github-actions": {
-      "findings": 4895,
-      "repositories": 651
+      "findings": 4899,
+      "repositories": 652
     },
     "go": {
       "findings": 230,

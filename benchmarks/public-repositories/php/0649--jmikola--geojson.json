@@ -85,6 +85,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 22 of .github/workflows/tests.yml is `- php: \"7.4\"`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/coding-standards.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/coding-standards.yml:16 at this commit: `runs-on: \"ubuntu-20.04\"`; the job runs on the label the rule names."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/tests.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read .github/workflows/tests.yml:10 at this commit: `runs-on: ubuntu-20.04`; the job runs on the label the rule names."
+      }
     }
   ]
 }
