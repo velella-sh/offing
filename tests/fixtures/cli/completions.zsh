@@ -44,7 +44,7 @@ _offing() {
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;
         usage) _arguments '--file' '--json' '*:path:_files' ;;
         mcp) _arguments  '*:path:_files' ;;
-        init) _arguments '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '*:path:_files' ;;
+        init) _arguments '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '--agent-memory' '--clear-agent-memory' '*:path:_files' ;;
         setup) _arguments '--yes' '--dry-run' '*:path:_files' ;;
         new-detector) _arguments '--ecosystem' '*:path:_files' ;;
         new-fixtures) _arguments '--ecosystem' '*:path:_files' ;;

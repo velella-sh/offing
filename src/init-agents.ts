@@ -58,6 +58,8 @@ export interface AgentFileOptions {
   dryRun?: boolean;
   /** Text placed before the section when the file does not exist yet, such as front matter a host requires. */
   createPrefix?: string;
+  /** How the file's text changes; the Offing section by default. */
+  update?: typeof withAgentSection;
 }
 
 /** Adds or refreshes the Offing section in one file under `root`, creating the file and its folders when needed. */
@@ -69,7 +71,7 @@ export async function updateAgentFile(
   const path = join(root, file);
   await assertInside(root, path);
   const before = await read(path);
-  const update = withAgentSection(before);
+  const update = (options.update ?? withAgentSection)(before);
   const text =
     update.change === "created" && options.createPrefix ? `${options.createPrefix}${update.text}` : update.text;
   const diff = update.change === "unchanged" ? "" : renderDiff(file, before ?? "", text);
@@ -675,16 +677,18 @@ export async function initDevinHooks(options: InitDevinHooksOptions): Promise<In
   return initJsonHook(options, DEVIN_HOOKS_FILE, DEVIN_HOOK_SPEC, withDevinPostToolUse, [sessionStartSpec("devin")]);
 }
 
+/** The instruction file `init --agents` writes: the one asked for, else the one present, else AGENTS.md. */
+export async function agentFileName(root: string, asked?: AgentFileName): Promise<AgentFileName> {
+  if (asked) return asked;
+  if ((await read(join(root, "AGENTS.md"))) !== undefined) return "AGENTS.md";
+  return (await read(join(root, "CLAUDE.md"))) === undefined ? "AGENTS.md" : "CLAUDE.md";
+}
+
 export async function initAgents(options: InitAgentsOptions): Promise<InitAgentsResult> {
   const root = resolve(options.root);
   const info = await lstat(root).catch(() => undefined);
   if (!info?.isDirectory()) throw new AgentFileError(`${root} is not a directory.`);
 
-  let file: AgentFileName;
-  if (options.file) file = options.file;
-  else if ((await read(join(root, "AGENTS.md"))) !== undefined) file = "AGENTS.md";
-  else if ((await read(join(root, "CLAUDE.md"))) !== undefined) file = "CLAUDE.md";
-  else file = "AGENTS.md";
-
+  const file = await agentFileName(root, options.file);
   return updateAgentFile(root, file, options.dryRun === undefined ? {} : { dryRun: options.dryRun });
 }

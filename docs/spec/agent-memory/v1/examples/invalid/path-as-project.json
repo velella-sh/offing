@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "offing.agent-event.v1",
+  "eventId": "e-1",
+  "projectId": "/Users/someone/project",
+  "sessionId": "session-1",
+  "changeId": "change-1",
+  "action": "edit",
+  "dependency": {
+    "ruleId": "npm.package.request.deprecated",
+    "verdict": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080"
+  },
+  "at": "2026-12-29T10:00:00.000Z",
+  "outcome": "rejected",
+  "dataVersion": "bundled"
+}

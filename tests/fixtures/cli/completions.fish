@@ -222,6 +222,8 @@ complete -c offing -n '__fish_seen_subcommand_from init' -l file
 complete -c offing -n '__fish_seen_subcommand_from init' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from init' -l yes
 complete -c offing -n '__fish_seen_subcommand_from init' -l dry-run
+complete -c offing -n '__fish_seen_subcommand_from init' -l agent-memory
+complete -c offing -n '__fish_seen_subcommand_from init' -l clear-agent-memory
 complete -c offing -n '__fish_seen_subcommand_from setup' -l yes
 complete -c offing -n '__fish_seen_subcommand_from setup' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from new-detector' -l ecosystem

@@ -12,6 +12,7 @@ import { withFixHints } from "../fix-hint.js";
 import { failOpen, findingsForEdit } from "./index.js";
 import { builtInHostHook } from "./registry.js";
 import type { HookResponse, HostAdapter } from "./types.js";
+import type { HookObservation } from "../agent-memory/index.js";
 
 /** The whole hook budget. A slow scan fails open rather than holding the agent's turn. */
 export const HOOK_TIMEOUT_MS = 10_000;
@@ -92,6 +93,47 @@ function missingDataResponse(host: string): HookResponse {
   return { ...failOpen, stderr: `${warning}\n` };
 }
 
+type Observe = (observed: HookObservation) => void;
+
+/** Recording gets this long on top of the scan; a slow or broken store never changes the response. */
+const RECORD_TIMEOUT_MS = 1_000;
+
+async function remember(payload: unknown, observed: HookObservation, env: NodeJS.ProcessEnv): Promise<void> {
+  try {
+    const { recordHookOutcome } = await import("../agent-memory/index.js");
+    await withTimeout(recordHookOutcome(payload, observed, { env }), RECORD_TIMEOUT_MS);
+  } catch {
+    // Memory is optional; losing a record is better than disturbing the agent's turn.
+  }
+}
+
+async function respondTo(
+  args: HookArguments,
+  payload: unknown,
+  adapter: HostAdapter,
+  options: HookOptions,
+  observe: Observe,
+): Promise<HookResponse> {
+  const env = options.env ?? process.env;
+  const timeout = options.timeoutMs ?? HOOK_TIMEOUT_MS;
+  if (isPreWrite(args.host, payload)) {
+    const { preWriteResponse } = await import("./pre-write.js");
+    const check = preWriteResponse(args.host, payload, env, args.gate, (root, findings) =>
+      observe({ root, findings, outcome: findings.length ? "rejected" : "passed" }),
+    );
+    return (await withTimeout(check, timeout)) ?? failOpen;
+  }
+  const edit = adapter.parse(payload, env);
+  if (!edit) return failOpen;
+  const scan = options.scan ?? scanRepositoryFindings;
+  observe({ root: edit.root, outcome: "error" });
+  const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
+  if (scanned === undefined) return failOpen;
+  const findings = findingsAtGate(scanned.findings, args.gate, edit);
+  observe({ root: edit.root, findings, outcome: findings.length ? "rejected" : "passed" });
+  return adapter.respond(await withFixHints(findings, false));
+}
+
 /**
  * Turns one host payload into the response the host understands. Every failure — an unknown host, a malformed
  * payload, an event that is not an edit, a scan error, or a timeout — lets the agent continue.
@@ -105,30 +147,25 @@ export async function hookResponse(
   const args = parseHookArguments(argv);
   if (args === undefined) return failOpen;
 
+  let payload: unknown;
+  let observed: HookObservation | undefined;
+  let response: HookResponse;
   try {
     const adapter = options.adapters
       ? options.adapters.find((candidate) => candidate.id === args.host)
       : (await builtInHostHook(args.host))?.adapter;
     if (adapter === undefined) return failOpen;
-    const payload: unknown = JSON.parse(stdin);
-    const env = options.env ?? process.env;
-    const timeout = options.timeoutMs ?? HOOK_TIMEOUT_MS;
+    payload = JSON.parse(stdin);
     if (args.gate === "none") return failOpen;
-    if (isPreWrite(args.host, payload)) {
-      const { preWriteResponse } = await import("./pre-write.js");
-      const check = preWriteResponse(args.host, payload, env, args.gate);
-      return (await withTimeout(check, timeout)) ?? failOpen;
-    }
-    const edit = adapter.parse(payload, env);
-    if (!edit) return failOpen;
-    const scan = options.scan ?? scanRepositoryFindings;
-    const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
-    if (scanned === undefined) return failOpen;
-    return adapter.respond(await withFixHints(findingsAtGate(scanned.findings, args.gate, edit), false));
+    response = await respondTo(args, payload, adapter, options, (next) => (observed = next));
   } catch (error) {
     const { code } = classifyError(error);
-    return code === "data-unavailable" || code === "package-file-not-found" ? missingDataResponse(args.host) : failOpen;
+    const missing = code === "data-unavailable" || code === "package-file-not-found";
+    if (missing && observed) observed = { root: observed.root, outcome: "no-data" };
+    response = missing ? missingDataResponse(args.host) : failOpen;
   }
+  if (observed) await remember(payload, observed, options.env ?? process.env);
+  return response;
 }
 
 /** Reads the host payload from stdin; a host always closes it after one JSON document. */
