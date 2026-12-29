@@ -126,4 +126,6 @@ test("a base that moves during generation is rejected", async (t) => {
   } as unknown as FleetHost;
   await assert.rejects(proposeRemote(host, "o/r"), /base moved/u);
   await assert.rejects(proposeRemote({} as FleetHost, "o/r"), /cannot be proposed/u);
+  const denied = { readRepository: () => Promise.reject(new Error("GitHub denied access.")) } as unknown as FleetHost;
+  await assert.rejects(proposeRemote(denied, "o/r"), /denied access/u);
 });
