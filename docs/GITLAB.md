@@ -7,6 +7,8 @@ description: "Run Offing in GitLab pipelines with the CI/CD component published 
 
 Offing ships a GitLab CI/CD component, [`templates/offing.yml`](../templates/offing.yml). It is published in the [CI/CD Catalog](https://gitlab.com/explore/catalog/velella-sh/offing). It adds one job that scans the checked-out repository, keeps the JSON report as a job artifact, and fails the pipeline at a severity gate. The component explicitly defaults `fail_on_severity` to `high`; set it to `none` for report-only scans. It also accepts the lifecycle gates `fail_on_eol` and `fail_within`, and `scan_image` for an image archive. Its other scan inputs mirror the [GitHub Action](GITHUB_ACTION.md).
 
+To compare event commits and share the decision contract with GitHub and generic CI, enable the [portable CI gate](spec/universal-ci-gate/v1/README.md).
+
 ## Add the job
 
 On GitLab.com, include the Catalog release. Pin the component to a plain semver Catalog version (no `v` prefix); the component's `version` input then defaults to the matching `@velella/offing` npm package:

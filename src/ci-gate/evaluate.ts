@@ -12,9 +12,9 @@ function evaluate(
 ): { status: CiGateStatus; reason: string } {
   if (policy.mode === "observe") return { status: "report-only", reason: "observe-policy" };
   if (policy.mode === "protect") {
-    const blocked = evidence.introduced.some(
-      ({ eligible, severity }) => eligible && meetsSeverity(severity, policy.threshold),
-    );
+    const blocked =
+      (evidence.introducedPolicyViolations ?? 0) > 0 ||
+      evidence.introduced.some(({ eligible, severity }) => eligible && meetsSeverity(severity, policy.threshold));
     return blocked
       ? { status: "policy-fail", reason: "qualifying-new-finding" }
       : { status: "pass", reason: "protect-pass" };

@@ -105,6 +105,7 @@ test("a checkout with commits that origin does not have is refused", async () =>
 test("an organization run opens one pull request per repository and reports failures", async () => {
   const { server, remote } = await repository();
   stubGitHub();
+  const originalGitConfigValue = process.env.GIT_CONFIG_VALUE_0;
   const { results, failures } = await rescueOrganization("o", { token: "t", origin: server });
   assert.deepEqual(
     results.map(({ repository, status }) => [repository, status]),
@@ -114,7 +115,7 @@ test("an organization run opens one pull request per repository and reports fail
     failures.map(({ repository }) => repository),
     ["o/missing"],
   );
-  assert.equal(process.env.GIT_CONFIG_VALUE_0, undefined);
+  assert.equal(process.env.GIT_CONFIG_VALUE_0, originalGitConfigValue);
   await fixed(remote);
 });
 

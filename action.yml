@@ -50,8 +50,17 @@ inputs:
       Empty (default) runs diff on pull request events and scan otherwise; setting sbom, image, paths,
       baseline or release-gate-days keeps scan. diff compares the pull request base and head, reports and
       judges only the findings the pull request introduces, and lists the fixed ones in the summary.
-      scan scans the whole checked-out tree.
+      scan scans the whole checked-out tree. ci runs the portable CI gate on the event commits.
     required: false
+    default: ""
+  ci-mode:
+    description: Policy for mode ci. Use observe, protect (default) or enforce.
+    default: protect
+  ci-full:
+    description: Explicitly scan the head commit without a base in mode ci.
+    default: "false"
+  ci-fetch-depth:
+    description: Opt in to fetching missing event commits from origin at a depth from 1 to 100.
     default: ""
   upload-sarif:
     description: >-
@@ -109,6 +118,9 @@ outputs:
   fork-review-plan:
     description: Bounded base64 plan emitted by the trusted fork review prepare job.
     value: ${{ steps.scan.outputs.fork-review-plan }}
+  ci-decision-path:
+    description: Absolute path to the versioned decision produced by mode ci, including on failure.
+    value: ${{ steps.scan.outputs.ci-decision-path }}
   report-path:
     description: Absolute runner path to the generated JSON report, for a step that uploads it.
     value: ${{ steps.scan.outputs.report-path }}
@@ -177,6 +189,9 @@ runs:
         INPUT_FAIL-ON-SEVERITY: ${{ inputs.fail-on-severity }}
         INPUT_FAIL-ON-EOL: ${{ inputs.fail-on-eol }}
         INPUT_MODE: ${{ inputs.mode }}
+        INPUT_CI-MODE: ${{ inputs.ci-mode }}
+        INPUT_CI-FULL: ${{ inputs.ci-full }}
+        INPUT_CI-FETCH-DEPTH: ${{ inputs.ci-fetch-depth }}
         INPUT_UPLOAD-SARIF: ${{ inputs.upload-sarif }}
         INPUT_PR-COMMENT: ${{ inputs.pr-comment }}
         INPUT_FORK-REVIEW-MODE: ${{ inputs.fork-review-mode }}
@@ -187,6 +202,14 @@ runs:
         INPUT_AUTOPILOT: ${{ inputs.autopilot }}
         INPUT_AUTOPILOT-WAVE: ${{ inputs.autopilot-wave }}
         INPUT_GITHUB-TOKEN: ${{ inputs.github-token }}
+    - name: Upload CI decision
+      if: always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.ci-decision-path != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: offing-ci-decision
+        path: ${{ steps.scan.outputs.ci-decision-path }}
+        if-no-files-found: error
+        retention-days: 14
     - name: Upload README badge endpoint
       if: always() && env.FORGEJO_ACTIONS != 'true' && env.GITEA_ACTIONS != 'true' && steps.scan.outputs.badge-path != ''
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

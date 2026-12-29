@@ -1,5 +1,15 @@
 spec:
   inputs:
+    ci_mode:
+      description: Portable CI policy. Empty keeps the classic scan. Use a package version supporting scan --ci.
+      default: ""
+      options: ["", observe, protect, enforce]
+    git_depth:
+      description: Git checkout depth. Use 0 when the runner needs the complete event history.
+      default: "1"
+    ci_fetch_depth:
+      description: Optional bounded history fetch from origin when an event commit is missing.
+      default: ""
     stage:
       description: Pipeline stage the job runs in.
       default: test
@@ -55,8 +65,14 @@ spec:
 offing:
   stage: $[[ inputs.stage ]]
   image: $[[ inputs.image ]]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH || $CI_COMMIT_TAG'
   variables:
-    GIT_DEPTH: "1"
+    GIT_DEPTH: $[[ inputs.git_depth ]]
+    OFFING_CI_MODE: $[[ inputs.ci_mode ]]
+    OFFING_CI_FETCH_DEPTH: $[[ inputs.ci_fetch_depth ]]
+    OFFING_VERSION: $[[ inputs.version ]]
     OFFING_PATH: $[[ inputs.path ]]
     OFFING_BASELINE: $[[ inputs.baseline ]]
     OFFING_BASELINE_WARN_DAYS: $[[ inputs.baseline_warn_days ]]
@@ -72,6 +88,26 @@ offing:
   script:
     - |
       set -u
+      offing() { npx --yes "@velella/offing@$OFFING_VERSION" "$@"; }
+      if [ -n "$OFFING_CI_MODE" ]; then
+        set -- "$OFFING_PATH" --ci --json --ci-provider gitlab --ci-mode "$OFFING_CI_MODE"
+        set -- "$@" --fail-on "$OFFING_FAIL_ON_SEVERITY" --code-quality-report "$OFFING_CODE_QUALITY_REPORT"
+        if [ -n "$OFFING_BASELINE" ]; then
+          set -- "$@" --baseline "$OFFING_BASELINE" --baseline-warn-days "$OFFING_BASELINE_WARN_DAYS" --on-expired "$OFFING_ON_EXPIRED"
+        fi
+        if [ "$OFFING_FAIL_ON_EOL" = "true" ]; then
+          set -- "$@" --fail-on-eol
+        fi
+        if [ -n "$OFFING_FAIL_WITHIN" ]; then
+          set -- "$@" --fail-within "$OFFING_FAIL_WITHIN"
+        fi
+        if [ -n "$OFFING_CI_FETCH_DEPTH" ]; then
+          set -- "$@" --ci-fetch-depth "$OFFING_CI_FETCH_DEPTH"
+        fi
+        rm -f -- "$OFFING_CODE_QUALITY_REPORT"
+        offing scan "$@" > "$OFFING_REPORT"
+        exit "$?"
+      fi
       set -- "$OFFING_PATH" --fail-on "$OFFING_FAIL_ON_SEVERITY"
       if [ "$OFFING_FAIL_ON_EOL" = "true" ]; then
         set -- "$@" --fail-on-eol
@@ -85,7 +121,6 @@ offing:
       if [ -n "$OFFING_MIN_SUPPORT_DAYS" ]; then
         set -- "$@" --min-support-days "$OFFING_MIN_SUPPORT_DAYS"
       fi
-      offing() { npx --yes "@velella/offing@$[[ inputs.version ]]" "$@"; }
       # The report is written before the gate is applied, so it is kept even when the job fails.
       set +e
       offing scan "$@" --json > "$OFFING_REPORT"

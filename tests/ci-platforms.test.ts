@@ -60,13 +60,18 @@ test("the GitLab component pins the package and includes lifecycle gates, image 
     assert.ok(name in inputs, `${name} input is declared`);
   }
   const job = body!.toJS() as {
-    offing: { script: string[]; artifacts: { when: string; paths: string[]; reports: { codequality: string } } };
+    offing: {
+      script: string[];
+      variables: Record<string, string>;
+      artifacts: { when: string; paths: string[]; reports: { codequality: string } };
+    };
   };
   const script = job.offing.script.join("\n");
   assert.match(script, /--fail-on-eol/);
   assert.match(script, /--fail-within/);
   assert.match(script, /--image/);
-  assert.match(script, /npx --yes "@velella\/offing@\$\[\[ inputs\.version \]\]"/);
+  assert.equal(job.offing.variables.OFFING_VERSION, "$[[ inputs.version ]]");
+  assert.match(script, /npx --yes "@velella\/offing@\$OFFING_VERSION"/);
   assert.ok(!script.includes('npx --yes "offing@'), "the component runs the published scoped package");
   assert.match(script, /offing scan "\$@" --json > "\$OFFING_REPORT"/);
   assert.ok(job.offing.artifacts.paths.includes("$[[ inputs.report_name ]]"));
