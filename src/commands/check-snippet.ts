@@ -2,6 +2,9 @@ import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 import process from "node:process";
 
+import { MAX_ANSWER_BYTES } from "../answer-check/contracts.js";
+import { checkAnswer } from "../answer-check/index.js";
+import { renderAnswerMarkdown } from "../answer-check/report.js";
 import { checkSnippet, MAX_SNIPPET_CONTENT_BYTES, SnippetInputError, snippetInputProblem } from "../check-snippet.js";
 import { relativePosix } from "../paths.js";
 import { renderFindingText } from "../reporters.js";
@@ -66,16 +69,59 @@ export function readStream(stream: NodeJS.ReadableStream): Promise<string> {
   });
 }
 
+const MARKDOWN_USAGE = "offing check-snippet --markdown <file|-> [--json]";
+
+async function readMarkdownStdin(): Promise<string> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const bytes of process.stdin as AsyncIterable<Buffer>) {
+    size += bytes.length;
+    if (size > MAX_ANSWER_BYTES) throw new SnippetInputError("Markdown input exceeds 1,000,000 bytes.");
+    chunks.push(bytes);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+async function markdownInput(input: string): Promise<string> {
+  if (input === "-") {
+    if (process.stdin.isTTY) throw new SnippetInputError("Pipe a Markdown answer to check-snippet --markdown -.");
+    return readMarkdownStdin();
+  }
+  const content = await readRunnerText(input, MAX_ANSWER_BYTES);
+  if (content === undefined)
+    throw new SnippetInputError("Markdown input must be a readable regular file of at most 1,000,000 bytes.");
+  return content;
+}
+
+async function runMarkdown(args: readonly string[], ctx: CommandContext, json: boolean): Promise<number> {
+  const operands = args.slice(1).filter((arg) => arg !== "--json");
+  const [flag, input] = operands;
+  if (operands.length !== 2 || flag !== "--markdown" || !input || (input !== "-" && input.startsWith("-")))
+    return ctx.fail("usage", `Usage: ${MARKDOWN_USAGE}`);
+  try {
+    const report = await checkAnswer(await markdownInput(input));
+    if (report.truncated === "byte-limit") throw new SnippetInputError("Markdown input exceeds 1,000,000 bytes.");
+    process.stdout.write(`${json ? JSON.stringify(report, null, 2) : renderAnswerMarkdown(report)}\n`);
+    if (report.counts.errors) return 5;
+    return report.truncated ? 3 : 0;
+  } catch (error) {
+    if (error instanceof SnippetInputError) return ctx.failError(error);
+    throw error;
+  }
+}
+
 export const command: CliCommand = {
   name: "check-snippet",
-  flags: ["--path", "--project-file", "--json"],
+  flags: ["--path", "--project-file", "--markdown", "--json"],
   example: "offing check-snippet --path Dockerfile < Dockerfile.new",
   usage: [
     "  offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence",
+    `  ${MARKDOWN_USAGE}`,
   ],
-  usageSlots: [38],
+  usageSlots: [38, 38.5],
   run(args, ctx) {
     return afterGates("check-snippet", args, ctx, async (state) => {
+      if (state.args.includes("--markdown")) return runMarkdown(state.args, ctx, state.json);
       const options = snippetArguments(state.args, ctx);
       if (typeof options === "number") return options;
       if (process.stdin.isTTY)

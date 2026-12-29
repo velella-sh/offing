@@ -157,3 +157,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0136](0136-diff-patch-and-policy-replay.md) | Review patches and replay CI policy through diff | Keep ref comparison compatible and publish versioned patch review, replay and portable CI decisions. |
 | [0137](0137-portable-ci-gate.md) | Run the portable CI decision on provider event commits | Reuse the v1 decision across generic CI, GitHub Actions and GitLab CI. |
 | [0138](0138-instruction-audit.md) | Report lifecycle evidence in agent instruction files | Share original locations and Ebb evidence without including raw commands or blocks. |
+| [0139](0139-answer-check.md) | Report lifecycle evidence in Markdown answers | Check typed blocks and install examples with a shared source map and report per-block coverage. |

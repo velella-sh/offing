@@ -197,6 +197,7 @@ complete -c offing -n '__fish_seen_subcommand_from fix' -l kube-version
 complete -c offing -n '__fish_seen_subcommand_from fix' -l check-inputs
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l path
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l project-file
+complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l markdown
 complete -c offing -n '__fish_seen_subcommand_from check-snippet' -l json
 complete -c offing -n '__fish_seen_subcommand_from guard' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from guard' -l allow

@@ -1,3 +1,6 @@
+export const MAX_ANSWER_BYTES = 1_000_000;
+export const MAX_ANSWER_BLOCKS = 100;
+
 export type BlockReason = "unsupported-language" | "invalid-virtual-path" | "unclosed-fence" | "empty-block";
 export type BlockKind = "typed" | "shell" | "inline" | "prose" | "unavailable";
 
@@ -21,4 +24,9 @@ export interface AnswerBlock {
 export interface AnswerExtraction {
   blocks: AnswerBlock[];
   truncated?: "byte-limit" | "block-limit";
+}
+
+/** Maps a one-based local line to the original document. */
+export function answerSourceLine(block: AnswerBlock, localLine: number): number {
+  return block.contentLine + localLine - 1;
 }

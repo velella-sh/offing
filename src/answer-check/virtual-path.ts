@@ -42,7 +42,8 @@ export function validVirtualPath(path: string): boolean {
 }
 
 function inferYamlPath(content: string): string | undefined {
-  if (/^jobs\s*:/m.test(content) && /^\s+(?:uses|runs-on)\s*:/m.test(content)) return ".github/workflows/example.yml";
+  if (/^jobs\s*:/m.test(content) && /^\s+(?:-\s+)?(?:uses|runs-on)\s*:/m.test(content))
+    return ".github/workflows/example.yml";
   if (/^apiVersion\s*:/m.test(content) && /^kind\s*:/m.test(content)) return "deployment.yaml";
   return undefined;
 }
@@ -57,4 +58,14 @@ export function virtualPath(language: string, label: string | undefined, content
   }
   const inferred = format ?? inferYamlPath(content);
   return inferred ? { path: inferred } : ({ reason: "unsupported-language" } as const);
+}
+
+/** Use detector-owned staging names. A reported virtual path is only a label. */
+export function snippetStagePath(language: string, label: string, content: string): string | undefined {
+  if (language === "yaml" || language === "yml") {
+    if (/^\.github\/workflows\/[^/]+\.ya?ml$/.test(label)) return ".github/workflows/example.yml";
+    if (label === ".gitlab-ci.yml") return ".gitlab-ci.yml";
+  }
+  const inferred = virtualPath(language, undefined, content);
+  return "path" in inferred ? inferred.path : undefined;
 }
