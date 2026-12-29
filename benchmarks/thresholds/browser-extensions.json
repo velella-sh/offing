@@ -1,0 +1,6 @@
+{
+  "order": 250,
+  "level": "experimental",
+  "stable": false,
+  "minPrecision": 0.95
+}

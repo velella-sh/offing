@@ -49,6 +49,7 @@ const COMPARISON_COLLECTION_FILE = "docs/_data/dashboard-comparison.json";
 /** The corpus ecosystems each detector reads, which is what its zero-finding repositories are counted over. */
 export const detectorEcosystems: Readonly<Record<string, readonly string[]>> = {
   android: ["android"],
+  "browser-extensions": [],
   "ci-images": ["ci-images"],
   container: ["container"],
   cpp: ["cpp"],

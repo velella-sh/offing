@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Half migrated",
+  "version": "1.0",
+  "browser_action": {},
+  "page_action": {},
+  "options_ui": {
+    "browser_style": true
+  }
+}

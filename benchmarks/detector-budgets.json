@@ -5,6 +5,7 @@
   "retries": 2,
   "maxMedianWallMs": {
     "android": 750,
+    "browser-extensions": 1000,
     "ci-images": 750,
     "cle": 750,
     "container": 1000,

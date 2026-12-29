@@ -1,4 +1,5 @@
 import android from "./android.js";
+import browserExtensions from "./browser-extensions.js";
 import bun from "./bun.js";
 import ciImages from "./ci-images.js";
 import container from "./container.js";
@@ -30,6 +31,7 @@ import shell from "./shell.js";
  */
 export const ecosystems = [
   android,
+  browserExtensions,
   bun,
   ciImages,
   container,
