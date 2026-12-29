@@ -38,7 +38,7 @@ export function renderInstallation(
   const full = level === "enforce";
   const inputs = { ...scope, mode: full ? "scan" : "diff", "fail-on-severity": level === "observe" ? "none" : "high" };
   const job = template
-    ? { uses: sharedWorkflowRef(template), permissions, with: inputs }
+    ? { uses: sharedWorkflowRef(template), permissions: { ...permissions }, with: inputs }
     : {
         "runs-on": "ubuntu-latest",
         "timeout-minutes": 15,

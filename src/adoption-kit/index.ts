@@ -7,6 +7,7 @@ import { intactManagedWorkflow } from "../ci-adoption/workflow.js";
 import { getActiveData } from "../ebb-data.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
 import { VERSION } from "../version.js";
+import { parseRolloutWorkflow } from "../fleet/rollout/topology.js";
 import type { AdoptionDecision, AdoptionProposal } from "./contracts.js";
 import { contributionRestricted, ineligible, selectEvidence } from "./eligibility.js";
 
@@ -18,7 +19,8 @@ interface ProposalOptions {
 
 async function validateEdit(root: string, edit: WorkflowEdit): Promise<void> {
   const { after } = edit;
-  if (!after || !intactManagedWorkflow(after)) throw new Error("Generated workflow has no valid managed marker.");
+  if (!after || !intactManagedWorkflow(after) || !parseRolloutWorkflow(after))
+    throw new Error("Generated workflow has no valid managed marker.");
   const workflow = parseDocument(after);
   const permissions: unknown = isMap(workflow.contents) ? workflow.contents.get("permissions", true) : undefined;
   if (
