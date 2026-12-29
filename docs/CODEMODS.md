@@ -82,7 +82,7 @@ import compatibility before registering the rule ID in `src/fix/codemods/index.t
 `src/fix/codemods/packages/index.ts` (PyPI), then verify the exact diff and refusal cases with the
 `acc-replacements` tests.
 
-### Maven, Gradle, NuGet and Go
+### Maven, Gradle, NuGet, Go and RubyGems
 
 `offing fix` also moves a direct dependency to a successor that builds without code changes. Each pair is listed in
 `src/fix/codemods/packages/coordinates.ts` and applies only while the Ebb rule names that successor.
@@ -95,12 +95,13 @@ import compatibility before registering the rule ID in `src/fix/codemods/index.t
 | `StackExchange.Redis.StrongName` | `StackExchange.Redis` | the `PackageReference` id |
 | `Polly-Signed` | `Polly` | the `PackageReference` id |
 | `github.com/streadway/amqp` v1.0.0 or v1.1.0 | `github.com/rabbitmq/amqp091-go` v1.1.0 | `go.mod`, `go.sum` and import paths |
+| `paperclip` | `kt-paperclip` `>= 6.4.2` | the `gem` line in `Gemfile` |
 
-The version stays as declared, except for Go, where the successor is another module. A swap is refused when a
-`packages.lock.json` or `gradle.lockfile` pins the old package, when a Go module vendors or uses `replace` or
+The version stays as declared, except for Go and RubyGems, where the successor is another package. A swap is refused when a
+`packages.lock.json`, `gradle.lockfile` or `Gemfile.lock` pins the old package, when a Go module vendors or uses `replace` or
 `exclude`, when the successor is already declared, or when the name is not a literal in the manifest. Central NuGet
-package versions and Gradle version catalogs are not rewritten. RubyGems has a `Gemfile` rewrite, but no Ebb rule
-names a single successor gem yet, so it changes nothing today.
+package versions and Gradle version catalogs are not rewritten. Later `kt-paperclip`
+releases state Ruby 2.7 and Rails 5.2 minimums.
 
 ## Dockerfile legacy syntax
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { recommendVersion } from "../src/recommend.js";
+import { runtimeSchedule } from "../src/runtime-lines.js";
 
 test("Node.js: the newest released line that stays supported long enough is recommended", async () => {
   const result = await recommendVersion({ name: "node", asOf: "2026-01-01" });
@@ -110,4 +111,15 @@ test("invalid dates and minimums are rejected", async () => {
   await assert.rejects(recommendVersion({ name: "node", asOf: "2026-02-30" }), /Invalid asOf date/);
   await assert.rejects(recommendVersion({ name: "node", minimumSupportDays: -1 }), /non-negative integer/);
   await assert.rejects(recommendVersion({ name: "node", minimumSupportDays: 1.5 }), /non-negative integer/);
+});
+
+test("runtime line start dates come from Ebb", async () => {
+  const start = async (key: "node" | "python", line: string) =>
+    (await runtimeSchedule(key, "2027-12-31")).lines.find((entry) => entry.line === line)?.start;
+  assert.equal(await start("node", "26"), "2026-05-05");
+  assert.equal(await start("node", "27"), "2027-04-22");
+  assert.equal(await start("python", "3.11"), "2022-10-24");
+  assert.equal(await start("python", "3.16"), "2027-10-06");
+  const before = await runtimeSchedule("python", "2027-10-05");
+  assert.ok(!before.lines.some((entry) => entry.line === "3.16"));
 });
