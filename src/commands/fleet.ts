@@ -271,7 +271,7 @@ export const command: CliCommand = {
   flags: Object.keys(options).map((key) => `--${key}`),
   example: "offing fleet my-organization --json --jobs 4",
   usage: [
-    "  offing fleet <organization> --adoption-plan --json [--rollout-template <workflow@SHA>] [--rollout-pilot <n>] [--rollout-wave <n>] [--rollout-max-failures <n>]",
+    "  offing fleet <organization> --adoption-plan --json [--rollout-template <workflow@SHA>] [--rollout-pilot <n>] [--rollout-wave <n>] [--rollout-max-failures <n>]   # plan a staged CI rollout",
     "  offing fleet --repos <pins-file> --adoption-plan --json [--rollout-checkouts <map.json>]",
     "  offing fleet --rollout-apply <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>",
     "  offing fleet --rollout-rollback <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>",

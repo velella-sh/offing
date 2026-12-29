@@ -108,6 +108,10 @@ Usage:
   offing drivers list
   offing drivers test <driver|command>
   offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line
+  offing fleet <organization> --adoption-plan --json [--rollout-template <workflow@SHA>] [--rollout-pilot <n>] [--rollout-wave <n>] [--rollout-max-failures <n>]   # plan a staged CI rollout
+  offing fleet --repos <pins-file> --adoption-plan --json [--rollout-checkouts <map.json>]
+  offing fleet --rollout-apply <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>
+  offing fleet --rollout-rollback <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>
   offing fleet <organization|group> --policy <file|reference> [--json | --html]
   offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs
   offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]
@@ -124,6 +128,8 @@ Usage:
   offing init --hooks-for <host> [path] [--dry-run]   # post-edit hook for one detected agent host
   offing init --hooks --list [path]   # show agent hook stability and availability
   offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks
+  offing init --ci <observe|protect|enforce|remove> [path] [--dry-run | --yes]
+  offing init --memory <enable|clear|preview> [path] [--dry-run | --yes | --session <id>]
   offing lineage [path] [--json | --format mermaid] [--resolve-digests]   # trace container base images
   offing migrate <finding-id> [path] --driver <name> [--replay <recording>] [--timeout-ms <n>]
   offing migrate <finding-id> [path] --agent <command> [--timeout-ms <n>]
@@ -141,7 +147,9 @@ Usage:
   offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]
   offing scan [path] --instructions [--json | --format markdown]
   offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
+  offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot] [--replay-evidence <file>]
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
+  offing usage --session <id> [--format text|markdown|json|svg]
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
   offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify
   offing watch --board [--json]   # ranked risk board across watched projects, with trend arrows

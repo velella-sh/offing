@@ -16,6 +16,18 @@ The public schemas cover documented entry points and exported documents.
 The configuration and baseline schemas also describe files consumers can supply.
 Vendor schemas keep the compatibility policies of their respective standards.
 
+### Organization CI adoption plan
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/adoption-plan.v1.schema.json) · [Rollout guide](ORG_ROLLOUT.md)
+
+::schema-table{data="publicSchemas/adoption-plan" label="Organization CI adoption plan fields"}
+
+### Agent session usage
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/session-usage.v1.schema.json)
+
+::schema-table{data="publicSchemas/session-usage" label="Agent session usage fields"}
+
 ### Agent Guard request
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/agent-guard-request.v1.schema.json)
