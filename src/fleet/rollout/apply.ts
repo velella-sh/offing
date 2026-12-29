@@ -48,6 +48,16 @@ function receiptFor(entry: ExecutionEntry, journal: Journal, create: boolean): R
   return create ? { ...expected, state: "pending" } : undefined;
 }
 
+function skipChange(mode: Mode, prior: Receipt | undefined, current: string | null, next: string | null): boolean {
+  if (mode === "rollback") return !prior || prior.state === "reverted";
+  if (prior?.state === "reverted" || prior?.state === "reverting") {
+    throw new Error("This journal has begun rollback. Use a new journal for another rollout.");
+  }
+  if (prior?.state !== "applied") return false;
+  if (current !== next) throw new Error("The applied workflow was manually changed.");
+  return true;
+}
+
 async function changeOne(
   entry: ExecutionEntry,
   directory: string,
@@ -59,18 +69,11 @@ async function changeOne(
   if (!edit) throw new Error("Missing planned workflow edit.");
   const current = await readAdoptionFile(directory, edit.path);
   const prior = receiptFor(entry, journal, false);
-  if (mode === "rollback" && (!prior || prior.state === "reverted")) return;
-  if (mode === "apply" && (prior?.state === "reverted" || prior?.state === "reverting")) {
-    throw new Error("This journal has begun rollback. Use a new journal for another rollout.");
-  }
-  const receipt = prior ?? receiptFor(entry, journal, true);
-  if (!receipt) throw new Error("Missing rollout receipt.");
   const next = mode === "apply" ? edit.after : edit.before;
   const before = mode === "apply" ? edit.before : edit.after;
-  if (mode === "apply" && prior?.state === "applied") {
-    if (current !== next) throw new Error("The applied workflow was manually changed.");
-    return;
-  }
+  if (skipChange(mode, prior, current, next)) return;
+  const receipt = prior ?? receiptFor(entry, journal, true);
+  if (!receipt) throw new Error("Missing rollout receipt.");
   if (!prior && current !== before) throw new Error("The workflow differs from the reviewed snapshot.");
   if (current !== before && current !== next) throw new Error("The managed workflow was manually changed.");
   if (!prior) journal.receipts.push(receipt);

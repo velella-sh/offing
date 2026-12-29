@@ -92,6 +92,19 @@ function missingDataResponse(host: string): HookResponse {
   return { ...failOpen, stderr: `${warning}\n` };
 }
 
+async function rememberOutcome(
+  root: string,
+  payload: unknown,
+  env: NodeJS.ProcessEnv,
+  findings: readonly Finding[],
+  timeout: number,
+): Promise<void> {
+  const attributed = typeof payload === "object" && payload !== null && "session_id" in payload;
+  if (!env.OFFING_SESSION_ID && !attributed) return;
+  const { recordMemory } = await import("../agent-memory/store.js");
+  await withTimeout(recordMemory(root, payload, env, findings), timeout);
+}
+
 /**
  * Turns one host payload into the response the host understands. Every failure — an unknown host, a malformed
  * payload, an event that is not an edit, a scan error, or a timeout — lets the agent continue.
@@ -125,10 +138,7 @@ export async function hookResponse(
     const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
     if (scanned === undefined) return failOpen;
     const findings = findingsAtGate(scanned.findings, args.gate, edit);
-    if (env.OFFING_SESSION_ID || (typeof payload === "object" && payload !== null && "session_id" in payload)) {
-      const { recordMemory } = await import("../agent-memory/store.js");
-      await withTimeout(recordMemory(edit.root, payload, env, findings), timeout);
-    }
+    await rememberOutcome(edit.root, payload, env, findings, timeout);
     return adapter.respond(await withFixHints(findings, false));
   } catch (error) {
     const { code } = classifyError(error);
