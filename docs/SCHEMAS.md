@@ -58,6 +58,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/capabilities" label="Capability manifest fields"}
 
+### Markdown answer check
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/answer-check.v1.schema.json) · [CLI reference](ANSWER_CHECK.md)
+
+::schema-table{data="publicSchemas/answer-check" label="Markdown answer check fields"}
+
 ### Snippet check
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/check-snippet.v1.schema.json)
