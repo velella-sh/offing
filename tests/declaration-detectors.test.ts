@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-import { resolve } from "node:path";
-import { test } from "node:test";
+import { cp, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { after, test } from "node:test";
 
 import { determinismCheck } from "../src/conformance/checks/determinism.js";
 import { evidenceCheck } from "../src/conformance/checks/evidence.js";
@@ -13,10 +15,26 @@ import { builtInDetectors } from "../src/detectors/index.js";
 import { moreLanguagesDetector } from "../src/detectors/more-languages.js";
 import { parseCpanfile } from "../src/detectors/more-languages/parse.js";
 import { phpDetector } from "../src/detectors/php/index.js";
+import { restoreFixtureNames } from "../src/fixture-names.js";
 import type { Detector } from "../src/sdk.js";
 
+const temporaryRoots: string[] = [];
+
+after(async () => {
+  await Promise.all(temporaryRoots.map((root) => rm(root, { recursive: true, force: true })));
+});
+
+/** A copy of one fixture with its manifests under their real names (decision 0027). */
+async function fixture(directory: string, name: string): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), "offing-declarations-"));
+  temporaryRoots.push(root);
+  await cp(resolve("tests/fixtures", directory, name), root, { recursive: true });
+  await restoreFixtureNames(root);
+  return root;
+}
+
 async function check(detector: Detector, directory: string, expected: [string, string, number][]): Promise<void> {
-  const root = resolve("tests/fixtures", directory, "positive");
+  const root = await fixture(directory, "positive");
   const findings = await detector.scan({ root });
   assert.deepEqual(
     findings.map((finding) => [finding.ruleId, finding.location.path, finding.location.line]),
@@ -29,7 +47,7 @@ async function check(detector: Detector, directory: string, expected: [string, s
   });
   await runDetectorConformance({
     detector,
-    fixtures: [{ name: `${directory} zero`, root: resolve("tests/fixtures", directory, "zero"), expectedFindings: [] }],
+    fixtures: [{ name: `${directory} zero`, root: await fixture(directory, "zero"), expectedFindings: [] }],
     checks: [determinismCheck, zeroFindingsCheck],
   });
 }
