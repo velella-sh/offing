@@ -50,7 +50,9 @@ jobs:
           fi
           # Wait so a merge-queue batch (several pushes within a few seconds)
           # settles on one tip; then only that tip builds and deploys.
-          sleep 60
+          # Of 82 gaps between recent pushes, two were under 30s (14s) and the next was 60s,
+          # so a longer wait catches no more batches.
+          sleep 30
           tip="$(gh api "repos/${REPOSITORY}/commits/main" --jq .sha)"
           if [ -z "$tip" ]; then
             echo "Could not read the tip of main" >&2
@@ -107,18 +109,23 @@ jobs:
           mkdir "$RUNNER_TEMP/site-tools"
           cp .github/site-tools/package.json .github/site-tools/package-lock.json "$RUNNER_TEMP/site-tools/"
           (cd "$RUNNER_TEMP/site-tools" && npm ci --no-audit --no-fund)
-      - name: Check the documentation site
-        # Errors fail the job; the warnings are links to repository files outside docs/, which GitHub resolves.
-        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" check docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen"'
       - name: Build the documentation site
         # Keep the deployed base path (/offing, set in docs/mizzen.yml) so internal links match production.
-        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out docs/_site --workers auto'
+        # Errors fail the job; the warnings are links to repository files outside docs/, which GitHub resolves.
+        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out docs/_site --workers auto --no-cache'
       - name: Check the rendered EOL index and a repository badge
         run: bash .github/scripts/verify-eol-index.sh docs/_site
+      - name: Restore the Playwright browser
+        id: playwright
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/site-tools/package-lock.json') }}
       - name: Check the site policy and the built pages
         # Presets and theme options only (checkSitePolicy), then the home and comparison pages at three widths in both themes.
         run: |
-          (cd "$RUNNER_TEMP/site-tools" && npx playwright install --with-deps chromium)
+          # The runner image already has Chromium's system libraries, so no apt install (--with-deps).
+          (cd "$RUNNER_TEMP/site-tools" && npx playwright install chromium)
           node tools/check-site-visual.ts docs docs/_site "$RUNNER_TEMP/site-shots" "$RUNNER_TEMP/site-tools"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
@@ -146,7 +153,7 @@ jobs:
             previous=(--previous "$RUNNER_TEMP/previous.json")
           fi
           node dist/src/cli.js org-dashboard "$fleet" --out "$source" ${previous[@]+"${previous[@]}"}
-          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build "$source" --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --base /offing/org-dashboard/ --out docs/_site/org-dashboard
+          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build "$source" --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --base /offing/org-dashboard/ --out docs/_site/org-dashboard --no-cache
           bash .github/scripts/verify-org-dashboard.sh "$fleet" docs/_site/org-dashboard/dashboard.json
       - name: Keep the Fleet JSON the dashboard was built from
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
@@ -168,8 +175,13 @@ jobs:
           retention-days: 5
 
   lighthouse:
-    name: lighthouse (performance and accessibility 90+)
+    name: lighthouse 90+ ${{ matrix.page }}
     needs: build
+    # One runner a page: parallel runs on one machine would skew the performance score.
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [/offing/, /offing/DATA/, /offing/campaigns/demo/]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -191,8 +203,10 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           install: false
-      - name: Run Lighthouse on the home page, the data page and the Campaign Board demo
-        run: npx --yes @lhci/cli@0.15.1 autorun --config=.github/lighthouse/lighthouserc.json
+      - name: Run Lighthouse on the page
+        env:
+          PAGE: ${{ matrix.page }}
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=.github/lighthouse/lighthouserc.json --collect.url="http://localhost${PAGE}"
 
   deploy:
     name: Deploy to GitHub Pages
