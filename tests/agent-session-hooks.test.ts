@@ -89,3 +89,18 @@ test("a write refused before it happened is fixed by a clean scan of that file",
   await edit("Dockerfile", CURRENT);
   assert.equal((await report()).counts.confirmedFixes, 1);
 });
+
+test("a session end that cannot be read records nothing and still succeeds", async (t) => {
+  const { env, report } = await project(t);
+  assert.equal(await runHook(["session-end", "claude-code"], { env, stdin: async () => "not json" }), 0);
+  assert.equal(
+    await runHook(["session-end", "claude-code"], {
+      env,
+      stdin: async () => {
+        throw new Error("closed");
+      },
+    }),
+    0,
+  );
+  assert.equal((await report()).status, "no-events");
+});
