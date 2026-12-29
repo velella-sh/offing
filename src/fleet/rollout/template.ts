@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { isMap, parseDocument } from "yaml";
 import { withRemoteSnapshot } from "../../adoption-kit/snapshot.js";
 import type { SharedWorkflow } from "../../ci-adoption/contracts.js";
@@ -35,4 +36,13 @@ export async function assertPinnedTemplate(host: FleetHost, template: SharedWork
   } catch {
     throw new FleetHostError("Could not verify the pinned Offing reusable workflow and its inputs.");
   }
+}
+
+const reusablePath = ".github/workflows/offing-reusable.yml";
+
+export async function centralTemplateDraft() {
+  const source = new URL(`../../../../${reusablePath}`, import.meta.url);
+  const after = await readFile(source, "utf8");
+  if (!compatible(after)) throw new FleetHostError("The bundled rollout template has an incompatible contract.");
+  return { path: reusablePath, before: null, after };
 }

@@ -88,6 +88,7 @@
     "docs/spec/what-if",
     "docs/spec/stack-context",
     "docs/spec/universal-ci-gate/v1",
+    ".github/workflows/offing-reusable.yml",
     "templates/offing.yml",
     "templates/campaign-board",
     "templates/org-dashboard",

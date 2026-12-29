@@ -125,6 +125,7 @@ test("O18-08 plans pinned and organization inputs, halts on a stale wave, resume
   const validator = new Ajv2020({ strict: false }).compile(schema);
   assert.equal(validator(parsed), true, JSON.stringify(validator.errors));
   assert.match(pinned.stdout, /"unknown": 1/u);
+  assert.match(pinned.stdout, /"centralTemplate":/u);
   assert.match(pinned.stdout, /"callers":\s*\[\s*"org\/c",\s*"org\/d"/u);
   const organization = await offing(root, "fleet", "org", ...options);
   assert.match(organization.stdout, /"namespace"|offing.adoption-plan.v1/u);

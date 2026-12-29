@@ -465,7 +465,7 @@ offing fleet --repos pins.txt --adoption-plan --json > plan.json
 
 Each pin uses `github/owner/repository@<40-character-SHA>`. Organization discovery uses the existing Fleet filters and excludes forks and archived repositories by default. Inaccessible and unresolved repositories appear outside the coverage denominator. The template inventory lists each observed caller once.
 
-Select pilot and wave sizes with `--rollout-pilot` and `--rollout-wave`. Use `--rollout-max-failures` to set the failures tolerated before stopping. A moved or inaccessible checkout base stops the wave before it starts. To plan against a published shared workflow, pass `--rollout-template owner/repo/.github/workflows/offing-reusable.yml@<40-character-SHA>`. Review the callers before publishing a template revision. Each caller remains pinned to its selected revision.
+Select pilot and wave sizes with `--rollout-pilot` and `--rollout-wave`. Use `--rollout-max-failures` to set the failures tolerated before stopping. A moved or inaccessible checkout base stops the wave before it starts. To plan against a published shared workflow, pass `--rollout-template owner/repo/.github/workflows/offing-reusable.yml@<40-character-SHA>`. Review the callers before publishing a template revision. Each caller remains pinned to its selected revision. The plan includes a draft of the central reusable workflow. Review and publish that draft separately before planning callers against its published commit.
 
 Apply a reviewed plan only to checkouts whose owners have agreed to the rollout. Supply a JSON object mapping `owner/repo` to the corresponding absolute local checkout path, for example `{"my-org/api":"/work/api"}`. Use this map with planning as well to work entirely from local Git objects.
 

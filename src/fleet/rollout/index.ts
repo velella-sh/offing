@@ -8,7 +8,7 @@ import { validRepositoryPath } from "../remote.js";
 import type { ProposeRepository } from "./contracts.js";
 import { inventoryRollout } from "./inventory.js";
 import { planRollout } from "./plan.js";
-import { assertPinnedTemplate } from "./template.js";
+import { assertPinnedTemplate, centralTemplateDraft } from "./template.js";
 
 export const rolloutVersion = "offing.adoption-plan.v1";
 export const repositoryKey = z.string().refine((name) => validRepositoryPath(name) && name.split("/").length === 2);
@@ -79,12 +79,14 @@ export async function adoptionPlan(
   selection: NonNullable<Parameters<typeof inventoryRollout>[2]>,
   options: Parameters<typeof planRollout>[1],
 ): Promise<
-  { schemaVersion: typeof rolloutVersion; inventory: Awaited<ReturnType<typeof inventoryRollout>> } & Awaited<
-    ReturnType<typeof planRollout>
-  >
+  {
+    schemaVersion: typeof rolloutVersion;
+    inventory: Awaited<ReturnType<typeof inventoryRollout>>;
+    centralTemplate: Awaited<ReturnType<typeof centralTemplateDraft>>;
+  } & Awaited<ReturnType<typeof planRollout>>
 > {
   if (options.template) await assertPinnedTemplate(host, options.template);
   const inventory = await inventoryRollout(host, namespace, selection);
   const plan = await planRollout(inventory, options, proposalAdapter(host));
-  return { schemaVersion: rolloutVersion, inventory, ...plan };
+  return { schemaVersion: rolloutVersion, inventory, centralTemplate: await centralTemplateDraft(), ...plan };
 }
