@@ -14,7 +14,7 @@ export type JsonNode =
   | { kind: "array"; line: number; items: JsonNode[] }
   | { kind: "string"; line: number; value: string }
   | { kind: "boolean"; line: number; value: boolean }
-  | { kind: "other"; line: number };
+  | { kind: "other"; line: number; raw: string };
 
 export interface JsonMember {
   key: string;
@@ -187,7 +187,7 @@ class JsonReader {
     this.position += literal[0].length;
     if (literal[0] === "true") return { kind: "boolean", line: start, value: true };
     if (literal[0] === "false") return { kind: "boolean", line: start, value: false };
-    return { kind: "other", line: start };
+    return { kind: "other", line: start, raw: literal[0] };
   }
 }
 

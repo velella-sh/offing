@@ -111,6 +111,7 @@ const ECOSYSTEMS: Record<string, { corpus: string[]; row: string }> = {
   shell: { corpus: ["shell"], row: "Shell and PowerShell" },
   terraform: { corpus: ["terraform"], row: "Terraform" },
   android: { corpus: ["android"], row: "Android" },
+  "browser-extensions": { corpus: [], row: "Browser extensions" },
 };
 test("earnedLevel follows the evidence minimums", () => {
   const none = {

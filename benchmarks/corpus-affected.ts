@@ -37,6 +37,7 @@ export const CORPUS_ECOSYSTEMS = [
  */
 export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = {
   android: ["android"],
+  "browser-extensions": [],
   "ci-images": ["ci-images"],
   cle: [],
   container: ["container", "dotnet", "elixir", "deno"],

@@ -2,6 +2,11 @@
   "schemaVersion": "offing.coverage-descriptions.v1",
   "rows": [
     {
+      "ecosystems": ["browser-extensions"],
+      "name": "Browser extensions",
+      "coverage": "Manifest V2 and replaced or deprecated keys in a WebExtension `manifest.json`. Permissions and extension APIs used in scripts are not reported. See [Browser extensions](detectors/browser-extensions.md)."
+    },
+    {
       "ecosystems": ["ci-images"],
       "name": "CI runner images",
       "coverage": "`pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. Literal images in GitLab CI, CircleCI, Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions, are judged by the software they name. CircleCI orbs, dynamic values, floating aliases, and images no rule covers are unclassified. See [CI runner images](#ci-runner-images-detector)."

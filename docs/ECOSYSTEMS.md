@@ -11,6 +11,7 @@ What Offing reads in each ecosystem and what it reports. The table is generated 
 <!-- readme-coverage:start -->
 | Ecosystem | What Offing reads | What it reports |
 | --- | --- | --- |
+| **Browser extensions** *(experimental)* | WebExtension `manifest.json` | Manifest V2 and replaced or deprecated manifest keys. See [Browser extensions](detectors/browser-extensions.md) |
 | **Container base images** | `Dockerfile`, `*.Dockerfile`, `Containerfile`, `compose.yaml`, `docker-compose.yml`: base images of official `node`, `python`, `postgres`, `mysql`, `ruby`, `elixir`, `denoland/deno`, and `oven/bun` | Image release lines that are end of life. Variables, `latest`, and floating tags are listed as unclassified, never guessed. See [Container base images](detectors/container.md) |
 | **.NET** | `global.json`, `*.csproj`/`*.fsproj`/`*.vbproj`, `Directory.Build.props`, `Directory.Packages.props`, `packages.lock.json`: the pinned SDK, target frameworks, and direct NuGet packages | .NET release lines past end of support, and direct packages their publisher deprecated, with the C# files that use them. .NET Framework, `netstandard`, MSBuild properties, floating versions, and ranges are not judged. See [.NET](detectors/dotnet.md) |
 | **Go** | `go.mod` and `go.work`: `go` and `toolchain` directives, and direct `require` entries | Go release lines that no longer receive fixes, and direct modules with a lifecycle rule. Versions Offing cannot read are listed as unclassified. See [Go](detectors/go.md) |
