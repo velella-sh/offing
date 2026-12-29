@@ -5,6 +5,24 @@
   "selection": "targeted",
   "expected": [
     {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .nvmrc reads `24.19.0`."
+      }
+    },
+    {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".node-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .node-version reads `24.19.0`."
+      }
+    },
+    {
       "ruleId": "container.ubuntu.eol-20.04-and-older",
       "path": "Dockerfile",
       "line": 24,

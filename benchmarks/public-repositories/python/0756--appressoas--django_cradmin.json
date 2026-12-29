@@ -5,6 +5,15 @@
   "selection": "blind",
   "expected": [
     {
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .nvmrc reads `14`."
+      }
+    },
+    {
       "ruleId": "python.runtime.eol-3.10-and-older",
       "path": "pyproject.toml",
       "line": 8,
