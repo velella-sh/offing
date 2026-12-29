@@ -51,7 +51,7 @@ jobs:
             exit 1
           fi
 
-          npx --yes @velella/offing@0.1.7 rollup "${report_files[@]}" "${owners_arg[@]}" --html > _site/index.html
+          npx --yes @velella/offing@0.1.8 rollup "${report_files[@]}" "${owners_arg[@]}" --html > _site/index.html
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

@@ -1,1 +1,0 @@
-- Report end-of-life nixpkgs channels in `flake.lock` and Bazel versions in `.bazelversion` and `MODULE.bazel`.

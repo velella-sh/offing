@@ -1,1 +1,0 @@
-- Report end-of-life Godot versions in `project.godot`.

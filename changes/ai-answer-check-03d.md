@@ -1,1 +1,0 @@
-- Check multi-block Markdown answers with `offing check-snippet --markdown`, with original source lines, lifecycle evidence and per-block coverage in Markdown or JSON.

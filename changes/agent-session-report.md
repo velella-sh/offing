@@ -1,1 +1,0 @@
-- Add `offing usage --session <id>` to report one agent session from opt-in local memory as JSON, Markdown, or SVG.

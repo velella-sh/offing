@@ -82,7 +82,7 @@ Source: https://www.npmjs.com/package/request
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.7
+- uses: velella-sh/offing@v0.1.8
 ```
 
 它会在拉取请求上评论一次，之后每次推送时更新这条评论。

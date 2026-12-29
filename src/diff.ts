@@ -67,7 +67,9 @@ export function git(root: string, args: string[], input?: Buffer, maxBuffer = MA
 export function exportRef(root: string, ref: string, directory: string): void {
   if (ref.startsWith("-")) throw new DiffError(`"${ref}" is not a valid ref.`);
   const archive = git(root, ["archive", "--format=tar", ref, "--"]);
-  const extracted = spawnSync("tar", ["-x", "-C", directory], {
+  // `cwd`, not `-C`: GNU tar on Windows reads the `C:` path as an escaped remote name.
+  const extracted = spawnSync("tar", ["-x", "-f", "-"], {
+    cwd: directory,
     input: archive,
     stdio: ["pipe", "ignore", "pipe"],
     windowsHide: true,
