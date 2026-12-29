@@ -70,6 +70,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/check" label="Dependency check fields"}
 
+### CI policy decision
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/ci-decision.v1.schema.json)
+
+::schema-table{data="publicSchemas/ci-decision" label="CI policy decision fields"}
+
 ### Configuration validation result
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/config-validation.v1.schema.json)
@@ -204,11 +210,23 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/org-dashboard" label="Organization dashboard fields"}
 
+### Patch review
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/patch-review.v1.schema.json)
+
+::schema-table{data="publicSchemas/patch-review" label="Patch review fields"}
+
 ### Migration plan
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/plan.v1.schema.json)
 
 ::schema-table{data="publicSchemas/plan" label="Migration plan fields"}
+
+### CI policy replay
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/policy-replay.v1.schema.json)
+
+::schema-table{data="publicSchemas/policy-replay" label="CI policy replay fields"}
 
 ### Developer portal export
 

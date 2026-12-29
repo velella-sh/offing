@@ -1,228 +1,239 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://velella.sh/offing/schemas/patch-review.v1.schema.json",
-  "oneOf": [
-    {
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.patch-review.v1"
+    },
+    "status": {
+      "enum": [
+        "compared",
+        "no-data",
+        "unsupported",
+        "conflict"
+      ]
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "introduced": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "location",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "location",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    "unchanged": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
       "type": "object",
       "required": [
-        "schemaVersion",
-        "status",
-        "reason"
+        "ecosystems",
+        "filesRead",
+        "unsupportedFiles"
       ],
       "properties": {
-        "schemaVersion": {
-          "const": "offing.patch-review.v1"
+        "ecosystems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
+        "filesRead": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unsupportedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data": {
+      "type": "object"
+    },
+    "repair": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "patch",
+            "fixed"
+          ],
+          "properties": {
+            "status": {
+              "const": "verified"
+            },
+            "patch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "const": "unverified"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
         "status": {
           "enum": [
             "unsupported",
             "conflict"
           ]
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
         }
       },
-      "additionalProperties": false
+      "required": [
+        "reason"
+      ],
+      "maxProperties": 3
     },
     {
-      "type": "object",
-      "required": [
-        "schemaVersion",
-        "status",
-        "base",
-        "introduced",
-        "fixed",
-        "unchanged"
-      ],
       "properties": {
-        "schemaVersion": {
-          "const": "offing.patch-review.v1"
-        },
         "status": {
           "enum": [
             "compared",
             "no-data"
           ]
-        },
-        "base": {
-          "type": "string",
-          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
-        },
-        "introduced": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "id",
-              "location",
-              "severity"
-            ],
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "location": {
-                "type": "object",
-                "required": [
-                  "path"
-                ],
-                "properties": {
-                  "path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "line": {
-                    "type": "integer",
-                    "minimum": 1
-                  }
-                }
-              },
-              "severity": {
-                "enum": [
-                  "info",
-                  "low",
-                  "medium",
-                  "high",
-                  "critical"
-                ]
-              }
-            }
-          }
-        },
-        "fixed": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "id",
-              "location",
-              "severity"
-            ],
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "location": {
-                "type": "object",
-                "required": [
-                  "path"
-                ],
-                "properties": {
-                  "path": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "line": {
-                    "type": "integer",
-                    "minimum": 1
-                  }
-                }
-              },
-              "severity": {
-                "enum": [
-                  "info",
-                  "low",
-                  "medium",
-                  "high",
-                  "critical"
-                ]
-              }
-            }
-          }
-        },
-        "unchanged": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "coverage": {
-          "type": "object",
-          "required": [
-            "ecosystems",
-            "filesRead",
-            "unsupportedFiles"
-          ],
-          "properties": {
-            "ecosystems": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "filesRead": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "unsupportedFiles": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "truncated": {
-              "type": "boolean"
-            }
-          }
-        },
-        "data": {
-          "type": "object"
-        },
-        "repair": {
-          "oneOf": [
-            {
-              "type": "object",
-              "required": [
-                "status",
-                "patch",
-                "fixed"
-              ],
-              "properties": {
-                "status": {
-                  "const": "verified"
-                },
-                "patch": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "fixed": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                }
-              },
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "required": [
-                "status",
-                "reason"
-              ],
-              "properties": {
-                "status": {
-                  "const": "unverified"
-                },
-                "reason": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "additionalProperties": false
-            }
-          ]
         }
       },
-      "additionalProperties": false
+      "required": [
+        "base",
+        "introduced",
+        "fixed",
+        "unchanged"
+      ],
+      "not": {
+        "required": [
+          "reason"
+        ]
+      }
     }
   ]
 }
