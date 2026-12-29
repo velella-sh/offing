@@ -344,6 +344,7 @@ Check dependencies against local lifecycle data before running npm, pnpm, Yarn, 
 
 ```bash
 offing usage [--file <path>] [--json]
+offing usage --session <id> [--format json|markdown|svg]
 ```
 
 Summarizes the local log of dependency checks. Logging is off unless `OFFING_USAGE_LOG` is set to `1` (the default file) or to a file path, and nothing leaves the machine.
@@ -352,6 +353,8 @@ Summarizes the local log of dependency checks. Logging is off unless `OFFING_USA
 | --- | --- |
 | `--file <path>` | Read another log file. Defaults to the log named by `OFFING_USAGE_LOG`. |
 | `--json` | Print the summary as JSON. |
+| `--session <id>` | Report one agent session instead. Needs `offing init --agent-memory`. See the [session report guide](AGENT_SESSION_REPORT.md). |
+| `--format <format>` | With `--session`: `markdown` (default), `json`, or `svg`. `--json` means `json`. |
 
 ## Deployed resources
 

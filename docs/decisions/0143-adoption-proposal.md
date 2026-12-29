@@ -1,4 +1,4 @@
-# 0142. Version the files of a single-repository CI adoption proposal
+# 0143. Version the files of a single-repository CI adoption proposal
 
 Status: accepted
 
