@@ -3,6 +3,7 @@ import type { Detector } from "../sdk.js";
 import { androidDetector } from "./android/index.js";
 import { ciImagesDetector } from "./ci-images/index.js";
 import { containerDetector } from "./container/index.js";
+import { browserExtensionsDetector } from "./browser-extensions.js";
 import { cppDetector } from "./cpp/index.js";
 import { dartDetector } from "./dart/index.js";
 import { databaseDetector } from "./database/index.js";
@@ -50,5 +51,6 @@ export const builtInDetectors: readonly Detector[] = [
   databaseDetector,
   shellDetector,
   denoDetector,
+  browserExtensionsDetector,
   nixBazelDetector,
 ];

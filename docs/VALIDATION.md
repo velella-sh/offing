@@ -276,6 +276,7 @@ Measured on 1657 pinned repositories at commit `7916188eb1ed6a0996dd3f5e6d635a5e
 | Detector | Maturity | True positives | False positives | False negatives | Precision | Recall |
 | --- | --- | --- | --- | --- | --- | --- |
 | android | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
+| browser-extensions | Experimental | — | — | — | — | — |
 | ci-images | Supported | 64 | 0 | 0 | 1.000 | 1.000 |
 | container | Supported | 1555 | 0 | 0 | 1.000 | 1.000 |
 | cpp | Supported | 276 | 0 | 0 | 1.000 | 1.000 |

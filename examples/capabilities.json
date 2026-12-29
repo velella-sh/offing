@@ -26,6 +26,14 @@
       ]
     },
     {
+      "id": "browser-extensions",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "browser-extensions"
+      ]
+    },
+    {
       "id": "bun",
       "status": "supported",
       "maturity": "stable",
@@ -234,6 +242,7 @@
       "description": "Scan a local repository with all built-in lifecycle detectors.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",
@@ -268,6 +277,7 @@
       "description": "List compact lifecycle findings from a fresh local scan.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",
@@ -302,6 +312,7 @@
       "description": "Explain one evidence-backed finding by its exact identifier.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",
@@ -336,6 +347,7 @@
       "description": "Create a validated migration packet for one finding.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",
@@ -370,6 +382,7 @@
       "description": "Re-scan and verify that an observed finding is absent.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",
@@ -411,6 +424,7 @@
       "description": "Check one file snippet before writing it, in an isolated temporary directory.",
       "ecosystems": [
         "android",
+        "browser-extensions",
         "bun",
         "ci-images",
         "container",

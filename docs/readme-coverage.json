@@ -3,6 +3,14 @@
   "rows": [
     {
       "ecosystems": [
+        "browser-extensions"
+      ],
+      "name": "Browser extensions",
+      "reads": "WebExtension `manifest.json`",
+      "reports": "Manifest V2 and replaced or deprecated manifest keys. See [Browser extensions](detectors/browser-extensions.md)"
+    },
+    {
+      "ecosystems": [
         "container"
       ],
       "name": "Container base images",

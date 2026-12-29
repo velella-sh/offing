@@ -176,6 +176,7 @@ A security vulnerability, data corruption, or a contract that would make a lifec
 <!-- coverage-matrix:start -->
 | Detector ecosystem | Status | Coverage |
 | --- | --- | --- |
+| Browser extensions | Experimental | Manifest V2 and replaced or deprecated keys in a WebExtension `manifest.json`. Permissions and extension APIs used in scripts are not reported. See [Browser extensions](detectors/browser-extensions.md). |
 | CI runner images | Supported | `pool.vmImage` in `azure-pipelines.yml` is matched against reviewed Azure hosted-image rules. Literal images in GitLab CI, CircleCI, Jenkins, Bitbucket Pipelines, Travis CI, Buildkite, Woodpecker, Drone and Cloud Build files, and Travis CI runtime versions, are judged by the software they name. CircleCI orbs, dynamic values, floating aliases, and images no rule covers are unclassified. See [CI runner images](#ci-runner-images-detector). |
 | Container base images | Supported | `FROM` lines in Dockerfiles and Containerfiles and `services.*.image` in Compose files, for Docker Hub images with a vendor lifecycle, including the official Elixir, Deno and Bun images judged with their runtime rules. See [Container base images](detectors/container.md). |
 | .NET | Supported | `global.json`, project files, `Directory.Build.props`, `Directory.Packages.props`, and `packages.lock.json`, for .NET release lines past end of support and deprecated NuGet packages. See [.NET](detectors/dotnet.md). |
