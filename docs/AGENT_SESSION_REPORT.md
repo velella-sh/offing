@@ -20,15 +20,21 @@ Run it in the project's folder. `<id>` is the session ID your agent host sends t
 |---|---|
 | `preventions` | Rejections recorded by a hook, counted once per change and rule. |
 | `suggestions` | Rules of this session that project memory now [suggests as instructions](spec/agent-memory/v1.md#rules). This also depends on other sessions. |
-| `confirmedFixes` | Rejected rules that a strictly later `passed` event of the same session names. |
+| `confirmedFixes` | Rejected rules that a strictly later `passed` event of the same session names. The hooks write one when [every file rejected for the rule scans clean](#how-the-hooks-confirm-a-fix). |
 | `remaining` | Rejected rules with no such event. |
 | `unattributed` | Changes that name no rule. They never count as a fix. |
 
+## How the hooks confirm a fix
+
+The hooks remember which files were rejected for a rule, as digests beside the events, never as paths. After a later edit of such a file, a finished scan that finds the rule nowhere in it clears that file. When no rejected file of the rule is left in the session, the rule is fixed. An edit of any other file clears nothing, and neither does a check before a write.
+
+A fix the hooks did not see, such as one made by a shell command or by moving the code to another file, stays `remaining`. A rejected file that Offing can no longer parse reports nothing and counts as clean.
+
 ## Incomplete sessions
 
-- `open`: no `session-end` event was recorded, so later changes may be missing.
+- `open`: the last record is not a `session-end`, so later changes may be missing. A resumed session is open again.
 - `no-events`: nothing was recorded under this ID. Check the ID and that memory was on during the session.
-- The Offing hooks do not yet record `session-end`, or a `passed` event that names a rule. A session recorded only by them therefore stays `open` and shows its rejected rules as `remaining`, even when you fixed them. Run `offing scan` to see what is still in the repository.
+- `closed` needs the host's session-end hook, which `offing init --hooks` installs for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and Devin. Cline has none, so its sessions stay `open`. Hooks installed by an earlier version need `offing init --hooks` again.
 - Records expire after 30 days, so an old session can be partial or gone.
 
 A project without agent memory, or a store that cannot be read, is an error, not an empty report.

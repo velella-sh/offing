@@ -130,7 +130,8 @@ async function respondTo(
   const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
   if (scanned === undefined) return failOpen;
   const findings = findingsAtGate(scanned.findings, args.gate, edit);
-  observe({ root: edit.root, findings, outcome: findings.length ? "rejected" : "passed" });
+  const outcome = findings.length ? "rejected" : "passed";
+  observe({ root: edit.root, findings, outcome, scan: { files: edit.files, findings: scanned.findings } });
   return adapter.respond(await withFixHints(findings, false));
 }
 
@@ -175,6 +176,23 @@ export async function readStdin(): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+/** A host's session end. It prints nothing and always succeeds; the host is already leaving. */
+async function endSession(stdin: string, env: NodeJS.ProcessEnv): Promise<number> {
+  try {
+    const payload: unknown = JSON.parse(stdin);
+    const cwd = typeof payload === "object" && payload !== null && "cwd" in payload ? payload.cwd : undefined;
+    const { recordSessionEnd } = await import("../agent-memory/index.js");
+    // Hosts run hooks in the project directory, so it stands in for a payload without `cwd`.
+    await withTimeout(
+      recordSessionEnd(payload, typeof cwd === "string" && cwd ? cwd : ".", { env }),
+      RECORD_TIMEOUT_MS,
+    );
+  } catch {
+    // Memory is optional.
+  }
+  return 0;
+}
+
 /** Runs `offing hook <host>`: reads the host payload from stdin and writes the response. */
 export async function runHook(
   argv: readonly string[],
@@ -186,6 +204,9 @@ export async function runHook(
   if (argv[0] === "session-start") {
     const { runSessionStart } = await import("./session-start.js");
     return runSessionStart(argv.slice(1), read);
+  }
+  if (argv[0] === "session-end") {
+    return endSession(await read().catch(() => ""), options.env ?? process.env);
   }
   const response = await hookResponse(argv, await read().catch(() => ""), options);
   if (response.stdout !== "") process.stdout.write(response.stdout);

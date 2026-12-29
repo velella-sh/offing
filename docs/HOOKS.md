@@ -244,3 +244,7 @@ For a weekly reminder, run it from cron or a login script, for example `0 9 * * 
 ## Session-start context
 
 `offing init --hooks` installs a supported host's session-start command alongside its file-write hooks. It reads reviewed lifecycle evidence when the project has a current local scan cache. See the [stack context guide](STACK_CONTEXT.md) for supported hosts and output.
+
+## Session end
+
+For Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and Devin it also installs `offing hook session-end <host>`, which closes the session in [agent memory](AGENT_SESSION_REPORT.md) and prints nothing. It records nothing unless memory is on for the project.

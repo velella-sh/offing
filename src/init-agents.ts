@@ -178,19 +178,28 @@ function withManagedHook(text: string, file: string, spec: HookJson): string {
   return insertHook(text, spec);
 }
 
-function sessionStartSpec(host: string): HookJson {
-  const command = `offing hook session-start ${host}`;
+/** One host's session hook; the two phases differ only in the event and the command. */
+function sessionSpec(host: string, phase: "start" | "end"): HookJson {
+  const command = `offing hook session-${phase} ${host}`;
+  const suffix = phase === "start" ? "Start" : "End";
   switch (host) {
     case "cursor":
-      return { event: "sessionStart", entry: { command } };
+      return { event: `session${suffix}`, entry: { command } };
     case "copilot":
-      return { event: "sessionStart", entry: { type: "command", command } };
+      return { event: `session${suffix}`, entry: { type: "command", command } };
     case "gemini":
-      return { event: "SessionStart", entry: { hooks: [{ name: "offing-stack-context", type: "command", command }] } };
+      return {
+        event: `Session${suffix}`,
+        entry: {
+          hooks: [
+            { name: phase === "start" ? "offing-stack-context" : "offing-session-end", type: "command", command },
+          ],
+        },
+      };
     case "devin":
-      return { event: "SessionStart", wrapped: false, entry: { hooks: [{ type: "command", command }] } };
+      return { event: `Session${suffix}`, wrapped: false, entry: { hooks: [{ type: "command", command }] } };
     default:
-      return { event: "SessionStart", entry: { hooks: [{ type: "command", command }] } };
+      return { event: `Session${suffix}`, entry: { hooks: [{ type: "command", command }] } };
   }
 }
 
@@ -254,7 +263,8 @@ export function withClaudeCodePostToolUse(settings: unknown): {
 export async function initClaudeHooks(options: InitClaudeHooksOptions): Promise<InitClaudeHooksResult> {
   return initJsonHook(options, CLAUDE_CODE_SETTINGS_FILE, CLAUDE_HOOK_SPEC, withClaudeCodePostToolUse, [
     { ...CLAUDE_HOOK_SPEC, event: "PreToolUse" },
-    sessionStartSpec("claude-code"),
+    sessionSpec("claude-code", "start"),
+    sessionSpec("claude-code", "end"),
   ]);
 }
 
@@ -319,7 +329,8 @@ export function withCodexPostToolUse(hooks: unknown): {
 export async function initCodexHooks(options: InitCodexHooksOptions): Promise<InitCodexHooksResult> {
   return initJsonHook(options, CODEX_HOOKS_FILE, CODEX_HOOK_SPEC, withCodexPostToolUse, [
     { ...CODEX_HOOK_SPEC, event: "PreToolUse" },
-    sessionStartSpec("codex"),
+    sessionSpec("codex", "start"),
+    sessionSpec("codex", "end"),
   ]);
 }
 
@@ -395,7 +406,8 @@ export function withCursorAfterFileEdit(document: unknown): {
 export async function initCursorHooks(options: InitCursorHooksOptions): Promise<InitCursorHooksResult> {
   const hooks = await initJsonHook(options, CURSOR_HOOKS_FILE, CURSOR_HOOK_SPEC, withCursorAfterFileEdit, [
     { event: "preToolUse", entry: { ...CURSOR_HOOK_SPEC.entry, matcher: "Write|Edit|StrReplace" } },
-    sessionStartSpec("cursor"),
+    sessionSpec("cursor", "start"),
+    sessionSpec("cursor", "end"),
   ]);
   const rule = options.remove
     ? { file: CURSOR_RULES_FILE, change: "unchanged" as const, written: false, diff: "" }
@@ -479,7 +491,8 @@ export function withGeminiAfterTool(settings: unknown): {
  */
 export async function initGeminiHooks(options: InitGeminiHooksOptions): Promise<InitGeminiHooksResult> {
   return initJsonHook(options, GEMINI_SETTINGS_FILE, GEMINI_HOOK_SPEC, withGeminiAfterTool, [
-    sessionStartSpec("gemini"),
+    sessionSpec("gemini", "start"),
+    sessionSpec("gemini", "end"),
   ]);
 }
 
@@ -559,7 +572,8 @@ export function withCopilotPostToolUse(document: unknown): {
  */
 export async function initCopilotHooks(options: InitCopilotHooksOptions): Promise<InitCopilotHooksResult> {
   return initJsonHook(options, COPILOT_HOOKS_FILE, COPILOT_HOOK_SPEC, withCopilotPostToolUse, [
-    sessionStartSpec("copilot"),
+    sessionSpec("copilot", "start"),
+    sessionSpec("copilot", "end"),
   ]);
 }
 
@@ -674,7 +688,10 @@ export function withDevinPostToolUse(document: unknown): {
  * events and hooks. The home directory is never touched.
  */
 export async function initDevinHooks(options: InitDevinHooksOptions): Promise<InitDevinHooksResult> {
-  return initJsonHook(options, DEVIN_HOOKS_FILE, DEVIN_HOOK_SPEC, withDevinPostToolUse, [sessionStartSpec("devin")]);
+  return initJsonHook(options, DEVIN_HOOKS_FILE, DEVIN_HOOK_SPEC, withDevinPostToolUse, [
+    sessionSpec("devin", "start"),
+    sessionSpec("devin", "end"),
+  ]);
 }
 
 /** The instruction file `init --agents` writes: the one asked for, else the one present, else AGENTS.md. */
