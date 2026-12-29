@@ -86,11 +86,6 @@ async function runtimeDeclarations(
     ? manifestRuntimeDeclarations(project.manifestPath, project.contents, project.manifest)
     : [];
   if (project) {
-    for (const filename of [".nvmrc", ".node-version"] as const) {
-      const path = resolve(root, project.directory, filename);
-      const value = (await readOptional(path))?.trim();
-      if (value) declarations.push({ path, line: 1, value, kind: "pinned runtime" });
-    }
     for (const { name, version, line } of devEngineEntries(project.contents, "runtime")) {
       if (name !== "node" && name !== "nodejs") continue;
       if (!version.trim() || !semver.validRange(version)) {
@@ -110,6 +105,11 @@ export async function toolRuntimeDeclarations(
   unclassified: DetectorUnclassifiedReference[],
 ): Promise<RuntimeDeclaration[]> {
   const declarations: RuntimeDeclaration[] = [];
+  for (const filename of [".nvmrc", ".node-version"] as const) {
+    const path = resolve(root, directory, filename);
+    const value = (await readOptional(path))?.trim();
+    if (value) declarations.push({ path, line: 1, value, kind: "pinned runtime" });
+  }
   const asdf = resolve(root, directory, ".tool-versions");
   for (const { tool, versions, line } of parseToolVersionEntries((await readOptional(asdf)) ?? "")) {
     if (tool !== "nodejs") continue;

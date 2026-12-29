@@ -5,6 +5,15 @@
   "selection": "blind",
   "expected": [
     {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .nvmrc reads `24`."
+      }
+    },
+    {
       "ruleId": "container.postgres.eol-18",
       "path": "docker-compose.yml",
       "line": 82,

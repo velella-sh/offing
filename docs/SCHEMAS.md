@@ -170,7 +170,7 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ## Instruction audit
 
-[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/instruction-audit.v1.schema.json)
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/instruction-audit.v1.schema.json) · [Guide](AGENT_INSTRUCTION_AUDIT.md)
 
 ::schema-table{data="publicSchemas/instruction-audit" label="Instruction audit fields"}
 

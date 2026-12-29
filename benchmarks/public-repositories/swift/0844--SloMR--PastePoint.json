@@ -5,6 +5,15 @@
   "selection": "blind",
   "expected": [
     {
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".nvmrc",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .nvmrc reads `v24.22.1`."
+      }
+    },
+    {
       "ruleId": "rust.toolchain.end-of-support-1.98-and-older",
       "path": "rust-toolchain",
       "line": 1,

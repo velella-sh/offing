@@ -1,0 +1,1 @@
+- Report an end-of-life Node.js pinned in `.nvmrc` or `.node-version` in a repository that has no `package.json`, including `nvm use` examples in the instruction audit.

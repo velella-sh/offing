@@ -5,6 +5,15 @@
   "selection": "blind",
   "expected": [
     {
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".node-version",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of .node-version reads `20.3.1`."
+      }
+    },
+    {
       "ruleId": "deno.bun.runtime.eol-1.0",
       "path": ".tool-versions",
       "line": 2,

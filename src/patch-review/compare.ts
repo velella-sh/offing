@@ -8,9 +8,19 @@ export function comparePatchFindings(
 ) {
   const originals = new Map<Finding, Finding>();
   const normalized = before.map((finding) => {
-    const path = moved.get(finding.location.path);
-    if (!path) return finding;
-    const renamed = { ...finding, location: { ...finding.location, path } };
+    const from = finding.location.path;
+    const path = moved.get(from);
+    const usages = finding.usages?.map((usage) => {
+      const to = moved.get(usage.location.path);
+      return to ? { ...usage, location: { ...usage.location, path: to } } : usage;
+    });
+    if (!path && !usages?.some((usage, index) => usage !== finding.usages?.[index])) return finding;
+    const renamed = {
+      ...finding,
+      // Summaries name their file, and the fingerprint covers the summary.
+      ...(path ? { summary: finding.summary.replaceAll(from, path), location: { ...finding.location, path } } : {}),
+      ...(usages ? { usages } : {}),
+    };
     originals.set(renamed, finding);
     return renamed;
   });
