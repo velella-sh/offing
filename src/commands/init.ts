@@ -4,6 +4,7 @@ import { AgentFileError } from "../agent-instructions.js";
 import type { Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { builtInHostHooks } from "../agent-hooks/registry.js";
+import { clearAgentMemory, enableAgentMemory, memoryInstructions } from "../agent-memory/init-handlers.js";
 import { initAgents } from "../init-agents.js";
 import type { AgentFileName } from "../init-agents.js";
 import { detectedHookHosts, initHooks } from "../init-hooks.js";
@@ -18,7 +19,6 @@ export const command: CliCommand = {
   name: "init",
   flags: [
     "--ci",
-    "--memory",
     "--session",
     "--agents",
     "--hooks",
@@ -30,6 +30,8 @@ export const command: CliCommand = {
     "--fail-on",
     "--yes",
     "--dry-run",
+    "--agent-memory",
+    "--clear-agent-memory",
   ],
   example: "offing init --hooks --dry-run",
   usage: [
@@ -40,7 +42,7 @@ export const command: CliCommand = {
     "  offing init --personal [--fail-on <severity>] [--yes] [--dry-run]   # global config and pre-push hook for every repository",
     "  offing init --hooks-for <host> [path] [--dry-run]   # post-edit hook for one detected agent host\n  offing init --hooks --list [path]   # show agent hook stability and availability\n  offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks",
     "  offing init --ci <observe|protect|enforce|remove> [path] [--dry-run | --yes]",
-    "  offing init --memory <enable|clear|preview> [path] [--dry-run | --yes | --session <id>]",
+    "  offing init --agent-memory [path] [--dry-run]   # remember repeated hook rejections for this project, locally; off by default\n  offing init --agents --agent-memory [path]   # write the suggestions into a managed block; --agents --dry-run previews them\n  offing init --clear-agent-memory [path] [--dry-run]   # delete this project's memory and turn it off",
   ],
   usageSlots: [49, 50, 51, 52, 53],
   run(args, ctx) {
@@ -64,7 +66,7 @@ async function confirmOnTerminal(summary: string, defaultYes = false): Promise<b
 }
 
 const initUsage =
-  "Usage: offing init [agent] [--agents] [--hooks] [--personal] [--hooks-for <host>] [--list | --remove] [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run]\n";
+  "Usage: offing init [agent] [--agents] [--hooks] [--personal] [--hooks-for <host>] [--list | --remove] [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run] [--agent-memory] [--clear-agent-memory]\n";
 const agentUsage = "Usage: offing init agent [path] [--file AGENTS.md|CLAUDE.md] [--dry-run]\n";
 
 /** The `init` flags that choose what to set up, and the operands and values they take. */
@@ -81,6 +83,8 @@ interface InitOptions {
   readonly root: string;
   readonly gate: string | undefined;
   readonly file: string | undefined;
+  readonly agentMemory: boolean;
+  readonly clearAgentMemory: boolean;
 }
 
 /** One agent instruction file and what the run did to it, as both `init agent` and `init --agents` report it. */
@@ -147,7 +151,11 @@ function initFlags(args: readonly string[]) {
   const personal = args.includes("--personal");
   const hooksForIndex = args.indexOf("--hooks-for");
   const hooksFor = hooksForIndex === -1 ? undefined : args[hooksForIndex + 1];
+  const agentMemory = args.includes("--agent-memory");
+  const clearAgentMemory = args.includes("--clear-agent-memory");
   return {
+    agentMemory,
+    clearAgentMemory,
     agents,
     hooks,
     personal,
@@ -155,7 +163,7 @@ function initFlags(args: readonly string[]) {
     hooksForIndex,
     list: args.includes("--list"),
     remove: args.includes("--remove"),
-    guided: !agents && !hooks && !personal && !hooksFor,
+    guided: !agents && !hooks && !personal && !hooksFor && !agentMemory && !clearAgentMemory,
   };
 }
 
@@ -185,7 +193,16 @@ function initCombinationProblem(flags: InitFlags, hostIds: readonly string[], ct
     return ctx.fail("usage", `--hooks-for needs a host: ${listHosts(hostIds)}.`, initUsage);
   if (flags.personal && (flags.agents || flags.hooks || flags.hooksFor))
     return ctx.fail("usage", "--personal cannot be combined with --agents, --hooks, or --hooks-for.", initUsage);
-  return agentHookCombinationProblem(flags, ctx);
+  return memoryCombinationProblem(flags, ctx) ?? agentHookCombinationProblem(flags, ctx);
+}
+
+function memoryCombinationProblem(flags: InitFlags, ctx: CommandContext): number | undefined {
+  const other = flags.hooks || flags.personal || flags.hooksFor !== undefined;
+  if (flags.agentMemory && (other || flags.clearAgentMemory))
+    return ctx.fail("usage", "--agent-memory can only be combined with --agents.", initUsage);
+  if (flags.clearAgentMemory && (other || flags.agents))
+    return ctx.fail("usage", "--clear-agent-memory cannot be combined with another setup option.", initUsage);
+  return undefined;
 }
 
 function agentHookCombinationProblem(flags: InitFlags, ctx: CommandContext): number | undefined {
@@ -236,6 +253,8 @@ function initWords(args: readonly string[], flags: InitFlags, values: InitValues
     "--dry-run",
     "--file",
     "--fail-on",
+    "--agent-memory",
+    "--clear-agent-memory",
   ]);
   const positional = args.filter(
     (argument, index) =>
@@ -273,6 +292,8 @@ function parseInitOptions(args: string[], hostIds: readonly string[], ctx: Comma
     root: positional[0] ?? ".",
     gate: values.gate,
     file: values.fileValue,
+    agentMemory: flags.agentMemory,
+    clearAgentMemory: flags.clearAgentMemory,
   };
 }
 
@@ -317,6 +338,27 @@ function printHooksResult(result: InitHooksResult, dryRun: boolean, gate: string
     process.stdout.write("Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\n");
 }
 
+/**
+ * `init --agents`: the Offing section, plus the memory suggestions. Those are only previewed by `--dry-run`
+ * and only written with `--agent-memory`, so plain `init --agents` behaves as it always has.
+ */
+async function runAgentsInit(options: InitOptions): Promise<void> {
+  const target = {
+    root: options.root,
+    dryRun: options.dryRun,
+    ...(options.file ? { file: options.file as AgentFileName } : {}),
+  };
+  process.stdout.write(agentSectionReport(await initAgents(target), options.dryRun));
+  if (!options.dryRun && !options.agentMemory) return;
+  if (options.agentMemory) process.stdout.write(await enableAgentMemory(options.root, options.dryRun));
+  const memory = await memoryInstructions(target);
+  if (!memory) return;
+  if (memory.malformed > 0) process.stdout.write(`Skipped ${memory.malformed} unreadable agent memory record(s).\n`);
+  if (memory.change === "unchanged") process.stdout.write(`${memory.file}: no new agent memory suggestion.\n`);
+  else if (options.dryRun) process.stdout.write(`Agent memory would change ${memory.file}:\n\n${memory.diff}\n`);
+  else process.stdout.write(`Updated the agent memory block in ${memory.file}.\n`);
+}
+
 /** Runs whichever setup the parsed options ask for and prints what it changed. */
 async function applyInit(options: InitOptions, ctx: CommandContext): Promise<number> {
   try {
@@ -330,14 +372,9 @@ async function applyInit(options: InitOptions, ctx: CommandContext): Promise<num
         yes: options.yes,
       });
     if (options.personal) return await runPersonalInit(options);
-    if (options.agents) {
-      const result = await initAgents({
-        root: options.root,
-        dryRun: options.dryRun,
-        ...(options.file ? { file: options.file as AgentFileName } : {}),
-      });
-      process.stdout.write(agentSectionReport(result, options.dryRun));
-    }
+    if (options.clearAgentMemory) process.stdout.write(await clearAgentMemory(options.root, options.dryRun));
+    if (options.agents) await runAgentsInit(options);
+    else if (options.agentMemory) process.stdout.write(await enableAgentMemory(options.root, options.dryRun));
     if (options.hooks)
       printHooksResult(
         await initHooks({
@@ -359,10 +396,6 @@ async function runInit(args: string[], ctx: CommandContext): Promise<number> {
   if (args.some((arg) => arg === "--ci" || arg.startsWith("--ci="))) {
     const { runCiInstallation } = await import("./internal/adoption.js");
     return runCiInstallation(args, ctx);
-  }
-  if (args.some((arg) => arg === "--memory" || arg.startsWith("--memory="))) {
-    const { runMemoryInit } = await import("./internal/agent-memory.js");
-    return runMemoryInit(args, ctx);
   }
   if (args[0] === "agent") return runInitAgent(args, ctx);
   const hostIds = args.includes("--hooks-for") ? (await builtInHostHooks()).map((hook) => hook.adapter.id) : [];

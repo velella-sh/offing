@@ -130,6 +130,7 @@ async function proposedFindings(
   payload: unknown,
   env: NodeJS.ProcessEnv,
   gate: AgentGuardGate,
+  observe?: (root: string, findings: readonly Finding[]) => void,
 ): Promise<Finding[]> {
   const event = record(payload);
   const input = record(event?.tool_input);
@@ -150,6 +151,7 @@ async function proposedFindings(
       }
     }
   }
+  observe?.(root, findings);
   return findings;
 }
 
@@ -158,8 +160,9 @@ export async function preWriteResponse(
   payload: unknown,
   env: NodeJS.ProcessEnv,
   gate: AgentGuardGate,
+  observe?: (root: string, findings: readonly Finding[]) => void,
 ): Promise<HookResponse> {
-  const findings = await proposedFindings(host, payload, env, gate);
+  const findings = await proposedFindings(host, payload, env, gate, observe);
   if (!findings.length) return failOpen;
   const reason = codexFeedbackText(findings);
   if (host === "cursor") {

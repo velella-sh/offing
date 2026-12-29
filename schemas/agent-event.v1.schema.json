@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/agent-event.v1.schema.json",
+  "title": "Offing agent event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "projectId", "sessionId", "action", "at", "dataVersion"],
+  "properties": {
+    "schemaVersion": { "const": "offing.agent-event.v1" },
+    "eventId": { "$ref": "#/$defs/id" },
+    "projectId": { "$ref": "#/$defs/sha256" },
+    "sessionId": { "$ref": "#/$defs/id" },
+    "changeId": { "$ref": "#/$defs/id" },
+    "action": { "enum": ["edit", "session-end"] },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleId"],
+      "properties": { "ruleId": { "$ref": "#/$defs/id" }, "verdict": { "$ref": "#/$defs/sha256" } }
+    },
+    "at": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$" },
+    "outcome": { "enum": ["rejected", "passed", "no-data", "unsupported", "error"] },
+    "dataVersion": { "$ref": "#/$defs/id" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "const": "edit" } } },
+      "then": { "required": ["outcome"] },
+      "else": { "not": { "anyOf": [{ "required": ["outcome"] }, { "required": ["dependency"] }] } }
+    },
+    {
+      "if": { "required": ["outcome"], "properties": { "outcome": { "const": "rejected" } } },
+      "then": { "required": ["dependency"] }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:@/-]{1,200}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

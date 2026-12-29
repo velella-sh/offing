@@ -43,11 +43,11 @@ _offing() {
     fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile --runtime --kube-version --check-inputs" ;;
     check-snippet) opts="--path --project-file --markdown --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;
-    usage) opts="--file --json --session --format" ;;
+    usage) opts="--file --json" ;;
     mcp) opts="" ;;
     data) opts="--json --data-version" ;;
     watch) opts="--weekly --board --json" ;;
-    init) opts="--ci --memory --session --agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run" ;;
+    init) opts="--ci --session --agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run --agent-memory --clear-agent-memory" ;;
     setup) opts="--yes --dry-run --proposal --output --public-snapshot --replay-evidence" ;;
     new-detector) opts="--ecosystem" ;;
     new-fixtures) opts="--ecosystem" ;;

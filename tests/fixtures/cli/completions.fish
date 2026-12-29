@@ -207,15 +207,12 @@ complete -c offing -n '__fish_seen_subcommand_from guard' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from guard' -l protocol
 complete -c offing -n '__fish_seen_subcommand_from usage' -l file
 complete -c offing -n '__fish_seen_subcommand_from usage' -l json
-complete -c offing -n '__fish_seen_subcommand_from usage' -l session
-complete -c offing -n '__fish_seen_subcommand_from usage' -l format
 complete -c offing -n '__fish_seen_subcommand_from data' -l json
 complete -c offing -n '__fish_seen_subcommand_from data' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from watch' -l weekly
 complete -c offing -n '__fish_seen_subcommand_from watch' -l board
 complete -c offing -n '__fish_seen_subcommand_from watch' -l json
 complete -c offing -n '__fish_seen_subcommand_from init' -l ci
-complete -c offing -n '__fish_seen_subcommand_from init' -l memory
 complete -c offing -n '__fish_seen_subcommand_from init' -l session
 complete -c offing -n '__fish_seen_subcommand_from init' -l agents
 complete -c offing -n '__fish_seen_subcommand_from init' -l hooks
@@ -227,6 +224,8 @@ complete -c offing -n '__fish_seen_subcommand_from init' -l file
 complete -c offing -n '__fish_seen_subcommand_from init' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from init' -l yes
 complete -c offing -n '__fish_seen_subcommand_from init' -l dry-run
+complete -c offing -n '__fish_seen_subcommand_from init' -l agent-memory
+complete -c offing -n '__fish_seen_subcommand_from init' -l clear-agent-memory
 complete -c offing -n '__fish_seen_subcommand_from setup' -l yes
 complete -c offing -n '__fish_seen_subcommand_from setup' -l dry-run
 complete -c offing -n '__fish_seen_subcommand_from setup' -l proposal

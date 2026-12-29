@@ -59,6 +59,27 @@ export const HELP: Entries = {
     "mostra a estabilidade e a disponibilidade dos hooks de agente",
     "پایداری و در دسترس بودن هوک‌های عامل را نشان می‌دهد",
   ],
+  "remember repeated hook rejections for this project, locally; off by default": [
+    "在本地记住本项目中反复出现的钩子拒绝；默认关闭",
+    "このプロジェクトで繰り返されるフックの拒否をローカルに記憶する（既定は無効）",
+    "recuerda localmente los rechazos repetidos del hook en este proyecto; desactivado de forma predeterminada",
+    "lembra localmente as rejeições repetidas do hook neste projeto; desativado por padrão",
+    "ردشدن‌های تکراری هوک در این پروژه را محلی به خاطر می‌سپارد؛ به‌طور پیش‌فرض خاموش",
+  ],
+  "write the suggestions into a managed block; --agents --dry-run previews them": [
+    "将建议写入受管理的区块；--agents --dry-run 可预览",
+    "提案を管理ブロックに書き込む。--agents --dry-run でプレビュー",
+    "escribe las sugerencias en un bloque gestionado; --agents --dry-run las previsualiza",
+    "grava as sugestões em um bloco gerenciado; --agents --dry-run as pré-visualiza",
+    "پیشنهادها را در یک بلوک مدیریت‌شده می‌نویسد؛ --agents --dry-run آن‌ها را پیش‌نمایش می‌دهد",
+  ],
+  "delete this project's memory and turn it off": [
+    "删除本项目的记忆并将其关闭",
+    "このプロジェクトの記憶を削除して無効にする",
+    "borra la memoria de este proyecto y la desactiva",
+    "apaga a memória deste projeto e a desativa",
+    "حافظهٔ این پروژه را حذف و خاموش می‌کند",
+  ],
   "remove managed agent hooks": [
     "移除受管理的代理钩子",
     "管理対象のエージェントフックを削除する",

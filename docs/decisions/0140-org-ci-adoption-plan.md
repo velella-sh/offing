@@ -10,4 +10,4 @@ Execution requires an explicit checkout map and a journal bound to the reviewed 
 
 The single-repository proposal keeps matching source, Ebb and engine provenance in its evidence. Validation runs against a disposable copy using static checks. A hosted run remains unverified until the provider executes it.
 
-The cross-feature fixture checks the [answer report](../../schemas/answer-check.v1.schema.json) and [session report](../../schemas/session-usage.v1.schema.json). Answer examples are inert scanner input and keep original source lines. Session evidence is opt-in and stores only rule identifiers and the Ebb data version against hashed attribution identifiers inside the local Git directory. Repeated deliveries deduplicate and stale evidence does not count towards current suggestions.
+The cross-feature fixture checks the [answer report](../../schemas/answer-check.v1.schema.json). Answer examples are inert scanner input and keep original source lines.

@@ -22,12 +22,6 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/adoption-plan" label="Organization CI adoption plan fields"}
 
-### Agent session usage
-
-[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/session-usage.v1.schema.json)
-
-::schema-table{data="publicSchemas/session-usage" label="Agent session usage fields"}
-
 ### Agent Guard request
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/agent-guard-request.v1.schema.json)
@@ -69,6 +63,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/capabilities.v1.schema.json)
 
 ::schema-table{data="publicSchemas/capabilities" label="Capability manifest fields"}
+
+### Agent event
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/agent-event.v1.schema.json) · [Specification](spec/agent-memory/v1.md)
+
+::schema-table{data="publicSchemas/agent-event" label="Agent event fields"}
 
 ### Markdown answer check
 

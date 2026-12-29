@@ -129,7 +129,9 @@ Usage:
   offing init --hooks --list [path]   # show agent hook stability and availability
   offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks
   offing init --ci <observe|protect|enforce|remove> [path] [--dry-run | --yes]
-  offing init --memory <enable|clear|preview> [path] [--dry-run | --yes | --session <id>]
+  offing init --agent-memory [path] [--dry-run]   # remember repeated hook rejections for this project, locally; off by default
+  offing init --agents --agent-memory [path]   # write the suggestions into a managed block; --agents --dry-run previews them
+  offing init --clear-agent-memory [path] [--dry-run]   # delete this project's memory and turn it off
   offing lineage [path] [--json | --format mermaid] [--resolve-digests]   # trace container base images
   offing migrate <finding-id> [path] --driver <name> [--replay <recording>] [--timeout-ms <n>]
   offing migrate <finding-id> [path] --agent <command> [--timeout-ms <n>]
@@ -149,7 +151,6 @@ Usage:
   offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
   offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot] [--replay-evidence <file>]
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
-  offing usage --session <id> [--format text|markdown|json|svg]
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
   offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify
   offing watch --board [--json]   # ranked risk board across watched projects, with trend arrows
