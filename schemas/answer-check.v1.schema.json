@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/answer-check.v1.schema.json",
+  "title": "Offing Markdown answer check v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "ebbDataVersion",
+    "counts",
+    "blocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.answer-check.v1"
+    },
+    "ebbDataVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "truncated": {
+      "enum": [
+        "byte-limit",
+        "block-limit",
+        "check-limit"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checked",
+        "withFindings",
+        "skipped",
+        "errors"
+      ],
+      "properties": {
+        "checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withFindings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "kind",
+        "line",
+        "contentLine",
+        "checks"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "typed",
+            "shell",
+            "inline",
+            "prose",
+            "unavailable"
+          ]
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contentLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "virtualPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line",
+        "outcome",
+        "findings"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "localLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "enum": [
+            "checked",
+            "finding",
+            "version-dependent",
+            "no-data",
+            "unsupported",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line",
+        "localLine",
+        "ruleId",
+        "title",
+        "severity",
+        "sources"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "localLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "$ref": "scan.v1.schema.json#/properties/findings/items/properties/severity"
+        },
+        "sources": {
+          "$ref": "scan.v1.schema.json#/properties/findings/items/properties/sources"
+        },
+        "replacement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestedVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixCommand": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

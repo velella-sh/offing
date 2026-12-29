@@ -52,6 +52,7 @@ Usage:
   offing fix --actions --pr                # push the workflow fixes and open or update one pull request
   offing baseline [path] [--output <file>]
   offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence
+  offing check-snippet --markdown <file|-> [--json]
   offing guard [--fail-on <severity|none>] [--allow <purl>] [--force] [--verbose] <manager> <install|add> <package>...
   offing guard --protocol   # read one Agent Guard v1 JSON request from stdin
   offing usage [--file <path>] [--json]

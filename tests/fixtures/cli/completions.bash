@@ -41,7 +41,7 @@ _offing() {
     renovate-preset) opts="--data-version" ;;
     dependabot-config) opts="--data-version" ;;
     fix) opts="--dry-run --show --no-animation --data-version --actions --pr --lockfile --runtime --kube-version --check-inputs" ;;
-    check-snippet) opts="--path --project-file --json" ;;
+    check-snippet) opts="--path --project-file --markdown --json" ;;
     guard) opts="--fail-on --allow --force --verbose --data-version --protocol" ;;
     usage) opts="--file --json" ;;
     mcp) opts="" ;;

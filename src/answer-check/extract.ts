@@ -1,8 +1,6 @@
-import type { AnswerBlock, AnswerExtraction } from "./contracts.js";
+import { MAX_ANSWER_BLOCKS, MAX_ANSWER_BYTES, type AnswerBlock, type AnswerExtraction } from "./contracts.js";
 import { virtualPath } from "./virtual-path.js";
 
-const maxBytes = 1_000_000;
-const maxBlocks = 100;
 const shells = new Set(["sh", "shell", "bash", "zsh", "console", "shell-session"]);
 const opening = /^ {0,3}(`{3,}|~{3,})\s*(.*?)\s*$/;
 const heading = /^ {0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
@@ -121,18 +119,18 @@ class DocumentReader {
 }
 
 export function extractAnswer(content: string): AnswerExtraction {
-  if (Buffer.byteLength(content) > maxBytes) return { blocks: [], truncated: "byte-limit" };
+  if (Buffer.byteLength(content) > MAX_ANSWER_BYTES) return { blocks: [], truncated: "byte-limit" };
   const reader = new DocumentReader();
   const blocks: AnswerBlock[] = [];
   let line = 0;
   for (const literal of content.split(/\r\n|\n|\r/)) {
     for (const block of reader.read(literal, ++line)) {
-      if (blocks.length === maxBlocks) return { blocks, truncated: "block-limit" };
+      if (blocks.length === MAX_ANSWER_BLOCKS) return { blocks, truncated: "block-limit" };
       blocks.push({ number: blocks.length + 1, ...block });
     }
   }
   for (const block of reader.finish()) {
-    if (blocks.length === maxBlocks) return { blocks, truncated: "block-limit" };
+    if (blocks.length === MAX_ANSWER_BLOCKS) return { blocks, truncated: "block-limit" };
     blocks.push({ number: blocks.length + 1, ...block });
   }
   return { blocks };
