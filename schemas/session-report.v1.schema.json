@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/session-report.v1.schema.json",
+  "title": "Offing session report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "session", "status", "coverage", "checks", "counts", "rules", "dataVersions"],
+  "properties": {
+    "schemaVersion": { "const": "offing.session-report.v1" },
+    "session": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "status": { "enum": ["no-events", "open", "closed"] },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "duplicates", "unattributed", "malformed"],
+      "properties": {
+        "events": { "$ref": "#/$defs/count" },
+        "duplicates": { "$ref": "#/$defs/count" },
+        "unattributed": { "$ref": "#/$defs/count" },
+        "malformed": { "$ref": "#/$defs/count" }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "rejected", "noData", "unsupported", "error"],
+      "properties": {
+        "passed": { "$ref": "#/$defs/count" },
+        "rejected": { "$ref": "#/$defs/count" },
+        "noData": { "$ref": "#/$defs/count" },
+        "unsupported": { "$ref": "#/$defs/count" },
+        "error": { "$ref": "#/$defs/count" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preventions", "suggestions", "confirmedFixes", "remaining"],
+      "properties": {
+        "preventions": { "$ref": "#/$defs/count" },
+        "suggestions": { "$ref": "#/$defs/count" },
+        "confirmedFixes": { "$ref": "#/$defs/count" },
+        "remaining": { "$ref": "#/$defs/count" }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "rejections", "status", "suggested"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "rejections": { "type": "integer", "minimum": 1 },
+          "status": { "enum": ["fixed", "remaining"] },
+          "suggested": { "type": "boolean" }
+        }
+      }
+    },
+    "dataVersions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": { "count": { "type": "integer", "minimum": 0 } }
+}
