@@ -75,42 +75,11 @@ import {
   printByOwner,
 } from "./internal/scan-policy.js";
 import { readRunEvidence, redCauses, whyRedText } from "../why-red.js";
+import { valueOptions } from "./internal/value-options.js";
 
 export type { FailureClass, Gated, Prepared };
 export { EXIT_CODES };
 export { bindContext, createCommandContext, fail } from "./internal/failure.js";
-
-export const valueOptions: ReadonlySet<string> = new Set([
-  "--baseline",
-  "--sbom",
-  "--image",
-  "--output",
-  "--format",
-  "--fail-on",
-  "--data-version",
-  "--today",
-  "--as-of",
-  "--min-support-days",
-  "--lookahead",
-  "--fail-within",
-  "--policy",
-  "--baseline-warn-days",
-  "--on-expired",
-  "--all",
-  "--months",
-  "--limit",
-  "--wave",
-  "--owners",
-  "--ignore",
-  "--only",
-  "--exclude",
-  "--report-base-url",
-  "--before",
-  "--runtime",
-  "--kube-version",
-  "--package",
-  "--why-red",
-]);
 
 /** Optional file operands end at the next flag. A lone dash represents stdout. */
 export function optionalFileOperand(value: string | undefined): string | undefined {

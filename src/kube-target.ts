@@ -65,10 +65,13 @@ export function useKubeVersionFlag(args: readonly string[]): boolean {
 }
 
 /** The repository-wide target, or undefined when only a chart can say. */
-async function configuredTarget(root: string): Promise<Release | undefined> {
+async function configuredTarget(
+  root: string,
+  settings?: { readonly kubeVersion?: string | undefined },
+): Promise<Release | undefined> {
   const set = process.env[KUBE_VERSION_ENV]?.trim();
   // An invalid configuration file is reported by the command that loads it; here it just sets no target.
-  const value = set || (await loadConfig(root).catch(() => undefined))?.kubeVersion;
+  const value = settings ? settings.kubeVersion : set || (await loadConfig(root).catch(() => undefined))?.kubeVersion;
   if (!value) return undefined;
   const release = parseKubeVersion(value);
   if (!release) throw new OffingError("invalid-argument", `Kubernetes version must look like 1.29, not "${value}".`);
@@ -88,11 +91,15 @@ async function chartTarget(root: string, directory: string): Promise<Release | u
 }
 
 /** Drops the findings for APIs that the targeted cluster version still serves. */
-export async function applyKubeTarget(root: string, findings: readonly Finding[]): Promise<Finding[]> {
+export async function applyKubeTarget(
+  root: string,
+  findings: readonly Finding[],
+  settings?: { readonly kubeVersion?: string | undefined },
+): Promise<Finding[]> {
   if (!findings.some(({ detector, summary }) => detector === "kubernetes" && REMOVED_IN.test(summary))) {
     return [...findings];
   }
-  const configured = await configuredTarget(root);
+  const configured = await configuredTarget(root, settings);
   const charts = new Map<string, Promise<Release | undefined>>();
   const kept = await Promise.all(
     findings.map(async (finding) => {

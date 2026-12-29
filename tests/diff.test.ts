@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import childProcess, { execFileSync, type ExecFileSyncOptions } from "node:child_process";
+import { syncBuiltinESMExports } from "node:module";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -138,6 +139,24 @@ test("git failures become DiffError carrying git's own message", async () => {
     () => gitObjects(empty, ["status"]),
     (error: unknown) => error instanceof DiffError && /not a git repository/i.test(error.message),
   );
+});
+
+test("git object reads refuse lazy fetching and replacement objects", (t) => {
+  const mock = t.mock.method(
+    childProcess,
+    "execFileSync",
+    (_file: string, _args: readonly string[], _options: ExecFileSyncOptions) => Buffer.from("object"),
+  );
+  syncBuiltinESMExports();
+  try {
+    assert.equal(gitObjects(".", ["cat-file", "-t", "HEAD"]).toString(), "object");
+    const options = mock.mock.calls[0]?.arguments[2];
+    assert.equal(options?.env?.GIT_NO_LAZY_FETCH, "1");
+    assert.equal(options?.env?.GIT_NO_REPLACE_OBJECTS, "1");
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test("git falls back to a generic message when stderr is empty", () => {

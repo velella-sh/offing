@@ -154,3 +154,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0133](0133-self-hosted-labels.md) | Declare self-hosted runner labels | `selfHostedLabels` in `.offing.json`; declared and `self-hosted` jobs get no runner finding. |
 | [0134](0134-action-tree.md) | Follow the actions that actions use, on request | `scan --action-tree` reads `action.yml` by commit SHA; scans stay offline without it. |
 | [0135](0135-action-settings.md) | Move most Action inputs to `.offing.json` | 19 inputs stay; other settings are keys of the `action` object, and ten inputs are removed. |
+| [0136](0136-diff-patch-and-policy-replay.md) | Review patches and replay CI policy through diff | Keep ref comparison compatible and publish versioned patch review, replay and portable CI decisions. |

@@ -1,0 +1,910 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/policy-replay.v1.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "timeBasis",
+    "replayBenchmark",
+    "findings",
+    "samples",
+    "suggestion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.policy-replay.v1"
+    },
+    "timeBasis": {
+      "const": "current-policy-on-historical-code"
+    },
+    "replayBenchmark": {
+      "$ref": "#/$defs/benchmark"
+    },
+    "findings": {
+      "type": "object",
+      "required": [
+        "introduced",
+        "existing",
+        "repeated",
+        "fixable",
+        "resolved"
+      ],
+      "properties": {
+        "introduced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "existing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolved": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "sample",
+              "state"
+            ],
+            "properties": {
+              "sample": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/unknownSample"
+                  },
+                  {
+                    "$ref": "#/$defs/excludedSample"
+                  }
+                ]
+              },
+              "state": {
+                "enum": [
+                  "unknown",
+                  "excluded"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "sample",
+              "state"
+            ],
+            "properties": {
+              "sample": {
+                "$ref": "#/$defs/readySample"
+              },
+              "state": {
+                "const": "pending"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "sample",
+              "state",
+              "reason"
+            ],
+            "properties": {
+              "sample": {
+                "$ref": "#/$defs/readySample"
+              },
+              "state": {
+                "enum": [
+                  "no-data",
+                  "unsupported",
+                  "error"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "sample",
+              "state",
+              "decisions"
+            ],
+            "properties": {
+              "sample": {
+                "$ref": "#/$defs/readySample"
+              },
+              "state": {
+                "const": "evaluated"
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "policy",
+                    "decision"
+                  ],
+                  "properties": {
+                    "policy": {
+                      "$ref": "#/$defs/policy"
+                    },
+                    "decision": {
+                      "$ref": "#/$defs/decision"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "suggestion": {
+      "type": "object",
+      "required": [
+        "mode",
+        "reason"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "observe",
+            "protect"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparison": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "comparable",
+            "reason"
+          ],
+          "properties": {
+            "comparable": {
+              "const": false
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "comparable",
+            "reason",
+            "before",
+            "after"
+          ],
+          "properties": {
+            "comparable": {
+              "const": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "before": {
+              "$ref": "#/$defs/counts"
+            },
+            "after": {
+              "$ref": "#/$defs/counts"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "evaluatedAt",
+        "engineVersion",
+        "ebbDataVersion",
+        "scanConfigDigest",
+        "selection"
+      ],
+      "properties": {
+        "evaluatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ebbDataVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scanConfigDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baselineDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "tip",
+                "last"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "local"
+                },
+                "tip": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                },
+                "last": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "provider",
+                "repository",
+                "last"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "remote"
+                },
+                "provider": {
+                  "enum": [
+                    "github",
+                    "gitlab"
+                  ]
+                },
+                "repository": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "last": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "evaluated",
+        "unknown",
+        "excluded",
+        "noData",
+        "unsupported",
+        "errors",
+        "pending",
+        "policies"
+      ],
+      "properties": {
+        "evaluated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noData": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "policy",
+              "blocked"
+            ],
+            "properties": {
+              "policy": {
+                "$ref": "#/$defs/policy"
+              },
+              "blocked": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "mode"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "enum": [
+                "observe",
+                "enforce"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "mode",
+            "threshold"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "const": "protect"
+            },
+            "threshold": {
+              "enum": [
+                "info",
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "provenance",
+        "counts",
+        "timing",
+        "stopReason"
+      ],
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "timing": {
+          "type": "object",
+          "required": [
+            "scanned",
+            "cacheHits",
+            "medianMs",
+            "p95Ms",
+            "runner"
+          ],
+          "properties": {
+            "scanned": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cacheHits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "medianMs": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "p95Ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "runner": {
+              "type": "object",
+              "required": [
+                "platform",
+                "arch",
+                "node"
+              ],
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "arch": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "node": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "stopReason": {
+          "enum": [
+            "complete",
+            "time-budget"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "policy",
+        "status",
+        "exitCode",
+        "reason",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "offing.ci-decision.v1"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "report-only",
+            "policy-fail",
+            "inconclusive",
+            "error"
+          ]
+        },
+        "exitCode": {
+          "enum": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "object",
+          "required": [
+            "introduced",
+            "existing",
+            "resolved"
+          ],
+          "properties": {
+            "introduced": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "existing": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "resolved": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "context": {
+          "type": "object",
+          "required": [
+            "scope",
+            "provenance"
+          ],
+          "properties": {
+            "scope": {
+              "type": "object",
+              "required": [
+                "base",
+                "head"
+              ],
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                }
+              },
+              "additionalProperties": false
+            },
+            "provenance": {
+              "type": "object",
+              "required": [
+                "evaluatedAt",
+                "engineVersion",
+                "ebbDataVersion"
+              ],
+              "properties": {
+                "evaluatedAt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "engineVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ebbDataVersion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "status": {
+              "const": "pass"
+            },
+            "exitCode": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "report-only"
+            },
+            "exitCode": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "policy-fail"
+            },
+            "exitCode": {
+              "const": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "inconclusive"
+            },
+            "exitCode": {
+              "const": 3
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "error"
+            },
+            "exitCode": {
+              "const": 5
+            }
+          }
+        }
+      ]
+    },
+    "readySample": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit",
+        "state",
+        "revisions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "head"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "commit"
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "number"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "pull-request",
+                    "merge-request"
+                  ]
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "const": "ready"
+        },
+        "revisions": {
+          "type": "object",
+          "required": [
+            "base",
+            "head"
+          ],
+          "properties": {
+            "base": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "unknownSample": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit",
+        "state",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "head"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "commit"
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "number"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "pull-request",
+                    "merge-request"
+                  ]
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "const": "unknown"
+        },
+        "reason": {
+          "enum": [
+            "root-commit",
+            "missing-history",
+            "missing-base",
+            "missing-head"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "excludedSample": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit",
+        "state",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "head"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "commit"
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "number"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "pull-request",
+                    "merge-request"
+                  ]
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "const": "excluded"
+        },
+        "reason": {
+          "const": "duplicate-request"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

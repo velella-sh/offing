@@ -34,7 +34,7 @@ _offing() {
     upgrade-check) opts="--to --json --graph --format --theme" ;;
     inventory) opts="--format --json --fail-on --redact" ;;
     badge) opts="--snippet --repo --branch --shields" ;;
-    diff) opts="--json --data-version" ;;
+    diff) opts="--json --data-version --replay --last --budget-ms --concurrency --protect --remote --compare --patch --stdin --base" ;;
     drift) opts="--json --check --runtime --align --inventory --redact" ;;
     receipt) opts="--before --format --fail-on-introduced --json" ;;
     rollup) opts="--owners --json --html --format" ;;
