@@ -175,6 +175,10 @@ main:
         url: /detectors/kubernetes/
       - title: "Nix and Bazel"
         url: /detectors/nix-bazel/
+      - title: "Game engines"
+        url: /detectors/game-engines/
+      - title: "Lua and Perl"
+        url: /detectors/more-languages/
       - title: "Rust"
         url: /detectors/rust/
       - title: "Scala and sbt"

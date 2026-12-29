@@ -21,6 +21,8 @@ import { analyzeSourceUsage, findPhpDynamicReferences } from "../../source-usage
 import { parseVersLenient, versContains } from "@velella/ebb/purl";
 import { parseComposerJson } from "./parse-composer-json.js";
 import { parseComposerLock } from "./parse-composer-lock.js";
+import { parseDrupalInfo } from "./parse-drupal-info.js";
+import { ceilingRule } from "../../version-ceiling.js";
 import { allowedPhpLines } from "./parse-php-constraint.js";
 import { parsePhpVersion, parseToolVersions } from "./parse-php-runtime.js";
 
@@ -35,6 +37,9 @@ import { parsePhpVersion, parseToolVersions } from "./parse-php-runtime.js";
  * (`Class::method` and `new Class`). When such a finding exists, a require or include whose argument is not a
  * string literal is unclassified, as is `new $class` or `$class::method()`. Runtime end-of-life rules do not
  * name source usages. PHP, phpenv, asdf, and Composer are never run and nothing is fetched.
+ *
+ * Drupal core is also judged by constraint: `drupal/core` and `drupal/core-recommended` in `composer.json`, and
+ * the core requirement of `*.info.yml` and `*.info` extension files, when no supported major is allowed.
  */
 
 const MAXIMUM_DEPTH = 8;
@@ -60,11 +65,16 @@ const MISE_PARSERS = new Map([
   ],
 ]);
 const COMPOSER_PURL_PREFIX = "pkg:composer/";
+const DRUPAL_CORE = "drupal/core";
+const DRUPAL_CORE_PACKAGES = new Set([DRUPAL_CORE, "drupal/core-recommended"]);
+const DRUPAL_INFO = /\.info(?:\.yml)?$/;
+/** Downloaded Drupal core and contributed extensions are third-party code. */
+const DRUPAL_VENDORED = new Set(["core", "contrib"]);
 const PHP_FILES = new Set([".php-version", ".tool-versions", ...MISE_FILES, "composer.json", "composer.lock"]);
 
 async function phpFiles(root: string): Promise<string[]> {
   const files: string[] = [];
-  async function walk(directory: string, depth: number): Promise<void> {
+  async function walk(directory: string, depth: number, vendored: boolean): Promise<void> {
     if (depth > MAXIMUM_DEPTH || files.length >= MAXIMUM_FILES) return;
     let entries;
     try {
@@ -75,13 +85,14 @@ async function phpFiles(root: string): Promise<string[]> {
     for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
       if (entry.isSymbolicLink()) continue;
       if (entry.isDirectory()) {
-        if (!SKIPPED_DIRECTORIES.has(entry.name)) await walk(join(directory, entry.name), depth + 1);
-      } else if (entry.isFile() && PHP_FILES.has(entry.name)) {
+        if (!SKIPPED_DIRECTORIES.has(entry.name))
+          await walk(join(directory, entry.name), depth + 1, vendored || DRUPAL_VENDORED.has(entry.name));
+      } else if (entry.isFile() && (PHP_FILES.has(entry.name) || (!vendored && DRUPAL_INFO.test(entry.name)))) {
         files.push(join(directory, entry.name));
       }
     }
   }
-  await walk(root, 0);
+  await walk(root, 0, false);
   return files;
 }
 
@@ -181,6 +192,18 @@ function endOfLifeCeiling(runtimeRules: RuleList, constraint: string): RegistryV
   return rules[rules.length - 1];
 }
 
+/** A Drupal core constraint that allows only end-of-life majors. */
+function reportDrupalCore(
+  state: ScanState,
+  packageRules: ReadonlyMap<string, RegistryV2Rule[]>,
+  path: string,
+  declaration: { value: string; line: number },
+  declares: string,
+): void {
+  const rule = ceilingRule(packageRules.get(DRUPAL_CORE) ?? [], declaration.value, 0);
+  if (rule) reportFinding(state, rule, path, declaration.line, `${path} ${declares}. ${rule.summary}`);
+}
+
 /** A direct `composer.json` package: only rules that name every version of the package apply. */
 function reportDeclaredPackage(
   state: ScanState,
@@ -188,6 +211,8 @@ function reportDeclaredPackage(
   path: string,
   declaration: { name: string; value: string; line: number },
 ): void {
+  if (DRUPAL_CORE_PACKAGES.has(declaration.name))
+    reportDrupalCore(state, packageRules, path, declaration, `declares ${declaration.name} ${declaration.value}`);
   for (const rule of packageRules.get(declaration.name) ?? []) {
     if (coversEveryVersion(rule))
       reportFinding(
@@ -245,7 +270,7 @@ function scanComposerLock(
   }
 }
 
-/** Reads one of the four PHP files, whichever it is, and reports what it declares. */
+/** Reads one PHP or Drupal file, whichever it is, and reports what it declares. */
 function scanFile(
   state: ScanState,
   runtimeRules: RuleList,
@@ -263,6 +288,9 @@ function scanFile(
     scanComposerJson(state, runtimeRules, packageRules, path, contents);
   } else if (name === "composer.lock") {
     scanComposerLock(state, runtimeRules, packageRules, path, contents);
+  } else {
+    const core = parseDrupalInfo(contents);
+    if (core) reportDrupalCore(state, packageRules, path, core, `requires Drupal core ${core.value}`);
   }
 }
 
@@ -311,7 +339,15 @@ export class PhpDetector implements Detector {
   readonly id = "php";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
-    fileNames: [".php-version", ".tool-versions", ...MISE_FILES, "composer.json", "composer.lock"],
+    fileNames: [
+      ".php-version",
+      ".tool-versions",
+      ...MISE_FILES,
+      "composer.json",
+      "composer.lock",
+      "*.info",
+      "*.info.yml",
+    ],
     sourceExtensions: [".php"],
   };
 

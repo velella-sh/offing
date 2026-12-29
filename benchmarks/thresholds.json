@@ -134,6 +134,16 @@
       "level": "experimental",
       "stable": false,
       "minPrecision": 0.95
+    },
+    "game-engines": {
+      "level": "experimental",
+      "stable": false,
+      "minPrecision": 0.95
+    },
+    "more-languages": {
+      "level": "experimental",
+      "stable": false,
+      "minPrecision": 0.95
     }
   },
   "lastFullRun": {

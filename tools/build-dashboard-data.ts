@@ -65,6 +65,8 @@ export const detectorEcosystems: Readonly<Record<string, readonly string[]>> = {
   kubernetes: ["kubernetes"],
   nodejs: ["node"],
   "nix-bazel": [],
+  "game-engines": [],
+  "more-languages": [],
   npm: ["node"],
   php: ["php"],
   python: ["python"],

@@ -232,6 +232,22 @@
       "detectorIds": [
         "nix-bazel"
       ]
+    },
+    {
+      "id": "game-engines",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "game-engines"
+      ]
+    },
+    {
+      "id": "more-languages",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "more-languages"
+      ]
     }
   ],
   "capabilities": [
@@ -252,10 +268,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",
@@ -287,10 +305,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",
@@ -322,10 +342,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",
@@ -357,10 +379,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",
@@ -392,10 +416,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",
@@ -434,10 +460,12 @@
         "deno",
         "dotnet",
         "elixir",
+        "game-engines",
         "github-actions",
         "go",
         "java",
         "kubernetes",
+        "more-languages",
         "nix-bazel",
         "nodejs",
         "npm",

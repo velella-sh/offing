@@ -13,6 +13,8 @@ import go from "./go.js";
 import java from "./java.js";
 import kubernetes from "./kubernetes.js";
 import nixBazel from "./nix-bazel.js";
+import moreLanguages from "./more-languages.js";
+import gameEngines from "./game-engines.js";
 import nodejs from "./nodejs.js";
 import npm from "./npm.js";
 import php from "./php.js";
@@ -58,6 +60,8 @@ export const ecosystems = [
   database,
   shell,
   nixBazel,
+  gameEngines,
+  moreLanguages,
 ] as const;
 
 /**

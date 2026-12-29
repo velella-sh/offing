@@ -100,6 +100,8 @@ const ECOSYSTEMS: Record<string, { corpus: string[]; row: string }> = {
   kubernetes: { corpus: ["kubernetes"], row: "Kubernetes APIs" },
   nodejs: { corpus: ["node"], row: "Node.js and npm" },
   "nix-bazel": { corpus: [], row: "Nix and Bazel" },
+  "game-engines": { corpus: [], row: "Game engines" },
+  "more-languages": { corpus: [], row: "Lua and Perl" },
   npm: { corpus: ["node"], row: "Node.js and npm" },
   php: { corpus: ["php"], row: "PHP" },
   python: { corpus: ["python"], row: "Python" },
