@@ -91,7 +91,7 @@ export const command: CliCommand = {
   example: "offing setup --dry-run",
   usage: [
     "  offing setup [path] [--yes] [--dry-run]",
-    "  offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot] [--replay-evidence <file>]",
+    "  offing setup <path|owner/repo> --proposal --output <directory> [--public-snapshot] [--replay-evidence <file>]",
   ],
   usageSlots: [54],
   async run(args, ctx) {

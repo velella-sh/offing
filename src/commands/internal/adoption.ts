@@ -1,11 +1,11 @@
+import { OffingError } from "../../offing-error.js";
 import { readRunnerText } from "../../test-runners/files.js";
 import process from "node:process";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { renderDiff } from "../../agent-instructions.js";
 import { writeProposal } from "../../adoption-kit/artifacts.js";
-import { buildAdoptionProposal } from "../../adoption-kit/index.js";
-import { snapshotHead, withLocalSnapshot, withRemoteSnapshot } from "../../adoption-kit/snapshot.js";
+import { proposeLocal, proposeRemote } from "../../adoption-kit/index.js";
 import { installationChoice } from "../../ci-adoption/contracts.js";
 import { planInstallation } from "../../ci-adoption/index.js";
 import { writeWorkflowEdit } from "../../ci-adoption/files.js";
@@ -41,22 +41,11 @@ export async function runCiInstallation(args: string[], ctx: CommandContext): Pr
   }
 }
 
-async function remoteProposal(name: string) {
-  const host = githubFleetHost();
-  const repo = await host.readRepository?.(name);
-  if (!repo?.defaultBranch || repo.archived || repo.disabled) throw new Error("Public repository cannot be proposed.");
-  const base = await host.readDefaultBranchHead(repo);
-  const proposal = await withRemoteSnapshot(host, repo, base, (root) => buildAdoptionProposal(root, base));
-  if ((await host.readDefaultBranchHead(repo)) !== base)
-    throw new Error("Repository base moved during proposal generation.");
-  return proposal;
-}
-
-async function localProposal(root: string) {
-  const base = snapshotHead(root);
-  const proposal = await withLocalSnapshot(root, base, (directory) => buildAdoptionProposal(directory, base));
-  if (snapshotHead(root) !== base) throw new Error("Repository base moved during proposal generation.");
-  return proposal;
+async function readEvidence(path: string | undefined): Promise<unknown> {
+  if (!path) return undefined;
+  const text = await readRunnerText(path, 16 * 1024 * 1024);
+  if (text === undefined) throw new Error("Replay evidence must be a readable JSON report.");
+  return JSON.parse(text) as unknown;
 }
 
 export async function runSetupProposal(args: string[], ctx: CommandContext): Promise<number> {
@@ -75,23 +64,21 @@ export async function runSetupProposal(args: string[], ctx: CommandContext): Pro
     if (!values.proposal || !values.output || positionals.length > 1) {
       return ctx.fail(
         "usage",
-        "Use offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot].",
+        "Use offing setup <path|owner/repo> --proposal --output <directory> [--public-snapshot] [--replay-evidence <file>].",
       );
     }
     if (values["public-snapshot"] && (!validRepositoryPath(target) || target.split("/").length !== 2)) {
       return ctx.fail("usage", "--public-snapshot requires a GitHub owner/repository.");
     }
-    const proposal = values["public-snapshot"] ? await remoteProposal(target) : await localProposal(resolve(target));
-    const replay = values["replay-evidence"]
-      ? await readRunnerText(values["replay-evidence"], 16 * 1024 * 1024)
-      : undefined;
-    if (values["replay-evidence"] && replay === undefined)
-      throw new Error("Replay evidence must be a readable JSON report.");
-    const evidence: unknown = replay === undefined ? undefined : JSON.parse(replay);
+    const proposal = values["public-snapshot"]
+      ? await proposeRemote(githubFleetHost(), target)
+      : await proposeLocal(resolve(target));
+    const evidence = await readEvidence(values["replay-evidence"]);
     await writeProposal(resolve(values.output), proposal, evidence);
     process.stdout.write(`${proposal.decision.status}: ${values.output}\n`);
     return proposal.decision.status === "error" ? 1 : 0;
   } catch (error) {
-    return ctx.fail("usage", error instanceof Error ? error.message : "Could not generate proposal.");
+    const kind = error instanceof OffingError ? error.kind : "usage";
+    return ctx.fail(kind, error instanceof Error ? error.message : "Could not generate proposal.");
   }
 }

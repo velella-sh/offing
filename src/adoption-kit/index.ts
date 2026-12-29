@@ -1,43 +1,20 @@
-import { parseDocument, isMap } from "yaml";
 import type { InstallationMode, SharedWorkflow } from "../ci-adoption/contracts.js";
 import { discoverInstallation, type InstallationState } from "../ci-adoption/discover.js";
-import { readAdoptionFile, writeWorkflowEdit, type WorkflowEdit } from "../ci-adoption/files.js";
+import { readAdoptionFile } from "../ci-adoption/files.js";
 import { installationPath, managedMode, planInstallation } from "../ci-adoption/index.js";
-import { intactManagedWorkflow } from "../ci-adoption/workflow.js";
 import { getActiveData } from "../ebb-data.js";
 import { scanWithBuiltIns } from "../scan-builtins.js";
 import { VERSION } from "../version.js";
-import { parseRolloutWorkflow } from "../fleet/rollout/topology.js";
+import type { FleetHost } from "../fleet/host.js";
 import type { AdoptionDecision, AdoptionProposal } from "./contracts.js";
 import { contributionRestricted, ineligible, selectEvidence } from "./eligibility.js";
+import { snapshotHead, withLocalSnapshot, withRemoteSnapshot } from "./snapshot.js";
+import { validateEdit } from "./validate.js";
 
 interface ProposalOptions {
   readonly installation?: InstallationState;
   readonly template?: SharedWorkflow;
   readonly remotePullRequests?: AdoptionProposal["remotePullRequests"];
-}
-
-async function validateEdit(root: string, edit: WorkflowEdit): Promise<void> {
-  const { after } = edit;
-  if (!after || !intactManagedWorkflow(after) || !parseRolloutWorkflow(after))
-    throw new Error("Generated workflow has no valid managed marker.");
-  const workflow = parseDocument(after);
-  const permissions: unknown = isMap(workflow.contents) ? workflow.contents.get("permissions", true) : undefined;
-  if (
-    workflow.errors.length ||
-    !isMap(permissions) ||
-    permissions.items.length !== 1 ||
-    permissions.get("contents") !== "read"
-  ) {
-    throw new Error("Generated workflow did not pass static permission validation.");
-  }
-  await writeWorkflowEdit(root, edit);
-  try {
-    if ((await readAdoptionFile(root, edit.path)) !== after)
-      throw new Error("Generated workflow could not be applied.");
-  } finally {
-    await writeWorkflowEdit(root, { ...edit, before: after, after: edit.before });
-  }
 }
 
 async function eligibleDecision(
@@ -92,4 +69,24 @@ export async function buildAdoptionProposal(
   } catch {
     return { ...common, decision: { status: "error", reason: "The pinned proposal could not be built or validated." } };
   }
+}
+
+const moved = "Repository base moved during proposal generation.";
+
+/** Proposes from the committed tree and rejects the result when HEAD moves meanwhile. */
+export async function proposeLocal(root: string, build = buildAdoptionProposal): Promise<AdoptionProposal> {
+  const base = snapshotHead(root);
+  const proposal = await withLocalSnapshot(root, base, (directory) => build(directory, base));
+  if (snapshotHead(root) !== base) throw new Error(moved);
+  return proposal;
+}
+
+/** Proposes from an explicitly requested public snapshot at one default-branch commit. */
+export async function proposeRemote(host: FleetHost, name: string): Promise<AdoptionProposal> {
+  const repo = await host.readRepository?.(name);
+  if (!repo?.defaultBranch || repo.archived || repo.disabled) throw new Error("Public repository cannot be proposed.");
+  const base = await host.readDefaultBranchHead(repo);
+  const proposal = await withRemoteSnapshot(host, repo, base, (root) => buildAdoptionProposal(root, base));
+  if ((await host.readDefaultBranchHead(repo)) !== base) throw new Error(moved);
+  return proposal;
 }

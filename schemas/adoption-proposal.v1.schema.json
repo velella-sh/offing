@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/adoption-proposal.v1.schema.json",
+  "title": "Offing adoption proposal v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.adoption-proposal.v1"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "engineVersion": {
+          "type": "string"
+        },
+        "ebbDataVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "base",
+        "engineVersion",
+        "ebbDataVersion"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "refused",
+            "review",
+            "no-data",
+            "unsupported",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ]
+    },
+    "remotePullRequests": {
+      "enum": [
+        "unknown",
+        "duplicate",
+        "clear"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "present",
+        "absent"
+      ]
+    },
+    "reason": {
+      "const": "not-supplied"
+    },
+    "replayBenchmark": {
+      "type": "object"
+    },
+    "verification": {
+      "const": "static"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "yaml",
+          "pinned-refs",
+          "permissions",
+          "apply",
+          "rollback"
+        ]
+      }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "observe"
+        },
+        "outcome": {
+          "const": "report-only"
+        }
+      },
+      "required": [
+        "mode",
+        "outcome"
+      ]
+    },
+    "commandsExecuted": {
+      "const": 0
+    },
+    "nativeExecution": {
+      "const": "unverified"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "provenance"
+  ]
+}

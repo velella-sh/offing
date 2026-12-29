@@ -161,3 +161,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0140](0140-org-ci-adoption-plan.md) | Stage GitHub CI adoption against immutable repository bases | Pin shared workflows, retain unknown coverage and journal local apply and rollback. |
 | [0141](0141-agent-memory.md) | Opt-in local agent memory and the agent event contract | Record hook rejections per project outside the repository and suggest an instruction only while Ebb's verdict is unchanged. |
 | [0142](0142-session-report.md) | The session report contract | Count a fix only when a later pass names the rule; share counts and rule IDs, not session identity. |
+| [0143](0143-adoption-proposal.md) | Version the files of a single-repository CI adoption proposal | Carry one provenance, state replay absence with a typed reason and clear only Offing's own stale files. |

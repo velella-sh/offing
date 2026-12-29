@@ -22,6 +22,14 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/adoption-plan" label="Organization CI adoption plan fields"}
 
+### CI adoption proposal
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/adoption-proposal.v1.schema.json) · [Proposal guide](CI_ADOPTION_KIT.md)
+
+`decision.json`, `validation.json` and `benchmark.json` from `offing setup --proposal`.
+
+:::schema-table{data="publicSchemas/adoption-proposal" label="CI adoption proposal fields"}
+
 ### Agent Guard request
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/agent-guard-request.v1.schema.json)

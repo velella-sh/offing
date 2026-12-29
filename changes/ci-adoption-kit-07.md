@@ -1,0 +1,1 @@
+- Rerun `offing setup --proposal` into the same directory: earlier proposal files are removed, absent replay evidence is reported with a typed reason, and the proposal JSON files have a published schema.
