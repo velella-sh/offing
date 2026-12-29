@@ -12,6 +12,7 @@ import type { CliCommand, CommandContext } from "./types.js";
 
 import { simulationTargets } from "../what-if/target.js";
 import { OffingError } from "../offing-error.js";
+import { t } from "../i18n.js";
 
 const options = {
   include: { type: "string", multiple: true },
@@ -50,7 +51,7 @@ const options = {
 
 async function repositoryList(file: string): Promise<string[]> {
   const source = await readFile(file, "utf8").catch(() => {
-    throw new FleetHostError("Could not read --repos file.");
+    throw new FleetHostError(t("Could not read --repos file."));
   });
   return source
     .split(/\r?\n/u)
@@ -65,9 +66,10 @@ function renderFormat(values: Flags): string {
   const selectors = [values.json, values.html, values.format !== undefined];
   const format = values.format ?? (values.json ? "json" : values.html ? "html" : "text");
   if (selectors.filter(Boolean).length > 1 || !["text", "json", "html"].includes(format)) {
-    throw new FleetHostError("Choose one fleet format: text, json, or html.");
+    throw new FleetHostError(t("Choose one fleet format: text, json, or html."));
   }
-  if (values["image-lineage"] && format !== "json") throw new FleetHostError("--image-lineage requires JSON output.");
+  if (values["image-lineage"] && format !== "json")
+    throw new FleetHostError(t("--image-lineage requires JSON output."));
   return format;
 }
 
@@ -101,7 +103,7 @@ async function selectRepositories(
   const lines = await repositoryList(file);
   if (pinned) return { pins: parseFleetPins(lines) };
   if (!lines.every(validRepositoryPath)) {
-    throw new FleetHostError("The --repos file must contain one repository name per line.");
+    throw new FleetHostError(t("The --repos file must contain one repository name per line."));
   }
   return { repositories: lines };
 }
@@ -125,21 +127,24 @@ async function scanOptions(values: Flags, pinned: boolean): Promise<FleetOptions
 
 function severityIndex(threshold: string): number {
   const index = severityValues.findIndex((value) => value === threshold);
-  if (index < 0 && threshold !== "none") throw new FleetHostError("Unknown fleet severity threshold.");
+  if (index < 0 && threshold !== "none") throw new FleetHostError(t("Unknown fleet severity threshold."));
   return index;
 }
 
 function validateEvidenceFlags(values: Flags, format: string): void {
-  if (values["forecast-input"] && format !== "json") throw new FleetHostError("--forecast-input requires JSON output.");
-  if (values["what-if-target"] && format !== "json") throw new FleetHostError("--what-if-target requires JSON output.");
-  if (values["campaign-input"] && format !== "json") throw new FleetHostError("--campaign-input requires JSON output.");
+  if (values["forecast-input"] && format !== "json")
+    throw new FleetHostError(t("{flag} requires JSON output.", { flag: "--forecast-input" }));
+  if (values["what-if-target"] && format !== "json")
+    throw new FleetHostError(t("{flag} requires JSON output.", { flag: "--what-if-target" }));
+  if (values["campaign-input"] && format !== "json")
+    throw new FleetHostError(t("{flag} requires JSON output.", { flag: "--campaign-input" }));
   if (
     values["as-of"] !== undefined &&
     !values["forecast-input"] &&
     !values["what-if-target"] &&
     !values["campaign-input"]
   ) {
-    throw new FleetHostError("--as-of on fleet requires --forecast-input, --campaign-input, or --what-if-target.");
+    throw new FleetHostError(t("--as-of on fleet requires --forecast-input, --campaign-input, or --what-if-target."));
   }
 }
 
@@ -155,10 +160,10 @@ function fleetInvocation(positionals: string[], values: Flags) {
 /** `--actions --pr` writes: one rescue pull request per repository, unlike every other fleet run. */
 async function rescue(namespace: string, values: Flags, ctx: CommandContext): Promise<number> {
   if (!values.actions || !values.pr || values.gitlab || values["gitlab-url"] || !namespace) {
-    return ctx.fail("usage", "Usage: offing fleet <organization> --actions --pr (GitHub only)");
+    return ctx.fail("usage", t("Usage: offing fleet <organization> --actions --pr (GitHub only)"));
   }
   const token = await githubFleetToken();
-  if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
+  if (!token) return ctx.fail("usage", t("Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login."));
   const { describeRescue, rescueOrganization } = await import("../actions-rescue.js");
   const selection = await selectRepositories(values.repos, false);
   const { results, failures } = await rescueOrganization(
@@ -172,7 +177,8 @@ async function rescue(namespace: string, values: Flags, ctx: CommandContext): Pr
     },
   );
   for (const result of results) process.stdout.write(`${describeRescue(result)}\n`);
-  for (const { repository, reason } of failures) process.stderr.write(`${repository}: failed: ${reason}\n`);
+  for (const { repository, reason } of failures)
+    process.stderr.write(`${t("{repository}: failed: {reason}", { repository, reason })}\n`);
   return failures.length > 0 ? 1 : 0;
 }
 
@@ -196,7 +202,7 @@ const planFlags = new Set([
 
 async function runAdoption(selected: { namespace: string; pinned: boolean }, values: Flags) {
   if (renderFormat(values) !== "json" || Object.keys(values).some((name) => !planFlags.has(name))) {
-    throw new FleetHostError("--adoption-plan requires GitHub inputs and JSON output.");
+    throw new FleetHostError(t("--adoption-plan requires GitHub inputs and JSON output."));
   }
   const { planFleetAdoption } = await import("./internal/fleet-adoption.js");
   const host = githubFleetHost(values["rollout-checkouts"] ? undefined : await githubFleetToken());
@@ -222,11 +228,14 @@ async function run(args: string[], ctx: CommandContext): Promise<number> {
     const { values, positionals } = parseFleetArgs(args);
     const selected = fleetInvocation(positionals, values);
     if (!selected) {
-      return ctx.fail("usage", "Usage: offing fleet <organization|group> [--gitlab] [--json | --html]");
+      return ctx.fail(
+        "usage",
+        t("Usage: {command}", { command: "offing fleet <organization|group> [--gitlab] [--json | --html]" }),
+      );
     }
     if (values["adoption-plan"]) return await runAdoption(selected, values);
     if (Object.keys(values).some((name) => name.startsWith("rollout-"))) {
-      return ctx.fail("usage", "Rollout options require --adoption-plan, --rollout-apply, or --rollout-rollback.");
+      return ctx.fail("usage", t("Rollout options require --adoption-plan, --rollout-apply, or --rollout-rollback."));
     }
     if (values.actions || values.pr) return await rescue(selected.namespace, values, ctx);
     const format = renderFormat(values);
@@ -261,7 +270,7 @@ function fleetError(error: unknown, ctx: CommandContext): number {
     typeof error.code === "string" &&
     error.code.startsWith("ERR_PARSE_ARGS")
   ) {
-    return ctx.fail("usage", "Unknown fleet option or missing option value.");
+    return ctx.fail("usage", t("Unknown fleet option or missing option value."));
   }
   throw error;
 }

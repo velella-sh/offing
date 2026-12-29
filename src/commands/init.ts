@@ -10,9 +10,18 @@ import type { AgentFileName } from "../init-agents.js";
 import { detectedHookHosts, initHooks } from "../init-hooks.js";
 import type { InitHooksResult } from "../init-hooks.js";
 import { initPersonal } from "../init-personal.js";
-import { planInitSetup, applyInitSetup, hasWritables, initAgent, planSummary, siteSuggestion } from "../init.js";
+import {
+  planInitSetup,
+  applyInitSetup,
+  hasWritables,
+  initAgent,
+  planSummary,
+  listAnd,
+  siteSuggestion,
+} from "../init.js";
 import type { InitStep } from "../init.js";
 import type { CliCommand, CommandContext } from "./types.js";
+import { t } from "../i18n.js";
 
 /** `init` with no flags asks what to set up (guided); `init --agents`, `--hooks`, and `--personal` do one thing without asking. */
 export const command: CliCommand = {
@@ -53,22 +62,24 @@ export const command: CliCommand = {
 
 async function confirmOnTerminal(summary: string, defaultYes = false): Promise<boolean> {
   if (!process.stdin.isTTY)
-    throw new AgentFileError("Confirmation needs a terminal; pass --yes to confirm, or --dry-run to preview.");
+    throw new AgentFileError(t("Confirmation needs a terminal; pass --yes to confirm, or --dry-run to preview."));
   const { createInterface } = await import("node:readline/promises");
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = (
-      await rl.question(`${summary}\nContinue? [${defaultYes ? "Y" : "y"}/N${defaultYes ? "]" : "] "}`)
-    ).trim();
+    const answer = (await rl.question(`${summary}\n${t("Continue?")} [${defaultYes ? "Y" : "y"}/N] `)).trim();
     return defaultYes ? !/^n(o)?$/i.test(answer) : /^y(es)?$/i.test(answer);
   } finally {
     rl.close();
   }
 }
 
-const initUsage =
-  "Usage: offing init [agent] [--agents] [--hooks] [--personal] [--hooks-for <host>] [--list | --remove] [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run] [--agent-memory] [--clear-agent-memory]\n";
-const agentUsage = "Usage: offing init agent [path] [--file AGENTS.md|CLAUDE.md] [--dry-run]\n";
+const initUsage = (): string =>
+  `${t("Usage: {command}", {
+    command:
+      "offing init [agent] [--agents] [--hooks] [--personal] [--hooks-for <host>] [--list | --remove] [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run] [--agent-memory] [--clear-agent-memory]",
+  })}\n`;
+const agentUsage = (): string =>
+  `${t("Usage: {command}", { command: "offing init agent [path] [--file AGENTS.md|CLAUDE.md] [--dry-run]" })}\n`;
 
 /** The `init` flags that choose what to set up, and the operands and values they take. */
 interface InitOptions {
@@ -95,24 +106,28 @@ interface AgentSectionChange {
   readonly diff: string;
 }
 
+/** The lines `init` prints for one change to an agent file, before and after it is made. */
+const SECTION_LINES = {
+  created: {
+    planned: (file: string) => t("Would create {file}", { file }),
+    done: (file: string) => t("Created {file}", { file }),
+  },
+  added: {
+    planned: (file: string) => t("Would add the Offing section to {file}", { file }),
+    done: (file: string) => t("Added the Offing section to {file}", { file }),
+  },
+  updated: {
+    planned: (file: string) => t("Would update the Offing section in {file}", { file }),
+    done: (file: string) => t("Updated the Offing section in {file}", { file }),
+  },
+};
+
 /** The line `init` prints for one agent-section file, in the tense the run needs. */
 function agentSectionReport(change: AgentSectionChange, dryRun: boolean): string {
   if (change.change === "unchanged")
-    return `${change.file} already has the current Offing section; nothing to change.\n`;
-  const verb =
-    change.change === "created"
-      ? "create"
-      : change.change === "added"
-        ? "add the Offing section to"
-        : "update the Offing section in";
-  if (dryRun) return `Would ${verb} ${change.file}:\n\n${change.diff}\n`;
-  const done =
-    change.change === "created"
-      ? "Created"
-      : change.change === "added"
-        ? "Added the Offing section to"
-        : "Updated the Offing section in";
-  return `${done} ${change.file}.\n`;
+    return `${t("{file} already has the current Offing section; nothing to change.", { file: change.file })}\n`;
+  const lines = SECTION_LINES[change.change];
+  return dryRun ? `${lines.planned(change.file)}:\n\n${change.diff}\n` : `${lines.done(change.file)}.\n`;
 }
 
 /** `init agent`: detect the agent host and write the matching config. */
@@ -122,7 +137,7 @@ async function runInitAgent(args: readonly string[], ctx: CommandContext): Promi
   const fileIndex = agentArgs.indexOf("--file");
   const fileValue = fileIndex === -1 ? undefined : agentArgs[fileIndex + 1];
   if (fileIndex !== -1 && fileValue !== "AGENTS.md" && fileValue !== "CLAUDE.md") {
-    return ctx.fail("usage", "--file must be AGENTS.md or CLAUDE.md.", agentUsage);
+    return ctx.fail("usage", t("--file must be AGENTS.md or CLAUDE.md."), agentUsage());
   }
   const flags = new Set(["--dry-run", "--file"]);
   const positional = agentArgs.filter(
@@ -130,7 +145,7 @@ async function runInitAgent(args: readonly string[], ctx: CommandContext): Promi
       !flags.has(argument) && (fileIndex === -1 || index !== fileIndex + 1) && !argument.startsWith("-"),
   );
   const unknown = agentArgs.filter((argument) => argument.startsWith("-") && !flags.has(argument));
-  if (unknown.length > 0 || positional.length > 1) return ctx.fail("usage", agentUsage.trimEnd());
+  if (unknown.length > 0 || positional.length > 1) return ctx.fail("usage", agentUsage().trimEnd());
   try {
     const result = await initAgent({
       root: positional[0] ?? ".",
@@ -185,32 +200,34 @@ type InitValues = ReturnType<typeof initValueOptions>;
 
 /** "a, b, or c": the hosts `--hooks-for` accepts, read from the discovered host modules. */
 function listHosts(ids: readonly string[]): string {
-  return ids.length < 2 ? ids.join("") : `${ids.slice(0, -1).join(", ")}, or ${ids.at(-1)}`;
+  return ids.length < 2
+    ? ids.join("")
+    : t("{list}, or {last}", { list: ids.slice(0, -1).join(", "), last: ids.at(-1) ?? "" });
 }
 
 /** Flag combinations that cannot mean one thing, in the order `init` refuses them. */
 function initCombinationProblem(flags: InitFlags, hostIds: readonly string[], ctx: CommandContext): number | undefined {
   if (flags.hooksForIndex !== -1 && (flags.hooksFor === undefined || !hostIds.includes(flags.hooksFor)))
-    return ctx.fail("usage", `--hooks-for needs a host: ${listHosts(hostIds)}.`, initUsage);
+    return ctx.fail("usage", t("--hooks-for needs a host: {list}.", { list: listHosts(hostIds) }), initUsage());
   if (flags.personal && (flags.agents || flags.hooks || flags.hooksFor))
-    return ctx.fail("usage", "--personal cannot be combined with --agents, --hooks, or --hooks-for.", initUsage);
+    return ctx.fail("usage", t("--personal cannot be combined with --agents, --hooks, or --hooks-for."), initUsage());
   return memoryCombinationProblem(flags, ctx) ?? agentHookCombinationProblem(flags, ctx);
 }
 
 function memoryCombinationProblem(flags: InitFlags, ctx: CommandContext): number | undefined {
   const other = flags.hooks || flags.personal || flags.hooksFor !== undefined;
   if (flags.agentMemory && (other || flags.clearAgentMemory))
-    return ctx.fail("usage", "--agent-memory can only be combined with --agents.", initUsage);
+    return ctx.fail("usage", t("--agent-memory can only be combined with --agents."), initUsage());
   if (flags.clearAgentMemory && (other || flags.agents))
-    return ctx.fail("usage", "--clear-agent-memory cannot be combined with another setup option.", initUsage);
+    return ctx.fail("usage", t("--clear-agent-memory cannot be combined with another setup option."), initUsage());
   return undefined;
 }
 
 function agentHookCombinationProblem(flags: InitFlags, ctx: CommandContext): number | undefined {
   if (flags.list && (!flags.hooks || flags.remove || flags.hooksFor || flags.agents))
-    return ctx.fail("usage", "--list needs --hooks and cannot be combined with another setup option.", initUsage);
+    return ctx.fail("usage", t("--list needs --hooks and cannot be combined with another setup option."), initUsage());
   if (flags.remove && (!flags.hooks || flags.agents))
-    return ctx.fail("usage", "--remove needs --hooks and can be scoped with --hooks-for.", initUsage);
+    return ctx.fail("usage", t("--remove needs --hooks and can be scoped with --hooks-for."), initUsage());
   return undefined;
 }
 
@@ -222,8 +239,8 @@ function initValueProblem(flags: InitFlags, values: InitValues, ctx: CommandCont
   ) {
     return ctx.fail(
       "usage",
-      "--file must be AGENTS.md or CLAUDE.md, and needs --agents or the guided init.",
-      initUsage,
+      t("--file must be AGENTS.md or CLAUDE.md, and needs --agents or the guided init."),
+      initUsage(),
     );
   }
   if (
@@ -233,8 +250,10 @@ function initValueProblem(flags: InitFlags, values: InitValues, ctx: CommandCont
   ) {
     return ctx.fail(
       "usage",
-      `--fail-on needs the guided init, --hooks or --personal, and a severity (${severityValues.join(", ")}).`,
-      initUsage,
+      t("--fail-on needs the guided init, --hooks or --personal, and a severity ({list}).", {
+        list: severityValues.join(", "),
+      }),
+      initUsage(),
     );
   }
   return undefined;
@@ -279,7 +298,7 @@ function parseInitOptions(args: string[], hostIds: readonly string[], ctx: Comma
   if (value !== undefined) return value;
   const { positional, unknown } = initWords(args, flags, values);
   if (unknown.length > 0 || positional.length > 1 || (flags.personal && positional.length > 0))
-    return ctx.fail("usage", initUsage.trimEnd());
+    return ctx.fail("usage", initUsage().trimEnd());
   return {
     agents: flags.agents,
     hooks: flags.hooks,
@@ -298,6 +317,8 @@ function parseInitOptions(args: string[], hostIds: readonly string[], ctx: Comma
   };
 }
 
+const bypassNote = (): string => t("Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.");
+
 /** `init --personal`: the global config and pre-push hook for every repository. */
 async function runPersonalInit(options: InitOptions): Promise<number> {
   const result = await initPersonal({
@@ -306,37 +327,50 @@ async function runPersonalInit(options: InitOptions): Promise<number> {
     confirm: options.yes ? async () => true : confirmOnTerminal,
   });
   if (result.change === "unchanged")
-    process.stdout.write("The global Offing config and pre-push hook are already current; nothing to change.\n");
-  else if (result.change === "declined") process.stdout.write("Nothing was changed.\n");
+    process.stdout.write(
+      `${t("The global Offing config and pre-push hook are already current; nothing to change.")}\n`,
+    );
+  else if (result.change === "declined") process.stdout.write(`${t("Nothing was changed.")}\n`);
   else if (options.dryRun)
     process.stdout.write(
-      `Would write the global config and pre-push hook in ${result.hooksDirectory}:\n\n${result.diff}\n`,
+      `${t("Would write the global config and pre-push hook in {directory}", { directory: result.hooksDirectory })}:\n\n${result.diff}\n`,
     );
   else
     process.stdout.write(
-      `Wrote ${result.configFile} and the pre-push hook in ${result.hooksDirectory}; every repository now blocks a push at ${options.gate} or above.\nBypass it once with \`git push --no-verify\` or \`OFFING_SKIP=1 git push\`.\n`,
+      `${t(
+        "Wrote {file} and the pre-push hook in {directory}; every repository now blocks a push at {severity} or above.",
+        {
+          file: result.configFile,
+          directory: result.hooksDirectory,
+          severity: options.gate ?? "",
+        },
+      )}\n${bypassNote()}\n`,
     );
   return 0;
 }
 
+const managedHookLine = (manager: string, file: string): string =>
+  t("{manager} manages the Git hooks here, so Offing did not write one. Add this to {file}", { manager, file });
+
 /** What `init --hooks` did to the pre-push hook, plus the bypass note for a hook it wrote. */
 function printHooksResult(result: InitHooksResult, dryRun: boolean, gate: string | undefined): void {
   if (result.change === "managed") {
-    process.stdout.write(
-      `${result.manager} manages the Git hooks here, so Offing did not write one. Add this to ${result.file}:\n\n${result.snippet}\n`,
-    );
+    process.stdout.write(`${managedHookLine(result.manager ?? "", result.file)}:\n\n${result.snippet}\n`);
   } else if (result.change === "unchanged")
-    process.stdout.write(`${result.file} already has the current Offing hook; nothing to change.\n`);
-  else {
-    const verb = result.change === "created" ? "create" : "update";
     process.stdout.write(
-      dryRun
-        ? `Would ${verb} ${result.file}:\n\n${result.diff}\n`
-        : `${result.change === "created" ? "Created" : "Updated"} ${result.file}; it blocks a push at ${gate} or above.\n`,
+      `${t("{file} already has the current Offing hook; nothing to change.", { file: result.file })}\n`,
     );
+  else {
+    const file = result.file;
+    const planned =
+      result.change === "created" ? t("Would create {file}", { file }) : t("Would update {file}", { file });
+    const done =
+      result.change === "created"
+        ? t("Created {file}; it blocks a push at {severity} or above.", { file, severity: gate ?? "" })
+        : t("Updated {file}; it blocks a push at {severity} or above.", { file, severity: gate ?? "" });
+    process.stdout.write(dryRun ? `${planned}:\n\n${result.diff}\n` : `${done}\n`);
   }
-  if (result.change !== "managed")
-    process.stdout.write("Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\n");
+  if (result.change !== "managed") process.stdout.write(`${bypassNote()}\n`);
 }
 
 /**
@@ -354,10 +388,13 @@ async function runAgentsInit(options: InitOptions): Promise<void> {
   if (options.agentMemory) process.stdout.write(await enableAgentMemory(options.root, options.dryRun));
   const memory = await memoryInstructions(target);
   if (!memory) return;
-  if (memory.malformed > 0) process.stdout.write(`Skipped ${memory.malformed} unreadable agent memory record(s).\n`);
-  if (memory.change === "unchanged") process.stdout.write(`${memory.file}: no new agent memory suggestion.\n`);
-  else if (options.dryRun) process.stdout.write(`Agent memory would change ${memory.file}:\n\n${memory.diff}\n`);
-  else process.stdout.write(`Updated the agent memory block in ${memory.file}.\n`);
+  if (memory.malformed > 0)
+    process.stdout.write(`${t("Skipped {count} unreadable agent memory record(s).", { count: memory.malformed })}\n`);
+  if (memory.change === "unchanged")
+    process.stdout.write(`${t("{file}: no new agent memory suggestion.", { file: memory.file })}\n`);
+  else if (options.dryRun)
+    process.stdout.write(`${t("Agent memory would change {file}", { file: memory.file })}:\n\n${memory.diff}\n`);
+  else process.stdout.write(`${t("Updated the agent memory block in {file}.", { file: memory.file })}\n`);
 }
 
 /** Runs whichever setup the parsed options ask for and prints what it changed. */
@@ -416,21 +453,24 @@ async function applyAgentHooks(options: InitOptions, ctx: CommandContext): Promi
       changed = true;
       process.stdout.write(`${host.adapter.id}: ${report}`);
     }
-    if (!changed) process.stdout.write("No managed Offing agent hooks found.\n");
+    if (!changed) process.stdout.write(`${t("No managed Offing agent hooks found.")}\n`);
     return 0;
   }
 
   const detected = await detectedHookHosts(hosts, options.root);
   if (options.list) {
     for (const host of hosts) {
-      const availability = detected.includes(host) ? "detected" : "not detected";
+      const availability = detected.includes(host) ? t("detected") : t("not detected");
       process.stdout.write(`${host.adapter.id} (${host.stability}, ${availability})\n`);
     }
     return 0;
   }
   const host = detected.find((candidate) => candidate.adapter.id === options.hooksFor);
   if (!host)
-    return ctx.fail("usage", `Agent host ${options.hooksFor} was not detected. Run offing init --hooks --list.`);
+    return ctx.fail(
+      "usage",
+      t("Agent host {host} was not detected. Run offing init --hooks --list.", { host: options.hooksFor ?? "" }),
+    );
   const report = await host.setup({ root: options.root, dryRun: options.dryRun });
   process.stdout.write(`${host.adapter.id}: ${report}`);
   return 0;
@@ -453,7 +493,7 @@ async function guidedInit(
   if (!options.yes && !options.dryRun && !process.stdin.isTTY) {
     return ctx.fail(
       "usage",
-      "Confirmation needed: pass --yes to write these changes, or --dry-run to only print them.",
+      t("Confirmation needed: pass --yes to write these changes, or --dry-run to only print them."),
     );
   }
   const plan = await planInitSetup({
@@ -462,12 +502,14 @@ async function guidedInit(
     ...(options.file ? { file: options.file } : {}),
   });
   process.stdout.write(
-    `Detected: ${plan.detectedCi.length > 0 ? plan.detectedCi.join(" and ") : "no CI"}; ${plan.detectedAgents.length > 0 ? plan.detectedAgents.join(", ") : "no agent hosts"}\n`,
+    `${t("Detected: {list}", {
+      list: `${plan.detectedCi.length > 0 ? listAnd(plan.detectedCi) : t("no CI")}; ${plan.detectedAgents.length > 0 ? plan.detectedAgents.join(", ") : t("no agent hosts")}`,
+    })}\n`,
   );
   if (plan.site) process.stdout.write(siteSuggestion(plan.site));
   if (options.dryRun) {
     printGuidedSteps(plan.steps, options.dryRun === true, options.gate);
-    process.stdout.write("Dry run: nothing was written.\n");
+    process.stdout.write(`${t("Dry run: nothing was written.")}\n`);
     return 0;
   }
   if (!hasWritables(plan)) {
@@ -475,7 +517,7 @@ async function guidedInit(
     return 0;
   }
   if (!options.yes && !(await confirmOnTerminal(planSummary(plan), true))) {
-    process.stdout.write("Nothing was changed.\n");
+    process.stdout.write(`${t("Nothing was changed.")}\n`);
     return 0;
   }
   const result = await applyInitSetup({ plan, gate: options.gate });
@@ -483,43 +525,37 @@ async function guidedInit(
   return 0;
 }
 
+function unchangedStepLine({ kind, file }: InitStep): string {
+  if (kind === "agents") return t("{file} already has the current Offing section; nothing to change.", { file });
+  if (kind === "ci") return t("{file} already has the current Offing workflow; nothing to change.", { file });
+  return t("{file} already has the current Offing hook; nothing to change.", { file });
+}
+
+/** The sentence for one step, ending with what the written file does. */
+function stepLine(line: string, kind: InitStep["kind"], severity: Severity): string {
+  if (kind === "ci") return t("{line}; it scans pull requests and pushes to main.", { line });
+  if (kind === "hooks") return t("{line}; it blocks a push at {severity} or above.", { line, severity });
+  return `${line}.`;
+}
+
 function printGuidedSteps(steps: InitStep[], dryRun: boolean, gate: Severity): void {
   for (const step of steps) {
     if (step.change === "advice") {
-      process.stdout.write(`Add this Offing template to ${step.file}:\n\n${step.snippet}\n`);
+      process.stdout.write(`${t("Add this Offing template to {file}", { file: step.file })}:\n\n${step.snippet}\n`);
       continue;
     }
     if (step.change === "managed") {
-      process.stdout.write(
-        `${step.manager} manages the Git hooks here, so Offing did not write one. Add this to ${step.file}:\n\n${step.snippet}\n`,
-      );
+      process.stdout.write(`${managedHookLine(step.manager ?? "", step.file)}:\n\n${step.snippet}\n`);
       continue;
     }
-    const future = {
-      created: "Would create",
-      added: "Would add the Offing section to",
-      updated: "Would update",
-    };
-    const past = {
-      created: "Created",
-      added: "Added the Offing section to",
-      updated: "Updated",
-    };
     if (step.change === "unchanged") {
-      const noun = step.kind === "agents" ? "section" : step.kind === "ci" ? "workflow" : "hook";
-      process.stdout.write(`${step.file} already has the current Offing ${noun}; nothing to change.\n`);
+      process.stdout.write(`${unchangedStepLine(step)}\n`);
       continue;
     }
-    const verb = dryRun ? future[step.change as keyof typeof future] : past[step.change as keyof typeof past];
-    const tail =
-      step.kind === "ci"
-        ? "; it scans pull requests and pushes to main."
-        : step.kind === "hooks"
-          ? `; it blocks a push at ${gate} or above.`
-          : ".";
-    process.stdout.write(`${verb} ${step.file}${tail}\n`);
+    const lines = SECTION_LINES[step.change];
+    const line = dryRun ? lines.planned(step.file) : lines.done(step.file);
+    process.stdout.write(`${stepLine(line, step.kind, gate)}\n`);
     if (dryRun && step.diff) process.stdout.write(`\n${step.diff}\n`);
-    if (step.kind === "hooks")
-      process.stdout.write("Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\n");
+    if (step.kind === "hooks") process.stdout.write(`${bypassNote()}\n`);
   }
 }

@@ -10,22 +10,23 @@ import { readRuntimePins } from "../upgrade/target-lifecycle.js";
 import type { Gated } from "./runtime.js";
 import { afterGates, preScanPhase, repositoryPhase } from "./runtime.js";
 import type { CliCommand, CommandContext } from "./types.js";
+import { t } from "../i18n.js";
 
-const planUsage = "Usage: offing plan [path] [--json] [--wave <n>]";
+const planUsage = (): string => t("Usage: {command}", { command: "offing plan [path] [--json] [--wave <n>]" });
 
 /** Plan's own arguments on top of the shared gates: a usage failure, or the requested zero-based wave. */
 function planWaveFlag(state: Gated, ctx: CommandContext): number | { readonly wave: number | undefined } {
   const planFlags = new Set(["--json", "--wave", "--data-version", "--no-cache"]);
   const unknownPlanFlag = state.args.slice(1).find((argument) => argument.startsWith("-") && !planFlags.has(argument));
-  if (unknownPlanFlag !== undefined || state.positional.length > 1) return ctx.fail("usage", planUsage);
+  if (unknownPlanFlag !== undefined || state.positional.length > 1) return ctx.fail("usage", planUsage());
   const waveFlag = state.args.includes("--wave");
   const waveValue = state.optionValue("--wave");
   if (waveFlag && (waveValue === undefined || waveValue.startsWith("-"))) {
-    return ctx.fail("usage", "--wave needs a zero-based wave index.", `\n${planUsage}`);
+    return ctx.fail("usage", t("--wave needs a zero-based wave index."), `\n${planUsage()}`);
   }
   const wave = waveValue === undefined ? undefined : Number(waveValue);
   if (waveValue !== undefined && (!Number.isInteger(wave) || (wave as number) < 0)) {
-    return ctx.fail("usage", "--wave must be a whole number >= 0.");
+    return ctx.fail("usage", t("--wave must be a whole number >= 0."));
   }
   return { wave };
 }
@@ -36,8 +37,8 @@ function planWaveRangeFailure(plan: Plan, wave: number | undefined, ctx: Command
     return ctx.fail(
       "usage",
       plan.waves.length === 0
-        ? "--wave is out of range: the plan has no waves."
-        : `--wave is out of range: expected 0..${plan.waves.length - 1}.`,
+        ? t("--wave is out of range: the plan has no waves.")
+        : t("--wave is out of range: expected 0..{last}.", { last: plan.waves.length - 1 }),
     );
   }
   return undefined;

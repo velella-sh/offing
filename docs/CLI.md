@@ -26,7 +26,14 @@ See [Offing configuration](CONFIG.md) for `offing config validate [path] [--json
 
 ## Languages
 
-`--help`, the first-run forecast, and the text output of `scan`, `explain`, and `check` are translated. Messages outside that set, finding titles and summaries from the lifecycle data, and anything not yet translated stay English. `--json`, every `--format` other than `text`, and exit codes are the same in every language.
+`--help`, the first-run forecast, and the text output of `scan`, `explain`, `check`, `init`, `setup`, `doctor`, `watch`, `plan`, `fleet`, `receipt` and `fix`, with their errors, are translated. Anything not yet translated stays English. `--json`, every `--format` other than `text`, and exit codes are the same in every language.
+
+These stay English on purpose:
+
+- finding titles and summaries from the lifecycle data, and the reasons a codemod or plan gives for a site;
+- text written to files, pull requests or coding agents: instruction files, hooks, workflows, receipts, HTML reports and migration packets;
+- severity words, check states, table headers and project test plans;
+- every command not listed above.
 
 ## Scanning and reporting
 

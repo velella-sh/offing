@@ -1,4 +1,5 @@
 import type { Finding, ScanResult, VerificationCommand } from "../domain.js";
+import { t } from "../i18n.js";
 
 /** What a fresh scan says about a fix: which findings it removed, which are still there, and which it introduced. */
 export interface FixVerification {
@@ -28,13 +29,17 @@ export function verifyFix(before: ScanResult, after: ScanResult): FixVerificatio
 
 /** The lines `fix --branch` prints after the commit: the outcome, then the commands to run next. */
 export function renderVerification(verification: FixVerification): string {
-  const count = (findings: Finding[], word: string): string => `${findings.length} ${word}`;
   const lines = [
-    `Re-scan: ${count(verification.resolved, "resolved")}, ${count(verification.remaining, "remaining")}, ${count(verification.introduced, "new")}.`,
+    t("Re-scan: {resolved} resolved, {remaining} remaining, {introduced} new.", {
+      resolved: verification.resolved.length,
+      remaining: verification.remaining.length,
+      introduced: verification.introduced.length,
+    }),
   ];
-  for (const finding of verification.introduced) lines.push(`  new: ${finding.ruleId} at ${finding.location.path}`);
+  for (const finding of verification.introduced)
+    lines.push(`  ${t("new: {rule} at {path}", { rule: finding.ruleId, path: finding.location.path })}`);
   if (verification.commands.length > 0) {
-    lines.push("Verify the migration yourself; Offing did not run these:");
+    lines.push(t("Verify the migration yourself; Offing did not run these:"));
     for (const command of verification.commands) lines.push(`  ${command.command}  # ${command.purpose}`);
   }
   return `${lines.join("\n")}\n`;

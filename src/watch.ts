@@ -7,6 +7,7 @@ import { severityValues } from "./domain.js";
 import { personalDirectory } from "./init-personal.js";
 import { scanRepository } from "./engine/index.js";
 import { TREEMAP_SEVERITY_WEIGHT } from "./treemap.js";
+import { t } from "./i18n.js";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -137,7 +138,10 @@ async function readState(env: NodeJS.ProcessEnv): Promise<WatchState> {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return { projects: [], seen: [] };
     throw new Error(
-      `${watchStateFile(env)} is not readable (${error instanceof Error ? error.message : String(error)}); fix or delete it.`,
+      t("{file} is not readable ({error}); fix or delete it.", {
+        file: watchStateFile(env),
+        error: error instanceof Error ? error.message : String(error),
+      }),
     );
   }
 }
@@ -248,24 +252,32 @@ export async function runWatch(
   return { ...base, ran: true, changes, failed };
 }
 
+function changeLine({ project, finding }: WatchChange): string {
+  const values = { project, severity: finding.severity, title: finding.title, path: finding.location.path };
+  return finding.deadline
+    ? t("{project}: [{severity}] {title} (deadline {date}) at {path}", { ...values, date: finding.deadline })
+    : t("{project}: [{severity}] {title} at {path}", values);
+}
+
 export function renderWatchText(digest: WatchDigest): string {
-  if (!digest.ran) return "The last digest is less than a week old; nothing to report yet.";
-  if (digest.projects === 0) return "No projects are watched. Add one with `offing watch add <path>`.";
+  if (!digest.ran) return t("The last digest is less than a week old; nothing to report yet.");
+  if (digest.projects === 0) return t("No projects are watched. Add one with `offing watch add <path>`.");
   const lines: string[] = [];
   if (digest.changes.length === 0)
     lines.push(
-      `No changes since the last digest (${digest.projects} ${digest.projects === 1 ? "project" : "projects"}).`,
+      digest.projects === 1
+        ? t("No changes since the last digest (1 project).")
+        : t("No changes since the last digest ({count} projects).", { count: digest.projects }),
     );
   else {
     lines.push(
-      `${digest.changes.length} new ${digest.changes.length === 1 ? "finding" : "findings"} since the last digest:`,
+      digest.changes.length === 1
+        ? t("1 new finding since the last digest:")
+        : t("{count} new findings since the last digest:", { count: digest.changes.length }),
     );
-    for (const { project, finding } of digest.changes) {
-      lines.push(
-        `- ${project}: [${finding.severity}] ${finding.title}${finding.deadline ? ` (deadline ${finding.deadline})` : ""} at ${finding.location.path}`,
-      );
-    }
+    for (const change of digest.changes) lines.push(`- ${changeLine(change)}`);
   }
-  for (const entry of digest.failed) lines.push(`Could not scan ${entry.project}: ${entry.reason}`);
+  for (const entry of digest.failed)
+    lines.push(t("Could not scan {project}: {reason}", { project: entry.project, reason: entry.reason }));
   return lines.join("\n");
 }

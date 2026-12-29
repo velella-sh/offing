@@ -6,9 +6,12 @@ import { renderWatchBoardText, runWatchBoard } from "../watch-board.js";
 import { addWatched, listWatched, removeWatched, renderWatchText, runWatch } from "../watch.js";
 import { afterGates } from "./runtime.js";
 import type { CliCommand, CommandContext } from "./types.js";
+import { t } from "../i18n.js";
 
-const USAGE_TEXT =
-  "Usage: offing watch add|remove <path> | list [--json] | [run] [--weekly] [--json] | --board [--json]";
+const usage = (): string =>
+  t("Usage: {command}", {
+    command: "offing watch add|remove <path> | list [--json] | [run] [--weekly] [--json] | --board [--json]",
+  });
 
 /**
  * A failure the watch command reports as a parse error. A programming error (a `TypeError`, or anything that is not an
@@ -22,22 +25,28 @@ export function reportOrRethrow(error: unknown, ctx: CommandContext): number {
 /** `add` and `remove`: one path operand, and a line naming what the list now holds. */
 async function registerWatched(subcommand: "add" | "remove", operands: string[], ctx: CommandContext): Promise<number> {
   const [path] = operands;
-  if (!path || operands.length > 1 || path.startsWith("-")) return ctx.fail("usage", USAGE_TEXT);
+  if (!path || operands.length > 1 || path.startsWith("-")) return ctx.fail("usage", usage());
   const changed = subcommand === "add" ? await addWatched(path) : await removeWatched(path);
-  const words = {
-    add: { changed: "Now watching", unchanged: "Already watching" },
-    remove: { changed: "Stopped watching", unchanged: "Was not watching" },
-  }[subcommand];
   const project = resolve(path);
-  process.stdout.write(`${changed ? words.changed : words.unchanged} ${project}\n`);
+  const lines = {
+    add: {
+      changed: t("Now watching {path}", { path: project }),
+      unchanged: t("Already watching {path}", { path: project }),
+    },
+    remove: {
+      changed: t("Stopped watching {path}", { path: project }),
+      unchanged: t("Was not watching {path}", { path: project }),
+    },
+  }[subcommand];
+  process.stdout.write(`${changed ? lines.changed : lines.unchanged}\n`);
   return 0;
 }
 
 /** `list`: the registered projects, one per line, or the empty-list advice. */
 async function listProjects(operands: string[], json: boolean, ctx: CommandContext): Promise<number> {
-  if (operands.length > 0) return ctx.fail("usage", USAGE_TEXT);
+  if (operands.length > 0) return ctx.fail("usage", usage());
   const projects = await listWatched();
-  const empty = "No projects are watched. Add one with `offing watch add <path>`.";
+  const empty = t("No projects are watched. Add one with `offing watch add <path>`.");
   process.stdout.write(
     json ? `${JSON.stringify({ projects }, null, 2)}\n` : `${projects.length === 0 ? empty : projects.join("\n")}\n`,
   );
@@ -46,7 +55,7 @@ async function listProjects(operands: string[], json: boolean, ctx: CommandConte
 
 /** `run`: re-scan the registered projects and print only what changed since the last digest. */
 async function runDigest(operands: string[], json: boolean, ctx: CommandContext): Promise<number> {
-  if (operands.some((argument) => argument !== "--weekly")) return ctx.fail("usage", USAGE_TEXT);
+  if (operands.some((argument) => argument !== "--weekly")) return ctx.fail("usage", usage());
   const digest = await runWatch(builtInDetectors, { weekly: operands.includes("--weekly") });
   process.stdout.write(`${json ? JSON.stringify(digest, null, 2) : renderWatchText(digest)}\n`);
   return 0;
@@ -92,12 +101,12 @@ export const command: CliCommand = {
       try {
         if (args.includes("--board")) {
           const extras = rest.filter((argument) => argument !== "run");
-          if (extras.length > 0 || args.includes("--weekly")) return ctx.fail("usage", USAGE_TEXT);
+          if (extras.length > 0 || args.includes("--weekly")) return ctx.fail("usage", usage());
           return await runBoard(state.json);
         }
         const [subcommand = "run", ...operands] = rest;
         const action = SUBCOMMANDS.get(subcommand);
-        if (!action) return ctx.fail("usage", USAGE_TEXT);
+        if (!action) return ctx.fail("usage", usage());
         return await action(operands, state.json, ctx);
       } catch (error) {
         return reportOrRethrow(error, ctx);

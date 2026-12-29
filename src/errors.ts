@@ -24,8 +24,13 @@ export function unsupportedNodeVersion(version = process.versions.node): Actiona
   const major = Number.parseInt(version, 10);
   if (!Number.isFinite(major) || major >= REQUIRED_NODE_MAJOR) return undefined;
   return {
-    cause: `Unsupported Node.js version: ${version} (Offing needs Node.js ${REQUIRED_NODE_MAJOR} or newer).`,
-    nextStep: `Install Node.js ${REQUIRED_NODE_MAJOR}+ from https://nodejs.org and run the command again.`,
+    cause: t("Unsupported Node.js version: {version} (Offing needs Node.js {major} or newer).", {
+      version,
+      major: REQUIRED_NODE_MAJOR,
+    }),
+    nextStep: t("Install Node.js {major}+ from https://nodejs.org and run the command again.", {
+      major: REQUIRED_NODE_MAJOR,
+    }),
   };
 }
 
@@ -53,7 +58,7 @@ export function unreadablePath(path: string, problem: "missing" | "not-directory
 export function invalidConfig(detail: string): ActionableMessage {
   return {
     cause: detail,
-    nextStep: 'Fix the file so it is valid JSON with schemaVersion "offing.baseline.v1", or omit --baseline.',
+    nextStep: t('Fix the file so it is valid JSON with schemaVersion "offing.baseline.v1", or omit --baseline.'),
   };
 }
 
@@ -68,7 +73,9 @@ export function isOfflineDataUpdateFailure(detail: string): boolean {
 export function offlineDataUpdate(detail: string): ActionableMessage {
   return {
     cause: detail,
-    nextStep: "Connect to the network and retry `offing data update`, or keep using the bundled data without updating.",
+    nextStep: t(
+      "Connect to the network and retry `offing data update`, or keep using the bundled data without updating.",
+    ),
   };
 }
 

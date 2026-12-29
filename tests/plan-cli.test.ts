@@ -6,7 +6,7 @@ import { after, test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
 import type { Plan } from "../src/plan.js";
-import { EMPTY_PLAN_MESSAGE } from "../src/plan-render.js";
+import { emptyPlanMessage } from "../src/plan-render.js";
 import { runCli } from "./cli-runner.js";
 
 import { copyFixtureTree } from "./fixture-copies.js";
@@ -74,7 +74,7 @@ test("an empty plan exits zero with a clear message, and JSON stays schema-valid
 
   const text = await run(["plan", root]);
   assert.equal(text.code, 0);
-  assert.equal(text.stdout.trimEnd(), EMPTY_PLAN_MESSAGE);
+  assert.equal(text.stdout.trimEnd(), emptyPlanMessage());
 
   const validate = await schemaValidator();
   const json = await run(["plan", root, "--json"]);

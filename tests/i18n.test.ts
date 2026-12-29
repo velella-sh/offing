@@ -13,7 +13,28 @@ import { renderText } from "../src/reporters/text.js";
 import { runCli } from "./cli-runner.js";
 
 /** Files whose every sentence must go through `t()`. Add a file here when its messages move into the catalog. */
-const TRANSLATED_FILES = ["src/reporters/text.ts", "src/onboarding/first-run.ts"];
+const TRANSLATED_FILES = [
+  "src/reporters/text.ts",
+  "src/onboarding/first-run.ts",
+  "src/commands/doctor.ts",
+  "src/commands/fix.ts",
+  "src/commands/fleet.ts",
+  "src/commands/init.ts",
+  "src/commands/plan.ts",
+  "src/commands/receipt.ts",
+  "src/commands/setup.ts",
+  "src/commands/watch.ts",
+  "src/doctor.ts",
+  "src/errors.ts",
+  "src/fix-show.ts",
+  "src/fix/verify.ts",
+  "src/plan-render.ts",
+  "src/watch.ts",
+  "src/watch-board.ts",
+];
+/** Command metadata (`--help` translates its comments) and names that read the same in every language. */
+const ENGLISH_PROPERTIES = new Set(["usage", "example"]);
+const PROPER_NAMES = new Set(["GitHub Actions", "GitLab CI"]);
 /** `renderMigrationPacketText` and `renderUpgradePath` are read by coding agents and stay English. */
 const ENGLISH_FUNCTIONS = new Set(["renderMigrationPacketText", "renderUpgradePath"]);
 const SENTENCE = /[A-Za-z]{2,} [A-Za-z]{2,}/;
@@ -64,8 +85,9 @@ test("translated files hold no sentence outside t()", () => {
     visit(parse(file), (node) => {
       if (isTranslation(node) || ts.isImportDeclaration(node)) return false;
       if (ts.isFunctionDeclaration(node) && ENGLISH_FUNCTIONS.has(node.name?.text ?? "")) return false;
+      if (ts.isPropertyAssignment(node) && ENGLISH_PROPERTIES.has(node.name.getText())) return false;
       if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) {
-        if (SENTENCE.test(node.text)) untranslated.push(`${file}: ${node.text}`);
+        if (SENTENCE.test(node.text) && !PROPER_NAMES.has(node.text)) untranslated.push(`${file}: ${node.text}`);
       }
       return true;
     });
