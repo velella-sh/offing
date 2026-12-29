@@ -9,7 +9,7 @@ const offing = "velella-sh/offing@d2b8f705353ef7b9d64d9c03c4b43c4c8c9009cf";
 const ownership = /^# Offing managed workflow v1 ([a-f\d]{64})\n/u;
 const permissions = { contents: "read" };
 
-function digest(body: string): string {
+export function digest(body: string): string {
   return createHash("sha256").update(body).digest("hex");
 }
 
@@ -30,13 +30,24 @@ export function sharedWorkflowRef({ repository, commit, path }: SharedWorkflow):
   return `${repository}/${path}@${commit}`;
 }
 
+function inputsFor(level: InstallationMode) {
+  return { mode: level === "enforce" ? "scan" : "diff", "fail-on-severity": level === "observe" ? "none" : "high" };
+}
+
+/** One step for an existing job. Diff modes only have a base on pull requests, so they skip other events. */
+export function offingStep(level: InstallationMode, scope: Record<string, unknown>): string {
+  const guard = level === "enforce" ? {} : { if: "github.event_name == 'pull_request'" };
+  const step = { uses: offing, ...guard, with: { ...scope, ...inputsFor(level) } };
+  return stringify([step]).replace(offing, `${offing} # v0.1.7`);
+}
+
 export function renderInstallation(
   level: InstallationMode,
   scope: { baseline?: string; paths?: string; path?: string } = {},
   template?: SharedWorkflow,
 ): string {
   const full = level === "enforce";
-  const inputs = { ...scope, mode: full ? "scan" : "diff", "fail-on-severity": level === "observe" ? "none" : "high" };
+  const inputs = { ...scope, ...inputsFor(level) };
   const job = template
     ? { uses: sharedWorkflowRef(template), permissions: { ...permissions }, with: inputs }
     : {

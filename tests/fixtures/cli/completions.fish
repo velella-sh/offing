@@ -215,6 +215,7 @@ complete -c offing -n '__fish_seen_subcommand_from watch' -l weekly
 complete -c offing -n '__fish_seen_subcommand_from watch' -l board
 complete -c offing -n '__fish_seen_subcommand_from watch' -l json
 complete -c offing -n '__fish_seen_subcommand_from init' -l ci
+complete -c offing -n '__fish_seen_subcommand_from init' -l job
 complete -c offing -n '__fish_seen_subcommand_from init' -l session
 complete -c offing -n '__fish_seen_subcommand_from init' -l agents
 complete -c offing -n '__fish_seen_subcommand_from init' -l hooks

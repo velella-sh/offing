@@ -8,29 +8,42 @@ import { writeProposal } from "../../adoption-kit/artifacts.js";
 import { proposeLocal, proposeRemote } from "../../adoption-kit/index.js";
 import { installationChoice } from "../../ci-adoption/contracts.js";
 import { planInstallation } from "../../ci-adoption/index.js";
+import { jobTarget } from "../../ci-adoption/step.js";
 import { writeWorkflowEdit } from "../../ci-adoption/files.js";
 import { githubFleetHost, validRepositoryPath } from "../../fleet/remote.js";
 import type { CommandContext } from "../types.js";
 
+function ciArguments(args: string[]) {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      ci: { type: "string" },
+      job: { type: "string" },
+      "dry-run": { type: "boolean" },
+      yes: { type: "boolean", short: "y" },
+    },
+  });
+  const mode = installationChoice(values.ci);
+  if (!mode || positionals.length > 1 || (!values["dry-run"] && !values.yes)) {
+    throw new Error("Use offing init --ci <observe|protect|enforce|remove> [path] with --dry-run or --yes.");
+  }
+  const job = values.job === undefined ? undefined : jobTarget(values.job);
+  if (values.job !== undefined && !job) throw new Error("--job must be .github/workflows/<file>#<job-id>.");
+  return { mode, root: positionals[0] ?? ".", dryRun: values["dry-run"] === true, options: job ? { job } : {} };
+}
+
 export async function runCiInstallation(args: string[], ctx: CommandContext): Promise<number> {
   try {
-    const { values, positionals } = parseArgs({
-      args,
-      allowPositionals: true,
-      options: { ci: { type: "string" }, "dry-run": { type: "boolean" }, yes: { type: "boolean", short: "y" } },
-    });
-    const mode = installationChoice(values.ci);
-    if (!mode || positionals.length > 1 || (!values["dry-run"] && !values.yes)) {
-      return ctx.fail("usage", "Use offing init --ci <observe|protect|enforce|remove> [path] with --dry-run or --yes.");
-    }
-    const root = resolve(positionals[0] ?? ".");
-    const plan = await planInstallation(root, mode);
+    const { mode, dryRun, options, ...target } = ciArguments(args);
+    const root = resolve(target.root);
+    const plan = await planInstallation(root, mode, options);
     if (plan.status !== "ready") {
       process.stdout.write(`${plan.reason}\n`);
       return plan.status === "unchanged" ? 0 : 1;
     }
     const { path, before, after } = plan.edit;
-    if (values["dry-run"]) process.stdout.write(`${renderDiff(path, before ?? "", after ?? "")}\n`);
+    if (dryRun) process.stdout.write(`${renderDiff(path, before ?? "", after ?? "")}\n`);
     else {
       await writeWorkflowEdit(root, plan.edit);
       process.stdout.write(`Updated ${path}.\n`);

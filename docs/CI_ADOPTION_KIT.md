@@ -5,7 +5,7 @@ description: "Build and review an Offing CI proposal for an immutable repository
 
 # CI adoption proposals
 
-Preview a managed GitHub Actions workflow with `offing init --ci observe --dry-run`. Use `--yes` to write the workflow. Observe reports findings without a failure threshold. Protect scans changes introduced by a pull request and gates at high severity. Enforce scans the checkout and uses a committed `.offing-baseline.json` when present. To remove an intact managed workflow, use `offing init --ci remove --dry-run` and then rerun with `--yes`. Offing reports conflicts if the managed workflow has been edited.
+[Install the CI gate in stages](CI_ADOPTION.md) covers the Observe, Protect and Enforce levels and safe removal.
 
 To prepare evidence and a proposed patch without changing the source checkout:
 
