@@ -5,8 +5,8 @@
   "description": "Pinned Mizzen and Lateen used to build the documentation site in CI.",
   "dependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@velella/lateen": "0.2.8",
-    "@velella/mizzen": "0.2.13",
+    "@velella/lateen": "0.2.10",
+    "@velella/mizzen": "0.2.15",
     "playwright": "1.66.1"
   }
 }
