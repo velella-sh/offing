@@ -2,13 +2,10 @@ import assert from "node:assert/strict";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { after, test } from "node:test";
-import { validateRegistryV2 } from "@velella/ebb/registry";
 
 import { builtInDetectors as detectors } from "../src/detectors/index.js";
-import { loadDataFile } from "../src/ebb-data.js";
 import { scanRepository } from "../src/engine/index.js";
 import { renameCodemodsFixer } from "../src/fix/codemods/index.js";
-import { planCoordinateReplacements } from "../src/fix/codemods/packages/coordinates.js";
 import { applyPatches } from "./codemod-helpers.js";
 import { copyFixtureTree } from "./fixture-copies.js";
 
@@ -87,39 +84,14 @@ test("Go: an unreviewed version or a replace directive is left alone", async () 
   }
 });
 
-// No RubyGems rule names a single successor yet, so this one is supplied.
-test("RubyGems: a reviewed successor replaces the gem and its requirement", async () => {
+test("RubyGems: paperclip moves to kt-paperclip with its floor, and a lockfile refuses the swap", async () => {
   const root = await sample("ruby");
-  const [template] = validateRegistryV2(await loadDataFile("registry/ruby.json")).rules.filter(
-    ({ purl }) => purl === "pkg:gem/paperclip",
-  );
-  assert.ok(template);
-  const successor = "pkg:gem/new-gem";
-  const rule = {
-    ...template,
-    replacements: [{ purl: successor, name: "new-gem", kind: "successor" as const, vers: "vers:gem/>=2.0.0" }],
-  };
-  const patches = await planCoordinateReplacements(
-    {
-      ...(await scanRepository(root, detectors)),
-      findings: [
-        {
-          id: "gem",
-          ruleId: rule.id,
-          detector: "ruby",
-          title: rule.title,
-          summary: rule.summary,
-          severity: rule.severity,
-          confidence: "exact",
-          location: { path: "Gemfile", line: 3 },
-          sources: rule.sources,
-        },
-      ],
-    },
-    undefined,
-    { [rule.id]: successor },
-    async () => [{ ...rule, purl: "pkg:gem/old-gem" }],
-  );
-  if (patches.length > 0) await applyPatches(root, patches);
-  assert.match(await read(root, "Gemfile"), /^gem "new-gem", ">= 2\.0\.0"$/m);
+  assert.deepEqual((await fix(root)).refusals, []);
+  assert.match(await read(root, "Gemfile"), /^gem "kt-paperclip", ">= 6\.4\.2"$/m);
+
+  const locked = await sample("ruby");
+  await writeFile(join(locked, "Gemfile.lock"), "");
+  const { patches, refusals } = await fix(locked);
+  assert.deepEqual(patches, []);
+  assert.match(refusals.join(), /Gemfile\.lock/);
 });
