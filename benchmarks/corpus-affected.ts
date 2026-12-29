@@ -246,7 +246,7 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       reason: "version ranges",
     },
     {
-      pattern: /^src\/vers\//,
+      pattern: /^src\/vers\/|^src\/verdict\.ts$/,
       ecosystems: [
         "android",
         "ci-images",

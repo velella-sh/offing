@@ -19,11 +19,12 @@ import type {
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
 import { analyzeSourceUsage, findRubyDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseGemfile } from "./parse-gemfile.js";
 import { parseGemfileLock } from "./parse-gemfile-lock.js";
 import { allowedRubyLines } from "./parse-ruby-requirement.js";
 import { parseRubyVersion, parseToolVersions } from "./parse-ruby-runtime.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds Ruby release lines that are end of life, and resolved gems covered by a lifecycle rule.
@@ -99,7 +100,7 @@ function displayRuntimeVersion(value: string): string {
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

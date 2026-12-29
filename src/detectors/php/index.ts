@@ -18,13 +18,14 @@ import type {
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
 import { analyzeSourceUsage, findPhpDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseComposerJson } from "./parse-composer-json.js";
 import { parseComposerLock } from "./parse-composer-lock.js";
 import { parseDrupalInfo } from "./parse-drupal-info.js";
 import { ceilingRule } from "../../version-ceiling.js";
 import { allowedPhpLines } from "./parse-php-constraint.js";
 import { parsePhpVersion, parseToolVersions } from "./parse-php-runtime.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds PHP release lines that are end of life, and Composer packages covered by a lifecycle rule.
@@ -105,7 +106,7 @@ function runtimeVersion(value: string): string {
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

@@ -15,11 +15,12 @@ import type {
   DetectorFinding,
   DetectorInputs,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import type { ElixirRuntimeDeclaration } from "./parse-elixir-runtime.js";
 import { elixirDeclarations, erlangDeclarations, parseToolVersions } from "./parse-elixir-runtime.js";
 import { parseMixExs } from "./parse-mix-exs.js";
 import { parseMixLock } from "./parse-mix-lock.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds Elixir and Erlang/OTP release lines that are end of life, and Hex packages covered by a lifecycle rule.
@@ -87,7 +88,7 @@ async function elixirFiles(root: string): Promise<string[]> {
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

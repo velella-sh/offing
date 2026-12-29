@@ -7,7 +7,6 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { versContains } from "@velella/ebb/purl";
 import { jdkRuleVersion, parseJdkVersion } from "../java/jdk-version.js";
 import { judgeDockerfilePackages, judgeInstalledPackages, loadDistributionRules } from "./os-packages.js";
 import type { PackageResults } from "./os-packages.js";
@@ -29,6 +28,7 @@ import {
 import type { ImageRules } from "./image-lifecycle.js";
 import { readLineageInputs, type LineageDocument, type LineageInputs } from "../../lineage/inputs.js";
 import type { RootfsOsRelease, RootfsSnapshot } from "./rootfs.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds base images and Dockerfile runtime install commands whose release line has reached end of life,
@@ -141,7 +141,7 @@ function matchingRuntimeRule(
   if (!bounds) return undefined;
   return rules.find((rule) => {
     try {
-      return versContains(rule.vers, bounds.lowest) && versContains(rule.vers, bounds.highest);
+      return ruleCovers(rule, bounds.lowest) && ruleCovers(rule, bounds.highest);
     } catch {
       return false;
     }
@@ -175,7 +175,7 @@ function matchingOsRule(
   if (!bounds) return undefined;
   return rules.get(`library/${osRelease.id}`)?.find((rule) => {
     try {
-      return versContains(rule.vers, bounds.lowest) && versContains(rule.vers, bounds.highest);
+      return ruleCovers(rule, bounds.lowest) && ruleCovers(rule, bounds.highest);
     } catch {
       return false;
     }

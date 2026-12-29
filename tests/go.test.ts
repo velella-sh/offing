@@ -136,7 +136,10 @@ const moduleRule = {
   id: "go.module.example.deprecated",
   purl: "pkg:golang/example.com/old",
   vers: "vers:golang/<2.0.0",
-} as RegistryV2Rule;
+  event: "deprecated",
+  sources: [],
+  provenance: { reviewedAt: "2026-01-01" },
+} as unknown as RegistryV2Rule;
 
 test("direct module rules match by module path and version range", () => {
   assert.equal(matchModule([moduleRule], "example.com/old", "v1.9.0"), moduleRule);

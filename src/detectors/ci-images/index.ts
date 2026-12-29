@@ -13,7 +13,6 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { versContains } from "@velella/ebb/purl";
 import { parseAzurePipelines } from "./parse-azure-pipelines.js";
 import { parseCircleci } from "./parse-circleci.js";
 import { parseGitlabCi } from "./parse-gitlab-ci.js";
@@ -26,6 +25,7 @@ import {
   parseTravis,
 } from "./parse-yaml-ci.js";
 import { required } from "../../required.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * CI runner image lifecycle detector (decision 0014).
@@ -239,7 +239,7 @@ async function analyzeCiFile(
     const normalized = azureNormalize(declaration.value);
     if (!normalized) continue;
     for (const rule of rulesByPurl.get(normalized.purl) ?? []) {
-      if (versContains(rule.vers, normalized.version)) {
+      if (ruleCovers(rule, normalized.version)) {
         findings.push(
           ciFinding(rule, path, declaration.line, `${path} uses vmImage ${declaration.value}. ${rule.summary}`),
         );

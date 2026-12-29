@@ -11,9 +11,9 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { compareByLocation, ruleFinding, sortFindings } from "../../rule-finding.js";
-import { versContains } from "@velella/ebb/purl";
 import { parseDatabaseCompose } from "./parse-compose.js";
 import { parseDatabaseTerraform } from "./parse-terraform.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Database runtimes lifecycle detector.
@@ -110,7 +110,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 
 function containsAll(rule: RegistryV2Rule, versions: readonly string[]): boolean {
   try {
-    return versions.every((version) => versContains(rule.vers, version));
+    return versions.every((version) => ruleCovers(rule, version));
   } catch {
     return false;
   }

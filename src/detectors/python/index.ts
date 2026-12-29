@@ -13,8 +13,9 @@ import type {
   DetectorInputs,
 } from "../../sdk.js";
 import { analyzeSourceUsage, impactFor } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { discoverPythonWorkspaces, usagesOwnedBy } from "../../workspaces.js";
+import { ruleCovers } from "../../verdict.js";
 
 import { notebookUsages, scanNotebooks, type NotebookScan } from "./notebooks.js";
 import { scanScripts } from "./scripts.js";
@@ -68,9 +69,9 @@ export function staysOnScheduledLine(declaration: { kind: string; value: string 
 }
 
 /** True when a version is inside a rule's VERS range. A version the scheme cannot read is not a match. */
-function versionMatches(range: string, version: string): boolean {
+function versionMatches(rule: PythonPackageRule, version: string): boolean {
   try {
-    return versContains(range, version);
+    return ruleCovers(rule, version);
   } catch {
     return false;
   }
@@ -85,7 +86,7 @@ function coversDependency(rule: PythonPackageRule, project: ProjectScan): boolea
   const range = rule.vers;
   if (range === undefined || parseVersLenient(range).all) return true;
   const versions = project.resolved.get(normalizePackageName(rule.package)) ?? new Set<string>();
-  return [...versions].some((version) => versionMatches(range, version));
+  return [...versions].some((version) => versionMatches(rule, version));
 }
 
 /**

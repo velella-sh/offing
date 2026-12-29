@@ -1,4 +1,5 @@
-import type { DeprecationRule, UsageMatcher } from "../../domain.js";
+import type { RegistryV2Rule } from "@velella/ebb/registry";
+import type { DeprecationRule } from "../../domain.js";
 
 export interface PythonRuntimeRule extends DeprecationRule {
   kind: "runtime";
@@ -7,13 +8,7 @@ export interface PythonRuntimeRule extends DeprecationRule {
   scheduled?: boolean;
 }
 
-export interface PythonPackageRule extends DeprecationRule {
-  kind: "package";
-  package: string;
-  usage?: UsageMatcher[];
-  /** The rule's VERS range. Absent from the detector view, so `loadRules` attaches it from the v2 rule. */
-  vers?: string | undefined;
-}
+export type PythonPackageRule = RegistryV2Rule & { kind: "package"; package: string };
 
 export type PythonRule = PythonRuntimeRule | PythonPackageRule;
 

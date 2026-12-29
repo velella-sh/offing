@@ -11,12 +11,13 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import { ruleFinding } from "../../rule-finding.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseGlobalJson } from "./parse-global-json.js";
 import { parseMsbuild } from "./parse-msbuild.js";
 import type { MsbuildDeclarations } from "./parse-msbuild.js";
 import { parsePackagesLock } from "./parse-packages-lock.js";
 import type { LockedPackage } from "./parse-packages-lock.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds .NET release lines that are past end of support, in the SDK pinned by `global.json` and in the target
@@ -102,7 +103,7 @@ const coversEveryVersion = (rule: RegistryV2Rule): boolean => parseVersLenient(r
 
 function contains(rule: RegistryV2Rule, version: string): boolean {
   try {
-    return versContains(rule.vers, version);
+    return ruleCovers(rule, version);
   } catch {
     return false;
   }

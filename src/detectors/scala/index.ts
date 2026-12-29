@@ -8,10 +8,11 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { ruleFinding, sortFindings } from "../../rule-finding.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseBuildProperties } from "./parse-build-properties.js";
 import { parseBuildSbt } from "./parse-build-sbt.js";
 import { parseScalaVersion } from "./parse-scala-version.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds Scala and sbt release lines that are end of life, as declared in `.scala-version`,
@@ -78,7 +79,7 @@ async function scalaFiles(root: string): Promise<string[]> {
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

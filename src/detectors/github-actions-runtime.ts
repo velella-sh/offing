@@ -1,6 +1,5 @@
 import { LineCounter, isMap, isScalar, parseDocument } from "yaml";
 import type { Scalar } from "yaml";
-import { versContains } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 import { matrixNote } from "./github-actions-matrix.js";
@@ -8,6 +7,7 @@ import { setupRuntimeVersions } from "./github-actions-node.js";
 import { withForecastVersion } from "../forecast-version.js";
 import { ruleFinding } from "../rule-finding.js";
 import type { DetectorFinding, DetectorUnclassifiedReference } from "../sdk.js";
+import { ruleCovers } from "../verdict.js";
 
 export const ACTION_RUNTIME_TARGET = "node24";
 
@@ -76,7 +76,7 @@ const PYTHON_VERSION = /^\d+\.\d+(?:\.\d+)?$/;
 
 /** Return the first applicable runtime rule for one installed Python release. */
 export function installedPythonRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
-  return rules.find((rule) => versContains(rule.vers, version));
+  return rules.find((rule) => ruleCovers(rule, version));
 }
 
 export function judgeSetupPython(

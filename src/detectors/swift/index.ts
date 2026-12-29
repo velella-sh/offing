@@ -9,12 +9,13 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage, findSwiftDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parsePackageResolved } from "./parse-package-resolved.js";
 import { parsePackageSwift } from "./parse-package-swift.js";
 import type { SwiftPackageDependencyDeclaration } from "./parse-package-swift.js";
 import { parseXcodeProjectIOSDeploymentTargets } from "./parse-xcode-project.js";
 import { parseSwiftVersion, parseXcodeVersion } from "./parse-swift-toolchain.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Swift and Apple toolchains lifecycle detector.
@@ -147,7 +148,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

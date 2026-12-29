@@ -1,4 +1,3 @@
-import { versContains } from "@velella/ebb/purl";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
@@ -9,6 +8,7 @@ import { matrixNote } from "./github-actions-matrix.js";
 import { classifyNodeVersion, setupRuntimeVersions } from "./github-actions-node.js";
 import type { SetupInput, SetupNodeVersion } from "./github-actions-node.js";
 import { jdkRuleVersion, parseJdkVersion } from "./java/jdk-version.js";
+import { ruleCovers } from "../verdict.js";
 
 /** What installs a runtime, and the rules that judge the version it installs. */
 export interface RuntimeSource {
@@ -119,7 +119,7 @@ export function judgeRuntimeVersion(
     return {
       reason: `"${entry.value}" is not a plain version, so Offing does not read it`,
     };
-  const covers = (rule: RegistryV2Rule, value: string) => versContains(rule.vers, value);
+  const covers = (rule: RegistryV2Rule, value: string) => ruleCovers(rule, value);
   const rule = rules.find((item) => covers(item, version.lowest) && covers(item, version.highest));
   if (rule) {
     const summary = `${path} installs ${setup.runtime} ${entry.value} with ${setup.component}${matrixNote(entry.combinations)}. ${rule.summary}`;

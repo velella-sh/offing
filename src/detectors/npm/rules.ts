@@ -2,14 +2,15 @@ import semver from "semver";
 
 import { loadDataFile } from "../../ebb-data.js";
 import { parsePurl } from "@velella/ebb/purl";
-import type { DeprecationRule, SourceUsage, UsageMatcher } from "../../domain.js";
+import type { SourceUsage } from "../../domain.js";
 import { relativePosix } from "../../paths.js";
 import { required } from "../../required.js";
+import { ruleCovers, ruleOverlaps } from "../../verdict.js";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
-import { validateRegistryV2 } from "@velella/ebb/registry";
+import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import type { DetectorFinding } from "../../sdk.js";
 import { impactFor } from "../../source-usage.js";
-import { parseVers, versContains } from "@velella/ebb/purl";
+import { parseVers } from "@velella/ebb/purl";
 import { packageMentions } from "../../usage/mentions.js";
 import { usagesOwnedBy } from "../../workspaces.js";
 import { shortestDependencyPath } from "./dependency-graph.js";
@@ -17,11 +18,7 @@ import { declarationLine, declaredDependencies } from "./manifest.js";
 import type { NpmProject } from "./project.js";
 import type { NodeRule } from "./runtime.js";
 
-export interface PackageRule extends DeprecationRule {
-  vers?: string;
-  package: string;
-  usage?: UsageMatcher[];
-}
+export type PackageRule = RegistryV2Rule & { package: string };
 
 export interface MatchedPackageRule {
   rule: PackageRule;
@@ -31,42 +28,31 @@ export interface MatchedPackageRule {
   via?: string[];
 }
 
-/** Express exact exclusions as disjoint intervals so each exclusion adds only one range. */
-function allowedIntervals(excluded: string[]): string[] {
-  const intervals: string[] = [];
-  let lower = "";
-  for (const version of [...new Set(excluded)].sort(semver.compare)) {
-    intervals.push(`${lower}<${version}`);
-    lower = `>${version} `;
-  }
-  return [...intervals, lower.trimEnd()];
+/** The declared npm range as VERS ranges, one for each `||` alternative that admits a version. */
+function declaredRanges(declared: string): string[] {
+  return new semver.Range(declared).set.flatMap((comparators) => {
+    if (semver.minVersion(comparators.map(({ value }) => value).join(" ")) === null) return [];
+    const bounds = comparators.filter(({ value }) => value !== "");
+    const sorted = [...bounds].sort((left, right) => semver.compare(left.semver, right.semver));
+    const exact = bounds.find(({ operator }) => operator === "");
+    const lower = sorted.filter(({ operator }) => operator.startsWith(">")).at(-1);
+    const upper = sorted.find(({ operator }) => operator.startsWith("<"));
+    if (exact) return [`vers:npm/${exact.semver.version}`];
+    if (lower && upper && semver.eq(lower.semver, upper.semver)) return [`vers:npm/${lower.semver.version}`];
+    const constraints = [lower, upper].flatMap((item) => (item ? [`${item.operator}${item.semver.version}`] : []));
+    return [`vers:npm/${constraints.join("|") || "*"}`];
+  });
 }
 
-function declaredVersionsAffected(vers: string, declared: string): boolean {
-  const parsed = parseVers(vers);
-  if (parsed.all) return true;
-  const alternatives = parsed.constraints.filter((item) => item.comparator === "=").map((item) => item.version);
-  const bounds = parsed.constraints.filter((item) => item.comparator !== "=" && item.comparator !== "!=");
-  for (let index = 0; index < bounds.length; index++) {
-    const bound = required(bounds[index], "constraint bound");
-    if (bound.comparator.startsWith("<")) {
-      alternatives.push(`${bound.comparator}${bound.version}`);
-    } else {
-      const next = bounds[index + 1];
-      alternatives.push(`${bound.comparator}${bound.version}${next ? ` ${next.comparator}${next.version}` : ""}`);
-      if (next) index++;
-    }
-  }
-  const ranges = alternatives.length === 0 && bounds.length === 0 ? ["*"] : alternatives;
-  const excluded = parsed.constraints.filter(({ comparator }) => comparator === "!=").map(({ version }) => version);
-  if (excluded.length === 0) return ranges.some((range) => semver.intersects(declared, range));
-  const intervals = allowedIntervals(excluded);
-  const declaredAlternatives = declared.split("||");
-  return declaredAlternatives.some((requested) =>
-    ranges.some((range) =>
-      intervals.some((interval) => semver.minVersion(`${requested} ${range} ${interval}`) !== null),
-    ),
-  );
+/**
+ * Whether the declared range can resolve to a version Ebb judges as covered. A listed version is asked about only
+ * when npm can pick it: a VERS range would also count prereleases such as `7.21.4-esm` under `>=7.18.7`.
+ */
+function declaredVersionsAffected(rule: PackageRule, declared: string): boolean {
+  const { constraints } = parseVers(rule.vers);
+  const listed = constraints.filter(({ comparator }) => comparator === "=");
+  if (listed.some(({ version }) => semver.satisfies(version, declared) && ruleCovers(rule, version))) return true;
+  return listed.length < constraints.length && declaredRanges(declared).some((vers) => ruleOverlaps(rule, vers));
 }
 
 export async function loadPackageRules(): Promise<readonly PackageRule[]> {
@@ -91,29 +77,29 @@ export async function loadNodeRules(): Promise<readonly NodeRule[]> {
 }
 
 /** A declared dependency matches when its resolved (or, absent a lock, declared) versions fall in the rule's range. */
-function declaredDependencyAffected(project: NpmProject, rulePackage: string, vers: string, range: string): boolean {
+function declaredDependencyAffected(project: NpmProject, rule: PackageRule, range: string): boolean {
   const declaredRange = semver.validRange(range);
   if (!declaredRange) return false;
-  const resolved = [...(project.resolved.get(rulePackage) ?? [])].filter((version) =>
+  const resolved = [...(project.resolved.get(rule.package) ?? [])].filter((version) =>
     semver.satisfies(version, declaredRange),
   );
   return resolved.length > 0
-    ? resolved.some((version) => versContains(vers, version))
-    : declaredVersionsAffected(vers, declaredRange);
+    ? resolved.some((version) => ruleCovers(rule, version))
+    : declaredVersionsAffected(rule, declaredRange);
 }
 
 /** Not declared here: report it when a lockfile shows a declared dependency pulling it in, with that path. */
 function transitiveMatch(
   project: NpmProject,
   rule: PackageRule,
-  vers: string | undefined,
   declared: Map<string, { range: string; section: string }>,
 ): MatchedPackageRule | undefined {
   // Check the cheap version conditions before walking the lockfile graph: most rules name packages the lockfile never
   // resolves, and a graph walk per rule per project dominated scans of large monorepos.
   const versions = [...(project.resolved.get(rule.package) ?? [])];
   if (versions.length === 0) return undefined;
-  if (vers && !parseVers(vers).all && !versions.some((version) => versContains(vers, version))) return undefined;
+  if (rule.vers && !parseVers(rule.vers).all && !versions.some((version) => ruleCovers(rule, version)))
+    return undefined;
   const via = shortestDependencyPath(project.graph, declared.keys(), rule.package);
   if (!via) return undefined;
   const root = required(declared.get(required(via[0], "dependency path")), "direct dependency");
@@ -123,15 +109,15 @@ function transitiveMatch(
 export function matchPackageRules(project: NpmProject, packageRules: readonly PackageRule[]): MatchedPackageRule[] {
   const declared = declaredDependencies(project.manifest);
   const matched: MatchedPackageRule[] = [];
-  for (const { vers, ...rule } of packageRules) {
+  for (const rule of packageRules) {
+    const { vers } = rule;
     const dependency = declared.get(rule.package);
     if (!dependency) {
-      const transitive = transitiveMatch(project, rule, vers, declared);
+      const transitive = transitiveMatch(project, rule, declared);
       if (transitive) matched.push(transitive);
       continue;
     }
-    if (vers && !parseVers(vers).all && !declaredDependencyAffected(project, rule.package, vers, dependency.range))
-      continue;
+    if (vers && !parseVers(vers).all && !declaredDependencyAffected(project, rule, dependency.range)) continue;
     matched.push({ rule, project, range: dependency.range, section: dependency.section });
   }
   return matched;

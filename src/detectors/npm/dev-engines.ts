@@ -1,12 +1,12 @@
 import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/purl";
 import semver from "semver";
 
 import { ruleFinding } from "../../rule-finding.js";
 import type { DetectorFinding, DetectorUnclassifiedReference } from "../../sdk.js";
 import { noVersionData } from "../../version-files/mise.js";
 import { member, readJsonLines } from "../json-lines.js";
+import { ruleCovers } from "../../verdict.js";
 
 interface DevEngine {
   name: string;
@@ -67,7 +67,7 @@ export async function otherDevEngineFindings(
       unclassified.push(noVersionData(path, line, purl, version ? `${name}@${version}` : name));
       continue;
     }
-    const rule = candidates.find((candidate) => versContains(candidate.vers, exact));
+    const rule = candidates.find((candidate) => ruleCovers(candidate, exact));
     if (rule) findings.push(ruleFinding(rule, path, line, `${section} pins ${name} ${version}. ${rule.summary}`));
   }
   return findings;

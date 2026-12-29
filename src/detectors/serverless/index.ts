@@ -14,12 +14,12 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { versContains } from "@velella/ebb/purl";
 import { parseCode } from "./parse-code.js";
 import { parseAppYaml, parseServerlessYml } from "./parse-serverless-yml.js";
 import type { RuntimeDeclaration } from "./parse-serverless-yml.js";
 import { parseTemplate } from "./parse-template.js";
 import { parseTf } from "./parse-tf.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Serverless runtime lifecycle detector.
@@ -134,7 +134,7 @@ export function candidatePurls(
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

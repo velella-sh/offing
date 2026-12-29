@@ -10,7 +10,6 @@ import { DETECTOR_API_VERSION } from "../sdk.js";
 import { ruleFinding } from "../rule-finding.js";
 import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/purl";
 import { resolveReference, SHA_PATTERN, VERSION_PATTERN } from "./github-actions-reference.js";
 import type { ResolvedReference } from "./github-actions-reference.js";
 import { classifyDotnetVersion, setupDotnetVersions } from "./github-actions-dotnet.js";
@@ -32,6 +31,7 @@ import type {
   DetectorUnclassifiedReference,
   DetectorInputs,
 } from "../sdk.js";
+import { ruleCovers } from "../verdict.js";
 
 interface GitHubActionsShaRegistry {
   schemaVersion: "ebb.github-actions-shas.v1";
@@ -154,7 +154,7 @@ export function matchingActionRule(rules: readonly RegistryV2Rule[], version: st
   const [major, minor, patch] = parts;
   const lowest = `${major}.${minor ?? 0}.${patch ?? 0}`;
   const highest = `${major}.${minor ?? Number.MAX_SAFE_INTEGER}.${patch ?? Number.MAX_SAFE_INTEGER}`;
-  return rules.find((rule) => versContains(rule.vers, lowest) && versContains(rule.vers, highest));
+  return rules.find((rule) => ruleCovers(rule, lowest) && ruleCovers(rule, highest));
 }
 
 /** A setup step whose version input is judged by one runtime's rules. */
@@ -212,7 +212,7 @@ function judgeSetupRuntime(
       skip(version.reason);
       continue;
     }
-    const covers = (rule: RegistryV2Rule, value: string) => versContains(rule.vers, value);
+    const covers = (rule: RegistryV2Rule, value: string) => ruleCovers(rule, value);
     const rule = rules.find((item) => covers(item, version.lowest) && covers(item, version.highest));
     if (rule) {
       const summary = `${path} installs ${runtime} ${entry.value} with ${component}${note}. ${rule.summary}`;

@@ -15,7 +15,7 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { ruleVersion } from "./api-version.js";
 import { chartPublishers, chartPurl, chartVersion, repositoryAddress } from "./helm-charts.js";
 import { parseChart, parseTemplate } from "./parse-helm.js";
@@ -25,6 +25,7 @@ import { parseArgo, parseHelmfile } from "./parse-releases.js";
 import type { ReleaseParseResult } from "./parse-releases.js";
 import { MAXIMUM_INPUT_BYTES, parseManifest } from "./parse-manifest.js";
 import type { ApiDeclaration } from "./parse-manifest.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds Kubernetes API versions the Kubernetes project says are no longer served, and Helm chart
@@ -274,7 +275,7 @@ function apiFindings(apis: readonly Located[], rules: ReadonlyMap<string, Regist
     const version = ruleVersion(declaration.version);
     if (!candidates || !version) continue;
 
-    const rule = candidates.find((item) => versContains(item.vers, version));
+    const rule = candidates.find((item) => ruleCovers(item, version));
     if (!rule) continue;
     report(
       findings,
@@ -297,7 +298,7 @@ function dependencyRule(
   const purl = helmRepositoryPurl(repository) ?? chartPurl(repository, name, publishers);
   const candidates = rules.get(purl ?? "") ?? [];
   const pinned = chartVersion(version);
-  const matched = pinned === undefined ? undefined : candidates.find((item) => versContains(item.vers, pinned));
+  const matched = pinned === undefined ? undefined : candidates.find((item) => ruleCovers(item, pinned));
   return matched ?? candidates.find(coversEveryVersion);
 }
 

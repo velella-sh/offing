@@ -11,7 +11,6 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage } from "../../source-usage.js";
-import { versContains } from "@velella/ebb/purl";
 import { MISE_FILE_NAMES, MISE_FILES, miseDeclarations } from "../../version-files/mise.js";
 import { jdkDeclaration, jdkRuleVersion } from "./jdk-version.js";
 import type {
@@ -27,6 +26,7 @@ import { parseGradle } from "./parse-gradle.js";
 import { parseJavaVersion, parseSdkmanrc, parseToolVersions } from "./parse-pins.js";
 import { MAXIMUM_INPUT_BYTES, parsePom } from "./parse-pom.js";
 import { parseWrapper } from "./parse-wrapper.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds JDK feature releases that are out of support, Gradle wrapper versions, and Maven
@@ -112,7 +112,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 
 function matches(rule: RegistryV2Rule, version: string): boolean {
   try {
-    return versContains(rule.vers, version);
+    return ruleCovers(rule, version);
   } catch {
     return false;
   }
