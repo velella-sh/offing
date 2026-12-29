@@ -124,7 +124,7 @@ async function planFile(
   return patch && { ...patch, warnings };
 }
 
-/** Moves deprecated `Chart.yaml` dependencies to the successor chart and version Ebb names. `load` lets tests supply a successor the bundled data does not have yet. */
+/** Moves deprecated `Chart.yaml` dependencies to the successor chart and version Ebb names. `load` lets tests supply other rules. */
 export async function planHelmChartReplacements(
   result: ScanResult,
   refuse: Refuse | undefined,

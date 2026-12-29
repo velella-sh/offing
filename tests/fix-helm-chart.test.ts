@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
-import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
+import { validateRegistryV2 } from "@velella/ebb/registry";
 
 import { kubernetesDetector } from "../src/detectors/kubernetes/index.js";
 import { loadDataFile } from "../src/ebb-data.js";
@@ -13,26 +13,16 @@ import { scanRepository } from "../src/engine/index.js";
 import { planHelmChartReplacements } from "../src/fix/helm-chart.js";
 
 const SAMPLE = "tests/fixtures/helm-chart-successor";
-const RULE = "kubernetes.helm-chart.argo.argocd-applicationset.deprecated";
 const roots: string[] = [];
 after(async () => {
   await Promise.all(roots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
-const bundled = async () => validateRegistryV2(await loadDataFile("registry/helm-charts.json")).rules;
-
-/** The bundled rules, with the successor Ebb records for the sample's dependency. */
-async function withSuccessor(): Promise<readonly RegistryV2Rule[]> {
-  const successor = {
-    purl: "pkg:generic/helm-chart/argo/argo-cd",
-    vers: "vers:semver/>=4.0.0",
-    kind: "successor" as const,
-    name: "argo/argo-cd",
-  };
-  return (await bundled()).map((rule) => (rule.id === RULE ? { ...rule, replacements: [successor] } : rule));
-}
-
-const withoutSuccessor = async () => (await bundled()).map((rule) => ({ ...rule, replacements: [] }));
+const withoutSuccessor = async () =>
+  validateRegistryV2(await loadDataFile("registry/helm-charts.json")).rules.map((rule) => ({
+    ...rule,
+    replacements: [],
+  }));
 
 async function sample(extra: Record<string, string> = {}) {
   const root = await mkdtemp(join(tmpdir(), "offing-helm-fix-"));
@@ -41,7 +31,8 @@ async function sample(extra: Record<string, string> = {}) {
   for (const [path, contents] of Object.entries(extra)) await writeFile(join(root, path), contents);
   const result = await scanRepository(root, [kubernetesDetector], { noCache: true });
   const reasons: string[] = [];
-  const plan = (load = withSuccessor) => planHelmChartReplacements(result, (_, reason) => reasons.push(reason), load);
+  const plan = (load?: typeof withoutSuccessor) =>
+    planHelmChartReplacements(result, (_, reason) => reasons.push(reason), load);
   return { root, reasons, plan };
 }
 
@@ -61,14 +52,10 @@ test("the deprecated dependency moves to the successor chart and version Ebb nam
 });
 
 test("nothing changes without a successor, with a lockfile, or when values configure the old chart", async () => {
-  const cases: [Record<string, string>, RegExp, typeof withSuccessor][] = [
+  const cases: [Record<string, string>, RegExp, typeof withoutSuccessor | undefined][] = [
     [{}, /names no successor/, withoutSuccessor],
-    [{ "Chart.lock": "dependencies: []\n" }, /Chart\.lock/, withSuccessor],
-    [
-      { "values.yaml": "argocd-applicationset:\n  replicaCount: 2\n" },
-      /values set `argocd-applicationset`/,
-      withSuccessor,
-    ],
+    [{ "Chart.lock": "dependencies: []\n" }, /Chart\.lock/, undefined],
+    [{ "values.yaml": "argocd-applicationset:\n  replicaCount: 2\n" }, /values set `argocd-applicationset`/, undefined],
   ];
   for (const [extra, reason, load] of cases) {
     const { reasons, plan } = await sample(extra);
