@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offing.velella.sh/schemas/adoption-plan.v1.schema.json",
+  "title": "Offing adoption plan v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.adoption-plan.v1"
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "installed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "known": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "installed",
+            "known",
+            "unknown"
+          ]
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/location"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "callers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "callers"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "repositories",
+        "coverage",
+        "templates"
+      ]
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proposal"
+      }
+    },
+    "unplanned": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/proposal"
+            }
+          }
+        },
+        "required": [
+          "number",
+          "repositories"
+        ]
+      }
+    },
+    "stop": {
+      "type": "object",
+      "properties": {
+        "maxFailures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "maxFailures"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "inventory",
+    "proposals",
+    "unplanned",
+    "waves",
+    "stop"
+  ],
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "path"
+      ]
+    },
+    "installation": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/location"
+        },
+        "actionPin": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "via": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "movingReference": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "actionPin",
+        "policy",
+        "via",
+        "movingReference"
+      ]
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "direct",
+            "shared",
+            "divergent",
+            "absent",
+            "inaccessible",
+            "unsupported",
+            "error",
+            "skipped"
+          ]
+        },
+        "installations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installation"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "status",
+        "installations",
+        "issues"
+      ]
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "template": {
+          "$ref": "#/$defs/location"
+        },
+        "proposal": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "ready"
+                },
+                "base": {
+                  "type": "string",
+                  "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "edits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "before": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "after": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "before",
+                      "after"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "base",
+                "edits"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "review",
+                    "refused",
+                    "no-data",
+                    "unsupported",
+                    "error"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "reason"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "repository",
+        "base",
+        "proposal"
+      ]
+    }
+  }
+}

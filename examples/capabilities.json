@@ -472,6 +472,15 @@
       "version": "1",
       "description": "Recommend which release line of a runtime, image, GitHub Action, or package to write today, from bundled lifecycle data only.",
       "ecosystems": []
+    },
+    {
+      "id": "ci.adoption-plan",
+      "status": "supported",
+      "version": "1",
+      "description": "Inventory GitHub CI installations and stage a pinned rollout across local authorized checkouts.",
+      "ecosystems": [
+        "github-actions"
+      ]
     }
   ],
   "surfaces": [
@@ -491,7 +500,8 @@
         "migration.execute",
         "environment.doctor",
         "snippet.check",
-        "version.recommend"
+        "version.recommend",
+        "ci.adoption-plan"
       ]
     },
     {

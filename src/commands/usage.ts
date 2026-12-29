@@ -6,11 +6,15 @@ import type { CliCommand } from "./types.js";
 /** `usage`: summarizes the local check log, which exists only when `OFFING_USAGE_LOG` turned it on. */
 export const command: CliCommand = {
   name: "usage",
-  flags: ["--file", "--json"],
+  flags: ["--file", "--json", "--session", "--format"],
   example: "offing usage --json",
-  usage: ["  offing usage [--file <path>] [--json]"],
+  usage: ["  offing usage [--file <path>] [--json]", "  offing usage --session <id> [--format text|markdown|json|svg]"],
   usageSlots: [40],
   async run(args, ctx) {
+    if (args.some((argument) => /^--session(?:=|$)/u.test(argument))) {
+      const { runSessionUsage } = await import("./internal/agent-memory.js");
+      return runSessionUsage(args, ctx);
+    }
     const usageText = "Usage: offing usage [--file <path>] [--json]";
     const fileIndex = args.indexOf("--file");
     const fileValue = fileIndex === -1 ? undefined : args[fileIndex + 1];

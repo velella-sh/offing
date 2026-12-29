@@ -7,6 +7,7 @@ import environmentDoctor from "./environment.doctor.js";
 import snippetCheck from "./snippet.check.js";
 import repositoryRemoteScan from "./repository.remote-scan.js";
 import migrationExecute from "./migration.execute.js";
+import ciAdoptionPlan from "./ci.adoption-plan.js";
 import versionRecommend from "./version.recommend.js";
 
 /** Every capability the manifest lists, in manifest order. Adding one imports its file here. */
@@ -21,4 +22,5 @@ export const capabilities = [
   repositoryRemoteScan,
   migrationExecute,
   versionRecommend,
+  ciAdoptionPlan,
 ] as const;

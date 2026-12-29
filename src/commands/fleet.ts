@@ -37,6 +37,15 @@ const options = {
   "as-of": { type: "string" },
   actions: { type: "boolean" },
   pr: { type: "boolean" },
+  "adoption-plan": { type: "boolean" },
+  "rollout-template": { type: "string" },
+  "rollout-pilot": { type: "string" },
+  "rollout-wave": { type: "string" },
+  "rollout-max-failures": { type: "string" },
+  "rollout-checkouts": { type: "string" },
+  "rollout-apply": { type: "string" },
+  "rollout-rollback": { type: "string" },
+  "rollout-journal": { type: "string" },
 } as const;
 
 async function repositoryList(file: string): Promise<string[]> {
@@ -167,12 +176,57 @@ async function rescue(namespace: string, values: Flags, ctx: CommandContext): Pr
   return failures.length > 0 ? 1 : 0;
 }
 
+const planFlags = new Set([
+  "adoption-plan",
+  "json",
+  "format",
+  "repos",
+  "jobs",
+  "include",
+  "exclude",
+  "topic",
+  "include-forks",
+  "include-archived",
+  "rollout-template",
+  "rollout-pilot",
+  "rollout-wave",
+  "rollout-max-failures",
+  "rollout-checkouts",
+]);
+
+async function runAdoption(selected: { namespace: string; pinned: boolean }, values: Flags) {
+  if (renderFormat(values) !== "json" || Object.keys(values).some((name) => !planFlags.has(name))) {
+    throw new FleetHostError("--adoption-plan requires GitHub inputs and JSON output.");
+  }
+  const { planFleetAdoption } = await import("./internal/fleet-adoption.js");
+  const host = githubFleetHost(values["rollout-checkouts"] ? undefined : await githubFleetToken());
+  return planFleetAdoption(host, selected.namespace, await scanOptions(values, selected.pinned), {
+    checkouts: values["rollout-checkouts"],
+    pilot: values["rollout-pilot"],
+    wave: values["rollout-wave"],
+    failures: values["rollout-max-failures"],
+    template: values["rollout-template"],
+  });
+}
+
+function mutationRequested(args: string[]): boolean {
+  return args.some((argument) => /^--rollout-(?:apply|rollback)(?:=|$)/u.test(argument));
+}
+
 async function run(args: string[], ctx: CommandContext): Promise<number> {
   try {
+    if (mutationRequested(args)) {
+      const { runFleetRollout } = await import("./internal/fleet-adoption.js");
+      return await runFleetRollout(args, ctx);
+    }
     const { values, positionals } = parseFleetArgs(args);
     const selected = fleetInvocation(positionals, values);
     if (!selected) {
       return ctx.fail("usage", "Usage: offing fleet <organization|group> [--gitlab] [--json | --html]");
+    }
+    if (values["adoption-plan"]) return await runAdoption(selected, values);
+    if (Object.keys(values).some((name) => name.startsWith("rollout-"))) {
+      return ctx.fail("usage", "Rollout options require --adoption-plan, --rollout-apply, or --rollout-rollback.");
     }
     if (values.actions || values.pr) return await rescue(selected.namespace, values, ctx);
     const format = renderFormat(values);
@@ -217,6 +271,10 @@ export const command: CliCommand = {
   flags: Object.keys(options).map((key) => `--${key}`),
   example: "offing fleet my-organization --json --jobs 4",
   usage: [
+    "  offing fleet <organization> --adoption-plan --json [--rollout-template <workflow@SHA>] [--rollout-pilot <n>] [--rollout-wave <n>] [--rollout-max-failures <n>]",
+    "  offing fleet --repos <pins-file> --adoption-plan --json [--rollout-checkouts <map.json>]",
+    "  offing fleet --rollout-apply <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>",
+    "  offing fleet --rollout-rollback <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>",
     "  offing fleet <organization|group> --policy <file|reference> [--json | --html]",
     "  offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs",
     "  offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]",

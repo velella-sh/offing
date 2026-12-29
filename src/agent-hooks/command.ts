@@ -124,7 +124,12 @@ export async function hookResponse(
     const scan = options.scan ?? scanRepositoryFindings;
     const scanned = await withTimeout(scan(edit.root, builtInDetectors), timeout);
     if (scanned === undefined) return failOpen;
-    return adapter.respond(await withFixHints(findingsAtGate(scanned.findings, args.gate, edit), false));
+    const findings = findingsAtGate(scanned.findings, args.gate, edit);
+    if (env.OFFING_SESSION_ID || (typeof payload === "object" && payload !== null && "session_id" in payload)) {
+      const { recordMemory } = await import("../agent-memory/store.js");
+      await withTimeout(recordMemory(edit.root, payload, env, findings), timeout);
+    }
+    return adapter.respond(await withFixHints(findings, false));
   } catch (error) {
     const { code } = classifyError(error);
     return code === "data-unavailable" || code === "package-file-not-found" ? missingDataResponse(args.host) : failOpen;

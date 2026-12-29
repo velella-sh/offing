@@ -453,3 +453,27 @@ alongside the scan.
 | `offing baseline`, `offing rollup` | Your machine or CI | None. Local files only. |
 
 The workflow needs `contents: read`. The dedicated token is used for discovery and read-only transport. Fleet reports contain repository metadata and lifecycle counts; apply normal artifact access controls.
+
+## Stage CI adoption
+
+Generate a read-only rollout plan using GitHub organization discovery or a file of immutable repository pins:
+
+```sh
+offing fleet my-org --adoption-plan --json > plan.json
+offing fleet --repos pins.txt --adoption-plan --json > plan.json
+```
+
+Each pin uses `github/owner/repository@<40-character-SHA>`. Organization discovery uses the existing Fleet filters and excludes forks and archived repositories by default. Inaccessible and unresolved repositories appear outside the coverage denominator. The template inventory lists each observed caller once.
+
+Select pilot and wave sizes with `--rollout-pilot` and `--rollout-wave`. Use `--rollout-max-failures` to set the failures tolerated before stopping. A moved or inaccessible checkout base stops the wave before it starts. To plan against a published shared workflow, pass `--rollout-template owner/repo/.github/workflows/offing-reusable.yml@<40-character-SHA>`. Review the callers before publishing a template revision. Each caller remains pinned to its selected revision.
+
+Apply a reviewed plan only to checkouts whose owners have agreed to the rollout. Supply a JSON object mapping `owner/repo` to the corresponding absolute local checkout path, for example `{"my-org/api":"/work/api"}`. Use this map with planning as well to work entirely from local Git objects.
+
+```sh
+offing fleet --rollout-apply plan.json --rollout-checkouts checkouts.json --rollout-journal rollout.json
+offing fleet --rollout-rollback plan.json --rollout-checkouts checkouts.json --rollout-journal rollout.json
+```
+
+Repeat the apply command with the same journal to resume. The journal records file hashes and the reviewed base. If the process was killed and left a `rollout.json.lock` file, verify that the recorded PID is no longer running before removing the lock and resuming. Rollback leaves independently edited files alone and reports managed-file conflicts. Commit, push, and open external pull requests separately after owner review.
+
+[Single repository proposals](CI_ADOPTION_KIT.md) explain the proposed installation and how to inspect its evidence.

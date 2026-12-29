@@ -16,6 +16,7 @@ export interface FleetSelection {
 export interface FleetHost {
   readonly origin: string;
   listRepositories(namespace: string): Promise<readonly FleetRepository[]>;
+  readRepository?(name: string): Promise<FleetRepository>;
   readDefaultBranchHead(repository: FleetRepository): Promise<string>;
   resolveWorkflowRef?(repository: string, ref: string): Promise<string>;
   fetchFilesAtCommit(

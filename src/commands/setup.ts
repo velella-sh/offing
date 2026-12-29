@@ -87,11 +87,18 @@ function installSkills(plan: SetupPlan, root: string, yes: boolean, ctx: Command
 /** `setup`: adds the Offing section to the instruction file of every detected agent host, and offers the Skill. */
 export const command: CliCommand = {
   name: "setup",
-  flags: ["--yes", "--dry-run"],
+  flags: ["--yes", "--dry-run", "--proposal", "--output", "--public-snapshot", "--replay-evidence"],
   example: "offing setup --dry-run",
-  usage: ["  offing setup [path] [--yes] [--dry-run]"],
+  usage: [
+    "  offing setup [path] [--yes] [--dry-run]",
+    "  offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot] [--replay-evidence <file>]",
+  ],
   usageSlots: [54],
   async run(args, ctx) {
+    if (args.includes("--proposal")) {
+      const { runSetupProposal } = await import("./internal/adoption.js");
+      return runSetupProposal(args, ctx);
+    }
     const choice = readChoice(args);
     if (!choice) return ctx.fail("usage", USAGE);
     const { root, dryRun, yes } = choice;

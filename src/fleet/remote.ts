@@ -237,7 +237,16 @@ function remoteFleetHost(
     origin: base.href.replace(/\/$/u, ""),
     listRepositories: (namespace) => listRepositories(transport, namespace),
     readDefaultBranchHead: (repo) => branchHead(transport, repo),
-    ...(!gitlab ? { resolveWorkflowRef: (name: string, ref: string) => workflowCommit(transport, name, ref) } : {}),
+    ...(!gitlab
+      ? {
+          readRepository: async (name: string) => {
+            if (!validRepositoryPath(name) || name.split("/").length !== 2)
+              throw new FleetHostError("Invalid GitHub repository name.");
+            return repository(await fleetJson(await transport.request(new URL(`repos/${name}`, transport.api))), false);
+          },
+          resolveWorkflowRef: (name: string, ref: string) => workflowCommit(transport, name, ref),
+        }
+      : {}),
     fetchFilesAtCommit: (repo, commit, directory, selection) =>
       fetchPinned(transport, repo, commit, directory, selection),
   };

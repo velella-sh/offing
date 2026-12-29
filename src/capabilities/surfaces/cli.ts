@@ -16,6 +16,7 @@ const cli: CapabilitySurface = {
     "environment.doctor",
     "snippet.check",
     "version.recommend",
+    "ci.adoption-plan",
   ],
 };
 

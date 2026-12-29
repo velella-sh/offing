@@ -1,0 +1,1 @@
+- Opt into local agent session evidence with `init --memory` and review recurring lifecycle findings with `usage --session`.
