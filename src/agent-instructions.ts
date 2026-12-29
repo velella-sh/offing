@@ -37,28 +37,35 @@ export interface SectionUpdate {
  * byte for byte, including the file's line endings; a file with damaged markers is refused rather than guessed at.
  */
 export function withAgentSection(existing: string | undefined): SectionUpdate {
-  if (existing === undefined || existing.length === 0) return { text: `${AGENT_SECTION}\n`, change: "created" };
+  return updateSection(existing, AGENT_SECTION, SECTION_BEGIN, SECTION_END);
+}
+
+/** The same for any managed block; an empty `block` removes the one between the markers. */
+export function updateSection(existing: string | undefined, block: string, begin: string, end: string): SectionUpdate {
+  if (existing === undefined || existing.length === 0)
+    return block ? { text: `${block}\n`, change: "created" } : { text: "", change: "unchanged" };
 
   const newline = existing.includes("\r\n") ? "\r\n" : "\n";
-  const section = AGENT_SECTION.replaceAll("\n", newline);
-  const begins = existing.split(SECTION_BEGIN).length - 1;
-  const ends = existing.split(SECTION_END).length - 1;
+  const section = block.replaceAll("\n", newline);
+  const begins = existing.split(begin).length - 1;
+  const ends = existing.split(end).length - 1;
   if (begins === 0 && ends === 0) {
+    if (!block) return { text: existing, change: "unchanged" };
     const separator = existing.endsWith(newline) ? newline : `${newline}${newline}`;
     return { text: `${existing}${separator}${section}${newline}`, change: "added" };
   }
   if (begins !== 1 || ends !== 1) {
     throw new AgentFileError(
-      `The file has ${begins} "${SECTION_BEGIN}" and ${ends} "${SECTION_END}" markers; there must be exactly one of each. Fix them by hand and run the command again. Nothing was changed.`,
+      `The file has ${begins} "${begin}" and ${ends} "${end}" markers; there must be exactly one of each. Fix them by hand and run the command again. Nothing was changed.`,
     );
   }
-  const start = existing.indexOf(SECTION_BEGIN);
-  const end = existing.indexOf(SECTION_END);
-  if (end < start)
+  const start = existing.indexOf(begin);
+  const stop = existing.indexOf(end);
+  if (stop < start)
     throw new AgentFileError(
-      `The "${SECTION_END}" marker comes before "${SECTION_BEGIN}". Fix them by hand and run the command again. Nothing was changed.`,
+      `The "${end}" marker comes before "${begin}". Fix them by hand and run the command again. Nothing was changed.`,
     );
-  const text = `${existing.slice(0, start)}${section}${existing.slice(end + SECTION_END.length)}`;
+  const text = `${existing.slice(0, start)}${section}${existing.slice(stop + end.length)}`;
   return { text, change: text === existing ? "unchanged" : "updated" };
 }
 

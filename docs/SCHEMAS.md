@@ -58,6 +58,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/capabilities" label="Capability manifest fields"}
 
+### Agent event
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/agent-event.v1.schema.json) · [Specification](spec/agent-memory/v1.md)
+
+::schema-table{data="publicSchemas/agent-event" label="Agent event fields"}
+
 ### Markdown answer check
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/answer-check.v1.schema.json) · [CLI reference](ANSWER_CHECK.md)
